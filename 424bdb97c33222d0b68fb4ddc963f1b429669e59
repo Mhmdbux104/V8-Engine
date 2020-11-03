@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bead5e5_a372ccb7",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-03T17:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd92fc5_a5c731f0",
+      "range": {
+        "startLine": 2135,
+        "startChar": 5,
+        "endLine": 2135,
+        "endChar": 12
+      },
+      "revId": "424bdb97c33222d0b68fb4ddc963f1b429669e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027e36fb_42148ded",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b40c47a_57ef7b3f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-03T17:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027e36fb_42148ded",
+      "range": {
+        "startLine": 2139,
+        "startChar": 39,
+        "endLine": 2139,
+        "endChar": 40
+      },
+      "revId": "424bdb97c33222d0b68fb4ddc963f1b429669e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83cf587a_c2db9f83",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-03T13:30:19Z",
       "side": 1,
       "message": "extra",
+      "range": {
+        "startLine": 2147,
+        "startChar": 37,
+        "endLine": 2147,
+        "endChar": 42
+      },
+      "revId": "424bdb97c33222d0b68fb4ddc963f1b429669e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e175dd06_3342bf99",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-03T17:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cf587a_c2db9f83",
       "range": {
         "startLine": 2147,
         "startChar": 37,

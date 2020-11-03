@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5ac7e2_ce6f2ca0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-03T17:55:18Z",
+      "side": 1,
+      "message": "Should I file a bug for that?",
+      "parentUuid": "cda29b70_aa278a72",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa0e991_10eaef8e",
@@ -373,6 +391,24 @@
       "side": 1,
       "message": "That\u0027s helpful, thanks. I see where (1) and (3) happen in the code, but I don\u0027t see (2), or I\u0027m not sure what the difference between (2) and (3) is.",
       "parentUuid": "10f19723_76ecb975",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6117af_fec7bc42",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-03T17:55:18Z",
+      "side": 1,
+      "message": "You\u0027re absolutely right, we never really remove the extra padding (we only re-use). What I meant was 3 possibilities:\n- Add the padding.\n- Remove the padding and re-use its space to be an undefined.\n- Do not touch the padding, that is, the padding was there before adding the undefineds and we still need to be there after the undefineds. Imagine something like this in the stack:\n -\u003e receiver (arg[0])\n -\u003e arg[1]\n -\u003e arg[2]\n -\u003e pad\nand we need to add 2 new undefs after, it will be:\n -\u003e receiver (arg[0])\n -\u003e arg[1]\n -\u003e arg[2]\n -\u003e undef\n -\u003e undef\n -\u003e pad\nThis case happens when the extra_argument_count is even and it is (in the code) almost indistinguishable from when there is no padding. Since the code will move the arguments up (including the padding) and only then set the padding to the last value. We move the arguments up 2-by-2 since it is easier/faster to do this in arm64.\n\nI will update the comment",
+      "parentUuid": "364b9f72_98a7151f",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
