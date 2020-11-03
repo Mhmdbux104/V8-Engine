@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda29b70_aa278a72",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T13:30:19Z",
+      "side": 1,
+      "message": "I see. Our Assembler seems to be more restrictive than the ISA which allows sp to be used arbitrarily in logical operations:\nhttps://developer.arm.com/documentation/dui0801/k/Overview-of-AArch64-state/Stack-Pointer-register?lang\u003den",
+      "parentUuid": "ba19859b_0d48343b",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa0e991_10eaef8e",
@@ -337,6 +355,24 @@
       "side": 1,
       "message": "I\u0027ve added an explanation above. Wdty?",
       "parentUuid": "e1070d5f_21a4bc92",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364b9f72_98a7151f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T13:30:19Z",
+      "side": 1,
+      "message": "That\u0027s helpful, thanks. I see where (1) and (3) happen in the code, but I don\u0027t see (2), or I\u0027m not sure what the difference between (2) and (3) is.",
+      "parentUuid": "10f19723_76ecb975",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
