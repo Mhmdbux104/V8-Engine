@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d037ca1_f1f7a863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T12:50:12Z",
+      "side": 1,
+      "message": "PTAL - random minor things I changed while preparing for caching the feedback template.",
+      "revId": "bfa33f07c22aa5adb258c51ee2154a7b44b6e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
