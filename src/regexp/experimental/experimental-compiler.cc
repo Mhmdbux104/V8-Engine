@@ -158,8 +158,6 @@ class CanBeHandledVisitor final : private RegExpVisitor {
   }
 
   void* VisitBackReference(RegExpBackReference* node, void*) override {
-    // This can't be implemented without backtracking.
-    result_ = false;
     return nullptr;
   }
 
@@ -234,6 +232,10 @@ class BytecodeAssembler {
 
   void ConsumeAnyChar() {
     code_.Add(RegExpInstruction::ConsumeAnyChar(), zone_);
+  }
+
+  void MatchBackreference(int32_t register_index) {
+    code_.Add(RegExpInstruction::MatchBackreference(register_index), zone_);
   }
 
   void Fork(Label& target) {
@@ -606,7 +608,11 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitBackReference(RegExpBackReference* node, void*) override {
-    UNREACHABLE();
+    int index = node->index();
+    int start_register = RegExpCapture::StartRegister(index);
+    DCHECK_EQ(RegExpCapture::EndRegister(index), start_register + 1);
+    assembler_.MatchBackreference(start_register);
+    return nullptr;
   }
 
   void* VisitEmpty(RegExpEmpty* node, void*) override { return nullptr; }

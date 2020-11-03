@@ -96,3 +96,14 @@ Test(/x$/m, "x\na", ["x"], 0);
 
 // The dotall flag.
 Test(/asdf.xyz/s,  "asdf\nxyz", ["asdf\nxyz"], 0);
+
+// Backreferences
+Test(/\1(a)/, "a", ["a", "a"], 0);
+Test(/(a)\1/, "aa", ["aa", "a"], 0);
+Test(/(a)\1/, "ab", null, 0);
+Test(/(\2)(\1)/, "", ["", "", ""], 0);
+Test(/(\2)(\1)/, "x", ["", "", ""], 0);
+Test(/(\2)(\1)/, "xxxxxxxx", ["", "", ""], 0);
+Test(/<([a-z]+)>(a|a)+<\/\1>/, "<foo>aaaa</foo>", ["<foo>aaaa</foo>", "foo", "a"], 0);
+Test(/(ab)(a|\1)/, "abab", ["aba", "ab", "a"], 0);
+Test(/(ab)(\1|a)/, "abab", ["abab", "ab", "ab"], 0);
