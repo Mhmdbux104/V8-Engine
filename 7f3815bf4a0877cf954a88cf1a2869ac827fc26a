@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12764ae_a16499f2",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-03T10:38:24Z",
+      "side": 1,
+      "message": "+1 to Frank\u0027s comments and keeping the IsKey() name for interface compatibility between unordered and ordered hash tables.",
+      "parentUuid": "6d41edca_0f2242d6",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 58
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05bcbcd7_534e7697",

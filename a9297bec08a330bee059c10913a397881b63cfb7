@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab42a72_c0d55304",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-03T10:38:24Z",
+      "side": 1,
+      "message": "+1 for keeping this as is for now.\nI\u0027d vote for the uniformity of the code, and later we might want to change the capacity argument of NewOrderedNameDictionary() to at_least_space_for.",
+      "parentUuid": "acf7ba92_124c7356",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 65
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfefd4ea_a316c952",
