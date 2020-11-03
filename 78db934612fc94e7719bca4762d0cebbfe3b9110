@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ca932d_f9de3a50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "A Q before reading the code: Why not use std::map to start with? Does it need to be in the Zone? (Then we can\u0027t anyway do better than copying the contents.)\n\nHmm, and now I started thinking, should we give the assertions to Blink as a list, instead of a map?",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895af086_b9008ba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "Could you add a link to your design doc?",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3934b058_43830f04",
@@ -14,6 +60,92 @@
       "writtenOn": "2020-11-03T00:38:37Z",
       "side": 1,
       "message": "Hi marja@,\nThere was some delay because I\u0027ve been busy with TPAC, but I finally have this next Import Assertions change ready.  Per the notes in the design doc I shared, I\u0027ve gone with the option to deduplicate module requests using both specifier and assertions.\n\nThanks!",
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b90e863_7280b130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "Thanks for sending this in! Comments below.",
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a93bda_e39b76fe",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t the ordering produced by this weird?\n\nFor example:\nmodule_a \u003d specifier: \u0027a\u0027, import_assertions: [\u0027a\u0027: \u0027b\u0027]\nmodule_b \u003d specifier: \u0027b\u0027, import_assertions: []\n\nNow module_a \u003c module_b because of the early return w/ specifiers_comparison_result.\n\nAlso module_b \u003c module_a because of the import_assertions-\u003esize() comparison.\n\nThe easy solution would be to do a three-way comparison. Prob you want the behavior: if we can sort w/ the specifier, return that result. If they\u0027re equal, look at import assertions. Etc.\n\nCould you also add a test that would\u0027ve caught this bug (or a test that proves this is correct, if my example is wrong)?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dcaeac_3f520d3d",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "Could you make this a class instead of struct, and unify the naming:\nspecifier -\u003e specifier_\nimport_assertions -\u003e import_assertions_\n\nAlso looks like we already have a class called ModuleRequest, so this would need to be renamed... AstModuleRequest? SourceTextModuleRequest? Idk...",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76698cd_9402341a",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-03T09:49:58Z",
+      "side": 1,
+      "message": "Could you add a comment here, it\u0027s not obvious what \"index\" and \"position\" are? (We had this problem before this CL too, I admit.)",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 17
+      },
       "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
