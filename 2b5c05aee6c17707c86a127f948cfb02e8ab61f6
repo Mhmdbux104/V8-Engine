@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a07b1ce_a1174891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-11-03T12:09:48Z",
+      "side": 1,
+      "message": "Hi Santiago, here is the issue we discussed briefly. This should mitigate the performance issue.\nThanks,\n--Michael\n",
+      "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
