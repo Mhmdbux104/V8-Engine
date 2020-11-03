@@ -16,6 +16,91 @@
       "message": "Added a DisallowHeapAccess member, as well as a DCHECK to make sure that we only create FlatContents in the main thread.",
       "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff65ed4_f3f029fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T06:27:45Z",
+      "side": 1,
+      "message": "Thank you! Just nits, plus a (non-blocking) q for Toon or any json/ owner.",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e2214_0cd60ae4",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T06:27:45Z",
+      "side": 1,
+      "message": "Could\u0027ve been a bug, given the reader stored a ptr to the contents, and builder_.Append may allocate. OTOH the new Get-based version is safe but slower. Toon - ptal, do you know this part of the code well?",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d025c9_5f74537b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T06:27:45Z",
+      "side": 1,
+      "message": "nit: maybe all this would fit nicely into a DCHECK_IMPLIES",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5d7513_0427368a",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T06:27:45Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82d4a30_4a8521f7",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T06:27:45Z",
+      "side": 1,
+      "message": "Thanks! If you like, the explicit could now be removed from the !\u003d 1 arg ctors.",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
