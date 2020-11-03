@@ -51,6 +51,24 @@
       "parentUuid": "4ea4cac3_94b94638",
       "revId": "ca63465cc7622be2682d3078d8863c5a2e0f0c3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19841e37_a2e4b978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-03T08:55:47Z",
+      "side": 1,
+      "message": "Ah, now I know whats going on.\n\n1) The destructor sets the scope to null\n2) Calling getOwnPropertyDescriptor calls the getter\n3) The custom getter accessor realizes that the scope is null and cleans up the custom method by removing it.\n\nSeems removing the DCHECK is fine and just proceed with the next property in case an exception happens.",
+      "parentUuid": "5b6cbca1_95a5db6b",
+      "revId": "ca63465cc7622be2682d3078d8863c5a2e0f0c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
