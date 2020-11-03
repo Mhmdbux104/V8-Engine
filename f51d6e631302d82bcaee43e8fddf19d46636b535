@@ -97,6 +97,30 @@
       },
       "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8bbb3f_e4790508",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-03T06:46:13Z",
+      "side": 1,
+      "message": "If you take a look at ValueType, you can see that with the addition of Wasm GC it got much bigger. I wonder if this will cause problems in the future. What about using an Optional\u003cValueType\u003e, to also handle the \u0027void\u0027 return type? To support multi-return eventually we would even like to have a ValueType array. I don\u0027t know though if this would make everything very complicated.",
+      "parentUuid": "5fb0fb74_0a172ffe",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
