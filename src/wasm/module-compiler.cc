@@ -2713,7 +2713,14 @@ CompilationStateImpl::CompilationStateImpl(
                         ? CompileMode::kTiering
                         : CompileMode::kRegular),
       async_counters_(std::move(async_counters)),
-      compilation_unit_queues_(native_module->num_functions()) {}
+      compilation_unit_queues_(native_module->num_functions()) {
+  std::unique_ptr<JobTask> new_compile_job =
+      std::make_unique<BackgroundCompileJob>(native_module_weak_,
+                                             async_counters_);
+  // TODO(wasm): Lower priority for TurboFan-only jobs.
+  current_compile_job_ = V8::GetCurrentPlatform()->PostJob(
+      TaskPriority::kUserVisible, std::move(new_compile_job));
+}
 
 void CompilationStateImpl::CancelCompilation() {
   // No more callbacks after abort.
@@ -2920,9 +2927,6 @@ void CompilationStateImpl::AddCompilationUnits(
                                       native_module_->module());
   }
   if (!js_to_wasm_wrapper_units.empty()) {
-    // |js_to_wasm_wrapper_units_| can only be modified before background
-    // compilation started.
-    DCHECK(!current_compile_job_ || !current_compile_job_->IsRunning());
     js_to_wasm_wrapper_units_.insert(js_to_wasm_wrapper_units_.end(),
                                      js_to_wasm_wrapper_units.begin(),
                                      js_to_wasm_wrapper_units.end());
@@ -3222,20 +3226,12 @@ void CompilationStateImpl::SchedulePublishCompilationResults(
 }
 
 void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
-  if (current_compile_job_ && current_compile_job_->IsValid()) {
-    current_compile_job_->NotifyConcurrencyIncrease();
-    return;
-  }
-  if (failed()) return;
+  if (failed() || cancelled()) return;
+  DCHECK(current_compile_job_ && current_compile_job_->IsValid());
 
-  std::unique_ptr<JobTask> new_compile_job =
-      std::make_unique<BackgroundCompileJob>(native_module_weak_,
-                                             async_counters_);
-  // TODO(wasm): Lower priority for TurboFan-only jobs.
-  current_compile_job_ = V8::GetCurrentPlatform()->PostJob(
-      has_priority_ ? TaskPriority::kUserBlocking : TaskPriority::kUserVisible,
-      std::move(new_compile_job));
-  native_module_->engine()->ShepherdCompileJobHandle(current_compile_job_);
+  if (has_priority_ && current_compile_job_->UpdatePriorityEnabled())
+    current_compile_job_->UpdatePriority(TaskPriority::kUserBlocking);
+  current_compile_job_->NotifyConcurrencyIncrease();
 
   // Reset the priority. Later uses of the compilation state, e.g. for
   // debugging, should compile with the default priority again.
