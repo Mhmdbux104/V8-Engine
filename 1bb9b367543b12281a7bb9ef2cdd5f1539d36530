@@ -34,6 +34,23 @@
       "parentUuid": "16068163_b67a2988",
       "revId": "1bb9b367543b12281a7bb9ef2cdd5f1539d36530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1c2057_5ae15fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-11-03T09:00:42Z",
+      "side": 1,
+      "message": "So I guess the repro would be to use Object.defineProperty to define a getter that throws? Otherwise LGTM. We should clean up this mess at some point (in the far future) though.",
+      "revId": "1bb9b367543b12281a7bb9ef2cdd5f1539d36530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
