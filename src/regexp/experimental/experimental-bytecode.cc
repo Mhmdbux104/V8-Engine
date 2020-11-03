@@ -32,6 +32,10 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
       os << "]";
       break;
     }
+    case RegExpInstruction::MATCH_BACKREFERENCE: {
+      os << "MATCH_BACKREFERENCE " << inst.payload.register_index;
+      break;
+    }
     case RegExpInstruction::ASSERTION:
       os << "ASSERTION ";
       switch (inst.payload.assertion_type) {

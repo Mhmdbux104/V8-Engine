@@ -17,10 +17,11 @@ assertNotEquals("EXPERIMENTAL", %RegexpTypeTag(/(a*)\1/));
 assertEquals("EXPERIMENTAL", %RegexpTypeTag(/asdf/l));
 assertEquals("EXPERIMENTAL", %RegexpTypeTag(/123|asdf/l));
 assertEquals("EXPERIMENTAL", %RegexpTypeTag(/(a*)*x/l));
+assertEquals("EXPERIMENTAL", %RegexpTypeTag(/(a*)\1/l));
 
 // We should throw if a regexp with 'l' flag can't be handled by the
 // experimental engine.
-assertThrows(() => /(a*)\1/l, SyntaxError);
+assertThrows(() => /(?=A)/l, SyntaxError);
 
 // The flags field of a regexp should be sorted.
 assertEquals("glmsy", (/asdf/lymsg).flags);

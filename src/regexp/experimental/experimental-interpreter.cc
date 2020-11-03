@@ -84,6 +84,27 @@ Vector<const uc16> ToCharacterVector<uc16>(
 }
 
 template <class Character>
+class PcMemoizationImpl;
+
+template <class Character>
+class PcMemoizationWithRangesImpl;
+
+// The state of a "thread" executing experimental regexp bytecode.  (Not to
+// be confused with an OS thread.)
+struct InterpreterThread {
+  // This thread's program counter, i.e. the index within `bytecode_` of the
+  // next instruction to be executed.
+  int pc;
+  // This thread's backreference index state. This is the index within
+  // `input_` where the backreference is being matched against.
+  int backref_index;
+  // Pointer to the array of registers, which is always size
+  // `register_count_per_match_`.  Should be deallocated with
+  // `register_array_allocator_`.
+  int* register_array_begin;
+};
+
+template <class Character, bool HasBackreferences>
 class NfaInterpreter {
   // Executes a bytecode program in breadth-first mode, without backtracking.
   // `Character` can be instantiated with `uint8_t` or `uc16` for one byte or
@@ -144,8 +165,7 @@ class NfaInterpreter {
         input_object_(input),
         input_(ToCharacterVector<Character>(input, no_gc_)),
         input_index_(input_index),
-        pc_last_input_index_(zone->NewArray<int>(bytecode.length()),
-                             bytecode.length()),
+        pc_memoizer_(zone, bytecode.length()),
         active_threads_(0, zone),
         blocked_threads_(0, zone),
         register_array_allocator_(zone),
@@ -154,8 +174,6 @@ class NfaInterpreter {
     DCHECK(!bytecode_.empty());
     DCHECK_GE(input_index_, 0);
     DCHECK_LE(input_index_, input_.length());
-
-    std::fill(pc_last_input_index_.begin(), pc_last_input_index_.end(), -1);
   }
 
   // Finds matches and writes their concatenated capture registers to
@@ -205,18 +223,6 @@ class NfaInterpreter {
   }
 
  private:
-  // The state of a "thread" executing experimental regexp bytecode.  (Not to
-  // be confused with an OS thread.)
-  struct InterpreterThread {
-    // This thread's program counter, i.e. the index within `bytecode_` of the
-    // next instruction to be executed.
-    int pc;
-    // Pointer to the array of registers, which is always size
-    // `register_count_per_match_`.  Should be deallocated with
-    // `register_array_allocator_`.
-    int* register_array_begin;
-  };
-
   // Handles pending interrupts if there are any.  Returns
   // RegExp::kInternalRegExpSuccess if execution can continue, and an error
   // code otherwise.
@@ -307,7 +313,7 @@ class NfaInterpreter {
     //
     // for all k > 0 hold I think everything should be fine.  Maybe we can do
     // something about this in `SetInputIndex`.
-    std::fill(pc_last_input_index_.begin(), pc_last_input_index_.end(), -1);
+    pc_memoizer_.Reset();
 
     // Clean up left-over data from a previous call to FindNextMatch.
     for (InterpreterThread t : blocked_threads_) {
@@ -327,7 +333,8 @@ class NfaInterpreter {
 
     // All threads start at bytecode 0.
     active_threads_.Add(
-        InterpreterThread{0, NewRegisterArray(kUndefinedRegisterValue)}, zone_);
+        InterpreterThread{0, -1, NewRegisterArray(kUndefinedRegisterValue)},
+        zone_);
     // Run the initial thread, potentially forking new threads, until every
     // thread is blocked without further input.
     RunActiveThreads();
@@ -361,22 +368,44 @@ class NfaInterpreter {
     return RegExp::kInternalRegExpSuccess;
   }
 
-  // Run an active thread `t` until it executes a CONSUME_RANGE or ACCEPT
-  // instruction, or its PC value was already processed.
+  // Run an active thread `t` until it executes a CONSUME_RANGE,
+  // MATCH_BACKREFERENCE, or ACCEPT instruction, or its PC value was already
+  // processed.
   // - If processing of `t` can't continue because of CONSUME_RANGE, it is
   //   pushed on `blocked_threads_`.
+  // - If processing of `t` can't continue because of MATCH_BACKREFERENCE, it is
+  //   pushed on `blocked_threads_`. MATCH_BACKREFERENCE also has its own PC
+  //   process memoization logic to include the match indices it is checking.
   // - If `t` executes ACCEPT, set `best_match` according to `t.match_begin` and
   //   the current input index. All remaining `active_threads_` are discarded.
   void RunActiveThread(InterpreterThread t) {
     while (true) {
-      if (IsPcProcessed(t.pc)) return;
-      MarkPcProcessed(t.pc);
+      if (pc_memoizer_.IsPcProcessed(*this, t)) return;
+      pc_memoizer_.MarkPcProcessed(*this, t);
 
       RegExpInstruction inst = bytecode_[t.pc];
       switch (inst.opcode) {
         case RegExpInstruction::CONSUME_RANGE: {
           blocked_threads_.Add(t, zone_);
           return;
+        }
+        case RegExpInstruction::MATCH_BACKREFERENCE: {
+          Vector<int> registers = GetRegisterArray(t);
+          int start_index = registers[inst.payload.register_index];
+          int end_index = registers[inst.payload.register_index + 1];
+          // If a non-zero-length match is present, the thread needs to be
+          // tested against it.
+          if (start_index != kUndefinedRegisterValue &&
+              end_index != kUndefinedRegisterValue &&
+              start_index != end_index) {
+            blocked_threads_.Add(t, zone_);
+            return;
+          }
+          // If a match was not present, or the match is zero-length, skip the
+          // backreference. A zero-length match can occur in examples like
+          // these: `/\1(a)/`, `/(\2)(\1)/`
+          ++t.pc;
+          break;
         }
         case RegExpInstruction::ASSERTION:
           if (!SatisfiesAssertion(inst.payload.assertion_type, input_,
@@ -387,7 +416,8 @@ class NfaInterpreter {
           ++t.pc;
           break;
         case RegExpInstruction::FORK: {
-          InterpreterThread fork{inst.payload.pc,
+          DCHECK_EQ(t.backref_index, -1);
+          InterpreterThread fork{inst.payload.pc, -1,
                                  NewRegisterArrayUninitialized()};
           Vector<int> fork_registers = GetRegisterArray(fork);
           Vector<int> t_registers = GetRegisterArray(t);
@@ -445,13 +475,36 @@ class NfaInterpreter {
     for (int i = blocked_threads_.length() - 1; i >= 0; --i) {
       InterpreterThread t = blocked_threads_[i];
       RegExpInstruction inst = bytecode_[t.pc];
-      DCHECK_EQ(inst.opcode, RegExpInstruction::CONSUME_RANGE);
-      RegExpInstruction::Uc16Range range = inst.payload.consume_range;
-      if (input_char >= range.min && input_char <= range.max) {
-        ++t.pc;
-        active_threads_.Add(t, zone_);
-      } else {
-        DestroyThread(t);
+      switch (inst.opcode) {
+        case RegExpInstruction::CONSUME_RANGE: {
+          RegExpInstruction::Uc16Range range = inst.payload.consume_range;
+          if (input_char >= range.min && input_char <= range.max) {
+            ++t.pc;
+            active_threads_.Add(t, zone_);
+          } else {
+            DestroyThread(t);
+          }
+          break;
+        }
+        case RegExpInstruction::MATCH_BACKREFERENCE: {
+          if (t.backref_index == -1) {
+            t.backref_index = GetRegisterArray(t)[inst.payload.register_index];
+          }
+          if (input_[t.backref_index] == input_char) {
+            t.backref_index += 1;
+            if (t.backref_index ==
+                GetRegisterArray(t)[inst.payload.register_index + 1]) {
+              t.backref_index = -1;
+              ++t.pc;
+            }
+            active_threads_.Add(t, zone_);
+          } else {
+            DestroyThread(t);
+          }
+          break;
+        }
+        default:
+          UNREACHABLE();
       }
     }
     blocked_threads_.DropAndClear();
@@ -459,7 +512,7 @@ class NfaInterpreter {
 
   bool FoundMatch() const { return best_match_registers_.has_value(); }
 
-  Vector<int> GetRegisterArray(InterpreterThread t) {
+  Vector<int> GetRegisterArray(InterpreterThread t) const {
     return Vector<int>(t.register_array_begin, register_count_per_match_);
   }
 
@@ -483,30 +536,6 @@ class NfaInterpreter {
     FreeRegisterArray(t.register_array_begin);
   }
 
-  // It is redundant to have two threads t, t0 execute at the same PC value,
-  // because one of t, t0 matches iff the other does.  We can thus discard
-  // the one with lower priority.  We check whether a thread executed at some
-  // PC value by recording for every possible value of PC what the value of
-  // input_index_ was the last time a thread executed at PC. If a thread
-  // tries to continue execution at a PC value that we have seen before at
-  // the current input index, we abort it. (We execute threads with higher
-  // priority first, so the second thread is guaranteed to have lower
-  // priority.)
-  //
-  // Check whether we've seen an active thread with a given pc value since the
-  // last increment of `input_index_`.
-  bool IsPcProcessed(int pc) {
-    DCHECK_LE(pc_last_input_index_[pc], input_index_);
-    return pc_last_input_index_[pc] == input_index_;
-  }
-
-  // Mark a pc as having been processed since the last increment of
-  // `input_index_`.
-  void MarkPcProcessed(int pc) {
-    DCHECK_LE(pc_last_input_index_[pc], input_index_);
-    pc_last_input_index_[pc] = input_index_;
-  }
-
   Isolate* const isolate_;
 
   const RegExp::CallOrigin call_origin_;
@@ -523,11 +552,10 @@ class NfaInterpreter {
   Vector<const Character> input_;
   int input_index_;
 
-  // pc_last_input_index_[k] records the value of input_index_ the last
-  // time a thread t such that t.pc == k was activated, i.e. put on
-  // active_threads_.  Thus pc_last_input_index.size() == bytecode.size().  See
-  // also `RunActiveThread`.
-  Vector<int> pc_last_input_index_;
+  // Only use larger map structure if there are backreferences.
+  typename std::conditional<HasBackreferences,
+                            PcMemoizationWithRangesImpl<Character>,
+                            PcMemoizationImpl<Character>>::type pc_memoizer_;
 
   // Active threads can potentially (but not necessarily) continue without
   // input.  Sorted from low to high priority.
@@ -549,6 +577,108 @@ class NfaInterpreter {
   base::Optional<Vector<int>> best_match_registers_;
 
   Zone* zone_;
+
+  template <class C>
+  friend class PcMemoizationImpl;
+
+  template <class C>
+  friend class PcMemoizationWithRangesImpl;
+};
+
+// It is redundant to have two threads t, t0 execute at the same PC value,
+// because one of t, t0 matches iff the other does.  We can thus discard
+// the one with lower priority.  We check whether a thread executed at some
+// PC value by recording for every possible value of PC what the value of
+// input_index_ was the last time a thread executed at PC. If a thread
+// tries to continue execution at a PC value that we have seen before at
+// the current input index, we abort it. (We execute threads with higher
+// priority first, so the second thread is guaranteed to have lower
+// priority.)
+//
+// Check whether we've seen an active thread with a given pc value since the
+// last increment of `input_index_`.
+template <class Character>
+class PcMemoizationImpl {
+  using I = NfaInterpreter<Character, false>;
+
+ public:
+  PcMemoizationImpl(Zone* zone, int length)
+      : last_input_index_(zone->NewArray<int>(length), length) {
+    Reset();
+  }
+
+  bool IsPcProcessed(const I& i, InterpreterThread t) {
+    DCHECK_LE(last_input_index_[t.pc], i.input_index_);
+    return last_input_index_[t.pc] == i.input_index_;
+  }
+
+  void MarkPcProcessed(const I& i, InterpreterThread t) {
+    DCHECK_LE(last_input_index_[t.pc], i.input_index_);
+    last_input_index_[t.pc] = i.input_index_;
+  }
+
+  void Reset() {
+    std::fill(last_input_index_.begin(), last_input_index_.end(), -1);
+  }
+
+ private:
+  Vector<int> last_input_index_;
+};
+
+template <class Character>
+class PcMemoizationWithRangesImpl {
+  using I = NfaInterpreter<Character, true>;
+
+ public:
+  PcMemoizationWithRangesImpl(Zone* zone, int length)
+      : memoization_(zone, length) {
+    Reset();
+  }
+
+  bool IsPcProcessed(const I& i, InterpreterThread t) {
+    int start_index = kUndefinedRegisterValue;
+    int end_index = kUndefinedRegisterValue;
+    RegExpInstruction inst = i.bytecode_[t.pc];
+    if (V8_UNLIKELY(inst.opcode == RegExpInstruction::MATCH_BACKREFERENCE)) {
+      Vector<int> registers = i.GetRegisterArray(t);
+      start_index = registers[inst.payload.register_index];
+      end_index = registers[inst.payload.register_index + 1];
+    }
+    auto key = std::make_tuple(t.pc, start_index, end_index);
+    auto it = memoization_.find(key);
+    if (it == memoization_.end()) {
+      return false;
+    } else {
+      return it->second == i.input_index_;
+    }
+  }
+
+  void MarkPcProcessed(const I& i, InterpreterThread t) {
+    int start_index = kUndefinedRegisterValue;
+    int end_index = kUndefinedRegisterValue;
+    RegExpInstruction inst = i.bytecode_[t.pc];
+    if (V8_UNLIKELY(inst.opcode == RegExpInstruction::MATCH_BACKREFERENCE)) {
+      Vector<int> registers = i.GetRegisterArray(t);
+      start_index = registers[inst.payload.register_index];
+      end_index = registers[inst.payload.register_index + 1];
+    }
+    memoization_[std::make_tuple(t.pc, start_index, end_index)] =
+        i.input_index_;
+  }
+
+  void Reset() { memoization_.clear(); }
+
+ private:
+  using Key = std::tuple<int, int, int>;
+
+  struct TupleHash : public std::unary_function<Key, std::size_t> {
+    std::size_t operator()(const Key& k) const {
+      return std::get<0>(k) ^ std::get<1>(k) ^ std::get<2>(k);
+    }
+  };
+
+  // map from <pc, start, end> -> index
+  ZoneUnorderedMap<Key, int, TupleHash> memoization_;
 };
 
 }  // namespace
@@ -561,15 +691,15 @@ int ExperimentalRegExpInterpreter::FindMatches(
   DisallowHeapAllocation no_gc;
 
   if (input.GetFlatContent(no_gc).IsOneByte()) {
-    NfaInterpreter<uint8_t> interpreter(isolate, call_origin, bytecode,
-                                        register_count_per_match, input,
-                                        start_index, zone);
+    NfaInterpreter<uint8_t, true> interpreter(isolate, call_origin, bytecode,
+                                              register_count_per_match, input,
+                                              start_index, zone);
     return interpreter.FindMatches(output_registers, output_register_count);
   } else {
     DCHECK(input.GetFlatContent(no_gc).IsTwoByte());
-    NfaInterpreter<uc16> interpreter(isolate, call_origin, bytecode,
-                                     register_count_per_match, input,
-                                     start_index, zone);
+    NfaInterpreter<uc16, true> interpreter(isolate, call_origin, bytecode,
+                                           register_count_per_match, input,
+                                           start_index, zone);
     return interpreter.FindMatches(output_registers, output_register_count);
   }
 }
