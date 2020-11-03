@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e933536_6ac8cdeb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-03T13:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ee8ac9_8ae3d789",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3576066f_0093e793",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-02T12:43:56Z",
       "side": 1,
       "message": "Could we use `slt` and `movn` to eliminate this Branch? Because branch instructions are slower.",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd561ef3_1f1c9cc6",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-03T13:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3576066f_0093e793",
       "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e118cf5_89296d31",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4746,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-03T13:12:17Z",
+      "side": 1,
+      "message": "Yeah, the second parameter of MemOperand should be int32_t in mips64;",
+      "parentUuid": "64c60ad0_b1cdd4ff",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e124ebd4_7dd18dc2",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-11-02T12:43:56Z",
       "side": 1,
       "message": "Why don\u0027t use `mov` like the instruction above?",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5342c99_585d8644",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4803,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-03T13:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e124ebd4_7dd18dc2",
       "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
