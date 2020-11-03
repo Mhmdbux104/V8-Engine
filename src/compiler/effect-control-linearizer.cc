@@ -1946,6 +1946,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       Node* check = __ TaggedEqual(actual_value_map, map);
 
       if (i == map_count - 1) {
+        __ GotoIf(check, &done);
         BuildCallDynamicMapChecksBuiltin(actual_value, actual_handler,
                                          feedback.index(), &done, frame_state);
       } else {
@@ -6386,9 +6387,9 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
     auto if_match = __ MakeLabel();
     auto if_notmatch = __ MakeLabel();
     auto if_notsmi = __ MakeDeferredLabel();
-      __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
-      __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
-                &if_notmatch);
+    __ GotoIfNot(ObjectIsSmi(candidate_key), &if_notsmi);
+    __ Branch(__ Word32Equal(ChangeSmiToInt32(candidate_key), key), &if_match,
+              &if_notmatch);
 
     __ Bind(&if_notsmi);
     __ GotoIfNot(
