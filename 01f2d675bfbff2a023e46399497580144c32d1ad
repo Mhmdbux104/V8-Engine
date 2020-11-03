@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1d30bd_41f276f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:28:10Z",
+      "side": 1,
+      "message": "Approach looks good, a couple of suggestions.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d9f326_ca6b62d7",
@@ -77,6 +94,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7437a05b_e738d370",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:28:10Z",
+      "side": 1,
+      "message": "Can we do a DCHECK that the code in the cache is at a lower tier than what we are requesting if it exists but isn\u0027t the same kind? This should be the case if we\u0027ve done things right, shouldn\u0027t it?",
+      "range": {
+        "startLine": 845,
+        "startChar": 25,
+        "endLine": 845,
+        "endChar": 49
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9828b9ae_8898ef50",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 6
@@ -94,6 +134,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3211b829_8ffdc980",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:28:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the function always have the optimized code if the feedback vector does? Should we self-heal it here if not?",
+      "range": {
+        "startLine": 1041,
+        "startChar": 18,
+        "endLine": 1041,
+        "endChar": 42
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32f21f88_527b936f",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
@@ -105,6 +168,23 @@
       "writtenOn": "2020-11-03T13:19:11Z",
       "side": 1,
       "message": "Perhaps comment this divergence from Ignition\u0027s UpdateInterruptBudget, given the comment above in L4104.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0cb76ac_2be6b393",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:28:10Z",
+      "side": 1,
+      "message": "What about just changing BytecodeBudgetInterruptFromCode to increase the tick counts by 1 and BytecodeBudgetInterruptFromBytecode to increase them by FLAG_budget_scale_factor_for_top_tier (i.e., multiplying rather than dividing), and increase the counts required in runtime-profiler by the same amount?\n\nOne other thing I noticed when looking at this: BytecodeBudgetInterruptFromCode seems to always call \"feedback_cell-\u003eset_interrupt_budget(FLAG_interrupt_budget);\". Should it be doing this, doesn\u0027t this reset the interrupt count and mean we hardly ever tier up to the top tier? Maybe this is why we aren\u0027t doing well in Octane in your measurements?",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +219,23 @@
       "writtenOn": "2020-11-03T13:19:11Z",
       "side": 1,
       "message": "nit: consistent naming with \u0027interrupt_budget\u0027, and please document the effect. Is it effectively a multiplier for interrupt_budget? I.e. a factor 10 means midtier tierup takes 10x as long as ignition tier-up?\n\nWe\u0027ll need different multipliers for nci/tp. NCI should continue to behave like ignition, for now. I\u0027m curious how 10x was chosen for TP, that seems rather long. \n\nIMO the percentage of TF use should stay more or less constant. In other words, TP should take a portion of the time previously spent in ignition, but leave TF time untouched. I think that matches your intent?",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c36d9e8_dfee0e83",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:28:10Z",
+      "side": 1,
+      "message": "I think we should rename this as FLAG_turboprop_as_top_tier (and rename FLAG_turboprop_as_midtier as just FLAG_turboprop) once we have figured out the regressions with the tiering logic. Could you add a TODO here to clean this up when we\u0027ve done so.",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
