@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "304f8c73_aad3be21",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T10:09:39Z",
+      "side": 1,
+      "message": "\u003e IMHO you simply shouldn\u0027t run patterns with backreferences on untrusted input. Maybe in the long run you could have a \"hardened\" version of V8 that simply doesn\u0027t allow these that you can use for server apps or something.\n\nThe experimental \u0027l\u0027 flag is intended to help in such cases - assuming that flags are not taken from untrusted input.",
+      "parentUuid": "4281d258_d285913a",
+      "revId": "1f8e0924c7f9cbafb4fafa4da99e339a17052c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7dc73ca_ca60d699",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 6
