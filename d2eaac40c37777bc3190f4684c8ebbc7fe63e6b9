@@ -16,6 +16,23 @@
       "message": "Folks, please take a second look.\n\nSince the CL mutated quite a bit, I created two new comments with the drive-by changes to explicit that they are drive-by.",
       "revId": "d2eaac40c37777bc3190f4684c8ebbc7fe63e6b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f80582_fab29bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T12:04:35Z",
+      "side": 1,
+      "message": "Still lgtm. Thanks!",
+      "revId": "d2eaac40c37777bc3190f4684c8ebbc7fe63e6b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
