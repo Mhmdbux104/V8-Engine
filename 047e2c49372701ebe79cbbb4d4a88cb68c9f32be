@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6ab36f1_de1dc2ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db491607_954e44b8",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d83e55ae_d8c41fd0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49743a6_a20bb933",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done, but I couldn\u0027t remove the existing AllocationType parameters on the Small* allocation functions: They are called with AllocationType arguments from ordered-hash-table.cc.\n\nIn general, the allocation of small vs non-small ordered tables is a bit messy: For the small versions, more allocation logic (like raising the provided capacity to the minimum supported value) is done in Factory::AllocateSmallOrderedHashTable, whereas for the non-small versions that is done in OrderedHashTable::Allocate.",
+      "parentUuid": "8413bb27_41e8edae",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efa1e342_3db5fd80",
@@ -105,6 +147,24 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "Please add \n  V8_DICT_MODE_PROTOTYPES_BOOL \u0026\u0026 \nto the condition in order to avoid any overheads when new dictionaries are not uses and move the if before the IsNameDictionary() case.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fdc571_5671c0c7",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efa1e342_3db5fd80",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d5e073_56f8d915",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600c561e_8b386de5",
+      "range": {
+        "startLine": 3764,
+        "startChar": 7,
+        "endLine": 3764,
+        "endChar": 11
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e7a9f5_2dde77e8",
@@ -149,6 +233,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b6668d_acdf23f9",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e7a9f5_2dde77e8",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "099d8c58_63b153d5",
@@ -162,6 +264,24 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "Please add dot in the end ))",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75ab221_0ddf4342",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099d8c58_63b153d5",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f3964c_02af86eb",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Good point, but it seemed cleaner to get rid of the boolean (or enum) template parameter altogether. Instead, we use Dictionary::kIsOrderedDictionaryType in place of write_values. As this is a constant, there is no performance impact. I also added a comment when using Dictionary::kIsOrderedDictionaryType, explaining why we use it and why we store indices vs values depending on it (which seems confusing when looking at the function for the first time).",
+      "parentUuid": "36a495a6_69045434",
+      "range": {
+        "startLine": 820,
+        "startChar": 31,
+        "endLine": 820,
+        "endChar": 48
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e02755e_238b0953",
@@ -206,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e10632_1b781da5",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done, but it should be !Dictionary::kIsOrderedDictionaryType, as this is the version for non-ordered dicts.",
+      "parentUuid": "1e02755e_238b0953",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fdce4ce_87c6c71d",
@@ -219,6 +381,24 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "Please add a \n  // TODO(emrich): consider storing keys instead of indices into the array in case of ordered dictionary type.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9028c1ab_18046463",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fdce4ce_87c6c71d",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +426,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98d8ed7_5a6ccd64",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df18583_6a3ce402",
+      "range": {
+        "startLine": 518,
+        "startChar": 22,
+        "endLine": 518,
+        "endChar": 39
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da88c55_64f5d813",
@@ -259,6 +463,24 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "Please move this block before the if (V8_DICT_MODE_PROTOTYPES_BOOL). I think it would be logically better to invalidate the prototype chains before we start modifying it. Although, both orders should work.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2da290_cf483457",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da88c55_64f5d813",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +521,24 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "(not deleted one).",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d616e116_10cf82ee",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T09:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45360f36_3fc2b337",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
