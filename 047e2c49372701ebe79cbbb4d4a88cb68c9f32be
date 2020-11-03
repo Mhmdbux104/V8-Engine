@@ -134,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d2e241_8017e563",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-03T10:03:39Z",
+      "side": 1,
+      "message": "Yeah, it seems the cleanup is required here indeed, but let\u0027s do it later.",
+      "parentUuid": "b49743a6_a20bb933",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efa1e342_3db5fd80",
@@ -333,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfd5758_fd866b3c",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-03T10:03:39Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "e8f3964c_02af86eb",
+      "range": {
+        "startLine": 820,
+        "startChar": 31,
+        "endLine": 820,
+        "endChar": 48
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e02755e_238b0953",
@@ -364,6 +412,24 @@
       "side": 1,
       "message": "Done, but it should be !Dictionary::kIsOrderedDictionaryType, as this is the version for non-ordered dicts.",
       "parentUuid": "1e02755e_238b0953",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd701ed_40190688",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-03T10:03:39Z",
+      "side": 1,
+      "message": "Ah, yes. Thanks ))",
+      "parentUuid": "f9e10632_1b781da5",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
