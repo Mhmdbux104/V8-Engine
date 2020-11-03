@@ -116,6 +116,8 @@ class V8_EXPORT_PRIVATE CompilationState {
 
   ~CompilationState();
 
+  void InitializeBackgroundCompilation();
+
   void CancelCompilation();
 
   void SetError();
