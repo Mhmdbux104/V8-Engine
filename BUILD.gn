@@ -3644,6 +3644,17 @@ v8_source_set("v8_base_without_compiler") {
     if (v8_control_flow_integrity) {
       sources += [ "src/execution/arm64/pointer-authentication-arm64.h" ]
     }
+
+    # Trap handler is supported via the simulator on x64 hosts.
+    # TODO(thibaudm): Add native arm64 support.
+    if (target_cpu == "x64" && (is_linux || is_chromeos || is_mac || is_ios ||
+                                target_os == "freebsd")) {
+      sources += [
+        "src/trap-handler/handler-inside-posix.cc",
+        "src/trap-handler/handler-inside-posix.h",
+        "src/trap-handler/handler-outside-posix.cc",
+      ]
+    }
     if (is_win) {
       sources += [
         "src/diagnostics/unwinding-info-win64.cc",
@@ -4607,6 +4618,16 @@ if (current_toolchain == v8_snapshot_toolchain) {
 
     if (v8_control_flow_integrity) {
       sources += [ "src/deoptimizer/deoptimizer-cfi-empty.cc" ]
+    }
+
+    if (current_cpu == "x64" && target_cpu == "arm64" &&
+        (is_linux || is_chromeos || is_mac || is_ios ||
+         target_os == "freebsd")) {
+      sources += [
+        "src/trap-handler/handler-inside-posix.cc",
+        "src/trap-handler/handler-inside-posix.h",
+        "src/trap-handler/handler-outside-posix.cc",
+      ]
     }
 
     configs = [ ":internal_config" ]

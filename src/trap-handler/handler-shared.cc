@@ -28,6 +28,12 @@ namespace trap_handler {
 // 1 byte in size; see https://sourceware.org/bugzilla/show_bug.cgi?id=14898.
 THREAD_LOCAL int g_thread_in_wasm_code;
 
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64
+THREAD_LOCAL uintptr_t* g_simulator_pc_address;
+THREAD_LOCAL uintptr_t* g_simulator_pc_modified_address;
+THREAD_LOCAL void* g_simulator_continuation;
+#endif
+
 static_assert(sizeof(g_thread_in_wasm_code) > 1,
               "sizeof(thread_local_var) must be > 1, see "
               "https://sourceware.org/bugzilla/show_bug.cgi?id=14898");

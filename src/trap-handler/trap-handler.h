@@ -27,6 +27,8 @@ namespace trap_handler {
 #define V8_TRAP_HANDLER_SUPPORTED true
 #elif V8_TARGET_ARCH_X64 && V8_OS_FREEBSD
 #define V8_TRAP_HANDLER_SUPPORTED true
+#elif V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64
+#define V8_TRAP_HANDLER_SUPPORTED true
 #else
 #define V8_TRAP_HANDLER_SUPPORTED false
 #endif
@@ -96,6 +98,12 @@ inline bool IsTrapHandlerEnabled() {
 }
 
 extern THREAD_LOCAL int g_thread_in_wasm_code;
+
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64
+extern THREAD_LOCAL uintptr_t* g_simulator_pc_address;
+extern THREAD_LOCAL uintptr_t* g_simulator_pc_modified_address;
+extern THREAD_LOCAL void* g_simulator_continuation;
+#endif
 
 // Return the address of the thread-local {g_thread_in_wasm_code} variable. This
 // pointer can be accessed and modified as long as the thread calling this

@@ -11,6 +11,7 @@
 #if defined(USE_SIMULATOR)
 
 #include <stdarg.h>
+
 #include <vector>
 
 #include "src/base/compiler-specific.h"
@@ -19,6 +20,7 @@
 #include "src/codegen/assembler.h"
 #include "src/diagnostics/arm64/disasm-arm64.h"
 #include "src/execution/simulator-base.h"
+#include "src/trap-handler/trap-handler.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
 
@@ -1502,7 +1504,12 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
     STATIC_ASSERT((sizeof(value) == 1) || (sizeof(value) == 2) ||
                   (sizeof(value) == 4) || (sizeof(value) == 8) ||
                   (sizeof(value) == 16));
+    // If the memcpy traps, allow the trap handler to resume execution by
+    // providing the address of the next instruction. Currently used to
+    // handle WebAssembly OOBs.
+    trap_handler::g_simulator_continuation = &&next_instruction;
     memcpy(&value, reinterpret_cast<const void*>(address), sizeof(value));
+  next_instruction:
     return value;
   }
 
@@ -1512,7 +1519,13 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
     STATIC_ASSERT((sizeof(value) == 1) || (sizeof(value) == 2) ||
                   (sizeof(value) == 4) || (sizeof(value) == 8) ||
                   (sizeof(value) == 16));
+    // If the memcpy traps, allow the trap handler to resume execution by
+    // providing the address of the next instruction. Currently used to
+    // handle WebAssembly OOBs.
+    trap_handler::g_simulator_continuation = &&next_instruction;
     memcpy(reinterpret_cast<void*>(address), &value, sizeof(value));
+  next_instruction:
+    return;
   }
 
   template <typename T>

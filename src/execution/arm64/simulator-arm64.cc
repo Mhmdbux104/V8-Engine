@@ -344,6 +344,10 @@ void Simulator::Init(FILE* stream) {
   // instruction, so we create a dedicated decoder.
   disassembler_decoder_ = new Decoder<DispatchingDecoderVisitor>();
   disassembler_decoder_->AppendVisitor(print_disasm_);
+
+  trap_handler::g_simulator_pc_address = reinterpret_cast<uintptr_t*>(&pc_);
+  trap_handler::g_simulator_pc_modified_address =
+      reinterpret_cast<uintptr_t*>(&pc_modified_);
 }
 
 void Simulator::ResetState() {
@@ -377,6 +381,8 @@ Simulator::~Simulator() {
   delete print_disasm_;
   DeleteArray(last_debugger_input_);
   delete decoder_;
+  trap_handler::g_simulator_pc_address = nullptr;
+  trap_handler::g_simulator_pc_modified_address = nullptr;
 }
 
 void Simulator::Run() {

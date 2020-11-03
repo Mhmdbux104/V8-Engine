@@ -117,11 +117,22 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 #else
 #error Unsupported platform
 #endif
+
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64
+    uintptr_t fault_addr = *g_simulator_pc_address;
+#else
     uintptr_t fault_addr = *context_rip;
+#endif
     uintptr_t landing_pad = 0;
     if (TryFindLandingPad(fault_addr, &landing_pad)) {
       // Tell the caller to return to the landing pad.
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_X64
+      *g_simulator_pc_address = landing_pad;
+      *g_simulator_pc_modified_address = true;
+      *context_rip = reinterpret_cast<int64_t>(g_simulator_continuation);
+#else
       *context_rip = landing_pad;
+#endif
       // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
       g_thread_in_wasm_code = true;
       return true;
