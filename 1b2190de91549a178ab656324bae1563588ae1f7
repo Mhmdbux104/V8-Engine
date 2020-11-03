@@ -16,6 +16,41 @@
       "message": "I don\u0027t really like this solution. It seems wrong that we have to allocate a second isolate with all the necessary initialization, just because we cannot get the shutdown sequence right. However, I see the problem you describe, and I don\u0027t really see an obvious other solution. I guess in the end this is just a test, and we should not waste too much energy on it.",
       "revId": "1b2190de91549a178ab656324bae1563588ae1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd04f460_de2380c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-03T14:27:39Z",
+      "side": 1,
+      "message": "I see what you mean. I\u0027m following what was done for other tests, but ideally there\u0027d be a way to provide a different TestPlatform to CcTest that\u0027s instantiated before the (default) isolate.\nNote that since UNINITIALIZED_TEST is used, a default isolate is not created, so the only isolate is the one we manually create in the test.",
+      "parentUuid": "d0f0b706_92e8953f",
+      "revId": "1b2190de91549a178ab656324bae1563588ae1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d48fab_13883827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-03T14:27:39Z",
+      "side": 1,
+      "message": "Thanks, committing!",
+      "revId": "1b2190de91549a178ab656324bae1563588ae1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
