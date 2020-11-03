@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3fd4402_28e98eaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20506abe_408895d3",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b534aad_544841c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ddb909_c83cf617",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "Yup, absolutely!",
+      "parentUuid": "d0409c0d_078ae6ec",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 34
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca950331_43fa6a88",
@@ -111,6 +159,30 @@
       "writtenOn": "2020-11-02T17:07:36Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 251,
+        "startChar": 70,
+        "endLine": 251,
+        "endChar": 88
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5425cb69_873365f3",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca950331_43fa6a88",
       "range": {
         "startLine": 251,
         "startChar": 70,
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1342617_625e657e",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b6ce3e_1564650a",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 8
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1117871b_6f45e328",
@@ -157,6 +253,30 @@
       "writtenOn": "2020-11-02T17:07:36Z",
       "side": 1,
       "message": "what\u0027s this?",
+      "range": {
+        "startLine": 481,
+        "startChar": 8,
+        "endLine": 481,
+        "endChar": 12
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce72b08_6d058002",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "argh, debug code (and apparently this code is not with normal ./tools/linux-tick-processor usage)",
+      "parentUuid": "1117871b_6f45e328",
       "range": {
         "startLine": 481,
         "startChar": 8,
@@ -190,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40579950_7e0203ac",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f67e05_3162a5db",
+      "range": {
+        "startLine": 519,
+        "startChar": 9,
+        "endLine": 519,
+        "endChar": 10
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "404b7f20_724ac240",
@@ -203,6 +347,30 @@
       "writtenOn": "2020-11-02T17:07:36Z",
       "side": 1,
       "message": "any particular reason this isn\u0027t a class yet?",
+      "range": {
+        "startLine": 861,
+        "startChar": 7,
+        "endLine": 861,
+        "endChar": 15
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9e32aa_2b0a636d",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-03T09:17:04Z",
+      "side": 1,
+      "message": "I\u0027ve got a second CL, since I wanted to make sure we don\u0027t duplicate that much code between Profile and JsonProfile.\nIt requires some refactoring since some hooks are missing to do it (which was the reason it was duplicated in the first place).",
+      "parentUuid": "404b7f20_724ac240",
       "range": {
         "startLine": 861,
         "startChar": 7,
