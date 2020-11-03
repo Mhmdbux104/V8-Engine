@@ -56,6 +56,30 @@
       },
       "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb109fb7_46e7939d",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-11-03T12:33:48Z",
+      "side": 1,
+      "message": "Agreed. We\u0027re approaching 3 such cases. The helper will be something like ...IfNeeded based on the mode() in this case. Pretty soon we\u0027ll do it! 😊",
+      "parentUuid": "aea5d931_0bb69df0",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
