@@ -108,7 +108,9 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     SigUnmaskStack unmask(sigs);
 
     ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
-#if V8_OS_LINUX
+#if V8_OS_ANDROID && V8_TARGET_ARCH_ARM64
+    auto* context_rip = &uc->uc_mcontext.pc;
+#elif V8_OS_LINUX
     auto* context_rip = &uc->uc_mcontext.gregs[REG_RIP];
 #elif V8_OS_MACOSX
     auto* context_rip = &uc->uc_mcontext->__ss.__rip;
