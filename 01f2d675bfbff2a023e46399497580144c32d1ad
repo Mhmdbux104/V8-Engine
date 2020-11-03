@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "170177b5_2dd76e33",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T13:29:52Z",
+      "side": 1,
+      "message": "\u003e We\u0027ll need different multipliers for nci/tp. NCI should continue to behave like ignition, for now. I\u0027m curious how 10x was chosen for TP, that seems rather long. \n\nOn Turboprop we scale the budget down by 10x to tier up to mid-tier sooner, so this just cancels this out and has TurboFan tierup at roughly the same point.",
+      "parentUuid": "f8fcebfe_76a348a0",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c36d9e8_dfee0e83",
         "filename": "src/objects/code-kind.h",
         "patchSetId": 6
