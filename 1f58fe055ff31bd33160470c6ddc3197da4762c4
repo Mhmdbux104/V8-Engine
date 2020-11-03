@@ -139,6 +139,24 @@
       "parentUuid": "231af7f6_3d33aa5f",
       "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bbb376_4af43b3b",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-03T09:34:04Z",
+      "side": 1,
+      "message": "It seems cleaner to pass off the responsibility to the client because only the client know how the lifetime of |data| relates to the lifetime of CpuProfiler. \n\nThe current implementation of DiscardedSamplesDelegateImpl is not safe in that regard because it passes raw |data| pointer to PostTask. If the task runs after the profiler and |data| are disposed, we would get a UaF.\n\nI was imagining that the client would implement DiscardedSamplesDelegateImpl along these lines:\n\nclass DiscardedSamplesDelegateImpl : public std::enable_shared_from_this\u003cDiscardedSamplesDelegateImpl\u003e, public DiscardedSamplesDelegate {\n public:\n  void Notify() override {\n     PostTask(std::make_unique\u003cTask\u003e(shared_from_this());\n  }\n\n  void Dispose() {\n    disposed_ \u003d true;\n    data_ \u003d nullptr;\n    cpu_profiler_ \u003d nullptr;\n  }\n\n  bool WasDisposed() { return disposed_; }\n\n  void MaxSamplesReached() {\n     // Use |cpu_profiler_| and |data_| on the main thread.\n  }\n\n private:\n  class Task final : public v8::Task {\n  Task(shared_ptr\u003cDiscardedSamplesDelegateImpl\u003e delegate)\n      : delegate_(std::move(delegate)) {}\n\n  void Run() override { \n    if (!delegate_-\u003eWasDisposed()) delegate_-\u003eMaxSamplesReached();\n  }\n\n private:\n  shared_ptr\u003cDiscardedSamplesDelegateImpl\u003e delegate_;\n};\n\n  // isolate, platform, ...\n  ClientSpefificData* data_;\n  CpuProfiler* cpu_profiler_;\n  bool invoked_;\n  bool disposed_;\n};\n\nThe client code also keeps a shared_ptr\u003c\u003e to the delegate and invokes delegate-\u003eDispose() when it disposes the CpuProfiler and/or ClientSpefificData.\n\nWould that work?\n\nIf not, we can fix the current implementation by adding a similar disposed handling.",
+      "parentUuid": "ece2610a_14cb9950",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
