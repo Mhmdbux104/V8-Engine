@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca3c6db6_e04b720c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-11-03T10:27:49Z",
+      "side": 1,
+      "message": "Yeah, I suppose you can already implement this kind of hardening by modifying the RegExp constructor globally so that it always creates \u0027l\u0027 RegExps.",
+      "parentUuid": "304f8c73_aad3be21",
+      "revId": "1f8e0924c7f9cbafb4fafa4da99e339a17052c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7dc73ca_ca60d699",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 6
