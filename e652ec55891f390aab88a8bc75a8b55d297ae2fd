@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba87b98_10ef19a8",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T13:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717b3052_229e89ba",
+      "revId": "e652ec55891f390aab88a8bc75a8b55d297ae2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9045ff0a_07e68c94",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1855167e_bc9045cf",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T13:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9045ff0a_07e68c94",
+      "revId": "e652ec55891f390aab88a8bc75a8b55d297ae2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8edef0ca_f528931b",
@@ -82,6 +118,30 @@
       "writtenOn": "2020-11-03T12:31:14Z",
       "side": 1,
       "message": "The caller of this constructor actually passes the value as |at_least_space_for|, but not the capacity. By treating this argument as capacity we might end up allocating smaller dictionary than necessary which will cause unnecessary reallocation.\n\nAnd while you are here, please rename capacity argument of Factory::NewSlowJSObjectFromMap() to at_least_space_for.",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "e652ec55891f390aab88a8bc75a8b55d297ae2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8350dd_f6a98ab4",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T13:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edef0ca_f528931b",
       "range": {
         "startLine": 170,
         "startChar": 10,
