@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41a4431_206de3a2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10551,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Let\u0027s delete the LoadFiller function and do here something like:\n\nroot_value \u003d IntPtrConstant(read_only_roots.one_pointer_filler_map_word().ptr())",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3561b4c5_2297804e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10554,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Let\u0027s remove these DCHECKs, you already added some to LoadRoot.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0cab10_1390e4dc",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Please remove these comments.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da04fc0_0fd25096",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Please remove this DCHECK. Every Object cast already does a SLOW_DCHECK.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5358de6_5d6a05b6",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Why do you need this unchecked version?",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4de028_434d7934",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "MapWord(map)\nThen you can hopefully make the other constructor private again.",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1ad8fc_00b829a5",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Pleae add an explaining comment.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb3d7af_a6d028b5",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Using Object here is scary. An Object is assumed to be either a HeapObject or a Smi. I think you need to find a better way.\n\nThis might also be an issue for TaggedImpl, not sure about that one.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

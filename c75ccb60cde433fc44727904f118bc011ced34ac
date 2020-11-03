@@ -294,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc001ac0_89a5dfc4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "Okay, please remove it then.",
+      "parentUuid": "798052c2_c0cce3ff",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0650180_31ebb9ad",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 15
@@ -662,6 +680,24 @@
       "side": 1,
       "message": "Thats exactly what the above `shlq(r, Immediate(8)); shrq(r, Immediate(8));` is doing.\n\nI use `r \u003c\u003c 8 \u003e\u003e 8` instead of `x \u0026 ~kMapWordMetadataMask` is because `kMapWordMetadataMask` is a 64bit integer. Doing AND operation with int64 requires one extra temp register. But seems for most callers of `UnpackMapWord`, it is hard to provide one extra temp register, without spilling one to the stack.",
       "parentUuid": "a86b70ca_238d8d42",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0753f1c7_5608a116",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T16:37:56Z",
+      "side": 1,
+      "message": "I don\u0027t see how the two shifts are equivalent to (\u0026 ~kMapWordMetadataMask).",
+      "parentUuid": "78d67de2_46193de9",
       "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
