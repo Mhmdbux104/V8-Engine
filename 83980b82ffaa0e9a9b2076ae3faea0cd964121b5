@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this check redundant now? If \"CheckHasMemory()\" return false, then \"has_shared_memory\" should also be false. Can\u0027t we completely remove \"CheckHasMemoryForAtomics\", and replace it by just \"CheckHasMemory\"?",
       "revId": "83980b82ffaa0e9a9b2076ae3faea0cd964121b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95945edf_606d512d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-03T06:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624787a7_6b2158e6",
+      "revId": "83980b82ffaa0e9a9b2076ae3faea0cd964121b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
