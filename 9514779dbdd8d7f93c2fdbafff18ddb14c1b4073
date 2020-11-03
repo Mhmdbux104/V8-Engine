@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8390f1_6c7b541e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-03T12:09:00Z",
+      "side": 1,
+      "message": "I just started with it because it is simple to implement though this makes it a bit less granular to change tiering up heuristics. I might change this by not scaling budget here and using different thresholds for profiler ticks in runtime-profiler in future. I still have very large regressions on Octane before I come to this.",
+      "revId": "9514779dbdd8d7f93c2fdbafff18ddb14c1b4073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6850b005_ce8adf45",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-03T12:09:00Z",
+      "side": 1,
+      "message": "This means that we would use TurboFan for --always-opt and for OSR compilations with --turboprop-as-midtier. I think --always-opt is fine but for OSR I am a bit unsure if we should use TF or TP. It\u0027s compile time vs JS exec time tradeoff. I just thought using TF for OSR might be good but don\u0027t have real data.",
+      "revId": "9514779dbdd8d7f93c2fdbafff18ddb14c1b4073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

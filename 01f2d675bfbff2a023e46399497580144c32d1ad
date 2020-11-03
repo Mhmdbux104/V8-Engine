@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f2abfa_8c0f9ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-03T12:09:00Z",
+      "side": 1,
+      "message": "PTAL.\n\nI ran few benchmarks on this. The results are a bit mixed. There are some nice improvements and also some large regressions (especially on Octane). I am looking at Octane/RayTrace currently and haven\u0027t looked at others in any detail.\n\nSunspider, Speedometer2, Speedometer are doing good mostly. On real world, JS:duration has nice improvements (5.9%) but optimize:duration has large regressions (250%). All of these results when compared to the current default (i.e. only TF). Not sure how much I trust pinpoint though :) \n\nSpeedometer: https://pinpoint-dot-chromeperf.appspot.com/job/14df3c59520000 \nSpeedometer2: https://pinpoint-dot-chromeperf.appspot.com/job/1284583e520000\nv8.browsing: https://pinpoint-dot-chromeperf.appspot.com/job/12a04eae520000\nOther benchmarks (ran locally): https://docs.google.com/spreadsheets/d/1EfWYo8QmRKvZxo8fdwxxVEBJTHAMkiJtVcLSYnHs8W8/edit#gid\u003d0",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
