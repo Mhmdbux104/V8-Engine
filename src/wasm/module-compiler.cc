@@ -2015,26 +2015,6 @@ class AsyncCompileJob::CompilationStateCallback {
 #endif
 };
 
-// A closure to run a compilation step (either as foreground or background
-// task) and schedule the next step(s), if any.
-class AsyncCompileJob::CompileStep {
- public:
-  virtual ~CompileStep() = default;
-
-  void Run(AsyncCompileJob* job, bool on_foreground) {
-    if (on_foreground) {
-      HandleScope scope(job->isolate_);
-      SaveAndSwitchContext saved_context(job->isolate_, *job->native_context_);
-      RunInForeground(job);
-    } else {
-      RunInBackground(job);
-    }
-  }
-
-  virtual void RunInForeground(AsyncCompileJob*) { UNREACHABLE(); }
-  virtual void RunInBackground(AsyncCompileJob*) { UNREACHABLE(); }
-};
-
 class AsyncCompileJob::CompileTask : public CancelableTask {
  public:
   CompileTask(AsyncCompileJob* job, bool on_foreground)
@@ -2053,12 +2033,22 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
 
   void RunInternal() final {
     if (!job_) return;
-    if (on_foreground_) ResetPendingForegroundTask();
-    job_->step_->Run(job_, on_foreground_);
+    if (on_foreground_) {
+      ResetPendingForegroundTask();
+      HandleScope scope(job_->isolate_);
+      SaveAndSwitchContext saved_context(job_->isolate_,
+                                         *job_->native_context_);
+      RunInForeground(job_);
+    } else {
+      RunInBackground(job_);
+    }
     // After execution, reset {job_} such that we don't try to reset the pending
     // foreground task when the task is deleted.
     job_ = nullptr;
   }
+
+  virtual void RunInForeground(AsyncCompileJob*) { UNREACHABLE(); }
+  virtual void RunInBackground(AsyncCompileJob*) { UNREACHABLE(); }
 
   void Cancel() {
     DCHECK_NOT_NULL(job_);
@@ -2066,31 +2056,15 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
   }
 
  private:
-  // {job_} will be cleared to cancel a pending task.
-  AsyncCompileJob* job_;
-  bool on_foreground_;
-
   void ResetPendingForegroundTask() const {
     DCHECK_EQ(this, job_->pending_foreground_task_);
     job_->pending_foreground_task_ = nullptr;
   }
+
+  // {job_} will be cleared to cancel a pending task.
+  AsyncCompileJob* job_;
+  bool on_foreground_;
 };
-
-void AsyncCompileJob::StartForegroundTask() {
-  DCHECK_NULL(pending_foreground_task_);
-
-  auto new_task = std::make_unique<CompileTask>(this, true);
-  pending_foreground_task_ = new_task.get();
-  foreground_task_runner_->PostTask(std::move(new_task));
-}
-
-void AsyncCompileJob::ExecuteForegroundTaskImmediately() {
-  DCHECK_NULL(pending_foreground_task_);
-
-  auto new_task = std::make_unique<CompileTask>(this, true);
-  pending_foreground_task_ = new_task.get();
-  new_task->Run();
-}
 
 void AsyncCompileJob::CancelPendingForegroundTask() {
   if (!pending_foreground_task_) return;
@@ -2098,52 +2072,48 @@ void AsyncCompileJob::CancelPendingForegroundTask() {
   pending_foreground_task_ = nullptr;
 }
 
-void AsyncCompileJob::StartBackgroundTask() {
-  auto task = std::make_unique<CompileTask>(this, false);
-
-  // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
-  // tasks. This is used to make timing deterministic.
-  if (FLAG_wasm_num_compilation_tasks > 0) {
-    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
-  } else {
-    foreground_task_runner_->PostTask(std::move(task));
-  }
-}
-
 template <typename Step,
           AsyncCompileJob::UseExistingForegroundTask use_existing_fg_task,
           typename... Args>
 void AsyncCompileJob::DoSync(Args&&... args) {
-  NextStep<Step>(std::forward<Args>(args)...);
-  if (use_existing_fg_task && pending_foreground_task_ != nullptr) return;
-  StartForegroundTask();
+  DCHECK_NULL(pending_foreground_task_);
+
+  auto new_task = std::make_unique<Step>(this, std::forward<Args>(args)...);
+  pending_foreground_task_ = new_task.get();
+  foreground_task_runner_->PostTask(std::move(new_task));
 }
 
 template <typename Step, typename... Args>
 void AsyncCompileJob::DoImmediately(Args&&... args) {
-  NextStep<Step>(std::forward<Args>(args)...);
-  ExecuteForegroundTaskImmediately();
+  auto new_task = std::make_unique<Step>(this, std::forward<Args>(args)...);
+  pending_foreground_task_ = new_task.get();
+  new_task->Run();
 }
 
 template <typename Step, typename... Args>
 void AsyncCompileJob::DoAsync(Args&&... args) {
-  NextStep<Step>(std::forward<Args>(args)...);
-  StartBackgroundTask();
-}
+  auto new_task = std::make_unique<Step>(this, std::forward<Args>(args)...);
 
-template <typename Step, typename... Args>
-void AsyncCompileJob::NextStep(Args&&... args) {
-  step_.reset(new Step(std::forward<Args>(args)...));
+  // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
+  // tasks. This is used to make timing deterministic.
+  if (FLAG_wasm_num_compilation_tasks > 0) {
+    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(new_task));
+  } else {
+    foreground_task_runner_->PostTask(std::move(new_task));
+  }
 }
 
 //==========================================================================
 // Step 1: (async) Decode the module.
 //==========================================================================
-class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
+class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileTask {
  public:
-  explicit DecodeModule(Counters* counters,
+  explicit DecodeModule(AsyncCompileJob* job, Counters* counters,
                         std::shared_ptr<metrics::Recorder> metrics_recorder)
-      : counters_(counters), metrics_recorder_(std::move(metrics_recorder)) {}
+      : CompileTask(job, false),
+        counters_(counters),
+        metrics_recorder_(std::move(metrics_recorder)) {}
+  ~DecodeModule() override = default;
 
   void RunInBackground(AsyncCompileJob* job) override {
     ModuleResult result;
@@ -2216,9 +2186,11 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
 //==========================================================================
 // Step 1b: (sync) Fail decoding the module.
 //==========================================================================
-class AsyncCompileJob::DecodeFail : public CompileStep {
+class AsyncCompileJob::DecodeFail : public CompileTask {
  public:
-  explicit DecodeFail(WasmError error) : error_(std::move(error)) {}
+  explicit DecodeFail(AsyncCompileJob* job, WasmError error)
+      : CompileTask(job, true), error_(std::move(error)) {}
+  ~DecodeFail() override = default;
 
  private:
   WasmError error_;
@@ -2233,13 +2205,16 @@ class AsyncCompileJob::DecodeFail : public CompileStep {
 //==========================================================================
 // Step 2 (sync): Create heap-allocated data and start compile.
 //==========================================================================
-class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
+class AsyncCompileJob::PrepareAndStartCompile : public CompileTask {
  public:
-  PrepareAndStartCompile(std::shared_ptr<const WasmModule> module,
+  PrepareAndStartCompile(AsyncCompileJob* job,
+                         std::shared_ptr<const WasmModule> module,
                          bool start_compilation, size_t code_size_estimate)
-      : module_(std::move(module)),
+      : CompileTask(job, true),
+        module_(std::move(module)),
         start_compilation_(start_compilation),
         code_size_estimate_(code_size_estimate) {}
+  ~PrepareAndStartCompile() override = default;
 
  private:
   const std::shared_ptr<const WasmModule> module_;
@@ -2290,8 +2265,11 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 //==========================================================================
 // Step 3a (sync): Compilation failed.
 //==========================================================================
-class AsyncCompileJob::CompileFailed : public CompileStep {
- private:
+class AsyncCompileJob::CompileFailed : public CompileTask {
+ public:
+  explicit CompileFailed(AsyncCompileJob* job) : CompileTask(job, true) {}
+  ~CompileFailed() override = default;
+
   void RunInForeground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(3a) Compilation failed\n");
     DCHECK(job->native_module_->compilation_state()->failed());
@@ -2324,10 +2302,13 @@ class SampleTopTierCodeSizeCallback {
 //==========================================================================
 // Step 3b (sync): Compilation finished.
 //==========================================================================
-class AsyncCompileJob::CompileFinished : public CompileStep {
+class AsyncCompileJob::CompileFinished : public CompileTask {
  public:
-  explicit CompileFinished(std::shared_ptr<NativeModule> cached_native_module)
-      : cached_native_module_(std::move(cached_native_module)) {}
+  explicit CompileFinished(AsyncCompileJob* job,
+                           std::shared_ptr<NativeModule> cached_native_module)
+      : CompileTask(job, true),
+        cached_native_module_(std::move(cached_native_module)) {}
+  ~CompileFinished() override = default;
 
  private:
   void RunInForeground(AsyncCompileJob* job) override {

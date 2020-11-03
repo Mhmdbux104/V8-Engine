@@ -166,11 +166,6 @@ class AsyncCompileJob {
 
   void FinishModule();
 
-  void StartForegroundTask();
-  void ExecuteForegroundTaskImmediately();
-
-  void StartBackgroundTask();
-
   enum UseExistingForegroundTask : bool {
     kUseExistingForegroundTask = true,
     kAssertNoExistingForegroundTask = false
@@ -193,11 +188,6 @@ class AsyncCompileJob {
   template <typename Step, typename... Args>
   void DoAsync(Args&&... args);
 
-  // Switches to the compilation step {Step} but does not start a task to
-  // execute it.
-  template <typename Step, typename... Args>
-  void NextStep(Args&&... args);
-
   Isolate* const isolate_;
   const char* const api_method_name_;
   const WasmFeatures enabled_features_;
@@ -218,7 +208,7 @@ class AsyncCompileJob {
   Handle<WasmModuleObject> module_object_;
   std::shared_ptr<NativeModule> native_module_;
 
-  std::unique_ptr<CompileStep> step_;
+  // std::unique_ptr<CompileStep> step_;
   CancelableTaskManager background_task_manager_;
 
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
