@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3934b058_43830f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-03T00:38:37Z",
+      "side": 1,
+      "message": "Hi marja@,\nThere was some delay because I\u0027ve been busy with TPAC, but I finally have this next Import Assertions change ready.  Per the notes in the design doc I shared, I\u0027ve gone with the option to deduplicate module requests using both specifier and assertions.\n\nThanks!",
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
