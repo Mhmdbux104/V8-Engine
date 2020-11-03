@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nDo we need m_installedMethods at all anymore?",
       "revId": "ca63465cc7622be2682d3078d8863c5a2e0f0c3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6cbca1_95a5db6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-03T08:44:50Z",
+      "side": 1,
+      "message": "Ok, somehow inspector tests are starting to fail with the CL as is. I updated the CL to only remove the DCHECK instead.\n\nAny idea why the calls to \"getOwnPropertyDescriptor\" are required? Does that have any side-effects this code relies on?",
+      "parentUuid": "4ea4cac3_94b94638",
+      "revId": "ca63465cc7622be2682d3078d8863c5a2e0f0c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
