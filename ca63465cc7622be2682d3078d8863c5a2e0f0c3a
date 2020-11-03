@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b576ab2c_10bbba18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-03T08:34:59Z",
+      "side": 1,
+      "message": "PTAL, unfortunately I was not able to come up with a reproduction test case.",
+      "revId": "ca63465cc7622be2682d3078d8863c5a2e0f0c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
