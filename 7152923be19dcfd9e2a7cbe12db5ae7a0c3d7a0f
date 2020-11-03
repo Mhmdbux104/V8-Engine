@@ -16,6 +16,46 @@
       "message": "Thanks again Georg! PTAL",
       "revId": "7152923be19dcfd9e2a7cbe12db5ae7a0c3d7a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323f80ce_c9c60589",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T18:16:40Z",
+      "side": 1,
+      "message": "Do you mean \"If this is the bottom-most frame or the ...\"?",
+      "revId": "7152923be19dcfd9e2a7cbe12db5ae7a0c3d7a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc767c41_72ff7782",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T18:16:40Z",
+      "side": 1,
+      "message": "This is confusing but I don\u0027t have a better idea :(",
+      "range": {
+        "startLine": 1011,
+        "startChar": 6,
+        "endLine": 1011,
+        "endChar": 66
+      },
+      "revId": "7152923be19dcfd9e2a7cbe12db5ae7a0c3d7a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

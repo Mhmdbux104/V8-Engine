@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa857dc1_ffea2360",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-03T18:16:40Z",
+      "side": 1,
+      "message": "Feel free.",
+      "parentUuid": "4b5ac7e2_ce6f2ca0",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa0e991_10eaef8e",
