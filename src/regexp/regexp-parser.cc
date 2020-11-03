@@ -1824,18 +1824,13 @@ bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
     success = parser.Parse(result, no_gc);
   }
   if (success) {
+    // TODO(solanes, jgruber): We perform heap allocations in
+    // CreateCaptureNameMap and we need to allow them since they are disabled
+    // once FlatContent was created.
+    AllowHeapAllocation gc;
     result->capture_name_map = parser.CreateCaptureNameMap();
   }
   return success;
-}
-
-bool RegExpParser::VerifyRegExpSyntax(Isolate* isolate, Zone* zone,
-                                      FlatStringReader* input,
-                                      JSRegExp::Flags flags,
-                                      RegExpCompileData* result,
-                                      const DisallowHeapAllocation& no_gc) {
-  RegExpParser parser(input, flags, isolate, zone);
-  return parser.Parse(result, no_gc);
 }
 
 RegExpBuilder::RegExpBuilder(Zone* zone, JSRegExp::Flags flags)
