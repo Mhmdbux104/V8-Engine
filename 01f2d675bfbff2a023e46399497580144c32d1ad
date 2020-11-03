@@ -16,6 +16,148 @@
       "message": "PTAL.\n\nI ran few benchmarks on this. The results are a bit mixed. There are some nice improvements and also some large regressions (especially on Octane). I am looking at Octane/RayTrace currently and haven\u0027t looked at others in any detail.\n\nSunspider, Speedometer2, Speedometer are doing good mostly. On real world, JS:duration has nice improvements (5.9%) but optimize:duration has large regressions (250%). All of these results when compared to the current default (i.e. only TF). Not sure how much I trust pinpoint though :) \n\nSpeedometer: https://pinpoint-dot-chromeperf.appspot.com/job/14df3c59520000 \nSpeedometer2: https://pinpoint-dot-chromeperf.appspot.com/job/1284583e520000\nv8.browsing: https://pinpoint-dot-chromeperf.appspot.com/job/12a04eae520000\nOther benchmarks (ran locally): https://docs.google.com/spreadsheets/d/1EfWYo8QmRKvZxo8fdwxxVEBJTHAMkiJtVcLSYnHs8W8/edit#gid\u003d0",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7825d6_be5ae2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "Looking good overall, my main comment is about (not) scaling the interrupt budget for nci.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d9f326_ca6b62d7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "I think PrintTracePrefix already prints the code kind.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601511cc_4a445322",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "Can it happen that the requested code_kind is a lower tier than the cached code.kind()? Should we check cached_kind \u003e\u003d requested_kind instead?",
+      "range": {
+        "startLine": 845,
+        "startChar": 21,
+        "endLine": 845,
+        "endChar": 49
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9828b9ae_8898ef50",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "Does this happen? We\u0027ve just entered compiler.cc from IET, which was called  because `function` is interpreted, right?",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f21f88_527b936f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "Perhaps comment this divergence from Ignition\u0027s UpdateInterruptBudget, given the comment above in L4104.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14402218_cdcd5aa1",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "nit: the extra parentheses don\u0027t help here imo.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fcebfe_76a348a0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "nit: consistent naming with \u0027interrupt_budget\u0027, and please document the effect. Is it effectively a multiplier for interrupt_budget? I.e. a factor 10 means midtier tierup takes 10x as long as ignition tier-up?\n\nWe\u0027ll need different multipliers for nci/tp. NCI should continue to behave like ignition, for now. I\u0027m curious how 10x was chosen for TP, that seems rather long. \n\nIMO the percentage of TF use should stay more or less constant. In other words, TP should take a portion of the time previously spent in ignition, but leave TF time untouched. I think that matches your intent?",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bced270b_b423f5a8",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-03T13:19:11Z",
+      "side": 1,
+      "message": "non-blocking comment: There are now a few spots that effectively check `FLAG_turboprop \u0026\u0026 !FLAG_turboprop_as_midtier`, but the way the condition is formulated is slightly different and it\u0027ll be hard to find all related spots in the future. Perhaps define a predicate for it to tie them all together?",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
