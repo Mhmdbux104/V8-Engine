@@ -29,16 +29,39 @@ bool SourceTextModuleDescriptor::AstRawStringComparer::operator()(
   return memcmp(lhs->raw_data(), rhs->raw_data(), lhs->byte_length()) < 0;
 }
 
+bool SourceTextModuleDescriptor::ModuleRequestComparer::operator()(
+    const AstModuleRequest* lhs, const AstModuleRequest* rhs) const {
+  AstRawStringComparer stringComparer;
+  if (stringComparer(lhs->specifier(), rhs->specifier())) return true;
+  if (stringComparer(rhs->specifier(), lhs->specifier())) return false;
+
+  if (lhs->import_assertions()->size() != rhs->import_assertions()->size())
+    return (lhs->import_assertions()->size() <
+            rhs->import_assertions()->size());
+
+  auto lhsIt = lhs->import_assertions()->cbegin();
+  auto rhsIt = rhs->import_assertions()->cbegin();
+  for (; lhsIt != lhs->import_assertions()->cend(); ++lhsIt, ++rhsIt) {
+    if (stringComparer(lhsIt->first, rhsIt->first)) return true;
+    if (stringComparer(rhsIt->first, lhsIt->first)) return false;
+
+    if (stringComparer(lhsIt->second.first, rhsIt->second.first)) return true;
+    if (stringComparer(rhsIt->second.first, lhsIt->second.first)) return false;
+  }
+
+  return false;
+}
+
 void SourceTextModuleDescriptor::AddImport(
     const AstRawString* import_name, const AstRawString* local_name,
     const AstRawString* module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
-  // TODO(v8:10958) Add import_assertions to the Entry.
   Entry* entry = zone->New<Entry>(loc);
   entry->local_name = local_name;
   entry->import_name = import_name;
-  entry->module_request = AddModuleRequest(module_request, specifier_loc);
+  entry->module_request =
+      AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
   AddRegularImport(entry);
 }
 
@@ -46,19 +69,18 @@ void SourceTextModuleDescriptor::AddStarImport(
     const AstRawString* local_name, const AstRawString* module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
-  // TODO(v8:10958) Add import_assertions to the Entry.
   Entry* entry = zone->New<Entry>(loc);
   entry->local_name = local_name;
-  entry->module_request = AddModuleRequest(module_request, specifier_loc);
+  entry->module_request =
+      AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
   AddNamespaceImport(entry, zone);
 }
 
 void SourceTextModuleDescriptor::AddEmptyImport(
     const AstRawString* module_request,
     const ImportAssertions* import_assertions,
-    const Scanner::Location specifier_loc) {
-  // TODO(v8:10958) Add import_assertions to the Entry.
-  AddModuleRequest(module_request, specifier_loc);
+    const Scanner::Location specifier_loc, Zone* zone) {
+  AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
 }
 
 void SourceTextModuleDescriptor::AddExport(const AstRawString* local_name,
@@ -75,13 +97,13 @@ void SourceTextModuleDescriptor::AddExport(
     const AstRawString* module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
-  // TODO(v8:10958) Add import_assertions to the Entry.
   DCHECK_NOT_NULL(import_name);
   DCHECK_NOT_NULL(export_name);
   Entry* entry = zone->New<Entry>(loc);
   entry->export_name = export_name;
   entry->import_name = import_name;
-  entry->module_request = AddModuleRequest(module_request, specifier_loc);
+  entry->module_request =
+      AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
   AddSpecialExport(entry, zone);
 }
 
@@ -89,9 +111,9 @@ void SourceTextModuleDescriptor::AddStarExport(
     const AstRawString* module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
-  // TODO(v8:10958) Add import_assertions to the Entry.
   Entry* entry = zone->New<Entry>(loc);
-  entry->module_request = AddModuleRequest(module_request, specifier_loc);
+  entry->module_request =
+      AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
   AddSpecialExport(entry, zone);
 }
 
@@ -103,6 +125,33 @@ Handle<PrimitiveHeapObject> ToStringOrUndefined(LocalIsolate* isolate,
   return s->string();
 }
 }  // namespace
+
+template <typename LocalIsolate>
+Handle<ModuleRequest> SourceTextModuleDescriptor::AstModuleRequest::Serialize(
+    LocalIsolate* isolate) const {
+  Handle<FixedArray> assertion_keys = isolate->factory()->NewFixedArray(
+      static_cast<int>(import_assertions()->size()));
+  Handle<FixedArray> assertion_values = isolate->factory()->NewFixedArray(
+      static_cast<int>(import_assertions()->size()));
+  Handle<FixedArray> assertion_locations = isolate->factory()->NewFixedArray(
+      static_cast<int>(import_assertions()->size()));
+
+  int i = 0;
+  for (auto iter = import_assertions()->cbegin();
+       iter != import_assertions()->cend(); ++iter, ++i) {
+    assertion_keys->set(i, *iter->first->string());
+    assertion_values->set(i, *iter->second.first->string());
+    assertion_locations->set(i, Smi::FromInt(iter->second.second.beg_pos));
+  }
+  return v8::internal::ModuleRequest::New(isolate, specifier()->string(),
+                                          assertion_keys, assertion_values,
+                                          assertion_locations);
+}
+template Handle<ModuleRequest>
+SourceTextModuleDescriptor::AstModuleRequest::Serialize(Isolate* isolate) const;
+template Handle<ModuleRequest>
+SourceTextModuleDescriptor::AstModuleRequest::Serialize(
+    LocalIsolate* isolate) const;
 
 template <typename LocalIsolate>
 Handle<SourceTextModuleInfoEntry> SourceTextModuleDescriptor::Entry::Serialize(
