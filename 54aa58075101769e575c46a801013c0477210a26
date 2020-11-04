@@ -195,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "695de040_3c6c4696",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-04T20:31:26Z",
+      "side": 1,
+      "message": "Hmm, I think it differs for non-tagged representations. But generally, why not call this function CanConvertIntoFloat32Representation(), or is it really only used for tagged representations? In that case, I would expect a DCHECK to that end.\nAlso, instead of replicating logic here, why not re-factor the existing GetFloat32RepresentationFor in a way that you can test for the presence of a type error without actually generating one.",
+      "parentUuid": "a8364236_8c8b00bd",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc945edb_b5a9d2e3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-04T20:31:26Z",
+      "side": 1,
+      "message": "I doubt that we should use Smi\u0027s for int64 values, I don\u0027t think that\u0027s how converting Wasm values to JS is specced, it would produce an observable difference between values inside and outside of Smi range, as Smi\u0027s are JavaScript number values.",
+      "range": {
+        "startLine": 2700,
+        "startChar": 0,
+        "endLine": 2704,
+        "endChar": 7
+      },
+      "revId": "702feda6ebaa985dc17760c64c13492ffc8dd2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2fa6ff_efb2bb08",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-04T20:31:26Z",
+      "side": 1,
+      "message": "As far as I can tell, this doesn\u0027t actually check that the result is a BigInt as opposed to a number, but it would be better to also test that.",
+      "range": {
+        "startLine": 523,
+        "startChar": 38,
+        "endLine": 523,
+        "endChar": 59
+      },
+      "revId": "702feda6ebaa985dc17760c64c13492ffc8dd2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
