@@ -68,6 +68,24 @@
       "parentUuid": "3b72b119_1af70322",
       "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96801f69_30a5824e",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-04T08:53:57Z",
+      "side": 1,
+      "message": "Sorry, I must insist on adding any improvements to the KeyAccumulator itself.\nWe\u0027ve had a bunch of bugs in the past due to local optimisations :(.\n\nThe FastKeyAccumulator doesn\u0027t do much work and a check there should be very lightweight.",
+      "parentUuid": "36c9bda7_32529677",
+      "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
