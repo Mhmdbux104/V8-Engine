@@ -33,6 +33,41 @@
       "message": "I think the change fixes the problem we detected and discussed in the bug.\n\nI\u0027m still somewhat curious how useful the \u0027handshaking\u0027 protocol is for this test. Since both threads are basically running in lockstep then, we\u0027re not testing concurrent (unsynchronized) access anymore. It\u0027s probably fine as a last resort to test at least something and shut down the entire test in a systematic way, but we should take care (e.g. setting kCycle accordingly) that this is only the fallback path of the test and not the default.",
       "revId": "9065b6864dc66100a60b38671cb0794e37ce5cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d0dcc5_95592639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-11-04T10:54:42Z",
+      "side": 1,
+      "message": "Thanks Nico, will submit.",
+      "revId": "9065b6864dc66100a60b38671cb0794e37ce5cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c28a9e_b397d1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-11-04T10:54:42Z",
+      "side": 1,
+      "message": "Yes, it is exactly a \"last resort\".\n\nIn most cases, the handshaking is not required. It\u0027s only there because I consistently ran into 1 or 2 bots that failed. Earlier, I debugged to discover how many cycles (kCycles) were usually required. It was a low number, between 6 and 10. Increasing cycles to a very very high number still wasn\u0027t effective. Occasionally a bot would fail. Therefore, the handshaking was done.\n\nI agree that handshaking is a bit of a failure mode. However, it does at least preserve that code coverage was made, though with lower quality/concurrency.\n\nHappily, with kCycles being so high, this mode is only invoked when concurrency is already very low/unlikely.",
+      "parentUuid": "63cfb5d2_3defcddd",
+      "revId": "9065b6864dc66100a60b38671cb0794e37ce5cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
