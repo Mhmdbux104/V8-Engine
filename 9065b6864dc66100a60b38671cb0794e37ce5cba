@@ -16,6 +16,23 @@
       "message": "Hi Nico, here is the change we discussed, thanks for the look!\n--Michael\n",
       "revId": "9065b6864dc66100a60b38671cb0794e37ce5cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cfb5d2_3defcddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-04T10:47:14Z",
+      "side": 1,
+      "message": "I think the change fixes the problem we detected and discussed in the bug.\n\nI\u0027m still somewhat curious how useful the \u0027handshaking\u0027 protocol is for this test. Since both threads are basically running in lockstep then, we\u0027re not testing concurrent (unsynchronized) access anymore. It\u0027s probably fine as a last resort to test at least something and shut down the entire test in a systematic way, but we should take care (e.g. setting kCycle accordingly) that this is only the fallback path of the test and not the default.",
+      "revId": "9065b6864dc66100a60b38671cb0794e37ce5cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
