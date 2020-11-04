@@ -4103,7 +4103,7 @@ void BytecodeGraphBuilder::BuildUpdateInterruptBudget(int delta) {
 
   // Keep uses of this in sync with Ignition's UpdateInterruptBudget.
   int delta_with_current_bytecode =
-      delta - bytecode_iterator().current_bytecode_size();
+      (delta - bytecode_iterator().current_bytecode_size());
   NewNode(simplified()->UpdateInterruptBudget(delta_with_current_bytecode),
           feedback_cell_node());
 }
