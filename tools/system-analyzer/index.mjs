@@ -13,9 +13,9 @@ import { $ } from "./helper.mjs";
 
 class App {
   _state;
-  _view;
+    _view;
   _navigation;
-  _startupPromise;
+    _startupPromise;
   constructor(fileReaderId, mapPanelId, mapStatsPanelId, timelinePanelId,
     icPanelId, mapTrackId, icTrackId, deoptTrackId, sourcePanelId) {
     this._view = {
