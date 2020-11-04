@@ -12,7 +12,6 @@ namespace v8 {
 namespace internal {
 
 #define CODE_KIND_LIST(V)       \
-  V(TURBOFAN)                   \
   V(BYTECODE_HANDLER)           \
   V(FOR_TESTING)                \
   V(BUILTIN)                    \
@@ -25,7 +24,8 @@ namespace internal {
   V(C_WASM_ENTRY)               \
   V(INTERPRETED_FUNCTION)       \
   V(NATIVE_CONTEXT_INDEPENDENT) \
-  V(TURBOPROP)
+  V(TURBOPROP)                  \
+  V(TURBOFAN)
 
 enum class CodeKind {
 #define DEFINE_CODE_KIND_ENUM(name) name,
@@ -94,7 +94,10 @@ inline constexpr bool CodeKindIsStoredInOptimizedCodeCache(CodeKind kind) {
 
 inline OptimizationTier GetTierForCodeKind(CodeKind kind) {
   if (kind == CodeKind::TURBOFAN) return OptimizationTier::kTopTier;
-  if (kind == CodeKind::TURBOPROP) return OptimizationTier::kTopTier;
+  if (kind == CodeKind::TURBOPROP) {
+    return FLAG_turboprop_as_midtier ? OptimizationTier::kMidTier
+                                     : OptimizationTier::kTopTier;
+  }
   if (kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT) {
     return FLAG_turbo_nci_as_midtier ? OptimizationTier::kMidTier
                                      : OptimizationTier::kTopTier;
@@ -103,7 +106,14 @@ inline OptimizationTier GetTierForCodeKind(CodeKind kind) {
 }
 
 inline CodeKind CodeKindForTopTier() {
-  return V8_UNLIKELY(FLAG_turboprop) ? CodeKind::TURBOPROP : CodeKind::TURBOFAN;
+  // TODO(turboprop, mythria): We should make FLAG_turboprop mean turboprop is
+  // mid-tier compiler and rename FLAG_turboprop_as_midtier to
+  // FLAG_turboprop_as_top_tier to tier up to only Turboprop once
+  // FLAG_turboprop_as_midtier is stable and major regressions are addressed.
+  if (V8_UNLIKELY(FLAG_turboprop)) {
+    return FLAG_turboprop_as_midtier ? CodeKind::TURBOFAN : CodeKind::TURBOPROP;
+  }
+  return CodeKind::TURBOFAN;
 }
 
 // The dedicated CodeKindFlag enum represents all code kinds in a format
