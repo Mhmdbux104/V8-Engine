@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27298b4c_df4e9de2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T04:56:35Z",
+      "side": 1,
+      "message": "I think we could use std::map to start (I still need to update the change to make this switch).\n\nBut can a std::map\u003cString, String\u003e or a std::vector\u003cString\u003e be held by a HeapObject like v8::internal::ModuleRequest?  I don\u0027t see any examples where this is done, and I\u0027m not sure if std types can participate in the GC graph that keeps HeapObjects alive.  So I\u0027m not sure if it will always be necessary to hold the assertions in FixedArrays or an ObjectHashTable when they are held by v8::internal::ModuleRequest.\n\nRegarding whether the assertions should be passed as a list, I wrote a bit more on this decision at https://docs.google.com/document/d/1yuXgNHSbTAPubT1Mg0JXp5uTrfirkvO1g5cHHCe-LmY/edit#heading\u003dh.ov3ligwlu9uf.  The decision centers on how we expect hosts to typically use the assertions (looking at just some particular assertions, or iterating over all of them).  I\u0027m  starting to think it might be simplest to just pass them individually like we already do for the specifiers, where the host is required to provide the index and do repeated calls into the V8 API.  That means we wouldn\u0027t have to pass any complex object through the API layer.  I wrote what this would look like at https://docs.google.com/document/d/1yuXgNHSbTAPubT1Mg0JXp5uTrfirkvO1g5cHHCe-LmY/edit#heading\u003dh.2i6yl7hn4v6w",
+      "parentUuid": "56ca932d_f9de3a50",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "895af086_b9008ba2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-03T09:49:58Z",
       "side": 1,
       "message": "Could you add a link to your design doc?",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723eaf16_5c34b8ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T04:56:35Z",
+      "side": 1,
+      "message": "I\u0027ve updated the description with a link.",
+      "parentUuid": "895af086_b9008ba2",
       "range": {
         "startLine": 36,
         "startChar": 43,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da1778f_faaeb554",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T04:56:35Z",
+      "side": 1,
+      "message": "Yes, thanks for catching this.  The assertion key/value comparisons also have this issue.  I\u0027ve fixed it and added a test.",
+      "parentUuid": "08a93bda_e39b76fe",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 77
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68dcaeac_3f520d3d",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675967a0_08a8fe73",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T04:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68dcaeac_3f520d3d",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76698cd_9402341a",
@@ -140,6 +236,30 @@
       "writtenOn": "2020-11-03T09:49:58Z",
       "side": 1,
       "message": "Could you add a comment here, it\u0027s not obvious what \"index\" and \"position\" are? (We had this problem before this CL too, I admit.)",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebec39ca_1338130b",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T04:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76698cd_9402341a",
       "range": {
         "startLine": 141,
         "startChar": 0,
