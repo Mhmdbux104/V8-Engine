@@ -55,13 +55,13 @@ DOM.defineCustomElement(
       }
 
       updateCount() {
-        this.count.innerHTML = 'length=' + this._selectedLogEntries.length;
+        this.count.innerHTML = `length=${this._selectedLogEntries.length}`;
       }
 
       updateTable(event) {
         let select = this.groupKey;
         let key = select.options[select.selectedIndex].text;
-        let tableBody = this.tableBody;
+        let { tableBody } = this;
         DOM.removeAllChildren(tableBody);
         let groups = Group.groupBy(this._selectedLogEntries, key, true);
         this.render(groups, tableBody);
@@ -89,7 +89,7 @@ DOM.defineCustomElement(
         // searches for mapLogEntries using the id, time
         const selectedMapLogEntriesSet = new Set();
         for (const icLogEntry of icLogEntries) {
-          const time = icLogEntry.time;
+          const { time } = icLogEntry;
           const selectedMap = MapLogEntry.get(id, time);
           selectedMapLogEntriesSet.add(selectedMap);
         }
@@ -100,7 +100,7 @@ DOM.defineCustomElement(
       // positions.
       handleFilePositionClick(e) {
         const tr = e.target.parentNode;
-        const sourcePosition = tr.group.entries[0].sourcePosition;
+        const { sourcePosition } = tr.group.entries[0];
         this.dispatchEvent(new FocusEvent(sourcePosition));
       }
 
@@ -132,7 +132,7 @@ DOM.defineCustomElement(
         if (omitted > 0) {
           const tr = DOM.tr();
           const tdNode =
-              tr.appendChild(DOM.td('Omitted ' + omitted + ' entries.'));
+              tr.appendChild(DOM.td(`Omitted ${omitted} entries.`));
           tdNode.colSpan = 4;
           fragment.appendChild(tr);
         }
@@ -141,7 +141,7 @@ DOM.defineCustomElement(
 
       handleDetailsClick(event) {
         const tr = event.target.parentNode;
-        const group = tr.group;
+        const { group } = tr;
         // Create subgroup in-place if the don't exist yet.
         if (group.groups === undefined) {
           group.createSubGroups();

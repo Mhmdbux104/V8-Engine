@@ -33,7 +33,7 @@ export class Group {
 
   static groupBy(entries, property) {
     let accumulator = Object.create(null);
-    let length = entries.length;
+    let { length } = entries;
     for (let i = 0; i < length; i++) {
       let entry = entries[i];
       let key = entry[property];

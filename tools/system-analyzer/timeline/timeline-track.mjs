@@ -220,8 +220,8 @@ DOM.defineCustomElement('./timeline/timeline-track',
   }
 
   renderLegend() {
-    let timelineLegend = this.timelineLegend;
-    let timelineLegendContent = this.timelineLegendContent;
+    let { timelineLegend } = this;
+    let { timelineLegendContent } = this;
     DOM.removeAllChildren(timelineLegendContent);
     this._timeline.uniqueTypes.forEach((entries, type) => {
       let row = DOM.tr('clickable');
@@ -306,13 +306,13 @@ DOM.defineCustomElement('./timeline/timeline-track',
     }
 
     let imageData = this.backgroundCanvas.toDataURL('image/webp', 0.2);
-    node.style.backgroundImage = 'url(' + imageData + ')';
+    node.style.backgroundImage = `url(${imageData})`;
   }
 
   updateTimeline() {
     let chunksNode = this.timelineChunks;
     DOM.removeAllChildren(chunksNode);
-    let chunks = this.chunks;
+    let { chunks } = this;
     let max = chunks.max(each => each.size());
     let start = this.data.startTime;
     let end = this.data.endTime;
@@ -362,7 +362,7 @@ DOM.defineCustomElement('./timeline/timeline-track',
   handleChunkMouseMove(event) {
     if (this.isLocked) return false;
     if (this._isSelecting) return false;
-    let chunk = event.target.chunk;
+    let { chunk } = event.target;
     if (!chunk) return;
     // topmost map (at chunk.height) == map #0.
     let relativeIndex =
@@ -376,7 +376,7 @@ DOM.defineCustomElement('./timeline/timeline-track',
   }
 
   handleChunkDoubleClick(event) {
-    let chunk = event.target.chunk;
+    let { chunk } = event.target;
     if (!chunk) return;
     this.dispatchEvent(new SelectTimeEvent(chunk.start, chunk.end));
   }

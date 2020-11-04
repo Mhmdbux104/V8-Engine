@@ -121,7 +121,7 @@ class MapLogEntry extends LogEntry {
     let transitions = Object.create(null);
     let current = this;
     while (current) {
-      let edge = current.edge;
+      let { edge } = current;
       if (edge && edge.isTransition()) {
         transitions[edge.name] = edge;
       }
@@ -184,9 +184,9 @@ class Edge {
   }
 
   finishSetup() {
-    let from = this.from;
+    let { from } = this;
     if (from) from.addEdge(this);
-    let to = this.to;
+    let { to } = this;
     if (to === undefined) return;
     to.edge = this;
     if (from === undefined) return;

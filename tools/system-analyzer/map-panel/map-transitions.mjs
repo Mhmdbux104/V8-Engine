@@ -39,7 +39,7 @@ DOM.defineCustomElement('./map-panel/map-transitions',
   handleTransitionViewChange(e) {
     this.tooltip.style.left = e.pageX + 'px';
     this.tooltip.style.top = e.pageY + 'px';
-    let map = e.target.map;
+    let { map } = e.target;
     if (map) {
       this.tooltipContents.innerText = map.description;
     }
@@ -163,7 +163,7 @@ DOM.defineCustomElement('./map-panel/map-transitions',
   }
 
   toggleSubtree(event, node) {
-    let map = node.map;
+    let { map } = node;
     event.target.classList.toggle('opened');
     let transitionsNode = node.parentElement.querySelector('.transitions');
     let subtransitionNodes = transitionsNode.children;
