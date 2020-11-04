@@ -597,6 +597,12 @@ class CompilationStateImpl {
 
   void SetHighPriority() { has_priority_ = true; }
 
+  void ChangePriorityToBestEffort() {
+    if (current_compile_job_ && current_compile_job_->UpdatePriorityEnabled()) {
+      current_compile_job_->UpdatePriority(TaskPriority::kBestEffort);
+    }
+  }
+
   bool failed() const {
     return compile_failed_.load(std::memory_order_relaxed);
   }
@@ -2713,7 +2719,13 @@ CompilationStateImpl::CompilationStateImpl(
                         ? CompileMode::kTiering
                         : CompileMode::kRegular),
       async_counters_(std::move(async_counters)),
-      compilation_unit_queues_(native_module->num_functions()) {}
+      compilation_unit_queues_(native_module->num_functions()) {
+  AddCallback([&](CompilationEvent event) {
+    if (event == CompilationEvent::kFinishedBaselineCompilation) {
+      ChangePriorityToBestEffort();
+    }
+  });
+}
 
 void CompilationStateImpl::CancelCompilation() {
   // No more callbacks after abort.
