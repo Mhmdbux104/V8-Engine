@@ -192,7 +192,8 @@ class LineBuilder {
         .sort((a, b) => {
           if (a.line === b.line) return a.column - b.column;
           return a.line - b.line;
-        }) this._sourcePositions =
+        });
+    this._sourcePositions =
         new SourcePositionIterator(script.sourcePositions);
   }
 
