@@ -68,6 +68,24 @@
       "parentUuid": "5b08f3d5_6e5e27ba",
       "revId": "bfa33f07c22aa5adb258c51ee2154a7b44b6e498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472a59bf_0548368b",
+        "filename": "src/objects/compilation-cache-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-04T06:50:02Z",
+      "side": 1,
+      "message": "I added a comment and changed the assert to not refer to a specific value in the latest PS.",
+      "parentUuid": "24a5dcc5_ec5b6e51",
+      "revId": "bfa33f07c22aa5adb258c51ee2154a7b44b6e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
