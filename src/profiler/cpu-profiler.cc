@@ -23,6 +23,40 @@
 #include "src/wasm/wasm-engine.h"
 
 namespace v8 {
+
+class CpuProfileMaxSamplesCallbackTask : public v8::Task {
+ public:
+  CpuProfileMaxSamplesCallbackTask(
+      v8::Isolate* isolate, void* data,
+      MaxSamplesReachedCallbackSafeToExecute* safe_function,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate),
+        data_(data),
+        safe_function_(safe_function),
+        callback_function_(callback_function) {}
+
+  void Run() override {
+    if ((*safe_function_)()) {
+      (*callback_function_)(isolate_, data_);
+    }
+  }
+
+ private:
+  v8::Isolate* isolate_;
+  void* data_;
+  MaxSamplesReachedCallbackSafeToExecute* safe_function_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+};
+
+void SafeDiscardedSamplesDelegate::Notify() {
+  if (!posted_ && (*safe_function_)()) {
+    const auto task_runner = platform_->GetForegroundTaskRunner(isolate_);
+    task_runner->PostTask(std::make_unique<CpuProfileMaxSamplesCallbackTask>(
+        isolate_, data_, safe_function_, callback_function_));
+    posted_ = true;
+  }
+}
+
 namespace internal {
 
 static const int kProfilerStackSize = 64 * KB;

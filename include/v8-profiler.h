@@ -250,6 +250,58 @@ enum CpuProfilingLoggingMode {
 };
 
 /**
+ * Callback function invoked during profiling when max samples is reached.
+ */
+typedef void (*MaxSamplesReachedCallbackFunction)(v8::Isolate* isolate,
+                                                  void* data);
+
+/**
+ * Function invoked during profiling when max samples is reached, to determine
+ * if MaxSamplesReachedCallbackFunction, above, is safe to execute
+ */
+typedef bool (*MaxSamplesReachedCallbackSafeToExecute)();
+
+/**
+ * Delegate for when max samples reached and samples are discarded.
+ * Only posted once, and implementation of
+ * MaxSamplesReachedCallbackSafeToExecute responsible for checking profiler and
+ * |data| have not yet been disposed of, along with any other required checks.
+ */
+class V8_EXPORT SafeDiscardedSamplesDelegate {
+ public:
+  SafeDiscardedSamplesDelegate(
+      v8::Isolate* isolate, v8::Platform* platform, void* data,
+      MaxSamplesReachedCallbackSafeToExecute* safe_function,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate),
+        platform_(platform),
+        data_(data),
+        safe_function_(safe_function),
+        callback_function_(callback_function),
+        posted_(false) {}
+
+  void Notify();
+
+  MaxSamplesReachedCallbackSafeToExecute* safe_function() const {
+    return safe_function_;
+  }
+
+  MaxSamplesReachedCallbackFunction* callback_function() const {
+    return callback_function_;
+  }
+  v8::Isolate* isolate() const { return isolate_; }
+  void* data() const { return data_; }
+
+ protected:
+  v8::Isolate* isolate_;
+  v8::Platform* platform_;
+  void* data_;
+  MaxSamplesReachedCallbackSafeToExecute* safe_function_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+  bool posted_;
+};
+
+/**
  * Optional profiling attributes.
  */
 class V8_EXPORT CpuProfilingOptions {
@@ -271,15 +323,24 @@ class V8_EXPORT CpuProfilingOptions {
    *                             the profiler's sampling interval.
    * \param filter_context Deprecated option to filter by context, currently a
    *                       no-op.
+   * \param discarded_samples_delegate optional delegate object passed in by
+   * the client; executed once max_samples is reached by the profiler, and
+   * samples beyond max_samples are being discarded.
    */
   CpuProfilingOptions(
       CpuProfilingMode mode = kLeafNodeLineNumbers,
       unsigned max_samples = kNoSampleLimit, int sampling_interval_us = 0,
-      MaybeLocal<Context> filter_context = MaybeLocal<Context>());
+      MaybeLocal<Context> filter_context = MaybeLocal<Context>(),
+      std::shared_ptr<SafeDiscardedSamplesDelegate> discarded_samples_delegate =
+          nullptr);
 
   CpuProfilingMode mode() const { return mode_; }
   unsigned max_samples() const { return max_samples_; }
   int sampling_interval_us() const { return sampling_interval_us_; }
+  std::shared_ptr<SafeDiscardedSamplesDelegate> discarded_samples_delegate()
+      const {
+    return discarded_samples_delegate_;
+  }
 
  private:
   friend class internal::CpuProfile;
@@ -287,6 +348,7 @@ class V8_EXPORT CpuProfilingOptions {
   CpuProfilingMode mode_;
   unsigned max_samples_;
   int sampling_interval_us_;
+  std::shared_ptr<SafeDiscardedSamplesDelegate> discarded_samples_delegate_;
 };
 
 /**
@@ -338,6 +400,13 @@ class V8_EXPORT CpuProfiler {
    * profiles with the same title are silently ignored.
    */
   void StartProfiling(Local<String> title, CpuProfilingOptions options);
+
+  /**
+   * Starts profiling with the same semantics as above, except with delegate
+   * callback object included.
+   */
+  void StartProfiling(Local<String> title, CpuProfilingOptions options,
+                      std::shared_ptr<SafeDiscardedSamplesDelegate> delegate);
 
   /**
    * Starts profiling with the same semantics as above, except with expanded
