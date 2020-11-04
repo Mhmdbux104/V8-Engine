@@ -50,6 +50,24 @@
       "message": "I am just trying to understand why this static assert here? Even if we change kHashGenerations to a different value this code is still valid right?",
       "revId": "bfa33f07c22aa5adb258c51ee2154a7b44b6e498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a5dcc5_ec5b6e51",
+        "filename": "src/objects/compilation-cache-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-04T06:03:21Z",
+      "side": 1,
+      "message": "Yes. The assert is an attempt to tie the uses of kHashGenerations together; the initialization references it directly, and the place where the value is used (here) now has the static assert. It\u0027s not perfect, I agree, I had similar thoughts when writing it. But IMO having the explicit connection with a somewhat questionable assert is better than having no connection. Wdyt?",
+      "parentUuid": "5b08f3d5_6e5e27ba",
+      "revId": "bfa33f07c22aa5adb258c51ee2154a7b44b6e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
