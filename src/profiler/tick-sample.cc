@@ -262,7 +262,7 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
 
   i::RuntimeCallTimer* timer =
       isolate->counters()->runtime_call_stats()->current_timer();
-  for (; !it.done() && i < frames_limit; it.Advance()) {
+  for (; !it.done() && i < frames_limit; it.Advance(isolate)) {
     while (timer && reinterpret_cast<i::Address>(timer) < it.frame()->fp() &&
            i < frames_limit) {
       frames[i++] = reinterpret_cast<void*>(timer->counter());
