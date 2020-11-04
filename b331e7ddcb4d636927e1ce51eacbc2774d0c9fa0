@@ -86,6 +86,24 @@
       "parentUuid": "36c9bda7_32529677",
       "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8f588b_3c59fc01",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-04T19:03:16Z",
+      "side": 1,
+      "message": "If there is a special mode required, we always add another bit-flag to indicated and pipe this trough the KeyAccumulator properly.",
+      "parentUuid": "96801f69_30a5824e",
+      "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
