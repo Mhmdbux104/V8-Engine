@@ -39,6 +39,7 @@
 #include "src/diagnostics/compilation-statistics.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/messages.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/protectors-inl.h"
@@ -3108,6 +3109,8 @@ void Isolate::Deinit() {
   // This stops cancelable tasks (i.e. concurrent marking tasks)
   cancelable_task_manager()->CancelAndWait();
 
+  main_thread_local_isolate_.reset();
+
   heap_.TearDown();
   FILE* logfile = logger_->TearDownAndGetLogFile();
   if (logfile != nullptr) fclose(logfile);
@@ -3539,6 +3542,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
   heap_.SetUpSpaces();
 
+  main_thread_local_isolate_.reset(new LocalIsolate(this, ThreadKind::kMain));
+
   isolate_data_.external_reference_table()->Init(this);
 
   // Setup the wasm engine.
@@ -3564,6 +3569,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   }
 
   InitializeThreadLocal();
+  initial_thread_id_ = thread_id();
 
   // Profiler has to be created after ThreadLocal is initialized
   // because it makes use of interrupts.
@@ -3772,6 +3778,9 @@ void Isolate::Exit() {
 
   // Reinit the current thread for the isolate it was running before this one.
   SetIsolateThreadLocals(previous_isolate, previous_thread_data);
+
+  set_thread_id(previous_thread_data ? previous_thread_data->thread_id()
+                                     : initial_thread_id_);
 }
 
 std::unique_ptr<PersistentHandles> Isolate::NewPersistentHandles() {
