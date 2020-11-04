@@ -141,6 +141,24 @@
       "message": "Using Object here is scary. An Object is assumed to be either a HeapObject or a Smi. I think you need to find a better way.\n\nThis might also be an issue for TaggedImpl, not sure about that one.",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7baa8fd_91712f36",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-04T11:05:11Z",
+      "side": 1,
+      "message": "Hi Wenyu,\n\ninstead of using RawFastPropertyAtPutNoWriteBarrier here, could you do the store using a store method from TaggedField, where you pass the value at type MapWord? (I saw that TaggedField\u0027s template type T can already be MapWord). And create a helper function for that if it\u0027s useful elsewhere.",
+      "parentUuid": "2cb3d7af_a6d028b5",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
