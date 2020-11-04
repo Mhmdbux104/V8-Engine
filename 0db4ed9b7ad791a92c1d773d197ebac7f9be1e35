@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92fd969_0407da68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-11-04T21:11:16Z",
+      "side": 1,
+      "message": "So other than abstracting everything to the client, I wanted to propose another option, with separation of concerns - otherwise we can abstract all the business logic to the client, that works too. \n\nIt seems the client\u0027s responsibility here is to 1) pass a callback function,  and 2) determine that it is safe to execute. So I\u0027ve added a second function for them to pass which tells us that the callback is safe to execute. \n\nThe profiler imo is concerned with 1) determining when we\u0027ve started discarding samples, and 2) posting the task containing the callback function to the main thread, if it is safe to execute, and 3) when the task is about to execute, verify it is still safe to do so. \n\nSo I\u0027ve set up this CR accordingly - let me know your thoughts? If we\u0027d rather have all the business logic together, I don\u0027t mind putting it all on the client-side as it\u0027ll simplify this cr; I\u0027ll probably look to implement the client side over the next week or so anyways. ",
+      "revId": "0db4ed9b7ad791a92c1d773d197ebac7f9be1e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
