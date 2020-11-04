@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3abff77_e4cf714c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Right, I didn\u0027t notice that. removed this.",
+      "parentUuid": "38d9f326_ca6b62d7",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "601511cc_4a445322",
@@ -108,6 +126,54 @@
       "range": {
         "startLine": 845,
         "startChar": 25,
+        "endLine": 845,
+        "endChar": 49
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303d4383_f2a5439f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7437a05b_e738d370",
+      "range": {
+        "startLine": 845,
+        "startChar": 25,
+        "endLine": 845,
+        "endChar": 49
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72858000_8059ab64",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we should be requesting a lower tier than what we already have. I added a DCHECK for that.",
+      "parentUuid": "601511cc_4a445322",
+      "range": {
+        "startLine": 845,
+        "startChar": 21,
         "endLine": 845,
         "endChar": 49
       },
@@ -155,6 +221,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80181216_bd81bd4c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Done. When we have multiple closures it is possible in some cases. We should self-heal here, I missed it.",
+      "parentUuid": "3211b829_8ffdc980",
+      "range": {
+        "startLine": 1041,
+        "startChar": 18,
+        "endLine": 1041,
+        "endChar": 42
+      },
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d4f739_aa14816a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "This happens with TP-\u003eTF tier up. TP checks for optimization marker and calls GetOptimizedCodeNow. We should return back TP code, so we don\u0027t run unoptimized code for that case.",
+      "parentUuid": "9828b9ae_8898ef50",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f21f88_527b936f",
@@ -168,6 +276,24 @@
       "writtenOn": "2020-11-03T13:19:11Z",
       "side": 1,
       "message": "Perhaps comment this divergence from Ignition\u0027s UpdateInterruptBudget, given the comment above in L4104.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d250c1_af2197fb",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Done. With Ross\u0027s suggestion we don\u0027t need this anymore.",
+      "parentUuid": "32f21f88_527b936f",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cb672e_5389b4df",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4108,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Thanks Ross. I did something similar but I am scaling the ticks we are checking against. i.e. we always increment by 1 but have a higher threshold for TP-\u003eTF tire up. I did that because for TP-\u003eTF tier up, it is possible we are still running bytecode on some closures and then we would increment the count by 10 and hence tier up faster. It\u0027s not a common case, but just to avoid surprises.\n\nAs discussed offline, feedback_cell-\u003eset_interrupt_budget(FLAG_interrupt_budget) is required for incrementing ticks further.",
+      "parentUuid": "a0cb76ac_2be6b393",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14402218_cdcd5aa1",
@@ -202,6 +346,24 @@
       "writtenOn": "2020-11-03T13:19:11Z",
       "side": 1,
       "message": "nit: the extra parentheses don\u0027t help here imo.",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48fe7b6_3a6d17b3",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14402218_cdcd5aa1",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c27abcb_f70828eb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "+1 for what Ross said. I added a comment to explain this. I moved this to where other TP parameters are.",
+      "parentUuid": "170177b5_2dd76e33",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c36d9e8_dfee0e83",
@@ -258,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48d4b76_768f2fad",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c36d9e8_dfee0e83",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bced270b_b423f5a8",
@@ -271,6 +469,24 @@
       "writtenOn": "2020-11-03T13:19:11Z",
       "side": 1,
       "message": "non-blocking comment: There are now a few spots that effectively check `FLAG_turboprop \u0026\u0026 !FLAG_turboprop_as_midtier`, but the way the condition is formulated is slightly different and it\u0027ll be hard to find all related spots in the future. Perhaps define a predicate for it to tie them all together?",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f2e624_b2d1d16f",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-04T15:33:49Z",
+      "side": 1,
+      "message": "Right,that\u0027s a good point. I tried to address this by introducing ActiveTierIsMidtierTurboprop or ActiveTierIsToptierTurboprop.",
+      "parentUuid": "bced270b_b423f5a8",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
