@@ -605,6 +605,15 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
   return jsgraph()->graph()->NewNode(op, node);
 }
 
+bool RepresentationChanger::CanConvertTaggedIntoFloat32Representation(
+    MachineRepresentation output_rep, Type output_type, UseInfo use_info) {
+  if (IsAnyTagged(output_rep)) {
+    return output_type.Is(Type::NumberOrOddball());
+  } else {
+    return true;
+  }
+}
+
 Node* RepresentationChanger::GetFloat32RepresentationFor(
     Node* node, MachineRepresentation output_rep, Type output_type,
     Truncation truncation) {
@@ -668,6 +677,28 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
                      MachineRepresentation::kFloat32);
   }
   return jsgraph()->graph()->NewNode(op, node);
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoFloat64Representation(
+    MachineRepresentation output_rep, Type output_type, UseInfo use_info) {
+  if (IsAnyTagged(output_rep)) {
+    if (output_type.Is(Type::Undefined()) || output_type.Is(Type::Number())) {
+      return true;
+    } else if (output_rep == MachineRepresentation::kTaggedSigned) {
+      return true;
+    } else if ((output_type.Is(Type::NumberOrOddball()) &&
+                use_info.truncation().TruncatesOddballAndBigIntToNumber()) ||
+               output_type.Is(Type::NumberOrHole())) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kNumber ||
+               use_info.type_check() == TypeCheckKind::kNumberOrBoolean ||
+               use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+      return true;
+    }
+    return false;
+  } else {
+    return true;
+  }
 }
 
 Node* RepresentationChanger::GetFloat64RepresentationFor(
@@ -795,6 +826,33 @@ Node* RepresentationChanger::InsertUnconditionalDeopt(Node* node,
       jsgraph()->common()->Unreachable(), effect, control);
   NodeProperties::ReplaceEffectInput(node, effect);
   return unreachable;
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoWord32Representation(
+    MachineRepresentation output_rep, Type output_type, UseInfo use_info) {
+  if (IsAnyTagged(output_rep)) {
+    if (output_rep == MachineRepresentation::kTaggedSigned &&
+        output_type.Is(Type::SignedSmall())) {
+      return true;
+    } else if (output_type.Is(Type::Signed32()) ||
+               output_type.Is(Type::Unsigned32())) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+               use_info.type_check() == TypeCheckKind::kSigned32 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      return true;
+    } else if (use_info.truncation().IsUsedAsWord32()) {
+      if (output_type.Is(Type::NumberOrOddball())) {
+        return true;
+      } else if (use_info.type_check() == TypeCheckKind::kNumber) {
+        return true;
+      } else if (use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return true;
 }
 
 Node* RepresentationChanger::GetWord32RepresentationFor(
@@ -1062,6 +1120,29 @@ Node* RepresentationChanger::GetBitRepresentationFor(
                      MachineRepresentation::kBit);
   }
   return jsgraph()->graph()->NewNode(op, node);
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoWord64Representation(
+    MachineRepresentation output_rep, Type output_type, UseInfo use_info) {
+  if (IsAnyTagged(output_rep)) {
+    if (output_rep == MachineRepresentation::kTaggedSigned) {
+      return output_type.Is(Type::SignedSmall());
+    } else if (use_info.truncation().IsUsedAsWord64() &&
+               (use_info.type_check() == TypeCheckKind::kBigInt ||
+                output_type.Is(Type::BigInt()))) {
+      return true;
+    } else {
+      if (output_type.Is(cache_->kInt64)) {
+        return true;
+      } else if (use_info.type_check() == TypeCheckKind::kSigned64 ||
+                 use_info.type_check() == TypeCheckKind::kArrayIndex) {
+        return true;
+      }
+    }
+    return false;
+  } else {
+    return true;
+  }
 }
 
 Node* RepresentationChanger::GetWord64RepresentationFor(
