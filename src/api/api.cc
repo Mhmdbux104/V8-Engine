@@ -5762,7 +5762,7 @@ bool v8::V8::Initialize(const int build_config) {
 bool TryHandleWebAssemblyTrapPosix(int sig_code, siginfo_t* info,
                                    void* context) {
 #if (V8_TARGET_ARCH_X64 && !VS_OS_ANDROID) || \
-    (V8_TARGET_ARCH_ARM64 && V8_OS_ANDROID)
+    (V8_TARGET_ARCH_ARM64 && (V8_OS_ANDROID || V8_OS_MACOSX))
   return i::trap_handler::TryHandleSignal(sig_code, info, context);
 #else
   return false;
