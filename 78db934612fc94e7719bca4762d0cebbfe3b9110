@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16b0a0fa_5bbdfb1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-04T19:12:25Z",
+      "side": 1,
+      "message": "Thinking on this more: the assertions when initially produced by the parser must be in a map rather than a list, because otherwise the comparisons for deduplicating in SourceTextModuleDescriptor::module_requests_ wouldn\u0027t work reliably.  For example:\nimport \u0027foo\u0027 assert {a:\u0027b\u0027, c:\u0027d\u0027} and\nimport \u0027foo\u0027 assert {c:\u0027d\u0027, a:\u0027b\u0027}\nwould produce different results if we were using an (unsorted) list to hold the assertions at that point.\n\nAs to the question of whether that initial map should be a ZoneMap or a C++-heap-allocated std::map, I guess it depends on whether it\u0027s practical to have a JS HeapObject (in this case v8::internal::ModuleRequest) hold a C++-heap object.  If not then we\u0027ll need to put the assertions in a HeapObject (probably a FixedArray) anyway, so we\u0027ll need to copy the contents in any case.  In that case the object might as well use a ZoneMap so the memory can be freed when parsing is done.\n\nBut if there\u0027s a good way to have a HeapObject own the lifetime of a C++-heap std::map, then maybe we can use std::map instead of ZoneMap.\n\nSorry if I have any simple misunderstandings here; I\u0027m still not super experienced with how V8 manages memory internally.",
+      "parentUuid": "27298b4c_df4e9de2",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "895af086_b9008ba2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
