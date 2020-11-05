@@ -104,6 +104,24 @@
       "parentUuid": "96801f69_30a5824e",
       "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607b4390_e5a35f4d",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2020-11-05T01:46:50Z",
+      "side": 1,
+      "message": "Thanks for explaining the policy! I got it, I\u0027ll abandon this CL.",
+      "parentUuid": "dd8f588b_3c59fc01",
+      "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
