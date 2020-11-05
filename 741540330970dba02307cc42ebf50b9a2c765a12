@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b175c94_eecdffba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T15:29:23Z",
+      "side": 1,
+      "message": "Thanks for taking this issue. LGTM if we change the comment appropriately.",
+      "revId": "741540330970dba02307cc42ebf50b9a2c765a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a94a788_d489c597",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9979,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T15:29:23Z",
+      "side": 1,
+      "message": "Great! Now only this comment needs to be adapted to the new check :)",
+      "revId": "741540330970dba02307cc42ebf50b9a2c765a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
