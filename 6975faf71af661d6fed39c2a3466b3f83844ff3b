@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2adb41_15a9e433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T10:40:08Z",
+      "side": 1,
+      "message": "WDTY about switching to unique_ptr instead? https://crrev.com/c/2517694\nFeel more future-proof to me.",
+      "revId": "6975faf71af661d6fed39c2a3466b3f83844ff3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
