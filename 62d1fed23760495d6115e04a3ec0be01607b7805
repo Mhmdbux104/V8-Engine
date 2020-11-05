@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bd94ae_56a0e242",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T18:44:36Z",
+      "side": 1,
+      "message": "For completeness, I just measured the time spent in BytecodeBudgetInterruptFromCode by enabling TP-\u003eTF tierup and here are the numbers (I haven\u0027t looked at pages but sampled few):\nGoogle search 0.44 ms\nyoutube tv 1.9 ms\ntwitter 2.9 ms\nFacebook 9 ms\ndiscourse 10 ms\nreddit 12 ms\nmaps - 27.7 ms\nsheets - 12 ms on main thread and 15 ms on a dedicated worker (this optimizes a lot).\n\nSo apart from maps and sheets it is around 10 ms. While it\u0027s good to reduce that too, not too big of a concern for now. In terms of percentage of time they are less than 0.01-0.05% on most pages with exception of sheets and maps which goes up to 0.1%. I will update the tiering up doc with these numbers for future reference.",
+      "parentUuid": "a4726549_c8ad36ca",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51bd6b6_404af6f3",
