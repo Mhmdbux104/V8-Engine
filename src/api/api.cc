@@ -9976,6 +9976,8 @@ int debug::WasmScript::CodeOffset() const {
   i::wasm::NativeModule* native_module = script->wasm_native_module();
   const i::wasm::WasmModule* module = native_module->module();
 
+  // The code offset must have been initialized, and it cannot be zero.
+  DCHECK_IMPLIES(!module->code.is_empty(), module->code.offset() != 0);
   return module->code.offset();
 }
 
