@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e575dcbb_f9f6c981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-05T10:06:31Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b2f778_0334d820",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-05T10:06:31Z",
+      "side": 1,
+      "message": "No need for extra brackets here any more",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91752dd_46a3e883",
@@ -88,6 +122,52 @@
       "writtenOn": "2020-11-05T09:51:52Z",
       "side": 1,
       "message": "If order matters now (sorted by ascending tier), please document and static-assert it.",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d41a14_abd43f96",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-05T10:06:31Z",
+      "side": 1,
+      "message": "with",
+      "range": {
+        "startLine": 110,
+        "startChar": 60,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea74b751_e0c676ec",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-05T10:06:31Z",
+      "side": 1,
+      "message": "replace",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 33
+      },
       "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
