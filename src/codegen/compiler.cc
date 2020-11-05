@@ -945,9 +945,9 @@ bool GetOptimizedCodeNow(OptimizedCompilationJob* job, Isolate* isolate,
   }
 
   {
-    LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+    ParkedScope parked_scope(isolate->main_thread_local_isolate()->heap());
     if (job->ExecuteJob(isolate->counters()->runtime_call_stats(),
-                        &local_isolate)) {
+                        isolate->main_thread_local_isolate())) {
       CompilerTracer::TraceAbortedJob(isolate, compilation_info);
       return false;
     }
