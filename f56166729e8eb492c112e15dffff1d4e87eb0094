@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8134be_044f5980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-05T10:30:04Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "f56166729e8eb492c112e15dffff1d4e87eb0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86457369_c9b24197",
@@ -48,6 +65,30 @@
       "writtenOn": "2020-11-05T10:02:28Z",
       "side": 1,
       "message": "super-mini-nit: Since this is not a full sentence, I would have expected \"// for MAP_JIT\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "f56166729e8eb492c112e15dffff1d4e87eb0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400a0d92_38bbb8c4",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-05T10:30:04Z",
+      "side": 1,
+      "message": "I prefer all comments to have uppercase/punctuation formatting (even those that aren\u0027t full sentences), so if you don\u0027t mind, I\u0027ll land as is.",
+      "parentUuid": "86457369_c9b24197",
       "range": {
         "startLine": 10,
         "startChar": 26,
