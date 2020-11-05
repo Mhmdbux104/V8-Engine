@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d562c08_63ce87cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T15:01:14Z",
+      "side": 1,
+      "message": "Michael, PTAL.\nSimon, FYI. Leaks will be fixed in follow-up CLs (need to be fixed for the fuzzer anyway).",
+      "revId": "b5e9b5bd7366c9e3a612c0fa6078cf87bca15db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
