@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431d01ef_bfb8cb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-05T08:23:43Z",
+      "side": 1,
+      "message": "The red bots are from https://crbug.com/v8/11102 and should be resolved again.",
+      "revId": "8e1e4118c7797e8996fc2183ab341b07b700d988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
