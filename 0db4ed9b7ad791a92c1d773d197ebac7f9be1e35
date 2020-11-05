@@ -16,6 +16,24 @@
       "message": "So other than abstracting everything to the client, I wanted to propose another option, with separation of concerns - otherwise we can abstract all the business logic to the client, that works too. \n\nIt seems the client\u0027s responsibility here is to 1) pass a callback function,  and 2) determine that it is safe to execute. So I\u0027ve added a second function for them to pass which tells us that the callback is safe to execute. \n\nThe profiler imo is concerned with 1) determining when we\u0027ve started discarding samples, and 2) posting the task containing the callback function to the main thread, if it is safe to execute, and 3) when the task is about to execute, verify it is still safe to do so. \n\nSo I\u0027ve set up this CR accordingly - let me know your thoughts? If we\u0027d rather have all the business logic together, I don\u0027t mind putting it all on the client-side as it\u0027ll simplify this cr; I\u0027ll probably look to implement the client side over the next week or so anyways. ",
       "revId": "0db4ed9b7ad791a92c1d773d197ebac7f9be1e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0a2272_33141242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-05T09:53:24Z",
+      "side": 1,
+      "message": "How would safe_to_execute be implemented on the client side without also depending on |data|? It needs to know which profiler it is associated with. Or do we assume that there is only one global profiler?\n\nThere is one more responsibility: deleting |data|. With callbacks and raw pointers, it is unclear whether the client or the profiler is responsible for it.\n\nThe complexity here is caused by the usage of tasks:\n\n1) The task may run after the profiler is disposed. So we cannot delete |data| when the profiler is disposed, otherwise the callbacks invoked by the task may access freed |data|. (Here I am assuming that safe_to_execute also depends on |data|).\n\n2) The task may be dropped without ever executing. So we cannot make the callbacks solely responsible for deleting |data|, otherwise we get a memory leak if the task is deleted without running.\n\n\nThis is why I was suggesting std::shared_ptr with a delegate that make lifetime reasoning easier.\n\n\nShould we wait until you have the client side to see what exactly is stored in |data|? It could be the case that I am overcomplicating this and the actual lifetime of |data| is much simpler, e.g. it is global or static.",
+      "parentUuid": "c92fd969_0407da68",
+      "revId": "0db4ed9b7ad791a92c1d773d197ebac7f9be1e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
