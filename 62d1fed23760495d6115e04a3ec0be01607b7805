@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "703d2c0d_54c414ac",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17b2f778_0334d820",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91752dd_46a3e883",
@@ -82,6 +100,24 @@
       "writtenOn": "2020-11-05T09:51:52Z",
       "side": 1,
       "message": "(Chatted offline, and you were already aware of this, just mentioning again): runtime calls aren\u0027t free, in fact they\u0027re rather expensive. This 10x multiplier also multiplies runtime-profiler calls by 10x, I\u0027m curious whether this will start to be problematic.\n\nNote NCI will also be affected once TP is on-by-default.",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4726549_c8ad36ca",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Ack. I will try to get an estimate of the overhead and we can re-work it if needed.",
+      "parentUuid": "b91752dd_46a3e883",
       "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdee832_337804bc",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51bd6b6_404af6f3",
+      "range": {
+        "startLine": 572,
+        "startChar": 9,
+        "endLine": 572,
+        "endChar": 15
+      },
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d368970_b367b8ac",
@@ -122,6 +182,24 @@
       "writtenOn": "2020-11-05T09:51:52Z",
       "side": 1,
       "message": "If order matters now (sorted by ascending tier), please document and static-assert it.",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1399f9c3_73b10b7e",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d368970_b367b8ac",
       "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +240,54 @@
       "writtenOn": "2020-11-05T10:06:31Z",
       "side": 1,
       "message": "replace",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19947391_a1ddbf82",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63d41a14_abd43f96",
+      "range": {
+        "startLine": 110,
+        "startChar": 60,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784dffeb_69468d36",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-05T16:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea74b751_e0c676ec",
       "range": {
         "startLine": 110,
         "startChar": 27,
