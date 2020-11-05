@@ -16,6 +16,23 @@
       "message": "PTAL, this was accidentally broken by your atomic fixes.",
       "revId": "65c40b6c8df800c0573cb480a2c23bead3185602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b9ba58_6e602e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-05T12:44:23Z",
+      "side": 1,
+      "message": "Oh wow, thanks for fixing this! LGTM",
+      "revId": "65c40b6c8df800c0573cb480a2c23bead3185602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
