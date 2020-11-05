@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c226b1de_fbccc179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-05T11:41:55Z",
+      "side": 1,
+      "message": "PTAL, the layout test failed because there was no code section, in this case the offset is allowed to be zero.",
+      "revId": "1d82623069dd9617a01856d91d59d8dc28f1207a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
