@@ -129,7 +129,8 @@ TEST(DereferencePersistentHandle) {
     ph = phs->NewHandle(number);
   }
   {
-    LocalHeap local_heap(isolate->heap(), ThreadKind::kMain, std::move(phs));
+    LocalHeap local_heap(isolate->heap(), ThreadKind::kBackground,
+                         std::move(phs));
     UnparkedScope scope(&local_heap);
     CHECK_EQ(42, ph->value());
     DisallowHandleDereference disallow_scope;
@@ -141,21 +142,22 @@ TEST(NewPersistentHandleFailsWhenParked) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
-  LocalHeap local_heap(isolate->heap(), ThreadKind::kMain);
   // Fail here in debug mode: Persistent handles can't be created if local heap
   // is parked
-  local_heap.NewPersistentHandle(Smi::FromInt(1));
+  LocalHeap* local_heap = isolate->main_thread_local_isolate()->heap();
+  ParkedScope scope(local_heap);
+  local_heap->NewPersistentHandle(Smi::FromInt(1));
 }
 
 TEST(NewPersistentHandleFailsWhenParkedExplicit) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
-  LocalHeap local_heap(isolate->heap(), ThreadKind::kMain,
-                       isolate->NewPersistentHandles());
+  LocalHeap* local_heap = isolate->main_thread_local_isolate()->heap();
+  ParkedScope scope(local_heap);
   // Fail here in debug mode: Persistent handles can't be created if local heap
   // is parked
-  local_heap.NewPersistentHandle(Smi::FromInt(1));
+  local_heap->NewPersistentHandle(Smi::FromInt(1));
 }
 
 }  // anonymous namespace
