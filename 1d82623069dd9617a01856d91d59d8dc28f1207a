@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27e6971_7e0a0a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T14:57:53Z",
+      "side": 1,
+      "message": "Can you add a sentence which says what was fixed for the reland?",
+      "revId": "1d82623069dd9617a01856d91d59d8dc28f1207a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c226b1de_fbccc179",
@@ -14,6 +31,40 @@
       "writtenOn": "2020-11-05T11:41:55Z",
       "side": 1,
       "message": "PTAL, the layout test failed because there was no code section, in this case the offset is allowed to be zero.",
+      "revId": "1d82623069dd9617a01856d91d59d8dc28f1207a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df685a76_7c6fc531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T14:57:53Z",
+      "side": 1,
+      "message": "Oh, great that it was only the DCHECK itself :) \nLeft a comment to make it better though.",
+      "revId": "1d82623069dd9617a01856d91d59d8dc28f1207a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b454cd5_0461a0ea",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9980,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-05T14:57:53Z",
+      "side": 1,
+      "message": "I think this DCHECK does not check a lot, the error mode was that the whole {code} field was not set. So {code.is_empty()} would be true, and we would allow that.\nWhat we could do is this:\nDCHECK_IMPLIES(module-\u003enum_declared_functions \u003e 0, module-\u003ecode.offset() !\u003d 0);",
       "revId": "1d82623069dd9617a01856d91d59d8dc28f1207a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
