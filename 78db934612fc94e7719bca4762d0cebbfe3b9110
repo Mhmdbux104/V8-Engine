@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba3fad0c_368cfd74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-05T11:15:58Z",
+      "side": 1,
+      "message": "Re Storage: \n- You\u0027re right, HeapObjects cannot directly keep std:: objects alive (you can keep a reference to them via embedder fields, but that\u0027s a different story)\n- std objects cannot keep raw references to HeapObjects either, you must go through Handles (or Locals at the API level)\n\nI would probably store the assertions as single FixedArray on ModuleRequest\n\n  [key1, value1, location1, key2, value2, location2, ...]\n\nThis way we only need one additional field in the common case where we have no assertions.",
+      "parentUuid": "1e64f762_b14f072a",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "895af086_b9008ba2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
