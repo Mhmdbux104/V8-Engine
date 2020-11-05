@@ -219,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "156dafcb_7f67bd42",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "However calling GetFloat32RepresentationFor() has the side effect of creating a new Node, which can then be killed, but still, certainly we shouldn\u0027t have side effects here.\nIt is not easy to refactor the code of functions quite complex like GetFloat32RepresentationFor() or GetWord32RepresentationFor() to remove side effects, there can be many.\nBut I also see the problems with replicating the logic in a separate function, given that it would have to be kept in sync. Not sure what the best option is...",
+      "parentUuid": "695de040_3c6c4696",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b53e6c_1c3c871a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "cc945edb_b5a9d2e3",
+      "range": {
+        "startLine": 2700,
+        "startChar": 0,
+        "endLine": 2704,
+        "endChar": 7
+      },
+      "revId": "702feda6ebaa985dc17760c64c13492ffc8dd2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2fa6ff_efb2bb08",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-04T20:31:26Z",
       "side": 1,
       "message": "As far as I can tell, this doesn\u0027t actually check that the result is a BigInt as opposed to a number, but it would be better to also test that.",
+      "range": {
+        "startLine": 523,
+        "startChar": 38,
+        "endLine": 523,
+        "endChar": 59
+      },
+      "revId": "702feda6ebaa985dc17760c64c13492ffc8dd2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d955b8a0_18fd5e8e",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "This should be tested in\nbool CheckType\u003cint64_t\u003e(v8::Local\u003cv8::Value\u003e result)",
+      "parentUuid": "7e2fa6ff_efb2bb08",
       "range": {
         "startLine": 523,
         "startChar": 38,

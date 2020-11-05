@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e32e70_79a80310",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1afa78_384cfead",
+      "range": {
+        "startLine": 1897,
+        "startChar": 24,
+        "endLine": 1897,
+        "endChar": 38
+      },
+      "revId": "c894a4fa812823c0fa378b8dacfa6217761f4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3e1d16_7c6c203e",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-04T20:31:26Z",
       "side": 1,
       "message": "Instead, you could create an instance of JSWasmCallNode and then use the Argument() member function:\n\nJSWasmCallNode n(node);\n\nn.Argument(i)",
+      "range": {
+        "startLine": 1898,
+        "startChar": 20,
+        "endLine": 1898,
+        "endChar": 76
+      },
+      "revId": "c894a4fa812823c0fa378b8dacfa6217761f4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0bd6f_69190006",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3e1d16_7c6c203e",
       "range": {
         "startLine": 1898,
         "startChar": 20,
@@ -83,6 +131,54 @@
       "writtenOn": "2020-11-04T20:31:26Z",
       "side": 1,
       "message": "Why this static cast? As far as I can see, the value has type int already.",
+      "range": {
+        "startLine": 1911,
+        "startChar": 10,
+        "endLine": 1911,
+        "endChar": 26
+      },
+      "revId": "c894a4fa812823c0fa378b8dacfa6217761f4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a4ee07_4c4ed152",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6708c8ad_a34d62df",
+      "range": {
+        "startLine": 1911,
+        "startChar": 27,
+        "endLine": 1911,
+        "endChar": 74
+      },
+      "revId": "c894a4fa812823c0fa378b8dacfa6217761f4083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6058abda_bc9fce99",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-05T08:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d02aff_77f6474a",
       "range": {
         "startLine": 1911,
         "startChar": 10,
