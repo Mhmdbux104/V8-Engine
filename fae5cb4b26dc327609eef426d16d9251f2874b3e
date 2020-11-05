@@ -16,6 +16,24 @@
       "message": "What has been the process for deciding to enable this on Android?  Has there been any security review?\n\nThere is a risk that the Android platform has some fault handling behaviour that makes this insecure.  Examples would be in-process or out-of-process fault handling for the Java implementation or for crash reporting.",
       "revId": "fae5cb4b26dc327609eef426d16d9251f2874b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52a5510_ced87f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-05T09:31:36Z",
+      "side": 1,
+      "message": "There hasn\u0027t been a proper process or security review. Thanks for pointing out potential security concerns. For the current change, enabling it still requires that the embedder opts in, and in particular it would still be disabled by default on chrome on android AFAIK. Please let me know if you think this warrants a security review anyway.\n\nOne motivation was to get coverage for the arm64 changes, which we do plan to enable by default at least for the upcoming mac on apple silicon platform.\n\nThanks",
+      "parentUuid": "43b3873a_e5a87d14",
+      "revId": "fae5cb4b26dc327609eef426d16d9251f2874b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
