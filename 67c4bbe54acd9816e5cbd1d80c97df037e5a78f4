@@ -16,6 +16,24 @@
       "message": "I moved it so I can check for code_kind tiers easily.",
       "revId": "67c4bbe54acd9816e5cbd1d80c97df037e5a78f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08ad0b4_374aa695",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75ed31f6_ac9d6374",
+      "revId": "67c4bbe54acd9816e5cbd1d80c97df037e5a78f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

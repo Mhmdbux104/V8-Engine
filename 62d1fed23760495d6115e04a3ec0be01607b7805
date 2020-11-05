@@ -16,6 +16,80 @@
       "message": "Thanks, I addressed your comments. PTAL.",
       "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc012244_a234b78f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91752dd_46a3e883",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "(Chatted offline, and you were already aware of this, just mentioning again): runtime calls aren\u0027t free, in fact they\u0027re rather expensive. This 10x multiplier also multiplies runtime-profiler calls by 10x, I\u0027m curious whether this will start to be problematic.\n\nNote NCI will also be affected once TP is on-by-default.",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51bd6b6_404af6f3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "higher",
+      "range": {
+        "startLine": 572,
+        "startChar": 9,
+        "endLine": 572,
+        "endChar": 15
+      },
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d368970_b367b8ac",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "If order matters now (sorted by ascending tier), please document and static-assert it.",
+      "revId": "62d1fed23760495d6115e04a3ec0be01607b7805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

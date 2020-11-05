@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "589189ad_adb5c31f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "Oh, sorry, on second look I was wrong - there\u0027s two overloads of PrintTracePrefix, and the one used here does not have the info it needs to print code_kind. Could you perhaps pass in code_kind to PrintTracePrefix here? That\u0027ll also make the two overloads more consistent.",
+      "parentUuid": "d3abff77_e4cf714c",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "601511cc_4a445322",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 6
@@ -259,6 +277,24 @@
       "side": 1,
       "message": "This happens with TP-\u003eTF tier up. TP checks for optimization marker and calls GetOptimizedCodeNow. We should return back TP code, so we don\u0027t run unoptimized code for that case.",
       "parentUuid": "9828b9ae_8898ef50",
+      "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e27ed6_a30063aa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-05T09:51:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01d4f739_aa14816a",
       "revId": "01f2d675bfbff2a023e46399497580144c32d1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
