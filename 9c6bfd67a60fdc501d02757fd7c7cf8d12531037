@@ -34,6 +34,24 @@
       "parentUuid": "73eef0da_6ca6c82e",
       "revId": "9c6bfd67a60fdc501d02757fd7c7cf8d12531037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4012b5a8_6e1fef24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-05T12:13:19Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nSorry for the mistake before, we tried to reland the CL with a small change, but after click the reland button, gerrit created this CL and it\u0027s default to be active. We didn\u0027t mark it as WIP fast enough.\n\nBesides, I don\u0027t have the permission to access the issue that you mentioned, is it related to our permissions to mips files? Yu Yin(xwafish) is a owner of mips directories, but he can\u0027t +1 or +2 too, so it\u0027s indeed inconvenient for both of us.\n\nAnd thanks for your review!",
+      "parentUuid": "f5fcb237_d3e975cb",
+      "revId": "9c6bfd67a60fdc501d02757fd7c7cf8d12531037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
