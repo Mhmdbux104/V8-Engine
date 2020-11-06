@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a79678_f80f8f8f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9652,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-11-06T10:43:10Z",
+      "side": 1,
+      "message": "A CHECK is also fine since this will run in mksnapshot only.\n\nGenerally you use a CHECK vs a DCHECK where you need to crash because the alternative is something worse happening like you\u0027re reading potentially untrusted data and to carry on with something unexpected could result in an exploit. In this case a DCHECK ensures that a broken change never gets past the trybots (because it would fail in debug builds) so it would never land.\n\nYou don\u0027t use CHECKS to guard against programming errors. But this advice generally applies to something actually running in the browser. For mksnapshot I think CHECK is fine so long as it doesn\u0027t slow down stuff too much, which this won\u0027t.",
+      "parentUuid": "d3e8d045_cf2d938a",
+      "range": {
+        "startLine": 9652,
+        "startChar": 2,
+        "endLine": 9652,
+        "endChar": 46
+      },
+      "revId": "d8d81cfa66d3bf43b54c2ee046fccbca2ed8c027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "37403f0f_67a5bb20",
@@ -142,6 +166,30 @@
       "side": 1,
       "message": "I just copied the comment above in line 3168 since these method declarations are private. I wanted to keep it as-is. WDYT?",
       "parentUuid": "6a2b2e33_ed236b45",
+      "range": {
+        "startLine": 3745,
+        "startChar": 10,
+        "endLine": 3745,
+        "endChar": 18
+      },
+      "revId": "d8d81cfa66d3bf43b54c2ee046fccbca2ed8c027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c2e2c0_61f84667",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3745,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-11-06T10:43:10Z",
+      "side": 1,
+      "message": "Oh I see. In which case go ahead.",
+      "parentUuid": "8136a1b1_95b6fa30",
       "range": {
         "startLine": 3745,
         "startChar": 10,
