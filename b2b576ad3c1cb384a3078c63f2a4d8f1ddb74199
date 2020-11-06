@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde5f1f4_8fe91917",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-11-06T08:36:35Z",
+      "side": 1,
+      "message": "I think this needs to be V8_HOST_ARCH_ARM64, because it won\u0027t work otherwise for simulator builds which are still necessary when cross-compiling. The same might apply to the Android part above as the mcontexts are always host architecture specific.",
+      "revId": "b2b576ad3c1cb384a3078c63f2a4d8f1ddb74199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
