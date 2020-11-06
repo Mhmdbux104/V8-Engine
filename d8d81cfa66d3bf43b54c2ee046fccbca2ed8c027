@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df5f798_c1b04dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-06T09:57:49Z",
+      "side": 1,
+      "message": "Dan PTAL",
+      "revId": "d8d81cfa66d3bf43b54c2ee046fccbca2ed8c027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37403f0f_67a5bb20",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9675,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-06T09:57:49Z",
+      "side": 1,
+      "message": "This method and below can only be called with a FixedArrayBase. If we have access to \"if constexpr\" (C++17 feature) we could have only one template method.",
+      "range": {
+        "startLine": 9675,
+        "startChar": 4,
+        "endLine": 9675,
+        "endChar": 32
+      },
+      "revId": "d8d81cfa66d3bf43b54c2ee046fccbca2ed8c027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
