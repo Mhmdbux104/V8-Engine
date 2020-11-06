@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "04927f2a60ee4fa9ff5204542b3c772c7880b7c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64cb25db_df2bb985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-06T11:27:38Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "04927f2a60ee4fa9ff5204542b3c772c7880b7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cacae9b_d55f4ea6",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-06T11:27:38Z",
+      "side": 1,
+      "message": "old_generation_allocation_limit_.load(std::memory_order_relaxed) otherwise it would do a synchronizing load.",
+      "range": {
+        "startLine": 1882,
+        "startChar": 11,
+        "endLine": 1882,
+        "endChar": 43
+      },
+      "revId": "04927f2a60ee4fa9ff5204542b3c772c7880b7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
