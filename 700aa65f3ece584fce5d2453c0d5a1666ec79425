@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dcf913_1f6743c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-06T18:36:00Z",
+      "side": 1,
+      "message": "[x64] or are you planning to update other platforms too?",
+      "revId": "700aa65f3ece584fce5d2453c0d5a1666ec79425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcf0787_f098a486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-06T18:36:00Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "700aa65f3ece584fce5d2453c0d5a1666ec79425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fff27d_8c9284c9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-06T18:36:00Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t belong here.",
+      "revId": "700aa65f3ece584fce5d2453c0d5a1666ec79425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
