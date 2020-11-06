@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2fa104_719fb72c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-06T10:12:06Z",
+      "side": 1,
+      "message": "LGTM, thanks! Didn\u0027t press +2 in case you\u0027d like Zhi to take a look too before submitting.",
+      "revId": "80fc375be64649f85d8fe94e35ed7548a2786b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
