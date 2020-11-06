@@ -991,10 +991,6 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // kSetOverflowToMin.
   TNode<Int32T> TruncateFloat32ToInt32(SloppyTNode<Float32T> value);
 
-  // No-op that guarantees that the value is kept alive till this point even
-  // if GC happens.
-  Node* Retain(Node* value);
-
   // Projections
   Node* Projection(int index, Node* value);
 
@@ -1007,11 +1003,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   }
 
   // Calls
-  template <class... TArgs>
-  TNode<Object> CallRuntime(Runtime::FunctionId function, TNode<Object> context,
-                            TArgs... args) {
-    return CallRuntimeImpl(function, context,
-                           {implicit_cast<TNode<Object>>(args)...});
+  template <class T = Object, class... TArgs>
+  TNode<T> CallRuntime(Runtime::FunctionId function, TNode<Object> context,
+                       TArgs... args) {
+    return UncheckedCast<T>(CallRuntimeImpl(
+        function, context, {implicit_cast<TNode<Object>>(args)...}));
   }
 
   template <class... TArgs>
@@ -1046,6 +1042,15 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                     TNode<Code> target, TNode<Object> context, TArgs... args) {
     return UncheckedCast<T>(CallStubR(StubCallMode::kCallCodeObject, descriptor,
                                       1, target, context, args...));
+  }
+
+  template <class T1 = Object, class T2 = Object, class... TArgs>
+  TNode<PairT<T1, T2>> CallStubPair(const CallInterfaceDescriptor& descriptor,
+                                    TNode<Object> target, TNode<Object> context,
+                                    TArgs... args) {
+    return UncheckedCast<PairT<T1, T2>>(CallStubR(StubCallMode::kCallCodeObject,
+                                                  descriptor, 2, target,
+                                                  context, args...));
   }
 
   template <class... TArgs>
@@ -1212,9 +1217,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
       Node* function, MachineType return_type, SaveFPRegsMode mode,
       std::initializer_list<CFunctionArg> args);
 
-  TNode<Object> CallRuntimeImpl(Runtime::FunctionId function,
-                                TNode<Object> context,
-                                std::initializer_list<TNode<Object>> args);
+  Node* CallRuntimeImpl(Runtime::FunctionId function, TNode<Object> context,
+                        std::initializer_list<TNode<Object>> args);
 
   void TailCallRuntimeImpl(Runtime::FunctionId function, TNode<Int32T> arity,
                            TNode<Object> context,

@@ -21,7 +21,6 @@ namespace internal {
 namespace interpreter {
 
 using compiler::CodeAssemblerState;
-using compiler::Node;
 
 InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
                                            Bytecode bytecode,
@@ -990,13 +989,12 @@ TNode<Object> InterpreterAssembler::ConstructWithSpread(
                   UndefinedConstant());
 }
 
-Node* InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
-                                         TNode<Context> context,
-                                         const RegListNodePair& args,
-                                         int result_size) {
+TNode<Object> InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
+                                                 TNode<Context> context,
+                                                 const RegListNodePair& args) {
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
   DCHECK(Bytecodes::IsCallRuntime(bytecode_));
-  Callable callable = CodeFactory::InterpreterCEntry(isolate(), result_size);
+  Callable callable = CodeFactory::InterpreterCEntry(isolate(), 1);
   TNode<Code> code_target = HeapConstant(callable.code());
 
   // Get the function entry from the function id.
@@ -1009,9 +1007,31 @@ Node* InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
   TNode<RawPtrT> function_entry = Load<RawPtrT>(
       function, IntPtrConstant(offsetof(Runtime::Function, entry)));
 
-  return CallStubR(StubCallMode::kCallCodeObject, callable.descriptor(),
-                   result_size, code_target, context, args.reg_count(),
-                   args.base_reg_location(), function_entry);
+  return CallStub(callable.descriptor(), code_target, context, args.reg_count(),
+                  args.base_reg_location(), function_entry);
+}
+
+TNode<PairT<Object, Object>> InterpreterAssembler::CallRuntimePairN(
+    TNode<Uint32T> function_id, TNode<Context> context,
+    const RegListNodePair& args) {
+  DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
+  DCHECK(Bytecodes::IsCallRuntime(bytecode_));
+  Callable callable = CodeFactory::InterpreterCEntry(isolate(), 2);
+  TNode<Code> code_target = HeapConstant(callable.code());
+
+  // Get the function entry from the function id.
+  TNode<RawPtrT> function_table = ReinterpretCast<RawPtrT>(ExternalConstant(
+      ExternalReference::runtime_function_table_address(isolate())));
+  TNode<Word32T> function_offset =
+      Int32Mul(function_id, Int32Constant(sizeof(Runtime::Function)));
+  TNode<WordT> function =
+      IntPtrAdd(function_table, ChangeUint32ToWord(function_offset));
+  TNode<RawPtrT> function_entry = Load<RawPtrT>(
+      function, IntPtrConstant(offsetof(Runtime::Function, entry)));
+
+  return CallStubPair(callable.descriptor(), code_target, context,
+                      args.reg_count(), args.base_reg_location(),
+                      function_entry);
 }
 
 void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight,

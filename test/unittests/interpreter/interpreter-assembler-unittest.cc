@@ -470,41 +470,68 @@ TARGET_TEST_F(InterpreterAssemblerTest, CallRuntime2) {
   }
 }
 
-TARGET_TEST_F(InterpreterAssemblerTest, CallRuntime) {
-  const int kResultSizes[] = {1, 2};
+TARGET_TEST_F(InterpreterAssemblerTest, CallRuntimeN) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
-    TRACED_FOREACH(int, result_size, kResultSizes) {
-      if (Bytecodes::IsCallRuntime(bytecode)) {
-        InterpreterAssemblerTestState state(this, bytecode);
-        InterpreterAssemblerForTest m(&state, bytecode);
-        Callable builtin =
-            CodeFactory::InterpreterCEntry(isolate(), result_size);
+    if (Bytecodes::IsCallRuntime(bytecode)) {
+      InterpreterAssemblerTestState state(this, bytecode);
+      InterpreterAssemblerForTest m(&state, bytecode);
+      Callable builtin = CodeFactory::InterpreterCEntry(isolate(), 1);
 
-        TNode<Uint32T> function_id = m.Uint32Constant(0);
-        InterpreterAssembler::RegListNodePair registers(m.IntPtrConstant(1),
-                                                        m.Int32Constant(2));
-        TNode<Context> context = m.ReinterpretCast<Context>(m.Int32Constant(4));
+      TNode<Uint32T> function_id = m.Uint32Constant(0);
+      InterpreterAssembler::RegListNodePair registers(m.IntPtrConstant(1),
+                                                      m.Int32Constant(2));
+      TNode<Context> context = m.ReinterpretCast<Context>(m.Int32Constant(4));
 
-        Matcher<Node*> function_table = c::IsExternalConstant(
-            ExternalReference::runtime_function_table_address_for_unittests(
-                isolate()));
-        Matcher<Node*> function =
-            c::IsIntPtrAdd(function_table,
-                           c::IsChangeUint32ToWord(c::IsInt32Mul(
-                               Eq(function_id),
-                               c::IsInt32Constant(sizeof(Runtime::Function)))));
-        Matcher<Node*> function_entry =
-            m.IsLoad(MachineType::Pointer(), function,
-                     c::IsIntPtrConstant(offsetof(Runtime::Function, entry)));
+      Matcher<Node*> function_table = c::IsExternalConstant(
+          ExternalReference::runtime_function_table_address_for_unittests(
+              isolate()));
+      Matcher<Node*> function = c::IsIntPtrAdd(
+          function_table,
+          c::IsChangeUint32ToWord(c::IsInt32Mul(
+              Eq(function_id), c::IsInt32Constant(sizeof(Runtime::Function)))));
+      Matcher<Node*> function_entry =
+          m.IsLoad(MachineType::Pointer(), function,
+                   c::IsIntPtrConstant(offsetof(Runtime::Function, entry)));
 
-        Node* call_runtime =
-            m.CallRuntimeN(function_id, context, registers, result_size);
-        EXPECT_THAT(call_runtime,
-                    c::IsCall(_, c::IsHeapConstant(builtin.code()),
-                              Eq(registers.reg_count()),
-                              Eq(registers.base_reg_location()), function_entry,
-                              Eq(context), _, _));
-      }
+      TNode<Object> call_runtime =
+          m.CallRuntimeN(function_id, context, registers);
+      EXPECT_THAT(call_runtime, c::IsCall(_, c::IsHeapConstant(builtin.code()),
+                                          Eq(registers.reg_count()),
+                                          Eq(registers.base_reg_location()),
+                                          function_entry, Eq(context), _, _));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, CallRuntimePairN) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    if (Bytecodes::IsCallRuntime(bytecode)) {
+      InterpreterAssemblerTestState state(this, bytecode);
+      InterpreterAssemblerForTest m(&state, bytecode);
+      Callable builtin = CodeFactory::InterpreterCEntry(isolate(), 1);
+
+      TNode<Uint32T> function_id = m.Uint32Constant(0);
+      InterpreterAssembler::RegListNodePair registers(m.IntPtrConstant(1),
+                                                      m.Int32Constant(2));
+      TNode<Context> context = m.ReinterpretCast<Context>(m.Int32Constant(4));
+
+      Matcher<Node*> function_table = c::IsExternalConstant(
+          ExternalReference::runtime_function_table_address_for_unittests(
+              isolate()));
+      Matcher<Node*> function = c::IsIntPtrAdd(
+          function_table,
+          c::IsChangeUint32ToWord(c::IsInt32Mul(
+              Eq(function_id), c::IsInt32Constant(sizeof(Runtime::Function)))));
+      Matcher<Node*> function_entry =
+          m.IsLoad(MachineType::Pointer(), function,
+                   c::IsIntPtrConstant(offsetof(Runtime::Function, entry)));
+
+      TNode<PairT<Object, Object>> call_runtime =
+          m.CallRuntimePairN(function_id, context, registers);
+      EXPECT_THAT(call_runtime, c::IsCall(_, c::IsHeapConstant(builtin.code()),
+                                          Eq(registers.reg_count()),
+                                          Eq(registers.base_reg_location()),
+                                          function_entry, Eq(context), _, _));
     }
   }
 }
