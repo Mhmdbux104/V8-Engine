@@ -16,6 +16,23 @@
       "message": "Guessing at reviewers here...",
       "revId": "9b2cdd575b8e308c71e604489bd31c1c79ae30ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c05acf_f7d337fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-06T08:33:09Z",
+      "side": 1,
+      "message": "If you haven\u0027t done so already, please sign the CLA as described on https://v8.dev/docs/contribute. You may also want to add yourself to the AUTHORS file.",
+      "revId": "9b2cdd575b8e308c71e604489bd31c1c79ae30ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
