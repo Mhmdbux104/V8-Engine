@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9b4f48_d828590d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-06T01:33:32Z",
+      "side": 1,
+      "message": "This change only affects mips platform, PTAL, thanks!",
+      "revId": "85570741126971e27ea140c0e9130d7cc4eb542e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
