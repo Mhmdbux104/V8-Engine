@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174c1b34_e5ac1fb9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-06T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d5abcb_8c04a2bd",
+      "range": {
+        "startLine": 951,
+        "startChar": 4,
+        "endLine": 951,
+        "endChar": 67
+      },
+      "revId": "9501987eca0163a6335bf15863642f281d523944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9702048b_76d0d41b",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-06T13:12:27Z",
       "side": 1,
       "message": "This is a bit subtle. Can we move this to the place that creates the main heap? So that the constructor always creates a parked heap?",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "9501987eca0163a6335bf15863642f281d523944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba919af3_02531621",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-06T15:17:01Z",
+      "side": 1,
+      "message": "We could have the Isolate set the state to Running (in Isolate::Init)? Alternatively we could initialize state_ here to Parked and then overwrite it in the body of the function? Or do you prefer a different solution?",
+      "parentUuid": "9702048b_76d0d41b",
       "range": {
         "startLine": 45,
         "startChar": 13,
