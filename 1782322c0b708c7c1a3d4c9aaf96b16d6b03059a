@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3671a8f1_dc95b8ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-06T13:05:06Z",
+      "side": 1,
+      "message": "Could you take a first quick look at the CL?\n\nIf you consider the CL too large we could split it up (e.g. moving ParkedScope in a separate CL).\n\nAfter landing we could also remove/hide the constructor in LocalHeap/LocalIsolate that takes the ThreadKind as argument. Only Isolate can create such a LocalIsolate.",
+      "revId": "1782322c0b708c7c1a3d4c9aaf96b16d6b03059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c018e88e_ab6de1fd",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-06T13:05:06Z",
+      "side": 1,
+      "message": "The braces here ensure that the destructor of Context::Scope are run before isolate_-\u003eExit().",
+      "revId": "1782322c0b708c7c1a3d4c9aaf96b16d6b03059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
