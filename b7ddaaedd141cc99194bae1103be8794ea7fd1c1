@@ -22,6 +22,30 @@
       },
       "revId": "b7ddaaedd141cc99194bae1103be8794ea7fd1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8276b0fa_b7c222a8",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1291484
+      },
+      "writtenOn": "2020-11-06T20:11:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ca6aa2_f12ae951",
+      "range": {
+        "startLine": 156,
+        "startChar": 25,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "b7ddaaedd141cc99194bae1103be8794ea7fd1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
