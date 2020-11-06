@@ -191,12 +191,13 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
                                     TNode<UintPtrT> slot_id,
                                     TNode<HeapObject> maybe_feedback_vector);
 
-  // Call runtime function with |args| arguments which will return |return_size|
-  // number of values.
-  compiler::Node* CallRuntimeN(TNode<Uint32T> function_id,
-                               TNode<Context> context,
-                               const RegListNodePair& args,
-                               int return_size = 1);
+  // Call runtime function with |args| arguments returning one value.
+  TNode<Object> CallRuntimeN(TNode<Uint32T> function_id, TNode<Context> context,
+                             const RegListNodePair& args);
+  // Call runtime function with |args| arguments returning two values.
+  TNode<PairT<Object, Object>> CallRuntimePairN(TNode<Uint32T> function_id,
+                                                TNode<Context> context,
+                                                const RegListNodePair& args);
 
   // Jump forward relative to the current bytecode by the |jump_offset|.
   void Jump(TNode<IntPtrT> jump_offset);
