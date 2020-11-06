@@ -5213,11 +5213,26 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     }
   }
   inputs[c_arg_count + 1] = fast_api_call_stack_slot_;
+
+  Node* target_address = __ ExternalConstant(
+      ExternalReference::fast_api_call_target_address(isolate()));
+
+#ifdef V8_TARGET_ARCH_64_BIT
+  MachineRepresentation store_rep = MachineRepresentation::kWord64;
+#else
+  MachineRepresentation store_rep = MachineRepresentation::kWord32;
+#endif
+  __ Store(StoreRepresentation(store_rep, WriteBarrierKind::kNoWriteBarrier),
+           target_address, 0, inputs[0]);
+
   inputs[c_arg_count + 2] = __ effect();
   inputs[c_arg_count + 3] = __ control();
 
   __ Call(call_descriptor,
           c_arg_count + FastApiCallNode::kFastCallExtraInputCount, inputs);
+
+  __ Store(StoreRepresentation(store_rep, WriteBarrierKind::kNoWriteBarrier),
+           target_address, 0, jsgraph()->ZeroConstant());
 
   // Generate the load from `fast_api_call_stack_slot_`.
   Node* load = __ Load(MachineType::Int32(), fast_api_call_stack_slot_, 0);
