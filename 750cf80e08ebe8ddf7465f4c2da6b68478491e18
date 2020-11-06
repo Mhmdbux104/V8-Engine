@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "645f8018_17f480a3",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-06T00:55:46Z",
+      "side": 1,
+      "message": "I\u0027ve updated it to use a three-way comparison to eliminate the duplicated comparisons.\n\nAs written I think the ordering will be\nspecifier: \u0027foo\u0027, assertions: [\u0027a\u0027: \u0027\u0027, \u0027b\u0027: \u0027\u0027]\nbefore\nspecifier: \u0027foo\u0027, assertions: [\u0027z\u0027: \u0027\u0027]\n\nbecause the different assertion keys will cause the ModuleRequest comparison to return before even looking at the assertion values.  I added a test for this case.",
+      "parentUuid": "117b777a_4a7785fd",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "750cf80e08ebe8ddf7465f4c2da6b68478491e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a1fd23_320a3fbf",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-05T09:04:39Z",
       "side": 1,
       "message": "Not super important:\n\nMight be slightly more elegant to get rid of the nested for-if structure, and instead do:\n\nauto module_iterator \u003d descriptor-\u003emodule_requests().begin();\n// assert stuff about the first one\n++module_iterator;\n// assert stuff about the second one\netc.",
+      "range": {
+        "startLine": 8333,
+        "startChar": 0,
+        "endLine": 8334,
+        "endChar": 17
+      },
+      "revId": "750cf80e08ebe8ddf7465f4c2da6b68478491e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2007b5ed_2f0c6e66",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8334,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-06T00:55:46Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a better way.  I\u0027ve changed it.",
+      "parentUuid": "f9a1fd23_320a3fbf",
       "range": {
         "startLine": 8333,
         "startChar": 0,

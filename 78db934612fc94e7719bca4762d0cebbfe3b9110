@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "857f3610_d16a5995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-06T00:55:46Z",
+      "side": 1,
+      "message": "Re Marja\u0027s question about the unsorted list: yes, one issue is that deduping fails and we end up creating two ModuleRequests.  I failed to point out a more important point though which is that the spec mandates that the assertions are sorted by key to prevent hosts from relying on the order that the assertions appear in the import statement.  In https://tc39.es/proposal-import-assertions/#sec-import-call-runtime-semantics-evaluation:\nf. Sort assertions by the code point order of the [[Key]] of each entry. NOTE: This sorting is observable only in that hosts are prohibited from distinguishing among assertions by the order they occur in.\n\nSo I think parsing into a map initially is a good way to achieve this sorting, even if we move the sorted assertions to a list later.\n\nRe Camillo\u0027s suggestion to use a single FixedArray: That\u0027s a good idea, I\u0027ve made that change.",
+      "parentUuid": "ba3fad0c_368cfd74",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "78db934612fc94e7719bca4762d0cebbfe3b9110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "895af086_b9008ba2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
