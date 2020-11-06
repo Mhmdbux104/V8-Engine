@@ -16,6 +16,69 @@
       "message": "Thanks for the reviews!  Addressed issues in latest patchset.",
       "revId": "934329c2a50894d64ab37284843549665d27f913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99d2bd4_f9795076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-06T08:46:22Z",
+      "side": 1,
+      "message": "Otherwise looks good, I think there are two open problems regarding the sorting.\n\nJust to double-check my understanding: sorting the module requests is not governed by any spec, but it will be observable via the V8 API? So we should return them in a non-surprising order.",
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac40ac2_22bb7b5a",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-06T08:46:22Z",
+      "side": 1,
+      "message": "Whoopsie, this means that \"foo\" will be sorted before \"baaaaaar\". Probably not what you want. Can you add a test?\n\n(This affects when looking at specifiers, keys and values, when sorting.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec69139e_69a2f611",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-06T08:46:22Z",
+      "side": 1,
+      "message": "Maybe you misunderstood my example regarding this.\n\nBecause of this if statement, if the import assertion sizes don\u0027t match, we don\u0027t look at the keys or the values, but sort based on size.\n\nSo we get situations where the assertions\n[z: \u0027whatever\u0027]\nare sorted before\n[a: \u0027whatever\u0027, b: \u0027whatever\u0027]\n\nAfaict you still don\u0027t have a test for the case where\n- the specifiers are the same\n- both lines have a non-empty set of import assertions\n- the sizes of the import assertions differ",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
