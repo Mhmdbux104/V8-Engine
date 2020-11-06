@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b1a6da_8f0af83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-06T17:29:19Z",
+      "side": 1,
+      "message": "Santiago, PTAL thanks.",
+      "revId": "b2f14f40130d7b10188a6cd2cb7a734ad5710e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7ef863_8c793c35",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-06T17:29:19Z",
+      "side": 1,
+      "message": "This moves back to Node*, but it is private in code-assembler, and enables us to better template the public methods that call this.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 2,
+        "endLine": 1212,
+        "endChar": 7
+      },
+      "revId": "b2f14f40130d7b10188a6cd2cb7a734ad5710e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd98c34_b388f9d8",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-06T17:29:19Z",
+      "side": 1,
+      "message": "Moving this to be private.",
+      "revId": "b2f14f40130d7b10188a6cd2cb7a734ad5710e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
