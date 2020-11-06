@@ -16,6 +16,23 @@
       "message": "Mythri PTAL",
       "revId": "a7fd98d2df0fc1f0891c1e358051244e9bef1a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69df2686_824f486a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-06T13:04:13Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "a7fd98d2df0fc1f0891c1e358051244e9bef1a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
