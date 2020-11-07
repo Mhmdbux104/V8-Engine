@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2694715_592940a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-07T00:54:52Z",
+      "side": 1,
+      "message": "I just realized I\u0027ve been conflating the sorting of the import assertions with the sorting of the module requests.\n\nThe sorting of the import assertions for a given request, done in the parser in ParseImportAssertClause() as the assertions are put into the ImportAssertions map, *will* be publicly observable.  The assertions for a ModuleRequest will be provided from the API sorted by the assertion keys.  This sorted order is preserved when copying them from an AstRequest into the import_assertions_array on a v8::internal::ModuleRequest.\n\nOn the other hand, the order of the module requests produced using the comparison  functions I\u0027ve been changing in this CL will *not* be observable via the V8 API.  ModuleRequests will continue to be exposed to the API in the order that they appeared in the source code.  This ordering is preserved using ModuleRequestLocation::index when they are added to the module_requests array in SourceTextModuleInfo::New.  So, this compare function must deduplicate requests reliably, and apparently it must be stable per https://chromium-review.googlesource.com/c/v8/v8/+/1131503/, but it is less important that it produce an intuitive ordering since the order will not be observable on the API after all.\n\nSo now I\u0027m wondering if I should roll back the changes from patchset 14, since it was a bit simpler before and doesn\u0027t actually affect the public API surface.\n\nSorry for the mixup here.",
+      "parentUuid": "e99d2bd4_f9795076",
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac40ac2_22bb7b5a",
         "filename": "src/ast/modules.cc",
         "patchSetId": 13
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4381898b_54d3bda5",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-07T00:54:52Z",
+      "side": 1,
+      "message": "Yes, the way this is written, short strings will always be ordered before longer strings.  My understanding is that this was already the case for specifiers with how SourceTextModuleDescriptor::AstRawStringComparer::operator() was originally written, where the length check at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ast/modules.cc;l\u003d27 would always sort the shorter string before a longer string without even looking at the lexicographic ordering. (I just looked it up and learned that this is called a https://en.wikipedia.org/wiki/Shortlex_order 😊).\nI assumed it was written this way by-design, maybe because comparisons would be faster for comparisons like (\"aaaaa\", \"aaaaaaab\"), because they could be compared by just a length check rather than walking the strings until a different character is found.  So I just kept the behavior and applied it to the key/value strings as well.\n\nBut I see your point that a lexicographic ordering is more intuitive.   I\u0027ve switched it to that in the latest patchset.  Note, I basically copied code from https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ast/ast-value-factory.cc;l\u003d125;drc\u003d1066e389d45dd39f22f2daf582fc56948d5cc480;bpv\u003d1;bpt\u003d0, switching it to a 3-way comparison.  Per the comment in CompareCharsUnsigned https://source.chromium.org/chromium/chromium/src/+/master:v8/src/utils/utils.h;l\u003d337;drc\u003d1066e389d45dd39f22f2daf582fc56948d5cc480;bpv\u003d1;bpt\u003d1 I guess using memcmp directly won\u0027t always produce the right lexicographic result.\n\nAll that said, see my note on this sort not actually being observable in the API after all, so maybe I should change this back.",
+      "parentUuid": "aac40ac2_22bb7b5a",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec69139e_69a2f611",
         "filename": "src/ast/modules.cc",
         "patchSetId": 13
@@ -71,6 +113,30 @@
       "writtenOn": "2020-11-06T08:46:22Z",
       "side": 1,
       "message": "Maybe you misunderstood my example regarding this.\n\nBecause of this if statement, if the import assertion sizes don\u0027t match, we don\u0027t look at the keys or the values, but sort based on size.\n\nSo we get situations where the assertions\n[z: \u0027whatever\u0027]\nare sorted before\n[a: \u0027whatever\u0027, b: \u0027whatever\u0027]\n\nAfaict you still don\u0027t have a test for the case where\n- the specifiers are the same\n- both lines have a non-empty set of import assertions\n- the sizes of the import assertions differ",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92259be8_d742845e",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-07T00:54:52Z",
+      "side": 1,
+      "message": "Yes, sorry, I missed that in your example there was a different number of assertions.\n\nI think either would be technically fine here, but since we\u0027re switching the string comparisons to a lexicographic sort then it makes sense to do the analogous behavior for this.  I\u0027ve done so in the latest patchset.\n\nAnd I added a test case that I think actually tests the case you were talking about this time. 😊\n\nAll that said, see my note on this sort not actually being observable in the API after all, so maybe I should change this back.",
+      "parentUuid": "ec69139e_69a2f611",
       "range": {
         "startLine": 43,
         "startChar": 0,
