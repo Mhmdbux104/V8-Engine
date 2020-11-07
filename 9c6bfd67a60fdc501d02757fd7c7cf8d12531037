@@ -52,6 +52,24 @@
       "parentUuid": "f5fcb237_d3e975cb",
       "revId": "9c6bfd67a60fdc501d02757fd7c7cf8d12531037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1300a61_8df2eb8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-07T01:25:03Z",
+      "side": 1,
+      "message": "hi,Jakob , we are not full committer, can you help to land this patch？ thank you！",
+      "parentUuid": "4012b5a8_6e1fef24",
+      "revId": "9c6bfd67a60fdc501d02757fd7c7cf8d12531037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
