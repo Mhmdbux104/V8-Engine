@@ -551,6 +551,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return value ? Int32TrueConstant() : Int32FalseConstant();
   }
 
+  bool IsMapOffsetConstant(Node* node);
+
   bool ToInt32Constant(Node* node, int32_t* out_value);
   bool ToInt64Constant(Node* node, int64_t* out_value);
   bool ToIntPtrConstant(Node* node, intptr_t* out_value);
@@ -743,7 +745,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* LoadFromObject(MachineType type, TNode<HeapObject> object,
                        TNode<IntPtrT> offset);
 
+#ifdef V8_MAP_PACKING
+  Node* PackMapWord(Node* value);
+#endif
+
   // Load a value from the root array.
+  Node* LoadFiller(RootIndex root_index);
   TNode<Object> LoadRoot(RootIndex root_index);
 
   // Store value to raw memory location.

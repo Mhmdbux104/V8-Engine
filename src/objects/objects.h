@@ -754,6 +754,9 @@ V8_INLINE static bool HasWeakHeapObjectTag(const Object value) {
 // encoded in the first word.  The class MapWord is an abstraction of the
 // value in a heap object's first word.
 class MapWord {
+  // ReadOnlyRoots needs to construct MapWord from a packed map pointer.
+  friend class ReadOnlyRoots;
+
  public:
   // Normal state: the map word contains a map pointer.
 
