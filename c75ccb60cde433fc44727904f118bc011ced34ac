@@ -310,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ea691b_124d3107",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc001ac0_89a5dfc4",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0650180_31ebb9ad",
@@ -698,6 +716,24 @@
       "side": 1,
       "message": "I don\u0027t see how the two shifts are equivalent to (\u0026 ~kMapWordMetadataMask).",
       "parentUuid": "78d67de2_46193de9",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81be6552_16584b28",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Ah I see the problem.\n\nMy design of encoding metadata into map-words is always putting the metadata in the highest two bytes (which are unused bytes for x64 pointers). I need to shift the mapword by 16 bits instead of two here to remove the metadata.\n\n---\n\nFixed.",
+      "parentUuid": "0753f1c7_5608a116",
       "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

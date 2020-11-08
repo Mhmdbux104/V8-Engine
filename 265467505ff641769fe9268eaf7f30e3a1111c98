@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79d7f5bf_e9910390",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10551,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "The problem for this solution is that by using IntPtrConstant, root_value will not be registered as a HeapConstant. Seems that the root table objects will be moved (during serialization?) and root_value will point to some dead memory and cause segfault.\n\nIf I use HeapConstant instead of IntPtrConstant, there will be a DCHECK failure during serialization saying that this is not an object.\n\nPerhaps this won\u0027t be any performance problem after serialization is done. The address of one-word filler map is fixed after serialization and then the constant propagation will reduce the dynamic packing operations here (?)",
+      "parentUuid": "e41a4431_206de3a2",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3561b4c5_2297804e",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 16
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-03T16:37:56Z",
       "side": 1,
       "message": "Let\u0027s remove these DCHECKs, you already added some to LoadRoot.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca211eb_3c601e5f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10554,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3561b4c5_2297804e",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd8faf2_09c11ed9",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0cab10_1390e4dc",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7da04fc0_0fd25096",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5be195_46906d47",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da04fc0_0fd25096",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5358de6_5d6a05b6",
@@ -82,6 +154,24 @@
       "writtenOn": "2020-11-03T16:37:56Z",
       "side": 1,
       "message": "Why do you need this unchecked version?",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b962a7c4_6d5d6b8a",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Probably this one is unnecessary. This is used in `HeapObject::set_map_after_allocation` because the map may be null at this time. Since the DCHECKs in `FromMap` already considered this null pointer case, I\u0027ve removed all `FromMapUnchecked`s and replaceed with `FromMap`.",
+      "parentUuid": "e5358de6_5d6a05b6",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd65d391_8f154e8c",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "I tried a few solutions to make the MapWord constructor private:\n\n1. Add a public `MapWord(Map map)` constructor. This is similar to `MapWord::FromMap`. But the function body cannot be placed in objects.h (where MapWord is defined) because Map is incomplete type when processing objects.h. If I move the implementation to objects-inl.h, then roots-inl.h will not be able to use it because objects-inl.h recursively includes roots-inl.h.\n\n2. Use `MapWord::FromMap` here. Same problem as the above solution#1.\n\nSo for now, I just make the MapWord constructors private and make `ReadOnlyRoots` as a friend class of `MapWord` so it can access its private constructors.\n\nAnother solution would be moving the implementation of this ReadOnlyRoots::one_pointer_filler_map_word or MapWord::FromMap to other header files?",
+      "parentUuid": "2b4de028_434d7934",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a1ad8fc_00b829a5",
         "filename": "src/roots/roots.h",
         "patchSetId": 16
@@ -122,6 +236,24 @@
       "writtenOn": "2020-11-03T16:37:56Z",
       "side": 1,
       "message": "Pleae add an explaining comment.",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3875f19d_102e3190",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1ad8fc_00b829a5",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +289,24 @@
       "side": 1,
       "message": "Hi Wenyu,\n\ninstead of using RawFastPropertyAtPutNoWriteBarrier here, could you do the store using a store method from TaggedField, where you pass the value at type MapWord? (I saw that TaggedField\u0027s template type T can already be MapWord). And create a helper function for that if it\u0027s useful elsewhere.",
       "parentUuid": "2cb3d7af_a6d028b5",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13809733_a1075935",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-08T12:08:27Z",
+      "side": 1,
+      "message": "I added JSObject::WriteFillerMapNoWritebarrier to replace the use of RawFastPropertyAtPutNoWriteBarrier here. It directly accepts a MapWord instead of an Object, so the Object-\u003eMapword conversion here is also removed.",
+      "parentUuid": "a7baa8fd_91712f36",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
