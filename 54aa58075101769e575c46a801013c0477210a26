@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ff32e10_92a8c937",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-09T05:05:33Z",
+      "side": 1,
+      "message": "We need to check if the conversion is possible because otherwise for example, with a test like:\n\nfunction test(arg) {\n  var result \u003d i32_square(arg);\n  return result;\n}\n%PrepareFunctionForOptimization(test);\ntest(\"test\");\n%OptimizeFunctionOnNextCall(test);\ntest(\"test\");\n\nso passing a string in place of a number, there is a TypeError in RepresentationChanger::GetWord32RepresentationFor():\n\nv8::internal::compiler::RepresentationChanger::TypeError\nv8::internal::compiler::RepresentationChanger::GetWord32RepresentationFor\nv8::internal::compiler::RepresentationChanger::GetRepresentationFor(node, ...)\nv8::internal::compiler::RepresentationSelector::ConvertInput \tv8::internal::compiler::RepresentationSelector::ProcessInput\u003cv8::internal::compiler::LOWER\u003e \tv8::internal::compiler::RepresentationSelector::VisitJSWasmCall\u003cv8::internal::compiler::LOWER\u003e\nv8::internal::compiler::RepresentationSelector::VisitNode\u003cv8::internal::compiler::LOWER\u003e\nv8::internal::compiler::RepresentationSelector::RunLowerPhase\nv8::internal::compiler::RepresentationSelector::Run\n\nSo in this case we need to do the full conversion, in WasmWrapperGraphBuilder::FromJS(), which in this case would go to BuildChangeTaggedToInt32().",
+      "parentUuid": "5abbb9e7_cc4ed12d",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16
