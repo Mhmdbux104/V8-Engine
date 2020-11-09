@@ -33,20 +33,22 @@ o2.__proto__ = o1;
 var o3 = { };
 o3.__proto__ = o2;
 
-function f(n, x, b) {
+function f(n, x, osr) {
   var sum = x.a;
+  if (osr) %PrepareFunctionForOptimization(f);
   for (var i = 0; i < n; i++) {
     sum = 1.0 / i;
+    if (osr && i == 100) %OptimizeOsr();
   }
   return sum;
 }
 %PrepareFunctionForOptimization(f);
 
-f(10, o3);
-f(20, o3);
-f(30, o3);
+f(10, o3, false);
+f(20, o3, false);
+f(30, o3, false);
 %OptimizeFunctionOnNextCall(f, "concurrent");
-f(100000, o3);
+f(1000, o3, true);
 // At this point OSR replaces already optimized code.
 // Check that it evicts old code from cache.
 
