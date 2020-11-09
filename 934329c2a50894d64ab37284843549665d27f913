@@ -145,6 +145,30 @@
       },
       "revId": "934329c2a50894d64ab37284843549665d27f913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfec283_740af80a",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-09T08:29:06Z",
+      "side": 1,
+      "message": "Thanks for clarifying and sorry for the side track!\n\nLooking at the existing code, looks like the import assertions are currently sorted by pointer (AstRawString* value). That needs to be fixed (not necessarily in this CL), right?\n\nSo, I\u0027d say:\n- If you\u0027re going to sort them as AstRawString*s, let\u0027s only have one sorting, the lexicographical one. If that regresses something, we can rethink that.\n- If you\u0027re going to sort them later in the pipeline (as Handle\u003cString\u003es or sth), let\u0027s keep the unintuitive AstRawString* sorting.\n\n\nMaybe a good way forward would be:\n- Cancel the sorting changes in this CL\n- Do another CL which switches the sorting to lexicographical and uses it for sorting the keys \u003c\u003c\u003c here we can watch out for regressions. Also the sorting should probably be using some memory comparing func and not iterating the strings with a loop.",
+      "parentUuid": "92259be8_d742845e",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
