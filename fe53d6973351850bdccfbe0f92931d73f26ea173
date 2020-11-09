@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39043472_4f7e7220",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-09T14:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4475ba_b34579ef",
+      "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278dc42d_4ac6a6cb",
@@ -82,6 +100,24 @@
       "writtenOn": "2020-11-09T13:25:59Z",
       "side": 1,
       "message": "same here",
+      "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29161a2b_d1d4c66a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-09T14:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278dc42d_4ac6a6cb",
       "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
