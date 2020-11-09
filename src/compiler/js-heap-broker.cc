@@ -867,7 +867,18 @@ base::Optional<double> StringToDouble(Handle<String> object) {
   if (length <= kMaxLengthForDoubleConversion) {
     const int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
     uc16 buffer[kMaxLengthForDoubleConversion];
-    String::WriteToFlat(*object, buffer, 0, length);
+    {
+      // TODO(solanes): Only acquire for bg thread?
+      Isolate* isolate = nullptr;
+      const bool got_isolate = GetIsolateFromHeapObject(*object, &isolate);
+      if (got_isolate) {
+        isolate->string_access()->LockShared();
+      }
+      String::WriteToFlat(*object, buffer, 0, length);
+      if (got_isolate) {
+        isolate->string_access()->UnlockShared();
+      }
+    }
     Vector<const uc16> v(buffer, length);
     return StringToDouble(v, flags);
   }
@@ -3208,6 +3219,15 @@ bool MapRef::IsUnboxedDoubleField(InternalIndex descriptor_index) const {
       .is_unboxed_double_field;
 }
 
+int StringRef::length() const {
+  if (data_->should_access_heap()) {
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                            broker()->mode());
+    return object()->synchronized_length();
+  }
+  return data()->AsString()->length();
+}
+
 uint16_t StringRef::GetFirstChar() {
   if (data_->should_access_heap()) {
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
@@ -3602,8 +3622,6 @@ BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 #undef DEF_SFI_ACCESSOR
 BIMODAL_ACCESSOR_C(SharedFunctionInfo, SharedFunctionInfo::Inlineability,
                    GetInlineability)
-
-BIMODAL_ACCESSOR_C(String, int, length)
 
 BIMODAL_ACCESSOR(FeedbackCell, HeapObject, value)
 
