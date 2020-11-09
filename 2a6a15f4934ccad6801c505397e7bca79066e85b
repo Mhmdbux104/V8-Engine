@@ -33,6 +33,24 @@
       "message": "This comment seems out-of-date, for arm64 we clobber x0 and x1 without any issues. From what I can tell, if should be possible to clobber r0 and r1 here too, right? Every use of this that has return parameters, we make sure to set the registers after calling this.",
       "revId": "2a6a15f4934ccad6801c505397e7bca79066e85b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5a71c1_e851708a",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-09T01:11:22Z",
+      "side": 1,
+      "message": "Yea makes sense, let me try clobbering them and see if tests are good.",
+      "parentUuid": "1be18daf_ba44d30a",
+      "revId": "2a6a15f4934ccad6801c505397e7bca79066e85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
