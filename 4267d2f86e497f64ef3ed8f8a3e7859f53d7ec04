@@ -16,6 +16,23 @@
       "message": "PTAL. This fixes the majority of the remaining leaks.",
       "revId": "4267d2f86e497f64ef3ed8f8a3e7859f53d7ec04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665d703b_77d316ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-09T06:20:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4267d2f86e497f64ef3ed8f8a3e7859f53d7ec04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
