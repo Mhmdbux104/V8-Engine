@@ -16,6 +16,23 @@
       "message": "Hi Tamer, adding Tricium\u0027s spell checker, we already have Tricium support on v8, this is the first checker that does anything. Figured this should be pretty low noise and wanted to test that it works. Ptal, thanks!",
       "revId": "da71315e94cf8cbd5bad08de2837fd39ae2810bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41876d1_846c3879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-11-09T16:23:16Z",
+      "side": 1,
+      "message": "Note, as per email discussion, Tricium is now migrating to support recipe-based analyzers only, which means there will be a couple more steps to enable the first analyzer: specifically you\u0027ll need add a builder and simple recipe.\n\n(But then most changes to add/change analyzers will just be changes to v8 analyzer recipe.)",
+      "revId": "da71315e94cf8cbd5bad08de2837fd39ae2810bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
