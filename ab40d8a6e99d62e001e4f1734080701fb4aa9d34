@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca40ef5a_287ead41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-09T17:56:05Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bcc8e8_f0efdd73",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-09T17:56:05Z",
+      "side": 1,
+      "message": "Isn\u0027t the code here exactly the same as above, just with a different function index? Maybe you can extract the code into a separate function.",
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08a39b6_0eb96c1b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-09T17:56:05Z",
+      "side": 1,
+      "message": "Nit: Maybe you can just write WasmInstanceObject::GetWasmExternalFunction(isolate, instance, index).ToHandleChecked(), and avoid the maybe_result.",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 77
+      },
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
