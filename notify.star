@@ -12,3 +12,26 @@ luci.notifier(
         "v8-waterfall-sheriff@grotations.appspotmail.com",
     ],
 )
+
+# Enable luci.tree_closer.
+lucicfg.enable_experiment("crbug.com/1054172")
+
+luci.tree_closer(
+    name = "v8 tree closer",
+    tree_status_host = "v8-status.appspot.com",
+    failed_step_regexp_exclude = [
+            "bot_update",
+            "isolate tests",
+            "package build",
+            "extract build",
+            "cleanup_temp",
+            "gsutil upload",
+            "taskkill",
+            "Failure reason",
+            "steps",
+            ".* \\(flakes\\)",
+            ".* \\(retry shards with patch\\)",
+            ".* \\(with patch\\)",
+            ".* \\(without patch\\)",
+    ],
+)

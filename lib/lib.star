@@ -191,7 +191,9 @@ def multibranch_builder(**kwargs):
             args["use_goma"] = args.get("use_goma", GOMA.DEFAULT)
         else:
             args["dimensions"] = {"host_class": "multibot"}
-        if bucket_name != "ci":
+        if bucket_name == "ci":
+            args["notifies"] = ["v8 tree closer"]
+        else:
             args["notifies"] = ["beta/stable notifier"]
             if _builder_is_not_supported(bucket_name, first_branch_version):
                 continue
