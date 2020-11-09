@@ -51,6 +51,24 @@
       "parentUuid": "7f95574b_11abfa45",
       "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c480711_879a6ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-09T08:19:32Z",
+      "side": 1,
+      "message": "+1 from me for pausing the cleanup. If it requires moving to dynamic initializations for the problematic static members, that\u0027s a larger scope than the simple cleanup we anticipated. We might still want to do this one day, but the Chromium and Google\u0027s C++ style guides didn\u0027t say anything in particular for the case of trivially initializable members, so I don\u0027t feel a strong motivation to support this right now.\nThanks, Zhi for the analysis! @Georg if you have the time, you could split only the non-problematic part of the cleanup in a separate CL. The other cleanup CL with min/max refactoring (https://chromium.googlesource.com/v8/v8/+/7322f0a3c02b07deb7727135a5a9d3642d48b683) seemed to be lucky and not include any static members with initialization, so it went through successfully.",
+      "parentUuid": "01ba480d_90d1b7c4",
+      "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
