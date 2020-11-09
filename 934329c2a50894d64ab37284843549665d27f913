@@ -169,6 +169,30 @@
       },
       "revId": "934329c2a50894d64ab37284843549665d27f913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd799bd_2fd4c47a",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-09T23:03:52Z",
+      "side": 1,
+      "message": "You\u0027re right that the import assertions need to be updated to use lexicographic sorting in the map that Parser::ParseImportAssertClause() puts them into.  At the time that I wrote that code I didn\u0027t realize that the default comparison for AstRawString* wasn\u0027t already doing that. :(\n\nYour suggested way forward sounds good to me. I\u0027ve switched this CL back to the old way of sorting from patchset 13, and I\u0027ll follow up with the lexicographic sorting changes in another CL.",
+      "parentUuid": "5bfec283_740af80a",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
