@@ -33,6 +33,57 @@
       "message": "https://chromium-review.googlesource.com/c/v8/v8/+/2523197/1..3   \u003c\u003c\u003c for easier reviewing",
       "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61bf123_778ea8f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-09T13:25:59Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4475ba_b34579ef",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-09T13:25:59Z",
+      "side": 1,
+      "message": "Nit: just inline that below",
+      "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278dc42d_4ac6a6cb",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-09T13:25:59Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "fe53d6973351850bdccfbe0f92931d73f26ea173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
