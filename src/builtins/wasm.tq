@@ -245,16 +245,21 @@ builtin WasmAllocateStructWithRtt(implicit context: Context)(rtt: Map):
   return result;
 }
 
-builtin WasmIsRttSubtype(implicit context: Context)(sub: Map, super: Map): Smi {
+builtin WasmIsRttSubtype(implicit context: Context)(
+    sub: Map, super: Map|Undefined): Smi {
   let map = sub;
   while (true) {
     if (map == super) return SmiConstant(1);  // "true"
     // This code relies on the fact that we use a non-WasmObject map as the
-    // end of the chain, e.g. for "rtt any", which then doesn't have a
-    // WasmTypeInfo.
+    // end of the chain, i.e. to represent 'rtt.canon any', which then doesn't
+    // have a WasmTypeInfo.
     // TODO(7748): Use a more explicit sentinel mechanism?
     const maybeTypeInfo = map.constructor_or_back_pointer_or_native_context;
-    if (!Is<WasmTypeInfo>(maybeTypeInfo)) return SmiConstant(0);  // "false"
+    if (!Is<WasmTypeInfo>(maybeTypeInfo)) {
+      // The subtyping will only succeed if the supertype is 'rtt.canon any',
+      // which not represented as a Map.
+      return Is<Map>(super) ? SmiConstant(0) : SmiConstant(1);
+    }
     const typeInfo = %RawDownCast<WasmTypeInfo>(maybeTypeInfo);
     map = typeInfo.parent;
   }

@@ -819,6 +819,43 @@ TEST(BasicRTT) {
   tester.CheckResult(kRefCast, 43);
 }
 
+TEST(AnyRefRtt) {
+  WasmGCTester tester;
+
+  ValueType any_rtt_0 = ValueType::Rtt(HeapType::kAny, 0);
+  FunctionSig sig_canon(1, 0, &any_rtt_0);
+  byte kAnyRttCanon = tester.DefineFunction(
+      &sig_canon, {}, {WASM_RTT_CANON(kAnyRefCode), kExprEnd});
+
+  const byte type_index = tester.DefineArray(kWasmI32, true);
+
+  byte kAnyRttCheck1 = tester.DefineFunction(
+      tester.sigs.i_v(), {kWasmAnyRef},
+      {WASM_SET_LOCAL(0, WASM_ARRAY_NEW_DEFAULT(type_index, WASM_I32V(5),
+                                                WASM_RTT_CANON(type_index))),
+       WASM_REF_TEST(kAnyRefCode, type_index, WASM_GET_LOCAL(0),
+                     WASM_RTT_CANON(type_index)),
+       kExprEnd});
+
+  byte kAnyRttCheck2 = tester.DefineFunction(
+      tester.sigs.i_v(), {kWasmAnyRef},
+      {WASM_SET_LOCAL(0, WASM_ARRAY_NEW_DEFAULT(type_index, WASM_I32V(5),
+                                                WASM_RTT_CANON(type_index))),
+       WASM_REF_TEST(kAnyRefCode, kAnyRefCode, WASM_GET_LOCAL(0),
+                     WASM_RTT_CANON(kAnyRefCode)),
+       kExprEnd});
+
+  tester.CompileModule();
+
+  // (rtt.canon any) is represented by <undefined>.
+  Handle<Object> result_canon =
+      tester.GetResultObject(kAnyRttCanon).ToHandleChecked();
+  CHECK(result_canon->IsUndefined());
+
+  tester.CheckResult(kAnyRttCheck1, 1);
+  tester.CheckResult(kAnyRttCheck2, 1);
+}
+
 TEST(ArrayNewMap) {
   WasmGCTester tester;
   const byte type_index = tester.DefineArray(kWasmI32, true);
