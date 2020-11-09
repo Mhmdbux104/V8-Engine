@@ -69,6 +69,23 @@
       "parentUuid": "01ba480d_90d1b7c4",
       "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b193c6_1a1c3592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-09T09:00:46Z",
+      "side": 1,
+      "message": "From my limited understanding, this issue is not about min/max but about pecularities of static definitions. So it still makes sense to me to remove Min/Max from utils.h and then do something special in these definitions instead, like passing (kMinCapacity + 0) in order to force by-value. I probably won\u0027t have time this week but I can look into that at some point.",
+      "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
