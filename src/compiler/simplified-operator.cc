@@ -6,6 +6,7 @@
 
 #include "include/v8-fast-api-calls.h"
 #include "src/base/lazy-instance.h"
+#include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
@@ -1974,6 +1975,17 @@ int FastApiCallNode::SlowCallArgumentCount() const {
   CHECK_NOT_NULL(descriptor);
   return static_cast<int>(descriptor->ParameterCount()) +
          kContextAndFrameStateInputCount;
+}
+
+const Operator* SimplifiedOperatorBuilder::JSWasmCall(
+    const wasm::WasmModule* wasm_module,
+    const wasm::FunctionSig* wasm_signature, FeedbackSource const& feedback) {
+  JSWasmCallParameters parameters(wasm_module, wasm_signature, feedback);
+  return zone()->New<Operator1<JSWasmCallParameters>>(
+      IrOpcode::kJSWasmCall, Operator::kNoProperties,  // opcode
+      "JSWasmCall",                                    // name
+      parameters.arity(), 1, 1, 1, 1, 2,               // inputs/outputs
+      parameters);                                     // parameter
 }
 
 #undef PURE_OP_LIST

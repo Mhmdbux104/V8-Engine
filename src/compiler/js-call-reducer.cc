@@ -3453,6 +3453,63 @@ Reduction JSCallReducer::ReduceArraySome(Node* node,
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
+bool JSCallReducer::CanInlineJSToWasmCall(
+    const wasm::FunctionSig* wasm_signature) {
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+  if (wasm_signature->return_count() > 1) {
+    return false;
+  }
+
+  for (auto type : wasm_signature->all()) {
+#if defined(V8_TARGET_ARCH_IA32)
+    if (type == wasm::kWasmI64) return false;
+#endif
+    if (type != wasm::kWasmI32 && type != wasm::kWasmI64 &&
+        type != wasm::kWasmF32 && type != wasm::kWasmF64)
+      return false;
+  }
+
+  return FLAG_experimental_inline_js_wasm_calls;
+#else
+  return false;
+#endif  // defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+}
+
+Reduction JSCallReducer::ReduceCallWasmFunction(
+    Node* node, const SharedFunctionInfoRef& shared) {
+  DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
+
+  const wasm::WasmModule* wasm_module = shared.wasm_module();
+  const wasm::FunctionSig* wasm_signature = shared.wasm_function_signature();
+  if (CanInlineJSToWasmCall(wasm_signature)) {
+    CallParameters const& p = CallParametersOf(node->op());
+    const Operator* op =
+        simplified()->JSWasmCall(wasm_module, wasm_signature, p.feedback());
+
+    // Remove additional inputs
+    JSCallNode n(node);
+    size_t actual_arity = n.ArgumentCount();
+    DCHECK_EQ(actual_arity + 3, node->InputCount() - 4);
+    size_t expected_arity = wasm_signature->parameter_count();
+
+    while (actual_arity > expected_arity) {
+      node->RemoveInput(n.LastArgumentIndex());
+      actual_arity--;
+    }
+
+    // Add missing inputs
+    while (actual_arity < expected_arity) {
+      node->InsertInput(graph()->zone(), n.LastArgumentIndex() + 1,
+                        jsgraph()->UndefinedConstant());
+      actual_arity++;
+    }
+
+    NodeProperties::ChangeOp(node, op);
+    return Changed(node);
+  }
+  return NoChange();
+}
+
 #ifndef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 namespace {
 bool HasFPParamsInSignature(const CFunctionInfo* c_signature) {
@@ -4559,6 +4616,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
   if (shared.function_template_info().has_value()) {
     return ReduceCallApiFunction(node, shared);
   }
+
+  if (shared.wasm_function_signature()) {
+    return ReduceCallWasmFunction(node, shared);
+  }
+
   return NoChange();
 }
 
