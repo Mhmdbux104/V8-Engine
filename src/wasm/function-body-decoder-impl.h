@@ -242,14 +242,15 @@ HeapType read_heap_type(Decoder* decoder, const byte* pc,
   }
 }
 
-// Read a value type starting at address 'pc' in 'decoder'.
-// No bytes are consumed. The result is written into the 'result' parameter.
-// Returns the amount of bytes read, or 0 if decoding failed.
-// Registers an error if the type opcode is invalid iff validate is set.
+// Read a value type starting at address {pc} using {decoder}.
+// No bytes are consumed.
+// The length of the read value type is written in {length}, or 0 if decoding
+// fails. Registers an error for an invalid type only if {validate} is not
+// kNoValidate.
 template <Decoder::ValidateFlag validate>
 ValueType read_value_type(Decoder* decoder, const byte* pc,
                           uint32_t* const length, const WasmFeatures& enabled) {
-  *length = 1;
+  *length = 0;
   byte val = decoder->read_u8<validate>(pc, "value type opcode");
   if (decoder->failed()) {
     return kWasmBottom;
@@ -272,15 +273,20 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
             WasmFeatures::name_for_feature(feature_for_heap_type(heap_type)));
         return kWasmBottom;
       }
+      *length = 1;
       return result;
     }
     case kI32Code:
+      *length = 1;
       return kWasmI32;
     case kI64Code:
+      *length = 1;
       return kWasmI64;
     case kF32Code:
+      *length = 1;
       return kWasmF32;
     case kF64Code:
+      *length = 1;
       return kWasmF64;
     case kRefCode:
     case kOptRefCode: {
@@ -329,6 +335,7 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
             "invalid value type 's128', enable with --experimental-wasm-simd");
         return kWasmBottom;
       }
+      *length = 1;
       return kWasmS128;
     }
     // Although these codes are included in ValueTypeCode, they technically
@@ -337,9 +344,11 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
     case kVoidCode:
     case kI8Code:
     case kI16Code:
+      DecodeError<validate>(decoder, pc, "invalid value type 0x%x", code);
       return kWasmBottom;
   }
   // Anything that doesn't match an enumeration value is an invalid type code.
+  DecodeError<validate>(decoder, pc, "invalid value type 0x%x", code);
   return kWasmBottom;
 }
 }  // namespace value_type_reader
@@ -439,9 +448,6 @@ struct SelectTypeImmediate {
     type = value_type_reader::read_value_type<validate>(decoder, pc + length,
                                                         &type_length, enabled);
     length += type_length;
-    if (!VALIDATE(type != kWasmBottom)) {
-      DecodeError<validate>(decoder, pc + 1, "invalid select type");
-    }
   }
 };
 
@@ -460,10 +466,6 @@ struct BlockTypeImmediate {
       if ((static_cast<uint8_t>(block_type) & byte{0x7f}) == kVoidCode) return;
       type = value_type_reader::read_value_type<validate>(decoder, pc, &length,
                                                           enabled);
-      if (!VALIDATE(type != kWasmBottom)) {
-        DecodeError<validate>(decoder, pc, "Invalid block type %" PRId64,
-                              block_type);
-      }
     } else {
       if (!VALIDATE(enabled.has_mv())) {
         DecodeError<validate>(decoder, pc,
@@ -1146,7 +1148,6 @@ class WasmDecoder : public Decoder {
       ValueType type = value_type_reader::read_value_type<kFullValidation>(
           this, pc + *total_length, &length, enabled_);
       if (!VALIDATE(type != kWasmBottom)) {
-        DecodeError(pc + *total_length, "invalid local type");
         return false;
       }
       *total_length += length;
