@@ -58,7 +58,7 @@ namespace wasm {
 #define RECURSE_OR_RETURN(ret, call)                                       \
   do {                                                                     \
     DCHECK(!failed_);                                                      \
-    if (GetCurrentStackPosition() < stack_limit_) {                        \
+    if (base::Stack::GetCurrentStackPosition() < stack_limit_) {           \
       FAIL_AND_RETURN(ret, "Stack overflow while parsing asm.js module."); \
     }                                                                      \
     call;                                                                  \
