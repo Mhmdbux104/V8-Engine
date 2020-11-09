@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c0449e_69ee77aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-09T17:51:27Z",
+      "side": 1,
+      "message": "I\u0027ll come back with a refactoring tomorrow.",
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb4d981_3b18efeb",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-09T17:51:27Z",
+      "side": 1,
+      "message": "I will have rather an exclusion list for Main \u0026 Ports. They go together in alphabetical order now.",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afbd839_f36b29cb",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-09T17:51:27Z",
+      "side": 1,
+      "message": "The exclusion list will be quite short for this one.",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dd08fa_2d447cee",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-09T17:51:27Z",
+      "side": 1,
+      "message": "I guess we are not excluding anything here.",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
