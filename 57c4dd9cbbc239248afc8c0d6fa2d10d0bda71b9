@@ -33,6 +33,24 @@
       "message": "LGTM\n\nInteresting that this didn\u0027t show up in TSAN. We probably don\u0027t run TSAN with dchecks enabled, right?",
       "revId": "57c4dd9cbbc239248afc8c0d6fa2d10d0bda71b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc6e8a7_dba32d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-09T16:23:48Z",
+      "side": 1,
+      "message": "Yes, I think we don\u0027t run TSAN with dchecks. This failure showed up on a Chromium bot.",
+      "parentUuid": "681050cb_a747e158",
+      "revId": "57c4dd9cbbc239248afc8c0d6fa2d10d0bda71b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
