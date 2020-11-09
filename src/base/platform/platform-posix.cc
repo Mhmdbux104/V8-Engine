@@ -56,7 +56,7 @@
 #endif
 
 #if defined(V8_OS_FUCHSIA)
-#include <zircon/process.h>
+#include <lib/zx/thread.h>
 #else
 #include <sys/resource.h>
 #endif
@@ -598,7 +598,7 @@ int OS::GetCurrentThreadId() {
 #elif V8_OS_AIX
   return static_cast<int>(thread_self());
 #elif V8_OS_FUCHSIA
-  return static_cast<int>(zx_thread_self());
+  return static_cast<int>(zx::thread::self()->get());
 #elif V8_OS_SOLARIS
   return static_cast<int>(pthread_self());
 #else
