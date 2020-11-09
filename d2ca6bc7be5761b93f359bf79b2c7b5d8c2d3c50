@@ -16,6 +16,23 @@
       "message": "Please take a look! Thanks.",
       "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b9c014_560578ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-09T12:44:03Z",
+      "side": 1,
+      "message": "LGTM! Thanks Junliang!",
+      "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
