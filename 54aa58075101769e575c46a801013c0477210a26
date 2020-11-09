@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "782c204a_53626d59",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-09T16:05:30Z",
+      "side": 1,
+      "message": "Could we have a simple rule then for when to use this? Something like the type being a subtype of Number|Oddball? Or, alternatively, could we expand the abilities of RepresentationChanger to do all the conversions needed for Wasm?",
+      "parentUuid": "6ff32e10_92a8c937",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16
