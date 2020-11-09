@@ -27,7 +27,9 @@ V8_INLINE Address* LocalHandleScope::GetHandle(LocalHeap* local_heap,
 }
 
 LocalHandleScope::LocalHandleScope(LocalIsolate* local_isolate)
-    : LocalHandleScope(local_isolate->heap()) {}
+    : LocalHandleScope(local_isolate->heap()) {
+  DCHECK(!local_isolate->is_main_thread());
+}
 
 LocalHandleScope::LocalHandleScope(LocalHeap* local_heap) {
   LocalHandles* handles = local_heap->handles();
