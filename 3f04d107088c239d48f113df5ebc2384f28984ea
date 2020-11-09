@@ -120,6 +120,30 @@
       },
       "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4128728c_f8fd153f",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-09T10:06:27Z",
+      "side": 1,
+      "message": "No strong opinion, followup is fine.",
+      "parentUuid": "2d48f28a_5b833ef8",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
