@@ -16,6 +16,46 @@
       "message": "PTAL, I will not land this CL before the branch.",
       "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b4612a_e8421a9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-09T09:13:42Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138c39d9_a58213b5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-09T09:13:42Z",
+      "side": 1,
+      "message": "Why not Unpark()?",
+      "range": {
+        "startLine": 3548,
+        "startChar": 28,
+        "endLine": 3548,
+        "endChar": 50
+      },
+      "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
