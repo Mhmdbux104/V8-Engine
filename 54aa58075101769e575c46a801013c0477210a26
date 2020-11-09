@@ -339,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec88315b_1c0ef89f",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-09T16:13:44Z",
+      "side": 1,
+      "message": "Extending the RepresentationChanger is everything but a trivial task. I\u0027m planning to take another look at this CL regarding SimplififLowering and RepresentationChanger to give some feedback on those. Hoping to get this done by tomorrow.",
+      "parentUuid": "782c204a_53626d59",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16
