@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d302f98e_809d4ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-09T15:59:58Z",
+      "side": 1,
+      "message": "Sure, good point (I will also put some motivation into the commit message). With LocalHeap Ulan and I always had the goal that the main thread should be just like any other thread. In this context this means that the main thread also has a LocalIsolate/LocalHeap for its whole lifetime.\n\nTurbofan already went into that direction by also creating a LocalIsolate for the main thread when needed. That makes code more uniform since it can always work with the LocalIsolate and doesn\u0027t need to conditionally use the Isolate on the main thread. I think the CL helps in allowing more code to work on background threads by switching from Isolate to LocalIsolate. Users on the main thread then don\u0027t need to create a LocalIsolate each time such a function is invoked but can use the existing one.\n\nShort-term the CL might be useful for Leszek\u0027s CL, which allocates strings directly on the heap during parsing (https://chromium-review.googlesource.com/c/v8/v8/+/2492325). The problem there isn\u0027t obvious at all, but basically the parser creates local handles that need to outlive the LocalHeap on the main thread (the LocalHeap is only set up during Parsing and when the LocalHeap is destructed, so are the local handles). Leszek implemented PassThroughLocalHandleScope which retargets handle creation of local heap local handles to main thread local handles. While this works, we would prefer a more general solution. With a main thread local isolate, local handles don\u0027t have to outlive the LocalHeap anymore. TBF we\u0027ve now discussed whether we should always retarget local handles on the main thread to main thread local handles, so this CL might not actually be required.\n\nI think long-term it will be necessary when we e.g. want to start a GC on a background thread. Then we need to bring the main thread to a safepoint just like any other thread. Right now we just request a GC from the main thread and the main thread will then stop all background threads. So the GC is always started on the main thread.",
+      "parentUuid": "6018ed51_13a11a94",
+      "revId": "3f04d107088c239d48f113df5ebc2384f28984ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138c39d9_a58213b5",
