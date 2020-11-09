@@ -33,6 +33,24 @@
       "message": "Yet we only clobber d0-d6? Should the loop be \u0027for (int i \u003d 0; i \u003c 8; i++)`? Same for d31 below.",
       "revId": "0b745361a6dbcadfe7ee17c0bf7c002388d3e02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cdaa75_79bca055",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-09T07:04:10Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "58726004_4c3898ad",
+      "revId": "0b745361a6dbcadfe7ee17c0bf7c002388d3e02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
