@@ -16,6 +16,40 @@
       "message": "Ben ptal, thanks!",
       "revId": "d71df4e6eff0931d88a06f5a77ec93f3061bfa2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28148eb_8f5bd620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-11-09T18:49:27Z",
+      "side": 1,
+      "message": "lgtm, w/ small nit",
+      "revId": "d71df4e6eff0931d88a06f5a77ec93f3061bfa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821b996f_e6163d26",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-11-09T18:49:27Z",
+      "side": 1,
+      "message": "This comment is a little strange for me, since it\u0027s describing why the operation below _won\u0027t_ be done. Maybe the comments should be flipped?",
+      "revId": "d71df4e6eff0931d88a06f5a77ec93f3061bfa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
