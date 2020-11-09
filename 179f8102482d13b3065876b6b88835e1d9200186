@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2170f8_ebf1da81",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-09T10:48:19Z",
+      "side": 1,
+      "message": "Are you planning to do this next? Ignition and generic lowering should collect exactly the same feedback, mismatches lead to deopts in --turbo-nci mode. \n\nIt shouldn\u0027t be hard - simply run the same logic as the bytecode handler here, probably through a builtin call. There\u0027s plenty of similar examples in this file.",
+      "revId": "179f8102482d13b3065876b6b88835e1d9200186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e07e9e_ec5c881b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-09T10:48:19Z",
+      "side": 1,
+      "message": "So there\u0027s a new and better way of accessing node inputs, based on node wrappers. For an example, see e.g. line 1036 above.\n\nEspecially for new code, it\u0027d be great to add an use wrappers for spots that don\u0027t have them yet.\n\nI see the wrapper is already defined, so all you need to do is:\n\n JSLoadNamedFromSuperNode n(node);\n Node* home_object \u003d n.home_object();\n\nSimilar elsewhere.",
+      "revId": "179f8102482d13b3065876b6b88835e1d9200186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
