@@ -89,6 +89,8 @@ TEST(StackTest, GetCurrentStackPosition) {
   EXPECT_NE(nullptr, Stack::GetCurrentStackPosition());
 }
 
+// TODO(victorgomes, v8:11133):
+#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST(StackTest, StackVariableInBounds) {
   void* dummy;
   ASSERT_GT(static_cast<void*>(Stack::GetStackStart()),
@@ -98,6 +100,7 @@ TEST(StackTest, StackVariableInBounds) {
   EXPECT_LT(static_cast<void*>(Stack::GetCurrentStackPosition()),
             Stack::GetRealStackAddressForSlot(&dummy));
 }
+#endif
 
 }  // namespace base
 }  // namespace v8

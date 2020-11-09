@@ -39,10 +39,13 @@ class GCStackTest : public ::testing::Test {
 
 }  // namespace
 
+// TODO(victorgomes, v8:11133):
+#if !defined(V8_TARGET_OS_FUCHSIA)
 TEST_F(GCStackTest, IsOnStackForStackValue) {
   void* dummy;
   EXPECT_TRUE(GetStack()->IsOnStack(&dummy));
 }
+#endif
 
 TEST_F(GCStackTest, IsOnStackForHeapValue) {
   auto dummy = std::make_unique<int>();
