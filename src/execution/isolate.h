@@ -19,6 +19,7 @@
 #include "include/v8.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/platform/platform.h"
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
 #include "src/debug/interface-types.h"
@@ -2095,7 +2096,8 @@ class StackLimitCheck {
   // Use this to check for stack-overflows in C++ code.
   bool HasOverflowed() const {
     StackGuard* stack_guard = isolate_->stack_guard();
-    return GetCurrentStackPosition() < stack_guard->real_climit();
+    CHECK_EQ(GetCurrentStackPosition(), base::Stack::GetCurrentStackPosition());
+    return base::Stack::GetCurrentStackPosition() < stack_guard->real_climit();
   }
   static bool HasOverflowed(LocalIsolate* local_isolate);
 
