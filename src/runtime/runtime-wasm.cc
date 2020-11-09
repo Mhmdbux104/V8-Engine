@@ -246,6 +246,26 @@ RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
 
   function_data->set_wrapper_code(*wrapper);
 
+  // Iterate over all exports to replace eagerly the wrapper for all functions
+  // that share the signature of the function that tiered up.
+  for (wasm::WasmExport exp : module->export_table) {
+    if (exp.kind != wasm::kExternalFunction) {
+      continue;
+    }
+    int index = exp.index;
+    wasm::WasmFunction function = module->functions[index];
+    if (function.sig != sig || index == function_index) {
+      continue;
+    }
+    MaybeHandle<WasmExternalFunction> maybe_result =
+        WasmInstanceObject::GetWasmExternalFunction(isolate, instance, index);
+    Handle<WasmExternalFunction> result = maybe_result.ToHandleChecked();
+    result->set_code(*wrapper);
+    WasmExportedFunctionData function_data =
+        result->shared().wasm_exported_function_data();
+    function_data.set_wrapper_code(*wrapper);
+  }
+
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
