@@ -16,6 +16,23 @@
       "message": "Think this is causing build failures https://ci.chromium.org/p/v8/builders/ci/V8%20Linux%20-%20full%20debug/14666",
       "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f95574b_11abfa45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-09T07:36:48Z",
+      "side": 1,
+      "message": "Reporting some of my investigations, it seems like definitions inside the body [0], don\u0027t work well with either gcc (which we use for mksnapshot) or std::min/std::max.\n\nI am definitely not an expert at all, but std::min/std::max takes arguments by const \u0026, so maybe that will need out of line definitions of class members? I did a quick hack by defining:\n\ntemplate \u003cclass Derived, int entrysize\u003e\nconstexpr int OrderedHashTable\u003cDerived, entrysize\u003e::kInitialCapacity \u003d 4;\n\nAnd this particular message seemed to go away.\n\n[0] such as https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/ordered-hash-table.h;l\u003d473?q\u003df:ordered-hash-table\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F",
+      "revId": "3b6f7802e544f2e75819c9cc81f50bdd29f8de3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
