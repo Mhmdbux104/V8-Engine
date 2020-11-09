@@ -605,6 +605,44 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
   return jsgraph()->graph()->NewNode(op, node);
 }
 
+bool RepresentationChanger::CanConvertTaggedIntoFloat32Representation(
+    Node* node, MachineRepresentation output_rep, Type output_type,
+    Truncation truncation) {
+  switch (node->opcode()) {
+    case IrOpcode::kNumberConstant:
+      return true;
+    case IrOpcode::kInt32Constant:
+    case IrOpcode::kFloat64Constant:
+    case IrOpcode::kFloat32Constant:
+      UNREACHABLE();
+    default:
+      break;
+  }
+
+  if (output_type.Is(Type::None())) {
+    // This is an impossible value; it should not be used at runtime.
+    return false;
+  } else if (IsWord(output_rep)) {
+    if (output_type.Is(Type::Signed32())) {
+      return true;
+    } else if (output_type.Is(Type::Unsigned32()) ||
+               truncation.IsUsedAsWord32()) {
+      return true;
+    }
+  } else if (IsAnyTagged(output_rep)) {
+    if (output_type.Is(Type::NumberOrOddball())) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat64) {
+    return true;
+  } else if (output_rep == MachineRepresentation::kWord64) {
+    if (output_type.Is(cache_->kSafeInteger)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 Node* RepresentationChanger::GetFloat32RepresentationFor(
     Node* node, MachineRepresentation output_rep, Type output_type,
     Truncation truncation) {
@@ -668,6 +706,75 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
                      MachineRepresentation::kFloat32);
   }
   return jsgraph()->graph()->NewNode(op, node);
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoFloat64Representation(
+    Node* node, MachineRepresentation output_rep, Type output_type,
+    UseInfo use_info) {
+  NumberMatcher m(node);
+  if (m.HasResolvedValue()) {
+    // BigInts are not used as number constants.
+    DCHECK(use_info.type_check() != TypeCheckKind::kBigInt);
+    switch (use_info.type_check()) {
+      case TypeCheckKind::kNone:
+      case TypeCheckKind::kNumber:
+      case TypeCheckKind::kNumberOrBoolean:
+      case TypeCheckKind::kNumberOrOddball:
+        return true;
+      default:
+        break;
+    }
+  }
+  // Select the correct X -> Float64 operator.
+  if (output_type.Is(Type::None())) {
+    // This is an impossible value; it should not be used at runtime.
+    return false;
+  } else if (IsWord(output_rep)) {
+    if (output_type.Is(Type::Signed32()) ||
+        (output_type.Is(Type::Signed32OrMinusZero()) &&
+         use_info.truncation().IdentifiesZeroAndMinusZero())) {
+      return true;
+    } else if (output_type.Is(Type::Unsigned32()) ||
+               (output_type.Is(Type::Unsigned32OrMinusZero()) &&
+                use_info.truncation().IdentifiesZeroAndMinusZero()) ||
+               use_info.truncation().IsUsedAsWord32()) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kBit) {
+    CHECK(output_type.Is(Type::Boolean()));
+    if (use_info.truncation().TruncatesOddballAndBigIntToNumber() ||
+        use_info.type_check() == TypeCheckKind::kNumberOrBoolean ||
+        use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+      return true;
+    }
+  } else if (IsAnyTagged(output_rep)) {
+    if (output_type.Is(Type::Undefined())) {
+      if (use_info.type_check() == TypeCheckKind::kNumberOrBoolean) {
+        return false;
+      } else {
+        return true;
+      }
+    } else if (output_rep == MachineRepresentation::kTaggedSigned) {
+      return true;
+    } else if (output_type.Is(Type::Number())) {
+      return true;
+    } else if ((output_type.Is(Type::NumberOrOddball()) &&
+                use_info.truncation().TruncatesOddballAndBigIntToNumber()) ||
+               output_type.Is(Type::NumberOrHole())) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kNumber ||
+               use_info.type_check() == TypeCheckKind::kNumberOrBoolean ||
+               use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat32) {
+    return true;
+  } else if (output_rep == MachineRepresentation::kWord64) {
+    if (output_type.Is(cache_->kSafeInteger)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 Node* RepresentationChanger::GetFloat64RepresentationFor(
@@ -795,6 +902,124 @@ Node* RepresentationChanger::InsertUnconditionalDeopt(Node* node,
       jsgraph()->common()->Unreachable(), effect, control);
   NodeProperties::ReplaceEffectInput(node, effect);
   return unreachable;
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoWord32Representation(
+    Node* node, MachineRepresentation output_rep, Type output_type,
+    UseInfo use_info) {
+  // Eagerly fold representation changes for constants.
+  switch (node->opcode()) {
+    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt64Constant:
+    case IrOpcode::kFloat32Constant:
+    case IrOpcode::kFloat64Constant:
+      UNREACHABLE();
+    case IrOpcode::kNumberConstant: {
+      double const fv = OpParameter<double>(node->op());
+      if (use_info.type_check() == TypeCheckKind::kNone ||
+          ((use_info.type_check() == TypeCheckKind::kSignedSmall ||
+            use_info.type_check() == TypeCheckKind::kSigned32 ||
+            use_info.type_check() == TypeCheckKind::kNumber ||
+            use_info.type_check() == TypeCheckKind::kNumberOrOddball ||
+            use_info.type_check() == TypeCheckKind::kArrayIndex) &&
+           IsInt32Double(fv))) {
+        return true;
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  // Select the correct X -> Word32 operator.
+  if (output_type.Is(Type::None())) {
+    // This is an impossible value; it should not be used at runtime.
+    return false;
+  } else if (output_rep == MachineRepresentation::kBit) {
+    CHECK(output_type.Is(Type::Boolean()));
+    if (use_info.truncation().IsUsedAsWord32()) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat64) {
+    if (output_type.Is(Type::Signed32())) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+               use_info.type_check() == TypeCheckKind::kSigned32 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex ||
+               output_type.Is(Type::Unsigned32()) ||
+               use_info.truncation().IsUsedAsWord32()) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat32) {
+    if (output_type.Is(Type::Signed32()) ||
+        use_info.type_check() == TypeCheckKind::kSignedSmall ||
+        use_info.type_check() == TypeCheckKind::kSigned32 ||
+        use_info.type_check() == TypeCheckKind::kArrayIndex ||
+        output_type.Is(Type::Unsigned32()) ||
+        use_info.truncation().IsUsedAsWord32()) {
+      return true;
+    }
+  } else if (IsAnyTagged(output_rep)) {
+    if (output_rep == MachineRepresentation::kTaggedSigned &&
+        output_type.Is(Type::SignedSmall())) {
+      return true;
+    } else if (output_type.Is(Type::Signed32()) ||
+               output_type.Is(Type::Unsigned32())) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+               use_info.type_check() == TypeCheckKind::kSigned32 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      return true;
+    } else if (use_info.truncation().IsUsedAsWord32()) {
+      if (output_type.Is(Type::NumberOrOddball())) {
+        return true;
+      } else if (use_info.type_check() == TypeCheckKind::kNumber ||
+                 use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+        return true;
+      }
+    }
+  } else if (output_rep == MachineRepresentation::kWord32) {
+    // Only the checked case should get here, the non-checked case is
+    // handled in GetRepresentationFor.
+    if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+        use_info.type_check() == TypeCheckKind::kSigned32 ||
+        use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      bool identify_zeros = use_info.truncation().IdentifiesZeroAndMinusZero();
+      if (output_type.Is(Type::Signed32()) ||
+          (identify_zeros && output_type.Is(Type::Signed32OrMinusZero()))) {
+        return true;
+      } else if (output_type.Is(Type::Unsigned32()) ||
+                 (identify_zeros &&
+                  output_type.Is(Type::Unsigned32OrMinusZero()))) {
+        return true;
+      }
+    } else if (use_info.type_check() == TypeCheckKind::kNumber ||
+               use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kWord8 ||
+             output_rep == MachineRepresentation::kWord16) {
+    DCHECK_EQ(MachineRepresentation::kWord32, use_info.representation());
+    DCHECK(use_info.type_check() == TypeCheckKind::kSignedSmall ||
+           use_info.type_check() == TypeCheckKind::kSigned32);
+    return true;
+  } else if (output_rep == MachineRepresentation::kWord64) {
+    if (output_type.Is(Type::Signed32()) ||
+        output_type.Is(Type::Unsigned32())) {
+      return true;
+    } else if (output_type.Is(cache_->kSafeInteger) &&
+               use_info.truncation().IsUsedAsWord32()) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+               use_info.type_check() == TypeCheckKind::kSigned32 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      if (output_type.Is(cache_->kPositiveSafeInteger) ||
+          output_type.Is(cache_->kSafeInteger)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 Node* RepresentationChanger::GetWord32RepresentationFor(
@@ -1062,6 +1287,105 @@ Node* RepresentationChanger::GetBitRepresentationFor(
                      MachineRepresentation::kBit);
   }
   return jsgraph()->graph()->NewNode(op, node);
+}
+
+bool RepresentationChanger::CanConvertTaggedIntoWord64Representation(
+    Node* node, MachineRepresentation output_rep, Type output_type,
+    UseInfo use_info) {
+  switch (node->opcode()) {
+    case IrOpcode::kInt32Constant:
+    case IrOpcode::kInt64Constant:
+    case IrOpcode::kFloat32Constant:
+    case IrOpcode::kFloat64Constant:
+      UNREACHABLE();
+    case IrOpcode::kNumberConstant: {
+      if (use_info.type_check() != TypeCheckKind::kBigInt) {
+        double const fv = OpParameter<double>(node->op());
+        using limits = std::numeric_limits<int64_t>;
+        if (fv <= limits::max() && fv >= limits::min()) {
+          int64_t const iv = static_cast<int64_t>(fv);
+          if (static_cast<double>(iv) == fv) {
+            return true;
+          }
+        }
+      }
+      break;
+    }
+    case IrOpcode::kHeapConstant: {
+      HeapObjectMatcher m(node);
+      if (m.HasResolvedValue() && m.Ref(broker_).IsBigInt() &&
+          use_info.truncation().IsUsedAsWord64()) {
+        return true;
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  if (use_info.type_check() == TypeCheckKind::kBigInt) {
+    // BigInts are only represented as tagged pointer and word64.
+    if (!CanBeTaggedPointer(output_rep) &&
+        output_rep != MachineRepresentation::kWord64) {
+      DCHECK(!output_type.Is(Type::BigInt()));
+      return false;
+    }
+  }
+
+  if (output_type.Is(Type::None())) {
+    // This is an impossible value; it should not be used at runtime.
+    return false;
+  } else if (output_rep == MachineRepresentation::kBit) {
+    return false;
+  } else if (IsWord(output_rep)) {
+    if (output_type.Is(Type::Unsigned32OrMinusZero())) {
+      // uint32 -> uint64
+      return true;
+    } else if (output_type.Is(Type::Signed32OrMinusZero())) {
+      // int32 -> int64
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat32) {
+    if (output_type.Is(cache_->kInt64)) {
+      // float32 -> float64 -> int64
+      return true;
+    } else if (output_type.Is(cache_->kUint64)) {
+      // float32 -> float64 -> uint64
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSigned64 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      // float32 -> float64 -> int64
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kFloat64) {
+    if (output_type.Is(cache_->kInt64) || output_type.Is(cache_->kUint64)) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSigned64 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kTaggedSigned) {
+    if (output_type.Is(Type::SignedSmall())) {
+      return true;
+    }
+  } else if (IsAnyTagged(output_rep) &&
+             use_info.truncation().IsUsedAsWord64() &&
+             (use_info.type_check() == TypeCheckKind::kBigInt ||
+              output_type.Is(Type::BigInt()))) {
+    return true;
+  } else if (CanBeTaggedPointer(output_rep)) {
+    if (output_type.Is(cache_->kInt64)) {
+      return true;
+    } else if (use_info.type_check() == TypeCheckKind::kSigned64 ||
+               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+      return true;
+    }
+  } else if (output_rep == MachineRepresentation::kWord64) {
+    if (output_type.Is(Type::BigInt())) {
+      return true;
+    }
+  }
+  return false;
 }
 
 Node* RepresentationChanger::GetWord64RepresentationFor(

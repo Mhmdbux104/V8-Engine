@@ -6,6 +6,7 @@
 #define V8_WASM_VALUE_TYPE_H_
 
 #include "src/base/bit-field.h"
+#include "src/base/optional.h"
 #include "src/codegen/machine-type.h"
 #include "src/wasm/wasm-constants.h"
 
@@ -660,6 +661,11 @@ class StoreType {
 #undef MEMREP
   };
 };
+
+base::Optional<wasm::ValueType::Kind> WasmReturnTypeFromSignature(
+    const FunctionSig* wasm_signature);
+int EncodeWasmReturnType(base::Optional<wasm::ValueType::Kind> return_type);
+base::Optional<wasm::ValueType::Kind> DecodeWasmReturnType(int code);
 
 }  // namespace wasm
 }  // namespace internal
