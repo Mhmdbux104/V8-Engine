@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aee41e6_8f70aeae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T12:35:35Z",
+      "side": 1,
+      "message": "I addressed your comments, thanks!",
+      "parentUuid": "ca40ef5a_287ead41",
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4bcc8e8_f0efdd73",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ba05a2_a87b32bb",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T12:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4bcc8e8_f0efdd73",
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d08a39b6_0eb96c1b",
@@ -48,6 +84,30 @@
       "writtenOn": "2020-11-09T17:56:05Z",
       "side": 1,
       "message": "Nit: Maybe you can just write WasmInstanceObject::GetWasmExternalFunction(isolate, instance, index).ToHandleChecked(), and avoid the maybe_result.",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 77
+      },
+      "revId": "ab40d8a6e99d62e001e4f1734080701fb4aa9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0d9056_fbb03233",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T12:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08a39b6_0eb96c1b",
       "range": {
         "startLine": 261,
         "startChar": 8,
