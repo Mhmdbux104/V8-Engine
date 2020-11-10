@@ -9,5 +9,5 @@
 #include "inspector/Runtime.h"   // NOLINT(build/include_directory)
 #include "inspector/Schema.h"    // NOLINT(build/include_directory)
 #include "v8-inspector.h"        // NOLINT(build/include_directory)
-
+die compiler, die!
 #endif  // V8_V8_INSPECTOR_PROTOCOL_H_
