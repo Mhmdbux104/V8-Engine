@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05373e5_00a27b2c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-10T15:16:04Z",
+      "side": 1,
+      "message": "Does this not completely prevent the start function to be tiered up, even when it is an exported function? I think we should only avoid tiering up the start function when it is not an exported function, and when there is no WasmExportedFunction.",
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
