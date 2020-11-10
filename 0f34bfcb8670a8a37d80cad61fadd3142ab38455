@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2df1655_7745020e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T12:51:12Z",
+      "side": 1,
+      "message": "lgtm, I like the refactoring!",
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41be53c5_a26f82b3",
@@ -31,6 +48,29 @@
       "writtenOn": "2020-11-10T10:30:01Z",
       "side": 1,
       "message": "Sorry for the messy diff; what happened here:\n\n- I moved all related functions down s.t. they\u0027re all next to each other. In hindsight I should\u0027ve kept them in their original location for easier reviewing.\n- Some function bodies were replaced by the JSFunctionBuilder call.\n- More below.",
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff07ea1b_b7e99cb8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T12:51:12Z",
+      "side": 1,
+      "message": "Does this assert fire currently? I guess the callsite expect the prototype to be overwritten in such cases?",
+      "range": {
+        "startLine": 3649,
+        "startChar": 19,
+        "endLine": 3649,
+        "endChar": 56
+      },
       "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca17c07e_f5354bae",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3688,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T12:51:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ead1e1fc_11bb7f4b",
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92a1fb75_d2b911b8",
@@ -65,6 +123,24 @@
       "writtenOn": "2020-11-10T10:30:01Z",
       "side": 1,
       "message": "This fn contains pre- and post-work, while BuildRaw only allocates and initializes.",
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc5cb94_e919ca84",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T12:51:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92a1fb75_d2b911b8",
       "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
