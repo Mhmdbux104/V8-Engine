@@ -480,6 +480,69 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
                                                 Handle<Object> receiver,
                                                 uint32_t index,
                                                 bool constant_only) {
+  /*
+  // We re-write this ourselves
+  //
+  //
+  // We don't yet handle strings and other receiver types.
+  if (!receiver->IsJSReceiver()) return nullopt;
+  JSReceiverRef holder = JSReceiverRef(broker(), receiver);
+  MapRef map = holder.map();
+  if (index > JSArray::kMaxArrayIndex) return nullopt;
+  if (map.has_typed_array_elements()) return nullopt;
+  if (map.IsSpecialReceiverMap()) return nullopt;
+  bool has_property_ = false;
+  State state_ = NOT_FOUND;
+
+  // At this time, only support FastPackedSmiElementsAccessor
+  if (holder.object()->GetElementsKind() != PACKED_SMI_ELEMENTS) {
+    return nullopt;
+  }
+  InternalIndex number_ = InternalIndex::NotFound();
+  {
+    ElementsAccessor* accessor = new FastPackedSmiElementsAccessor();
+    // This gives us a FastSmiOrObjectElementsAccessor with
+    // ElementsKindTraits<PACKED_SMI_ELEMENTS>.
+    // Which gives us a FastElementsAccessor.
+    // Which gives us a ElementsAccessorBase.
+    // Which gives us a InternalElementsAccessor.
+    {
+      take the global object migration lock!
+      FixedArrayBase backing_store = holder.object()->elements(isolate_);
+      // Also use the gc predicate to validate that we can read the thing.
+    }
+    //
+    // INTENSIVE VALIDATION REQUIRED HERE: backing store/map check.
+    //
+    // { map, object, backing_store }
+    if (backing_store->map() != FixedArrayMap) return nullopt; // change
+  occured! number_ = accessor->GetEntryForIndex(isolate_, holder.object(),
+  backing_store, index); if (number_.is_not_found()) return nullopt;
+  }
+  PropertyDetails property_details_ = accessor->GetDetails(holder, number_);
+  if (map.has_frozen_elements()) {
+    property_details_ = property_details_.CopyAddAttributes(FROZEN);
+  } else if (map.has_sealed_elements()) {
+    property_details_ = property_details_.CopyAddAttributes(SEALED);
+  }
+  has_property_ = true;
+  if (property_details_.kind() != v8::internal::kData) return nullopt;
+
+  // Exclude the global object
+  // TODO() come back to this, we do need to handle such lookups.
+  if (receiver.IsGlobalObject()) return;
+
+  // Now we know the property details.
+  if (!IsFound()) return;
+  if (property_details_.kind == v8::internal::kData &&
+      (!constant_only || (property_details_.IsReadOnly() &&
+                          !property_details_.IsConfigurable()))) {
+    ObjectRef value = accessor->Get(holder, number_);
+    return ObjectRef(broker,
+                     broker->CanonicalPersistentHandle(value));
+  }
+  */
+  // replaces this:
   LookupIterator it(broker->isolate(), receiver, index, LookupIterator::OWN);
   if (it.state() == LookupIterator::DATA &&
       (!constant_only || (it.IsReadOnly() && !it.IsConfigurable()))) {

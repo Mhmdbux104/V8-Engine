@@ -178,11 +178,16 @@ class ElementsAccessor {
   // indices are equivalent to entries. In the NumberDictionary
   // ElementsAccessor, entries are mapped to an index using the KeyAt method on
   // the NumberDictionary.
+
+  // TODO(mvstanton): alternative to public exposure?
+ public:
   virtual InternalIndex GetEntryForIndex(Isolate* isolate, JSObject holder,
                                          FixedArrayBase backing_store,
                                          size_t index) = 0;
 
   virtual PropertyDetails GetDetails(JSObject holder, InternalIndex entry) = 0;
+
+ protected:
   virtual void Reconfigure(Handle<JSObject> object,
                            Handle<FixedArrayBase> backing_store,
                            InternalIndex entry, Handle<Object> value,
