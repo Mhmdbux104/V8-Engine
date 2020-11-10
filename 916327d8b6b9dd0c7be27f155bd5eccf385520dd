@@ -20,6 +20,103 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb5d22f0_b65840e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "+Nico since he wrote that StringToDouble wrapper.",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c020c7a_7e3e4b6a",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "Please use the new (stronger) DisallowGarbageCollection, we want to remove DisallowHeapAllocation.",
+      "range": {
+        "startLine": 1371,
+        "startChar": 2,
+        "endLine": 1371,
+        "endChar": 24
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece6e47f_2755ef4a",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "Now that this function is getting larger I would prefer an early abort here if the length is too large.",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c388c9_5790623b",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "This extra scope seems unnecessary.",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992b8692_7f6a704c",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "I was confused by this until I looked at the function. How about \"need_lock\"?",
+      "range": {
+        "startLine": 1380,
+        "startChar": 17,
+        "endLine": 1380,
+        "endChar": 29
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b0398b1_eede36ff",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 12
@@ -36,6 +133,46 @@
         "startChar": 34,
         "endLine": 1382,
         "endChar": 44
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed6f9d4_1b8851a8",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "Why don\u0027t you use SharedStringAccessGuardIfNeeded here?",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f5a84c_8de71a8c",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "That limit is not something known outside of the function implementation. How about just \"if the string is overly long\"?\n\nFor example, we skip optimizing \"0.12312312312312312312312313123123\" because it\u0027s too long. But that\u0027s not so bad because there\u0027s a shorter way to write this number: \"0.12312312312312312\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 54,
+        "endLine": 166,
+        "endChar": 76
       },
       "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -66,6 +203,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a9348f4_a077127b",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "We also read the ith character (via JSObjectRef::GetOwnElement or something like that). Let\u0027s also add a test for that (not sure if it\u0027s already safe).",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31979b5d_50353e01",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "Hmm why do we not care about the value?",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6f9e46_ba1657de",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "We don\u0027t really need this handle, so lets just directly do\nHandle\u003cString\u003e one_byte_string \u003d ph-\u003eNewHandle(factory-\u003e...)",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "193327cb_05805343",
         "filename": "test/cctest/test-concurrent-string.cc",
         "patchSetId": 12
@@ -77,6 +265,30 @@
       "writtenOn": "2020-11-10T14:53:59Z",
       "side": 1,
       "message": "Any help with these TODOs is appreciated. The test works as intended but it would be nice to only have one \"source\" string.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2549a789_9a981de0",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:44:51Z",
+      "side": 1,
+      "message": "Sorry, no idea.",
+      "parentUuid": "193327cb_05805343",
       "range": {
         "startLine": 189,
         "startChar": 2,
