@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a97fcfc_0473a1cc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-10T13:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e94d1e6_388a46a8",
+      "range": {
+        "startLine": 2298,
+        "startChar": 24,
+        "endLine": 2298,
+        "endChar": 26
+      },
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f0adea_b23cdea3",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144b9baa_e306a274",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-10T13:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f0adea_b23cdea3",
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef8f7b04_a879174a",
@@ -88,6 +130,24 @@
       "writtenOn": "2020-11-10T12:38:22Z",
       "side": 1,
       "message": "Only one of them is non-zero, we should drop either pop_reg or parameter_count.",
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964abd15_23784ca5",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3169,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-10T13:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef8f7b04_a879174a",
       "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
