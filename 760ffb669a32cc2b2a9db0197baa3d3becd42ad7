@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe1e30c_dd5e9c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T14:36:39Z",
+      "side": 1,
+      "message": "PTAL. Even though the fuzzer now continued after uncaught exceptions, it was still printing a message for every single one.",
+      "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
