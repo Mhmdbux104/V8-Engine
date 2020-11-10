@@ -631,6 +631,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return &feedback_vector_access_;
   }
 
+  // Shared mutex for allowing concurrent read/writes to Objects that can
+  // migrate from/to fast/slow.
+  base::SharedMutex* migration_access() { return &migration_access_; }
+
   // Shared mutex for allowing concurrent read/writes to Strings.
   base::SharedMutex* string_access() { return &string_access_; }
 
@@ -1756,6 +1760,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::shared_ptr<Counters> async_counters_;
   base::RecursiveMutex break_access_;
   base::SharedMutex feedback_vector_access_;
+  base::SharedMutex migration_access_;
   base::SharedMutex string_access_;
   base::SharedMutex transition_array_access_;
   Logger* logger_ = nullptr;
