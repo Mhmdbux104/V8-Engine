@@ -16,6 +16,40 @@
       "message": "Hi Andreas, I noticed some problems with this CL and I set it to WIP before, but it should be ready to review now. Thanks for your patience.",
       "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5ee5b7_d3a2b6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-10T14:59:22Z",
+      "side": 1,
+      "message": "Looks mostly good, thanks!",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa6fd87_4a15ec55",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-10T14:59:22Z",
+      "side": 1,
+      "message": "Is this not an optimization for the error case? I think we should optimize for the case where the input is valid. If there is an error, validation is not time critical anymore, and we can do some extra work. In this concrete example this means that it would be best to initialize length with 1, and to change it to 0 only when there is an error.",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
