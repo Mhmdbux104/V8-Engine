@@ -177,11 +177,14 @@ function $(id) {
 }
 
 class V8CustomElement extends HTMLElement {
+  _requestAnimationFrameId;
   constructor(templateText) {
     super();
     const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.innerHTML = templateText;
+    this._updateCallback = this._update.bind(this);
   }
+
   $(id) {
     return this.shadowRoot.querySelector(id);
   }
@@ -189,30 +192,15 @@ class V8CustomElement extends HTMLElement {
   querySelectorAll(query) {
     return this.shadowRoot.querySelectorAll(query);
   }
-}
 
-class LazyTable {
-  constructor(table, rowData, rowElementCreator) {
-    this._table = table;
-    this._rowData = rowData;
-    this._rowElementCreator = rowElementCreator;
-    const tbody = table.querySelector('tbody');
-    table.replaceChild(document.createElement('tbody'), tbody);
-    table.querySelector('tfoot td').onclick = (e) => this._addMoreRows();
-    this._addMoreRows();
+  update() {
+    window.cancelAnimationFrame(this._requestAnimationFrameId);
+    this._requestAnimationFrameId =
+        window.requestAnimationFrame(this._updateCallback);
   }
 
-  _nextRowDataSlice() {
-    return this._rowData.splice(0, 100);
-  }
-
-  _addMoreRows() {
-    const fragment = new DocumentFragment();
-    for (let row of this._nextRowDataSlice()) {
-      const tr = this._rowElementCreator(row);
-      fragment.appendChild(tr);
-    }
-    this._table.querySelector('tbody').appendChild(fragment);
+  _update() {
+    throw Error('Subclass responsability');
   }
 }
 
