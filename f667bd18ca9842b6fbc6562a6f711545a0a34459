@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92e0294_983f21f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-10T09:00:51Z",
+      "side": 1,
+      "message": "One more issue",
+      "revId": "f667bd18ca9842b6fbc6562a6f711545a0a34459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8afb9d7_76dd58a6",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-10T09:00:51Z",
+      "side": 1,
+      "message": "nit: goma params do not need to be passed down to tester; it has no impact though",
+      "range": {
+        "startLine": 1812,
+        "startChar": 29,
+        "endLine": 1812,
+        "endChar": 33
+      },
+      "revId": "f667bd18ca9842b6fbc6562a6f711545a0a34459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bcf5a7_8928b94e",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-10T09:00:51Z",
+      "side": 1,
+      "message": "Please check (ask Michael) if the timeout change is something we want to avoid.",
+      "range": {
+        "startLine": 1813,
+        "startChar": 30,
+        "endLine": 1813,
+        "endChar": 34
+      },
+      "revId": "f667bd18ca9842b6fbc6562a6f711545a0a34459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
