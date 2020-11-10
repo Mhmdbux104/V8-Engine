@@ -80,6 +80,30 @@
       },
       "revId": "c8d6dbde67bbdff78200bdd6177f3b2dd9042d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cd292d_efbdac4f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-10T14:32:17Z",
+      "side": 1,
+      "message": "I see, makes sense. Thanks.",
+      "parentUuid": "605e8109_84221bac",
+      "range": {
+        "startLine": 3235,
+        "startChar": 29,
+        "endLine": 3235,
+        "endChar": 43
+      },
+      "revId": "c8d6dbde67bbdff78200bdd6177f3b2dd9042d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
