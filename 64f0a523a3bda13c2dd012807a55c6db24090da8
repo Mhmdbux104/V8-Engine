@@ -16,6 +16,69 @@
       "message": "PTAL\nThanks!",
       "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf86c82_a9e522d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T13:48:28Z",
+      "side": 1,
+      "message": "What about the integration console? The builders there also closed the tree, but on different build-step categories.",
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05aa1ca_8afa7f31",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T13:48:28Z",
+      "side": 1,
+      "message": "You could keep this a v8_builder?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8166fed_a7456ca4",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T13:48:28Z",
+      "side": 1,
+      "message": "Hmm... if this was like this before then it\u0027s weird. Please remove in a follow up. (here it\u0027s fine to not have a semantic diff)\n\nIt\u0027s weird that the two bots below close, but this one (the release builder) doesn\u0027t.",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
