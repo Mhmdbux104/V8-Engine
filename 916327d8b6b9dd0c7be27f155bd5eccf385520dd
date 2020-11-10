@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d81679a_b5a8d6d5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T17:47:40Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that we have two different naming conventions for these.",
+      "range": {
+        "startLine": 3196,
+        "startChar": 21,
+        "endLine": 3196,
+        "endChar": 40
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c020c7a_7e3e4b6a",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 12
@@ -253,6 +276,24 @@
       "side": 1,
       "message": "The trick of using \"ThreadId::Current() !\u003d isolate-\u003ethread_id()\" to only acquiring the lock on the BG thread wasn\u0027t working here. This acquires the reading lock for non-RO strings no matter the thread (as opposed to SharedStringAccessGuardIfNeeded who only acquires reading lock for the BG thread)",
       "parentUuid": "6ed6f9d4_1b8851a8",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f801ba_4a8c7374",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T17:47:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bab8fff6_4b91b831",
       "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
