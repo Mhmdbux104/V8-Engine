@@ -3860,6 +3860,71 @@ void AccessorAssembler::GenerateLoadSuperIC() {
   LoadSuperIC(&p);
 }
 
+void AccessorAssembler::GenerateLoadSuperIC_Megamorphic() {
+  using Descriptor = LoadWithReceiverAndVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto lookup_start_object = Parameter<Object>(Descriptor::kLookupStartObject);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  ExitPoint direct_exit(this);
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
+
+  CSA_ASSERT(this, TaggedEqual(LoadFeedbackVectorSlot(CAST(vector), slot),
+                               MegamorphicSymbolConstant()));
+
+  TryProbeStubCache(isolate()->load_stub_cache(), lookup_start_object,
+                    CAST(name), &if_handler, &var_handler, &miss);
+
+  BIND(&if_handler);
+  LazyLoadICParameters p(
+      // lazy_context
+      [=] { return context; }, receiver,
+      // lazy_name
+      [=] { return name; },
+      // lazy_slot
+      [=] { return slot; }, vector, lookup_start_object);
+  HandleLoadICHandlerCase(&p, CAST(var_handler.value()), &miss, &direct_exit);
+
+  BIND(&miss);
+  direct_exit.ReturnCallRuntime(Runtime::kLoadWithReceiverIC_Miss, context,
+                                receiver, lookup_start_object, name, slot,
+                                vector);
+}
+
+void AccessorAssembler::GenerateLoadSuperICTrampoline() {
+  using Descriptor = LoadWithReceiverDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto lookup_start_object = Parameter<Object>(Descriptor::kLookupStartObject);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+
+  TailCallBuiltin(Builtins::kLoadSuperIC, context, receiver,
+                  lookup_start_object, name, slot, vector);
+}
+
+void AccessorAssembler::GenerateLoadSuperICTrampoline_Megamorphic() {
+  using Descriptor = LoadWithReceiverDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto lookup_start_object = Parameter<Object>(Descriptor::kLookupStartObject);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+
+  TailCallBuiltin(Builtins::kLoadSuperIC_Megamorphic, context, receiver,
+                  lookup_start_object, name, slot, vector);
+}
+
 void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
   using Descriptor = LoadGlobalNoFeedbackDescriptor;
 

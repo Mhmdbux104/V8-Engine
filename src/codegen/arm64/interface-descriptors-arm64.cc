@@ -52,6 +52,10 @@ const Register LoadDescriptor::SlotRegister() { return x0; }
 
 const Register LoadWithVectorDescriptor::VectorRegister() { return x3; }
 
+const Register LoadWithReceiverDescriptor::LookupStartObjectRegister() {
+  return x3;
+}
+
 const Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return x4;

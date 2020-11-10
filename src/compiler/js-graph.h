@@ -70,6 +70,8 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
     return Constant(immediate);
   }
 
+  Node* BuildLoadPrototypeFromObject(Node* object, Node* effect, Node* control);
+
   JSOperatorBuilder* javascript() const { return javascript_; }
   SimplifiedOperatorBuilder* simplified() const { return simplified_; }
   Isolate* isolate() const { return isolate_; }

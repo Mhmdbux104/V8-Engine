@@ -240,8 +240,6 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   InferHasInPrototypeChainResult InferHasInPrototypeChain(
       Node* receiver, Node* effect, HeapObjectRef const& prototype);
 
-  Node* BuildLoadPrototypeFromObject(Node* object, Node* effect, Node* control);
-
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
 
