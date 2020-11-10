@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee2524d_61219cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-10T10:09:23Z",
+      "side": 1,
+      "message": "Hi Ulan, could you ptal or pass on to another heap/ reviewer?\n\nMy original motivation was that I needed a chokepoint for FeedbackCell/FeedbackVector-related logic, but that didn\u0027t exist. Logic was scattered over multiple functions, and all this was very hard to follow. ",
+      "revId": "c3f7255a90809cb75987274cf42801216c2a3235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
