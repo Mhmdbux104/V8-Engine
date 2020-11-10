@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc7f0a1_d5c4b185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T09:03:25Z",
+      "side": 1,
+      "message": "Let\u0027s see if the performance cost is negligible (I suspect so).",
+      "revId": "b3c303fa23b4f779fac7d6c22c96e483cbf9a639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
