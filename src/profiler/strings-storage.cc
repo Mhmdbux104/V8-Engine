@@ -110,8 +110,10 @@ const char* StringsStorage::GetConsName(const char* prefix, Name name) {
 
 bool StringsStorage::Release(const char* str) {
   int len = static_cast<int>(strlen(str));
-  uint32_t hash = StringHasher::HashSequentialString(str, len, kZeroHashSeed);
-  base::HashMap::Entry* entry = names_.Lookup(const_cast<char*>(str), hash);
+  uint32_t raw_hash_field =
+      StringHasher::HashSequentialString(str, len, kZeroHashSeed);
+  base::HashMap::Entry* entry =
+      names_.Lookup(const_cast<char*>(str), raw_hash_field);
   DCHECK(entry);
   if (!entry) {
     return false;
@@ -122,7 +124,7 @@ bool StringsStorage::Release(const char* str) {
       reinterpret_cast<void*>(reinterpret_cast<size_t>(entry->value) - 1);
 
   if (entry->value == 0) {
-    names_.Remove(const_cast<char*>(str), hash);
+    names_.Remove(const_cast<char*>(str), raw_hash_field);
     DeleteArray(str);
   }
   return true;
@@ -133,8 +135,9 @@ size_t StringsStorage::GetStringCountForTesting() const {
 }
 
 base::HashMap::Entry* StringsStorage::GetEntry(const char* str, int len) {
-  uint32_t hash = StringHasher::HashSequentialString(str, len, kZeroHashSeed);
-  return names_.LookupOrInsert(const_cast<char*>(str), hash);
+  uint32_t raw_hash_field =
+      StringHasher::HashSequentialString(str, len, kZeroHashSeed);
+  return names_.LookupOrInsert(const_cast<char*>(str), raw_hash_field);
 }
 
 }  // namespace internal
