@@ -85,6 +85,24 @@
       "parentUuid": "c3f80359_a0f46266",
       "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65bc08e_37238298",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T14:34:30Z",
+      "side": 1,
+      "message": "What about \"info_illegal\"? Or just add a comment saying \"// Not supposed to be called, hence using the \u0027illegal\u0027 builtin as code.\".",
+      "parentUuid": "f840a7e0_e9c04073",
+      "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
