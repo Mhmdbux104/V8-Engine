@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef459c3_1541e94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T17:31:16Z",
+      "side": 1,
+      "message": "Heap related part lgtm.\n\nI guess you expect the number of ancestors to be small, so that O(N^2) memory usage is not a problem?\n\n",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
