@@ -34,6 +34,8 @@ luci.tree_closer(
             ".* \\(with patch\\)",
             ".* \\(without patch\\)",
     ],
+)
+"""
     notified_by = [
             "ci/V8 Android Arm64 - builder",
             "ci/V8 Android Arm64 - debug builder",
@@ -92,28 +94,4 @@ luci.tree_closer(
             "ci/V8 Win64",
             "ci/V8 Win64 - debug",
             "ci/V8 Win64 - msvc",
-            # Clustefuzz
-            "V8 Clusterfuzz Win64 ASAN - release builder",
-            "V8 Clusterfuzz Win64 ASAN - debug builder",
-            "V8 Clusterfuzz Mac64 ASAN - release builder",
-            "V8 Clusterfuzz Mac64 ASAN - debug builder",
-            "V8 Clusterfuzz Linux64 - release builder",
-            "V8 Clusterfuzz Linux64 - debug builder",
-            "V8 Clusterfuzz Linux64 ASAN no inline - release builder",
-            "V8 Clusterfuzz Linux64 ASAN - debug builder",
-            "V8 Clusterfuzz Linux64 ASAN arm64 - debug builder",
-            "V8 Clusterfuzz Linux ASAN arm - debug builder",
-            "V8 Clusterfuzz Linux MSAN no origins",
-            "V8 Clusterfuzz Linux MSAN chained origins",
-            "V8 Clusterfuzz Linux64 CFI - release builder",
-            "V8 Clusterfuzz Linux64 TSAN - release builder",
-            "V8 Clusterfuzz Linux64 UBSan - release builder",
-            # Perf
-            "V8 Arm - builder - perf",
-            "V8 Android Arm - builder - perf",
-            "V8 Arm64 - builder - perf",
-            "V8 Android Arm64 - builder - perf",
-            "V8 Linux - builder - perf",
-            "V8 Linux64 - builder - perf",
-    ]
-)
+    ]"""
