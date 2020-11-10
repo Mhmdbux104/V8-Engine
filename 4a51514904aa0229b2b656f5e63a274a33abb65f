@@ -67,6 +67,24 @@
       "message": "The old \"ForFunctionWithoutCode\" was quite self-explanatory; this is missing from the new code. Should we just name this \"info_without_code\"?",
       "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f840a7e0_e9c04073",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-10T14:30:09Z",
+      "side": 1,
+      "message": "As you like; I see your point, but otoh FunctionWithoutCode is misleading. It does have code after all -\u003e the Illegal builtin. Just let me know what you prefer.",
+      "parentUuid": "c3f80359_a0f46266",
+      "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
