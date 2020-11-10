@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5adc14_f053a829",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-10T10:19:43Z",
+      "side": 1,
+      "message": "Definitely agree -- I don\u0027t like this either. But, I can\u0027t seem to change `git cl format` to conditionally only format tools/system-analyzer which is why I went with this approach.\n\nFWIW, torque does the same thing.",
+      "parentUuid": "0a72e0cb_7aeed744",
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da8eb1e_4289d496",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2b993d_92070925",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-10T10:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da8eb1e_4289d496",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0af04b_99a69549",
@@ -88,6 +130,30 @@
       "writtenOn": "2020-11-10T09:26:19Z",
       "side": 1,
       "message": "nit: Maybe clarify in the CL description that this only affects \u0027tools/system-analyzer\u0027. The descriptions sounds like it affects all JS files.",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 35
+      },
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f669643_0101df35",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-10T10:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0af04b_99a69549",
       "range": {
         "startLine": 443,
         "startChar": 12,
