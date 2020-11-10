@@ -34,6 +34,24 @@
       "parentUuid": "c1c8fb38_bc0d50a4",
       "revId": "4d4f716b9cc3fb696117a096a131908ec8f26049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb2d3c3_9f93c2f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-11-10T18:46:08Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve uploaded a CL with a fix: https://chromium-review.googlesource.com/c/v8/v8/+/2529013",
+      "parentUuid": "0e920786_f8c7cb8f",
+      "revId": "4d4f716b9cc3fb696117a096a131908ec8f26049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
