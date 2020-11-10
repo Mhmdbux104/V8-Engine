@@ -33,6 +33,29 @@
       "message": "LGTM! Thanks Junliang!",
       "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59d84a7_1d34bc2b",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T15:08:41Z",
+      "side": 1,
+      "message": "Out of curiosity, why are you doing +kSystemPointerSize here and -kSystemPointerSize above?",
+      "range": {
+        "startLine": 1416,
+        "startChar": 33,
+        "endLine": 1416,
+        "endChar": 51
+      },
+      "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
