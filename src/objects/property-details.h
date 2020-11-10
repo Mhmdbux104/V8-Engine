@@ -104,23 +104,50 @@ class Representation {
     return Equals(other);
   }
 
+  // Returns true if a change from this representation to a more general one
+  // might cause a map deprecation.
+  bool MightCauseMapDeprecation() const {
+    if (IsTagged()) return false;
+    // When double fields unboxing is enabled, there must be a map deprecation.
+    // Boxed double to tagged transition is always done in-place regardless of
+    // the FLAG_modify_field_representation_inplace flag.
+    if (IsDouble()) return FLAG_unbox_double_fields;
+    // None to double and smi to double representation changes require
+    // deprecation, because doubles might require box allocation, see
+    // CanBeInPlaceChangedTo().
+    if (IsNone() || IsSmi()) return true;
+    // HeapObject to tagged representation can be done in-place if
+    // FLAG_modify_field_representation_inplace is enabled, otherwise map
+    // deprecation must happen.
+    DCHECK(IsHeapObject());
+    return !FLAG_modify_field_representation_inplace;
+  }
+
   bool CanBeInPlaceChangedTo(const Representation& other) const {
+    if (Equals(other)) return true;
     // If it's just a representation generalization case (i.e. property kind and
     // attributes stays unchanged) it's fine to transition from None to anything
     // but double without any modification to the object, because the default
     // uninitialized value for representation None can be overwritten by both
     // smi and tagged values. Doubles, however, would require a box allocation.
     if (IsNone()) return !other.IsDouble();
+    if (!other.IsTagged()) return false;
+    // Boxed double to tagged transition is always done in-place regardless of
+    // the FLAG_modify_field_representation_inplace flag.
+    if (!FLAG_unbox_double_fields && IsDouble()) return true;
     if (!FLAG_modify_field_representation_inplace) return false;
-    return (IsSmi() || (!FLAG_unbox_double_fields && IsDouble()) ||
-            IsHeapObject()) &&
-           other.IsTagged();
+    return IsSmi() || IsHeapObject();
   }
 
   // Return the most generic representation that this representation can be
-  // changed to in-place. If in-place representation changes are disabled, then
-  // this will return the current representation.
+  // changed to in-place. If in-place representation changes is not allowed,
+  // then this will return the current representation.
   Representation MostGenericInPlaceChange() const {
+    // Boxed double to tagged transition is always done in-place regardless of
+    // the FLAG_modify_field_representation_inplace flag.
+    if (!FLAG_unbox_double_fields && IsDouble()) {
+      return Representation::Tagged();
+    }
     if (!FLAG_modify_field_representation_inplace) return *this;
     // Everything but unboxed doubles can be in-place changed to Tagged.
     if (FLAG_unbox_double_fields && IsDouble()) return Representation::Double();
