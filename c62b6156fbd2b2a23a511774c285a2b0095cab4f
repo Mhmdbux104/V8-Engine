@@ -16,6 +16,115 @@
       "message": "PTAL.",
       "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f81084_13e0d45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T16:58:26Z",
+      "side": 1,
+      "message": "LGTM with a few comments.\n\nI think the wasm.tq changes will simply disappear when you rebase onto https://chromium-review.googlesource.com/c/v8/v8/+/2527097. That said, I realized while doing this review that the JS_FUNCTION_TYPE checks I\u0027ve added to that CL aren\u0027t enough to cover `anyref`; I\u0027ll submit a follow-up CL.",
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e96c40c_a5ad891e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T16:58:26Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure `any` should be treated like `eq` for now. If a WasmGC struct/array is exposed to JS without a wrapper around it, accessing it will crash.",
+      "range": {
+        "startLine": 6156,
+        "startChar": 46,
+        "endLine": 6156,
+        "endChar": 50
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe1e47e_d4a43628",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6282,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T16:58:26Z",
+      "side": 1,
+      "message": "Hm, yeah, this direction is more interesting... It would probably be good to support round-trips (i.e. hand it out in a wrapper in ToJS() above, get it back in a wrapper here and unpack it); however unlike the `eq` case, an `any` in FromJS() really can be anything. So I think we\u0027ll need logic roughly like:\n\n  if (input-\u003eIsObjectWrapper()) return UnpackObjectWrapper(input);\n  else return input;\n\nI\u0027m hesitant to ask you to put in this much effort, considering that we\u0027re not sure how long-lived this code will be...\n\nI suppose I\u0027d be fine with breaking round-trips for `anyref`, so you can keep this as is.",
+      "range": {
+        "startLine": 6282,
+        "startChar": 44,
+        "endLine": 6282,
+        "endChar": 69
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a124c43_a16efa89",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T16:58:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this mirror the code in wasm-compiler.cc? That\u0027d be:\n\n  return isolate_-\u003eroot_handle(RootIndex::kUndefinedValue);",
+      "range": {
+        "startLine": 1602,
+        "startChar": 17,
+        "endLine": 1602,
+        "endChar": 34
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f64a188_e4eb2479",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T16:58:26Z",
+      "side": 1,
+      "message": "A sufficiently smart compiler (which we don\u0027t have yet) would optimize away the ref.test based on this static type :-)\nI\u0027m fine with keeping this as-is; if you want to extend coverage, you could introduce a second local with type eqref or optref(type_index). The anyref-typed local is still useful to verify that assigning a struct to an anyref-typed place works.",
+      "range": {
+        "startLine": 833,
+        "startChar": 26,
+        "endLine": 833,
+        "endChar": 37
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
