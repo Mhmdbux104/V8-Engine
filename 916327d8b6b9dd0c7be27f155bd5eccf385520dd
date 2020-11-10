@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be119aca_5b0aadc0",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c020c7a_7e3e4b6a",
+      "range": {
+        "startLine": 1371,
+        "startChar": 2,
+        "endLine": 1371,
+        "endChar": 24
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece6e47f_2755ef4a",
@@ -71,6 +95,24 @@
       "writtenOn": "2020-11-10T15:44:51Z",
       "side": 1,
       "message": "Now that this function is getting larger I would prefer an early abort here if the length is too large.",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627e8734_65cb6d4e",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece6e47f_2755ef4a",
       "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3ecef6_380e76db",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d9c388c9_5790623b",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992b8692_7f6a704c",
@@ -105,6 +165,30 @@
       "writtenOn": "2020-11-10T15:44:51Z",
       "side": 1,
       "message": "I was confused by this until I looked at the function. How about \"need_lock\"?",
+      "range": {
+        "startLine": 1380,
+        "startChar": 17,
+        "endLine": 1380,
+        "endChar": 29
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f72ba1_015140ea",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992b8692_7f6a704c",
       "range": {
         "startLine": 1380,
         "startChar": 17,
@@ -157,6 +241,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bab8fff6_4b91b831",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "The trick of using \"ThreadId::Current() !\u003d isolate-\u003ethread_id()\" to only acquiring the lock on the BG thread wasn\u0027t working here. This acquires the reading lock for non-RO strings no matter the thread (as opposed to SharedStringAccessGuardIfNeeded who only acquires reading lock for the BG thread)",
+      "parentUuid": "6ed6f9d4_1b8851a8",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f5a84c_8de71a8c",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 12
@@ -168,6 +270,30 @@
       "writtenOn": "2020-11-10T15:44:51Z",
       "side": 1,
       "message": "That limit is not something known outside of the function implementation. How about just \"if the string is overly long\"?\n\nFor example, we skip optimizing \"0.12312312312312312312312313123123\" because it\u0027s too long. But that\u0027s not so bad because there\u0027s a shorter way to write this number: \"0.12312312312312312\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 54,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d0a2ec_45520467",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f5a84c_8de71a8c",
       "range": {
         "startLine": 166,
         "startChar": 54,
@@ -218,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4cfab1_370ebb3d",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Added that case (we check the whole string now)",
+      "parentUuid": "6a9348f4_a077127b",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31979b5d_50353e01",
@@ -235,6 +379,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "010db4a8_60e7b9f8",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "I thought the test could only check that we don\u0027t crash. Since checking the value is not that much work I changed the strings into numbers in order to add this check.",
+      "parentUuid": "31979b5d_50353e01",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6f9e46_ba1657de",
@@ -248,6 +410,24 @@
       "writtenOn": "2020-11-10T15:44:51Z",
       "side": 1,
       "message": "We don\u0027t really need this handle, so lets just directly do\nHandle\u003cString\u003e one_byte_string \u003d ph-\u003eNewHandle(factory-\u003e...)",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff46f22e_f41fc2c3",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T17:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6f9e46_ba1657de",
       "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
