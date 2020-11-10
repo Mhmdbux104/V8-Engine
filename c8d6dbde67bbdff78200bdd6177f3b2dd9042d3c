@@ -56,6 +56,30 @@
       },
       "revId": "c8d6dbde67bbdff78200bdd6177f3b2dd9042d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605e8109_84221bac",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T14:25:57Z",
+      "side": 1,
+      "message": "The call to {ShepherdCompileJobHandle} is outside the {MutexGuard}, hence we cannot access {current_compile_job_} there. We could probably move the call inside the guard, but locking for longer than necessary (especially when calling back to the engine) just asks for lock inversion trouble, so I decided to do it this way.\nDoes that sound reasonable?",
+      "parentUuid": "0f033386_1a6ceb5d",
+      "range": {
+        "startLine": 3235,
+        "startChar": 29,
+        "endLine": 3235,
+        "endChar": 43
+      },
+      "revId": "c8d6dbde67bbdff78200bdd6177f3b2dd9042d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
