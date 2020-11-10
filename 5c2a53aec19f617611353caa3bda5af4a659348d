@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b659d91_7d1a264f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-10T13:27:21Z",
+      "side": 1,
+      "message": "Hi Andreas, I noticed some problems with this CL and I set it to WIP before, but it should be ready to review now. Thanks for your patience.",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
