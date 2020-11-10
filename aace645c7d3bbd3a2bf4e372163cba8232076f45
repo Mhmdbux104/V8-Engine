@@ -16,6 +16,23 @@
       "message": "Adding adamk@ for OWNERS review of:\nsrc/compiler/types.cc\nsrc/api/api.cc\n\ncbruni@, please let me know if you wanted to review this further, otherwise I plan to go ahead and land this.\n\nThanks!",
       "revId": "aace645c7d3bbd3a2bf4e372163cba8232076f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a03f33_b1b6cbf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2020-11-10T00:27:36Z",
+      "side": 1,
+      "message": "lgtm stamp for src/api and src/compiler. Didn\u0027t look at the rest, relying on marja\u0027s LGTM for those.",
+      "revId": "aace645c7d3bbd3a2bf4e372163cba8232076f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
