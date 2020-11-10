@@ -16,6 +16,80 @@
       "message": "Thanks Georg!",
       "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2eb6008_c211474f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T12:38:22Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e94d1e6_388a46a8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T12:38:22Z",
+      "side": 1,
+      "message": "len",
+      "range": {
+        "startLine": 2298,
+        "startChar": 24,
+        "endLine": 2298,
+        "endChar": 26
+      },
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f0adea_b23cdea3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T12:38:22Z",
+      "side": 1,
+      "message": "I wonder if we can ensure that |unwind_limit| is even (i.e. dropping will not break stack alignment) when building FrameDescription instead of aligning sp here?",
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8f7b04_a879174a",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T12:38:22Z",
+      "side": 1,
+      "message": "Only one of them is non-zero, we should drop either pop_reg or parameter_count.",
+      "revId": "2ec9b3df2e6ce214277619b34f6b8f87ae2cb9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
