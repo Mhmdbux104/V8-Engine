@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc29aaf7_59eca1fa",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3601,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-10T12:59:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41be53c5_a26f82b3",
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff07ea1b_b7e99cb8",
@@ -65,6 +83,30 @@
       "writtenOn": "2020-11-10T12:51:12Z",
       "side": 1,
       "message": "Does this assert fire currently? I guess the callsite expect the prototype to be overwritten in such cases?",
+      "range": {
+        "startLine": 3649,
+        "startChar": 19,
+        "endLine": 3649,
+        "endChar": 56
+      },
+      "revId": "0f34bfcb8670a8a37d80cad61fadd3142ab38455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b0319_2c82867b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-10T12:59:59Z",
+      "side": 1,
+      "message": "Yes it fires - the callsites are fine with the overwrite, but the usage is misleading. should_set_prototype_ just doesn\u0027t make sense if should_create_and_set_initial_map_ is set.\n\nAfter the CL chain, this entire function is removed and details are disentangled. The full, complicated logic is only required in one special case anyways.",
+      "parentUuid": "ff07ea1b_b7e99cb8",
       "range": {
         "startLine": 3649,
         "startChar": 19,
