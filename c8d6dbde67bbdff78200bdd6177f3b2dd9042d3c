@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bfa628_82a2d1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T14:06:30Z",
+      "side": 1,
+      "message": "PTAL - either Andreas or Thibaud, whoever is faster. I\u0027d like to land this ASAP to hit the branch.",
+      "revId": "c8d6dbde67bbdff78200bdd6177f3b2dd9042d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
