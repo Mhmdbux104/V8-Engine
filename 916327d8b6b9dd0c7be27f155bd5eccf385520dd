@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbd3cea_b151a2e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T14:53:59Z",
+      "side": 1,
+      "message": "Georg PTAL\nDo you think that moving the StringToDouble to numbers/conversion is acceptable? If so I will add someone with owners over there",
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0398b1_eede36ff",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T14:53:59Z",
+      "side": 1,
+      "message": "Copy-paste of the one that was in js-heap-broker, with the lock being added. This lock would disappear once we implement the \"read map, read value, verify map\" strategy. This version of StringToDouble is not commonly called so a lock here shouldn\u0027t affect much.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 34,
+        "endLine": 1382,
+        "endChar": 44
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24983a29_726b4956",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T14:53:59Z",
+      "side": 1,
+      "message": "Moved here next to the other StringToDouble conversion so that the test file can also use it.",
+      "range": {
+        "startLine": 167,
+        "startChar": 41,
+        "endLine": 167,
+        "endChar": 55
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193327cb_05805343",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T14:53:59Z",
+      "side": 1,
+      "message": "Any help with these TODOs is appreciated. The test works as intended but it would be nice to only have one \"source\" string.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
