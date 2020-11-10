@@ -731,7 +731,7 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
   script->set_type(Script::TYPE_WASM);
 
   Vector<const uint8_t> wire_bytes = native_module->wire_bytes();
-  int hash = StringHasher::HashSequentialString(
+  int raw_hash_field = StringHasher::HashSequentialString(
       reinterpret_cast<const char*>(wire_bytes.begin()), wire_bytes.length(),
       kZeroHashSeed);
 
@@ -743,7 +743,7 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
   const WasmModule* module = native_module->module();
   Handle<String> name_str;
   if (module->name.is_set()) {
-    int name_chars = SNPrintF(ArrayVector(buffer), "-%08x", hash);
+    int name_chars = SNPrintF(ArrayVector(buffer), "-%08x", raw_hash_field);
     DCHECK(name_chars >= 0 && name_chars < kBufferSize);
     Handle<String> name_hash =
         isolate->factory()
@@ -758,7 +758,7 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
                    ->NewConsString(module_name, name_hash)
                    .ToHandleChecked();
   } else {
-    int name_chars = SNPrintF(ArrayVector(buffer), "%08x", hash);
+    int name_chars = SNPrintF(ArrayVector(buffer), "%08x", raw_hash_field);
     DCHECK(name_chars >= 0 && name_chars < kBufferSize);
     name_str = isolate->factory()
                    ->NewStringFromOneByte(
