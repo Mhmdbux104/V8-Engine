@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c2f471_3b50c884",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T09:38:49Z",
+      "side": 1,
+      "message": "So, while this is an experiment we won\u0027t close the real tree yet, right?\n\nAnd you plan to add exclusions in a follow up?",
+      "parentUuid": "2334ee71_dc5d1d60",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0afbd839_f36b29cb",
