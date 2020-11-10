@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6af12c4_97717fbe",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-10T15:06:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we keep the serialization case here? i.e.\n  if (data_-\u003eshould_access_heap()) { return base::nullopt; }\nObjectData* array \u003d\n      data()-\u003eAsSharedFunctionInfo()-\u003eGetTemplateObject(source.slot);\n...\n\nAlso a TODO before the `if (data_-\u003eshould_access_heap())` would be nice explaining that we could do it for background compilation in the future if we do a, b, c.",
+      "range": {
+        "startLine": 4261,
+        "startChar": 2,
+        "endLine": 4261,
+        "endChar": 23
+      },
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
