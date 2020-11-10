@@ -1202,10 +1202,11 @@ Reduction JSCreateLowering::ReduceJSGetTemplateObject(Node* node) {
   JSGetTemplateObjectNode n(node);
   GetTemplateObjectParameters const& parameters = n.Parameters();
   SharedFunctionInfoRef shared(broker(), parameters.shared());
-  JSArrayRef template_object = shared.GetTemplateObject(
+  base::Optional<JSArrayRef> template_object = shared.GetTemplateObject(
       TemplateObjectDescriptionRef(broker(), parameters.description()),
       parameters.feedback());
-  Node* value = jsgraph()->Constant(template_object);
+  if (!template_object.has_value()) return NoChange();
+  Node* value = jsgraph()->Constant(*template_object);
   ReplaceWithValue(node, value);
   return Replace(value);
 }
