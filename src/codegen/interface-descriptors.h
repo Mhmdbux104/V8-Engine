@@ -78,6 +78,7 @@ namespace internal {
   V(LoadGlobalWithVector)                \
   V(LoadNoFeedback)                      \
   V(LoadWithVector)                      \
+  V(LoadWithReceiver)                    \
   V(LoadWithReceiverAndVector)           \
   V(NoContext)                           \
   V(RecordWrite)                         \
@@ -824,6 +825,21 @@ class LoadWithVectorDescriptor : public LoadDescriptor {
 
   // Pass vector through the stack.
   static const int kStackArgumentsCount = kPassLastArgsOnStack ? 1 : 0;
+};
+
+class LoadWithReceiverDescriptor : public LoadDescriptor {
+ public:
+  // TODO(v8:9497): Revert the Machine type for kSlot to the
+  // TaggedSigned once Torque can emit better call descriptors
+  DEFINE_PARAMETERS(kReceiver, kLookupStartObject, kName, kSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kReceiver
+                         MachineType::AnyTagged(),  // kLookupStartObject
+                         MachineType::AnyTagged(),  // kName
+                         MachineType::AnyTagged())  // kSlot
+
+  DECLARE_DESCRIPTOR(LoadWithReceiverDescriptor, LoadDescriptor)
+
+  static const Register LookupStartObjectRegister();
 };
 
 // Like LoadWithVectorDescriptor, except we pass the receiver (the object which

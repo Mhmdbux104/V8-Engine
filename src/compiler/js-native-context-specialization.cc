@@ -1081,8 +1081,8 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
     DCHECK(FLAG_super_ic);
     JSLoadNamedFromSuperNode n(node);
     // Lookup start object is the __proto__ of the home object.
-    lookup_start_object = effect =
-        BuildLoadPrototypeFromObject(n.home_object(), effect, control);
+    lookup_start_object = effect = jsgraph()->BuildLoadPrototypeFromObject(
+        n.home_object(), effect, control);
   } else {
     lookup_start_object = NodeProperties::GetValueInput(node, 0);
   }
@@ -1160,8 +1160,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     DCHECK(FLAG_super_ic);
     JSLoadNamedFromSuperNode n(node);
     // Lookup start object is the __proto__ of the home object.
-    lookup_start_object = effect =
-        BuildLoadPrototypeFromObject(n.home_object(), effect, control);
+    lookup_start_object = effect = jsgraph()->BuildLoadPrototypeFromObject(
+        n.home_object(), effect, control);
   } else {
     lookup_start_object = receiver;
   }
@@ -3481,16 +3481,6 @@ base::Optional<MapRef> JSNativeContextSpecialization::InferRootMap(
     }
   }
   return base::nullopt;
-}
-
-Node* JSNativeContextSpecialization::BuildLoadPrototypeFromObject(
-    Node* object, Node* effect, Node* control) {
-  Node* map = effect =
-      graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()), object,
-                       effect, control);
-  return graph()->NewNode(
-      simplified()->LoadField(AccessBuilder::ForMapPrototype()), map, effect,
-      control);
 }
 
 Graph* JSNativeContextSpecialization::graph() const {
