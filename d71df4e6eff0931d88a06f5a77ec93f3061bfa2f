@@ -50,6 +50,24 @@
       "message": "This comment is a little strange for me, since it\u0027s describing why the operation below _won\u0027t_ be done. Maybe the comments should be flipped?",
       "revId": "d71df4e6eff0931d88a06f5a77ec93f3061bfa2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27341208_9cea176c",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-10T02:00:24Z",
+      "side": 1,
+      "message": "Yea, good suggestion, tweaked this comment and merged it with above.",
+      "parentUuid": "821b996f_e6163d26",
+      "revId": "d71df4e6eff0931d88a06f5a77ec93f3061bfa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
