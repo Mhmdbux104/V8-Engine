@@ -743,6 +743,7 @@ void InterpreterAssembler::CallJSAndDispatch(
     args_count = args.reg_count();
   } else {
     // Subtract the receiver from the argument count.
+    // Don't subtract...
     TNode<Int32T> receiver_count = Int32Constant(1);
     args_count = Int32Sub(args.reg_count(), receiver_count);
   }
@@ -771,6 +772,7 @@ void InterpreterAssembler::CallJSAndDispatch(TNode<Object> function,
   Callable callable = CodeFactory::Call(isolate());
   TNode<Code> code_target = HeapConstant(callable.code());
 
+  // Add one to arg_count
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
     // The first argument parameter (the receiver) is implied to be undefined.
     TailCallStubThenBytecodeDispatch(callable.descriptor(), code_target,
