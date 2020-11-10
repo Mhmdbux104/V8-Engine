@@ -5,7 +5,9 @@
 #include "src/compiler/js-graph.h"
 
 #include "src/codegen/code-factory.h"
+#include "src/compiler/access-builder.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/compiler/typer.h"
 #include "src/objects/objects-inl.h"
 
@@ -93,6 +95,16 @@ Node* JSGraph::HeapConstant(Handle<HeapObject> value) {
     *loc = graph()->NewNode(common()->HeapConstant(value));
   }
   return *loc;
+}
+
+Node* JSGraph::BuildLoadPrototypeFromObject(Node* object, Node* effect,
+                                            Node* control) {
+  Node* map = effect =
+      graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()), object,
+                       effect, control);
+  return graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForMapPrototype()), map, effect,
+      control);
 }
 
 void JSGraph::GetCachedNodes(NodeVector* nodes) {

@@ -55,6 +55,10 @@ const Register LoadDescriptor::SlotRegister() { return eax; }
 
 const Register LoadWithVectorDescriptor::VectorRegister() { return no_reg; }
 
+const Register LoadWithReceiverDescriptor::LookupStartObjectRegister() {
+  return edi;
+}
+
 const Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return edi;

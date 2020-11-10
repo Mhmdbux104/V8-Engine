@@ -33,6 +33,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadICTrampoline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
+  void GenerateLoadSuperIC_Megamorphic();
+  void GenerateLoadSuperICTrampoline();
+  void GenerateLoadSuperICTrampoline_Megamorphic();
   void GenerateKeyedLoadIC();
   void GenerateKeyedLoadIC_Megamorphic();
   void GenerateKeyedLoadIC_PolymorphicName();
