@@ -39,6 +39,30 @@
       },
       "revId": "273f405da914a52dcab8ee26e49500ea43c01733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ede4297_0c26dc2e",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T13:03:16Z",
+      "side": 1,
+      "message": "AFAICT the whole v8:9606 was about making boxed double to tagged transitions in place.\nRemoving the FLAG_modify_field_representation_inplace is also SGTM but maybe after this CL, once it works and once we have the proper consistent predicates and tests.",
+      "parentUuid": "1af01aa9_b832cd80",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 57
+      },
+      "revId": "273f405da914a52dcab8ee26e49500ea43c01733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
