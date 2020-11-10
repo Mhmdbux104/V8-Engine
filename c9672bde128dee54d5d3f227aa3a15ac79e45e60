@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9594f4_9f69f0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T16:47:04Z",
+      "side": 1,
+      "message": "Thanks for the suggestions, I updated my CL.",
+      "parentUuid": "a5eb551b_c4d62896",
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05373e5_00a27b2c",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0241e8_94f8778c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T16:47:04Z",
+      "side": 1,
+      "message": "I removed the comment.",
+      "parentUuid": "5c293b68_24f2387e",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 43
+      },
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd8f2e55_f353a5ff",
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b172eb4_9d14dbad",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T16:47:04Z",
+      "side": 1,
+      "message": "I added a comment to explain why this case may not be handled by iterating over the `export_table`.",
+      "parentUuid": "dd8f2e55_f353a5ff",
+      "range": {
+        "startLine": 265,
+        "startChar": 28,
+        "endLine": 265,
+        "endChar": 54
+      },
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e46d4f_e2441b72",
@@ -112,6 +178,30 @@
       "writtenOn": "2020-11-10T15:33:37Z",
       "side": 1,
       "message": "nit: to reduce duplication a bit, I\u0027d make the type of instance `Handle\u003c...\u003e`, and move the `ToHandleChecked` call to the end of line 216.\n\nIf you like, you can also consider getting rid of maybe_export by inlining it:\n  Handle\u003c...\u003e add_export \u003d \n      testing::GetExportedFunction(...).ToHandleChecked();",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 43
+      },
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2ca3df_3bc7b2ea",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-11-10T16:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e46d4f_e2441b72",
       "range": {
         "startLine": 221,
         "startChar": 25,
