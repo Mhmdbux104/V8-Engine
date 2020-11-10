@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c2ab85_d9597954",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "Eventually, we might consider speculating on the inputs being numbers so that we can add depting type checks. How about adding a TODO about that?",
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febadd7f_a40b4646",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "Why is it DeferReplacement in the if-branch and edge.UpdateTo in the else-branch?",
+      "range": {
+        "startLine": 4023,
+        "startChar": 8,
+        "endLine": 4023,
+        "endChar": 24
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2150b6_8ac26910",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "Please put an UNREACHABLE() here if we have no evidence that this can happen.",
+      "range": {
+        "startLine": 4027,
+        "startChar": 8,
+        "endLine": 4027,
+        "endChar": 65
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fe1364_4b5922f6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4037,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "I thought we already filled up the arguments so this cannot happen.",
+      "range": {
+        "startLine": 4036,
+        "startChar": 9,
+        "endLine": 4037,
+        "endChar": 61
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d159a63_1d088ade",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "Why this? I would expect that the effect/control chain has to be connected even if there is no value output.",
+      "range": {
+        "startLine": 4097,
+        "startChar": 4,
+        "endLine": 4097,
+        "endChar": 71
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec296d5a_e90652f1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "This comment seems to be copy-pasted and doesn\u0027t apply here.",
+      "range": {
+        "startLine": 4115,
+        "startChar": 0,
+        "endLine": 4122,
+        "endChar": 0
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78af8c94_3799509b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-10T21:22:21Z",
+      "side": 1,
+      "message": "Looks like an unrelated edit, perhaps a rebase failure?",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 52
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
