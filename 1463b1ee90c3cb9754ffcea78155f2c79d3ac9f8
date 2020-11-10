@@ -16,6 +16,69 @@
       "message": "tamer ping",
       "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a72e0cb_7aeed744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T09:26:19Z",
+      "side": 1,
+      "message": "I have a mixed opinion about this. Usually a checking tool doesn\u0027t apply any changes and I don\u0027t think developers expect them to do so. I\u0027d be happier if we had the check just warning and suggesting the cmd line that needs to run. E.g. we have that with `git cl format`.\n\nAs long as this only affects system-analyzer, I don\u0027t care that much, but if the scope get\u0027s extended, I\u0027d like to hear other opinions from the team.",
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da8eb1e_4289d496",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T09:26:19Z",
+      "side": 1,
+      "message": "Please don\u0027t mutate a parameter reference. Rather make a copy or inline this addition in the call below:\n\ncommand[:-1] + [\"-i\", file_name]",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0af04b_99a69549",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-10T09:26:19Z",
+      "side": 1,
+      "message": "nit: Maybe clarify in the CL description that this only affects \u0027tools/system-analyzer\u0027. The descriptions sounds like it affects all JS files.",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 35
+      },
+      "revId": "1463b1ee90c3cb9754ffcea78155f2c79d3ac9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
