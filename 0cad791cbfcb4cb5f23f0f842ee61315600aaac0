@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ad2508_e679088b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a61c23_c0f1f8d2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3393,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "Please check the generated assembly that it\u0027s generated as a shift right by one, if not please add a STATIC_ASSERT(kLoadFactor \u003d\u003d 2) and use WordShr instead.",
+      "range": {
+        "startLine": 3393,
+        "startChar": 6,
+        "endLine": 3393,
+        "endChar": 15
+      },
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e863b915_90f52478",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "It turns out, there is an UnsafeStoreFixedArrayElement() \"alias\" to kDebugOnly stores. Let\u0027s use it instead.",
+      "range": {
+        "startLine": 3413,
+        "startChar": 53,
+        "endLine": 3413,
+        "endChar": 78
+      },
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cd2d3a_f7177a7e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3421,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "You can combine this -1 into the compile-time constant offset of buckets_start/end_address computations below.",
+      "range": {
+        "startLine": 3421,
+        "startChar": 59,
+        "endLine": 3421,
+        "endChar": 73
+      },
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7451f0_2207244d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3423,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "This check is not necessary, please remove it.",
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbcd8fc_4e492010",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3427,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "Please rename it to |not_found_sentinel|, otherwise it looks like a label name.",
+      "range": {
+        "startLine": 3427,
+        "startChar": 13,
+        "endLine": 3427,
+        "endChar": 22
+      },
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b605614c_fec3a902",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "Please inline UndefinedConstant() to the use sites.",
+      "range": {
+        "startLine": 3428,
+        "startChar": 17,
+        "endLine": 3428,
+        "endChar": 26
+      },
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0028f7a_5bc3c5e9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3463,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "The following CSA pseudo-code might produce better assembly (as we\u0027ll not multiply by \"inconvenient\" entry sizes, please check):\n  \u003d table + \n    (FixedArrayBase::kHeaderSize - kHeapObjectTag) + \n    TimesTaggedSize(fixed_array_length);\nor\n  \u003d table + \n    ElementOffsetFromIndex(fixed_array_length, elements_kind, \n                           FixedArrayBase::kHeaderSize - kHeapObjectTag);\n\nAnd current way of calculating |data_end_address| you can use in CSA_ASSERTs below.",
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590ea8a4_48ece207",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-10T18:35:37Z",
+      "side": 1,
+      "message": "Please add the comment from NewOrderedNameDictionary about |capacity|.",
+      "revId": "0cad791cbfcb4cb5f23f0f842ee61315600aaac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
