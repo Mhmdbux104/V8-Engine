@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a68789_ddab28eb",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-10T09:33:11Z",
+      "side": 1,
+      "message": "No. This is how we turn on this feature. Soon we will be able to remove this.",
+      "parentUuid": "0af99ae9_6f1a85b0",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eb4d981_3b18efeb",
@@ -77,6 +101,30 @@
       "writtenOn": "2020-11-10T08:41:36Z",
       "side": 1,
       "message": "I don\u0027t understand yet how you plan to exclude some builders. Is anything excluded yet?\n\nPlease exclude the same builders we\u0027ve excluded here before:\nhttps://chromium.googlesource.com/v8/v8/+/refs/heads/infra/config/gatekeeper/tree_closers.json",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "5b1e545f9551b01ccce4d5cd87208826e08cecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2334ee71_dc5d1d60",
+        "filename": "notify.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-10T09:33:11Z",
+      "side": 1,
+      "message": "Yes this is where I got my exclusion list from.",
+      "parentUuid": "94142339_f9719e0d",
       "range": {
         "startLine": 79,
         "startChar": 43,
