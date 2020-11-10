@@ -33,6 +33,24 @@
       "message": "Note, as per email discussion, Tricium is now migrating to support recipe-based analyzers only, which means there will be a couple more steps to enable the first analyzer: specifically you\u0027ll need add a builder and simple recipe.\n\n(But then most changes to add/change analyzers will just be changes to v8 analyzer recipe.)",
       "revId": "da71315e94cf8cbd5bad08de2837fd39ae2810bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3240c79_8d67acb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-10T00:55:46Z",
+      "side": 1,
+      "message": "Thanks! I will abandon this then.",
+      "parentUuid": "e41876d1_846c3879",
+      "revId": "da71315e94cf8cbd5bad08de2837fd39ae2810bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
