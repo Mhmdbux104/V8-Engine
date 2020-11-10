@@ -40,6 +40,13 @@ const int kWeakHeapObjectTag = 3;
 const int kHeapObjectTagSize = 2;
 const intptr_t kHeapObjectTagMask = (1 << kHeapObjectTagSize) - 1;
 
+// Tag information for fowarding pointers stored in object headers.
+// 0b00 at the lowest 2 bits in the header indicates that the map word is a
+// forwarding pointer.
+const int kForwardingTag = 0;
+const int kForwardingTagSize = 2;
+const intptr_t kForwardingTagMask = (1 << kForwardingTagSize) - 1;
+
 // Tag information for Smi.
 const int kSmiTag = 0;
 const int kSmiTagSize = 1;
@@ -251,6 +258,18 @@ class Internals {
   // incremental GC once the external memory reaches this limit.
   static constexpr int kExternalAllocationSoftLimit = 64 * 1024 * 1024;
 
+  static const int kMapWordXorMask = 0b11;  // ensure two low-order bits are
+                                            // 0b10 (looks like a smi)
+
+#ifdef V8_MAP_PACKING
+  static const intptr_t kMapWordMetadataMask = ((intptr_t)1) << 48;
+  static const intptr_t kMapWordSignature =
+      0x2;  // these bits will be set only on a map word
+#else
+  static const intptr_t kMapWordMetadataMask = 0;
+  static const intptr_t kMapWordSignature = 0;
+#endif
+
   V8_EXPORT static void CheckInitializedImpl(v8::Isolate* isolate);
   V8_INLINE static void CheckInitialized(v8::Isolate* isolate) {
 #ifdef V8_ENABLE_CHECKS
@@ -277,6 +296,9 @@ class Internals {
   V8_INLINE static int GetInstanceType(const internal::Address obj) {
     typedef internal::Address A;
     A map = ReadTaggedPointerField(obj, kHeapObjectMapOffset);
+#ifdef V8_MAP_PACKING
+    map = UnpackMapWord(map);
+#endif
     return ReadRawField<uint16_t>(map, kMapInstanceTypeOffset);
   }
 
@@ -350,6 +372,27 @@ class Internals {
     }
 #endif
     return *reinterpret_cast<const T*>(addr);
+  }
+
+#ifdef V8_MAP_PACKING
+  V8_INLINE static constexpr internal::Address PackMapWord(
+      internal::Address map) {
+    return map ^ kMapWordXorMask;
+  }
+
+  V8_INLINE static constexpr internal::Address UnpackMapWord(
+      internal::Address mapword) {
+    return (mapword & ~kMapWordMetadataMask) ^ kMapWordXorMask;
+  }
+#endif
+
+  V8_INLINE static bool IsMapWord(internal::Address mw) {
+#ifdef V8_MAP_PACKING
+    return (static_cast<intptr_t>(mw) & kMapWordXorMask) == kMapWordSignature &&
+           (0xffffffff00000000 & static_cast<intptr_t>(mw)) != 0;
+#else
+    return false;
+#endif
   }
 
   V8_INLINE static internal::Address ReadTaggedPointerField(

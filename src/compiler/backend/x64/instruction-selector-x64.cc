@@ -285,6 +285,7 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kTagged:         // Fall through.
 #endif
     case MachineRepresentation::kWord64:
+      DCHECK(!load_rep.in_header());
       opcode = kX64Movq;
       break;
     case MachineRepresentation::kSimd128:  // Fall through.
@@ -312,6 +313,7 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:
 #ifdef V8_COMPRESS_POINTERS
+      DCHECK(!store_rep.store_to_header());
       return kX64MovqCompressTagged;
 #else
       UNREACHABLE();
@@ -319,6 +321,7 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:
+      DCHECK(!store_rep.store_to_header());
       return kX64MovqCompressTagged;
     case MachineRepresentation::kWord64:
       return kX64Movq;
@@ -458,6 +461,7 @@ void InstructionSelector::VisitLoad(Node* node, Node* value,
 
 void InstructionSelector::VisitLoad(Node* node) {
   LoadRepresentation load_rep = LoadRepresentationOf(node->op());
+  DCHECK(!load_rep.in_header());
   VisitLoad(node, node, GetLoadOpcode(load_rep));
 }
 
@@ -490,6 +494,7 @@ void InstructionSelector::VisitStore(Node* node) {
     RecordWriteMode record_write_mode =
         WriteBarrierKindToRecordWriteMode(write_barrier_kind);
     InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+    DCHECK(!store_rep.store_to_header());
     InstructionCode code = kArchStoreWithWriteBarrier;
     code |= AddressingModeField::encode(addressing_mode);
     code |= MiscField::encode(static_cast<int>(record_write_mode));
