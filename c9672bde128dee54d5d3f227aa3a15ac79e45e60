@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5eb551b_c4d62896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T15:33:37Z",
+      "side": 1,
+      "message": "LGTM with minor suggestions for simplification.",
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05373e5_00a27b2c",
@@ -14,6 +31,75 @@
       "writtenOn": "2020-11-10T15:16:04Z",
       "side": 1,
       "message": "Does this not completely prevent the start function to be tiered up, even when it is an exported function? I think we should only avoid tiering up the start function when it is not an exported function, and when there is no WasmExportedFunction.",
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c293b68_24f2387e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T15:33:37Z",
+      "side": 1,
+      "message": "I don\u0027t mind in this case, but the comments here come pretty close to the \"don\u0027t state the obvious\" rule (https://google.github.io/styleguide/cppguide.html#Implementation_Comment_Donts).",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 43
+      },
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8f2e55_f353a5ff",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T15:33:37Z",
+      "side": 1,
+      "message": "Is there a reason you have this check and the earlier special case (line 255)? Would anything go wrong if you dropped both?",
+      "range": {
+        "startLine": 265,
+        "startChar": 28,
+        "endLine": 265,
+        "endChar": 54
+      },
+      "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e46d4f_e2441b72",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-10T15:33:37Z",
+      "side": 1,
+      "message": "nit: to reduce duplication a bit, I\u0027d make the type of instance `Handle\u003c...\u003e`, and move the `ToHandleChecked` call to the end of line 216.\n\nIf you like, you can also consider getting rid of maybe_export by inlining it:\n  Handle\u003c...\u003e add_export \u003d \n      testing::GetExportedFunction(...).ToHandleChecked();",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 43
+      },
       "revId": "c9672bde128dee54d5d3f227aa3a15ac79e45e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
