@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "516aae8f9fbe8cb7c327bd6fea959efa0acc522f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6d9dbc_80b3b0cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-11-10T16:04:48Z",
+      "side": 1,
+      "message": "LGTM w/ nit!",
+      "revId": "516aae8f9fbe8cb7c327bd6fea959efa0acc522f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473fe0e7_9012d7a0",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2020-11-10T16:04:48Z",
+      "side": 1,
+      "message": "nit: Let\u0027s continue to use the less verbose zx_thread_self() form here.",
+      "range": {
+        "startLine": 601,
+        "startChar": 26,
+        "endLine": 601,
+        "endChar": 51
+      },
+      "revId": "516aae8f9fbe8cb7c327bd6fea959efa0acc522f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
