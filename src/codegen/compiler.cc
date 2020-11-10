@@ -1065,7 +1065,11 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // If compiling for NCI caching only (which does not use the optimization
   // marker), don't touch the marker to avoid interfering with Turbofan
   // compilation.
-  if (UsesOptimizationMarker(code_kind) && function->HasOptimizationMarker()) {
+  // We should only expect OSR optimizations when we have a concurrent
+  // compilation in progress.
+  DCHECK_IMPLIES(function->IsInOptimizationQueue(), !osr_offset.IsNone());
+  if (UsesOptimizationMarker(code_kind) && function->HasOptimizationMarker() &&
+      !function->IsInOptimizationQueue()) {
     function->ClearOptimizationMarker();
   }
 
