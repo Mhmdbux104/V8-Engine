@@ -318,12 +318,41 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
 }
 
 void JSGenericLowering::LowerJSLoadNamedFromSuper(Node* node) {
-  // TODO(marja, v8:9237): Call a builtin which collects feedback.
   JSLoadNamedFromSuperNode n(node);
   NamedAccess const& p = n.Parameters();
-  node->RemoveInput(2);  // Feedback vector
-  node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
-  ReplaceWithRuntimeCall(node, Runtime::kLoadFromSuper);
+  FrameState frame_state = n.frame_state();
+  FrameState outer_state = frame_state.outer_frame_state();
+  STATIC_ASSERT(n.FeedbackVectorIndex() == 2);
+  if (!p.feedback().IsValid()) {
+    node->RemoveInput(n.FeedbackVectorIndex());
+    node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
+    ReplaceWithRuntimeCall(node, Runtime::kLoadFromSuper);
+  } else {
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* home_object_proto = effect = jsgraph()->BuildLoadPrototypeFromObject(
+        n.home_object(), effect, control);
+    n->ReplaceInput(n.HomeObjectIndex(), home_object_proto);
+    NodeProperties::ReplaceEffectInput(node, effect);
+    if (outer_state->opcode() != IrOpcode::kFrameState) {
+      n->RemoveInput(n.FeedbackVectorIndex());
+      node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
+      node->InsertInput(zone(), 3,
+                        jsgraph()->TaggedIndexConstant(p.feedback().index()));
+      ReplaceWithBuiltinCall(
+          node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
+                    ? Builtins::kLoadSuperICTrampoline_Megamorphic
+                    : Builtins::kLoadSuperICTrampoline);
+    } else {
+      node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
+      node->InsertInput(zone(), 3,
+                        jsgraph()->TaggedIndexConstant(p.feedback().index()));
+      ReplaceWithBuiltinCall(
+          node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
+                    ? Builtins::kLoadSuperIC_Megamorphic
+                    : Builtins::kLoadSuperIC);
+    }
+  }
 }
 
 void JSGenericLowering::LowerJSLoadGlobal(Node* node) {

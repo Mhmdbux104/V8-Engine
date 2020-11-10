@@ -539,6 +539,9 @@ namespace internal {
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
+  TFH(LoadSuperIC_Megamorphic, LoadWithReceiverAndVector)                      \
+  TFH(LoadSuperICTrampoline, LoadWithReceiver)                                 \
+  TFH(LoadSuperICTrampoline_Megamorphic, LoadWithReceiver)                     \
   TFH(KeyedLoadIC, LoadWithVector)                                             \
   TFH(KeyedLoadIC_Megamorphic, LoadWithVector)                                 \
   TFH(KeyedLoadICTrampoline, Load)                                             \
