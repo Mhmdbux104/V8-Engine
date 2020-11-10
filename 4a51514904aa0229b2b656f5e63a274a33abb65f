@@ -16,6 +16,23 @@
       "message": "Clemens ptal at wasm/",
       "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537100af_6f2c5595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-10T13:35:54Z",
+      "side": 1,
+      "message": "lgtm, nice!",
+      "revId": "4a51514904aa0229b2b656f5e63a274a33abb65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
