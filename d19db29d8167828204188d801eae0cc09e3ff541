@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed7a419_888f8204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-10T15:14:28Z",
+      "side": 1,
+      "message": "If this is ready for another review please reply to all the earlier comments.",
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6af12c4_97717fbe",
