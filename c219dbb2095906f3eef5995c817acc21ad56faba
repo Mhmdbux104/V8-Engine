@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85204fc7_273d8b96",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-10T15:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf29da29_02ef135f",
+      "revId": "c219dbb2095906f3eef5995c817acc21ad56faba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c22db96_08874e42",
@@ -65,6 +83,30 @@
       "writtenOn": "2020-10-12T12:32:19Z",
       "side": 1,
       "message": "Nit: -\u003e",
+      "range": {
+        "startLine": 1375,
+        "startChar": 34,
+        "endLine": 1375,
+        "endChar": 61
+      },
+      "revId": "c219dbb2095906f3eef5995c817acc21ad56faba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c448d4b_12029766",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-10T15:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a5f53b_ea8e457e",
       "range": {
         "startLine": 1375,
         "startChar": 34,
