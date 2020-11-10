@@ -213,6 +213,20 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   return Object(entrypoint);
 }
 
+namespace {
+void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
+                    int function_index, Handle<Code> wrapper_code) {
+  Handle<WasmExternalFunction> exported_function =
+      WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
+                                                  function_index)
+          .ToHandleChecked();
+  exported_function->set_code(*wrapper_code);
+  WasmExportedFunctionData function_data =
+      exported_function->shared().wasm_exported_function_data();
+  function_data.set_wrapper_code(*wrapper_code);
+}
+}  // namespace
+
 RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -226,25 +240,32 @@ RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
   const wasm::WasmFunction function = module->functions[function_index];
   const wasm::FunctionSig* sig = function.sig;
 
-  MaybeHandle<WasmExternalFunction> maybe_result =
-      WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
-                                                  function_index);
-
-  Handle<WasmExternalFunction> result;
-  if (!maybe_result.ToHandle(&result)) {
-    // We expect the result to be empty in the case of the start function,
-    // which is not an exported function to begin with.
-    DCHECK_EQ(function_index, module->start_function_index);
+  // Exclude the start function from tiering up.
+  // The start function is called as an exported function without being one.
+  if (function_index == module->start_function_index) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  Handle<Code> wrapper =
+  // Compile the wrapper for the signature.
+  Handle<Code> wrapper_code =
       wasm::JSToWasmWrapperCompilationUnit::CompileSpecificJSToWasmWrapper(
           isolate, sig, module);
 
-  result->set_code(*wrapper);
+  // Replace the wrapper for the function that tiered up.
+  ReplaceWrapper(isolate, instance, function_index, wrapper_code);
 
-  function_data->set_wrapper_code(*wrapper);
+  // Iterate over all exports to replace eagerly the wrapper for all functions
+  // that share the signature of the function that tiered up.
+  for (wasm::WasmExport exp : module->export_table) {
+    if (exp.kind != wasm::kExternalFunction) {
+      continue;
+    }
+    int index = static_cast<int>(exp.index);
+    wasm::WasmFunction function = module->functions[index];
+    if (function.sig == sig && index != function_index) {
+      ReplaceWrapper(isolate, instance, index, wrapper_code);
+    }
+  }
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
