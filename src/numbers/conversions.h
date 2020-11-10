@@ -7,6 +7,7 @@
 
 #include "src/base/export-template.h"
 #include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/utils/vector.h"
 
@@ -159,6 +160,11 @@ inline uint64_t PositiveNumberToUint64(Object number);
 
 double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
                       double empty_string_val = 0.0);
+
+// String to double helper without heap allocation. If called from the
+// background thread, will acquire the string lock in order to be thread-safe.
+// Returns base::nullopt if the string is bigger than the allowed max length.
+V8_EXPORT_PRIVATE base::Optional<double> StringToDouble(Handle<String> object);
 
 inline bool TryNumberToSize(Object number, size_t* result);
 
