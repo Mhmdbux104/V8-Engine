@@ -50,6 +50,46 @@
       "message": "PTAL",
       "revId": "7035240cabf0addf2252afa8b3e884a199f49783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fd4338_7c1b85a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-10T15:24:46Z",
+      "side": 1,
+      "message": "lgtm ",
+      "revId": "7035240cabf0addf2252afa8b3e884a199f49783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2ef953_36d186a7",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-10T15:24:46Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 40
+      },
+      "revId": "7035240cabf0addf2252afa8b3e884a199f49783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
