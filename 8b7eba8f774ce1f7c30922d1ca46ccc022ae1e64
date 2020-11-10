@@ -16,6 +16,24 @@
       "message": "I see we don\u0027t test these on Windows either. What\u0027s the longer term plan?",
       "revId": "8b7eba8f774ce1f7c30922d1ca46ccc022ae1e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584b1f48_2bffc26c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-11-10T00:23:08Z",
+      "side": 1,
+      "message": "There is another issue I try to address about timezone in upper layer to let WPT to test via new Set Timezone Web Driver extension. I think that should be the place to address testing different timezone.",
+      "parentUuid": "e1cec963_72d9ecf2",
+      "revId": "8b7eba8f774ce1f7c30922d1ca46ccc022ae1e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
