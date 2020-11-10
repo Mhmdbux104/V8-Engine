@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "bca83d03f6a69e4836f76c922e91b5f56a70d303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c983f1_4f447a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T12:00:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bca83d03f6a69e4836f76c922e91b5f56a70d303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee301d3_7d3fd1ef",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-10T12:00:31Z",
+      "side": 1,
+      "message": "typo ;)",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "bca83d03f6a69e4836f76c922e91b5f56a70d303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
