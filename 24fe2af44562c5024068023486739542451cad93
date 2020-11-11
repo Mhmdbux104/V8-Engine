@@ -46,6 +46,30 @@
       },
       "revId": "24fe2af44562c5024068023486739542451cad93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1357ab9f_927f6c6e",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T17:28:25Z",
+      "side": 1,
+      "message": "The whole point of this StringToDouble restricted version was to be safely called from the background and perform no allocations.\nMaybe we should go back to the constant 23 version and find a better place for this function?",
+      "parentUuid": "3866382e_29eac93f",
+      "range": {
+        "startLine": 1374,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 64
+      },
+      "revId": "24fe2af44562c5024068023486739542451cad93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
