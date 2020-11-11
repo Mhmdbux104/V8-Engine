@@ -33,6 +33,46 @@
       "message": "Seems to be missing an src/compiler/backend owner. +Zhi, PTAL.",
       "revId": "55c4a80fbae2f67bcd85090ddedd633d40c1710e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db89fe0_f3d41c89",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-11T10:56:30Z",
+      "side": 1,
+      "message": "You could use an `__ AssertUnreachable(AbortReason::kUnexpectedReturnFromWasmTrap);` here. Then you also don\u0027t have to check for `FLAG_debug_code.",
+      "range": {
+        "startLine": 418,
+        "startChar": 11,
+        "endLine": 418,
+        "endChar": 14
+      },
+      "revId": "55c4a80fbae2f67bcd85090ddedd633d40c1710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad468e4b_a2f87e42",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-11T10:56:30Z",
+      "side": 1,
+      "message": "Should we be also more precise here and say \"elif V8_OS_MACOSX \u0026\u0026 V8_TARGET_ARCH_X64\"?",
+      "revId": "55c4a80fbae2f67bcd85090ddedd633d40c1710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
