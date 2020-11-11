@@ -22,6 +22,30 @@
       },
       "revId": "24fe2af44562c5024068023486739542451cad93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3866382e_29eac93f",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T17:04:00Z",
+      "side": 1,
+      "message": "You are creating a on-stack array with kMaxLengthForConversion below. We shouldn\u0027t really do this for a non-constant number (e.g., someone could pass a massive number that would cause a stack overflow or other bugs.\n\nI think you should use a heap-allocated array for buffer here.",
+      "parentUuid": "63083f2f_f1cd1863",
+      "range": {
+        "startLine": 1374,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 64
+      },
+      "revId": "24fe2af44562c5024068023486739542451cad93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
