@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "982409c1_4273f044",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "I am afraid I have well understood which type checks we should add...",
+      "parentUuid": "43c2ab85_d9597954",
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "febadd7f_a40b4646",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 22
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-10T21:22:21Z",
       "side": 1,
       "message": "Why is it DeferReplacement in the if-branch and edge.UpdateTo in the else-branch?",
+      "range": {
+        "startLine": 4023,
+        "startChar": 8,
+        "endLine": 4023,
+        "endChar": 24
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7f0166_cc4e43d1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "The inlining logic here is adapted from JSInliner::InlineCall() but while JSInliner is an AdvancedReducer and has methods to edit the graph, here the same logic is implemented using DeferReplacement().\n\nThe input values of the JSWasmCall node that are Parameters are projected as use-nodes for the Start node of the subgraph we are inlining.\nFor the other inputs (FrameState, Effect, Control) JSInliner::InlineCall instead updates the edge for the corresponding Use of the Start node.\n\nReplace() does something more than edge.UpdateTo(); it also kills the old node, calls edge.UpdateTo(replacement) for each use-edge of the replaced node and revisits edge.from().\nApparently this is not necessary for FrameState, Effect and Control, but honestly the rationale behind this escapes me.",
+      "parentUuid": "febadd7f_a40b4646",
       "range": {
         "startLine": 4023,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b0b76c_93650650",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2150b6_8ac26910",
+      "range": {
+        "startLine": 4027,
+        "startChar": 8,
+        "endLine": 4027,
+        "endChar": 65
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fe1364_4b5922f6",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-11-10T21:22:21Z",
       "side": 1,
       "message": "I thought we already filled up the arguments so this cannot happen.",
+      "range": {
+        "startLine": 4036,
+        "startChar": 9,
+        "endLine": 4037,
+        "endChar": 61
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcc78a0_ca5dab6d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4037,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fe1364_4b5922f6",
       "range": {
         "startLine": 4036,
         "startChar": 9,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2426ed0_9820f26b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "Right. This also comes from JSInliner::InlineCall() and it was too generic. Indeed, the JSWasmCall always produces a value, Undefined if the Wasm function returns void.",
+      "parentUuid": "2d159a63_1d088ade",
+      "range": {
+        "startLine": 4097,
+        "startChar": 4,
+        "endLine": 4097,
+        "endChar": 71
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec296d5a_e90652f1",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7710aaa_fd78ff80",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "Oops...",
+      "parentUuid": "ec296d5a_e90652f1",
+      "range": {
+        "startLine": 4115,
+        "startChar": 0,
+        "endLine": 4122,
+        "endChar": 0
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78af8c94_3799509b",
@@ -146,6 +284,30 @@
       "writtenOn": "2020-11-10T21:22:21Z",
       "side": 1,
       "message": "Looks like an unrelated edit, perhaps a rebase failure?",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 52
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3f3603_08571613",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-11T09:38:19Z",
+      "side": 1,
+      "message": "Thanks, I had missed this; certainly a rebase failure.",
+      "parentUuid": "78af8c94_3799509b",
       "range": {
         "startLine": 738,
         "startChar": 0,
