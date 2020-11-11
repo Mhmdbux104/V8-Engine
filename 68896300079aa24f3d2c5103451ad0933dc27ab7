@@ -33,6 +33,24 @@
       "message": "Doesn\u0027t matter so much here since you\u0027d still have the ARRAY_VALUE anyways, but you could define\n#define STR(x) #x\nand then use STR(DOUBLE_VALUE) whereever you currently use STRING_VALUE.",
       "revId": "68896300079aa24f3d2c5103451ad0933dc27ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9896ba05_d847a5c1",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T10:17:02Z",
+      "side": 1,
+      "message": "I tried that STR trick but I wasn\u0027t getting the same value as when defined as a quoted string. I was getting \"nan\" from StringToDouble. Maybe something to do with the Ascii string creator?\nI am not sure if it\u0027s worth giving it a lot of thought since it is test code.",
+      "parentUuid": "17f34a27_3f76ef88",
+      "revId": "68896300079aa24f3d2c5103451ad0933dc27ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f16bccce_4cd6afb0",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T10:17:02Z",
+      "side": 1,
+      "message": "Read only strings have no isolate associated to them and we don\u0027t need a lock for those. It is also a good way of getting the isolate without passing it as a parameter.",
+      "parentUuid": "f2e542b6_a51f622b",
+      "range": {
+        "startLine": 1382,
+        "startChar": 25,
+        "endLine": 1382,
+        "endChar": 68
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ede946_7d064a45",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 13
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-11T09:42:32Z",
       "side": 1,
       "message": "I\u0027ve seen this repeatedly in some of our CLs and I think it is worth introducing another LockGuard/SharedMutexGuard that allows to pass a condition (e.g. SharedMutexGuardIf g(need_lock)) so that we can exploit RAII here instead of the above pattern.",
+      "range": {
+        "startLine": 1383,
+        "startChar": 2,
+        "endLine": 1385,
+        "endChar": 3
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d7b2ff_754c10c0",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T10:17:02Z",
+      "side": 1,
+      "message": "SGTM. Would you be okay with me doing this in a follow-up CL?",
+      "parentUuid": "a8ede946_7d064a45",
       "range": {
         "startLine": 1383,
         "startChar": 2,
