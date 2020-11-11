@@ -218,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "880683f2_9437e4eb",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c2487f_ff69c208",
+      "range": {
+        "startLine": 143,
+        "startChar": 57,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8408fa_c4851215",
@@ -231,6 +255,30 @@
       "writtenOn": "2020-11-10T11:55:49Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 147,
+        "startChar": 57,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b6aa56_7c45c393",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8408fa_c4851215",
       "range": {
         "startLine": 147,
         "startChar": 57,
@@ -264,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f61eae_83fb5852",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f89328_f4e31e32",
+      "range": {
+        "startLine": 1395,
+        "startChar": 45,
+        "endLine": 1395,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2cf3b29_58a99098",
@@ -287,6 +359,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb07cc8_9f049f8d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2cf3b29_58a99098",
+      "range": {
+        "startLine": 1397,
+        "startChar": 57,
+        "endLine": 1397,
+        "endChar": 58
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6f59f8_53e05050",
@@ -300,6 +396,30 @@
       "writtenOn": "2020-11-10T11:55:49Z",
       "side": 1,
       "message": "This is no longer needed, since we can store all information directly on the ModuleRequest itself.\n\nIt would be nice to remove it from SourceTextModuleInfo and redirect the old API to read the field of the ModuleRequest object.",
+      "range": {
+        "startLine": 1100,
+        "startChar": 0,
+        "endLine": 1101,
+        "endChar": 46
+      },
+      "revId": "934329c2a50894d64ab37284843549665d27f913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20852139_f8b30214",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6f59f8_53e05050",
       "range": {
         "startLine": 1100,
         "startChar": 0,

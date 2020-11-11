@@ -16,6 +16,41 @@
       "message": "ah boo, I forgot to reply... some nits.",
       "revId": "ea0ccc7ee3ca76cdc180ca8ffbf29fd98ed8ddda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953f7974_dff94093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "I created https://chromium-review.googlesource.com/c/v8/v8/+/2530478 to address cbruni@\u0027s additional comments.  Thanks for the review!",
+      "revId": "ea0ccc7ee3ca76cdc180ca8ffbf29fd98ed8ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b80d6b7_97a0e482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:17:42Z",
+      "side": 1,
+      "message": "I created https://chromium-review.googlesource.com/c/v8/v8/+/2530478 to address these.  Thanks for the review!",
+      "parentUuid": "d5af1944_5895c754",
+      "revId": "ea0ccc7ee3ca76cdc180ca8ffbf29fd98ed8ddda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
