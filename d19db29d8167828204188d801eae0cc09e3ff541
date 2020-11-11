@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5de492d6_2a65af0a",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-11T10:49:00Z",
+      "side": 1,
+      "message": "An alternative would be to not even produce the JSGetTemplateObject operator in that case but do a soft-deopt (in bytecode-graph-builder). Something to keep in mind. Please add a TODO to consider that.",
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6af12c4_97717fbe",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I think our general approach is to preserve the same optimization behavior for both serialized and non-serialized cases. That\u0027s why I did remove this for the serialized case as well.",
       "parentUuid": "c6af12c4_97717fbe",
+      "range": {
+        "startLine": 4261,
+        "startChar": 2,
+        "endLine": 4261,
+        "endChar": 23
+      },
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5e050a_7d060ee5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-11T10:49:00Z",
+      "side": 1,
+      "message": "In the interest of simplicity I think we should remove it in both cases. I\u0027m hopeful that we can get away with that.\n\nYou can now remove this whole function, as it doesn\u0027t have anything to do with SFI anymore, and just do the feedback lookup in VisitGetTemplateObject.",
+      "parentUuid": "7dbd8eaf_a07d69f6",
       "range": {
         "startLine": 4261,
         "startChar": 2,
