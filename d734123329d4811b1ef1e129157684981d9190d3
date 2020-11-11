@@ -16,6 +16,23 @@
       "message": "PTAL. These make unittests temporarily successfully finish and run on Fuchsia.",
       "revId": "d734123329d4811b1ef1e129157684981d9190d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dafbcd5_a9334c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-11-11T09:07:02Z",
+      "side": 1,
+      "message": "it seems that the test Torque.ConstClassFields is still failing on Fuchsia?",
+      "revId": "d734123329d4811b1ef1e129157684981d9190d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
