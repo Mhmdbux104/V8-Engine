@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f478c900_fea904dc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T10:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c22db96_08874e42",
+      "revId": "c219dbb2095906f3eef5995c817acc21ad56faba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a5f53b_ea8e457e",
@@ -130,6 +148,24 @@
       "writtenOn": "2020-10-12T12:32:19Z",
       "side": 1,
       "message": "Why not use GetTemplateObject here to avoid most of the duplication?",
+      "revId": "c219dbb2095906f3eef5995c817acc21ad56faba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4856d7_a16a15c6",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T10:28:19Z",
+      "side": 1,
+      "message": "Code is gone.",
+      "parentUuid": "73236819_6711b67c",
       "revId": "c219dbb2095906f3eef5995c817acc21ad56faba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
