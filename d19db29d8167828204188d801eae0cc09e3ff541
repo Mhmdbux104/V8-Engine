@@ -104,6 +104,30 @@
       },
       "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7eae85_23dfeb5a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T10:50:56Z",
+      "side": 1,
+      "message": "Ack. Is the idea to work on this in the future? If so, can we add a TODO comment stating that getting the template object can be done here once we do more work?",
+      "parentUuid": "7dbd8eaf_a07d69f6",
+      "range": {
+        "startLine": 4261,
+        "startChar": 2,
+        "endLine": 4261,
+        "endChar": 23
+      },
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
