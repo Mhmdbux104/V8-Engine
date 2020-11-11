@@ -1367,6 +1367,30 @@ double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
   }
 }
 
+base::Optional<double> StringToDouble(Handle<String> object) {
+  DisallowGarbageCollection no_gc;
+  const int kMaxLengthForDoubleConversion = 23;
+  String string = *object;
+  int length = string.length();
+  if (length > kMaxLengthForDoubleConversion) {
+    return base::nullopt;
+  }
+
+  const int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
+  uc16 buffer[kMaxLengthForDoubleConversion];
+  Isolate* isolate = nullptr;
+  const bool need_lock = GetIsolateFromHeapObject(*object, &isolate);
+  if (need_lock) {
+    isolate->string_access()->LockShared();
+  }
+  String::WriteToFlat(*object, buffer, 0, length);
+  if (need_lock) {
+    isolate->string_access()->UnlockShared();
+  }
+  Vector<const uc16> v(buffer, length);
+  return StringToDouble(v, flags);
+}
+
 bool IsSpecialIndex(String string) {
   // Max length of canonical double: -X.XXXXXXXXXXXXXXXXX-eXXX
   const int kBufferSize = 24;
