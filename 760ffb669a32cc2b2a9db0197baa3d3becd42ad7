@@ -56,6 +56,30 @@
       },
       "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbc0247_afa4b8fd",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-11T15:03:06Z",
+      "side": 1,
+      "message": "Re-throwing would not work, because there would be no one to catch or otherwise handle that exception. The printing (and forwarding to the inspector) is done in Isolate::ReportPendingMessages, and that is invoked right after running the script.\n\nReading that code again, I found a method to make that propagation work even when a TryCatch is in scope. There is TryCatch::SetVerbose, which I am using now. This is much nicer IMO.\nCan you take another look?",
+      "parentUuid": "24ae0011_75b84640",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
