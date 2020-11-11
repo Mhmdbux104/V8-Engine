@@ -16,6 +16,74 @@
       "message": "ptal\nneis: compiler\nishell: everything else except compiler\n\nNote 1: removed the comment about the intuitive order, it was wrong. This order is the most intuitive, since it\u0027s what the ICs expect :P\n\nNote 2: the weird tests are needed to ensure all branches are hit.",
       "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c90638c_9d42ff3a",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T08:33:03Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583174aa_2a8dc7ab",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T08:33:03Z",
+      "side": 1,
+      "message": "I have a few suggestions for simplification here:\n\n- The Trampoline versions only exist to avoid passing the FV as an explicit argument. There\u0027s very little benefit here since this is only called from generic lowering anyways, which will not happen much in optimized TF code. So the Trampolines add quite a lot of complexity without significant gain. I vote for removing them.\n- Likewise the runtime call. AFAICT this is already handled by the LoadSuperIC builtin.. if the vector is undefined, we do \u003cappropriate things\u003e. Can we remove the runtime call?\n- And finally the same q for Megamorphic versions; are they needed?\n\nUltimately I suspect a single LoadSuperIC builtin is enough to handle all these cases. We should just do exactly the same as in the LdaNamedPropertyFromSuper bytecode handler. \n\nSee https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-generic-lowering.cc;l\u003d477;drc\u003dc4d7a7f9940c98c7c00442b883dc6b442875ee1e for a simple example.\n\nI know other spots in generic-lowering have similar complexity, but there\u0027s no reason to drag complexity along to the future unless it adds real benefit.\n\nWith these changes, I think all the added interface descriptors and builtins in this CL would no longer be needed.",
+      "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3af764_17f7462d",
+        "filename": "src/compiler/js-graph.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T08:33:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t really seem to fit in here; given the impl is just two lines, wdyt about just repeating it in js-generic-lowering.cc?",
+      "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad0787f_c3ab135d",
+        "filename": "test/mjsunit/es6/super-ic-opt-no-turboprop.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T08:33:03Z",
+      "side": 1,
+      "message": "With this CL, can the NCI test skips be removed?",
+      "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
