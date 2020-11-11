@@ -91,6 +91,24 @@
       "parentUuid": "206bed56_24bc744b",
       "revId": "283aafc66c18a7825b870554f776096d49403c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7617299_b70819bd",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T17:12:25Z",
+      "side": 1,
+      "message": "Ohh good point, I\u0027d forgotten that this was based on being marked for optimization, not having optimized code. Yeah let\u0027s add a TODO based on your suggestion, SG thanks.",
+      "parentUuid": "559616fc_24f80f0c",
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
