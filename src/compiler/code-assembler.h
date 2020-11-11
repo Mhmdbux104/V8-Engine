@@ -565,9 +565,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return value ? Int32TrueConstant() : Int32FalseConstant();
   }
 
-  bool ToInt32Constant(Node* node, int32_t* out_value);
-  bool ToInt64Constant(Node* node, int64_t* out_value);
-  bool ToIntPtrConstant(Node* node, intptr_t* out_value);
+  bool ToInt32Constant(TNode<IntegralT> node, int32_t* out_value);
+  bool ToInt64Constant(TNode<IntegralT> node, int64_t* out_value);
+  bool ToIntPtrConstant(TNode<IntegralT> node, intptr_t* out_value);
+  bool ToIntPtrConstant(TNode<Smi> tnode, intptr_t* out_value);
   bool ToSmiConstant(Node* node, Smi* out_value);
 
   bool IsUndefinedConstant(TNode<Object> node);
