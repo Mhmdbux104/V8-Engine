@@ -16,6 +16,46 @@
       "message": "Ross PTAL src/numbers",
       "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fec429d_8f93d070",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T11:32:19Z",
+      "side": 1,
+      "message": "It looks like this is only used for tests, could we move it to the test code? The main reason I ask is due to the arbitrary max length for double conversion, which seems like it could be confusing in general use.",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f263d7d8_74492155",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T11:32:19Z",
+      "side": 1,
+      "message": "It looks like this always takes a lock unless it\u0027s a read-only string, nothing to do with whether it\u0027s called from a background thread.",
+      "range": {
+        "startLine": 164,
+        "startChar": 52,
+        "endLine": 165,
+        "endChar": 20
+      },
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
