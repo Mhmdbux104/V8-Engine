@@ -16,6 +16,125 @@
       "message": "Heap related part lgtm.\n\nI guess you expect the number of ancestors to be small, so that O(N^2) memory usage is not a problem?\n\n",
       "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabfacd8_e1745841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "LGTM with a couple minor comments.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db067fc_4999196b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5693,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "This is not part of this CL, but I still don\u0027t see why we need this since it is known statically.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef127ca6_be45cae4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5706,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "We already use GotoIf in this function before, but we don\u0027t set the graph end there. Is there a difference?",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f5da94_e92a1833",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5712,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "I guess we sometimes know statically we cannot have a function, so we could add yet another parameter to this function.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66207fae_80607d1f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5717,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "nit: use (or choose not to use) wasm::ObjectAccess::ToTagged consistently",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe2cbf0_d20d142f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5723,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need an Int32Constant here, the offset is known statically.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c769dab3_27b29903",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5778,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T08:57:57Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need an Int32Constant here, the offset is known statically.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
