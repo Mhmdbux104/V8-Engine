@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25623dc0_f4590bf5",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T11:48:11Z",
+      "side": 1,
+      "message": "Ahh missed that this was taken from there. I think if we are exposing this as part of the API we should make it more generic or make the name very specific about what this is doing.  Is there a reason we limit to 23 characters specifically? Personally I\u0027m not sure this should live in conversions.cc, and I\u0027d actually be fine with having a duplicate (or a simplified version) in the test rather than exposing unless we make it something that could be useful generically in the codebase.",
+      "parentUuid": "5de2cc38_bdea92b9",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f263d7d8_74492155",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 15
