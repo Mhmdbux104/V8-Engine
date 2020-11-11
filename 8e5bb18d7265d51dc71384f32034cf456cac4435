@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d8c5100_4e9ef3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "I don\u0027t think the spec requires it, but it\u0027s certainly specifically designed to make this implementation possible. We indeed expect subtyping depths to remain fairly shallow; if memory consumption does turn out to be a problem in practice, we may have to reconsider this implementation.",
+      "parentUuid": "4da2ac31_fa7d47df",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5db067fc_4999196b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2020-11-11T08:57:57Z",
       "side": 1,
       "message": "This is not part of this CL, but I still don\u0027t see why we need this since it is known statically.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03bbf4b_cc55be2a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5693,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "The Assert verifies that the static knowledge indeed matches the dynamic state of things.",
+      "parentUuid": "5db067fc_4999196b",
       "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "17cfacc0_f67e9608",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5706,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "Investigated a bit: turns out it\u0027s only loops that need the End node. Done.",
+      "parentUuid": "ef127ca6_be45cae4",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c6f5da94_e92a1833",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -100,6 +154,24 @@
       "writtenOn": "2020-11-11T08:57:57Z",
       "side": 1,
       "message": "I guess we sometimes know statically we cannot have a function, so we could add yet another parameter to this function.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7279c6a4_ecef5845",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5712,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "Yes. Added a TODO.",
+      "parentUuid": "c6f5da94_e92a1833",
       "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6aad0a_7767ffa0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5717,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66207fae_80607d1f",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe2cbf0_d20d142f",
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f45c730_b0b833a5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5723,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe2cbf0_d20d142f",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c769dab3_27b29903",
@@ -151,6 +259,24 @@
       "writtenOn": "2020-11-11T08:57:57Z",
       "side": 1,
       "message": "nit: You don\u0027t need an Int32Constant here, the offset is known statically.",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156d5086_6751c25f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5778,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-11T16:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c769dab3_27b29903",
       "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
