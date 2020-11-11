@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c313e74b_b9d2c1c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T12:44:09Z",
+      "side": 1,
+      "message": "nit: \u0027bailout\u0027 doesn\u0027t seem like the right word here; in compiler-land it suggests deoptimization. I\u0027d suggest calling it the \u0027generic path\u0027 instead.",
+      "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7015e05e_d543f5e0",
@@ -14,6 +31,40 @@
       "writtenOn": "2020-11-11T12:24:57Z",
       "side": 1,
       "message": "jgruber, neis, ptal",
+      "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64332a1a_a5b1f16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T12:44:09Z",
+      "side": 1,
+      "message": "lgtm from my side, assuming nci test variants pass. I didn\u0027t look at tests.",
+      "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5c844f_9c10797a",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T12:44:09Z",
+      "side": 1,
+      "message": "Somewhat of a note to self: I\u0027m curious how this happens, and whether we can avoid the `if (!IsValid)` check by making sure that the the FV input is already the UndefinedConstant in this case. If you\u0027d like to check, great, if not this solution is also fine by me.",
       "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
