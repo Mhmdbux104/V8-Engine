@@ -16,6 +16,24 @@
       "message": "I think this needs to be V8_HOST_ARCH_ARM64, because it won\u0027t work otherwise for simulator builds which are still necessary when cross-compiling. The same might apply to the Android part above as the mcontexts are always host architecture specific.",
       "revId": "b2b576ad3c1cb384a3078c63f2a4d8f1ddb74199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc51a62_a75051d6",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-11T10:34:31Z",
+      "side": 1,
+      "message": "As discussed offline, the file is now excluded from the build for simulator builds since the trap handler would not work as intended in this case, so we don\u0027t need to check again here.",
+      "parentUuid": "cde5f1f4_8fe91917",
+      "revId": "b2b576ad3c1cb384a3078c63f2a4d8f1ddb74199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
