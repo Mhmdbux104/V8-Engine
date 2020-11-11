@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf6dc9e_bb86e4cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-11T13:36:30Z",
+      "side": 1,
+      "message": "simplified further 😊\n\n\nthanks for the review \u0026 the various simplification ideas",
+      "revId": "a4f69203d3f44dbf62262cb7b8f2fbbdc7dd3634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

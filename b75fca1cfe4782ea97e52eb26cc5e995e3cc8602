@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "18d8a935_c1a67ce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-11T13:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c313e74b_b9d2c1c6",
+      "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7015e05e_d543f5e0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-11T12:44:09Z",
       "side": 1,
       "message": "Somewhat of a note to self: I\u0027m curious how this happens, and whether we can avoid the `if (!IsValid)` check by making sure that the the FV input is already the UndefinedConstant in this case. If you\u0027d like to check, great, if not this solution is also fine by me.",
+      "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a597ea_cdd196eb",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-11T13:36:30Z",
+      "side": 1,
+      "message": "Simplified this even further, as discussed offline.",
+      "parentUuid": "6b5c844f_9c10797a",
       "revId": "b75fca1cfe4782ea97e52eb26cc5e995e3cc8602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
