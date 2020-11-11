@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f1667f_e4035e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T07:30:27Z",
+      "side": 1,
+      "message": "Actually, I am having second thoughts about the spec of this function. It seems to me we should return the number of bytes read even in the error case, in case a caller wants to advance its state anyway. We don\u0027t use length to see if decoding failed anyway (instead we compare the result against kWasmBottom).",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa6fd87_4a15ec55",
