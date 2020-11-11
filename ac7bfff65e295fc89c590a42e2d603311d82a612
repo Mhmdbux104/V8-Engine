@@ -87,6 +87,24 @@
       "parentUuid": "3c00d679_d21b0a2a",
       "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67e249c_c17eb4d0",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T16:04:02Z",
+      "side": 1,
+      "message": "So here\u0027s what could happen if the concurrent compiles are slow:\n\n1. Started a concurrent compile and optimization marker is InOptimizationQueue\n2. When creating a new closure, we non concurrently optimize the code and install the optimized code. This clears the marker. \n3. The optimized code gets GCed or deopted.\n4. We re-mark the function (based on heuristics this time) for optimization so marker is set to CompileOptimizedConcurrent\n5. The concurrent compile (the one we triggered in the first step) finishes and tries to SetOptimizedCode.\n\nThis is is very unlikely to happen but with flags like --deopt-every-n-times, --interrupt-budget\u003d10 or aggressive GC we could trigger this.",
+      "parentUuid": "3f004d57_d659da0f",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
