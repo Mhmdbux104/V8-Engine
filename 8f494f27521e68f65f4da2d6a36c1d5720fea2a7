@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc70e36_295c70c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T09:42:03Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a comment",
+      "revId": "8f494f27521e68f65f4da2d6a36c1d5720fea2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccd20cd_fff60d31",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T09:42:03Z",
+      "side": 1,
+      "message": "WDYT about a comment here stating something similar to the deleted comment in builtins-sharedarraybuffer-gen.cc ? Something like \"AtomicLoad is not implemented for Int64() so we force the MachineType to be Uint64()?\"",
+      "range": {
+        "startLine": 230,
+        "startChar": 62,
+        "endLine": 230,
+        "endChar": 68
+      },
+      "revId": "8f494f27521e68f65f4da2d6a36c1d5720fea2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
