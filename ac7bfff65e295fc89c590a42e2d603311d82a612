@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3710c7_2e9d9c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T09:46:56Z",
+      "side": 1,
+      "message": "PTAL. \n\nThanks,\nMythri.",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c22c46_bcaadf4d",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T09:46:56Z",
+      "side": 1,
+      "message": "To fix this TODO we shouldn\u0027t trigger a concurrent optimization with --always-opt if there is an optimization in progress (i.e. optimization_marker \u003d\u003d kInOptimizationQueue). Is that reasonable? If not I will just remove this TODO otherwise I will do it in a followup cl. I have a WIP cl that fixes OSR and %OptimizeFunctionOnNextCall, but it\u0027s taking longer than I expected because of failures on bots which I can\u0027t reproduce locally.",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
