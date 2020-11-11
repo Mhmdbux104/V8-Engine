@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3330ce40_ae68f020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T09:50:40Z",
+      "side": 1,
+      "message": "This isn\u0027t needed for correctness anymore, but maybe it\u0027s good to re-order them anyway? ICs loop over maps in the fixed array too, so having non-deprecated maps might be better for them too? I think it shouldn\u0027t be expensive to re-order them too right? WDYT? I am not strong either way.",
+      "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
