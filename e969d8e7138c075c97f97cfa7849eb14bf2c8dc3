@@ -69,6 +69,24 @@
       "parentUuid": "4cc93fc9_8935cae1",
       "revId": "e969d8e7138c075c97f97cfa7849eb14bf2c8dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40c3d1f_34f76330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-11T11:37:59Z",
+      "side": 1,
+      "message": "Ok, I didn\u0027t really profile, and I presume the perf diff won\u0027t be significant since we\u0027re already loaded the object\u0027s Map anyway.",
+      "parentUuid": "10cbece8_c5b52b77",
+      "revId": "e969d8e7138c075c97f97cfa7849eb14bf2c8dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
