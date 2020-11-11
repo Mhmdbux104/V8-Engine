@@ -51,6 +51,24 @@
       "parentUuid": "55c22c46_bcaadf4d",
       "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c00d679_d21b0a2a",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T11:59:46Z",
+      "side": 1,
+      "message": "I am sorry I meant to say we shouldn\u0027t trigger non-concurrent optimization (I always mess up with concurrent and non-concurrent) with --always-opt. If we trigger non-concurrent one, we might install the optimized code (and hence clear optimization marker) then the optimized code might get GC\u0027ed or deopted and then we re-mark it. \n\nThough as you say just !FLAG_always_opt should be good too. Currently, this can also happen with OptimizeFunctionOnNextCall. I have a cl here: https://chromium-review.googlesource.com/c/v8/v8/+/2505725 that should fix it for %OptimizeFunctionOnNextCall. I have to still fix one failing case before I can land that. I want to land this cl, so tests are not flaky in the meantime.",
+      "parentUuid": "f0af8c31_9382e780",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
