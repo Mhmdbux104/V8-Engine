@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38f24868_77932628",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T15:18:44Z",
+      "side": 1,
+      "message": "That would make the buffer have variable length, and I am hitting this error when uploading the patchset:\n  Do not use variable-length arrays.  Use an appropriately named (\u0027k\u0027 followed by CamelCase) compile-time constant for the size.  [runtime/arrays] [1]",
+      "parentUuid": "d1ffdbcb_790435b0",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f263d7d8_74492155",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 15
