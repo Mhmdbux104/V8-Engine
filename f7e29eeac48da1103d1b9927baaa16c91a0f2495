@@ -34,6 +34,24 @@
       "parentUuid": "e73db1a5_4a8929ae",
       "revId": "f7e29eeac48da1103d1b9927baaa16c91a0f2495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9060af_eb29d1e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-11T14:30:53Z",
+      "side": 1,
+      "message": "+1 for keeping the relaxedWrite feature",
+      "parentUuid": "a7f178eb_bb7b813a",
+      "revId": "f7e29eeac48da1103d1b9927baaa16c91a0f2495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
