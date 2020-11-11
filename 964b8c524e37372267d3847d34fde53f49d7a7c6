@@ -16,6 +16,24 @@
       "message": "This isn\u0027t needed for correctness anymore, but maybe it\u0027s good to re-order them anyway? ICs loop over maps in the fixed array too, so having non-deprecated maps might be better for them too? I think it shouldn\u0027t be expensive to re-order them too right? WDYT? I am not strong either way.",
       "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b4868e_e58115f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-11T10:14:18Z",
+      "side": 1,
+      "message": "ICs loop over the fixed array in reverse so they see the deprecated maps first -- unclear if that\u0027s good or bad. \n\nMy intuition is that we should start iterating from the *latest* map we\u0027ve seen which is the reverse insertion order.",
+      "parentUuid": "3330ce40_ae68f020",
+      "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
