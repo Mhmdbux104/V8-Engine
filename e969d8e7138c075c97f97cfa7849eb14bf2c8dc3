@@ -16,6 +16,23 @@
       "message": "PTAL, this seems like an odd edge-case and I\u0027m clearly just fixing it in the easiest way.\n\nWDYT?",
       "revId": "e969d8e7138c075c97f97cfa7849eb14bf2c8dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54f48d3_86c69cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T10:34:01Z",
+      "side": 1,
+      "message": "Did you see https://chromium-review.googlesource.com/c/v8/v8/+/2531195? Does that not work for some reason? Adding affected objects to the CanBeDeferred seems like a reasonable approach to me.",
+      "revId": "e969d8e7138c075c97f97cfa7849eb14bf2c8dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
