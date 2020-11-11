@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f34a27_3f76ef88",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-11T09:40:03Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter so much here since you\u0027d still have the ARRAY_VALUE anyways, but you could define\n#define STR(x) #x\nand then use STR(DOUBLE_VALUE) whereever you currently use STRING_VALUE.",
+      "revId": "68896300079aa24f3d2c5103451ad0933dc27ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
