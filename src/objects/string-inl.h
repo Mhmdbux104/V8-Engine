@@ -35,13 +35,15 @@ class SharedStringAccessGuardIfNeeded {
     // If we can get the isolate from the String, it means it is not a read only
     // string.
     Isolate* isolate;
-    if (GetIsolateFromHeapObject(str, &isolate) &&
-        ThreadId::Current() != isolate->thread_id())
-      mutex_guard.emplace(isolate->string_access());
+    if (GetIsolateFromHeapObject(str, &isolate)) {
+      mutex_guard.emplace(isolate->string_access(),
+                          ThreadId::Current() != isolate->thread_id());
+    }
   }
 
  private:
-  base::Optional<base::SharedMutexGuard<base::kShared>> mutex_guard;
+  // TODO(solanes): Is there any way to simplify this class?
+  base::Optional<base::SharedMutexGuardIf<base::kShared>> mutex_guard;
 };
 
 int String::synchronized_length() const {
