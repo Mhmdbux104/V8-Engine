@@ -293,14 +293,32 @@ SafeStackFrameIterator::SafeStackFrameIterator(Isolate* isolate, Address pc,
     frame_ = nullptr;
     return;
   }
-  // 'Fast C calls' are a special type of C call where we call directly from JS
-  // to C without an exit frame inbetween. The CEntryStub is responsible for
-  // setting Isolate::c_entry_fp, meaning that it won't be set for fast C calls.
-  // To keep the stack iterable, we store the FP and PC of the caller of the
-  // fast C call on the isolate. This is guaranteed to be the topmost JS frame,
-  // because fast C calls cannot call back into JS. We start iterating the stack
-  // from this topmost JS frame.
-  if (fast_c_fp) {
+  // 'Fast API calls' are similar to the Fast C calls handled below in that
+  // they don't build an exit frame when entering C from JS. They have the
+  // added speciality of having separate "fast" and "default" callbacks, the
+  // latter being the regular API callback called before the JS function is
+  // optimized. When TurboFan optimizes the JS caller, the fast callback
+  // gets executed instead of the default one, therefore we need to store
+  // its address in a NativeFrame.
+  if (fast_c_fp &&
+      isolate->isolate_data()->fast_api_call_target() != kNullAddress) {
+    type = StackFrame::Type::NATIVE;
+    top_frame_type_ = type;
+    state.fp = fp;
+    state.sp = sp;
+    state.pc_address = isolate->isolate_data()->fast_api_call_target_address();
+    advance_frame = false;
+    fast_api_frame_emitted_ = true;
+    CHECK(IsValidStackAddress(sp));
+    CHECK(IsValidStackAddress(fast_c_fp));
+  } else if (fast_c_fp) {
+    // 'Fast C calls' are a special type of C call where we call directly from
+    // JS to C without an exit frame inbetween. The CEntryStub is responsible
+    // for setting Isolate::c_entry_fp, meaning that it won't be set for fast C
+    // calls. To keep the stack iterable, we store the FP and PC of the caller
+    // of the fast C call on the isolate. This is guaranteed to be the topmost
+    // JS frame, because fast C calls cannot call back into JS. We start
+    // iterating the stack from this topmost JS frame.
     DCHECK_NE(kNullAddress, isolate->isolate_data()->fast_c_call_caller_pc());
     type = StackFrame::Type::OPTIMIZED;
     top_frame_type_ = type;
@@ -377,7 +395,7 @@ SafeStackFrameIterator::SafeStackFrameIterator(Isolate* isolate, Address pc,
     return;
   }
   frame_ = SingletonFor(type, &state);
-  if (advance_frame && frame_) Advance();
+  if (advance_frame && frame_) Advance(isolate);
 }
 
 bool SafeStackFrameIterator::IsValidTop(ThreadLocalTop* top) const {
@@ -390,10 +408,31 @@ bool SafeStackFrameIterator::IsValidTop(ThreadLocalTop* top) const {
   return c_entry_fp < handler;
 }
 
-void SafeStackFrameIterator::AdvanceOneFrame() {
+void SafeStackFrameIterator::AdvanceOneFrame(Isolate* isolate) {
   DCHECK(!done());
   StackFrame* last_frame = frame_;
   Address last_sp = last_frame->sp(), last_fp = last_frame->fp();
+
+  // Emit the top JS frame that sits below the fast API frame, which got
+  // emitted in the constructor. Do this before the validity tests, as the
+  // artifical C frame doesn't pass them.
+  Address fast_c_fp = isolate->isolate_data()->fast_c_call_caller_fp();
+  if (fast_c_fp && fast_api_frame_emitted_) {
+    StackFrame::State state;
+    StackFrame::Type type;
+    DCHECK_NE(kNullAddress, isolate->isolate_data()->fast_c_call_caller_pc());
+    type = StackFrame::Type::OPTIMIZED;
+    top_frame_type_ = type;
+    state.fp = fast_c_fp;
+    state.sp = last_sp;
+    state.pc_address = isolate->isolate_data()->fast_c_call_caller_pc_address();
+    frame_ = SingletonFor(type, &state);
+    fast_api_frame_emitted_ = false;
+    CHECK(IsValidStackAddress(last_sp));
+    CHECK(IsValidStackAddress(fast_c_fp));
+    return;
+  }
+
   // Before advancing to the next stack frame, perform pointer validity tests.
   if (!IsValidFrame(last_frame) || !IsValidCaller(last_frame)) {
     frame_ = nullptr;
@@ -450,10 +489,12 @@ bool SafeStackFrameIterator::IsValidExitFrame(Address fp) const {
   return *state.pc_address != kNullAddress;
 }
 
-void SafeStackFrameIterator::Advance() {
+void SafeStackFrameIterator::Advance(Isolate* isolate) {
   while (true) {
-    AdvanceOneFrame();
-    if (done()) break;
+    AdvanceOneFrame(isolate);
+    if (done()) {
+      break;
+    }
     ExternalCallbackScope* last_callback_scope = nullptr;
     while (external_callback_scope_ != nullptr &&
            external_callback_scope_->scope_address() < frame_->fp()) {

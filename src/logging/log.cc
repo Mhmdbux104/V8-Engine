@@ -2305,6 +2305,24 @@ void ExistingCodeLogger::LogExistingFunction(
 #endif
       CALL_CODE_EVENT_HANDLER(
           CallbackEvent(handle(shared->DebugName(), isolate_), entry_point))
+
+      // Fast API function.
+      Address c_function = v8::ToCData<Address>(fun_data.GetCFunction());
+      if (c_function != kNullAddress) {
+        const char* suffix = "[FAST]";
+        int len =
+            shared->DebugName().length() + static_cast<int32_t>(strlen(suffix));
+        Handle<SeqOneByteString> fast_fun_name =
+            isolate_->factory()->NewRawOneByteString(len).ToHandleChecked();
+        DisallowHeapAllocation no_gc;
+        CopyChars(fast_fun_name->GetChars(no_gc),
+                  shared->DebugName().GetChars<uint8_t>(no_gc),
+                  shared->DebugName().length());
+        CopyChars(fast_fun_name->GetChars(no_gc) + shared->DebugName().length(),
+                  suffix, strlen(suffix));
+
+        CALL_CODE_EVENT_HANDLER(CallbackEvent(fast_fun_name, c_function))
+      }
     }
   }
 }
