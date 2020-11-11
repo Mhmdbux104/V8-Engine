@@ -16,6 +16,29 @@
       "message": "This addresses a couple of code review follow-ups from https://chromium-review.googlesource.com/c/v8/v8/+/2493060 for cbruni@\u0027s comments that came in after the change landed.\n\nAfter this will be a change to fix the lexicographic ordering of the assertion keys.\n\nThanks!",
       "revId": "f1ed41a6c2ab7f0e8e5dab7b1237c01b6009acf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7226b21e_3880dfcb",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-11T00:21:10Z",
+      "side": 1,
+      "message": "I would have liked to put this in the .tq file, but I didn\u0027t see a way to create a static const member in Torque.  Not sure if I\u0027m just missing something or if this needs to be done here.",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 46
+      },
+      "revId": "f1ed41a6c2ab7f0e8e5dab7b1237c01b6009acf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
