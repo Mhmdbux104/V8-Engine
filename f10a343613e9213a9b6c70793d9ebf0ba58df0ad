@@ -52,6 +52,23 @@
       "parentUuid": "c5dfbf89_876e2bc6",
       "revId": "f10a343613e9213a9b6c70793d9ebf0ba58df0ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb74147_abc9f05c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-11T06:22:10Z",
+      "side": 1,
+      "message": "Hablich confirmed that the merge is okay. Sorry for the inconvenience.",
+      "revId": "f10a343613e9213a9b6c70793d9ebf0ba58df0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
