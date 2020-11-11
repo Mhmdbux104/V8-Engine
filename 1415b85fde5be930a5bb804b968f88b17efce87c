@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f28eba_9990fd5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-11T13:47:41Z",
+      "side": 1,
+      "message": "Cool idea! One nit and a question about pending_object_.",
+      "revId": "1415b85fde5be930a5bb804b968f88b17efce87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194a71ca_c747b272",
@@ -54,6 +71,40 @@
         "endLine": 1450,
         "endChar": 67
       },
+      "revId": "1415b85fde5be930a5bb804b968f88b17efce87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c60746_33aef2ed",
+        "filename": "src/heap/large-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-11T13:47:41Z",
+      "side": 1,
+      "message": "could this be a relaxed store? If not, does it make sense to use memory_order_release to keep it uniform with the store in large-spaces.cc?",
+      "revId": "1415b85fde5be930a5bb804b968f88b17efce87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21e79ae_64902f56",
+        "filename": "src/heap/large-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-11T13:47:41Z",
+      "side": 1,
+      "message": "What about pending_object_ in NewLargeObjectSpace? I might be missing something, but NewLargeObjectSpace derives from LargeObjectSpace as well. So we might end up with two separate fields for pending_object and read/write the wrong one?",
       "revId": "1415b85fde5be930a5bb804b968f88b17efce87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
