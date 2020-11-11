@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4da2ac31_fa7d47df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T09:00:09Z",
+      "side": 1,
+      "message": "This should probably be the case, but in any case we are forced into this implementation because the spec states that runtime type checks have to be constant time.",
+      "parentUuid": "9ef459c3_1541e94e",
+      "revId": "8e5bb18d7265d51dc71384f32034cf456cac4435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5db067fc_4999196b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
