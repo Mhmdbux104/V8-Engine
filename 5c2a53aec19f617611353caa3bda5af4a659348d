@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b59283_354bb0df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-11T09:23:40Z",
+      "side": 1,
+      "message": "We could, but bottom is returned consistently in error cases anyway, so I\u0027m happy with how it is now. In any case, my point is that length\u003d0 is not used to indicate failure, so we might as well make it more faithful to the actual number of bytes read. Does that sound good to you?",
+      "parentUuid": "4c8e510d_ea10224d",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa6fd87_4a15ec55",
