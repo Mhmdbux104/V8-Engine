@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2e542b6_a51f622b",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T09:42:32Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me why this is the correct way to detect that we need a lock.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 25,
+        "endLine": 1382,
+        "endChar": 68
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ede946_7d064a45",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T09:42:32Z",
+      "side": 1,
+      "message": "I\u0027ve seen this repeatedly in some of our CLs and I think it is worth introducing another LockGuard/SharedMutexGuard that allows to pass a condition (e.g. SharedMutexGuardIf g(need_lock)) so that we can exploit RAII here instead of the above pattern.",
+      "range": {
+        "startLine": 1383,
+        "startChar": 2,
+        "endLine": 1385,
+        "endChar": 3
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfedc9bd_16270895",
         "filename": "test/cctest/test-concurrent-string.cc",
         "patchSetId": 13
