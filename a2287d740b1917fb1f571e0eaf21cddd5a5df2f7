@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ed8b24_0c47a7f4",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T09:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfedc9bd_16270895",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e05b50aa_795370c4",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-10T17:47:40Z",
       "side": 1,
       "message": "Nit: can you define this as a macro and use in both places?",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a80e19_60b0131d",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T09:29:45Z",
+      "side": 1,
+      "message": "Done. Also for the two byte array below.",
+      "parentUuid": "e05b50aa_795370c4",
       "range": {
         "startLine": 82,
         "startChar": 43,

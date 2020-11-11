@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea25d65b_a1e289a6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T09:29:45Z",
+      "side": 1,
+      "message": "Agreed. Maybe we can take care of the rest of the synchronized_ ones in the next cleanup friday.",
+      "parentUuid": "4d81679a_b5a8d6d5",
+      "range": {
+        "startLine": 3196,
+        "startChar": 21,
+        "endLine": 3196,
+        "endChar": 40
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c020c7a_7e3e4b6a",
