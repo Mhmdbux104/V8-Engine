@@ -337,6 +337,8 @@ enum ContextLookupFlags {
   V(RETAINED_MAPS, WeakArrayList, retained_maps)                               \
   V(OSR_CODE_CACHE_INDEX, WeakFixedArray, osr_code_cache)
 
+#include "torque-generated/src/objects/contexts-tq.inc"
+
 // A table of all script contexts. Every loaded top-level script with top-level
 // lexical declarations contributes its ScriptContext into this table.
 //
@@ -428,14 +430,9 @@ class ScriptContextTable : public FixedArray {
 // Script contexts from all top-level scripts are gathered in
 // ScriptContextTable.
 
-class Context : public HeapObject {
+class Context : public TorqueGeneratedContext<Context, HeapObject> {
  public:
   NEVER_READ_ONLY_SPACE
-
-  DECL_CAST(Context)
-  // [length]: length of the context.
-  V8_INLINE int length() const;
-  V8_INLINE void set_length(int value);
 
   // Setter and getter for elements.
   V8_INLINE Object get(int index) const;
@@ -448,15 +445,9 @@ class Context : public HeapObject {
   V8_INLINE Object synchronized_get(IsolateRoot isolate, int index) const;
   V8_INLINE void synchronized_set(int index, Object value);
 
-  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
-                                TORQUE_GENERATED_CONTEXT_FIELDS)
-  static const int kScopeInfoOffset = kHeaderSize;
+  static const int kScopeInfoOffset = kElementsOffset;
   static const int kPreviousOffset = kScopeInfoOffset + kTaggedSize;
 
-  // TODO(v8:8989): [torque] Support marker constants
-  /* TODO(ishell): remove this fixedArray-like header size. */
-  static const int kFixedArrayLikeHeaderSize = kScopeInfoOffset;
-  static const int kStartOfTaggedFieldsOffset = kScopeInfoOffset;
   /* Header size. */                                                  \
   /* TODO(ishell): use this as header size once MIN_CONTEXT_SLOTS */  \
   /* is removed in favour of offset-based access to common fields. */ \
@@ -464,11 +455,6 @@ class Context : public HeapObject {
 
   // If the extension slot exists, it is the first slot after the header.
   static const int kExtensionOffset = kTodoHeaderSize;
-
-  // Garbage collection support.
-  V8_INLINE static constexpr int SizeFor(int length) {
-    return kFixedArrayLikeHeaderSize + length * kTaggedSize;
-  }
 
   // Code Generation support.
   // Offset of the element from the beginning of object.
@@ -647,7 +633,7 @@ class Context : public HeapObject {
   DECL_PRINTER(Context)
   DECL_VERIFIER(Context)
 
-  using BodyDescriptor = FlexibleBodyDescriptor<kStartOfTaggedFieldsOffset>;
+  class BodyDescriptor;
 
  private:
 #ifdef DEBUG
@@ -655,7 +641,7 @@ class Context : public HeapObject {
   static bool IsBootstrappingOrValidParentContext(Object object, Context kid);
 #endif
 
-  OBJECT_CONSTRUCTORS(Context, HeapObject);
+  TQ_OBJECT_CONSTRUCTORS(Context)
 };
 
 class NativeContext : public Context {
