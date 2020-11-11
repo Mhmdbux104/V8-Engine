@@ -293,7 +293,7 @@ bool operator==(DynamicCheckMapsParameters const& lhs,
   // determines all other properties (handler, flags and the monomorphic map
   DCHECK_IMPLIES(lhs.feedback() == rhs.feedback(),
                  lhs.flags() == rhs.flags() && lhs.state() == rhs.state() &&
-                     lhs.handler().address() == rhs.handler().address() &&
+                     lhs.handler().equals(rhs.handler()) &&
                      lhs.maps() == rhs.maps());
   return lhs.feedback() == rhs.feedback();
 }
@@ -1487,8 +1487,8 @@ const Operator* SimplifiedOperatorBuilder::CheckMaps(
 }
 
 const Operator* SimplifiedOperatorBuilder::DynamicCheckMaps(
-    CheckMapsFlags flags, Handle<Object> handler,
-    ZoneHandleSet<Map> const& maps, const FeedbackSource& feedback) {
+    CheckMapsFlags flags, ObjectRef handler, ZoneHandleSet<Map> const& maps,
+    const FeedbackSource& feedback) {
   DynamicCheckMapsParameters const parameters(flags, handler, maps, feedback);
   return zone()->New<Operator1<DynamicCheckMapsParameters>>(  // --
       IrOpcode::kDynamicCheckMaps,                            // opcode

@@ -526,8 +526,19 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
 
 MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     MinimorphicLoadPropertyAccessFeedback const& feedback) const {
-  DCHECK(feedback.handler()->IsSmi());
-  int handler = Smi::cast(*feedback.handler()).value();
+  DCHECK(feedback.handler().IsSmi() ||
+         feedback.handler().object()->IsDataHandler());
+  int handler;
+  if (feedback.handler().IsSmi()) {
+    handler = feedback.handler().AsSmi();
+  } else {
+    DCHECK(feedback.handler().object()->IsDataHandler());
+    Object maybe_smi_handler =
+        Handle<DataHandler>::cast(feedback.handler().object())->smi_handler();
+    DCHECK(maybe_smi_handler.IsSmi());
+    handler = Smi::cast(maybe_smi_handler).value();
+  }
+
   bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
   bool is_double = LoadHandler::IsDoubleBits::decode(handler);
   int offset = LoadHandler::FieldIndexBits::decode(handler) * kTaggedSize;
