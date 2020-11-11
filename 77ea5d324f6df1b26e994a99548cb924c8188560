@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64a426e_36f23013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T13:09:15Z",
+      "side": 1,
+      "message": "Hi Mythri, ptal. Perhaps there\u0027s a better solution; we must\u0027ve compiled at some point (otherwise we can\u0027t optimize), but the function still has CompileLazy installed. Any idea what\u0027s going on?\n\nIn any case, this is the quick fix for NCI.",
+      "revId": "77ea5d324f6df1b26e994a99548cb924c8188560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
