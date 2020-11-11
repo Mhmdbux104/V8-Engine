@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24df870c_76b357cc",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-11T09:27:10Z",
+      "side": 1,
+      "message": "Please update mentions of arm64 in this comment.",
+      "range": {
+        "startLine": 28289,
+        "startChar": 63,
+        "endLine": 28289,
+        "endChar": 73
+      },
+      "revId": "9ecb5a0d635d0ce4d9593214ddf8137057ef3828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
