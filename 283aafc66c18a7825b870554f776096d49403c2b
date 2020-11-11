@@ -16,6 +16,63 @@
       "message": "PTAL. This fixes some of the regressions in Kraken with tierup. Also brings down improvements on Sunspider in some cases, but I guess it\u0027s better to keep as close to default as possible. Still sunspider looks good mostly.",
       "revId": "283aafc66c18a7825b870554f776096d49403c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4521d8c_6168cf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T13:26:16Z",
+      "side": 1,
+      "message": "LGTM with some comments.",
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f656a5_e2010197",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T13:26:16Z",
+      "side": 1,
+      "message": "The 10 here should really be FLAG_ticks_scale_factor_for_top_tier shouldn\u0027t it? I\u0027m fine with keeping it at 10 for now but maybe add a todo.",
+      "range": {
+        "startLine": 47,
+        "startChar": 53,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206bed56_24bc744b",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T13:26:16Z",
+      "side": 1,
+      "message": "Ideally what we want here is that function has top-tier optimized code (although we can only really do that for --turboprop_as_midtier). Maybe add a TODO here for this?",
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
