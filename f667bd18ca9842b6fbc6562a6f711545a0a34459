@@ -86,6 +86,30 @@
       },
       "revId": "f667bd18ca9842b6fbc6562a6f711545a0a34459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dce381_0c853c88",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-11T09:15:29Z",
+      "side": 1,
+      "message": "For this tester, the smaller number is ok. We only need the very large one for builders that can really run into such a long test time. E.g. we\u0027ve had that on the odroid ARM builders. There also was a time when the mac testers were constraint, but I think they are not any longer.\n\nLet\u0027s always aim for smaller overall time if possible. If we run into it, it indicates a problem.",
+      "parentUuid": "27bcf5a7_8928b94e",
+      "range": {
+        "startLine": 1813,
+        "startChar": 30,
+        "endLine": 1813,
+        "endChar": 34
+      },
+      "revId": "f667bd18ca9842b6fbc6562a6f711545a0a34459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
