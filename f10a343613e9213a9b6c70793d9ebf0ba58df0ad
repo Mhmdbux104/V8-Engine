@@ -16,6 +16,24 @@
       "message": "Why do you think that this should be merged back to 8.7? Don\u0027t you need custom builds for mips anyways? Could you not just patch in this CL by yourself?",
       "revId": "f10a343613e9213a9b6c70793d9ebf0ba58df0ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5dfbf89_876e2bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-11-11T01:00:54Z",
+      "side": 1,
+      "message": "We need to ensure  CI always passed, We had a call with Habich and Daniel Clifford last February and they mentioned this.\nand in China, there are still many browser manufacturers and application manufacturers who need nodejs and chromium of the mips platform",
+      "parentUuid": "acb0d04a_98df68f4",
+      "revId": "f10a343613e9213a9b6c70793d9ebf0ba58df0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
