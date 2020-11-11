@@ -374,12 +374,66 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
   ConfigureVectorState(name, maps_and_handlers);
 }
 
+bool IC::IsMinimorphic(MaybeObjectHandle a, MaybeObjectHandle b) {
+  DCHECK(!a.is_null());
+  DCHECK(!a->IsCleared());
+  DCHECK(!b.is_null());
+  DCHECK(!b->IsCleared());
+
+  if (a->IsSmi() && b->IsSmi()) {
+    return a->ToSmi().value() == b->ToSmi().value();
+  } else if (a->IsHeapObject() && b->IsHeapObject()) {
+    HeapObject heap_objA = a->GetHeapObject();
+    HeapObject heap_objB = b->GetHeapObject();
+
+    if (!heap_objA.IsDataHandler() || !heap_objB.IsDataHandler()) {
+      return false;
+    }
+
+    DataHandler handlerA = DataHandler::cast(heap_objA);
+    DataHandler handlerB = DataHandler::cast(heap_objB);
+    return handlerA.DeepEquals(handlerB);
+  }
+
+  return false;
+}
+
+std::vector<MapAndHandler> IC::FilterMinimorphicICs(
+    std::vector<MapAndHandler> maps_and_handlers) {
+  DCHECK_GE(maps_and_handlers.size(), 1);
+  MaybeObjectHandle minimorphic_handler = maps_and_handlers[0].second;
+
+  for (int i = 0; i < static_cast<int>(maps_and_handlers.size()); i++) {
+    MaybeObjectHandle handler = maps_and_handlers[i].second;
+    if (!IC::IsMinimorphic(minimorphic_handler, handler)) {
+      return maps_and_handlers;
+    }
+  }
+
+  std::vector<MapAndHandler> updated_maps_and_handlers;
+  for (int i = 0; i < static_cast<int>(maps_and_handlers.size()); i++) {
+    Handle<Map> map = maps_and_handlers[i].first;
+    updated_maps_and_handlers.push_back(
+        MapAndHandler(map, minimorphic_handler));
+  }
+
+  return updated_maps_and_handlers;
+}
+
 void IC::ConfigureVectorState(
     Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   DCHECK(!IsGlobalIC());
+
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
-  nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+
+  if (IsLoadIC()) {
+    std::vector<MapAndHandler> filtered_maps_and_handlers =
+        IC::FilterMinimorphicICs(maps_and_handlers);
+    nexus()->ConfigurePolymorphic(name, filtered_maps_and_handlers);
+  } else {
+    nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+  }
 
   OnFeedbackChanged("Polymorphic");
 }

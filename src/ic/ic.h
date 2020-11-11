@@ -147,6 +147,10 @@ class IC {
     nexus()->ExtractMaps(&target_maps_);
   }
 
+  // TODO(gsathya): Make this const
+  static bool IsMinimorphic(MaybeObjectHandle a, MaybeObjectHandle b);
+  static std::vector<MapAndHandler> FilterMinimorphicICs(
+      std::vector<MapAndHandler> maps_and_handlers);
   Isolate* isolate_;
 
   bool vector_set_;
