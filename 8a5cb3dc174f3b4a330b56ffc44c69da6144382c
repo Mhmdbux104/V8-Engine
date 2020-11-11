@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7db3c6e_965fe87b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-11T09:16:21Z",
+      "side": 0,
+      "message": "This variable is unrelated to this CL IIUC. Can we just leave it as it is?",
+      "revId": "8a5cb3dc174f3b4a330b56ffc44c69da6144382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
