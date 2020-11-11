@@ -159,8 +159,11 @@ class CompilationCacheCode : public CompilationSubCache {
   explicit CompilationCacheCode(Isolate* isolate)
       : CompilationSubCache(isolate, kGenerations) {}
 
-  MaybeHandle<Code> Lookup(Handle<SharedFunctionInfo> key);
-  void Put(Handle<SharedFunctionInfo> key, Handle<Code> value);
+  bool Lookup(Handle<SharedFunctionInfo> key, MaybeHandle<Code>* code_out,
+              MaybeHandle<SerializedFeedback>* feedback_out);
+  void Put(Handle<SharedFunctionInfo> key, Handle<Code> value_code,
+           Handle<SerializedFeedback> value_feedback);
+  void ClearDeoptimizedCode();
 
   void Age() override;
 
@@ -205,7 +208,8 @@ class V8_EXPORT_PRIVATE CompilationCache {
   MaybeHandle<FixedArray> LookupRegExp(Handle<String> source,
                                        JSRegExp::Flags flags);
 
-  MaybeHandle<Code> LookupCode(Handle<SharedFunctionInfo> sfi);
+  bool LookupCode(Handle<SharedFunctionInfo> sfi, MaybeHandle<Code>* code_out,
+                  MaybeHandle<SerializedFeedback>* feedback_out);
 
   // Associate the (source, kind) pair to the shared function
   // info. This may overwrite an existing mapping.
@@ -225,7 +229,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   void PutRegExp(Handle<String> source, JSRegExp::Flags flags,
                  Handle<FixedArray> data);
 
-  void PutCode(Handle<SharedFunctionInfo> shared, Handle<Code> code);
+  void PutCode(Handle<SharedFunctionInfo> shared, Handle<Code> code,
+               Handle<SerializedFeedback> feedback);
+  void ClearDeoptimizedCode();
 
   // Clear the cache - also used to initialize the cache at startup.
   void Clear();

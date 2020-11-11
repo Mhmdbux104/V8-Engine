@@ -46,10 +46,16 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     return ReadOnlyRoots(isolate).exception();
   }
   if (sfi->may_have_cached_code()) {
-    Handle<Code> code;
-    if (sfi->TryGetCachedCode(isolate).ToHandle(&code)) {
+    MaybeHandle<Code> maybe_code;
+    MaybeHandle<SerializedFeedback> maybe_feedback;
+    if (sfi->TryGetCachedCodeAndSerializedFeedback(isolate, &maybe_code,
+                                                   &maybe_feedback)) {
+      Handle<Code> code = maybe_code.ToHandleChecked();
       function->set_code(*code);
       JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
+      // TODO(jgruber): Integrate into EnsureFeedbackVector?
+      maybe_feedback.ToHandleChecked()->DeserializeInto(
+          function->feedback_vector());
       if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);
       return *code;
     }
