@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc0d098_689b2047",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-11T14:56:31Z",
+      "side": 0,
+      "message": "This was about including flags.h, but we still need it for FLAG_unbox_double_fields.",
+      "revId": "587da27843c15f39d21be17359d977725e644f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
