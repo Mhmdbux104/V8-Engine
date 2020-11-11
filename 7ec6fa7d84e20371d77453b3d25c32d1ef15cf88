@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f6f22b_832f9560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-11T19:54:05Z",
+      "side": 1,
+      "message": "lgtm with last nits",
+      "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122e47ea_8a4d7389",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-11T19:54:05Z",
+      "side": 1,
+      "message": "Here and below: Dictionary.",
+      "range": {
+        "startLine": 1907,
+        "startChar": 19,
+        "endLine": 1907,
+        "endChar": 23
+      },
+      "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a4ef37_c8b491be",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-11T19:54:05Z",
+      "side": 1,
+      "message": "Please add an empty line before the namespace closing bracket.",
+      "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
