@@ -25,9 +25,11 @@
 #include "src/compiler/representation-change.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
+#include "src/compiler/wasm-compiler.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/objects.h"
 #include "src/utils/address-map.h"
+#include "src/wasm/value-type.h"
 
 namespace v8 {
 namespace internal {
@@ -1805,6 +1807,118 @@ class RepresentationSelector {
     MachineType return_type =
         MachineTypeFor(c_signature->ReturnInfo().GetType());
     SetOutput<T>(node, return_type.representation());
+  }
+
+  static MachineType MachineTypeForWasmType(wasm::ValueType type) {
+    switch (type.kind()) {
+      case wasm::ValueType::kI32:
+        return MachineType::Int32();
+      case wasm::ValueType::kI64:
+        return MachineType::Int64();
+      case wasm::ValueType::kF32:
+        return MachineType::Float32();
+      case wasm::ValueType::kF64:
+        return MachineType::Float64();
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  static Type TypeForWasmType(wasm::ValueType type) {
+    switch (type.kind()) {
+      case wasm::ValueType::kI32:
+        return Type::Signed32();
+      case wasm::ValueType::kI64:
+        return Type::BigInt();
+      case wasm::ValueType::kF32:
+      case wasm::ValueType::kF64:
+        return Type::Number();
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  UseInfo UseInfoForJSWasmCallArgument(Node* input, wasm::ValueType type) {
+    bool can_convert = TypeOf(input).Is(Type::NumberOrOddball());
+    if (!can_convert) return UseInfo::AnyTagged();
+
+    switch (type.kind()) {
+      case wasm::ValueType::kI32:
+        return UseInfo::TruncatingWord32();
+      case wasm::ValueType::kF32:
+        return UseInfo::Float32();
+      case wasm::ValueType::kI64:
+        return UseInfo::Word64();
+      case wasm::ValueType::kF64:
+        return UseInfo::Float64();
+      default:
+        UNREACHABLE();
+        break;
+    }
+  }
+
+  template <Phase T>
+  void VisitJSWasmCall(Node* node, SimplifiedLowering* lowering) {
+    DCHECK_EQ(JSWasmCallNode::TargetIndex(), 0);
+    DCHECK_EQ(JSWasmCallNode::ReceiverIndex(), 1);
+    DCHECK_EQ(JSWasmCallNode::FirstArgumentIndex(), 2);
+
+    JSWasmCallNode n(node);
+
+    JSWasmCallParameters const& op_params = JSWasmCallParametersOf(node->op());
+    const wasm::FunctionSig* wasm_signature = op_params.signature();
+    int wasm_arg_count = static_cast<int>(wasm_signature->parameter_count());
+    DCHECK_EQ(wasm_arg_count, n.ArgumentCount());
+    base::SmallVector<UseInfo, kInitialArgumentsCount> arg_use_info(
+        wasm_arg_count);
+
+    // Visit JSFunction and Context nodes.
+    for (int i = 0; i < JSWasmCallNode::FirstArgumentIndex(); i++)
+      ProcessInput<T>(node, i, UseInfo::Any());
+
+    JSWasmCallData js_wasm_call_data;
+
+    // Propagate representation information from TypeInfo.
+    for (int i = 0; i < wasm_arg_count; i++) {
+      TNode<Object> input = n.Argument(i);
+      DCHECK_NOT_NULL(input);
+
+      wasm::ValueType value = wasm_signature->GetParam(i);
+      arg_use_info[i] = UseInfoForJSWasmCallArgument(input, value);
+
+      bool need_type_conversion =
+          arg_use_info[i].representation() == MachineRepresentation::kTagged;
+      js_wasm_call_data.set_need_conversion(i, need_type_conversion);
+
+      ProcessInput<T>(node, JSCallOrConstructNode::ArgumentIndex(i),
+                      arg_use_info[i]);
+    }
+
+    // Visit value, context and frame state inputs as tagged.
+    int first_effect_index = NodeProperties::FirstEffectIndex(node);
+    for (int i = JSWasmCallNode::FirstArgumentIndex() + wasm_arg_count;
+         i < first_effect_index; i++) {
+      ProcessInput<T>(node, i, UseInfo::AnyTagged());
+    }
+
+    // Effect and Control.
+    ProcessRemainingInputs<T>(node, NodeProperties::FirstEffectIndex(node));
+
+    if (wasm_signature->return_count() > 0) {
+      MachineType return_type =
+          MachineTypeForWasmType(wasm_signature->GetReturn());
+      SetOutput<T>(node, return_type.representation());
+      NodeProperties::SetType(node,
+                              TypeForWasmType(wasm_signature->GetReturn()));
+    } else {
+      SetOutput<T>(node, MachineRepresentation::kTagged);
+      NodeProperties::SetType(node, Type::Any());
+    }
+
+    if (lower<T>()) {
+      ReduceJSWasmCall(jsgraph_, node, CallDescriptor::kNeedsFrameState,
+                       js_wasm_call_data);
+    }
   }
 
   // Dispatching routine for visiting the node {node} with the usage {use}.
@@ -3717,6 +3831,11 @@ class RepresentationSelector {
         return;
       }
 
+      case IrOpcode::kJSWasmCall: {
+        VisitJSWasmCall<T>(node, lowering);
+        return;
+      }
+
       // Operators with all inputs tagged and no or tagged output have uniform
       // handling.
       case IrOpcode::kEnd:
@@ -3817,6 +3936,13 @@ class RepresentationSelector {
     node->NullAllInputs();  // The {node} is now dead.
   }
 
+  // Used for kJSWasmCall
+  void InlineWasmCall(Node* call, const wasm::FunctionSig* sig, Node* start,
+                      Node* end);
+  void ReduceJSWasmCall(JSGraph* jsgraph, Node* node,
+                        CallDescriptor::Flags flags,
+                        const JSWasmCallData& js_wasm_call_data);
+
  private:
   JSGraph* jsgraph_;
   Zone* zone_;                      // Temporary zone.
@@ -3857,6 +3983,159 @@ class RepresentationSelector {
   Zone* graph_zone() { return jsgraph_->zone(); }
   Linkage* linkage() { return linkage_; }
 };
+
+void RepresentationSelector::InlineWasmCall(Node* call,
+                                            const wasm::FunctionSig* sig,
+                                            Node* start, Node* end) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+  int arity = static_cast<int>(sig->parameter_count());
+
+  Node* context = NodeProperties::GetContextInput(call);
+  Node* frame_state = NodeProperties::GetFrameStateInput(call);
+
+  // The scheduler is smart enough to place our code; we just ensure {control}
+  // becomes the control input of the start of the inlinee, and {effect} becomes
+  // the effect input of the start of the inlinee.
+  Node* control = NodeProperties::GetControlInput(call);
+  Node* effect = NodeProperties::GetEffectInput(call);
+
+  DCHECK_GE(start->op()->ValueOutputCount(), 3);
+  int const inlinee_new_target_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 3;
+  int const inlinee_arity_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 2;
+  int const inlinee_context_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 1;
+  // Counts the target, receiver/new_target, and arguments; but
+  // not feedback vector, context, effect, frame state or control.
+  DCHECK_EQ(arity + JSCallOrConstructNode::kExtraInputCount -
+                JSCallOrConstructNode::kFeedbackVectorInputCount,
+            inlinee_new_target_index);
+
+  // Iterate over all uses of the start node.
+  for (Edge edge : start->use_edges()) {
+    Node* use = edge.from();
+    if (use->opcode() == IrOpcode::kParameter) {
+      int index = 1 + ParameterIndexOf(use->op());
+      DCHECK_LE(index, inlinee_context_index);
+      if (index < inlinee_new_target_index) {
+        // There is an input from the call, and the index is a value
+        // projection but not the context, so rewire the input.
+        DeferReplacement(use, call->InputAt(index));
+      } else if (index == inlinee_new_target_index) {
+        // The projection is requesting the new target value.
+        // This shouldn't happen, the call to a JSToWasm wrapper doesn't have
+        // a receiver or new_target.
+        UNREACHABLE();
+      } else if (index == inlinee_arity_index) {
+        // The projection is requesting the number of arguments.
+        // This should not happen in a JSToWasm subgraph
+        UNREACHABLE();
+      } else if (index == inlinee_context_index) {
+        // The projection is requesting the inlinee function context.
+        DeferReplacement(use, context);
+      } else {
+        // A JSWasmCall should have all the required arguments.
+        UNREACHABLE();
+      }
+    } else {
+      if (NodeProperties::IsEffectEdge(edge)) {
+        edge.UpdateTo(effect);
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        edge.UpdateTo(control);
+      } else if (NodeProperties::IsFrameStateEdge(edge)) {
+        edge.UpdateTo(frame_state);
+      } else {
+        UNREACHABLE();
+      }
+    }
+  }
+
+  using NodeVector = ZoneVector<Node*>;
+  Zone* const local_zone = graph()->zone();
+
+  NodeVector values(local_zone);
+  NodeVector effects(local_zone);
+  NodeVector controls(local_zone);
+  for (Node* const input : end->inputs()) {
+    switch (input->opcode()) {
+      case IrOpcode::kReturn:
+        values.push_back(NodeProperties::GetValueInput(input, 1));
+        effects.push_back(NodeProperties::GetEffectInput(input));
+        controls.push_back(NodeProperties::GetControlInput(input));
+        break;
+      case IrOpcode::kDeoptimize:
+      case IrOpcode::kTerminate:
+      case IrOpcode::kThrow:
+        NodeProperties::MergeControlToEnd(graph(), common(), input);
+        revisit_queue_.push(graph()->end());
+        break;
+      default:
+        UNREACHABLE();
+        break;
+    }
+  }
+  DCHECK_EQ(values.size(), effects.size());
+  DCHECK_EQ(values.size(), controls.size());
+
+  // The JSWasmCall always produces one value, Undefined if the Wasm function
+  // has no return value.
+  DCHECK_GT(values.size(), 0);
+  int const input_count = static_cast<int>(controls.size());
+  Node* control_output = graph()->NewNode(common()->Merge(input_count),
+                                          input_count, &controls.front());
+  values.push_back(control_output);
+  effects.push_back(control_output);
+  Node* value_output = graph()->NewNode(
+      common()->Phi(MachineRepresentation::kTagged, input_count),
+      static_cast<int>(values.size()), &values.front());
+
+  Node* effect_output =
+      graph()->NewNode(common()->EffectPhi(input_count),
+                       static_cast<int>(effects.size()), &effects.front());
+  ReplaceEffectControlUses(call, effect_output, control_output);
+  DeferReplacement(call, value_output);
+}
+
+void RepresentationSelector::ReduceJSWasmCall(
+    JSGraph* jsgraph, Node* node, CallDescriptor::Flags flags,
+    const JSWasmCallData& js_wasm_call_data) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+  Graph* graph = this->graph();
+
+  JSNodeWrapperBase n(node);
+  Node* frame_state = n.frame_state();
+  Node* context = n.context();
+
+  const JSWasmCallParameters& wasm_call_params =
+      JSWasmCallParametersOf(node->op());
+
+  // Create a nested frame state inside the current method's most-recent
+  // frame state that will ensure that lazy deoptimizations at this
+  // point will still return the result of the Wasm function call..
+  Node* continuation_frame_state =
+      CreateJSWasmCallBuiltinContinuationFrameState(
+          jsgraph, context, frame_state, wasm_call_params.signature());
+
+  Node* start = nullptr;
+  Node* end = nullptr;
+  {
+    Graph::SubgraphScope scope(graph);
+    graph->SetEnd(nullptr);
+
+    wasm::WasmFeatures enabled_features = wasm::WasmFeatures::FromFlags();
+    BuildInlinedJSToWasmWrapper(
+        graph->zone(), jsgraph, wasm_call_params.signature(),
+        wasm_call_params.module(), source_positions_,
+        StubCallMode::kCallBuiltinPointer, enabled_features, &js_wasm_call_data,
+        continuation_frame_state);
+
+    // Extract the inlinee start/end nodes.
+    start = graph->start();
+    end = graph->end();
+  }
+  InlineWasmCall(node, wasm_call_params.signature(), start, end);
+}
 
 // Template specializations
 
