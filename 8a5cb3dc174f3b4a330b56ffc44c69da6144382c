@@ -34,6 +34,24 @@
       "parentUuid": "a7db3c6e_965fe87b",
       "revId": "8a5cb3dc174f3b4a330b56ffc44c69da6144382c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6610c5ef_081929cd",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-11T10:59:25Z",
+      "side": 0,
+      "message": "Thanks, that\u0027s fine in this case.",
+      "parentUuid": "6fc1464a_d444f0d5",
+      "revId": "8a5cb3dc174f3b4a330b56ffc44c69da6144382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
