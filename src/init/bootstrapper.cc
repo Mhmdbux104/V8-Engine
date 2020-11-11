@@ -3594,14 +3594,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
               .ToHandleChecked();
 
     // done
-    // TODO(bmeurer): Once FLAG_modify_field_representation_inplace is always
-    // on, we can say Representation::HeapObject() here and have the inplace
-    // update logic take care of the case where someone ever stores a Smi into
-    // the done field.
     map = Map::CopyWithField(isolate(), map, factory->done_string(),
                              FieldType::Any(isolate()), NONE,
                              PropertyConstness::kConst,
-                             Representation::Tagged(), INSERT_TRANSITION)
+                             Representation::HeapObject(), INSERT_TRANSITION)
               .ToHandleChecked();
 
     native_context()->set_iterator_result_map(*map);
