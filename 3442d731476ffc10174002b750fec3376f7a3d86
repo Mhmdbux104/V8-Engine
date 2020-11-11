@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "248065c5_79973364",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-11T12:04:29Z",
+      "side": 1,
+      "message": "We could make it take the limit as a second argument, and either make that default to 23 or pass in 23 on the TF side.\nIIRC 23 was chosen because it\u0027s small enough not to make the compiler choke on crazy strings and big enough to cover the common cases (any representable double can be represented using a string of length 23).",
+      "parentUuid": "25623dc0_f4590bf5",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f263d7d8_74492155",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 15
