@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ffdbcb_790435b0",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T13:17:04Z",
+      "side": 1,
+      "message": "OK that sounds good. Please add a comment on why 23 was choosen, and rename the function something like TryStringToDouble to make it clear it might fail.",
+      "parentUuid": "248065c5_79973364",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f263d7d8_74492155",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 15
