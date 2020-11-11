@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0aa2a8_a1fc1a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-11T13:17:57Z",
+      "side": 1,
+      "message": "I will have a new CL with integration and V8 Arm",
+      "parentUuid": "5bf86c82_a9e522d2",
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05aa1ca_8afa7f31",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4bc8e9_178b558f",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-11T13:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05aa1ca_8afa7f31",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8166fed_a7456ca4",
@@ -71,6 +113,30 @@
       "writtenOn": "2020-11-10T13:48:28Z",
       "side": 1,
       "message": "Hmm... if this was like this before then it\u0027s weird. Please remove in a follow up. (here it\u0027s fine to not have a semantic diff)\n\nIt\u0027s weird that the two bots below close, but this one (the release builder) doesn\u0027t.",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "64f0a523a3bda13c2dd012807a55c6db24090da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bf4204_146fc44e",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-11T13:17:57Z",
+      "side": 1,
+      "message": "Line 74 in tree_closers.json",
+      "parentUuid": "d8166fed_a7456ca4",
       "range": {
         "startLine": 76,
         "startChar": 8,
