@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f18d134b_4a7bb862",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T10:22:19Z",
+      "side": 1,
+      "message": "Please add a comment about that.",
+      "parentUuid": "f16bccce_4cd6afb0",
+      "range": {
+        "startLine": 1382,
+        "startChar": 25,
+        "endLine": 1382,
+        "endChar": 68
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8ede946_7d064a45",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 13
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "SGTM. Would you be okay with me doing this in a follow-up CL?",
       "parentUuid": "a8ede946_7d064a45",
+      "range": {
+        "startLine": 1383,
+        "startChar": 2,
+        "endLine": 1385,
+        "endChar": 3
+      },
+      "revId": "a2287d740b1917fb1f571e0eaf21cddd5a5df2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5dfc2e2_734b64d3",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-11T10:22:19Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "c9d7b2ff_754c10c0",
       "range": {
         "startLine": 1383,
         "startChar": 2,
