@@ -310,11 +310,15 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
     maybe_result = Compiler::GetOptimizedCodeForOSR(function, ast_id, frame);
 
     // Possibly compile for NCI caching.
-    if (!MaybeSpawnNativeContextIndependentCompilationJob(
-            function, isolate->concurrent_recompilation_enabled()
-                          ? ConcurrencyMode::kConcurrent
-                          : ConcurrencyMode::kNotConcurrent)) {
-      return Object();
+    if (function->is_compiled()) {
+      // TODO(jgruber,v8:8888): How is it possible for `function` to not be
+      // compiled?
+      if (!MaybeSpawnNativeContextIndependentCompilationJob(
+              function, isolate->concurrent_recompilation_enabled()
+                            ? ConcurrencyMode::kConcurrent
+                            : ConcurrencyMode::kNotConcurrent)) {
+        return Object();
+      }
     }
   }
 
