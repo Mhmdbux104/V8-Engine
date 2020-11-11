@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e192ac62_a50de0d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-11T18:22:30Z",
+      "side": 1,
+      "message": "builtin",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "0fe1639e9ebcbc43f253fb14d18c1740f9a0691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75caebb1_754ffa24",
         "filename": "test/mjsunit/es6/super-ic-opt-no-turboprop.js",
         "patchSetId": 7
