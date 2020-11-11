@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc1b006_660a476d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-11T08:02:49Z",
+      "side": 1,
+      "message": "ptal\nneis: compiler\nishell: everything else except compiler\n\nNote 1: removed the comment about the intuitive order, it was wrong. This order is the most intuitive, since it\u0027s what the ICs expect :P\n\nNote 2: the weird tests are needed to ensure all branches are hit.",
+      "revId": "a262a541fb402c76c44a2e262c266de31ba62c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
