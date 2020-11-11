@@ -374,12 +374,66 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
   ConfigureVectorState(name, maps_and_handlers);
 }
 
+bool IC::IsMinimorphic(MaybeObjectHandle a, MaybeObjectHandle b) {
+  DCHECK(!a.is_null());
+  DCHECK(!a->IsCleared());
+  DCHECK(!b.is_null());
+  DCHECK(!b->IsCleared());
+
+  if (a->IsSmi() && b->IsSmi()) {
+    return a->ToSmi().value() == b->ToSmi().value();
+  } else if (a->IsHeapObject() && b->IsHeapObject()) {
+    HeapObject heap_objA = a->GetHeapObject();
+    HeapObject heap_objB = b->GetHeapObject();
+
+    if (!heap_objA.IsDataHandler() || !heap_objB.IsDataHandler()) {
+      return false;
+    }
+
+    DataHandler handlerA = DataHandler::cast(heap_objA);
+    DataHandler handlerB = DataHandler::cast(heap_objB);
+    return handlerA.DeepEquals(handlerB);
+  }
+
+  return false;
+}
+
+std::vector<MapAndHandler> IC::FilterMinimorphicICs(
+    std::vector<MapAndHandler> maps_and_handlers) {
+  DCHECK_GE(maps_and_handlers.size(), 1);
+  MaybeObjectHandle minimorphic_handler = maps_and_handlers[0].second;
+
+  for (int i = 0; i < static_cast<int>(maps_and_handlers.size()); i++) {
+    MaybeObjectHandle handler = maps_and_handlers[i].second;
+    if (!IC::IsMinimorphic(minimorphic_handler, handler)) {
+      return maps_and_handlers;
+    }
+  }
+
+  std::vector<MapAndHandler> updated_maps_and_handlers;
+  for (int i = 0; i < static_cast<int>(maps_and_handlers.size()); i++) {
+    Handle<Map> map = maps_and_handlers[i].first;
+    updated_maps_and_handlers.push_back(
+        MapAndHandler(map, minimorphic_handler));
+  }
+
+  return updated_maps_and_handlers;
+}
+
 void IC::ConfigureVectorState(
     Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   DCHECK(!IsGlobalIC());
+
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
-  nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+
+  if (IsLoadIC()) {
+    std::vector<MapAndHandler> filtered_maps_and_handlers =
+        IC::FilterMinimorphicICs(maps_and_handlers);
+    nexus()->ConfigurePolymorphic(name, filtered_maps_and_handlers);
+  } else {
+    nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+  }
 
   OnFeedbackChanged("Polymorphic");
 }
@@ -574,7 +628,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 
   std::vector<MapAndHandler> maps_and_handlers;
   maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);
-  std::vector<MapAndHandler> deprecated_maps_and_handlers;
+  int deprecated_maps = 0;
   int handler_to_overwrite = -1;
 
   {
@@ -585,17 +639,13 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
       Handle<Map> existing_map = handle(it.map(), isolate());
 
-      if (existing_map->is_deprecated()) {
-        // Filter out deprecated maps to ensure their instances get migrated.
-        deprecated_maps_and_handlers.push_back(
-            MapAndHandler(existing_map, existing_handler));
-        continue;
-      }
-
       maps_and_handlers.push_back(
           MapAndHandler(existing_map, existing_handler));
 
-      if (map.is_identical_to(existing_map)) {
+      if (existing_map->is_deprecated()) {
+        // Filter out deprecated maps to ensure their instances get migrated.
+        deprecated_maps++;
+      } else if (map.is_identical_to(existing_map)) {
         // If both map and handler stayed the same (and the name is also the
         // same as checked above, for keyed accesses), we're not progressing
         // in the lattice and need to go MEGAMORPHIC instead. There's one
@@ -620,9 +670,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
     DCHECK_LE(i, maps_and_handlers.size());
   }
 
-  int deprecated_maps = static_cast<int>(deprecated_maps_and_handlers.size());
-  int number_of_maps =
-      static_cast<int>(maps_and_handlers.size()) + deprecated_maps;
+  int number_of_maps = static_cast<int>(maps_and_handlers.size());
   int number_of_valid_maps =
       number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
 
@@ -645,15 +693,6 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       }
     } else {
       maps_and_handlers.push_back(MapAndHandler(map, handler));
-    }
-
-    // Reorder the deprecated maps to be at the end, so that
-    // minimorphic ICs have the best chance of succeeding as they only
-    // check the first FLAG_max_minimorphic_map_checks maps.
-    if (deprecated_maps_and_handlers.size() > 0) {
-      maps_and_handlers.insert(maps_and_handlers.end(),
-                               deprecated_maps_and_handlers.begin(),
-                               deprecated_maps_and_handlers.end());
     }
 
     ConfigureVectorState(name, maps_and_handlers);

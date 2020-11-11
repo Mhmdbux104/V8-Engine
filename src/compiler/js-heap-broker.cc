@@ -4740,10 +4740,20 @@ MaybeObjectHandle TryGetMinimorphicHandler(
     MaybeObjectHandle handler = map_and_handler.second;
     if (handler.is_null()) return MaybeObjectHandle();
     DCHECK(!handler->IsCleared());
-    // TODO(mythria): extend this to DataHandlers too
-    if (!handler.object()->IsSmi()) return MaybeObjectHandle();
-    if (LoadHandler::GetHandlerKind(handler.object()->ToSmi()) !=
-        LoadHandler::Kind::kField) {
+
+    Smi smi_handler;
+    if (handler.object()->IsSmi()) {
+      smi_handler = handler.object()->ToSmi();
+    } else if (handler.object()->IsDataHandler()) {
+      Object maybe_smi_handler =
+          Handle<DataHandler>::cast(handler.object())->smi_handler();
+      if (!maybe_smi_handler.IsSmi()) return MaybeObjectHandle();
+      smi_handler = Smi::cast(maybe_smi_handler);
+    } else {
+      return MaybeObjectHandle();
+    }
+
+    if (LoadHandler::GetHandlerKind(smi_handler) != LoadHandler::Kind::kField) {
       return MaybeObjectHandle();
     }
     CHECK(!map->IsJSGlobalProxyMap());
