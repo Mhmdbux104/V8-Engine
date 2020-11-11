@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "827aa687_5c6dffea",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T11:53:07Z",
+      "side": 1,
+      "message": "It was basically to avoid duplication and make sure that we are testing the code that we are running. Georg WDYT about duplicating it in the test?\n\nNico originally added the kMaxLengthForDoubleConversion. Nico, do you remember why the 23 char limit?",
+      "parentUuid": "25623dc0_f4590bf5",
+      "revId": "3442d731476ffc10174002b750fec3376f7a3d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f263d7d8_74492155",
         "filename": "src/numbers/conversions.h",
         "patchSetId": 15
