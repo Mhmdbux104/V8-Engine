@@ -16,6 +16,23 @@
       "message": "Santiago PTAL thanks.",
       "revId": "551c5ed3188f47b028f08b6c5ad90ff9ecf92176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fce80f7_af75e10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T17:23:55Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "551c5ed3188f47b028f08b6c5ad90ff9ecf92176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
