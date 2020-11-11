@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5561592_eb66b987",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T14:44:27Z",
+      "side": 1,
+      "message": "kShared because we are reading",
+      "range": {
+        "startLine": 63,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7360cf91_ba65cfc0",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T14:44:27Z",
+      "side": 1,
+      "message": "This is unused. Not sure if another copy-pasted part that got deleted used this.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ad57a1_d7c027ee",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T14:44:27Z",
+      "side": 1,
+      "message": "Yeah, you probably want a LocalHandleScope and create this as a LocalHandle with \u0026local_heap",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2a8094_40c91a0c",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T14:44:27Z",
+      "side": 1,
+      "message": "FYI this is not needed unless we return the handles back to the main thread. I did a cleanup CL removing these ones a couple of weeks back.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0839307_26d32ab7",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T14:44:27Z",
+      "side": 1,
+      "message": "I think that incrementing the values by 1 should be enough to trigger TSAN. We shouldn\u0027t need to do anything complicated.",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 47
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
