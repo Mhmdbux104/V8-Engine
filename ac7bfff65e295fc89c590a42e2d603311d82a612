@@ -69,6 +69,24 @@
       "parentUuid": "f0af8c31_9382e780",
       "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f004d57_d659da0f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T13:15:42Z",
+      "side": 1,
+      "message": "Ok lets add this now, then add back the test with !FLAG_always_opt once you fix %OptimizeFunctionOnNextCall, then we can figure out --always-opt if necessary.\n\nRegarding always-opt, won\u0027t do the -always-opt non-concurrent compile immediately on compiling the function (before it is run) - how can we end up racing with a concurrent optimization at the same time?",
+      "parentUuid": "3c00d679_d21b0a2a",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
