@@ -160,6 +160,7 @@ constexpr Register kRootRegister = ebx;
 constexpr Register kSpeculationPoisonRegister = no_reg;
 
 constexpr DoubleRegister kFPReturnRegister0 = xmm1;  // xmm0 isn't allocatable.
+constexpr DoubleRegister kFPReturnRegisterWasm = xmm1;
 
 }  // namespace internal
 }  // namespace v8
