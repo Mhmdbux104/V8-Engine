@@ -73,6 +73,24 @@
       "message": "Ideally what we want here is that function has top-tier optimized code (although we can only really do that for --turboprop_as_midtier). Maybe add a TODO here for this?",
       "revId": "283aafc66c18a7825b870554f776096d49403c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559616fc_24f80f0c",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T16:46:26Z",
+      "side": 1,
+      "message": "We won\u0027t have top-tier optimized code here right? Like we mark the function for optimization but we only trigger the optimization on the next call which might not have happened. We should possibly change the implementation to trigger a concurrent compilation when we mark it for optimization. \n\nAnother alternative is to just mark the function for OSRing based on the ticks, in which case just scaling the ticks would be sufficient too. I think we wanted to do this earlier with lazy feedback allocation too. This prevents the odd logic in OptimizeOSR [1]. Should I add a TODO for that instead?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/runtime/runtime-compiler.cc;l\u003d344",
+      "parentUuid": "206bed56_24bc744b",
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
