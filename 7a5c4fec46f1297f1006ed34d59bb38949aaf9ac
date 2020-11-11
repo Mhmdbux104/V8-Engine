@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af9fff55_fe062820",
+        "filename": "test/cctest/test-concurrent-property-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-11T15:45:13Z",
+      "side": 1,
+      "message": "Does this depends on what the main thread does with objs_? For example, if the main thread modifies objs_[0] then we have a non-cow backing store, right?",
+      "range": {
+        "startLine": 105,
+        "startChar": 47,
+        "endLine": 105,
+        "endChar": 76
+      },
+      "revId": "7a5c4fec46f1297f1006ed34d59bb38949aaf9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a2a8094_40c91a0c",
         "filename": "test/cctest/test-concurrent-property-access.cc",
         "patchSetId": 2
