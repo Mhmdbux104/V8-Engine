@@ -33,6 +33,24 @@
       "message": "To fix this TODO we shouldn\u0027t trigger a concurrent optimization with --always-opt if there is an optimization in progress (i.e. optimization_marker \u003d\u003d kInOptimizationQueue). Is that reasonable? If not I will just remove this TODO otherwise I will do it in a followup cl. I have a WIP cl that fixes OSR and %OptimizeFunctionOnNextCall, but it\u0027s taking longer than I expected because of failures on bots which I can\u0027t reproduce locally.",
       "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0af8c31_9382e780",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-11T11:40:25Z",
+      "side": 1,
+      "message": "Could we just only have this check for !FLAG_always_opt? \n\nRegarding avoiding triggering of concurrent optimization with --always-opt, I think this is reasonable. Why would we do that anyway, wouldn\u0027t we see that the function is already in the optimization queue and avoid triggering another concurrent optimization? I thought --always-opt optimizations were non-concurrent in any case?",
+      "parentUuid": "55c22c46_bcaadf4d",
+      "revId": "ac7bfff65e295fc89c590a42e2d603311d82a612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
