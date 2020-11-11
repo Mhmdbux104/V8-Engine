@@ -405,7 +405,7 @@ class Serializer::ObjectSerializer : public ObjectVisitor {
     serializer_->PopStack();
 #endif  // DEBUG
   }
-  void Serialize();
+  void Serialize(bool allow_deferring = true);
   void SerializeObject();
   void SerializeDeferred();
   void VisitPointers(HeapObject host, ObjectSlot start,

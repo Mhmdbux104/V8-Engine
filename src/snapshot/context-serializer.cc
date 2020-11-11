@@ -260,7 +260,7 @@ bool ContextSerializer::SerializeJSObjectWithEmbedderFields(
 
   // 3) Serialize the object. References from embedder fields to heap objects or
   //    smis are serialized regularly.
-  ObjectSerializer(this, js_obj, &sink_).Serialize();
+  ObjectSerializer(this, js_obj, &sink_).Serialize(false);
 
   // 4) Obtain back reference for the serialized object.
   const SerializerReference* reference =

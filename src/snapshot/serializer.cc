@@ -634,13 +634,15 @@ class UnlinkWeakNextScope {
   DISALLOW_HEAP_ALLOCATION(no_gc_)
 };
 
-void Serializer::ObjectSerializer::Serialize() {
+void Serializer::ObjectSerializer::Serialize(bool allow_deferring) {
   RecursionScope recursion(serializer_);
 
   // Defer objects as "pending" if they cannot be serialized now, or if we
   // exceed a certain recursion depth. Some objects cannot be deferred
-  if ((recursion.ExceedsMaximum() && CanBeDeferred(*object_)) ||
+  if ((allow_deferring && recursion.ExceedsMaximum() &&
+       CanBeDeferred(*object_)) ||
       serializer_->MustBeDeferred(*object_)) {
+    DCHECK(allow_deferring);
     DCHECK(CanBeDeferred(*object_));
     if (FLAG_trace_serializer) {
       PrintF(" Deferring heap object: ");
