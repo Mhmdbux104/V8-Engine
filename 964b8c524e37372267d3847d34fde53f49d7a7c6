@@ -34,6 +34,41 @@
       "parentUuid": "3330ce40_ae68f020",
       "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06be7120_55c89d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T10:23:37Z",
+      "side": 1,
+      "message": "Oh right, I didn\u0027t realize that. Then may be it\u0027s good to land this.",
+      "parentUuid": "66b4868e_e58115f1",
+      "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d960a3e8_f1fe7a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-11T10:23:37Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "964b8c524e37372267d3847d34fde53f49d7a7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
