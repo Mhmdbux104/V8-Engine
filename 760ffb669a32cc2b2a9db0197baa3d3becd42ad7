@@ -16,6 +16,46 @@
       "message": "PTAL. Even though the fuzzer now continued after uncaught exceptions, it was still printing a message for every single one.",
       "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e8547e_9efe7f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-11T07:15:28Z",
+      "side": 1,
+      "message": "lgtm % suggestion",
+      "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ae0011_75b84640",
+        "filename": "test/inspector/task-runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-11T07:15:28Z",
+      "side": 1,
+      "message": "q: Would an unconditional TryCatch scope with re-throwing also work?\n\nA possible readability improvement could be a small `TaskRunnerTryCatchScope`, that takes the enum value in its constructor and handles the reporting/re-throwing/ignoring in its destructor:\n\n {\n   TaskRunnerTryCatchScope(isolate(), catch_exceptions_);\n   task-\u003eRun(data_.get());\n }\n\nnot sure if its worth it though, wdyt?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "760ffb669a32cc2b2a9db0197baa3d3becd42ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
