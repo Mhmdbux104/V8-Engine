@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c03f42_e860b194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-12T13:36:38Z",
+      "side": 1,
+      "message": "PTAL. (There is more to do along these lines, but the CL is big enough as it is, and I think it\u0027s a step in the right direction.)",
+      "revId": "78d8b7ef16659ea0c8bd6e3c714f7ccea583daa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2eedd3e_03f5942d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-12T13:36:38Z",
+      "side": 1,
+      "message": "All the \"new\" code in this section isn\u0027t new; it\u0027s moved up (and, in some cases, slightly edited/renamed for consistency) from below.",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 51
+      },
+      "revId": "78d8b7ef16659ea0c8bd6e3c714f7ccea583daa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
