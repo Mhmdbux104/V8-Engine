@@ -16,6 +16,161 @@
       "message": "Here\u0027s the follow-up to start sorting import assertions lexicographically by key, and to also switch SourceTextModuleDescriptor\u0027s maps to use that updated algorithm.\n\nThere\u0027s something I\u0027m not sure about regarding your comment from the earlier review at https://chromium-review.googlesource.com/c/v8/v8/+/2493060/: \"Also the sorting should probably be using some memory comparing func and not iterating the strings with a loop.\"\n\nThe reason I switched it to all into CompareCharsUnsigned (copying the existing implementation of AstRawString::Compare) was pointed out to me by this comment in CompareCharsUnsigned:\n// memcmp compares byte-by-byte, yielding wrong results for two-byte\n// strings on little-endian systems.\n\nThis seems to be true -- for one example, on my (little-endian) x86-64 system, memcmp sorts the key \u0027xxxx\\u0005\\u0101\u0027 after the key \u0027xxxx\\u0100\\u0101\u0027, whereas CompareCharsUnsigned gets the right result.\n\nAlso, comparison between strings where one string is one-byte and the previously fell back to this:\nif (lhs_one_byte !\u003d rhs_one_byte) {\n  return lhs-\u003eis_one_byte() ? -1 : 1;\n}\n\nMaking all one-byte strings strictly less than all two-byte was fine for an internal hash table but might not be ideal for an externally visible sorted list.  To do a lexicographic sort in this case I don\u0027t see a better way than walking the strings.\n\nI\u0027ve included a test for both of these cases in this CL.\n\nThanks!",
       "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c046c7f6_1652f9e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "Thanks for working on this! lgtm with comments",
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cabd116_c1dfb022",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "This should be 0 instead of false, since the return type of this func is int.",
+      "range": {
+        "startLine": 150,
+        "startChar": 25,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0a3de2_36ffe411",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "I think you can remove the parens part of the comment, as the reason for not ordering by hash is that the spec requires it.",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 156,
+        "endChar": 79
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0d15cc_60b3c567",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "Hmm, thinking about the non-ascii cases, afaics this order isn\u0027t lexicographic. (Would be locale dependent anyway e.g., how \u0027Ä\u0027 is ordered.)\n\nLuckily, the spec says \"code point order\", maybe we can adopt the term here?",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 18
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119f262e_0e89a707",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "See comment below",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13149c20_ec3fa1e5",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "Style nit: please add { } here as the if statement is multiple lines. ( https://google.github.io/styleguide/cppguide.html#Conditionals )",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc284daf_94b6b155",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:11:41Z",
+      "side": 1,
+      "message": "Imo this would also belong quite well in ast-value-factory.h, as other parts than modules might want to sort AstRawStrings.\n\n(But since it\u0027s already here, you don\u0027t need to move it in this CL unless you want to. Also your solution for not increasing #includes is good, I don\u0027t want to cancel that part.)",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 47
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
