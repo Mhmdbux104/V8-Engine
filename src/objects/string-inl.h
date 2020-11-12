@@ -26,7 +26,7 @@ namespace internal {
 
 #include "torque-generated/src/objects/string-tq-inl.inc"
 
-// Creates a SharedMutexGuard<kShared> for the string access if:
+// Creates a SharedMutexGuardIf<kShared> for the string access if:
 // A) {str} is not a read only string, and
 // B) We are on a background thread.
 class SharedStringAccessGuardIfNeeded {
@@ -35,13 +35,16 @@ class SharedStringAccessGuardIfNeeded {
     // If we can get the isolate from the String, it means it is not a read only
     // string.
     Isolate* isolate;
-    if (GetIsolateFromHeapObject(str, &isolate) &&
-        ThreadId::Current() != isolate->thread_id())
-      mutex_guard.emplace(isolate->string_access());
+    if (GetIsolateFromHeapObject(str, &isolate)) {
+      mutex_guard.emplace(isolate->string_access(),
+                          ThreadId::Current() != isolate->thread_id());
+    }
   }
 
  private:
-  base::Optional<base::SharedMutexGuard<base::kShared>> mutex_guard;
+  // TODO(solanes): Is there any way to remove this class and just call
+  // SharedMutexGuardIf?
+  base::Optional<base::SharedMutexGuardIf<base::kShared>> mutex_guard;
 };
 
 int String::synchronized_length() const {
