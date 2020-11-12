@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b624ab12_ccc4cc02",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-12T11:16:18Z",
+      "side": 1,
+      "message": "Is reading all this info from the smi_handler correct?",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 3
+      },
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
