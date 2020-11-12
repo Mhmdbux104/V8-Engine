@@ -80,6 +80,48 @@
       },
       "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7b11c3_05e72bad",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-12T11:41:16Z",
+      "side": 1,
+      "message": "Because I\u0027m not sure if this information is about the holder or the receiver and I\u0027m not sure which one we want.",
+      "parentUuid": "527c23b0_ccaa4855",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 3
+      },
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb37e93f_2eaabf42",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-12T11:41:16Z",
+      "side": 1,
+      "message": "Isn\u0027t the correct holder (`receiver` for own props, `prototype` for proto props) passed to the JSLoadProperty operator as an input and we lookup from that object? What needs to be extended?",
+      "parentUuid": "da20cf32_938c5f53",
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
