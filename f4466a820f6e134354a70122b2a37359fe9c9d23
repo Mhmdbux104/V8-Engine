@@ -16,6 +16,57 @@
       "message": "LGTM. Btw I think VisitLoadTransform (in the instruction selector) can also be tweaked to use trap handlers, I filed https://crbug.com/v8/11153 to track that change.",
       "revId": "f4466a820f6e134354a70122b2a37359fe9c9d23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae12eb6_0f594a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T11:13:20Z",
+      "side": 1,
+      "message": "BUILD.gn and api lgtm with a couple of suggestions",
+      "revId": "f4466a820f6e134354a70122b2a37359fe9c9d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5681bcc4_a78f7b3e",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T11:13:20Z",
+      "side": 1,
+      "message": "Maybe \n  v8_current_cpu \u003d\u003d \"arm64\" \u0026\u0026 !target_is_simulator \u0026\u0026 is_map\nwould be easier to understand.",
+      "revId": "f4466a820f6e134354a70122b2a37359fe9c9d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3d12ec_f0e7c1ad",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5780,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T11:13:20Z",
+      "side": 1,
+      "message": "I might be helpful to have a comment here about why are these ifdefs so sophisticated.",
+      "revId": "f4466a820f6e134354a70122b2a37359fe9c9d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
