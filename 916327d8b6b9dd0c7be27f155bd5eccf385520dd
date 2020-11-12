@@ -566,6 +566,30 @@
       },
       "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036cd82f_60264399",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T10:27:32Z",
+      "side": 1,
+      "message": "Resolving to submit. Left the TODOs for future cleanups if we figure out a solution.",
+      "parentUuid": "2549a789_9a981de0",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "916327d8b6b9dd0c7be27f155bd5eccf385520dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

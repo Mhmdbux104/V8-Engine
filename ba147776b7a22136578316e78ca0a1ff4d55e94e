@@ -50,6 +50,24 @@
       "message": "remove comment",
       "revId": "ba147776b7a22136578316e78ca0a1ff4d55e94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abd21e2_38650822",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T10:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dd50c4_dffd53c6",
+      "revId": "ba147776b7a22136578316e78ca0a1ff4d55e94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
