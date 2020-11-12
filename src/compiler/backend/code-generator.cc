@@ -61,6 +61,7 @@ CodeGenerator::CodeGenerator(
       labels_(
           codegen_zone->NewArray<Label>(instructions->InstructionBlockCount())),
       current_block_(RpoNumber::Invalid()),
+      fallthrough_to_(RpoNumber::Invalid()),
       start_source_position_(start_source_position),
       current_source_position_(SourcePosition::Unknown()),
       tasm_(isolate, options, CodeObjectRequired::kNo, std::move(buffer)),
@@ -300,9 +301,29 @@ void CodeGenerator::AssembleCode() {
 
     if (FLAG_enable_embedded_constant_pool && !block->needs_frame()) {
       ConstantPoolUnavailableScope constant_pool_unavailable(tasm());
+      auto tail_duplication_range = TryGetTailDuplicationRange(block);
+      if (tail_duplication_range.has_value()) {
+        fallthrough_to_ = instructions()
+                              ->ao_blocks()[tail_duplication_range->first]
+                              ->rpo_number();
+      }
       result_ = AssembleBlock(block);
+      fallthrough_to_ = RpoNumber::Invalid();
+      if (tail_duplication_range.has_value() && result_ == kSuccess) {
+        result_ = AssembleDuplicatedTail(*tail_duplication_range);
+      }
     } else {
+      auto tail_duplication_range = TryGetTailDuplicationRange(block);
+      if (tail_duplication_range.has_value()) {
+        fallthrough_to_ = instructions()
+                              ->ao_blocks()[tail_duplication_range->first]
+                              ->rpo_number();
+      }
       result_ = AssembleBlock(block);
+      fallthrough_to_ = RpoNumber::Invalid();
+      if (tail_duplication_range.has_value() && result_ == kSuccess) {
+        result_ = AssembleDuplicatedTail(*tail_duplication_range);
+      }
     }
     if (result_ != kSuccess) return;
     unwinding_info_writer_.EndInstructionBlock(block);
@@ -411,6 +432,142 @@ void CodeGenerator::AssembleCode() {
   tasm()->FinalizeJumpOptimizationInfo();
 
   result_ = kSuccess;
+}
+
+base::Optional<std::pair<size_t, size_t>>
+CodeGenerator::TryGetTailDuplicationRange(const InstructionBlock* block) {
+  // TODO(seth.brenith): don't do this in turboprop.
+  // TODO(seth.brenith): consider precomputing whether a block should be
+  // duplicated.
+  // TODO(seth.brenith): figure out what instructions should be disallowed from
+  // inclusion in a duplicated tail.
+  //
+  // Tail duplication: if this block has only one successor, then it is
+  // valid to copy instructions from that successor into this block.
+  // Generally, doing so is not a great idea because it increases code size,
+  // but in some cases it can improve branch prediction. The particular case
+  // that we check for here is a loop-and-switch pattern, which can often be
+  // improved by putting the next iteration's dispatch code into the end of
+  // each case in the switch.
+
+  // We are only interested in non-deferred, non-rotated loop back-edges.
+  if (block->IsDeferred() || block->SuccessorCount() != 1 ||
+      block->successors()[0] >= block->rpo_number() ||
+      instructions()->InstructionBlockAt(block->successors()[0])->ao_number() >=
+          block->ao_number()) {
+    return {};
+  }
+
+  if (info()->trace_turbo_scheduled()) {
+    std::cout << "Investigating block " << block->rpo_number().ToInt() << "\n";
+  }
+
+  // How many instructions are we willing to duplicate?
+  constexpr int kMaxInstructions = 10;
+  int duplicated_instructions = 0;
+
+  const InstructionBlock* successor =
+      instructions()->InstructionBlockAt(block->successors()[0]);
+
+  // TODO(seth.brenith): make this a binary search to not waste time.
+  // AO numbers are in order, but can be repeated. We'd like to know the index
+  // in the ao_blocks array corresponding to successor.
+  size_t starting_ao_index = 0;
+  while (instructions()->ao_blocks()[starting_ao_index] != successor) {
+    ++starting_ao_index;
+  }
+  size_t last_ao_index = starting_ao_index;
+
+  // Duplicating multiple blocks is okay, as long as they each have a
+  // fallthrough path to the following one in assembly order. This is important
+  // since a loop-and-switch generally starts with a stack check and a branch to
+  // the default case. So loop through blocks in assembly order until we find a
+  // reason we shouldn't duplicate them.
+  while (true) {
+    if (last_ao_index >= instructions()->ao_blocks().size() ||
+        instructions()->ao_blocks()[last_ao_index] == block) {
+      // We've walked too far if we find the starting block.
+      if (info()->trace_turbo_scheduled()) {
+        std::cout << "Walked to original block\n";
+      }
+      return {};
+    }
+    const InstructionBlock* checking_block =
+        instructions()->ao_blocks()[last_ao_index];
+    duplicated_instructions += checking_block->last_instruction_index() -
+                               checking_block->first_instruction_index() + 1;
+    if (duplicated_instructions > kMaxInstructions) {
+      // Too many instructions to copy.
+      if (info()->trace_turbo_scheduled()) {
+        std::cout << "Too many instructions\n";
+      }
+      return {};
+    }
+    if (checking_block->must_construct_frame() ||
+        checking_block->must_deconstruct_frame()) {
+      // Constructing or deconstructing a frame might be possible but would
+      // require more work. Avoid the unnecessary complexity.
+      if (info()->trace_turbo_scheduled()) {
+        std::cout << "Frame stuff\n";
+      }
+      return {};
+    }
+
+    if (checking_block->SuccessorCount() > 2) {
+      // It looks like a switch!
+      if (info()->trace_turbo_scheduled()) {
+        std::cout << "Duplicating " << duplicated_instructions
+                  << " instructions from block "
+                  << successor->rpo_number().ToInt() << " to block "
+                  << block->rpo_number().ToInt() << "\n";
+      }
+      break;
+    }
+
+    bool has_fallthrough = false;
+    const InstructionBlock* fallthrough_block =
+        instructions()->ao_blocks()[last_ao_index + 1];
+    for (RpoNumber checking_successor_num : checking_block->successors()) {
+      if (checking_successor_num == fallthrough_block->rpo_number()) {
+        has_fallthrough = true;
+        break;
+      }
+    }
+    if (!has_fallthrough) {
+      if (info()->trace_turbo_scheduled()) {
+        std::cout << "Not fallthrough after block "
+                  << checking_block->rpo_number() << "\n";
+      }
+      // We don't want the confusion of binding labels for blocks that aren't
+      // represented in the InstructionSequence.
+      return {};
+    }
+
+    ++last_ao_index;
+  }
+
+  return std::make_pair(starting_ao_index, last_ao_index);
+}
+
+CodeGenerator::CodeGenResult CodeGenerator::AssembleDuplicatedTail(
+    std::pair<size_t, size_t> ao_range) {
+  RpoNumber saved_current_block = current_block_;
+
+  // Duplicate the instructions from the selected blocks.
+  // TODO(seth.brenith): Don't emit duplicate tables for table jump
+  // instructions. One is plenty.
+  CodeGenResult result = kSuccess;
+  for (size_t ao_index = ao_range.first; ao_index <= ao_range.second;
+       ++ao_index) {
+    const InstructionBlock* to_assemble = instructions()->ao_blocks()[ao_index];
+    current_block_ = to_assemble->rpo_number();
+    result = AssembleBlock(to_assemble);
+    if (result != kSuccess) break;
+  }
+
+  current_block_ = saved_current_block;
+
+  return result;
 }
 
 void CodeGenerator::TryInsertBranchPoisoning(const InstructionBlock* block) {
@@ -534,10 +691,13 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
 }
 
 bool CodeGenerator::IsNextInAssemblyOrder(RpoNumber block) const {
-  return instructions()
-      ->InstructionBlockAt(current_block_)
-      ->ao_number()
-      .IsNext(instructions()->InstructionBlockAt(block)->ao_number());
+  return fallthrough_to_.IsValid()
+             ? fallthrough_to_ == block
+             : instructions()
+                   ->InstructionBlockAt(current_block_)
+                   ->ao_number()
+                   .IsNext(
+                       instructions()->InstructionBlockAt(block)->ao_number());
 }
 
 void CodeGenerator::RecordSafepoint(ReferenceMap* references,

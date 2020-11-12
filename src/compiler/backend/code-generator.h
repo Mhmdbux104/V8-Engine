@@ -216,6 +216,16 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   // Assemble instructions for the specified block.
   CodeGenResult AssembleBlock(const InstructionBlock* block);
 
+  // Checks whether it would be both possible and likely beneficial to duplicate
+  // instructions from the given block's successor into the tail of the block.
+  // Returns the beginning and end index of the blocks to duplicate in ao_order.
+  base::Optional<std::pair<size_t, size_t>> TryGetTailDuplicationRange(
+      const InstructionBlock* block);
+
+  // To be called after assembling instructions for the block. Emits duplicated
+  // instructions from the block's successor.
+  CodeGenResult AssembleDuplicatedTail(std::pair<size_t, size_t> ao_range);
+
   // Inserts mask update at the beginning of an instruction block if the
   // predecessor blocks ends with a masking branch.
   void TryInsertBranchPoisoning(const InstructionBlock* block);
@@ -430,6 +440,7 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   Label* const labels_;
   Label return_label_;
   RpoNumber current_block_;
+  RpoNumber fallthrough_to_;
   SourcePosition start_source_position_;
   SourcePosition current_source_position_;
   TurboAssembler tasm_;
