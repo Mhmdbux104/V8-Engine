@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "277885cc_5687756a",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T07:12:33Z",
+      "side": 1,
+      "message": "Done. I just added a TODO, since we won\u0027t need this if we fix the other TODO. This time I will fix it :).",
+      "parentUuid": "33f656a5_e2010197",
+      "range": {
+        "startLine": 47,
+        "startChar": 53,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206bed56_24bc744b",
@@ -107,6 +131,24 @@
       "side": 1,
       "message": "Ohh good point, I\u0027d forgotten that this was based on being marked for optimization, not having optimized code. Yeah let\u0027s add a TODO based on your suggestion, SG thanks.",
       "parentUuid": "559616fc_24f80f0c",
+      "revId": "283aafc66c18a7825b870554f776096d49403c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da81b02c_b02f4897",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T07:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7617299_b70819bd",
       "revId": "283aafc66c18a7825b870554f776096d49403c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
