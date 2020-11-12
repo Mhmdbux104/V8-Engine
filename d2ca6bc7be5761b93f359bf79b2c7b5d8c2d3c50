@@ -80,6 +80,30 @@
       },
       "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875bda31_12e508a1",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T13:29:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "81cee2ed_e2c2da98",
+      "range": {
+        "startLine": 1416,
+        "startChar": 33,
+        "endLine": 1416,
+        "endChar": 51
+      },
+      "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
