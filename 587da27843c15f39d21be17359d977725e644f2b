@@ -16,6 +16,29 @@
       "message": "This was about including flags.h, but we still need it for FLAG_unbox_double_fields.",
       "revId": "587da27843c15f39d21be17359d977725e644f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff3d1a8_a69d10d5",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-12T08:16:34Z",
+      "side": 0,
+      "message": "This function has a lot of code duplication with the below, maybe it\u0027s worth not removing this if statement, and merging them by moving the CheckCodeObjectForDeopt into the else here?",
+      "range": {
+        "startLine": 1117,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 29
+      },
+      "revId": "587da27843c15f39d21be17359d977725e644f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
