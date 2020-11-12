@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf89f701_6ded2009",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T13:22:05Z",
+      "side": 1,
+      "message": "+ a miscalculated store will be caught by debug builds where we still generate OOB checks for UnsafeStoreFixedArrayElement().",
+      "parentUuid": "dd7d9fcb_60b1caa0",
+      "range": {
+        "startLine": 3412,
+        "startChar": 2,
+        "endLine": 3412,
+        "endChar": 30
+      },
+      "revId": "2ad118fbf065548b8b8e67749158280130600298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8363667a_9b31bc1f",
