@@ -88,6 +88,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2021ebcd_ff22dfd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-12T11:18:18Z",
+      "side": 1,
+      "message": "I think checking for error() would be more consistent with the rest of the decoder. Not setting the length to 0 in case of an error sounds fine to me.",
+      "parentUuid": "d3b59283_354bb0df",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc3dbc7_2e53e6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-12T11:18:18Z",
+      "side": 1,
+      "message": "Sorry, I forgot to click the send button.",
+      "revId": "5c2a53aec19f617611353caa3bda5af4a659348d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa6fd87_4a15ec55",
