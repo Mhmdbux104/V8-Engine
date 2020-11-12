@@ -194,6 +194,30 @@
       },
       "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834c8942_f6900b6d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-12T12:43:47Z",
+      "side": 1,
+      "message": "Please remove this GetTemplateObject function and just lookup the feedback in VisitGetTemplateObject.",
+      "parentUuid": "e1225f04_00a20ce0",
+      "range": {
+        "startLine": 4261,
+        "startChar": 2,
+        "endLine": 4261,
+        "endChar": 23
+      },
+      "revId": "d19db29d8167828204188d801eae0cc09e3ff541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
