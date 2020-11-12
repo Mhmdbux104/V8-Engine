@@ -22,6 +22,30 @@
       },
       "revId": "e2512f517e7887919cd33c4848575e4327d9712e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf956df1_69c5ac48",
+        "filename": "test/cctest/compiler/test-code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-12T15:31:19Z",
+      "side": 0,
+      "message": "I removed it since TNodes make it difficult to pass a Undefined to these functions, but added it back with a ReinterpretCast (only added it back once though). Done",
+      "parentUuid": "1a298c10_bbd58991",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "e2512f517e7887919cd33c4848575e4327d9712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
