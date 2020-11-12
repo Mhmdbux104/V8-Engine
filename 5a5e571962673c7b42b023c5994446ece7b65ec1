@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3168e6e6_d1a50ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T04:31:16Z",
+      "side": 1,
+      "message": "Here\u0027s the follow-up to start sorting import assertions lexicographically by key, and to also switch SourceTextModuleDescriptor\u0027s maps to use that updated algorithm.\n\nThere\u0027s something I\u0027m not sure about regarding your comment from the earlier review at https://chromium-review.googlesource.com/c/v8/v8/+/2493060/: \"Also the sorting should probably be using some memory comparing func and not iterating the strings with a loop.\"\n\nThe reason I switched it to all into CompareCharsUnsigned (copying the existing implementation of AstRawString::Compare) was pointed out to me by this comment in CompareCharsUnsigned:\n// memcmp compares byte-by-byte, yielding wrong results for two-byte\n// strings on little-endian systems.\n\nThis seems to be true -- for one example, on my (little-endian) x86-64 system, memcmp sorts the key \u0027xxxx\\u0005\\u0101\u0027 after the key \u0027xxxx\\u0100\\u0101\u0027, whereas CompareCharsUnsigned gets the right result.\n\nAlso, comparison between strings where one string is one-byte and the previously fell back to this:\nif (lhs_one_byte !\u003d rhs_one_byte) {\n  return lhs-\u003eis_one_byte() ? -1 : 1;\n}\n\nMaking all one-byte strings strictly less than all two-byte was fine for an internal hash table but might not be ideal for an externally visible sorted list.  To do a lexicographic sort in this case I don\u0027t see a better way than walking the strings.\n\nI\u0027ve included a test for both of these cases in this CL.\n\nThanks!",
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
