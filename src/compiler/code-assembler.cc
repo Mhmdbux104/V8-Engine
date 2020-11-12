@@ -315,7 +315,7 @@ TNode<Float64T> CodeAssembler::Float64Constant(double value) {
   return UncheckedCast<Float64T>(jsgraph()->Float64Constant(value));
 }
 
-bool CodeAssembler::ToInt32Constant(Node* node, int32_t* out_value) {
+bool CodeAssembler::ToInt32Constant(TNode<IntegralT> node, int32_t* out_value) {
   {
     Int64Matcher m(node);
     if (m.HasResolvedValue() &&
@@ -337,7 +337,7 @@ bool CodeAssembler::ToInt32Constant(Node* node, int32_t* out_value) {
   return false;
 }
 
-bool CodeAssembler::ToInt64Constant(Node* node, int64_t* out_value) {
+bool CodeAssembler::ToInt64Constant(TNode<IntegralT> node, int64_t* out_value) {
   Int64Matcher m(node);
   if (m.HasResolvedValue()) *out_value = m.ResolvedValue();
   return m.HasResolvedValue();
@@ -358,11 +358,19 @@ bool CodeAssembler::ToSmiConstant(Node* node, Smi* out_value) {
   return false;
 }
 
-bool CodeAssembler::ToIntPtrConstant(Node* node, intptr_t* out_value) {
+bool CodeAssembler::ToIntPtrConstant(TNode<Smi> tnode, intptr_t* out_value) {
+  Node* node = tnode;
   if (node->opcode() == IrOpcode::kBitcastWordToTaggedSigned ||
       node->opcode() == IrOpcode::kBitcastWordToTagged) {
     node = node->InputAt(0);
   }
+  IntPtrMatcher m(node);
+  if (m.HasResolvedValue()) *out_value = m.ResolvedValue();
+  return m.HasResolvedValue();
+}
+
+bool CodeAssembler::ToIntPtrConstant(TNode<IntegralT> node,
+                                     intptr_t* out_value) {
   IntPtrMatcher m(node);
   if (m.HasResolvedValue()) *out_value = m.ResolvedValue();
   return m.HasResolvedValue();
