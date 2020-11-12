@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a4274d_1f6c9457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "The nice thing about CompareCharsUnsigned is that it does fastpath the both-1-byte-strings case with a memcmp, so we already get that optimization just by using that function: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/utils/utils.h;l\u003d355?q\u003dCompareCharsUnsigned\u0026ss\u003dchromium",
+      "parentUuid": "6e6adee0_ff14a2e2",
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cabd116_c1dfb022",
@@ -83,6 +101,30 @@
       "writtenOn": "2020-11-12T11:11:41Z",
       "side": 1,
       "message": "This should be 0 instead of false, since the return type of this func is int.",
+      "range": {
+        "startLine": 150,
+        "startChar": 25,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cfd740_63333e77",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cabd116_c1dfb022",
       "range": {
         "startLine": 150,
         "startChar": 25,
@@ -139,6 +181,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0ebd84_1db83801",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "Good point.  Updating the commit title/description as well.",
+      "parentUuid": "4a0d15cc_60b3c567",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 18
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d66158b_53a0fae5",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0a3de2_36ffe411",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 156,
+        "endChar": 79
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119f262e_0e89a707",
@@ -152,6 +242,30 @@
       "writtenOn": "2020-11-12T11:11:41Z",
       "side": 1,
       "message": "See comment below",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb598cda_64b5c337",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119f262e_0e89a707",
       "range": {
         "startLine": 54,
         "startChar": 43,
@@ -185,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a873cf_429ffb6c",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13149c20_ec3fa1e5",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc284daf_94b6b155",
@@ -198,6 +336,30 @@
       "writtenOn": "2020-11-12T11:11:41Z",
       "side": 1,
       "message": "Imo this would also belong quite well in ast-value-factory.h, as other parts than modules might want to sort AstRawStrings.\n\n(But since it\u0027s already here, you don\u0027t need to move it in this CL unless you want to. Also your solution for not increasing #includes is good, I don\u0027t want to cancel that part.)",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 47
+      },
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef758816_4353dbe9",
+        "filename": "src/ast/modules.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-11-12T20:00:59Z",
+      "side": 1,
+      "message": "I think I\u0027ll leave it here for now as long as there aren\u0027t yet other uses for it. If we moved it, modules.h would need to either #include ast-value-factory.h, or define its own redundant AstRawStringComparer like import-assertions.h does, since the full type definition is needed in the header for the Map/ZoneMap members.\n\nAnd I suspect that future parts that needed this would just end up creating their own Comparer struct anyway, to avoid #including ast-value-factory.h in headers.",
+      "parentUuid": "dc284daf_94b6b155",
       "range": {
         "startLine": 160,
         "startChar": 27,
