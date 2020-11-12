@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a842ff_c112d2ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T13:46:33Z",
+      "side": 1,
+      "message": "I mean that:\n * BytecodeArray has a release store of the array into SFI\n * DescriptorArray has a release store of the array into Maps\n * TransitionsArray\u0027s keys are release stored\n\nThen, no extra synchronization was needed. At one point we discussed, for example, release storing each individual descriptor into the descriptor array but this is not needed because of the release store of the descriptor array into the Map.",
+      "parentUuid": "905ae94c_6491afd1",
+      "revId": "cb3d05497bc856fa8819c211ab24de57b8a5273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a4e6e7_fa00cf10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T13:46:33Z",
+      "side": 1,
+      "message": "Ack. I will keep a heads up to see if regressions pop up",
+      "parentUuid": "8da5fae0_4a4261fb",
+      "revId": "cb3d05497bc856fa8819c211ab24de57b8a5273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "99a67b44_d8cf9252",
