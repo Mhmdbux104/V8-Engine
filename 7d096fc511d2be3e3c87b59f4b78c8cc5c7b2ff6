@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad6e075_fe0d664c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-12T19:16:55Z",
+      "side": 1,
+      "message": "Hi Yang,\n\ncould you please take a look at the one-line change in src/inspector?\n\nThe problem is that I added a DCHECK in HandleBase::IsDereferenceAllowed that makes sure that ThreadId::Current() \u003d\u003d isolate-\u003ethread_id(). But one inspector test was failing because the Isolate was created on one thread, but destroyed back on another thread after joining the other thread. The destructor of the session accesses the heaps, which causes the DCHECK to fail. I added Isolate::Scope to the destructor such that isolate-\u003ethread_id() is correct. Alternatively I think the destructor could probably be changed to not access the heap anymore.",
+      "revId": "7d096fc511d2be3e3c87b59f4b78c8cc5c7b2ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
