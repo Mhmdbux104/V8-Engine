@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d7550a_bb8130ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T10:48:29Z",
+      "side": 1,
+      "message": "still lgtm w/ comments",
+      "revId": "2ad118fbf065548b8b8e67749158280130600298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af1b593_70d76d4f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T10:48:29Z",
+      "side": 1,
+      "message": "To double check my understanding: here UnsafeStoreFixedArrayElement is fine, because we\u0027re storing to known indices and we\u0027ve just allocated the array, so we can guarantee it\u0027s big enough?",
+      "range": {
+        "startLine": 3412,
+        "startChar": 2,
+        "endLine": 3412,
+        "endChar": 30
+      },
+      "revId": "2ad118fbf065548b8b8e67749158280130600298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8363667a_9b31bc1f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3470,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T10:48:29Z",
+      "side": 1,
+      "message": "Why is this needed, isn\u0027t the memory initialized to \"undefined\" already?",
+      "range": {
+        "startLine": 3462,
+        "startChar": 0,
+        "endLine": 3470,
+        "endChar": 51
+      },
+      "revId": "2ad118fbf065548b8b8e67749158280130600298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b846a0_fd145669",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3687,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T10:48:29Z",
+      "side": 1,
+      "message": "Mega-nit: \"Raise\" has the association to \"raising a number to a power\", IMO \"Increases\" would be clearer. Later you use \"round up\" in the same meaning, that\u0027d also be fine.",
+      "range": {
+        "startLine": 3687,
+        "startChar": 2,
+        "endLine": 3687,
+        "endChar": 72
+      },
+      "revId": "2ad118fbf065548b8b8e67749158280130600298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
