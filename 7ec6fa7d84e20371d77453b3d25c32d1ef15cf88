@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a85e97_a1f248df",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-12T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122e47ea_8a4d7389",
+      "range": {
+        "startLine": 1907,
+        "startChar": 19,
+        "endLine": 1907,
+        "endChar": 23
+      },
+      "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a4ef37_c8b491be",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-11-11T19:54:05Z",
       "side": 1,
       "message": "Please add an empty line before the namespace closing bracket.",
+      "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a120193_57717ec8",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-12T08:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a4ef37_c8b491be",
       "revId": "7ec6fa7d84e20371d77453b3d25c32d1ef15cf88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
