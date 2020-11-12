@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34994d3_b8215062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T14:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e192ac62_a50de0d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "0fe1639e9ebcbc43f253fb14d18c1740f9a0691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75caebb1_754ffa24",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-11T18:21:53Z",
       "side": 1,
       "message": "Please format.",
+      "revId": "0fe1639e9ebcbc43f253fb14d18c1740f9a0691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69946274_e8ee6280",
+        "filename": "test/mjsunit/es6/super-ic-opt-no-turboprop.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T14:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75caebb1_754ffa24",
       "revId": "0fe1639e9ebcbc43f253fb14d18c1740f9a0691a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
