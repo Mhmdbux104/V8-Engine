@@ -15,6 +15,7 @@ namespace v8 {
 namespace internal {
 
 class JSTypedArray;
+class LocalIsolate;
 
 // Abstract base class for handles that can operate on objects with differing
 // ElementsKinds.
@@ -57,6 +58,8 @@ class ElementsAccessor {
   virtual bool HasEntry(JSObject holder, InternalIndex entry) = 0;
 
   virtual Handle<Object> Get(Handle<JSObject> holder, InternalIndex entry) = 0;
+  virtual Handle<Object> Get(LocalIsolate* local_isolate,
+                             Handle<JSObject> holder, InternalIndex entry) = 0;
 
   virtual bool HasAccessors(JSObject holder) = 0;
   virtual size_t NumberOfElements(JSObject holder) = 0;
@@ -180,11 +183,16 @@ class ElementsAccessor {
   // indices are equivalent to entries. In the NumberDictionary
   // ElementsAccessor, entries are mapped to an index using the KeyAt method on
   // the NumberDictionary.
+
+  // TODO(mvstanton): alternative to public exposure?
+ public:
   virtual InternalIndex GetEntryForIndex(Isolate* isolate, JSObject holder,
                                          FixedArrayBase backing_store,
                                          size_t index) = 0;
 
   virtual PropertyDetails GetDetails(JSObject holder, InternalIndex entry) = 0;
+
+ protected:
   virtual void Reconfigure(Handle<JSObject> object,
                            Handle<FixedArrayBase> backing_store,
                            InternalIndex entry, Handle<Object> value,

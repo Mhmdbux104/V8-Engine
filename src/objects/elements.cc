@@ -8,6 +8,7 @@
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/protectors-inl.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"  // For MaxNumberToStringCacheSize.
@@ -607,6 +608,12 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   Handle<Object> Get(Handle<JSObject> holder, InternalIndex entry) final {
+    return Subclass::GetInternalImpl(holder, entry);
+  }
+
+  Handle<Object> Get(LocalIsolate* local_isolate, Handle<JSObject> holder,
+                     InternalIndex entry) final {
+    // TODO(mvstanton): push local_isolate into GetInternalImpl.
     return Subclass::GetInternalImpl(holder, entry);
   }
 

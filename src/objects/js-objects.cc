@@ -3008,6 +3008,8 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
 
   // From here on we cannot fail and we shouldn't GC anymore.
   DisallowHeapAllocation no_allocation;
+  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
+      isolate->migration_access());
 
   Heap* heap = isolate->heap();
 
@@ -3481,6 +3483,8 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
                                             new_map->is_access_check_needed());
   new_map->set_is_dictionary_map(false);
 
+  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
+      isolate->migration_access());
   NotifyMapChange(old_map, new_map, isolate);
 
   if (number_of_elements == 0) {
