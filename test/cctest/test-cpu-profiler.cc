@@ -37,6 +37,7 @@
 #include "src/base/platform/platform.h"
 #include "src/codegen/source-position-table.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/execution/vm-state-inl.h"
 #include "src/heap/spaces.h"
 #include "src/init/v8.h"
 #include "src/libplatform/default-platform.h"
@@ -3753,13 +3754,17 @@ struct FastApiReceiver {
     FastApiReceiver* receiver_ptr =
         GetInternalField<FastApiReceiver, kV8WrapperObjectIndex>(receiver_obj);
 
+    i::Address callback_address = reinterpret_cast<i::Address>(&FastCallback);
+    i::VMState<EXTERNAL> state(receiver_ptr->isolate_);
+    i::ExternalCallbackScope call_scope(receiver_ptr->isolate_,
+                                        callback_address);
+
     receiver_ptr->result_ |= ApiCheckerResult::kFastCalled;
     // Count how many times the fast callback was called.
     receiver_ptr->fast_value_ += 1;
 
     // Simulate some processing; atan2 should be reasonably slow to compute.
-    // In release, that slows down the function ~100 times.
-    for (int i = 1; i < argument; ++i) {
+    for (int i = 1; i < argument / 10; ++i) {
       int res = atan2(i, i * i);
       receiver_ptr->slow_value_ = v8::Just(res);
     }
@@ -3787,6 +3792,7 @@ struct FastApiReceiver {
   ApiCheckerResultFlags result_ = ApiCheckerResult::kNotCalled;
   int fast_value_ = 0;
   Maybe<int> slow_value_ = v8::Nothing<int>();
+  i::Isolate* isolate_ = nullptr;
 };
 
 }  // namespace
@@ -3829,6 +3835,7 @@ TEST(FastApiCPUProfiler) {
 
   // Setup the fast call.
   FastApiReceiver receiver;
+  receiver.isolate_ = i_isolate;
 
   v8::TryCatch try_catch(isolate);
 
@@ -3893,6 +3900,10 @@ TEST(FastApiCPUProfiler) {
     int foo_ticks = foo_node->GetHitCount();
     int api_func_ticks = api_func_node->GetHitCount();
     // Check that at least 80% of the samples in foo hit the fast callback.
+    // TODO(mslekova): When ExternalCallbackScope is created before the fast
+    // callback is called (i.e. by Turbofan), we should change the following
+    // check with the original one. Now the scope is created around the middle
+    // of the fast callback.
     CHECK_LE(foo_ticks, api_func_ticks * 0.2);
   }
 

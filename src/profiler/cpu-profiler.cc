@@ -56,6 +56,10 @@ class CpuSampler : public sampler::Sampler {
     if (is_counting_samples_ && !sample->timestamp.IsNull()) {
       if (sample->state == JS) ++js_sample_count_;
       if (sample->state == EXTERNAL) ++external_sample_count_;
+      if (sample->state == COMPILER &&
+          isolate->isolate_data()->fast_api_call_target() != kNullAddress) {
+        printf("Setting fast call marker\n");
+      }
     }
     processor_->FinishTickSample();
   }

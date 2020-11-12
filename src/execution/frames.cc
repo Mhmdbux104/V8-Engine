@@ -300,18 +300,20 @@ SafeStackFrameIterator::SafeStackFrameIterator(Isolate* isolate, Address pc,
   // optimized. When TurboFan optimizes the JS caller, the fast callback
   // gets executed instead of the default one, therefore we need to store
   // its address in a NativeFrame.
-  if (fast_c_fp &&
-      isolate->isolate_data()->fast_api_call_target() != kNullAddress) {
-    type = StackFrame::Type::NATIVE;
-    top_frame_type_ = type;
-    state.fp = fp;
-    state.sp = sp;
-    state.pc_address = isolate->isolate_data()->fast_api_call_target_address();
-    advance_frame = false;
-    fast_api_frame_emitted_ = true;
-    CHECK(IsValidStackAddress(sp));
-    CHECK(IsValidStackAddress(fast_c_fp));
-  } else if (fast_c_fp) {
+  // if (fast_c_fp &&
+  //     isolate->isolate_data()->fast_api_call_target() != kNullAddress) {
+  // type = StackFrame::Type::NATIVE;
+  // top_frame_type_ = type;
+  // state.fp = fp;
+  // state.sp = sp;
+  // state.pc_address = isolate->isolate_data()->fast_api_call_target_address();
+  // advance_frame = false;
+  // fast_api_frame_emitted_ = true;
+  // CHECK(IsValidStackAddress(sp));
+  // CHECK(IsValidStackAddress(fast_c_fp));
+  // } else
+  USE(fast_api_frame_emitted_);
+  if (fast_c_fp) {
     // 'Fast C calls' are a special type of C call where we call directly from
     // JS to C without an exit frame inbetween. The CEntryStub is responsible
     // for setting Isolate::c_entry_fp, meaning that it won't be set for fast C
@@ -416,22 +418,20 @@ void SafeStackFrameIterator::AdvanceOneFrame(Isolate* isolate) {
   // Emit the top JS frame that sits below the fast API frame, which got
   // emitted in the constructor. Do this before the validity tests, as the
   // artifical C frame doesn't pass them.
-  Address fast_c_fp = isolate->isolate_data()->fast_c_call_caller_fp();
-  if (fast_c_fp && fast_api_frame_emitted_) {
-    StackFrame::State state;
-    StackFrame::Type type;
-    DCHECK_NE(kNullAddress, isolate->isolate_data()->fast_c_call_caller_pc());
-    type = StackFrame::Type::OPTIMIZED;
-    top_frame_type_ = type;
-    state.fp = fast_c_fp;
-    state.sp = last_sp;
-    state.pc_address = isolate->isolate_data()->fast_c_call_caller_pc_address();
-    frame_ = SingletonFor(type, &state);
-    fast_api_frame_emitted_ = false;
-    CHECK(IsValidStackAddress(last_sp));
-    CHECK(IsValidStackAddress(fast_c_fp));
-    return;
-  }
+  // Address fast_c_fp = isolate->isolate_data()->fast_c_call_caller_fp();
+  // if (fast_c_fp && fast_api_frame_emitted_) {
+  //   StackFrame::State state;
+  //   StackFrame::Type type;
+  //   DCHECK_NE(kNullAddress,
+  //   isolate->isolate_data()->fast_c_call_caller_pc()); type =
+  //   StackFrame::Type::OPTIMIZED; top_frame_type_ = type; state.fp =
+  //   fast_c_fp; state.sp = last_sp; state.pc_address =
+  //   isolate->isolate_data()->fast_c_call_caller_pc_address(); frame_ =
+  //   SingletonFor(type, &state); fast_api_frame_emitted_ = false;
+  //   CHECK(IsValidStackAddress(last_sp));
+  //   CHECK(IsValidStackAddress(fast_c_fp));
+  //   return;
+  // }
 
   // Before advancing to the next stack frame, perform pointer validity tests.
   if (!IsValidFrame(last_frame) || !IsValidCaller(last_frame)) {

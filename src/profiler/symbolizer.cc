@@ -70,6 +70,10 @@ Symbolizer::SymbolizedSample Symbolizer::SymbolizeTickSample(
           {FindEntry(reinterpret_cast<Address>(sample.external_callback_entry)),
            no_line_info});
     } else {
+      if (sample.has_external_callback) {
+        printf("SymbolizeTickSample: has_external_callback, VM state: %d\n",
+               static_cast<int>(sample.state));
+      }
       Address attributed_pc = reinterpret_cast<Address>(sample.pc);
       Address pc_entry_instruction_start = kNullAddress;
       CodeEntry* pc_entry =
@@ -86,11 +90,11 @@ Symbolizer::SymbolizedSample Symbolizer::SymbolizeTickSample(
       // ebp contains the return address of the current function and skips the
       // caller's frame. Check for this case and just skip such samples.
       if (pc_entry) {
-        if (pc_entry->tag() == CodeEventListener::CALLBACK_TAG) {
-          // We'll created a "fake" entry for those, so we don't need the
-          // actual one that we caught by chance for only a couple of ticks.
-          return SymbolizedSample{stack_trace, src_line};
-        }
+        // if (pc_entry->tag() == CodeEventListener::CALLBACK_TAG) {
+        //   // We'll create a "fake" entry for those, so we don't need the
+        //   // actual one that we caught by chance for only a couple of ticks.
+        //   return SymbolizedSample{stack_trace, src_line};
+        // }
         int pc_offset =
             static_cast<int>(attributed_pc - pc_entry_instruction_start);
         // TODO(petermarshall): pc_offset can still be negative in some cases.
