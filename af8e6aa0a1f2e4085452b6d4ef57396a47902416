@@ -16,6 +16,46 @@
       "message": "Santiago, PTAL thanks.",
       "revId": "af8e6aa0a1f2e4085452b6d4ef57396a47902416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3216519_866c27a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T12:09:34Z",
+      "side": 1,
+      "message": "LGTM with comments, thanks!",
+      "revId": "af8e6aa0a1f2e4085452b6d4ef57396a47902416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99311b1a_05bccdc3",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T12:09:34Z",
+      "side": 1,
+      "message": "nit: rename these methods as TryTo... ?",
+      "range": {
+        "startLine": 568,
+        "startChar": 7,
+        "endLine": 568,
+        "endChar": 22
+      },
+      "revId": "af8e6aa0a1f2e4085452b6d4ef57396a47902416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
