@@ -122,6 +122,48 @@
       "parentUuid": "da20cf32_938c5f53",
       "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211123a6_30c911ac",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T15:50:42Z",
+      "side": 1,
+      "message": "In my understanding, LoadFromPrototype is used when we have something like\na.x but the x is somewhere in the prototype chain and not directly on a (i.e. it\u0027s not a own field). Ideally we should go up the prototype chain to find x. Though we did that once and know exactly where x is. So we record the holder and load it from there. So, I believe the input would still be a. so we cannot use what we currently do by loading from a. We should fetch holder from the handler and then use the smi handler to load it off the holder. That is why I think we also need a prototype validity cell to ensure nothing has changed on the chain and we haven\u0027t inserted a x in between etc.,",
+      "parentUuid": "bb37e93f_2eaabf42",
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563abc8d_f37e2386",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T15:50:42Z",
+      "side": 1,
+      "message": "My understanding is that the information is for the holder and the DataHandler has \u003cholder, SmiHandler and prototype_validity cell\u003e. The SmiHandler specifies from where we need to load from the holder. So we need to retrieve holder, SmiHandler and then load the filed from the holder. For DataFields, holder is receiver which is the incoming input. For prototype I don\u0027t think that\u0027s the case. So we need to retrieve this holder from handler and use it when loading the field. I don\u0027t think we can use the incoming input. Like for ex here\u0027s what IC does:\n\nretrives the smi handler:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d824. Here it also does additional processing for access checks etc., but I believe LoadDataFieldPrototype shouldn\u0027t have them set? I will double check that one. I am not very sure.\n\nretrieves the holder: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d928\n\nDoes the same processing as LoadDataField but with holder as the loaded holder:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d95",
+      "parentUuid": "3e7b11c3_05e72bad",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 3
+      },
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
