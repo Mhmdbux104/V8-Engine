@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce27f1fb_78577ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T11:30:43Z",
+      "side": 1,
+      "message": "Thanks Sathya, overall approach looks good. Added a comment and also we need to think about prototype validity cell, will do a more detailed review after that.",
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b624ab12_ccc4cc02",
@@ -20,6 +37,23 @@
         "endLine": 540,
         "endChar": 3
       },
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da20cf32_938c5f53",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T11:30:43Z",
+      "side": 1,
+      "message": "I think we should extend this and the BuildMinimorphicPropertyLoad to also handle when holder is different from receiver. Currently we just load from the receiver I think.",
       "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
