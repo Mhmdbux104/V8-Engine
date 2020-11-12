@@ -34,6 +34,24 @@
       "parentUuid": "1d2d3d2c_25de2608",
       "revId": "1a57ffda7e17c36a441ace1c906fd6594e30dbec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1c82e7_f01adcfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-12T13:28:06Z",
+      "side": 1,
+      "message": "Thanks, Pierre!\n\nWe are working on adding a bot for this mode, but it make take a while.",
+      "parentUuid": "14f32bec_d14e82aa",
+      "revId": "1a57ffda7e17c36a441ace1c906fd6594e30dbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
