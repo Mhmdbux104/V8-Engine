@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6adee0_ff14a2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:24:24Z",
+      "side": 1,
+      "message": "Ok, that makes sense, thanks for looking into it! We could still fast-path the common case which compares a 1-byte-string against another 1-byte-string. For sorting the import assertion keys, such an optimization is overkill anyway. It would only make sense if we have AstRawString sorting on a critical path somewhere.",
+      "parentUuid": "3168e6e6_d1a50ae5",
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382ef92b_fdfbacfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-12T11:24:24Z",
+      "side": 1,
+      "message": "Oops, just saw this comment. They\u0027re hidden on default in the code review tool.",
+      "revId": "5a5e571962673c7b42b023c5994446ece7b65ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cabd116_c1dfb022",
