@@ -56,6 +56,30 @@
       },
       "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cee2ed_e2c2da98",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2020-11-12T02:05:10Z",
+      "side": 1,
+      "message": "Hello Igor, StorePU is \"store pointer size and update\". Basically, it does\n\ndest+\u003dkSystemPointerSize;\n*dest\u003dr0;\n\nThe previous -kSystemPointerSize setup the register pointint to the element prior to the one needing update, then StorePU will do both update and moving forward. It\u0027s like PreIndex mode in ARM. However, PPC doesn\u0027t seem to have the PostIndex mode eqv.",
+      "parentUuid": "d59d84a7_1d34bc2b",
+      "range": {
+        "startLine": 1416,
+        "startChar": 33,
+        "endLine": 1416,
+        "endChar": 51
+      },
+      "revId": "d2ca6bc7be5761b93f359bf79b2c7b5d8c2d3c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
