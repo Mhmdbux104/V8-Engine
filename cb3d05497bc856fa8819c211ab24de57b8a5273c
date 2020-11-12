@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a235006a_7cb5a4c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T11:49:18Z",
+      "side": 1,
+      "message": "Georg PTAL\nDouble checked BytecodeArray, DescriptorArray and TransitionsArray and the three of them were already synchronizing correctly the strings they were using.",
+      "revId": "cb3d05497bc856fa8819c211ab24de57b8a5273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a67b44_d8cf9252",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T11:49:18Z",
+      "side": 1,
+      "message": "It was wrongly assigned subtype of Name (vs the more specific subtype of String). This was working correctly since InternalizedString was there before String due to alphabetical order.",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "cb3d05497bc856fa8819c211ab24de57b8a5273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
