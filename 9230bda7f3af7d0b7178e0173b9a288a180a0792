@@ -56,6 +56,30 @@
       "message": "I think we should extend this and the BuildMinimorphicPropertyLoad to also handle when holder is different from receiver. Currently we just load from the receiver I think.",
       "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527c23b0_ccaa4855",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-12T11:32:17Z",
+      "side": 1,
+      "message": "I think so. Do you think something might not be correct there?",
+      "parentUuid": "b624ab12_ccc4cc02",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 3
+      },
+      "revId": "9230bda7f3af7d0b7178e0173b9a288a180a0792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
