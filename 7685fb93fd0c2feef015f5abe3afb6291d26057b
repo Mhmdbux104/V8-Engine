@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c270deed_860829e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T12:01:07Z",
+      "side": 1,
+      "message": "Ross PTAL\nCompiler folks as CC",
+      "revId": "7685fb93fd0c2feef015f5abe3afb6291d26057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec2e51a_fd55f310",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-12T12:01:07Z",
+      "side": 1,
+      "message": "Since we get the isolate from the string and we are not guaranteed one, this class still remains. We are planning on removing it when we implement the lock-free version for string access.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "7685fb93fd0c2feef015f5abe3afb6291d26057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
