@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e49a4d_6fb49ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-12T12:55:29Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll refactor the tests in a follow-up CL.",
+      "revId": "b0fa920ab31a3350509ef4baed35637bcf6abdb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
