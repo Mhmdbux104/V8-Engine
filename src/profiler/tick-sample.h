@@ -69,6 +69,7 @@ struct V8_EXPORT TickSample {
                              RecordCEntryFrame record_c_entry_frame,
                              void** frames, size_t frames_limit,
                              v8::SampleInfo* sample_info,
+                             StateTag* out_state = nullptr,
                              bool use_simulator_reg_state = true);
 
   void print() const;
