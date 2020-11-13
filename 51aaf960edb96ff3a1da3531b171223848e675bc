@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a5b1e2_28334761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-13T17:06:32Z",
+      "side": 1,
+      "message": "PTAL. BTW, what do you think about introductng a PropertyCell::IsValid() method instead of explicitly comparing against the_hole everywhere?",
+      "revId": "51aaf960edb96ff3a1da3531b171223848e675bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
