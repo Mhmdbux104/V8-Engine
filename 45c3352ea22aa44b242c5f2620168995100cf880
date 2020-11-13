@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734675a1_fd8b4392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T15:37:09Z",
+      "side": 1,
+      "message": "Leszek, this is the cleanup you suggested. PTAL",
+      "revId": "45c3352ea22aa44b242c5f2620168995100cf880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9770146b_72a1f7ad",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T15:37:09Z",
+      "side": 1,
+      "message": "Up to this point both tests were the same.",
+      "revId": "45c3352ea22aa44b242c5f2620168995100cf880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
