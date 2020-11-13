@@ -113,7 +113,7 @@ class TestSerializer {
   // Wraps v8::Isolate::New, but with a test isolate under the hood.
   // Allows flexibility to bootstrap with or without snapshot even when
   // the production Isolate class has one or the other behavior baked in.
-  static v8::Isolate* NewIsolate(const v8::Isolate::CreateParams& params) {
+  static v8::Isolate* NewIsolate(v8::Isolate::CreateParams& params) {
     const bool kEnableSerializer = false;
     const bool kGenerateHeap = params.snapshot_blob == nullptr;
     v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kGenerateHeap);
