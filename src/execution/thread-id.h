@@ -22,9 +22,6 @@ class ThreadId {
   // Checks whether this ThreadId refers to any thread.
   bool IsValid() const { return id_ != kInvalidId; }
 
-  // Converts ThreadId to an integer representation.
-  constexpr int ToInteger() const { return id_; }
-
   // Returns ThreadId for current thread if it exists or invalid id.
   static ThreadId TryGetCurrent();
 
