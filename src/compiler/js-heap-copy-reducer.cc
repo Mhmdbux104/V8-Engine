@@ -152,10 +152,10 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kJSGetTemplateObject: {
       GetTemplateObjectParameters const& p =
           GetTemplateObjectParametersOf(node->op());
-      SharedFunctionInfoRef shared(broker(), p.shared());
+      broker()->ProcessFeedbackForTemplateObject(p.feedback());
+      // Make sure to construct a Ref for the description.
       TemplateObjectDescriptionRef description(broker(), p.description());
-      shared.GetTemplateObject(description, p.feedback(),
-                               SerializationPolicy::kSerializeIfNeeded);
+      USE(description);
       break;
     }
     case IrOpcode::kJSCreateWithContext: {
