@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa592c91_7ed50bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-13T10:28:14Z",
+      "side": 1,
+      "message": "Hi folks, this CL already seems to be doing what we want it to do:\n\n1) it has a robust, non-flaky cctest that reproduces the issue\n2) the test has appropriate checks for the correct fast API call entry in the profile\n3) it contains a fix for the original missing entry and, thanks to Peter, a fix for the parasite nested entry.\n\nI\u0027m still to update the last solution we implemented in the design doc.",
+      "revId": "a97359e1c342c89c82e56428ea0013db7a9f5e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
