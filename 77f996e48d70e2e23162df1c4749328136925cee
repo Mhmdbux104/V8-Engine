@@ -231,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d582ef4_021465fe",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T20:31:14Z",
+      "side": 1,
+      "message": "Heap stores v8::internal::CppHeap (which is the actual object), and we must return v8::CppHeap for use in api.cc.\n\nThe static_cast\u003c\u003e requires the full definition to be available.\n\nThe way around this would be to store the inner pointer in unique_ptr which doesn\u0027t require a cast. I didn\u0027t do this as I saw other getters in the heap.cc and just sticked to the current style.",
+      "parentUuid": "fd71ea6e_0cd3dd82",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
