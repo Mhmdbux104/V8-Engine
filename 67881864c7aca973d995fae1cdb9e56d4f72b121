@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55115e06_27efee63",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4576,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T16:15:18Z",
+      "side": 1,
+      "message": "Single line would seem a little cleaner to me, but as you prefer:\n\nif (value \u003d\u003d icu_object_cache_.end()) return nullptr;",
+      "revId": "67881864c7aca973d995fae1cdb9e56d4f72b121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdc7022_47e5863f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4591,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T16:15:18Z",
+      "side": 1,
+      "message": "Helper function to encapsulate this?",
+      "revId": "67881864c7aca973d995fae1cdb9e56d4f72b121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
