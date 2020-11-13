@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e55a00_bbca4176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T13:50:16Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289e0769_87db4e0f",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T13:50:16Z",
+      "side": 1,
+      "message": "Is a name needed for this ref? Or is invoking the constructor (\u0026 destructor) enough?",
+      "range": {
+        "startLine": 155,
+        "startChar": 34,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f73e95d_9ce1166b",
@@ -37,6 +77,23 @@
         "endLine": 1727,
         "endChar": 24
       },
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f3edc4_04c0d98e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T13:50:16Z",
+      "side": 1,
+      "message": "nit: remove extra line between unpark and reduce",
       "revId": "552897912523882c46802d236b79850eb3edd072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
