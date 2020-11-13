@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "6c72817247caa64fee9ec138f7f60d7ac675aa79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f5991c_a77929da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-11-13T21:47:50Z",
+      "side": 1,
+      "message": "Approach lgtm. What happened to the polymorphic tests?",
+      "revId": "6c72817247caa64fee9ec138f7f60d7ac675aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee7f648_5190e166",
+        "filename": "test/js-perf-test/SuperIC/compare-super-and-normal-property-access.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-11-13T21:47:50Z",
+      "side": 1,
+      "message": "Typos:\n\nay -\u003e by\nthe thing want -\u003e the thing we want",
+      "revId": "6c72817247caa64fee9ec138f7f60d7ac675aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0e5720_4cc3f76a",
+        "filename": "test/js-perf-test/SuperIC/compare-super-and-normal-property-access.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-11-13T21:47:50Z",
+      "side": 1,
+      "message": "To make sure I understand how the megamorphic benchmarks work: the feedback vector is associated with the bytecode and SFI, so the different copies of c.prototype.test_super_a all share the same feedback. That is, we don\u0027t have any smarts about having separate feedback vectors for different instances of functions.",
+      "revId": "6c72817247caa64fee9ec138f7f60d7ac675aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
