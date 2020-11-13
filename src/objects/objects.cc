@@ -6437,6 +6437,7 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
   // Preserve the enumeration index unless the property was deleted or never
   // initialized.
   if (cell->value().IsTheHole(isolate)) {
+    CHECK((false));
     index = GlobalDictionary::NextEnumerationIndex(isolate, dictionary);
     dictionary->set_next_enumeration_index(index + 1);
   } else {
