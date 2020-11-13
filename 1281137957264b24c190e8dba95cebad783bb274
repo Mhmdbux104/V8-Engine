@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff069e3f_9b845c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T17:07:27Z",
+      "side": 1,
+      "message": "Dominik, PTAL @ heap\nJakob, PTAL @ regex and snapshot",
+      "revId": "1281137957264b24c190e8dba95cebad783bb274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
