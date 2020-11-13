@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03dd948_3f6250f5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T19:49:54Z",
+      "side": 1,
+      "message": "I realize that I may not have explained the fully story:\n1) We need to have a getter for v8::CppHeap on v8::internal::Heap to allow v8::Isolate to get the heap.\n2) We cannot have v8::internal::CppHeap on the getter because converting from v8::internal::CppHeap to v8::CppHeap requires the full type definition. We generally try to avoid including heap/* internals from outside of heap, which is why this cast is not possible.\n3) To avoid including the internal file in heap.h, I moved the getter to heap.cc which is free to include all the internals needed to do the cast.",
+      "parentUuid": "0ee02800_455659ad",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
