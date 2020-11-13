@@ -29,8 +29,6 @@ class PropertyCell : public HeapObject {
   inline PropertyDetails property_details() const;
   inline void set_property_details(PropertyDetails details);
 
-  PropertyCellConstantType GetConstantType();
-
   // Computes the new type of a previously uninitialized cell for the given
   // value.
   static PropertyCellType TypeForUninitializedCell(Isolate* isolate,
