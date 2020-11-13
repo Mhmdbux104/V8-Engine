@@ -714,7 +714,9 @@ ReadOnlyRoots HeapObject::GetReadOnlyRoots(IsolateRoot isolate) const {
 #endif
 }
 
-DEF_GETTER(HeapObject, map, Map) { return map_word(isolate).ToMap(); }
+DEF_GETTER(HeapObject, map, Map) {
+  return synchronized_map_word(isolate).ToMap();
+}
 
 void HeapObject::set_map(Map value) {
 #ifdef VERIFY_HEAP
@@ -722,7 +724,7 @@ void HeapObject::set_map(Map value) {
     GetHeapFromWritableObject(*this)->VerifyObjectLayoutChange(*this, value);
   }
 #endif
-  set_map_word(MapWord::FromMap(value));
+  synchronized_set_map_word(MapWord::FromMap(value));
 #ifndef V8_DISABLE_WRITE_BARRIERS
   if (!value.is_null()) {
     // TODO(1600) We are passing kNullAddress as a slot because maps can never
