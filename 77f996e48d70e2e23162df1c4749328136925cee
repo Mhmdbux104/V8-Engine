@@ -303,6 +303,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7658364_1e19b5dd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T21:10:43Z",
+      "side": 1,
+      "message": "Oops, it was an implicit cast, so not even a static_cast keyword :) It still did cast from v8::internal::CppHeap to v8:CppHeap which required the type.",
+      "parentUuid": "f6738ec9_a137a461",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
