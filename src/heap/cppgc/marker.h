@@ -55,6 +55,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
     const CollectionType collection_type = CollectionType::kMajor;
     StackState stack_state = StackState::kMayContainHeapPointers;
     MarkingType marking_type = MarkingType::kIncremental;
+    bool is_forced_gc = false;
   };
 
   virtual ~MarkerBase();

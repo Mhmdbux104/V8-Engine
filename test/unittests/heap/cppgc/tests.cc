@@ -18,7 +18,8 @@ std::shared_ptr<TestPlatform> TestWithPlatform::platform_;
 
 // static
 void TestWithPlatform::SetUpTestSuite() {
-  platform_ = std::make_unique<TestPlatform>();
+  platform_ =
+      std::make_unique<TestPlatform>(std::make_unique<TestTracingController>());
   cppgc::InitializeProcess(platform_->GetPageAllocator());
 }
 
