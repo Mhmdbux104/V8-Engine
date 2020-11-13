@@ -255,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a86afe3_ba54437a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T20:36:32Z",
+      "side": 1,
+      "message": "Switched to storing the inner pointer in unique_ptr which avoids the cast and allows inlining.\n\n(I agree it\u0027s nicer; I just didn\u0027t bother too much because of anyways seeing mixed styles.)",
+      "parentUuid": "0d582ef4_021465fe",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
