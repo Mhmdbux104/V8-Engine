@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d930919_ad336c7f",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-13T15:46:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a839e30_31297c61",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f1ed06_76e0858d",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-13T15:30:32Z",
       "side": 1,
       "message": "When we last talked I couldn\u0027t think of an external heap parameter. Unfortunately, we currently need the custom spaces.\n\nI did not reuse cppgc::Heap::HeapOptions, because they allow overriding whether we support conservative stack scanning. My reasoning here was that we don\u0027t want to support a move where we cannot scan the stack in V8.\n\nLMK if you think we should create a struct here to allow extending in future.",
+      "range": {
+        "startLine": 8382,
+        "startChar": 57,
+        "endLine": 8382,
+        "endChar": 79
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc3b9e9_9f9e9c2c",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8382,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-13T15:46:45Z",
+      "side": 1,
+      "message": "Do we want to mark these new parameters as experimental/unstable for now?\n\nI like the idea about grouping CppHeap params in a struct.\n\nWdyt about having a single field std::unique_ptr\u003ccppgc::CppHeap::CreateParams\u003e which is nullptr by default? Non-null value signals that we need to create the heap.",
+      "parentUuid": "d3f1ed06_76e0858d",
       "range": {
         "startLine": 8382,
         "startChar": 57,
