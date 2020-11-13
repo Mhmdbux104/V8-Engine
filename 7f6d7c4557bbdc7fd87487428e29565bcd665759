@@ -16,6 +16,23 @@
       "message": "PTAL. Note that the actual field is raw_properties_or_hash which is written through other functions as well. But I believe for the global object we always go through set_global_dictionary.",
       "revId": "7f6d7c4557bbdc7fd87487428e29565bcd665759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9851a3_0d3754a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-13T16:05:21Z",
+      "side": 1,
+      "message": "lgtm, assuming the getter is not in the hot path.",
+      "revId": "7f6d7c4557bbdc7fd87487428e29565bcd665759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
