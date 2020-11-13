@@ -50,6 +50,24 @@
       "message": "Please add a comment that we don\u0027t need to do the opposite because TF doesn\u0027t rely on this info.\n\n\nWould it make sense to make TF rely on properties being read-only independent of configurability though? Sure, it\u0027s speculative, I\u0027d be surprised if writable:false properties are reconfigured often...",
       "revId": "5c21f4de9f3c5af2f86b499434dfaaf8e9d6d8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4182a3df_da4391c3",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-13T13:49:26Z",
+      "side": 1,
+      "message": "Will add a comment.\n\nMy guess is that the combination of read-only and configurable is rare in general.",
+      "parentUuid": "90c14f17_95b0d2e7",
+      "revId": "5c21f4de9f3c5af2f86b499434dfaaf8e9d6d8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
