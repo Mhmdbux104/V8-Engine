@@ -474,6 +474,19 @@ class LocationOperand : public InstructionOperand {
                   MachineRepresentation rep, int index)
       : InstructionOperand(operand_kind) {
     DCHECK_IMPLIES(location_kind == REGISTER, index >= 0);
+#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64
+    // DCHECK_IMPLIES(
+    //     location_kind == STACK_SLOT,
+    //     (index + 1 &
+    //      (std::max(1, ElementSizeInBytes(rep) / kSystemPointerSize) - 1)) ==
+    //      0);
+    // int misalignment = index + 1 &
+    //      (std::max(1, ElementSizeInBytes(rep) / kSystemPointerSize) - 1);
+    // if (location_kind == STACK_SLOT && misalignment != 0) {
+    //   printf("misalignment:%i, rep:%i, index:%i\n", misalignment, (int)rep,
+    //   index);
+    // }
+#endif
     DCHECK(IsSupportedRepresentation(rep));
     value_ |= LocationKindField::encode(location_kind);
     value_ |= RepresentationField::encode(rep);
