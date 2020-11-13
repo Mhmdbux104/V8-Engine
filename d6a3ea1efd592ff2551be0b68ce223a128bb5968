@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7fd7ca_d3aaadfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T13:31:05Z",
+      "side": 1,
+      "message": "...a context-independent encoding of...",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f96263_d6f6cdd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T13:31:05Z",
+      "side": 1,
+      "message": "That encoding will be good enough to generate code, but not (necessarily) good enough to eagerly validate the feedback in a new context. (?)",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ac1b6d_41524582",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T13:31:05Z",
+      "side": 1,
+      "message": "Additional work will be required will be required to match up context-specific feedback with serialized feedback.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "06312177_5a8c666b",
@@ -14,6 +65,23 @@
       "writtenOn": "2020-11-12T11:17:04Z",
       "side": 1,
       "message": "Hi Mythri, ptal at the codegen- and runtime-compiler-related things.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cfb350_3ae7e360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T13:31:05Z",
+      "side": 1,
+      "message": "While I think the general structure makes sense, I do wonder if it wouldn\u0027t make sense to move feedback that\u0027s already essentially context-independent to be context independently available similar to the feedback metadata.\n\nI doubt very much that overlearning in one context has a significant negative impact on performance in a new context.\n\nWe used to *always* share feedback (through the code object directly), and we only split the feedback when we landed feedback-vector based tracking because\n  1) context-dependent feedback isn\u0027t directly useful in a new context (you\u0027re going to work around that later), and\n  2) when a map-based feedback location is used across contexts, you get cache contention. Upon ic-miss we used to clear the current monomorphic map if it were from a different context in the hopes that we\u0027d stay monomorphic and the old feedback wasn\u0027t going to be used anymore. We had cases where this failed.\n\nNeither reasons apply to the feedback slots you\u0027re supporting here.\n\nOne question is: how can we get fast access to a second place where we store feedback. Perhaps linking from the feedback vector isn\u0027t too terrible. We could cache it in the frame as well... Since it\u0027s context independent it could also technically be shared through the bytecode/constant-pool directly (in the former case even smaller than full slots?).\n\nI\u0027m fine with punting this for now. I simply wanted to write down my thoughts here. We should discuss how this should be structured longer-term though. I do strongly believe there\u0027s tremendous potential value in sharing feedback across contexts.",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
