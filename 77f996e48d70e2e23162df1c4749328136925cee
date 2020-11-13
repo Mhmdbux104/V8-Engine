@@ -207,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd71ea6e_0cd3dd82",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T20:27:31Z",
+      "side": 1,
+      "message": "Sorry but why do you need the full definition to return a pointer?\nYou\u0027re not accessing it and you don\u0027t need to know the size of the object.",
+      "parentUuid": "d03dd948_3f6250f5",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
