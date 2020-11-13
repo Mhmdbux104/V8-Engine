@@ -110,6 +110,52 @@
       },
       "revId": "77f996e48d70e2e23162df1c4749328136925cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e7a6c0_cb94b6dc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T15:56:35Z",
+      "side": 1,
+      "message": "nit: we usually inline these getters in the *.h file.",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a562f6b_d6dab68e",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T15:56:35Z",
+      "side": 1,
+      "message": "nit: Guard with something like params.enable_cpp_heap in Isolate::Initialize? (or maybe delay until we actually create the CppHeap?)\ncppgc::InitializeProcess only initializes the GCInfo table so it\u0027s not terrible if we initialize it even for embedders that don\u0027t need cppgc, but it\u0027s still redundant.",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 26
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

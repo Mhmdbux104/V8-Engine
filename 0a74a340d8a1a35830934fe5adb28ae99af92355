@@ -16,6 +16,23 @@
       "message": "Looking good.",
       "revId": "0a74a340d8a1a35830934fe5adb28ae99af92355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b1d30d_402ab0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T15:56:35Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "0a74a340d8a1a35830934fe5adb28ae99af92355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
