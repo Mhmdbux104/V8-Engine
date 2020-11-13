@@ -64,7 +64,33 @@ function ID(x) {
   assertArrayEquals([sym1, sym2], Object.getOwnPropertySymbols(C.prototype));
 })();
 
+(function TestClassMethodStringOverwritingAccessorsBoth() {
+  class C {
+    [ID('a')]() { return 'A1'; }
+    b() { return 'B'; }
+    get a() { return 'A2'; }
+    set a(foo) {}
+  }
+  assertEquals('A2', new C().a);
+  assertEquals('B', new C().b());
+  assertArrayEquals([], Object.keys(C.prototype));
+  assertArrayEquals(['constructor', 'a', 'b'],
+                    Object.getOwnPropertyNames(C.prototype));
+})();
 
+(function TestClassMethodStringOverwritingAccessorsSingle() {
+  class C {
+    [ID('a')]() { return 'A1'; }
+    b() { return 'B'; }
+    get a() { return 'A2'; }
+    // set is missing
+  }
+  assertEquals('A2', new C().a);
+  assertEquals('B', new C().b());
+  assertArrayEquals([], Object.keys(C.prototype));
+  assertArrayEquals(['constructor', 'a', 'b'],
+                    Object.getOwnPropertyNames(C.prototype));
+})();
 
 (function TestStaticClassMethodString() {
   class C {
