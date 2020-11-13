@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a75c76bf_64e5ad89",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-13T19:55:09Z",
+      "side": 1,
+      "message": "I\u0027m just trying to say: At some point in the future, we might want to speculate on values being numbers when they are fed to a Wasm function expecting a number type. While we don\u0027t have actual feedback for that, we could just speculate by default and back off if it turns out to be wrong, there is precedent for this in various builtin inlinings.",
+      "parentUuid": "982409c1_4273f044",
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "febadd7f_a40b4646",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 22
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "The inlining logic here is adapted from JSInliner::InlineCall() but while JSInliner is an AdvancedReducer and has methods to edit the graph, here the same logic is implemented using DeferReplacement().\n\nThe input values of the JSWasmCall node that are Parameters are projected as use-nodes for the Start node of the subgraph we are inlining.\nFor the other inputs (FrameState, Effect, Control) JSInliner::InlineCall instead updates the edge for the corresponding Use of the Start node.\n\nReplace() does something more than edge.UpdateTo(); it also kills the old node, calls edge.UpdateTo(replacement) for each use-edge of the replaced node and revisits edge.from().\nApparently this is not necessary for FrameState, Effect and Control, but honestly the rationale behind this escapes me.",
       "parentUuid": "febadd7f_a40b4646",
+      "range": {
+        "startLine": 4023,
+        "startChar": 8,
+        "endLine": 4023,
+        "endChar": 24
+      },
+      "revId": "82c2025dd756c858b732e426df032601c9e578cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65464d0a_f398c5aa",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-13T19:55:09Z",
+      "side": 1,
+      "message": "Hmm, yes, it makes sense to use DeferReplacement for value edges in general.",
+      "parentUuid": "2f7f0166_cc4e43d1",
       "range": {
         "startLine": 4023,
         "startChar": 8,
