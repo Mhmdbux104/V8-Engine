@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "066f6134_250faa41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T20:08:20Z",
+      "side": 1,
+      "message": "I appreciate all the effort in creating a complete CL. When skimming it I noticed that I had problems with keeping track of:\n1) The general tracing-related infrastructure\n2) Scopes, their parameters, and changes to Blink\n\nI think both are tricky problems. For that reason: Can we split the CL into two staged CLs and maybe only add a simple scope (e.g. VisitRoots) on the initial CL that lands the infrastructure? I would even be fine if the initial CL didn\u0027t add a single scope yet.",
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feff0003_5779685c",
