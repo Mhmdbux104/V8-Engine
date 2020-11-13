@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e45037_2f2b1339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T13:48:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ed097efd222d68a37f2b0b6ddca01642fc5b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67868dd_06e59316",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "std::atomic disables copy constructor. I would need to define it manually.",
       "parentUuid": "b67868dd_06e59316",
+      "revId": "ed097efd222d68a37f2b0b6ddca01642fc5b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42005e9_206681e7",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T13:48:10Z",
+      "side": 1,
+      "message": "Ah, indeed.",
+      "parentUuid": "5e84a5e0_12adcf86",
       "revId": "ed097efd222d68a37f2b0b6ddca01642fc5b1f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
