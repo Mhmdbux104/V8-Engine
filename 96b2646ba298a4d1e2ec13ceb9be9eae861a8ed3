@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c706108f_96b4036f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6430,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-13T14:20:08Z",
+      "side": 1,
+      "message": "This is the only use of UpdatedType.",
+      "revId": "96b2646ba298a4d1e2ec13ceb9be9eae861a8ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
