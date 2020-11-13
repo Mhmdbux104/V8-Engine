@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abb0a54_8f6fac98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-13T13:47:19Z",
+      "side": 1,
+      "message": "Michael, PTAL. Not sure what the \"v8_multi_arch_build\" section is about, so I just copied all d8 dependencies.",
+      "revId": "ee3ddfb5b28260e2d0c3bf600f56f3fc3b651aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
