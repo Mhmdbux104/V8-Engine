@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9c8732_97cc08b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "ptal. I left some comments on the CL where there were changes compared to blink.",
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feff0003_5779685c",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "In blink this scope also includes prefinalizers and marking verification. I left it out since 1) we have a separate scope for prefinalizers, 2) marking verification is 0 in release builds (thus not interesting to measure), and 3) To avoid breaking the NoAllocationScope above and complicating the code.",
+      "range": {
+        "startLine": 250,
+        "startChar": 51,
+        "endLine": 250,
+        "endChar": 78
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8052d3_9942ac2a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "In blink this scope has an additional argument for reason. Reason is (currently) not available in cppgc.\nWe can either 1) leave it out or 2) add a SetAdditionalArgumentForNextGC method that will allow unified heap to set the reason before starting the GC.\nI think we can leave it out.",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 63
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842f5d39_a07e77d3",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "This atomic counter is the same approach we currently use in blink.\nI think we should consider replacing it with a heap specific counter and use the heap itself as part of the unique id.\nThis will make it simpler to support multiple heaps.",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd44ff75_c3555366",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "In blink we have a separate scope for flushing v8 references. Now they are part of the bail out scopes since these references are treated via the regular bail out mechanism.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87c93e4_2fa9e519",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "Keeping with the same implementation as in blink, disabled scopes are still counted in the current Event and are still sent to the TracingController. That means we pay virtual method invocations even for disabled scopes.\nI think we should specialize the implementation of Disabled scopes to not do that. In the context of the standalone library, I think that makes a lot of sense since we will actually disable the scopes and just mark them as disabled.\nTo stay in sync with blink,we can keep counting these in the current event and just not call thetracing macros.",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a81be2d_624c0737",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "In blink this DCHECK is part of IncreaseScopeTime, meaning the scope should end before we switch GCState. gc_state_ is updated in NotifySweepCompleted which is called by the Sweeper. That proved problematic for some scopes (e.g. SweepAndCompact which needs to be set up outside of Sweeper).\nThe option were:\n1) break encapsulation and call NotifySweepCompleted explicitly after returning from sweeping.\n2) Check the scope is established when a GC is active and allow it to terminate after GC ended.\nI chose option 2.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974681f2_ce9fb5ad",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T19:51:51Z",
+      "side": 1,
+      "message": "In blink this one is called Scope. I changed it to DisabledScope to be more explicit and not have question regarding what is the default.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "b6ffe7e34aaf8160384a4e6c74a8a8ee1fdf0239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
