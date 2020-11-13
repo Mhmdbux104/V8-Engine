@@ -627,7 +627,10 @@ DEF_GETTER(JSGlobalObject, global_dictionary, GlobalDictionary) {
 
 void JSGlobalObject::set_global_dictionary(GlobalDictionary dictionary) {
   DCHECK(IsJSGlobalObject());
-  set_raw_properties_or_hash(dictionary);
+  TaggedField<GlobalDictionary, kPropertiesOrHashOffset>::Release_Store(
+      *this, dictionary);
+  CONDITIONAL_WRITE_BARRIER(*this, kPropertiesOrHashOffset, dictionary,
+                            UPDATE_WRITE_BARRIER);
 }
 
 DEF_GETTER(JSObject, element_dictionary, NumberDictionary) {
