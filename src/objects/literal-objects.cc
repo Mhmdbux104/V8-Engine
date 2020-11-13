@@ -124,8 +124,10 @@ constexpr int ComputeEnumerationIndex(int value_index) {
                    ClassBoilerplate::kMinimumPrototypePropertiesCount});
 }
 
+constexpr int kAccessorNotDefined = -1;
+
 inline int GetExistingValueIndex(Object value) {
-  return value.IsSmi() ? Smi::ToInt(value) : -1;
+  return value.IsSmi() ? Smi::ToInt(value) : kAccessorNotDefined;
 }
 
 template <typename LocalIsolate, typename Dictionary, typename Key>
@@ -136,12 +138,13 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
                              Smi value) {
   InternalIndex entry = dictionary->FindEntry(isolate, key);
 
+  const bool is_elements_dictionary =
+      std::is_same<Dictionary, NumberDictionary>::value;
+  STATIC_ASSERT(is_elements_dictionary !=
+                (std::is_same<Dictionary, NameDictionary>::value));
+
   if (entry.is_not_found()) {
     // Entry not found, add new one.
-    const bool is_elements_dictionary =
-        std::is_same<Dictionary, NumberDictionary>::value;
-    STATIC_ASSERT(is_elements_dictionary !=
-                  (std::is_same<Dictionary, NameDictionary>::value));
     int enum_order =
         is_elements_dictionary ? 0 : ComputeEnumerationIndex(key_index);
     Handle<Object> value_handle;
@@ -184,6 +187,7 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
         int existing_setter_index =
             GetExistingValueIndex(current_pair.setter());
         // At least one of the accessors must already be defined.
+        STATIC_ASSERT(kAccessorNotDefined < 0);
         DCHECK(existing_getter_index >= 0 || existing_setter_index >= 0);
         if (existing_getter_index < key_index &&
             existing_setter_index < key_index) {
@@ -195,24 +199,46 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
           dictionary->DetailsAtPut(entry, details);
           dictionary->ValueAtPut(entry, value);
 
-        } else {
-          // The data property was defined "between" accessors so the one that
-          // was overwritten has to be cleared.
-          if (existing_getter_index < key_index) {
-            DCHECK_LT(key_index, existing_setter_index);
-            // Getter was defined and it was done before the computed method
-            // and then it was overwritten by the current computed method which
-            // in turn was later overwritten by the setter method. So we clear
-            // the getter.
-            current_pair.set_getter(*isolate->factory()->null_value());
+        } else if (existing_getter_index != kAccessorNotDefined &&
+                   existing_getter_index < key_index) {
+          DCHECK_LT(key_index, existing_setter_index);
+          // Getter was defined and it was done before the computed method
+          // and then it was overwritten by the current computed method which
+          // in turn was later overwritten by the setter method. So we clear
+          // the getter.
+          current_pair.set_getter(*isolate->factory()->null_value());
 
-          } else if (existing_setter_index < key_index) {
-            DCHECK_LT(key_index, existing_getter_index);
-            // Setter was defined and it was done before the computed method
-            // and then it was overwritten by the current computed method which
-            // in turn was later overwritten by the getter method. So we clear
-            // the setter.
-            current_pair.set_setter(*isolate->factory()->null_value());
+        } else if (existing_setter_index != kAccessorNotDefined &&
+                   existing_setter_index < key_index) {
+          DCHECK_LT(key_index, existing_getter_index);
+          // Setter was defined and it was done before the computed method
+          // and then it was overwritten by the current computed method which
+          // in turn was later overwritten by the getter method. So we clear
+          // the setter.
+          current_pair.set_setter(*isolate->factory()->null_value());
+
+        } else {
+          // One of the following cases holds:
+          // The computed method was defined before ...
+          // 1.) the getter and setter, both of which are defined,
+          // 2.) the getter, and the setter isn't defined,
+          // 3.) the setter, and the getter isn't defined.
+          // Therefore, the computed value is overwritten, receiving the
+          // computed property's enum index.
+          DCHECK(key_index < existing_getter_index ||
+                 existing_getter_index == kAccessorNotDefined);
+          DCHECK(key_index < existing_setter_index ||
+                 existing_setter_index == kAccessorNotDefined);
+          DCHECK(existing_getter_index != kAccessorNotDefined ||
+                 existing_setter_index != kAccessorNotDefined);
+          if (!is_elements_dictionary) {
+            // The enum index is unused by elements dictionaries,
+            // which is why we don't need to update the property details if
+            // |is_elements_dictionary| holds.
+            int computed_enum_order = ComputeEnumerationIndex(key_index);
+            PropertyDetails details = dictionary->DetailsAt(entry);
+            details = details.set_index(computed_enum_order);
+            dictionary->DetailsAtPut(entry, details);
           }
         }
       } else {
