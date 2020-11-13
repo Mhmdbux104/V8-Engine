@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "ed097efd222d68a37f2b0b6ddca01642fc5b1f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67868dd_06e59316",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-13T11:47:09Z",
+      "side": 1,
+      "message": "It could probably be implemented as\n  *this \u003d ThreadLocalTop{};\nwith less code churn.",
+      "revId": "ed097efd222d68a37f2b0b6ddca01642fc5b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
