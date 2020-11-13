@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cadef67_be57815b",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8636,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T19:39:20Z",
+      "side": 1,
+      "message": "Ulan: This is technically a breaking change on the API but required because we must move the std::unique_ptr parameter in CreateParams.\n\nThoughts? (We cannot use unique_ptr if we cant to keep this as const CreateParams\u0026)",
+      "range": {
+        "startLine": 8636,
+        "startChar": 43,
+        "endLine": 8636,
+        "endChar": 55
+      },
+      "revId": "763b0e8daf96769f812e672f43ec9dba1f35c697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
