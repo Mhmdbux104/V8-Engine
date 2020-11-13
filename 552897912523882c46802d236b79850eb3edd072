@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e6757bf_7275605b",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-13T17:26:41Z",
+      "side": 1,
+      "message": "Yes, it\u0027s enough, it just needs to make the handle known to the broker (and possibly serialize it)",
+      "parentUuid": "289e0769_87db4e0f",
+      "range": {
+        "startLine": 155,
+        "startChar": 34,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f73e95d_9ce1166b",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 8
@@ -88,6 +112,30 @@
       "writtenOn": "2020-11-13T13:44:27Z",
       "side": 1,
       "message": "JSGenericLowering\n\nYou might as well say why, namely due to ObjectRef\u0027s type checks.",
+      "range": {
+        "startLine": 1727,
+        "startChar": 7,
+        "endLine": 1727,
+        "endChar": 24
+      },
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2902d9ad_d8f5e90e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-13T17:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f73e95d_9ce1166b",
       "range": {
         "startLine": 1727,
         "startChar": 7,
@@ -111,6 +159,24 @@
       "writtenOn": "2020-11-13T13:50:16Z",
       "side": 1,
       "message": "nit: remove extra line between unpark and reduce",
+      "revId": "552897912523882c46802d236b79850eb3edd072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4755074_76c41014",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-13T17:26:41Z",
+      "side": 1,
+      "message": "It is like that in all other Phases, so I kept it.",
+      "parentUuid": "e7f3edc4_04c0d98e",
       "revId": "552897912523882c46802d236b79850eb3edd072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
