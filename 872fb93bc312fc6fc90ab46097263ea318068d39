@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abdbcb8_6ee02b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-11-13T17:00:43Z",
+      "side": 1,
+      "message": "so, if the code call it with 100 different locales, will we cache 100 of these objects?",
+      "revId": "872fb93bc312fc6fc90ab46097263ea318068d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
