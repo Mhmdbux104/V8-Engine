@@ -21,11 +21,16 @@ namespace cppgc {
 class V8_EXPORT DefaultPlatform : public Platform {
  public:
   using IdleTaskSupport = v8::platform::IdleTaskSupport;
+  using InProcessStackDumping = v8::platform::InProcessStackDumping;
   explicit DefaultPlatform(
       int thread_pool_size = 0,
-      IdleTaskSupport idle_task_support = IdleTaskSupport::kDisabled)
-      : v8_platform_(v8::platform::NewDefaultPlatform(thread_pool_size,
-                                                      idle_task_support)) {}
+      IdleTaskSupport idle_task_support = IdleTaskSupport::kDisabled,
+      InProcessStackDumping in_process_stack_dumping =
+          InProcessStackDumping::kDisabled,
+      std::unique_ptr<TracingController> tracing_controller = {})
+      : v8_platform_(v8::platform::NewDefaultPlatform(
+            thread_pool_size, idle_task_support, in_process_stack_dumping,
+            std::move(tracing_controller))) {}
 
   cppgc::PageAllocator* GetPageAllocator() override {
     return v8_platform_->GetPageAllocator();
@@ -46,6 +51,10 @@ class V8_EXPORT DefaultPlatform : public Platform {
       cppgc::TaskPriority priority,
       std::unique_ptr<cppgc::JobTask> job_task) override {
     return v8_platform_->PostJob(priority, std::move(job_task));
+  }
+
+  TracingController* GetTracingController() override {
+    return v8_platform_->GetTracingController();
   }
 
  protected:

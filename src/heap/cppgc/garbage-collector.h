@@ -50,6 +50,7 @@ class GarbageCollector {
     StackState stack_state = StackState::kMayContainHeapPointers;
     MarkingType marking_type = MarkingType::kAtomic;
     SweepingType sweeping_type = SweepingType::kAtomic;
+    bool is_forced_gc = false;
   };
 
   // Executes a garbage collection specified in config.
