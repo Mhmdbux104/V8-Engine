@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bb5bee_1bee4bb7",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8382,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T19:36:25Z",
+      "side": 1,
+      "message": "\u003e Do we want to mark these new parameters as experimental/unstable for now?\n\u003e \n\nDone.\n\n\u003e I like the idea about grouping CppHeap params in a struct.\n\u003e \n\u003e Wdyt about having a single field std::unique_ptr\u003ccppgc::CppHeap::CreateParams\u003e which is nullptr by default? Non-null value signals that we need to create the heap.\n\nDone, without introducing any deps on v8.h. The struct cannot be a nested struct though because we cannot forward declare such things.",
+      "parentUuid": "cbc3b9e9_9f9e9c2c",
+      "range": {
+        "startLine": 8382,
+        "startChar": 57,
+        "endLine": 8382,
+        "endChar": 79
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e7a6c0_cb94b6dc",
@@ -135,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee02800_455659ad",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T19:36:25Z",
+      "side": 1,
+      "message": "Yeah, that does not work here because it would require including an internal header in heap.h.\n\nheap.h is the interface for V8\u0027s other components and we should not introduce transitive includes to internal stuff there (if somehow possible).",
+      "parentUuid": "36e7a6c0_cb94b6dc",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
@@ -148,6 +196,30 @@
       "writtenOn": "2020-11-13T15:56:35Z",
       "side": 1,
       "message": "nit: Guard with something like params.enable_cpp_heap in Isolate::Initialize? (or maybe delay until we actually create the CppHeap?)\ncppgc::InitializeProcess only initializes the GCInfo table so it\u0027s not terrible if we initialize it even for embedders that don\u0027t need cppgc, but it\u0027s still redundant.",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 26
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f3c1a8_4a1c78b2",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-13T19:36:25Z",
+      "side": 1,
+      "message": "1) I wanted to avoid a lazy initializer in Isolate initialization as we should only initialize a process once.\n2) We don\u0027t have a nice way to call cppgc::ShutdownProcess() using Isolate.\n\nI kept it simple for those reasons.",
+      "parentUuid": "9a562f6b_d6dab68e",
       "range": {
         "startLine": 133,
         "startChar": 9,
