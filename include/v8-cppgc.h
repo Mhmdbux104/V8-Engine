@@ -9,7 +9,31 @@
 #include "v8-internal.h"  // NOLINT(build/include_directory)
 #include "v8.h"  // NOLINT(build/include_directory)
 
+namespace cppgc {
+class AllocationHandle;
+}  // namespace cppgc
+
 namespace v8 {
+namespace internal {
+class CppHeap;
+}  // namespace internal
+
+/**
+ * A heap for allocating managed C++ objects.
+ */
+class V8_EXPORT CppHeap {
+ public:
+  /**
+   * \returns the opaque handle for allocating objects using
+   * `MakeGarbageCollected()`.
+   */
+  cppgc::AllocationHandle& GetAllocationHandle();
+
+ private:
+  CppHeap() = default;
+
+  friend class internal::CppHeap;
+};
 
 class JSVisitor : public cppgc::Visitor {
  public:

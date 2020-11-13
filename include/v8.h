@@ -27,9 +27,14 @@
 #include <vector>
 
 #include "cppgc/common.h"
+#include "cppgc/custom-space.h"
 #include "v8-internal.h"  // NOLINT(build/include_directory)
 #include "v8-version.h"   // NOLINT(build/include_directory)
 #include "v8config.h"     // NOLINT(build/include_directory)
+
+namespace cppgc {
+class CustomSpaceBase;
+}  // namespace cppgc
 
 // We reserve the V8_* prefix for macros defined in V8 public API and
 // assume there are no name conflicts with the embedder's code.
@@ -48,6 +53,7 @@ class Boolean;
 class BooleanObject;
 class CFunction;
 class Context;
+class CppHeap;
 class Data;
 class Date;
 class External;
@@ -8361,8 +8367,20 @@ class V8_EXPORT Isolate {
      */
     int embedder_wrapper_type_index;
     int embedder_wrapper_object_index;
-  };
 
+    /**
+     * Flag indicates whether V8 creates a managed C++ heap as extension to its
+     * JavaScript heap.
+     *
+     * See v8::Isolate::GetCppHeap() for working with the heap.
+     */
+    bool enable_cpp_heap = false;
+
+    /**
+     * Custom spaces for the C++ heap. See cppgc::CustomSpace for details.
+     */
+    std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> cpp_heap_custom_spaces;
+  };
 
   /**
    * Stack-allocated class which sets the isolate for all operations
@@ -8967,6 +8985,11 @@ class V8_EXPORT Isolate {
    * Gets the currently active heap tracer for the isolate.
    */
   EmbedderHeapTracer* GetEmbedderHeapTracer();
+
+  /**
+   *
+   */
+  CppHeap* GetCppHeap() const;
 
   /**
    * Use for |AtomicsWaitCallback| to indicate the type of event it receives.
