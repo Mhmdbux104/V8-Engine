@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a96a4ff_f56d9124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T17:29:29Z",
+      "side": 1,
+      "message": "LGTM with the comment threads resolved",
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb08daa_e1f99c61",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "source/from/to are mutable, but I guess we could just mutate the arguments directly. I can clean that up.",
       "parentUuid": "cfb08daa_e1f99c61",
+      "range": {
+        "startLine": 646,
+        "startChar": 1,
+        "endLine": 648,
+        "endChar": 13
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec80d9c_2920ef0e",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T17:29:29Z",
+      "side": 1,
+      "message": "The ints are fine because they are ints, and the String is passed by copy. We can probably even change it to const String\u0026 source to make sure we are not modifying it.",
+      "parentUuid": "92532bc4_b5e277e1",
       "range": {
         "startLine": 646,
         "startChar": 1,
@@ -112,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae553ff7_f6262ff7",
+        "filename": "src/objects/string.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T17:29:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dee610d0_f7df9e1a",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c62db0f0_9ae6c2a7",
@@ -149,6 +214,30 @@
       "side": 1,
       "message": "Indeed they are! The inspector_ deleter accesses strings, which means it needs to check the isolate\u0027s thread, which means the isolate has to be entered. I should document this in the commit message...",
       "parentUuid": "c62db0f0_9ae6c2a7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9635cee1_5daf44b6",
+        "filename": "test/inspector/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T17:29:29Z",
+      "side": 1,
+      "message": "Ack. Adding it to the commit message sgtm.",
+      "parentUuid": "514921a3_175cb911",
       "range": {
         "startLine": 41,
         "startChar": 0,
