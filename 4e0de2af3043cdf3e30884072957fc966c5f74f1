@@ -16,6 +16,80 @@
       "message": "I fixed the length as well as error messages for block types, PTAL.",
       "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6a63d2_57596b6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-13T17:21:26Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c6f74f_cfcc0a7e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-13T17:21:26Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 14
+      },
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba449af1_19129b40",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-13T17:21:26Z",
+      "side": 1,
+      "message": "Where does this constant -64 come from? I looks very magical here. Would it be possible to explain it in a comment?",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc072a0_2c8d0edf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-13T17:21:26Z",
+      "side": 1,
+      "message": "Would it not be more readable if you write\nif (error()) return false;\n?\nIf validate \u003d\u003d false, isn\u0027t it impossible that type \u003d\u003d kWasmBottom? In that case validation failed, and this code should not get executed anymore without the validate flag.",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
