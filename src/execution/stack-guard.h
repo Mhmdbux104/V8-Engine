@@ -15,6 +15,7 @@ namespace internal {
 class ExecutionAccess;
 class InterruptsScope;
 class Isolate;
+class RootVisitor;
 class Object;
 
 // StackGuard contains the handling of the limits that are used to limit the
@@ -87,6 +88,10 @@ class V8_EXPORT_PRIVATE StackGuard final {
   Object HandleInterrupts();
 
   static constexpr int kSizeInBytes = 7 * kSystemPointerSize;
+
+  static char* Iterate(RootVisitor* v, char* thread_storage) {
+    return thread_storage + ArchiveSpacePerThread();
+  }
 
  private:
   bool CheckInterrupt(InterruptFlag flag);
