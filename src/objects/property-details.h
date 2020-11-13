@@ -208,25 +208,16 @@ static const int kInvalidEnumCacheSentinel =
     (1 << kDescriptorIndexBitCount) - 1;
 
 enum class PropertyCellType {
-  // Meaningful when a property cell does not contain the hole.
   kUndefined,     // The PREMONOMORPHIC of property cells.
   kConstant,      // Cell has been assigned only once.
   kConstantType,  // Cell has been assigned only one type.
   kMutable,       // Cell will no longer be tracked as constant.
 
-  // Meaningful when a property cell contains the hole.
-  kUninitialized = kUndefined,  // Cell has never been initialized.
-  kInvalidated = kConstant,     // Cell has been deleted, invalidated or never
-                                // existed.
-
-  // For dictionaries not holding cells.
+  // Arbitrary choice for dictionaries not holding cells.
   kNoCell = kMutable,
 };
 
-enum class PropertyCellConstantType {
-  kSmi,
-  kStableMap,
-};
+std::ostream& operator<<(std::ostream& os, PropertyCellType type);
 
 // PropertyDetails captures type and attributes for a property.
 // They are used both in property dictionaries and instance descriptors.
