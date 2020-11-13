@@ -16,6 +16,40 @@
       "message": "ping",
       "revId": "5c21f4de9f3c5af2f86b499434dfaaf8e9d6d8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960085ec_a357615f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T12:46:15Z",
+      "side": 1,
+      "message": "CL lgtm, thanks. I do wonder whether it doesn\u0027t make more sense to rely on read-only rather than to reduce the restrictions.",
+      "revId": "5c21f4de9f3c5af2f86b499434dfaaf8e9d6d8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c14f17_95b0d2e7",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-13T12:46:15Z",
+      "side": 1,
+      "message": "Please add a comment that we don\u0027t need to do the opposite because TF doesn\u0027t rely on this info.\n\n\nWould it make sense to make TF rely on properties being read-only independent of configurability though? Sure, it\u0027s speculative, I\u0027d be surprised if writable:false properties are reconfigured often...",
+      "revId": "5c21f4de9f3c5af2f86b499434dfaaf8e9d6d8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
