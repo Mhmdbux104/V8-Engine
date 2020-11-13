@@ -94,6 +94,10 @@ SharedFunctionInfo SourceTextModule::GetSharedFunctionInfo() const {
   }
   UNREACHABLE();
 }
+Script SourceTextModule::GetScript() const {
+  DisallowGarbageCollection no_gc;
+  return Script::cast(GetSharedFunctionInfo().script());
+}
 
 Script SourceTextModule::GetScript() const {
   DisallowGarbageCollection no_gc;

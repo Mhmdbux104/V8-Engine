@@ -86,11 +86,11 @@ UnoptimizedCompileFlags UnoptimizedCompileFlags::ForScriptCompile(
 // static
 UnoptimizedCompileFlags UnoptimizedCompileFlags::ForToplevelCompile(
     Isolate* isolate, bool is_user_javascript, LanguageMode language_mode,
-    REPLMode repl_mode) {
+    REPLMode repl_mode, bool is_module) {
   UnoptimizedCompileFlags flags(isolate, isolate->GetNextScriptId());
   flags.SetFlagsForToplevelCompile(isolate->is_collecting_type_profile(),
-                                   is_user_javascript, language_mode,
-                                   repl_mode);
+                                   is_user_javascript, language_mode, repl_mode,
+                                   is_module);
 
   LOG(isolate,
       ScriptEvent(Logger::ScriptEventType::kReserveId, flags.script_id()));
@@ -132,13 +132,14 @@ void UnoptimizedCompileFlags::SetFlagsFromFunction(T function) {
 
 void UnoptimizedCompileFlags::SetFlagsForToplevelCompile(
     bool is_collecting_type_profile, bool is_user_javascript,
-    LanguageMode language_mode, REPLMode repl_mode) {
+    LanguageMode language_mode, REPLMode repl_mode, bool is_module) {
   set_allow_lazy_parsing(true);
   set_is_toplevel(true);
   set_collect_type_profile(is_user_javascript && is_collecting_type_profile);
   set_outer_language_mode(
       stricter_language_mode(outer_language_mode(), language_mode));
   set_is_repl_mode((repl_mode == REPLMode::kYes));
+  set_is_module(is_module);
 
   set_block_coverage_enabled(block_coverage_enabled() && is_user_javascript);
 }
