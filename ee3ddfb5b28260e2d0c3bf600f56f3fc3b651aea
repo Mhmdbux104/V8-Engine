@@ -16,6 +16,29 @@
       "message": "Michael, PTAL. Not sure what the \"v8_multi_arch_build\" section is about, so I just copied all d8 dependencies.",
       "revId": "ee3ddfb5b28260e2d0c3bf600f56f3fc3b651aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fa4b95_7c17e114",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4802,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-13T14:11:19Z",
+      "side": 1,
+      "message": "Please drop this. The v8_multi_arch_build is only used for differential-fuzzing. You could even only add the v8_simple_inspector_fuzzer in an else clause to this.\n\nI wouldn\u0027t start with differential fuzzing on this before making some local experiments. + the harness is not set up for this.",
+      "range": {
+        "startLine": 4798,
+        "startChar": 6,
+        "endLine": 4802,
+        "endChar": 95
+      },
+      "revId": "ee3ddfb5b28260e2d0c3bf600f56f3fc3b651aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
