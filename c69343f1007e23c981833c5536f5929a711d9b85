@@ -16,6 +16,75 @@
       "message": "Santiago, PTAL.",
       "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb08daa_e1f99c61",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T16:55:34Z",
+      "side": 1,
+      "message": "nit: can we make these the actual argument names of the function? These are also the names in string.h. Not sure why we are using `src`, `f`, and `t`.",
+      "range": {
+        "startLine": 646,
+        "startChar": 1,
+        "endLine": 648,
+        "endChar": 13
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81282aa5_a2b47aa7",
+        "filename": "src/objects/string.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T16:55:34Z",
+      "side": 1,
+      "message": "Why are we still keeping this version? Aren\u0027t we using SharedStringAccessGuardIfNeeded::NotNeeded() on these cases?",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62db0f0_9ae6c2a7",
+        "filename": "test/inspector/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-13T16:55:34Z",
+      "side": 1,
+      "message": "Are these file\u0027s changes related to the string changes?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "c69343f1007e23c981833c5536f5929a711d9b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
