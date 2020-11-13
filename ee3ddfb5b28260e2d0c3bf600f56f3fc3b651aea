@@ -39,6 +39,30 @@
       },
       "revId": "ee3ddfb5b28260e2d0c3bf600f56f3fc3b651aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eb83f4_2bc95ccf",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4802,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-13T15:07:59Z",
+      "side": 1,
+      "message": "Ah, now I understand this better. Removed it from the v8_multi_arch_build section, but kept the dependency unconditionally, which seems a bit cleaner to me.",
+      "parentUuid": "15fa4b95_7c17e114",
+      "range": {
+        "startLine": 4798,
+        "startChar": 6,
+        "endLine": 4802,
+        "endChar": 95
+      },
+      "revId": "ee3ddfb5b28260e2d0c3bf600f56f3fc3b651aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
