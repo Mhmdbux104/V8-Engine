@@ -279,6 +279,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6738ec9_a137a461",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5334,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-13T21:03:13Z",
+      "side": 1,
+      "message": "Honestly, I still don\u0027t understand what the problem was. I understand the issue with the cast, but the cast wasn\u0027t in the getter so I\u0027m still missing why this prevented having the getter in the *.h file.\n\nRegardless, thanks for changing it.",
+      "parentUuid": "7a86afe3_ba54437a",
+      "range": {
+        "startLine": 5334,
+        "startChar": 19,
+        "endLine": 5334,
+        "endChar": 27
+      },
+      "revId": "77f996e48d70e2e23162df1c4749328136925cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a562f6b_d6dab68e",
