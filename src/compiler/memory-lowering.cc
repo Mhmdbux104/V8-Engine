@@ -6,6 +6,7 @@
 
 #include "src/codegen/interface-descriptors.h"
 #include "src/common/external-pointer.h"
+#include "src/compiler/access-builder.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
@@ -292,7 +293,15 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 Reduction MemoryLowering::ReduceLoadFromObject(Node* node) {
   DCHECK_EQ(IrOpcode::kLoadFromObject, node->opcode());
   ObjectAccess const& access = ObjectAccessOf(node->op());
-  NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));
+
+  MachineType m_type = access.machine_type;
+  if (m_type.in_header()) {
+    DCHECK(IsAnyTagged(m_type.representation()));
+    CHECK_EQ(m_type.semantic(), MachineSemantic::kAny);
+    return UnpackMapWord(node);
+  }
+
+  NodeProperties::ChangeOp(node, machine()->Load(m_type));
   return Changed(node);
 }
 
@@ -302,6 +311,7 @@ Reduction MemoryLowering::ReduceLoadElement(Node* node) {
   Node* index = node->InputAt(1);
   node->ReplaceInput(1, ComputeIndex(access, index));
   MachineType type = access.machine_type;
+  DCHECK(!type.in_header());
   if (NeedsPoisoning(access.load_sensitivity)) {
     NodeProperties::ChangeOp(node, machine()->PoisonedLoad(type));
   } else {
@@ -348,6 +358,21 @@ Node* MemoryLowering::DecodeExternalPointer(
 #endif  // V8_HEAP_SANDBOX
 }
 
+Reduction MemoryLowering::UnpackMapWord(Node* node) {
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  NodeProperties::ChangeOp(node, machine()->Load(MachineType::TaggedPointer()));
+
+#ifdef V8_MAP_PACKING
+  node = __ AddNode(graph()->CloneNode(node));
+  return Replace(__ UnpackMapWord(node));
+#else
+  return Changed(node);
+#endif
+}
+
 Reduction MemoryLowering::ReduceLoadField(Node* node) {
   DCHECK_EQ(IrOpcode::kLoadField, node->opcode());
   FieldAccess const& access = FieldAccessOf(node->op());
@@ -364,8 +389,10 @@ Reduction MemoryLowering::ReduceLoadField(Node* node) {
   } else {
     NodeProperties::ChangeOp(node, machine()->Load(type));
   }
-  if (V8_HEAP_SANDBOX_BOOL &&
-      access.type.Is(Type::SandboxedExternalPointer())) {
+  if (type.in_header()) {
+    return UnpackMapWord(node);
+  } else if (V8_HEAP_SANDBOX_BOOL &&
+             access.type.Is(Type::SandboxedExternalPointer())) {
 #ifdef V8_HEAP_SANDBOX
     ExternalPointerTag tag = access.external_pointer_tag;
 #else
@@ -385,11 +412,18 @@ Reduction MemoryLowering::ReduceStoreToObject(Node* node,
   ObjectAccess const& access = ObjectAccessOf(node->op());
   Node* object = node->InputAt(0);
   Node* value = node->InputAt(2);
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  MachineType m_type = access.machine_type;
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
       node, object, value, state, access.write_barrier_kind);
-  NodeProperties::ChangeOp(
-      node, machine()->Store(StoreRepresentation(
-                access.machine_type.representation(), write_barrier_kind)));
+  DCHECK(!m_type.in_header());
+  NodeProperties::ChangeOp(node, machine()->Store(StoreRepresentation(
+                                     m_type.representation(),
+                                     write_barrier_kind, m_type.in_header())));
   return Changed(node);
 }
 
@@ -403,9 +437,9 @@ Reduction MemoryLowering::ReduceStoreElement(Node* node,
   node->ReplaceInput(1, ComputeIndex(access, index));
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
       node, object, value, state, access.write_barrier_kind);
-  NodeProperties::ChangeOp(
-      node, machine()->Store(StoreRepresentation(
-                access.machine_type.representation(), write_barrier_kind)));
+  NodeProperties::ChangeOp(node, machine()->Store(StoreRepresentation(
+                                     access.machine_type.representation(),
+                                     write_barrier_kind, false)));
   return Changed(node);
 }
 
@@ -417,15 +451,35 @@ Reduction MemoryLowering::ReduceStoreField(Node* node,
   DCHECK_IMPLIES(V8_HEAP_SANDBOX_BOOL,
                  !access.type.Is(Type::ExternalPointer()) &&
                      !access.type.Is(Type::SandboxedExternalPointer()));
+  MachineType m_type = access.machine_type;
   Node* object = node->InputAt(0);
   Node* value = node->InputAt(1);
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  DCHECK_IMPLIES(m_type.in_header(),
+                 access.offset == HeapObject::kMapOffset &&
+                     access.base_is_tagged != kUntaggedBase);
+  DCHECK_IMPLIES(m_type.in_header(),
+                 (access.write_barrier_kind == kMapWriteBarrier ||
+                  access.write_barrier_kind == kNoWriteBarrier ||
+                  access.write_barrier_kind == kAssertNoWriteBarrier));
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
       node, object, value, state, access.write_barrier_kind);
   Node* offset = __ IntPtrConstant(access.offset - access.tag());
   node->InsertInput(graph_zone(), 1, offset);
-  NodeProperties::ChangeOp(
-      node, machine()->Store(StoreRepresentation(
-                access.machine_type.representation(), write_barrier_kind)));
+#ifdef V8_MAP_PACKING
+  if (m_type.in_header()) {
+    m_type = MachineType::TaggedPointer();
+    Node* mapword = __ PackMapWord(TNode<Map>::UncheckedCast(value));
+    node->ReplaceInput(2, mapword);
+  }
+#endif
+  NodeProperties::ChangeOp(node, machine()->Store(StoreRepresentation(
+                                     m_type.representation(),
+                                     write_barrier_kind, m_type.in_header())));
   return Changed(node);
 }
 
@@ -440,7 +494,7 @@ Reduction MemoryLowering::ReduceStore(Node* node,
   if (write_barrier_kind != representation.write_barrier_kind()) {
     NodeProperties::ChangeOp(
         node, machine()->Store(StoreRepresentation(
-                  representation.representation(), write_barrier_kind)));
+                  representation.representation(), write_barrier_kind, false)));
     return Changed(node);
   }
   return NoChange();
