@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42c797e5_faf66262",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-16T15:02:31Z",
+      "side": 0,
+      "message": "This change is not necessary as it is related to CppGC, not V8 GC.",
+      "range": {
+        "startLine": 216,
+        "startChar": 56,
+        "endLine": 216,
+        "endChar": 76
+      },
+      "revId": "e4dedcf315c0719d158461c2f3b857191f436fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf28035_4c8d8c98",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-16T15:02:31Z",
+      "side": 0,
+      "message": "ditto",
+      "range": {
+        "startLine": 159,
+        "startChar": 39,
+        "endLine": 159,
+        "endChar": 59
+      },
+      "revId": "e4dedcf315c0719d158461c2f3b857191f436fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626582db_0ffed239",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-16T15:02:31Z",
+      "side": 0,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 32
+      },
+      "revId": "e4dedcf315c0719d158461c2f3b857191f436fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f48a3ad_cd5939fa",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-16T15:02:31Z",
+      "side": 0,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 65,
+        "startChar": 46,
+        "endLine": 65,
+        "endChar": 66
+      },
+      "revId": "e4dedcf315c0719d158461c2f3b857191f436fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4f577ed_62c06db8",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 1

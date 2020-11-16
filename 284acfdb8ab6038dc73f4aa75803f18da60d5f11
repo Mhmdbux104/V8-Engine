@@ -50,6 +50,23 @@
       "message": "wasm LGTM with a little request.",
       "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b075ced_47ab01aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-16T15:02:31Z",
+      "side": 1,
+      "message": "heap lgtm once unrelated changes are reverted (see comments)",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
