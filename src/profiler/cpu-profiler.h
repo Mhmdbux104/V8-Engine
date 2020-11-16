@@ -326,6 +326,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
 
   Symbolizer* symbolizer() const { return symbolizer_.get(); }
   ProfilerEventsProcessor* processor() const { return processor_.get(); }
+  ProfilerCodeObserver* code_observer() { return &code_observer_; }
   Isolate* isolate() const { return isolate_; }
 
   ProfilerListener* profiler_listener_for_test() const {

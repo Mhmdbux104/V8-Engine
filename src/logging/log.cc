@@ -2305,6 +2305,13 @@ void ExistingCodeLogger::LogExistingFunction(
 #endif
       CALL_CODE_EVENT_HANDLER(
           CallbackEvent(handle(shared->DebugName(), isolate_), entry_point))
+
+      // Fast API function.
+      Address c_function = v8::ToCData<Address>(fun_data.GetCFunction());
+      if (c_function != kNullAddress) {
+        CALL_CODE_EVENT_HANDLER(
+            CallbackEvent(handle(shared->DebugName(), isolate_), c_function))
+      }
     }
   }
 }
