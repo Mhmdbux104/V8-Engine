@@ -1082,7 +1082,7 @@ TEST(ProfilerEnabledDuringBackgroundCompile) {
 
   v8::ScriptCompiler::StreamedSource streamed_source(
       std::make_unique<DummySourceStream>(source),
-      v8::ScriptCompiler::StreamedSource::UTF8);
+      v8::ScriptCompiler::StreamedSource::UTF8, false);
   std::unique_ptr<v8::ScriptCompiler::ScriptStreamingTask> task(
       v8::ScriptCompiler::StartStreaming(isolate, &streamed_source));
 
