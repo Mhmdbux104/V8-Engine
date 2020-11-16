@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9ad2ee_2f7c8e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:19:55Z",
+      "side": 1,
+      "message": "LGTM with comments (one repeated comment, really).",
+      "revId": "efac5cf7bad824ec0dbd81e0cc7cec8803bac598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f780e686_2c39187a",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:19:55Z",
+      "side": 1,
+      "message": "Please keep this handlified. In this test it\u0027s fine (while brittle)...",
+      "range": {
+        "startLine": 94,
+        "startChar": 29,
+        "endLine": 94,
+        "endChar": 47
+      },
+      "revId": "efac5cf7bad824ec0dbd81e0cc7cec8803bac598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e6aeb4_04bbd549",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:19:55Z",
+      "side": 1,
+      "message": "...whereas in this test it\u0027s actually a bug: the call triggers compilation which includes heap allocation (for the new wrapper) which might invalidate the raw pointer here. Handles to the rescue!\n\nYou can make the handle creation code slightly less verbose though by making use of constructor syntax:\n\n  Handle\u003cWasmExportedFunctionData\u003e main_function_data(\n      main_export-\u003eshared().wasm_exported_function_data(), isolate);",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 47
+      },
+      "revId": "efac5cf7bad824ec0dbd81e0cc7cec8803bac598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cb7f6c_f4f3b687",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:19:55Z",
+      "side": 1,
+      "message": "Same here. This pointer must survive a call that allocates.",
+      "range": {
+        "startLine": 227,
+        "startChar": 29,
+        "endLine": 227,
+        "endChar": 46
+      },
+      "revId": "efac5cf7bad824ec0dbd81e0cc7cec8803bac598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212ee2e1_0daa61a1",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:19:55Z",
+      "side": 1,
+      "message": "Just delete the highlighted character range. Same in lines 321, 323.",
+      "range": {
+        "startLine": 315,
+        "startChar": 33,
+        "endLine": 315,
+        "endChar": 42
+      },
+      "revId": "efac5cf7bad824ec0dbd81e0cc7cec8803bac598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
