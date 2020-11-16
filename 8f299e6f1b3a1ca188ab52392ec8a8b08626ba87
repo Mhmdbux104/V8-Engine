@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a634ef45_14b33ea7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-11-16T09:55:48Z",
+      "side": 1,
+      "message": "Is there a more convenient way to get the target system pointer size (non ptr-compressed)? I\u0027d guess there\u0027s a constant somewhere for it.",
+      "range": {
+        "startLine": 5220,
+        "startChar": 0,
+        "endLine": 5224,
+        "endChar": 6
+      },
+      "revId": "8f299e6f1b3a1ca188ab52392ec8a8b08626ba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e98af0_b9430618",
+        "filename": "src/execution/frames-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-11-16T09:55:48Z",
+      "side": 1,
+      "message": "Is this necessary? I think it might change other things",
+      "range": {
+        "startLine": 318,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 46
+      },
+      "revId": "8f299e6f1b3a1ca188ab52392ec8a8b08626ba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecd5c66_1fbd81d8",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-11-16T09:55:48Z",
+      "side": 1,
+      "message": "This is useful for the test but not what we want in production, as we\u0027d expect just shared-\u003eDebugName() as above. I think we can modify the name just for the test, let me see how to do that.",
+      "range": {
+        "startLine": 2312,
+        "startChar": 8,
+        "endLine": 2312,
+        "endChar": 38
+      },
+      "revId": "8f299e6f1b3a1ca188ab52392ec8a8b08626ba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4aa3af3_ad56cb42",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3880,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-11-16T09:55:48Z",
+      "side": 1,
+      "message": "Let\u0027s remove this and add an extra check. We can do the following:\nGet the CodeEntry from the Node\nLook up the CodeEntry in the CodeMap based on the address of the fast C callback (this is the expected CodeEntry)\nThen assert they are the same. That way the names can be the same but we can assert that the test isn\u0027t accidentally passing when it symbolizes the slow API callback by mistake.\n\n  CodeEntry* code_entry \u003d\n      reinterpret_cast\u003cconst ProfileNode*\u003e(api_func_node)-\u003eentry();\n  CodeMap* code_map \u003d reinterpret_cast\u003cCpuProfile*\u003e(profile)\n                          -\u003ecpu_profiler()\n                          -\u003ecode_map_for_test();\n  CodeEntry* expected_code_entry \u003d\n      code_map-\u003eFindEntry(reinterpret_cast\u003cAddress\u003e(c_func.GetAddress()));\n  CHECK_EQ(code_entry, expected_code_entry);",
+      "range": {
+        "startLine": 3879,
+        "startChar": 2,
+        "endLine": 3880,
+        "endChar": 32
+      },
+      "revId": "8f299e6f1b3a1ca188ab52392ec8a8b08626ba87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
