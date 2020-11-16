@@ -33,6 +33,23 @@
       "message": "+mlippautz for base and heap",
       "revId": "a4bd31653cd4c1b90111480e2c0257726c3aadce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc2d685_84a4527d",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T15:09:34Z",
+      "side": 1,
+      "message": "Why don\u0027t these functions take the kAcquireLoad/kRelaxedStore tag argument?",
+      "revId": "a4bd31653cd4c1b90111480e2c0257726c3aadce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
