@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e608cef_23a73a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:20:30Z",
+      "side": 1,
+      "message": "ptal. Given working scopes, this CL uses the scopes in the cppgc implementation.",
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877977ff_32d51a15",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:20:30Z",
+      "side": 1,
+      "message": "In blink this scope also includes prefinalizers and marking verification. I left it out since 1) we have a separate scope for prefinalizers, 2) marking verification is 0 in release builds (thus not interesting to measure), and 3) To avoid breaking the NoAllocationScope above and complicating the code.",
+      "range": {
+        "startLine": 252,
+        "startChar": 51,
+        "endLine": 252,
+        "endChar": 78
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caabff2c_70634d85",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:20:30Z",
+      "side": 1,
+      "message": "In blink this scope has an additional argument for reason. Reason is (currently) not available in cppgc.\nWe can either 1) leave it out or 2) add a SetAdditionalArgumentForNextGC method that will allow unified heap to set the reason before starting the GC.\nI think we can leave it out.",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 63
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bd7b8e_505f2f66",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:20:30Z",
+      "side": 1,
+      "message": "In blink we have a separate scope for flushing v8 references. Now they are part of the bail out scopes since these references are treated via the regular bail out mechanism.",
+      "range": {
+        "startLine": 416,
+        "startChar": 34,
+        "endLine": 416,
+        "endChar": 53
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
