@@ -67,6 +67,103 @@
       "message": "heap lgtm once unrelated changes are reverted (see comments)",
       "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fa8881_41477402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-16T15:56:45Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab437637_7d34ead5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-16T15:56:45Z",
+      "side": 1,
+      "message": "Is this code supposed to run on the main thread?\nShouldn\u0027t we still assert no_gc for the main thread case too?",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156db0cf_bd9d9f87",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-16T15:56:45Z",
+      "side": 1,
+      "message": "Maybe DISALLOW_GARBAGE_COLLECTION here and in other fields?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5809dbce_bb5a8a6d",
+        "filename": "src/debug/debug-frames.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-16T15:56:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a905c43_f9cc2f0c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-16T15:56:45Z",
+      "side": 1,
+      "message": "Actually the no_gc.Release() approach seems nicer than the AllowGCScope when no_gc is available.",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
