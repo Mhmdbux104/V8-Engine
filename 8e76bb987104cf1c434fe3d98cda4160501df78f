@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0c85dd_28fe406f",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-16T09:58:49Z",
+      "side": 1,
+      "message": "Why do you need the proxy? We can just operate on CSSColor by making everything static in it?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4115e070_63ca54da",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-16T09:58:49Z",
+      "side": 1,
+      "message": "nit: semicolon + formatting",
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad2a3d4_ec29f28c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-16T09:58:49Z",
+      "side": 1,
+      "message": "looks like you broke gerrit\u0027s syntax highlighting?",
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
