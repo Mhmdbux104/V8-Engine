@@ -84,6 +84,24 @@
       "message": "While I think the general structure makes sense, I do wonder if it wouldn\u0027t make sense to move feedback that\u0027s already essentially context-independent to be context independently available similar to the feedback metadata.\n\nI doubt very much that overlearning in one context has a significant negative impact on performance in a new context.\n\nWe used to *always* share feedback (through the code object directly), and we only split the feedback when we landed feedback-vector based tracking because\n  1) context-dependent feedback isn\u0027t directly useful in a new context (you\u0027re going to work around that later), and\n  2) when a map-based feedback location is used across contexts, you get cache contention. Upon ic-miss we used to clear the current monomorphic map if it were from a different context in the hopes that we\u0027d stay monomorphic and the old feedback wasn\u0027t going to be used anymore. We had cases where this failed.\n\nNeither reasons apply to the feedback slots you\u0027re supporting here.\n\nOne question is: how can we get fast access to a second place where we store feedback. Perhaps linking from the feedback vector isn\u0027t too terrible. We could cache it in the frame as well... Since it\u0027s context independent it could also technically be shared through the bytecode/constant-pool directly (in the former case even smaller than full slots?).\n\nI\u0027m fine with punting this for now. I simply wanted to write down my thoughts here. We should discuss how this should be structured longer-term though. I do strongly believe there\u0027s tremendous potential value in sharing feedback across contexts.",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e553c599_b2834696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-16T07:05:49Z",
+      "side": 1,
+      "message": "To summarize, you\u0027re proposing an impl in which FB is split into (native-)context-dependent and (native-)context-independent parts. These parts live in different objects, and the NCI part can be shared directly. An advantage here is that all NC\u0027s do collaborative learning on the NCI part (\u003d FB learned in younger NCs also helps older NCs).\n\nA challenge is that we\u0027d also have to share NC-dependent FB through some other mechanism.\n\nThe approach in this CL is different; it doesn\u0027t share the FB vector object, instead if serialized-deserializes collected feedback. This supports sharing of both NCD and NCI FB, but doesn\u0027t support collaborative learning.\n\nFor now, I\u0027d like to stick with the serialization approach, since it remains closer to the current system and supports NCD (which, from what I\u0027ve seen, is way more important than NCI FB). I\u0027d really like to make progress on map-based FB\u0026optimizations in the next weeks.\n\nI agree the shared-object approach would be interesting to look at in the future though..",
+      "parentUuid": "45cfb350_3ae7e360",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
