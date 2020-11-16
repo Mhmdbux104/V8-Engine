@@ -36,14 +36,16 @@ class StatsCollectorTest : public ::testing::Test {
 TEST_F(StatsCollectorTest, NoMarkedBytes) {
   stats.NotifyMarkingStarted();
   stats.NotifyMarkingCompleted(kNoMarkedBytes);
-  auto event = stats.NotifySweepingCompleted();
+  stats.NotifySweepingCompleted();
+  auto event = stats.GetPreviousEventForTesting();
   EXPECT_EQ(0u, event.marked_bytes);
 }
 
 TEST_F(StatsCollectorTest, EventPrevGCMarkedObjectSize) {
   stats.NotifyMarkingStarted();
   stats.NotifyMarkingCompleted(1024);
-  auto event = stats.NotifySweepingCompleted();
+  stats.NotifySweepingCompleted();
+  auto event = stats.GetPreviousEventForTesting();
   EXPECT_EQ(1024u, event.marked_bytes);
 }
 
