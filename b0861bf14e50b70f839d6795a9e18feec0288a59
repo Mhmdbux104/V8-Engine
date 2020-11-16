@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58a3f5b_d6dc3c47",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-16T15:12:00Z",
+      "side": 1,
+      "message": "This fixes a bug I introduced here in https://chromium-review.googlesource.com/c/v8/v8/+/2489692",
+      "revId": "b0861bf14e50b70f839d6795a9e18feec0288a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
