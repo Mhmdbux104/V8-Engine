@@ -188,11 +188,11 @@ void ObjectAllocator::ResetLinearAllocationBuffers() {
 ObjectAllocator::NoAllocationScope::NoAllocationScope(
     ObjectAllocator& allocator)
     : allocator_(allocator) {
-  allocator.no_allocation_scope_++;
+  allocator.no_gc_scope_++;
 }
 
 ObjectAllocator::NoAllocationScope::~NoAllocationScope() {
-  allocator_.no_allocation_scope_--;
+  allocator_.no_gc_scope_--;
 }
 
 }  // namespace internal

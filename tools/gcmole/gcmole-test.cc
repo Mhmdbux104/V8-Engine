@@ -177,8 +177,8 @@ void TestGuardedDeadVarAnalysis(Isolate* isolate) {
 void TestGuardedDeadVarAnalysisNotOnStack(Isolate* isolate) {
   JSObject raw_obj = *isolate->factory()->NewJSObjectWithNullProto();
 
-  // {DisallowHeapAccess} has {DisallowHeapAllocation} as a superclass, so both
-  // are treated equally by gcmole.
+  // {DisallowHeapAccess} has a {DisallowGarbageCollection} embedded as a member
+  // field, so both are treated equally by gcmole.
   DisallowHeapAccess no_gc;
   CauseGCRaw(raw_obj, isolate);
 
@@ -204,7 +204,7 @@ void TestGuardedDeadVarAnalysisCaller(Isolate* isolate) {
 }
 
 JSObject GuardedAllocation(Isolate* isolate) {
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   return *isolate->factory()->NewJSObjectWithNullProto();
 }
 
@@ -224,7 +224,7 @@ void TestGuardedDeadVarAnalysisMidFunction(Isolate* isolate) {
   CauseGCRaw(raw_obj, isolate);
 
   // Guarding the rest of the function from triggering a GC.
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   // Should cause warning.
   raw_obj.Print();
 }

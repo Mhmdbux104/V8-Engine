@@ -43,6 +43,8 @@ bool HandleBase::IsDereferenceAllowed() const {
   }
   if (isolate->IsBuiltinsTableHandleLocation(location_)) return true;
 
+  if (!AllowHandleDereference::IsAllowed()) return false;
+
   LocalHeap* local_heap = LocalHeap::Current();
   if (FLAG_local_heaps && local_heap) {
     if (!local_heap->IsHandleDereferenceAllowed()) {
@@ -51,14 +53,13 @@ bool HandleBase::IsDereferenceAllowed() const {
       return false;
     }
 
-    if (local_heap->ContainsPersistentHandle(location_) ||
-        local_heap->ContainsLocalHandle(location_)) {
-      // The current thread owns the handle and thus can dereference it.
-      return true;
-    }
+    // The current thread owns the handle and thus can dereference it.
+    return local_heap->ContainsPersistentHandle(location_) ||
+           local_heap->ContainsLocalHandle(location_);
   }
 
-  return AllowHandleDereference::IsAllowed();
+  // TODO(leszeks): Check if the main thread owns this handle.
+  return true;
 }
 #endif
 

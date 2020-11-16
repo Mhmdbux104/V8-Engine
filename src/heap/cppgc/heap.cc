@@ -156,7 +156,7 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
     // Pre finalizers are forbidden from allocating objects. Note that this also
     // guard atomic pause marking below, meaning that no internal method or
     // external callbacks are allowed to allocate new objects.
-    ObjectAllocator::NoAllocationScope no_allocation_scope_(object_allocator_);
+    ObjectAllocator::NoAllocationScope no_gc_scope_(object_allocator_);
     marker_->FinishMarking(stack_state);
     prefinalizer_handler_->InvokePreFinalizers();
   }
