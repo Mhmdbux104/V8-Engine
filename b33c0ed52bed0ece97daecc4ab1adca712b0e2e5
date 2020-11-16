@@ -16,6 +16,108 @@
       "message": "Do I need to serialize the holder as well?",
       "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45754c8_1d05e300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "Thanks Sathya! I added some comments. I am still unsure about the comment in access-info.cc. I will take a look at that one again tomorrow.",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab35b73_b91a56d9",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "Good question, I think we should load it from the IC and verify that the prototype cell is still valid too. I think we should check if the cell is valid right when we decide if it is minimorphic or not and treat it as a non-minimorphic load possibly. The thing here is we are taking a dependency on prototype later. For now, it is not a problem since the map\u0027s prototype chain is serialized before and all this is happening on main thread, so nothing will change between serializing prototype and this point. However with concurrent heap access, we may have to take dependency on prototype chain and check  prototype cell is still valid atomically somehow. Otherwise we may take dependencies on the wrong prototype chain. For example:\n\nOn compiler thread:\nmap1-\u003eproto1-\u003eproto2\nin IC we have (map1,holder is proto2) \nwe check proto_cell is valid here.\nand record holder is proto2.\n\nOn main thread:\nproto1\u0027s prototype is changed to proto3, so let\u0027s say:\nmap1 -\u003e proto1 -\u003e proto3.\nproto_cell is invalid\n\nOn compiler thread:\nwe take dependency on proto1 \u0026 proto2 in NativeContextSpecialization which is incorrect right?\n\n\nI think this might be a problem for non-minimorphic loads too. Not sure if I am missing something though.",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2135669_33d1fe5b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "We should serialize maps since we lookup their prototype chain. I think other alternative is to take the dependency in js-heap-broker and then we don\u0027t need to serialize maps. I prefer taking dependency in heap-broker to avoid serialization. Though, I am not sure why we do it here for non-minimorphic loads. Maybe there is some reason. Good to check with TF team.",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176f5f94_2e225dc9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "If we move this check to UpdatePolymorphicIC before inserting the new handler maybe we can just check for object equality instead of deep equals. If it is minimorphic, we should have installed the same handler. If the handler is a different object then maybe it is safe to assume it isn\u0027t minimorphic?. We would still need DeepEquals for the new handler we are inserting.",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ce7abd_827e3f78",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "How about doing this in UpdatePolymorphicIC where we iterate over maps_and_handlers already?",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2362dac_f4d2678d",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T19:36:45Z",
+      "side": 1,
+      "message": "any reason for not addressing TODO in this cl?",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
