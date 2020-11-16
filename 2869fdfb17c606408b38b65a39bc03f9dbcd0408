@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e17940_6cb550c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-16T06:00:53Z",
+      "side": 1,
+      "message": "Hi Georg, nci variants have a few failures, ptal: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8863729998906642848/+/steps/Check_-_nci_as_midtier/0/logs/globals-freeze-constant/0",
+      "revId": "2869fdfb17c606408b38b65a39bc03f9dbcd0408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
