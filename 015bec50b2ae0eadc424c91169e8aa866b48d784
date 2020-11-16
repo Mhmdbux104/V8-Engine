@@ -39,6 +39,30 @@
       },
       "revId": "015bec50b2ae0eadc424c91169e8aa866b48d784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa4ddbb_3842b00d",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-11-16T07:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f483fa_42883ade",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 22
+      },
+      "revId": "015bec50b2ae0eadc424c91169e8aa866b48d784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
