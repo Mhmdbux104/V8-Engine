@@ -23555,7 +23555,7 @@ void RunStreamingTest(const char** chunks,
   v8::TryCatch try_catch(isolate);
 
   v8::ScriptCompiler::StreamedSource source(
-      std::make_unique<TestSourceStream>(chunks), encoding);
+      std::make_unique<TestSourceStream>(chunks), encoding, false);
   v8::ScriptCompiler::ScriptStreamingTask* task =
       v8::ScriptCompiler::StartStreaming(isolate, &source);
 
@@ -23827,7 +23827,7 @@ TEST(StreamingWithDebuggingEnabledLate) {
 
   v8::ScriptCompiler::StreamedSource source(
       std::make_unique<TestSourceStream>(chunks),
-      v8::ScriptCompiler::StreamedSource::ONE_BYTE);
+      v8::ScriptCompiler::StreamedSource::ONE_BYTE, false);
   v8::ScriptCompiler::ScriptStreamingTask* task =
       v8::ScriptCompiler::StartStreaming(isolate, &source);
 
@@ -23935,7 +23935,7 @@ TEST(StreamingWithHarmonyScopes) {
   v8::TryCatch try_catch(isolate);
   v8::ScriptCompiler::StreamedSource source(
       std::make_unique<TestSourceStream>(chunks),
-      v8::ScriptCompiler::StreamedSource::ONE_BYTE);
+      v8::ScriptCompiler::StreamedSource::ONE_BYTE, false);
   v8::ScriptCompiler::ScriptStreamingTask* task =
       v8::ScriptCompiler::StartStreaming(isolate, &source);
   task->Run();

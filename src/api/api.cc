@@ -84,6 +84,7 @@
 #include "src/objects/property-details.h"
 #include "src/objects/property.h"
 #include "src/objects/prototype.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
 #include "src/objects/stack-frame-info-inl.h"
@@ -2039,12 +2040,16 @@ bool ScriptCompiler::ExternalSourceStream::SetBookmark() { return false; }
 void ScriptCompiler::ExternalSourceStream::ResetToBookmark() { UNREACHABLE(); }
 
 ScriptCompiler::StreamedSource::StreamedSource(ExternalSourceStream* stream,
-                                               Encoding encoding)
-    : StreamedSource(std::unique_ptr<ExternalSourceStream>(stream), encoding) {}
+                                               Encoding encoding,
+                                               bool is_module)
+    : StreamedSource(std::unique_ptr<ExternalSourceStream>(stream), encoding,
+                     is_module) {}
 
 ScriptCompiler::StreamedSource::StreamedSource(
-    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding)
-    : impl_(new i::ScriptStreamingData(std::move(stream), encoding)) {}
+    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding,
+    bool is_module)
+    : impl_(
+          new i::ScriptStreamingData(std::move(stream), encoding, is_module)) {}
 
 ScriptCompiler::StreamedSource::~StreamedSource() = default;
 
@@ -2504,8 +2509,6 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
     NoCacheReason no_cache_reason) {
   CHECK(options == kNoCompileOptions || options == kConsumeCodeCache);
 
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-
   Utils::ApiCheck(source->GetResourceOptions().IsModule(),
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid ScriptOrigin: is_module must be true");
@@ -2515,6 +2518,7 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
 
   i::Handle<i::SharedFunctionInfo> shared = Utils::OpenHandle(*unbound);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   return ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(shared));
 }
 
@@ -2645,6 +2649,21 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreaming(
   return new ScriptCompiler::ScriptStreamingTask(data);
 }
 
+#define GET_STREAMED_SFI(TYPE)                                         \
+  i::Handle<i::String> str = Utils::OpenHandle(*(full_source_string)); \
+  i::Compiler::ScriptDetails script_details = GetScriptDetails(        \
+      isolate, origin.ResourceName(), origin.ResourceLineOffset(),     \
+      origin.ResourceColumnOffset(), origin.SourceMapUrl(),            \
+      origin.HostDefinedOptions());                                    \
+  i::ScriptStreamingData* data = v8_source->impl();                    \
+  i::MaybeHandle<i::SharedFunctionInfo> maybe_sfi =                    \
+      i::Compiler::GetSharedFunctionInfoForStreamedScript(             \
+          isolate, str, script_details, origin.Options(), data);       \
+  i::Handle<i::SharedFunctionInfo> sfi;                                \
+  has_pending_exception = !maybe_sfi.ToHandle(&sfi);                   \
+  if (has_pending_exception) isolate->ReportPendingMessages();         \
+  RETURN_ON_FAILED_EXECUTION(TYPE);
+
 MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
                                            StreamedSource* v8_source,
                                            Local<String> full_source_string,
@@ -2653,30 +2672,27 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompileStreamedScript");
-
-  i::Handle<i::String> str = Utils::OpenHandle(*(full_source_string));
-  i::Compiler::ScriptDetails script_details = GetScriptDetails(
-      isolate, origin.ResourceName(), origin.ResourceLineOffset(),
-      origin.ResourceColumnOffset(), origin.SourceMapUrl(),
-      origin.HostDefinedOptions());
-  i::ScriptStreamingData* data = v8_source->impl();
-
-  i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info =
-      i::Compiler::GetSharedFunctionInfoForStreamedScript(
-          isolate, str, script_details, origin.Options(), data);
-
-  i::Handle<i::SharedFunctionInfo> result;
-  has_pending_exception = !maybe_function_info.ToHandle(&result);
-  if (has_pending_exception) isolate->ReportPendingMessages();
-
-  RETURN_ON_FAILED_EXECUTION(Script);
-
-  Local<UnboundScript> generic = ToApiHandle<UnboundScript>(result);
+  GET_STREAMED_SFI(Script);
+  Local<UnboundScript> generic = ToApiHandle<UnboundScript>(sfi);
   if (generic.IsEmpty()) return Local<Script>();
   Local<Script> bound = generic->BindToCurrentContext();
   if (bound.IsEmpty()) return Local<Script>();
   RETURN_ESCAPED(bound);
 }
+
+MaybeLocal<Module> ScriptCompiler::CompileModule(
+    Local<Context> context, StreamedSource* v8_source,
+    Local<String> full_source_string, const ScriptOrigin& origin) {
+  PREPARE_FOR_EXECUTION(context, ScriptCompiler, Compile, Module);
+  TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.CompileStreamedModule");
+  GET_STREAMED_SFI(Module);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  RETURN_ESCAPED(
+      ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(sfi)));
+}
+#undef GET_STREAMED_SFI
 
 uint32_t ScriptCompiler::CachedDataVersionTag() {
   return static_cast<uint32_t>(base::hash_combine(

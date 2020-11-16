@@ -542,7 +542,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 struct ScriptStreamingData {
   ScriptStreamingData(
       std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-      ScriptCompiler::StreamedSource::Encoding encoding);
+      ScriptCompiler::StreamedSource::Encoding encoding, bool is_module);
   ~ScriptStreamingData();
 
   void Release();
@@ -553,6 +553,8 @@ struct ScriptStreamingData {
 
   // Task that performs background parsing and compilation.
   std::unique_ptr<BackgroundCompileTask> task;
+
+  bool is_module;
 
   DISALLOW_COPY_AND_ASSIGN(ScriptStreamingData);
 };
