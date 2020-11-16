@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e64e01_0d0c7e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-16T14:55:59Z",
+      "side": 1,
+      "message": "Hi all,\n\nThere\u0027s a bunch of rubberstamping in here for DisallowHeapAllocation -\u003e DisallowGarbageCollection, but we should get good coverage with:\n\nGeorg, PTAL src/compiler (note, this is not just rubberstamping!)\nIgor, PTAL src/execution, src/codegen, src/runtime\nJakob, PTAL src/snapshot, src/regexp, src/debug\nPeter, PTAL src/profiler\nClemens, PTAL src/wasm\nTobias, PTAL src/torque\nUlan, PTAL src/heap\n",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
