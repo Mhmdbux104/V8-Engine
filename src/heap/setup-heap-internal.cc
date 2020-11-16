@@ -517,6 +517,7 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_externref)
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_funcref)
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_i31ref)
+    ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_anyref)
     ALLOCATE_MAP(WASM_TYPE_INFO_TYPE, WasmTypeInfo::kSize, wasm_type_info)
 
     ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
@@ -645,6 +646,7 @@ bool Heap::CreateInitialMaps() {
   ALLOCATE_TYPE_INFO(externref)
   ALLOCATE_TYPE_INFO(funcref)
   ALLOCATE_TYPE_INFO(i31ref)
+  ALLOCATE_TYPE_INFO(anyref)
 #undef ALLOCATE_TYPE_INFO
 
   DCHECK(!InYoungGeneration(roots.empty_fixed_array()));
