@@ -510,9 +510,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // in dictionary properties mode. The {elements} can either be the
   // empty fixed array, in which case the resulting object will have
   // fast elements, or a NumberDictionary, in which case the resulting
-  // object will have dictionary elements.
+  // object will have dictionary elements. {properties} must be a
+  // NameDictionary or OrderedNameDictionary.
   Handle<JSObject> NewSlowJSObjectWithPropertiesAndElements(
-      Handle<HeapObject> prototype, Handle<NameDictionary> properties,
+      Handle<HeapObject> prototype, Handle<HeapObject> properties,
       Handle<FixedArrayBase> elements);
 
   // JS arrays are pretenured when allocated by the parser.
