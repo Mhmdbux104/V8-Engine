@@ -122,6 +122,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe368185_3d1b89b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T10:14:37Z",
+      "side": 1,
+      "message": "Thanks Jakob! Sorry for the delay. I just have one question in runtime-compiler and minor nits in codegen. ",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfd1faa_168ac11a",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T10:14:37Z",
+      "side": 1,
+      "message": "also here, s/i/generation(or age)",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6defea3c_f71dd52c",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T10:14:37Z",
+      "side": 1,
+      "message": "Not from this cl, but maybe kInitialGeneration or something like that instead of 0. I am also OK as is.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c05ac6_52240f44",
+        "filename": "src/codegen/compilation-cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T10:14:37Z",
+      "side": 1,
+      "message": "minor nit: maybe age / generation instead of i.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849b4503_c5e5d3c0",
@@ -135,6 +203,23 @@
       "writtenOn": "2020-11-16T09:09:35Z",
       "side": 1,
       "message": "zis? Please use understandable (fully written out) variable names :)",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d74554_7d78d2fb",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-16T10:14:37Z",
+      "side": 1,
+      "message": "Two questions here:\n1. Is this assumption always valid? I was thinking of cases where we create two closures in a native context and one of the closures execute and create a feedback vector. I guess currently this isn\u0027t possible because in compile lazy builtin we just use bytecode if it is there on SFI.\n\n2. Related to that, we don\u0027t check if sfi has optimized code in the CompileLazy builtin right? So we may end up using unoptimized code even if we have optimized code? Is that to avoid the first case I mentioned. If yes, maybe adding a comment would be good.\n\nMaybe my understanding could be wrong here.",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
