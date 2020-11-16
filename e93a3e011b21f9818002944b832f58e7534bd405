@@ -18,6 +18,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffda4317_3a9d9d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t make it fully through :) ",
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3a10dc_f6194073",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Just pass \"InProcessStackDumping::kDisabled\" here? We don\u0027t want to provide that flag.",
+      "range": {
+        "startLine": 32,
+        "startChar": 49,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e534e6fb_8ffce793",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Can we avoid exposing that one for now and expose when needed?",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0677a29e_b82a6dd2",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "I cannot come up with anything better but I am not excited about this name :/",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41b8cf6_93354e3f",
@@ -41,6 +127,99 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22cf0c1d_2f3b0316",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Ack\n\nIt should support multiple heaps though as the only purpose is to group events.",
+      "parentUuid": "a41b8cf6_93354e3f",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24ad35c_7f8915a5",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Can we add the scopes in the followup?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b93a4b7_60d353b5",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Not sure this is needed. If you really want to keep it I\u0027d remove the comment and put the #if exactly above the #define it\u0027s guarding.",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f792a207_ce6e97f2",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Now that I read this: Maybe epoch is a better name?",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ceb3be8_9b7fd713",
@@ -54,6 +233,30 @@
       "writtenOn": "2020-11-16T16:19:59Z",
       "side": 1,
       "message": "In blink this method is a constexpr. I think it would be better to have it constexpr, but UNREACHABLE delegates to V8_Fatal which is not constexpr (I assume it\u0027s due to some non-chromium embedders).",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3747d4_a7cbc977",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "We can avoid the default clause as we want all our cases handle anyways.",
+      "parentUuid": "7ceb3be8_9b7fd713",
       "range": {
         "startLine": 107,
         "startChar": 21,
@@ -89,6 +292,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fc59645_8b9db66c",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "I think there\u0027s events that are disabled and we want to account them in the current event for internal purposes.\n\nNot sending to TracingController sgtm though.",
+      "parentUuid": "e46e717d_2c1da115",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57a7707f_b58be54a",
         "filename": "src/heap/cppgc/stats-collector.h",
         "patchSetId": 3
@@ -112,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "670039ac_724efeac",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "I remember deliberately choosing 1) here to avoid the scenario where we increase a scope time of a GC cycle that is already over and miss out on reporting in the current cycle.\n\nI think 1) is the better option.",
+      "parentUuid": "57a7707f_b58be54a",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ad3527_db2c56c2",
         "filename": "src/heap/cppgc/stats-collector.h",
         "patchSetId": 3
@@ -123,6 +374,30 @@
       "writtenOn": "2020-11-16T16:19:59Z",
       "side": 1,
       "message": "In blink this one is called Scope. I changed it to DisabledScope to be more explicit and not have question regarding what is the default (I recall we\u0027ve add this confusion when I started working on concurrent marking).",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9a01bd_18736d0e",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-16T20:45:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78ad3527_db2c56c2",
       "range": {
         "startLine": 189,
         "startChar": 8,
