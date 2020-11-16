@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1843ce46_58871ddd",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-16T13:44:33Z",
+      "side": 0,
+      "message": "unused, remove",
+      "range": {
+        "startLine": 595,
+        "startChar": 7,
+        "endLine": 595,
+        "endChar": 20
+      },
+      "revId": "789342d8866bac9af45ac735a030b63050736b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
