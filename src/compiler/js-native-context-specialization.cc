@@ -1107,13 +1107,16 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
 
   PropertyAccessBuilder access_builder(jsgraph(), broker(), nullptr);
   CheckMapsFlags flags = CheckMapsFlag::kNone;
-  if (feedback.has_migration_target_maps()) {
-    flags |= CheckMapsFlag::kTryMigrateInstance;
-  }
 
   ZoneHandleSet<Map> maps;
   for (Handle<Map> map : feedback.maps()) {
     maps.insert(map, graph()->zone());
+  }
+
+  Handle<JSObject> holder;
+  if (access_info.holder().ToHandle(&holder)) {
+    dependencies()->DependOnStablePrototypeChains(
+        maps, kStartAtPrototype, JSObjectRef(broker(), holder));
   }
 
   effect = graph()->NewNode(
