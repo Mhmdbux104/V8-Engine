@@ -67,6 +67,24 @@
       "message": "Why don\u0027t these functions take the kAcquireLoad/kRelaxedStore tag argument?",
       "revId": "a4bd31653cd4c1b90111480e2c0257726c3aadce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f967fe_9a437ff6",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-16T15:33:45Z",
+      "side": 1,
+      "message": "They are primitive accessors and we have yet to define those argument in that family of macros (DECL_PRIMITIVE_ACCESSORS). We probably need to do a big cleanup CL similar to the previous one for primitives (also one for see Smis, and weak accessors)",
+      "parentUuid": "cdc2d685_84a4527d",
+      "revId": "a4bd31653cd4c1b90111480e2c0257726c3aadce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
