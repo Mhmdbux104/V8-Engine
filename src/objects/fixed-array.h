@@ -415,7 +415,7 @@ class WeakArrayList::Iterator {
   int index_;
   WeakArrayList array_;
 #ifdef DEBUG
-  DisallowHeapAllocation no_gc_;
+  DisallowGarbageCollection no_gc_;
 #endif  // DEBUG
 };
 

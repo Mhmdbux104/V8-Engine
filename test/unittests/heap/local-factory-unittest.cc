@@ -79,7 +79,7 @@ class LocalFactoryTest : public TestWithIsolateAndZone {
         ScannerStream::ForTesting(utf16_source.data(), utf16_source.size()));
 
     {
-      DisallowHeapAllocation no_allocation;
+      DisallowGarbageCollection no_gc;
       DisallowHandleAllocation no_handles;
       DisallowHeapAccess no_heap_access;
 

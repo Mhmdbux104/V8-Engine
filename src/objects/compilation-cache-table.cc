@@ -21,7 +21,7 @@ const int kHashGenerations = 10;
 
 int SearchLiteralsMapEntry(CompilationCacheTable cache, int cache_entry,
                            Context native_context) {
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   DCHECK(native_context.IsNativeContext());
   Object obj = cache.get(cache_entry);
 
@@ -151,7 +151,7 @@ class StringSharedKey : public HashTableKey {
         position_(position) {}
 
   bool IsMatch(Object other) override {
-    DisallowHeapAllocation no_allocation;
+    DisallowGarbageCollection no_gc;
     if (!other.IsFixedArray()) {
       DCHECK(other.IsNumber());
       uint32_t other_hash = static_cast<uint32_t>(other.Number());
@@ -275,7 +275,7 @@ InfoCellPair CompilationCacheTable::LookupEval(
 Handle<Object> CompilationCacheTable::LookupRegExp(Handle<String> src,
                                                    JSRegExp::Flags flags) {
   Isolate* isolate = GetIsolate();
-  DisallowHeapAllocation no_allocation;
+  DisallowGarbageCollection no_gc;
   RegExpKey key(src, flags);
   InternalIndex entry = FindEntry(isolate, &key);
   if (entry.is_not_found()) return isolate->factory()->undefined_value();
@@ -285,7 +285,7 @@ Handle<Object> CompilationCacheTable::LookupRegExp(Handle<String> src,
 MaybeHandle<Code> CompilationCacheTable::LookupCode(
     Handle<SharedFunctionInfo> key) {
   Isolate* isolate = GetIsolate();
-  DisallowHeapAllocation no_allocation;
+  DisallowGarbageCollection no_gc;
   CodeKey k(key);
   InternalIndex entry = FindEntry(isolate, &k);
   if (entry.is_not_found()) return {};
@@ -392,7 +392,7 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutCode(
 }
 
 void CompilationCacheTable::Age() {
-  DisallowHeapAllocation no_allocation;
+  DisallowGarbageCollection no_gc;
   for (InternalIndex entry : IterateEntries()) {
     const int entry_index = EntryToIndex(entry);
     const int value_index = entry_index + 1;
@@ -425,7 +425,7 @@ void CompilationCacheTable::Age() {
 }
 
 void CompilationCacheTable::Remove(Object value) {
-  DisallowHeapAllocation no_allocation;
+  DisallowGarbageCollection no_gc;
   for (InternalIndex entry : IterateEntries()) {
     int entry_index = EntryToIndex(entry);
     int value_index = entry_index + 1;
