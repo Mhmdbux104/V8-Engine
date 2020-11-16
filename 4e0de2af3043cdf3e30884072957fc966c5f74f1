@@ -75,6 +75,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6281f45_32506c1b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-16T17:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c6f74f_cfcc0a7e",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 14
+      },
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99ff7dc_fd48a892",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-16T17:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba449af1_19129b40",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc072a0_2c8d0edf",
@@ -88,6 +130,24 @@
       "writtenOn": "2020-11-13T17:21:26Z",
       "side": 1,
       "message": "Would it not be more readable if you write\nif (error()) return false;\n?\nIf validate \u003d\u003d false, isn\u0027t it impossible that type \u003d\u003d kWasmBottom? In that case validation failed, and this code should not get executed anymore without the validate flag.",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea877c0_f02ee05e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-16T17:09:36Z",
+      "side": 1,
+      "message": "I am not sure I understand this comment. The reason I wrapped it in VALIDATE is so it does not get executed if (validate \u003d\u003d false) (because we know it is true, as you are pointing out). If anything, it should be\nif (!VALIDATE(ok()))",
+      "parentUuid": "3cc072a0_2c8d0edf",
       "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
