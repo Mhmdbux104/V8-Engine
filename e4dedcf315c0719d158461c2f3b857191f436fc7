@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f577ed_62c06db8",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-16T15:00:09Z",
+      "side": 0,
+      "message": "Can you also run a `sed \u0027s/disallow_heap_allocation/no_gc/g\u0027` (or equivalent) in src/wasm?",
+      "range": {
+        "startLine": 488,
+        "startChar": 25,
+        "endLine": 488,
+        "endChar": 49
+      },
+      "revId": "e4dedcf315c0719d158461c2f3b857191f436fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
