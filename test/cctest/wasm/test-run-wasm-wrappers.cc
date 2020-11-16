@@ -91,12 +91,12 @@ TEST(WrapperBudget) {
     Handle<WasmExportedFunction> main_export =
         testing::GetExportedFunction(isolate, instance, "main")
             .ToHandleChecked();
-    Handle<WasmExportedFunctionData> main_function_data =
-        handle(main_export->shared().wasm_exported_function_data(), isolate);
+    WasmExportedFunctionData main_function_data =
+        main_export->shared().wasm_exported_function_data();
 
     // Check that the generic-wrapper budget has initially a value of
     // kGenericWrapperBudget.
-    CHECK_EQ(main_function_data->wrapper_budget(), kGenericWrapperBudget);
+    CHECK_EQ(main_function_data.wrapper_budget(), kGenericWrapperBudget);
     CHECK_GT(kGenericWrapperBudget, 0);
 
     // Call the exported Wasm function.
@@ -104,7 +104,7 @@ TEST(WrapperBudget) {
     SmiCall(isolate, main_export, 2, params, 42);
 
     // Check that the budget has now a value of (kGenericWrapperBudget - 1).
-    CHECK_EQ(main_function_data->wrapper_budget(), kGenericWrapperBudget - 1);
+    CHECK_EQ(main_function_data.wrapper_budget(), kGenericWrapperBudget - 1);
   }
   Cleanup();
 }
@@ -136,19 +136,19 @@ TEST(WrapperReplacement) {
     Handle<WasmExportedFunction> main_export =
         testing::GetExportedFunction(isolate, instance, "main")
             .ToHandleChecked();
-    Handle<WasmExportedFunctionData> main_function_data =
-        handle(main_export->shared().wasm_exported_function_data(), isolate);
+    WasmExportedFunctionData main_function_data =
+        main_export->shared().wasm_exported_function_data();
 
     // Check that the generic-wrapper budget has initially a value of
     // kGenericWrapperBudget.
-    CHECK_EQ(main_function_data->wrapper_budget(), kGenericWrapperBudget);
+    CHECK_EQ(main_function_data.wrapper_budget(), kGenericWrapperBudget);
     CHECK_GT(kGenericWrapperBudget, 0);
 
     // Set the generic-wrapper budget to a value that allows for a few
     // more calls through the generic wrapper.
     const int remaining_budget =
         std::min(static_cast<int>(kGenericWrapperBudget), 2);
-    main_function_data->set_wrapper_budget(remaining_budget);
+    main_function_data.set_wrapper_budget(remaining_budget);
 
     // Call the exported Wasm function as many times as required to almost
     // exhaust the remaining budget for using the generic wrapper.
@@ -156,20 +156,20 @@ TEST(WrapperReplacement) {
     for (int i = remaining_budget; i > 0; --i) {
       // Verify that the wrapper to be used is the generic one.
       wrapper_before_call =
-          Handle<Code>(main_function_data->wrapper_code(), isolate);
+          Handle<Code>(main_function_data.wrapper_code(), isolate);
       CHECK(IsGeneric(*wrapper_before_call));
       // Call the function.
       Handle<Object> params[1] = {SmiHandle(isolate, i)};
       SmiCall(isolate, main_export, 1, params, i);
       // Verify that the budget has now a value of (i - 1).
-      CHECK_EQ(main_function_data->wrapper_budget(), i - 1);
+      CHECK_EQ(main_function_data.wrapper_budget(), i - 1);
     }
 
     // Get the wrapper-code object after the wrapper replacement.
-    Code wrapper_after_call = main_function_data->wrapper_code();
+    Code wrapper_after_call = main_function_data.wrapper_code();
 
     // Verify that the budget has been exhausted.
-    CHECK_EQ(main_function_data->wrapper_budget(), 0);
+    CHECK_EQ(main_function_data.wrapper_budget(), 0);
     // Verify that the wrapper-code object has changed and the wrapper is now a
     // specific one.
     CHECK_NE(wrapper_after_call, *wrapper_before_call);
@@ -224,26 +224,26 @@ TEST(EagerWrapperReplacement) {
         testing::GetExportedFunction(isolate, instance, "id").ToHandleChecked();
 
     // Get the function data for all exported functions.
-    Handle<WasmExportedFunctionData> add_function_data =
-        handle(add_export->shared().wasm_exported_function_data(), isolate);
-    Handle<WasmExportedFunctionData> mult_function_data =
-        handle(mult_export->shared().wasm_exported_function_data(), isolate);
-    Handle<WasmExportedFunctionData> id_function_data =
-        handle(id_export->shared().wasm_exported_function_data(), isolate);
+    WasmExportedFunctionData add_function_data =
+        add_export->shared().wasm_exported_function_data();
+    WasmExportedFunctionData mult_function_data =
+        mult_export->shared().wasm_exported_function_data();
+    WasmExportedFunctionData id_function_data =
+        id_export->shared().wasm_exported_function_data();
 
     // Set the remaining generic-wrapper budget for add to 1,
     // so that the next call to it will cause the function to tier up.
-    add_function_data->set_wrapper_budget(1);
+    add_function_data.set_wrapper_budget(1);
 
     // Verify that the generic-wrapper budgets for all functions are correct.
-    CHECK_EQ(add_function_data->wrapper_budget(), 1);
-    CHECK_EQ(mult_function_data->wrapper_budget(), kGenericWrapperBudget);
-    CHECK_EQ(id_function_data->wrapper_budget(), kGenericWrapperBudget);
+    CHECK_EQ(add_function_data.wrapper_budget(), 1);
+    CHECK_EQ(mult_function_data.wrapper_budget(), kGenericWrapperBudget);
+    CHECK_EQ(id_function_data.wrapper_budget(), kGenericWrapperBudget);
 
     // Verify that all functions are set to use the generic wrapper.
-    CHECK(IsGeneric(add_function_data->wrapper_code()));
-    CHECK(IsGeneric(mult_function_data->wrapper_code()));
-    CHECK(IsGeneric(id_function_data->wrapper_code()));
+    CHECK(IsGeneric(add_function_data.wrapper_code()));
+    CHECK(IsGeneric(mult_function_data.wrapper_code()));
+    CHECK(IsGeneric(id_function_data.wrapper_code()));
 
     // Call the add function to trigger the tier up.
     {
@@ -251,14 +251,14 @@ TEST(EagerWrapperReplacement) {
                                   SmiHandle(isolate, 11)};
       SmiCall(isolate, add_export, 2, params, 21);
       // Verify that the generic-wrapper budgets for all functions are correct.
-      CHECK_EQ(add_function_data->wrapper_budget(), 0);
-      CHECK_EQ(mult_function_data->wrapper_budget(), kGenericWrapperBudget);
-      CHECK_EQ(id_function_data->wrapper_budget(), kGenericWrapperBudget);
+      CHECK_EQ(add_function_data.wrapper_budget(), 0);
+      CHECK_EQ(mult_function_data.wrapper_budget(), kGenericWrapperBudget);
+      CHECK_EQ(id_function_data.wrapper_budget(), kGenericWrapperBudget);
       // Verify that the tier-up of the add function replaced the wrapper
       // for both the add and the mult functions, but not the id function.
-      CHECK(IsSpecific(add_function_data->wrapper_code()));
-      CHECK(IsSpecific(mult_function_data->wrapper_code()));
-      CHECK(IsGeneric(id_function_data->wrapper_code()));
+      CHECK(IsSpecific(add_function_data.wrapper_code()));
+      CHECK(IsSpecific(mult_function_data.wrapper_code()));
+      CHECK(IsGeneric(id_function_data.wrapper_code()));
     }
 
     // Call the mult function to verify that the compiled wrapper is used.
@@ -267,7 +267,7 @@ TEST(EagerWrapperReplacement) {
       SmiCall(isolate, mult_export, 2, params, 42);
       // Verify that mult's budget is still intact, which means that the call
       // didn't go through the generic wrapper.
-      CHECK_EQ(mult_function_data->wrapper_budget(), kGenericWrapperBudget);
+      CHECK_EQ(mult_function_data.wrapper_budget(), kGenericWrapperBudget);
     }
 
     // Call the id function to verify that the generic wrapper is used.
@@ -276,8 +276,71 @@ TEST(EagerWrapperReplacement) {
       SmiCall(isolate, id_export, 1, params, 6);
       // Verify that id's budget decreased by 1, which means that the call
       // used the generic wrapper.
-      CHECK_EQ(id_function_data->wrapper_budget(), kGenericWrapperBudget - 1);
+      CHECK_EQ(id_function_data.wrapper_budget(), kGenericWrapperBudget - 1);
     }
+  }
+  Cleanup();
+}
+
+TEST(WrapperReplacement_IndirectExport) {
+  {
+    // This test assumes use of the generic wrapper.
+    FlagScope<bool> use_wasm_generic_wrapper(&FLAG_wasm_generic_wrapper, true);
+
+    // Initialize the environment and create a module builder.
+    AccountingAllocator allocator;
+    Zone zone(&allocator, ZONE_NAME);
+    Isolate* isolate = CcTest::InitIsolateOnce();
+    HandleScope scope(isolate);
+    WasmModuleBuilder* builder = zone.New<WasmModuleBuilder>(&zone);
+
+    // Define a Wasm function, but do not add it to the exports.
+    TestSignatures sigs;
+    WasmFunctionBuilder* f = builder->AddFunction(sigs.i_i());
+    byte code[] = {WASM_GET_LOCAL(0), WASM_END};
+    f->EmitCode(code, sizeof(code));
+    uint32_t function_index = f->func_index();
+
+    // Export a table of indirect functions.
+    uint32_t table_index = builder->AllocateIndirectFunctions(2);
+    builder->AddExport(CStrVector("exported_table"), kExternalTable, 0);
+    // Point from the exported table to the Wasm function.
+    builder->SetIndirectFunction(0, function_index);
+
+    // Compile the module.
+    Handle<WasmInstanceObject> instance =
+        CompileModule(&zone, isolate, builder);
+
+    // Get the exported table.
+    Handle<WasmTableObject> table = handle(
+        WasmTableObject::cast(instance->tables().get(table_index)), isolate);
+    // Get the Wasm function through the exported table.
+    Handle<Object> function =
+        WasmTableObject::Get(isolate, table, function_index);
+    Handle<WasmExportedFunction> indirect_function =
+        handle(WasmExportedFunction::cast(*function), isolate);
+    // Get the function data.
+    Handle<WasmExportedFunctionData> indirect_function_data = handle(
+        indirect_function->shared().wasm_exported_function_data(), isolate);
+
+    // Verify that the generic-wrapper budget has initially a value of
+    // kGenericWrapperBudget and the wrapper to be used for calls to the
+    // indirect function is the generic one.
+    CHECK(IsGeneric(indirect_function_data->wrapper_code()));
+    CHECK(indirect_function_data->wrapper_budget() == kGenericWrapperBudget);
+
+    // Set the remaining generic-wrapper budget for the indirect function to 1,
+    // so that the next call to it will cause the function to tier up.
+    indirect_function_data->set_wrapper_budget(1);
+
+    // Call the Wasm function.
+    Handle<Object> params[1] = {SmiHandle(isolate, 6)};
+    SmiCall(isolate, indirect_function, 1, params, 6);
+
+    // Verify that the budget is now exhausted and the generic wrapper has been
+    // replaced by a specific one.
+    CHECK_EQ(indirect_function_data->wrapper_budget(), 0);
+    CHECK(IsSpecific(indirect_function_data->wrapper_code()));
   }
   Cleanup();
 }
