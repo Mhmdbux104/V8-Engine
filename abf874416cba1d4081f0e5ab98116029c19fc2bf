@@ -22,6 +22,30 @@
       },
       "revId": "abf874416cba1d4081f0e5ab98116029c19fc2bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280c902c_335a9c45",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-16T15:04:25Z",
+      "side": 0,
+      "message": "This is fine -- if anything it\u0027s an improvement.",
+      "parentUuid": "d85715ca_6c767177",
+      "range": {
+        "startLine": 2332,
+        "startChar": 0,
+        "endLine": 2347,
+        "endChar": 1
+      },
+      "revId": "abf874416cba1d4081f0e5ab98116029c19fc2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
