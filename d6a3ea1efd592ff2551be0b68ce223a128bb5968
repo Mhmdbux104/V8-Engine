@@ -102,6 +102,24 @@
       "parentUuid": "45cfb350_3ae7e360",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc5d940_72dd2279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-16T08:57:00Z",
+      "side": 1,
+      "message": "Sure, in my plan the NCI feedback would automatically be shared for both direct IC use and NCI optimized code generation. There\u0027s still NCD feedback and you\u0027ll still need to serialize that (that was always part of the plan).\n\nThe thing is mostly that in this CL you\u0027re serializing exactly the set of things that wouldn\u0027t have to be serialized if we\u0027d have a NCI feedback sharing mechanism. It can directly be shared which is faster, more memory efficient, and already benefits all tiers directly. But I see it\u0027s the easier set to support for FB-serialization so I think it\u0027s fine to kickstart the infra this way.",
+      "parentUuid": "e553c599_b2834696",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
