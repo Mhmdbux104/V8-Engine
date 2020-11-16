@@ -22,66 +22,36 @@ function formatSeconds(millis) {
   return (millis * kMillis2Seconds).toFixed(2) + 's';
 }
 
-class CSSColor {
-  static getColor(name) {
+class CSSColorCache {
+  _cache = new Map();
+  _splitRegex = /(?=[A-Z])/;
+
+  reset() {
+    this._cache.clear();
+  }
+
+  camelCaseToDashes(name) {
+    return name.split(this._splitRegex).join('-').toLowerCase();
+  }
+
+  getColor(name) {
+    let color = this._cache.get(name);
+    if (color !== undefined) return color;
     const style = getComputedStyle(document.body);
-    return style.getPropertyValue(`--${name}`);
-  }
-  static get backgroundColor() {
-    return CSSColor.getColor('backgroud-color');
-  }
-  static get surfaceColor() {
-    return CSSColor.getColor('surface-color');
-  }
-  static get primaryColor() {
-    return CSSColor.getColor('primary-color');
-  }
-  static get secondaryColor() {
-    return CSSColor.getColor('secondary-color');
-  }
-  static get onSurfaceColor() {
-    return CSSColor.getColor('on-surface-color');
-  }
-  static get onBackgroundColor() {
-    return CSSColor.getColor('on-background-color');
-  }
-  static get onPrimaryColor() {
-    return CSSColor.getColor('on-primary-color');
-  }
-  static get onSecondaryColor() {
-    return CSSColor.getColor('on-secondary-color');
-  }
-  static get defaultColor() {
-    return CSSColor.getColor('default-color');
-  }
-  static get errorColor() {
-    return CSSColor.getColor('error-color');
-  }
-  static get mapBackgroundColor() {
-    return CSSColor.getColor('map-background-color');
-  }
-  static get timelineBackgroundColor() {
-    return CSSColor.getColor('timeline-background-color');
-  }
-  static get red() {
-    return CSSColor.getColor('red');
-  }
-  static get green() {
-    return CSSColor.getColor('green');
-  }
-  static get yellow() {
-    return CSSColor.getColor('yellow');
-  }
-  static get blue() {
-    return CSSColor.getColor('blue');
-  }
-  static get orange() {
-    return CSSColor.getColor('orange');
-  }
-  static get violet() {
-    return CSSColor.getColor('violet');
+    color = style.getPropertyValue(`--${this.camelCaseToDashes(name)}`);
+    this._cache.set(name, color);
+    return color;
   }
 }
+
+const CSSColor = new Proxy(new CSSColorCache(), {
+  get(colorCache, key) {
+    if (key === 'reset') {
+      return () => colorCache.reset;
+    }
+    return colorCache.getColor(key);
+  },
+});
 
 function typeToColor(type) {
   switch (type) {
@@ -120,7 +90,7 @@ class DOM {
     const node = document.createElement('div');
     if (classes !== void 0) {
       if (typeof classes === 'string') {
-        node.classList.add(classes);
+        node.className = classes;
       } else {
         classes.forEach(cls => node.classList.add(cls));
       }
@@ -130,7 +100,7 @@ class DOM {
 
   static table(className) {
     const node = document.createElement('table');
-    if (className) node.classList.add(className);
+    if (className) node.className = className;
     return node;
   }
 
@@ -141,13 +111,13 @@ class DOM {
     } else if (textOrNode) {
       node.innerText = textOrNode;
     }
-    if (className) node.classList.add(className);
+    if (className) node.className = className;
     return node;
   }
 
   static tr(className) {
     const node = document.createElement('tr');
-    if (className) node.classList.add(className);
+    if (className) node.className = className;
     return node;
   }
 
@@ -184,6 +154,7 @@ class V8CustomElement extends HTMLElement {
     super();
     const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.innerHTML = templateText;
+    this._updateCallback = this._update.bind(this);
   }
 
   $(id) {
