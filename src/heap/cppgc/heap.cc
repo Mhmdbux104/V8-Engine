@@ -12,6 +12,7 @@
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/marking-verifier.h"
 #include "src/heap/cppgc/prefinalizer-handler.h"
+#include "src/heap/cppgc/stats-collector.h"
 
 namespace cppgc {
 
@@ -160,7 +161,11 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
     // external callbacks are allowed to allocate new objects.
     ObjectAllocator::NoAllocationScope no_allocation_scope_(object_allocator_);
     marker_->FinishMarking(stack_state);
-    prefinalizer_handler_->InvokePreFinalizers();
+    {
+      StatsCollector::DisabledScope stats_scope(
+          *this, StatsCollector::kInvokePreFinalizers);
+      prefinalizer_handler_->InvokePreFinalizers();
+    }
   }
   marker_.reset();
   // TODO(chromium:1056170): replace build flag with dedicated flag.
@@ -169,6 +174,9 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
   verifier.Run(stack_state);
 #endif
   {
+    StatsCollector::EnabledScope stats(
+        *this, StatsCollector::kAtomicPauseSweepAndCompact);
+
     NoGCScope no_gc(*this);
     const Sweeper::SweepingConfig sweeping_config{
         config_.sweeping_type,
@@ -179,6 +187,14 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
 }
 
 void Heap::DisableHeapGrowingForTesting() { growing_.DisableForTesting(); }
+
+void Heap::FinalizeIncrementalGarbageCollectionIfNeeded(
+    Config::StackState stack_state) {
+  StatsCollector::EnabledScope stats_scope(
+      *this, StatsCollector::kIncrementalMarkingFinalize);
+
+  FinalizeGarbageCollection(stack_state);
+}
 
 }  // namespace internal
 }  // namespace cppgc
