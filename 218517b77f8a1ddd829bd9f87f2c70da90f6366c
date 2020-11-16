@@ -16,6 +16,46 @@
       "message": "Rebased on top of your changes, maybe take a final look.",
       "revId": "218517b77f8a1ddd829bd9f87f2c70da90f6366c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71606f5_a2f72429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:08:36Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "218517b77f8a1ddd829bd9f87f2c70da90f6366c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b38768b_206607cc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5737,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-16T22:08:36Z",
+      "side": 1,
+      "message": "I\u0027m fine with landing this as is in the interest of making incremental progress, but we\u0027ll really have to follow up here:\n(1) both of these GotoIf instructions should disappear again, by changing the implementation to handle anyref checks uniformly (by adding the anyref RTT as the first entry in any other RTT\u0027s {supertypes} array).\n(2) ref.test, ref.cast, br_on_cast must all have the same subtyping logic.",
+      "range": {
+        "startLine": 5737,
+        "startChar": 2,
+        "endLine": 5737,
+        "endChar": 75
+      },
+      "revId": "218517b77f8a1ddd829bd9f87f2c70da90f6366c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
