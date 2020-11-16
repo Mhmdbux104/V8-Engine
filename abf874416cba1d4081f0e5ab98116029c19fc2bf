@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85715ca_6c767177",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-16T15:01:59Z",
+      "side": 0,
+      "message": "I deleted these in favor of the Torque-generated ones. The only difference is that the Torque-generated ones also print inferred_name. Does this make sense?",
+      "range": {
+        "startLine": 2332,
+        "startChar": 0,
+        "endLine": 2347,
+        "endChar": 1
+      },
+      "revId": "abf874416cba1d4081f0e5ab98116029c19fc2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

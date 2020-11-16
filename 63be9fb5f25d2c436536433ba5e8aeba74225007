@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "63be9fb5f25d2c436536433ba5e8aeba74225007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93b38ab_c3b4ef06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-16T15:01:59Z",
+      "side": 1,
+      "message": "Thanks for your review! Just one quick question inline, to make sure I don\u0027t regress behavior.",
+      "revId": "63be9fb5f25d2c436536433ba5e8aeba74225007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
