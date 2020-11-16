@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e836e5c_8a3190b6",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-16T13:20:32Z",
+      "side": 1,
+      "message": "reverted",
+      "parentUuid": "5b0c85dd_28fe406f",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4115e070_63ca54da",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9633e6f5_19ee588e",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-16T13:20:32Z",
+      "side": 1,
+      "message": "lol, the auto formatter doesn\u0027t like missing semicolons :D",
+      "parentUuid": "4115e070_63ca54da",
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad2a3d4_ec29f28c",
@@ -71,6 +113,24 @@
       "writtenOn": "2020-11-16T09:58:49Z",
       "side": 1,
       "message": "looks like you broke gerrit\u0027s syntax highlighting?",
+      "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be3dcba_696e877c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-16T13:20:32Z",
+      "side": 1,
+      "message": "yup, this should work, looks like there are already gerrit issues for this.",
+      "parentUuid": "dad2a3d4_ec29f28c",
       "revId": "8e76bb987104cf1c434fe3d98cda4160501df78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
