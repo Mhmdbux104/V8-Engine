@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7491cf74_34d1184b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T11:13:22Z",
+      "side": 1,
+      "message": "Please use MachineType::PointerRepresentation(), inlined in the two uses below.",
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76804c27_17e37dbf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5227,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T11:13:22Z",
+      "side": 1,
+      "message": "Please don\u0027t squeeze this code into the middle of the inputs array population.",
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45236107_0a58b50b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5235,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T11:13:22Z",
+      "side": 1,
+      "message": "That\u0027s a double NumberConstant, which is a bit confusing here. Please use IntPtrConstant.",
+      "range": {
+        "startLine": 5235,
+        "startChar": 30,
+        "endLine": 5235,
+        "endChar": 55
+      },
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
