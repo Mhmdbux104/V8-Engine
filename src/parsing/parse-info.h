@@ -72,7 +72,8 @@ class V8_EXPORT_PRIVATE UnoptimizedCompileFlags {
   static UnoptimizedCompileFlags ForToplevelCompile(Isolate* isolate,
                                                     bool is_user_javascript,
                                                     LanguageMode language_mode,
-                                                    REPLMode repl_mode);
+                                                    REPLMode repl_mode,
+                                                    bool is_module = false);
 
   // Set-up flags for a compiling a particular function (either a lazy compile
   // or a recompile).
@@ -135,7 +136,7 @@ class V8_EXPORT_PRIVATE UnoptimizedCompileFlags {
   void SetFlagsForToplevelCompile(bool is_collecting_type_profile,
                                   bool is_user_javascript,
                                   LanguageMode language_mode,
-                                  REPLMode repl_mode);
+                                  REPLMode repl_mode, bool is_module = false);
   void SetFlagsForFunctionFromScript(Script script);
 
   uint32_t flags_;
