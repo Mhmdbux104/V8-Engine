@@ -232,7 +232,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
 
   // Indicates a new garbage collection cycle.
   void NotifyMarkingStarted(CollectionType = CollectionType::kMajor,
-                            IsForcedGC is_forced_gc = IsForcedGC::kNotForced);
+                            IsForcedGC = IsForcedGC::kNotForced);
   // Indicates that marking of the current garbage collection cycle is
   // completed.
   void NotifyMarkingCompleted(size_t marked_bytes);
