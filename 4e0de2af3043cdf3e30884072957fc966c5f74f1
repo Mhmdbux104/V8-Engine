@@ -150,6 +150,24 @@
       "parentUuid": "3cc072a0_2c8d0edf",
       "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c238b15c_e4d73372",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-16T20:48:44Z",
+      "side": 1,
+      "message": "I just wanted to say that I would prefer \"if (!VALIDATE(ok()))\" over \"if (!VALIDATE(type !\u003d kWasmBottom))\"",
+      "parentUuid": "1ea877c0_f02ee05e",
+      "revId": "4e0de2af3043cdf3e30884072957fc966c5f74f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
