@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0668c3b0_0ee33d26",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10551,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Sorry, as you found out my suggestion didn\u0027t make sense. Let\u0027s stick with what you have now, but let\u0027s rename LoadFiller to LoadRootMapWord.",
+      "parentUuid": "79d7f5bf_e9910390",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3561b4c5_2297804e",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 16
@@ -225,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0f68250_4d977059",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "You can and should use MapWord::FromMap(map) for the #else branch.\n\nFor the #ifdef branch, I agree that using MapWord(Address) is the right thing and I think now that making that constructor public was the right thing too. But please add a comment on that constructor that makes it clear what the argument is.",
+      "parentUuid": "bd65d391_8f154e8c",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a1ad8fc_00b829a5",
         "filename": "src/roots/roots.h",
         "patchSetId": 16
@@ -307,6 +349,24 @@
       "side": 1,
       "message": "I added JSObject::WriteFillerMapNoWritebarrier to replace the use of RawFastPropertyAtPutNoWriteBarrier here. It directly accepts a MapWord instead of an Object, so the Object-\u003eMapword conversion here is also removed.",
       "parentUuid": "a7baa8fd_91712f36",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908ecc33_ac703df3",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Thanks!\n\nIf you pass in the filler map word, there\u0027s no point in naming the function WriteFillerMap*. I\u0027d just name it WriteMapWord. Also please define it for now as a local function (anonymous namespace) here in this file instead of making it a JSObject method. (Unless you anticipate more usess.)",
+      "parentUuid": "13809733_a1075935",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

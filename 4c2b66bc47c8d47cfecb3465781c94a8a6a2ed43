@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577b2dd0_b3b296e4",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "The comment is a bit confusing. How about:\n\n// XORing a (non-compressed) map with this mask ensures that the two\n// low-order bits are 0b10. The 0 at the end makes this look like a Smi,\n// although real Smis have all lower 32 bits unset. We only rely on these\n// values passing as Smis in very few places.\nstatic constexpr int kMapWordXorMask \u003d 0b11;",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1fded5_f062e206",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Please don\u0027t use C casts. Use static_cast\u003cintptr_t\u003e(1) or just 1LL.\n\nBut there\u0027s still something wrong with this. If you want\n  x \u0026 ~kMapWordMetadataMask\nto clear the first 16 bits, then kMapWordMetadataMask should be:\n  0xffffLL \u003c\u003c 48\n\nBTW: I\u0027d prefer using uintptr_t for these constants and operations (for literals use ULL prefix). Address is uintptr_t after all.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d18666c_dd0c1868",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Please put the definition on one line and move the comment above that line. Also capitalise the first word of a sentence and use a period at the end.\n\nHowever, this comment here doesn\u0027t make sense to me. I see two interpretations:\n- Only a map word has the last two bits set. That\u0027s not true.\n- Only a map word has the last but one bit (corresponding to 0b10) set. That\u0027s not true either.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6366c9f5_0448f33e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Please don\u0027t use C casts (style guide).\n\nActually here we can do better:\n\n  TNode\u003cMap\u003e map \u003d LoadMap(reference.object)\n  DCHECK((std::is_base_of\u003cT, Map\u003e::value));\n  return ReinterpretCast\u003cT\u003e(map);",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293816c4_1e2cec88",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "Please add a comment here:\n// Use LoadRootMapWord instead.\n(assuming that you renamed LoadFiller as suggested)",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe3ab0d_f697c843",
+        "filename": "src/objects/property-array.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-16T18:02:17Z",
+      "side": 1,
+      "message": "MapWord",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
