@@ -33,6 +33,24 @@
       "message": "This line might not be needed actually.",
       "revId": "398ade2db235d6aea9a8ab3eb97603a857d7626b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b825e2be_ad87125c",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-16T15:45:18Z",
+      "side": 1,
+      "message": "I think we generally want a second pass through src/compile to remove most of these Allow scopes, I left it out here to prevent this ridiculously large CL from getting any bigger.",
+      "parentUuid": "eff2f465_27286f53",
+      "revId": "398ade2db235d6aea9a8ab3eb97603a857d7626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
