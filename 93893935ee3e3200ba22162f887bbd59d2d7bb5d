@@ -33,6 +33,23 @@
       "message": "Jakob, PTAL @ regex and snapshot",
       "revId": "93893935ee3e3200ba22162f887bbd59d2d7bb5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ff245c_4ce6b87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-16T10:05:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "93893935ee3e3200ba22162f887bbd59d2d7bb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
