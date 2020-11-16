@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52f53fc_b8fc43b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-16T17:44:08Z",
+      "side": 1,
+      "message": "PTAL\n\nFor now only with simple parse tests.\nWe should probably add more complex tests, but they probably have to live in the chrome, since we need a more complete embedder.",
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
