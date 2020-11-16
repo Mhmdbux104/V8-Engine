@@ -120,6 +120,23 @@
       "parentUuid": "e553c599_b2834696",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849b4503_c5e5d3c0",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-11-16T09:09:35Z",
+      "side": 1,
+      "message": "zis? Please use understandable (fully written out) variable names :)",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
