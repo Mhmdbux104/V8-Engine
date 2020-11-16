@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6828d4_343d461b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6156,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-16T15:51:09Z",
+      "side": 1,
+      "message": "I think I will handle this in a separate CL.",
+      "parentUuid": "0e96c40c_a5ad891e",
+      "range": {
+        "startLine": 6156,
+        "startChar": 46,
+        "endLine": 6156,
+        "endChar": 50
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8fe1e47e_d4a43628",
@@ -94,6 +118,30 @@
       "writtenOn": "2020-11-10T16:58:26Z",
       "side": 1,
       "message": "Shouldn\u0027t this mirror the code in wasm-compiler.cc? That\u0027d be:\n\n  return isolate_-\u003eroot_handle(RootIndex::kUndefinedValue);",
+      "range": {
+        "startLine": 1602,
+        "startChar": 17,
+        "endLine": 1602,
+        "endChar": 34
+      },
+      "revId": "c62b6156fbd2b2a23a511774c285a2b0095cab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619f847b_18d8a018",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-16T15:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a124c43_a16efa89",
       "range": {
         "startLine": 1602,
         "startChar": 17,
