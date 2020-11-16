@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6f36d2_539279dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "ptal. This CL introduces the scopes and their required backend, and adds unittests.",
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41b8cf6_93354e3f",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "This atomic counter is the same approach we currently use in blink.\nI think we should consider replacing it with a heap specific counter and use the heap itself as part of the unique id. This will make it simpler to support multiple heaps.",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ceb3be8_9b7fd713",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "In blink this method is a constexpr. I think it would be better to have it constexpr, but UNREACHABLE delegates to V8_Fatal which is not constexpr (I assume it\u0027s due to some non-chromium embedders).",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46e717d_2c1da115",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "Keeping with the same implementation as in blink, disabled scopes are still counted in the current Event and are still sent to the TracingController. That means we pay virtual method invocations even for disabled scopes.\nI think we should specialize the implementation based on TraceCategory so that we don\u0027t send disabled events to the TracingController (maybe we can even not count in the current Event, but I\u0027m not sure that\u0027s possible).\nIn the context of the standalone library, I think that makes a lot of sense since we will actually disable the scopes and not just mark them as disabled.\nwdyt?",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a7707f_b58be54a",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "In blink this DCHECK is part of IncreaseScopeTime, meaning the scope should end before we switch GCState. gc_state_ is updated in NotifySweepCompleted which is called by the Sweeper. That proved problematic for some scopes (e.g. SweepAndCompact which needs to be set up outside of Sweeper).\nThe option were:\n1) break encapsulation and call NotifySweepCompleted explicitly after returning from sweeping.\n2) Check the scope is established when a GC is active and allow it to terminate after GC ended.\nI chose option 2.",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ad3527_db2c56c2",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-16T16:19:59Z",
+      "side": 1,
+      "message": "In blink this one is called Scope. I changed it to DisabledScope to be more explicit and not have question regarding what is the default (I recall we\u0027ve add this confusion when I started working on concurrent marking).",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
