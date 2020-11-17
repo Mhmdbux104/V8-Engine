@@ -56,6 +56,30 @@
       },
       "revId": "2aefd3b9f0b7acf34af03cfa8da0d825d1a9d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb74c2c7_98f5e84a",
+        "filename": "tools/clusterfuzz/js_fuzzer/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-17T17:56:28Z",
+      "side": 1,
+      "message": "Thanks, I was not aware of that. Added a reference to that, and formatted the link as proposed (I only looked at the README in vi, so I don\u0027t really care about formatting too much...).",
+      "parentUuid": "35e288de_1d8e3964",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "2aefd3b9f0b7acf34af03cfa8da0d825d1a9d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
