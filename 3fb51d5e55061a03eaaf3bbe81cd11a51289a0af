@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfde2866_ff6b52de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-17T18:08:18Z",
+      "side": 1,
+      "message": "Thanks for the comments, let me know if you want to discuss some of the issues offline.",
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef8cf01_a322e792",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-11-17T17:18:58Z",
       "side": 1,
       "message": "This should be a CancelableTask, so that you can invalidate the task after you finished the work on the main thread. Otherwise the task may get executed after even the isolate does not exist anymore.\n\nUpdate: I did not realize at first that the main thread blocks and waits for this task to finish. As described below, the main thread should not block on a background task that may never get executed.",
+      "range": {
+        "startLine": 520,
+        "startChar": 44,
+        "endLine": 520,
+        "endChar": 49
+      },
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b749b6_e0da14a0",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-17T18:08:18Z",
+      "side": 1,
+      "message": "See reply to your other comment.",
+      "parentUuid": "fef8cf01_a322e792",
       "range": {
         "startLine": 520,
         "startChar": 44,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff21553b_1e58b08c",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-17T18:08:18Z",
+      "side": 1,
+      "message": "I think so. Copying and relocating is a bit slower than publishing, so since they happen concurrently with this change, publishing becomes the critical path and running more tasks for copying and relocating would not help.\nEven if copying and relocating was on the critical path, I think the fact that it\u0027s memory-bound significantly reduces the potential performance gain. I prototyped parallelizing this before this change and did not see any improvement.",
+      "parentUuid": "13be1620_615e4410",
+      "range": {
+        "startLine": 575,
+        "startChar": 28,
+        "endLine": 575,
+        "endChar": 46
+      },
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee8f6f60_e1bf1701",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
@@ -77,6 +142,24 @@
       "writtenOn": "2020-11-17T17:18:58Z",
       "side": 1,
       "message": "Typically the main thread should participate in the work. We don\u0027t know if the other thread will even get scheduled. If it does not get scheduled, because there is a greedy background compilation going on, we would block the main thread for a significant amount of time.",
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3eda14_31cee154",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-17T18:08:18Z",
+      "side": 1,
+      "message": "Good point. However devoting 100% of the main thread\u0027s time to copying and relocating would defeat the purpose since it would block publishing again. In the end the goal is to have a pipeline such that we can start publishing immediately and not block on each step (see dependent CLs for a prototype). This is partially done here since we don\u0027t block on copying anymore and I already see significant speedup.\nWhat do you think about adding a timeout to the Wait() so that we can detect the scenario you describe, and start contributing to background tasks only in this case?",
+      "parentUuid": "ee8f6f60_e1bf1701",
       "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
