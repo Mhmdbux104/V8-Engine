@@ -159,7 +159,7 @@ class V8_EXPORT_PRIVATE BreakIterator {
   int position_;
   int statement_position_;
   SourcePositionTableIterator source_position_iterator_;
-  DisallowHeapAllocation no_gc_;
+  DISALLOW_GARBAGE_COLLECTION(no_gc_)
 
   DISALLOW_COPY_AND_ASSIGN(BreakIterator);
 };

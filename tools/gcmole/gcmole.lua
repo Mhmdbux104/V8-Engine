@@ -345,6 +345,11 @@ local function resolve(name)
          AddCause(name, "<GC>")
       end
 
+      if name:match ",.*EnterSafepoint" then
+         gc[name] = true
+         AddCause(name, "<Safepoint>")
+      end
+
       if FLAGS.whitelist then
          for i = 1, #WHITELIST do
             if name:match(WHITELIST[i]) then
