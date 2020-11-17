@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2033e4e1_5ecafafa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7fd7ca_d3aaadfb",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f96263_d6f6cdd2",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e640c15_e19c7052",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Since this is about future map-based FB I\u0027d rather not mention it here. By \u0027eager validation\u0027, do you mean \u0027find matching maps\u0027 in the new native context?",
+      "parentUuid": "f7f96263_d6f6cdd2",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20ac1b6d_41524582",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -48,6 +84,24 @@
       "writtenOn": "2020-11-13T13:31:05Z",
       "side": 1,
       "message": "Additional work will be required will be required to match up context-specific feedback with serialized feedback.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c234cdda_33af090e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "What do you mean by \u0027match up\u0027? The deserialization step? (Since this is also about map-based FB I\u0027ll probably leave details here for future CLs.)",
+      "parentUuid": "20ac1b6d_41524582",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792e6d83_9789d28e",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dfd1faa_168ac11a",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6defea3c_f71dd52c",
@@ -169,6 +241,24 @@
       "writtenOn": "2020-11-16T10:14:37Z",
       "side": 1,
       "message": "Not from this cl, but maybe kInitialGeneration or something like that instead of 0. I am also OK as is.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59af1ed3_a86819ed",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6defea3c_f71dd52c",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98781d2f_f557b38a",
+        "filename": "src/codegen/compilation-cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Done. (Just for context: the `i` here was intended, I like to pick one-letter names for simple accessors where the meaning of the parameter is obvious.)",
+      "parentUuid": "b3c05ac6_52240f44",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849b4503_c5e5d3c0",
@@ -207,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdcf3a5_0104fbaa",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849b4503_c5e5d3c0",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54d74554_7d78d2fb",
@@ -220,6 +346,24 @@
       "writtenOn": "2020-11-16T10:14:37Z",
       "side": 1,
       "message": "Two questions here:\n1. Is this assumption always valid? I was thinking of cases where we create two closures in a native context and one of the closures execute and create a feedback vector. I guess currently this isn\u0027t possible because in compile lazy builtin we just use bytecode if it is there on SFI.\n\n2. Related to that, we don\u0027t check if sfi has optimized code in the CompileLazy builtin right? So we may end up using unoptimized code even if we have optimized code? Is that to avoid the first case I mentioned. If yes, maybe adding a comment would be good.\n\nMaybe my understanding could be wrong here.",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ac4fff_fe7d9df3",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T06:29:14Z",
+      "side": 1,
+      "message": "1: While working on follow-ups, I ran into at least one case where we *do* have a FV at this point - good catch! I haven\u0027t had time to investigate how this happens exactly. I changed the DCHECK into an `if`, this now matches logic in factory.cc.\n\n2: Right, we don\u0027t check at this point (and never have), but the prologue in the NCI code object (ECL::LowerTierUpCheck) does.",
+      "parentUuid": "54d74554_7d78d2fb",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
