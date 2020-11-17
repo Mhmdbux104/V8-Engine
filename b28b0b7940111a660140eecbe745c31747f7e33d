@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff65b6c3_5f8fc7ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:49:32Z",
+      "side": 1,
+      "message": "Looking good",
+      "revId": "b28b0b7940111a660140eecbe745c31747f7e33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0264077_ed126ba1",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:49:32Z",
+      "side": 1,
+      "message": "nit: uint8_t",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "b28b0b7940111a660140eecbe745c31747f7e33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4694cc38_b6af3a53",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:49:32Z",
+      "side": 1,
+      "message": "nit: Can we avoid the default parameters here?",
+      "range": {
+        "startLine": 208,
+        "startChar": 45,
+        "endLine": 208,
+        "endChar": 59
+      },
+      "revId": "b28b0b7940111a660140eecbe745c31747f7e33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3b2e19_cccaabd5",
+        "filename": "test/unittests/heap/cppgc/tests.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:49:32Z",
+      "side": 1,
+      "message": "nit: Can\u0027t the DelegatingTracingController below work with \"TracingController\" itself as impl type? In other words, why do we need TestTracingControllerImpl?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "b28b0b7940111a660140eecbe745c31747f7e33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ecd869_3614ec50",
+        "filename": "test/unittests/heap/cppgc/tests.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:49:32Z",
+      "side": 1,
+      "message": "nit: DelegatingTracingController?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "b28b0b7940111a660140eecbe745c31747f7e33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
