@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cf9f60_48fbdc97",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3a10dc_f6194073",
+      "range": {
+        "startLine": 32,
+        "startChar": 49,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e534e6fb_8ffce793",
@@ -88,6 +112,30 @@
       "writtenOn": "2020-11-16T20:45:00Z",
       "side": 1,
       "message": "Can we avoid exposing that one for now and expose when needed?",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4d3b71_f03a28a1",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "We already need it.\ntrace-event.h needs a way to get the TracingController. We can do that via HeapBase which holds a cppgc::Platform*, and thus cppgc::Platform needs to have a GetTracingDescriptor method.\nWe can try to make it private and make StatsCollector::InternalScope a friend so that it\u0027s not accessible by any one but us, but I don\u0027t think this is needed.",
+      "parentUuid": "e534e6fb_8ffce793",
       "range": {
         "startLine": 121,
         "startChar": 29,
@@ -147,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52a7d34e_dc395672",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "How will that be accessible to gc_metric.html? (https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/metrics/blink/gc_metric.html?q\u003dgc_metric\u0026ss\u003dchromium)\nMy understanding is that the metric computation in that file only sees what was exported in the traces and wouldn\u0027t have access to any other event object.",
+      "parentUuid": "340c9d6a_4e2145e1",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a41b8cf6_93354e3f",
         "filename": "src/heap/cppgc/stats-collector.cc",
         "patchSetId": 3
@@ -192,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7efc72_671f6d28",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Yes, it can work, I just thought that having a heap specific counter would be better (e.g. so no side-channel between heaps in the same process, although I\u0027m not sure that would be a concern).",
+      "parentUuid": "22cf0c1d_2f3b0316",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a24ad35c_7f8915a5",
@@ -205,6 +301,30 @@
       "writtenOn": "2020-11-16T20:45:00Z",
       "side": 1,
       "message": "Can we add the scopes in the followup?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5ceb1d_bd2973f9",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Replaced with a few scopes for testing purposes (which will be removed in the next CL)",
+      "parentUuid": "a24ad35c_7f8915a5",
       "range": {
         "startLine": 23,
         "startChar": 4,
@@ -238,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b33efb_64a696f4",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b93a4b7_60d353b5",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f792a207_ce6e97f2",
@@ -251,6 +395,30 @@
       "writtenOn": "2020-11-16T20:45:00Z",
       "side": 1,
       "message": "Now that I read this: Maybe epoch is a better name?",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a184fd5c_fff1e725",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f792a207_ce6e97f2",
       "range": {
         "startLine": 99,
         "startChar": 11,
@@ -308,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca290d3d_46099f63",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Replaced \"UNREACHABLE()\" with \"return nullptr\" and added DCHECKs that we never get back nullptr.",
+      "parentUuid": "7e3747d4_a7cbc977",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46e717d_2c1da115",
@@ -355,6 +547,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb1f1a7_f2707e6c",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc59645_8b9db66c",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a7707f_b58be54a",
@@ -392,6 +608,30 @@
       "side": 1,
       "message": "I remember deliberately choosing 1) here to avoid the scenario where we increase a scope time of a GC cycle that is already over and miss out on reporting in the current cycle.\n\nI think 1) is the better option.",
       "parentUuid": "57a7707f_b58be54a",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4c8ef7_27acd95b",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "Consider the following example (visible in the next CL):\nThe kAtomicPauseSweepAndCompact scope needs to cover in CppHeap both compaction and sweeping, which means we shouldn\u0027t inline the scope to one of these phases and we should place it in CppHeap::TraceEpilogue.\nNotifySweepCompleted is called from the sweeper when we finish sweeping. Due to concurrent marking, it should be sweeper that notifies and we shouldn\u0027t notify from CppHeap. However, if sweeping is atomic, we notify before returning from Sweeper::Start, i.e. when the kAtomicPauseSweepAndCompact scope is still active.\n\nHaving the DCHECK on scope destruction would make complicate the implementation (imo significantly). I think the current implementation avoids that and also avoids risk of missing a scope (since InternalScope keeps a reference to the current event when it is created).\n\nwdyt?",
+      "parentUuid": "670039ac_724efeac",
       "range": {
         "startLine": 153,
         "startChar": 6,
@@ -462,6 +702,30 @@
       "writtenOn": "2020-11-17T12:40:39Z",
       "side": 1,
       "message": "Is the plan to periodically sync with V8\u0027s file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b844518_0a58c328",
+        "filename": "src/heap/cppgc/trace-event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:07:29Z",
+      "side": 1,
+      "message": "In my opinion, the plan is to eventually split V8\u0027s file into a V8 specific file (the parts that require Isolate) and a shared file for everything else.\nDoing so will make this file obsolete.",
+      "parentUuid": "b0dc08e3_d7742f22",
       "range": {
         "startLine": 1,
         "startChar": 0,
