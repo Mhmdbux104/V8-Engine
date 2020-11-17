@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d99ed8_fcb1369b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-11-17T23:23:19Z",
+      "side": 1,
+      "message": "Yang and Victor- could you roll the DEPS of Node-CI to ICU 68-1? (7db579a73addda0edb2bb83465ae51bcdc601af7 would be ideal since it come with some important bug fix)",
+      "revId": "e732602ba74458b166bc82dcc0bc979343bb9f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
