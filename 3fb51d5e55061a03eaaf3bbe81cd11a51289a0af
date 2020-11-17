@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef8cf01_a322e792",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-17T17:18:58Z",
+      "side": 1,
+      "message": "This should be a CancelableTask, so that you can invalidate the task after you finished the work on the main thread. Otherwise the task may get executed after even the isolate does not exist anymore.\n\nUpdate: I did not realize at first that the main thread blocks and waits for this task to finish. As described below, the main thread should not block on a background task that may never get executed.",
+      "range": {
+        "startLine": 520,
+        "startChar": 44,
+        "endLine": 520,
+        "endChar": 49
+      },
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13be1620_615e4410",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-17T17:18:58Z",
+      "side": 1,
+      "message": "Is it enough to use just a single task?",
+      "range": {
+        "startLine": 575,
+        "startChar": 28,
+        "endLine": 575,
+        "endChar": 46
+      },
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8f6f60_e1bf1701",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-17T17:18:58Z",
+      "side": 1,
+      "message": "Typically the main thread should participate in the work. We don\u0027t know if the other thread will even get scheduled. If it does not get scheduled, because there is a greedy background compilation going on, we would block the main thread for a significant amount of time.",
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
