@@ -172,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "914f8046_9a315fe0",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:52:44Z",
+      "side": 1,
+      "message": "We get the TracingController through the platform so that we can get the TracingController from libplatform when using cppgc\u0027s DefaultPlatform.\nGoing through HeapBase would break that imo.\nThe macros are less of an issue since that specific parts differs between the standalone macro implementation and v8\u0027s implementation.\n\nWe could store the platform\u0027s TracingController in HeapBase when creating the heap and use that instead, but that might break since the TracingController could theoretically change during execution (e.g. v8::platform::DefaultPlatform::SetTracingController) which will break our scopes.",
+      "parentUuid": "19e83559_b801f308",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0677a29e_b82a6dd2",
         "filename": "src/heap/cppgc/marker.h",
         "patchSetId": 3
@@ -538,6 +562,30 @@
       "side": 1,
       "message": "Why not remove the default case at all which makes the compiler check that all cases are handled?",
       "parentUuid": "ca290d3d_46099f63",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2800ce4b_65650fc8",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T17:52:44Z",
+      "side": 1,
+      "message": "Because then the kNumScopeIds value is unhandled 😞",
+      "parentUuid": "e3fb4ac4_76956104",
       "range": {
         "startLine": 107,
         "startChar": 21,
