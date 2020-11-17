@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "390c7756_8ed4f307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-17T12:40:39Z",
+      "side": 1,
+      "message": "lgtm from my side",
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3a10dc_f6194073",
@@ -94,6 +111,30 @@
       "writtenOn": "2020-11-16T20:45:00Z",
       "side": 1,
       "message": "I cannot come up with anything better but I am not excited about this name :/",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340c9d6a_4e2145e1",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-17T12:40:39Z",
+      "side": 1,
+      "message": "After the metrics refactoring, I think we can remove this because the epoch field in a trace-event would be sufficient to lookup whether a GC is forced or not. (We would emit an instant event describing the current GC for the given epoch).",
+      "parentUuid": "0677a29e_b82a6dd2",
       "range": {
         "startLine": 52,
         "startChar": 15,
@@ -403,6 +444,29 @@
         "startChar": 8,
         "endLine": 189,
         "endChar": 21
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0dc08e3_d7742f22",
+        "filename": "src/heap/cppgc/trace-event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-17T12:40:39Z",
+      "side": 1,
+      "message": "Is the plan to periodically sync with V8\u0027s file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
       },
       "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
