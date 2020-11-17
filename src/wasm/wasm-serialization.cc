@@ -506,7 +506,8 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   bool Read(Reader* reader);
 
  private:
-  friend class NativeModuleDeserializerTask;
+  friend class ReadAndAllocTask;
+  friend class CopyAndRelocTask;
 
   bool ReadHeader(Reader* reader);
   DeserializationUnit ReadCodeAndAlloc(int fn_index, Reader* reader);
@@ -517,14 +518,51 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   bool read_called_;
 };
 
-class NativeModuleDeserializerTask : public Task {
+class ReadAndAllocTask : public Task {
  public:
-  NativeModuleDeserializerTask(NativeModuleDeserializer* deserializer,
-                               DeserializationQueue& reloc_queue,
-                               DeserializationQueue& publish_queue)
+  ReadAndAllocTask(NativeModule* native_module,
+                   NativeModuleDeserializer* deserializer, Reader* reader,
+                   DeserializationQueue& reloc_queue)
+      : native_module_(native_module),
+        deserializer_(deserializer),
+        reader_(reader),
+        reloc_queue_(reloc_queue) {}
+
+  void Run() override {
+    uint32_t total_fns = native_module_->num_functions();
+    uint32_t first_wasm_fn = native_module_->num_imported_functions();
+
+    auto batch = std::make_unique<std::vector<DeserializationUnit>>();
+    for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
+      DeserializationUnit unit = deserializer_->ReadCodeAndAlloc(i, reader_);
+      if (unit.code) {
+        batch->push_back(std::move(unit));
+      }
+      constexpr int kBatchSize = 100;
+      if (batch->size() == kBatchSize) {
+        reloc_queue_.Add(std::move(batch));
+        batch = std::make_unique<std::vector<DeserializationUnit>>();
+      }
+    }
+    reloc_queue_.Add(std::move(batch));
+    reloc_queue_.Add(nullptr);
+  }
+
+ private:
+  NativeModule* native_module_;
+  NativeModuleDeserializer* deserializer_;
+  Reader* reader_;
+  DeserializationQueue& reloc_queue_;
+};
+
+class CopyAndRelocTask : public Task {
+ public:
+  CopyAndRelocTask(NativeModuleDeserializer* deserializer,
+                   DeserializationQueue& publish_queue,
+                   DeserializationQueue& reloc_queue)
       : deserializer_(deserializer),
-        reloc_queue_(reloc_queue),
-        publish_queue_(publish_queue) {}
+        publish_queue_(publish_queue),
+        reloc_queue_(reloc_queue) {}
 
   void Run() override {
     CODE_SPACE_WRITE_SCOPE
@@ -541,8 +579,8 @@ class NativeModuleDeserializerTask : public Task {
 
  private:
   NativeModuleDeserializer* deserializer_;
-  DeserializationQueue& reloc_queue_;
   DeserializationQueue& publish_queue_;
+  DeserializationQueue& reloc_queue_;
 };
 
 NativeModuleDeserializer::NativeModuleDeserializer(NativeModule* native_module)
@@ -553,31 +591,17 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
   read_called_ = true;
 
   if (!ReadHeader(reader)) return false;
-  uint32_t total_fns = native_module_->num_functions();
-  uint32_t first_wasm_fn = native_module_->num_imported_functions();
   WasmCodeRefScope wasm_code_ref_scope;
 
-  DeserializationQueue reloc_queue;
   DeserializationQueue publish_queue;
-  auto task = std::make_unique<NativeModuleDeserializerTask>(this, reloc_queue,
-                                                             publish_queue);
-  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+  DeserializationQueue reloc_queue;
 
-  auto batch = std::make_unique<std::vector<DeserializationUnit>>();
-  for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
-    DeserializationUnit unit = ReadCodeAndAlloc(i, reader);
-    if (unit.code) {
-      batch->push_back(std::move(unit));
-    }
-    constexpr int kBatchSize = 100;
-    if (batch->size() == kBatchSize) {
-      reloc_queue.Add(std::move(batch));
-      batch = std::make_unique<std::vector<DeserializationUnit>>();
-    }
-  }
-
-  reloc_queue.Add(std::move(batch));
-  reloc_queue.Add(nullptr);
+  auto read_task = std::make_unique<ReadAndAllocTask>(native_module_, this,
+                                                      reader, reloc_queue);
+  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(read_task));
+  auto copy_task =
+      std::make_unique<CopyAndRelocTask>(this, publish_queue, reloc_queue);
+  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(copy_task));
 
   for (;;) {
     auto batch = publish_queue.Pop();
