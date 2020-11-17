@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2384a474_24bb059d",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-17T13:10:34Z",
+      "side": 1,
+      "message": "Is the plan to make this a parallel Job in the end, or will this ever stay a single task?",
+      "revId": "b018be23c884933ff8d51e8250323b3b5745cc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
