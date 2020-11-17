@@ -509,3 +509,195 @@ function assertIteratorResult(value, done, result) {
     }
   }, ReferenceError);
 })();
+
+
+// The following tests deal with computed and statically known properties
+// of the same name overwriting each other.
+//
+// More concretely, we consider the cases where:
+// The computed property appears ...
+//   - before an existing data property           (case 1)
+//   - after an existing data property            (case 2)
+//   - before an existing getter and setter pair  (case 3)
+//   - before an existing getter xor setter       (case 4)
+//   - after an existing getter and setter pair   (case 5)
+//   - after an existing getter xor setter        (case 6)
+//
+// For each of the 6 cases above, there exists A and B variants, indicating
+// whether the computed property refers to an accessor (variant A) or a
+// plain property (variant B).
+
+function TestOverwritingFunHelper(o) {
+  assertEquals('A', o.a());
+  assertEquals('B', o.b());
+  assertEquals('C', o.c());
+  assertEquals('D', o.d());
+  var proto = o.constructor.prototype;
+  assertArrayEquals([], Object.keys(proto));
+  assertArrayEquals(['constructor', 'a', 'b', 'c', 'd'],
+                    Object.getOwnPropertyNames(proto));
+}
+
+
+function TestOverwritingPropHelper(o, test_setter) {
+  assertEquals('A', o.a());
+  assertEquals('B', o.b);
+  assertEquals('C', o.c());
+  assertEquals('D', o.d());
+  if (test_setter) {
+    o.b = '123';
+    assertEquals('123', o.x);
+  }
+  var proto = o.constructor.prototype;
+  assertArrayEquals([], Object.keys(proto));
+  assertArrayEquals(['constructor', 'a', 'b', 'c', 'd'],
+                    Object.getOwnPropertyNames(proto));
+}
+
+
+(function TestOverwriting1A() {
+  class C {
+    a() { return 'A'}
+    get [ID('b')]() { return 'Bx'; }
+    c() { return 'C'; }
+    b() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingFunHelper(new C());
+})();
+
+
+(function TestOverwriting1B() {
+  class C {
+    a() { return 'A'}
+    [ID('b')]() { return 'Bx'; }
+    c() { return 'C'; }
+    b() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingFunHelper(new C());
+})();
+
+
+(function TestOverwriting2A() {
+  class C {
+    a() { return 'A'}
+    b() { return 'Bx'; }
+    c() { return 'C'; }
+    get [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), false);
+})();
+
+
+(function TestOverwriting2B() {
+  class C {
+    a() { return 'A'}
+    b() { return 'Bx'; }
+    c() { return 'C'; }
+    [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingFunHelper(new C());
+})();
+
+
+(function TestOverwriting3A() {
+  class C {
+    a() { return 'A'}
+    get [ID('b')]() { return 'Bx'; }
+    c() { return 'C'; }
+    get b() { return 'B'; }
+    set b(foo) { this.x = foo; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), true);
+})();
+
+
+(function TestOverwriting3B() {
+  class C {
+    a() { return 'A'}
+    [ID('b')]() { return 'B'; }
+    c() { return 'C'; }
+    get b() { return 'B'; }
+    set b(foo) { this.x = foo; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), true);
+})();
+
+
+(function TestOverwriting4A() {
+  class C {
+    a() { return 'A'}
+    get [ID('b')]() { return 'Bx'; }
+    c() { return 'C'; }
+    get b() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), false);
+})();
+
+
+(function TestOverwriting4B() {
+  class C {
+    a() { return 'A'}
+    [ID('b')]() { return 'B'; }
+    c() { return 'C'; }
+    get b() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), false);
+})();
+
+
+(function TestOverwriting5A() {
+  class C {
+    a() { return 'A'}
+    get b() { return 'Bx'; }
+    set b(foo) { this.x = foo; }
+    c() { return 'C'; }
+    get [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), true);
+})();
+
+
+(function TestOverwriting5B() {
+  class C {
+    a() { return 'A'}
+    get b() { return 'Bx'; }
+    set b(foo) { this.x = foo; }
+    c() { return 'C'; }
+    [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingFunHelper(new C(), true);
+})();
+
+
+(function TestOverwriting6A() {
+  class C {
+    a() { return 'A'}
+    set b(foo) { this.x = foo; }
+    c() { return 'C'; }
+    get [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingPropHelper(new C(), true);
+})();
+
+
+(function TestOverwriting6B() {
+  class C {
+    a() { return 'A'}
+    set b(foo) { this.x = foo; }
+    c() { return 'C'; }
+    [ID('b')]() { return 'B'; }
+    d() { return 'D'; }
+  }
+  TestOverwritingFunHelper(new C());
+})();
