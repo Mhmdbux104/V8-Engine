@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a0bb1f_d7ae68f3",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-17T06:58:54Z",
+      "side": 1,
+      "message": "Note to reviewers: not everything is used, but I added everything for completeness sake.",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 464,
+        "endChar": 22
+      },
+      "revId": "65f89040444ce73e5b2f7d52aeef8cdd2195bf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdd9fb7_d7bd5581",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-17T06:58:54Z",
+      "side": 1,
+      "message": "Note to reviewers: I could do a check if the index is an immediate, and use the MRI addressing mode. I can do that in a follow up, wanted to keep this change more straightforward.",
+      "range": {
+        "startLine": 619,
+        "startChar": 26,
+        "endLine": 619,
+        "endChar": 47
+      },
+      "revId": "65f89040444ce73e5b2f7d52aeef8cdd2195bf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
