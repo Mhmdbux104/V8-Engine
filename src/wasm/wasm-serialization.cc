@@ -473,6 +473,30 @@ struct DeserializationUnit {
   std::unique_ptr<WasmCode> code;
 };
 
+class PublishQueue {
+ public:
+  void Add(std::unique_ptr<std::vector<DeserializationUnit>> batch) {
+    base::MutexGuard guard(&mutex_);
+    queue_.push(std::move(batch));
+    cv_.NotifyOne();
+  }
+
+  std::unique_ptr<std::vector<DeserializationUnit>> Pop() {
+    base::MutexGuard guard(&mutex_);
+    while (queue_.empty()) {
+      cv_.Wait(&mutex_);
+    }
+    auto to_publish = std::move(queue_.front());
+    queue_.pop();
+    return to_publish;
+  }
+
+ private:
+  base::Mutex mutex_;
+  base::ConditionVariable cv_;
+  std::queue<std::unique_ptr<std::vector<DeserializationUnit>>> queue_;
+};
+
 class V8_EXPORT_PRIVATE NativeModuleDeserializer {
  public:
   explicit NativeModuleDeserializer(NativeModule*);
@@ -482,13 +506,46 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
   bool Read(Reader* reader);
 
  private:
+  friend class NativeModuleDeserializerTask;
+
   bool ReadHeader(Reader* reader);
   DeserializationUnit ReadCodeAndAlloc(int fn_index, Reader* reader);
   void CopyAndRelocate(DeserializationUnit& unit);
-  void Publish(DeserializationUnit unit);
+  void Publish(std::unique_ptr<std::vector<DeserializationUnit>> batch);
 
   NativeModule* const native_module_;
   bool read_called_;
+};
+
+class NativeModuleDeserializerTask : public Task {
+ public:
+  NativeModuleDeserializerTask(std::vector<DeserializationUnit>& units,
+                               NativeModuleDeserializer* deserializer,
+                               PublishQueue& publish_queue)
+      : queue_(units),
+        deserializer_(deserializer),
+        publish_queue_(publish_queue) {}
+
+  void Run() override {
+    CODE_SPACE_WRITE_SCOPE
+    auto to_publish = std::make_unique<std::vector<DeserializationUnit>>();
+    for (size_t i = 0; i < queue_.size(); ++i) {
+      deserializer_->CopyAndRelocate(queue_[i]);
+      to_publish->push_back(std::move(queue_[i]));
+      constexpr int kBatchSize = 100;
+      if (to_publish->size() == kBatchSize) {
+        publish_queue_.Add(std::move(to_publish));
+        to_publish = std::make_unique<std::vector<DeserializationUnit>>();
+      }
+    }
+    publish_queue_.Add(std::move(to_publish));
+    publish_queue_.Add(nullptr);
+  }
+
+ private:
+  std::vector<DeserializationUnit>& queue_;
+  NativeModuleDeserializer* deserializer_;
+  PublishQueue& publish_queue_;
 };
 
 NativeModuleDeserializer::NativeModuleDeserializer(NativeModule* native_module)
@@ -503,20 +560,24 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
   uint32_t first_wasm_fn = native_module_->num_imported_functions();
   WasmCodeRefScope wasm_code_ref_scope;
   std::vector<DeserializationUnit> units;
+  units.reserve(total_fns - first_wasm_fn);
+
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
     DeserializationUnit unit = ReadCodeAndAlloc(i, reader);
     if (unit.code) {
       units.push_back(std::move(unit));
     }
   }
-  {
-    CODE_SPACE_WRITE_SCOPE
-    for (DeserializationUnit& unit : units) {
-      CopyAndRelocate(unit);
-    }
-  }
-  for (DeserializationUnit& unit : units) {
-    Publish(std::move(unit));
+
+  PublishQueue publish_queue;
+  auto task = std::make_unique<NativeModuleDeserializerTask>(units, this,
+                                                             publish_queue);
+  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+
+  for (;;) {
+    auto batch = publish_queue.Pop();
+    if (!batch) break;
+    Publish(std::move(batch));
   }
   return reader->current_size() == 0;
 }
@@ -617,14 +678,19 @@ void NativeModuleDeserializer::CopyAndRelocate(DeserializationUnit& unit) {
   }
 }
 
-void NativeModuleDeserializer::Publish(DeserializationUnit unit) {
-  WasmCode* published_code = native_module_->PublishCode(std::move(unit).code);
-  published_code->MaybePrint();
-  published_code->Validate();
+void NativeModuleDeserializer::Publish(
+    std::unique_ptr<std::vector<DeserializationUnit>> batch) {
+  DCHECK_NOT_NULL(batch);
+  for (auto& unit : *batch) {
+    WasmCode* published_code =
+        native_module_->PublishCode(std::move(unit).code);
+    published_code->MaybePrint();
+    published_code->Validate();
 
-  // Finally, flush the icache for that code.
-  FlushInstructionCache(published_code->instructions().begin(),
-                        published_code->instructions().size());
+    // Finally, flush the icache for that code.
+    FlushInstructionCache(published_code->instructions().begin(),
+                          published_code->instructions().size());
+  }
 }
 
 bool IsSupportedVersion(Vector<const byte> header) {
