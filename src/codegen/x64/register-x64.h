@@ -218,6 +218,7 @@ constexpr Register kRootRegister = r13;  // callee save
 constexpr Register kOffHeapTrampolineRegister = kScratchRegister;
 
 constexpr DoubleRegister kFPReturnRegister0 = xmm0;
+constexpr DoubleRegister kFPReturnRegisterWasm = xmm1;
 
 }  // namespace internal
 }  // namespace v8
