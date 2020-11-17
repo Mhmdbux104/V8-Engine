@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48bfb839_6403bdec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-17T14:17:33Z",
+      "side": 1,
+      "message": "places",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "17f65d6b6cdc6fc7699acd84eecad4f20ad245d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "95b2be80_d5d05a52",
@@ -14,6 +37,23 @@
       "writtenOn": "2020-11-17T12:29:46Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "17f65d6b6cdc6fc7699acd84eecad4f20ad245d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb84b043_52bca9fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-17T14:17:33Z",
+      "side": 1,
+      "message": "LGTM with one typo.",
       "revId": "17f65d6b6cdc6fc7699acd84eecad4f20ad245d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
