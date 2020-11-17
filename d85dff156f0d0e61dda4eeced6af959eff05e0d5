@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e66d5b4_2fc544e7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3273513e_77c4b8fc",
+      "range": {
+        "startLine": 2313,
+        "startChar": 26,
+        "endLine": 2313,
+        "endChar": 52
+      },
+      "revId": "d85dff156f0d0e61dda4eeced6af959eff05e0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e8b57c_f58bd5a0",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-16T11:22:04Z",
       "side": 1,
       "message": "!\u003d kNullAddress",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 15
+      },
+      "revId": "d85dff156f0d0e61dda4eeced6af959eff05e0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656831c8_bffd4b71",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e8b57c_f58bd5a0",
       "range": {
         "startLine": 258,
         "startChar": 6,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4396042_53d70693",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ac1c718_8f4c1a17",
+      "revId": "d85dff156f0d0e61dda4eeced6af959eff05e0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51fb6fe4_93a40fce",
@@ -111,6 +177,30 @@
       "writtenOn": "2020-11-17T13:52:59Z",
       "side": 1,
       "message": "There is a code_map_for_test() method but it\u0027s recent so you might need to rebase to get it: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/profiler/cpu-profiler.h;l\u003d340;drc\u003d2c95775d3158ceb97adfd1651e94c51d934e0d50",
+      "range": {
+        "startLine": 3887,
+        "startChar": 27,
+        "endLine": 3888,
+        "endChar": 39
+      },
+      "revId": "d85dff156f0d0e61dda4eeced6af959eff05e0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3703e962_1645deeb",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fb6fe4_93a40fce",
       "range": {
         "startLine": 3887,
         "startChar": 27,

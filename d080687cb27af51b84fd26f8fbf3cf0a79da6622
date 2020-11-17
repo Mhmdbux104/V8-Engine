@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c55a7ed_19d33c56",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7491cf74_34d1184b",
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76804c27_17e37dbf",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d34efa8_24ade370",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5227,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76804c27_17e37dbf",
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45236107_0a58b50b",
@@ -48,6 +84,30 @@
       "writtenOn": "2020-11-16T11:13:22Z",
       "side": 1,
       "message": "That\u0027s a double NumberConstant, which is a bit confusing here. Please use IntPtrConstant.",
+      "range": {
+        "startLine": 5235,
+        "startChar": 30,
+        "endLine": 5235,
+        "endChar": 55
+      },
+      "revId": "d080687cb27af51b84fd26f8fbf3cf0a79da6622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0affbbbf_3fbee598",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5235,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-17T16:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45236107_0a58b50b",
       "range": {
         "startLine": 5235,
         "startChar": 30,
