@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e3bb0d0_b8c5667a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T13:17:18Z",
+      "side": 1,
+      "message": "If possible I\u0027d prefer if for now you take the prototype chain dependencies in the reducer, like we do it for non-minimorphic accesses.\n\nRegarding (1): I\u0027m not familiar with the prototype validity cell, I don\u0027t think TF looks at this at all.",
+      "parentUuid": "014d90ab_4eaa72a0",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb320781_6bef3d5c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
