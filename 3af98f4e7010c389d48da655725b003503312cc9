@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c25e475_2c2f03cd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b2d9b6_b6b57a5a",
+      "range": {
+        "startLine": 1875,
+        "startChar": 28,
+        "endLine": 1875,
+        "endChar": 35
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc7f6162_7df6c771",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-17T14:27:22Z",
       "side": 1,
       "message": "Can the number of inputs befor first arguments change?\n\nIf not, I find a non-loop version preferable:\n\nProcessInput\u003cT\u003e(node, JSWasmCallNode::TargetIndex(), UseInfo::Any());\nProcessInput\u003cT\u003e(node, JSWasmCallNode::ReceiverIndex(), UseInfo::Any());",
+      "range": {
+        "startLine": 1876,
+        "startChar": 4,
+        "endLine": 1877,
+        "endChar": 47
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7abbdf_7d18e6e6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7f6162_7df6c771",
       "range": {
         "startLine": 1876,
         "startChar": 4,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4afeff9f_7641b2ee",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "This is used when building the JSToWasm wrapper graph in WasmWrapperGraphBuilder::BuildJSToWasmWrapper (wasm-compiler.cc) to check if it needs to call WasmWrapperGraphBuilder::FromJS(param, ...) to do the type conversion or it can just pass the parameter Node as it is because it can be directly converted.",
+      "parentUuid": "1242a75f_bc501a88",
+      "range": {
+        "startLine": 1891,
+        "startChar": 24,
+        "endLine": 1891,
+        "endChar": 69
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe655a9a_bfbffef7",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 24
@@ -117,6 +189,30 @@
       "writtenOn": "2020-11-17T14:27:22Z",
       "side": 1,
       "message": "Why JSCallOrConstructNode here and not JSWasmCallNode?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 28,
+        "endLine": 1893,
+        "endChar": 64
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1e366a_a60911f3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe655a9a_bfbffef7",
       "range": {
         "startLine": 1893,
         "startChar": 28,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c609963d_632e5ab8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "Without that SetType() there are runtime errors in:\n\n#\n# Fatal error in ../../src/compiler/representation-change.cc, line 1483\n# RepresentationChangerError: node #31:JSWasmCall of kRepWord32 (Any) cannot be changed to kRepTagged\n#\n#\n#\n#FailureMessage Object: 000000EF1A3F93C8\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n        V8_Fatal [0x00007FFB1CDD3ACB+283] (c:\\dev\\v8\\src\\base\\logging.cc:166)\n        v8::internal::compiler::RepresentationChanger::TypeError [0x00007FFACEA396FB+427] (c:\\dev\\v8\\src\\compiler\\representation-change.cc:1485)\n        v8::internal::compiler::RepresentationChanger::GetTaggedRepresentationFor [0x00007FFACEA3B5B8+1128] (c:\\dev\\v8\\src\\compiler\\representation-change.cc:542)\n        v8::internal::compiler::RepresentationChanger::GetRepresentationFor [0x00007FFACEA38FB1+1441] (c:\\dev\\v8\\src\\compiler\\representation-change.cc:207)\n        v8::internal::compiler::RepresentationSelector::ConvertInput [0x00007FFACEAB30FB+843] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:851)\n        v8::internal::compiler::RepresentationSelector::ProcessInput\u003cv8::internal::compiler::LOWER\u003e [0x00007FFACEAB2D94+292] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:4222)\n        v8::internal::compiler::RepresentationSelector::VisitReturn\u003cv8::internal::compiler::LOWER\u003e [0x00007FFACEAF735B+171] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:897)\n        v8::internal::compiler::RepresentationSelector::VisitNode\u003cv8::internal::compiler::LOWER\u003e [0x00007FFACEAF15E4+42740] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:3810)\n        v8::internal::compiler::RepresentationSelector::RunLowerPhase [0x00007FFACEABFA7D+525] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:678)\n        v8::internal::compiler::RepresentationSelector::Run [0x00007FFACEAB3EF0+64] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:700)\n        v8::internal::compiler::SimplifiedLowering::LowerAllNodes [0x00007FFACEAB3C8E+318] (c:\\dev\\v8\\src\\compiler\\simplified-lowering.cc:4319)\n\n\n\nPassing the type as 3rd arg of SetOutput() doesn\u0027t help. I see that \u0027restriction_type\u0027 is only used in SetOutput\u003cPROPAGATE\u003e:\n\ntemplate \u003c\u003e\nvoid RepresentationSelector::SetOutput\u003cPROPAGATE\u003e(\n    Node* node, MachineRepresentation representation, Type restriction_type) {\n  NodeInfo* const info \u003d GetInfo(node);\n  info-\u003eset_restriction_type(restriction_type);\n}\n\ntemplate \u003c\u003e\nvoid RepresentationSelector::SetOutput\u003cRETYPE\u003e(\n    Node* node, MachineRepresentation representation, Type restriction_type) {\n  NodeInfo* const info \u003d GetInfo(node);\n  DCHECK(info-\u003erestriction_type().Is(restriction_type));\n  DCHECK(restriction_type.Is(info-\u003erestriction_type()));\n  info-\u003eset_output(representation);\n}\n\ntemplate \u003c\u003e\nvoid RepresentationSelector::SetOutput\u003cLOWER\u003e(\n    Node* node, MachineRepresentation representation, Type restriction_type) {\n  NodeInfo* const info \u003d GetInfo(node);\n  DCHECK_EQ(info-\u003erepresentation(), representation);\n  DCHECK(info-\u003erestriction_type().Is(restriction_type));\n  DCHECK(restriction_type.Is(info-\u003erestriction_type()));\n  USE(info);\n}",
+      "parentUuid": "542dbae0_2f0f126b",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1912,
+        "endChar": 76
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b924690e_3f994920",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 24
@@ -163,6 +283,30 @@
       "writtenOn": "2020-11-17T14:27:22Z",
       "side": 1,
       "message": "see above",
+      "range": {
+        "startLine": 1915,
+        "startChar": 6,
+        "endLine": 1915,
+        "endChar": 49
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58782113_404ba102",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-17T15:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b924690e_3f994920",
       "range": {
         "startLine": 1915,
         "startChar": 6,
