@@ -88,6 +88,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17ad3fa_cffff135",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "This is already checked for all cases in VisitLoad.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc89dbf_6e9e2906",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "Please remove these here too and check for all cases in VisitStore.\n\nIn fact please check it also in an architecture independent manner in the Load and Store operators:\nMachineOperatorBuilder::Store and MachineOperatorBuilder::Load",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439b4999_208f81a8",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "Please move this up.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "293816c4_1e2cec88",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 19
@@ -99,6 +150,103 @@
       "writtenOn": "2020-11-16T18:02:17Z",
       "side": 1,
       "message": "Please add a comment here:\n// Use LoadRootMapWord instead.\n(assuming that you renamed LoadFiller as suggested)",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc14a80_38a02dd9",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "Did you consider what I had written in my very first message:\nInstead of adding a flag to MachineType and to StoreRepresentation, could we instead introduce a new MachineRepresentation for packed maps?",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033313b8_7dacd23f",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "You\u0027re loading the packed map word here, so TaggedPointer seems wrong. I think you should use AnyTagged() or perhaps UInt64().",
+      "range": {
+        "startLine": 366,
+        "startChar": 62,
+        "endLine": 366,
+        "endChar": 75
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c937534b_93576fcb",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "This path will never be taken. How about putting the whole function inside #ifdef, as well as its call (together with a DCHECK at the call site that the in_header flag is false otherwise).",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a638321b_e1600630",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "Here and elsewhere, please spell this out (\"machine_type\").",
+      "range": {
+        "startLine": 420,
+        "startChar": 14,
+        "endLine": 420,
+        "endChar": 20
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bf6eee_19b7f9a7",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T08:21:15Z",
+      "side": 1,
+      "message": "This appears to be a property of FieldAccess and should be checked in its constructor.",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
