@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cfa844_cc6a9b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T16:08:35Z",
+      "side": 1,
+      "message": "Reverted due to mac arm breakage. Note, it\u0027s not on CQ yet because of resource constraints. You can use an optional trybot though. It also fails with simulator:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20release%20builder/1210",
+      "revId": "800307f6a5dda215056f30e9ddef0eda8456f90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
