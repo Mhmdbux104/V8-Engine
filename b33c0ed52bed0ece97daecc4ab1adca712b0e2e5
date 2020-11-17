@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd4fa86_dea74f87",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-17T09:56:15Z",
+      "side": 1,
+      "message": "Oh ok. I think those maps might get serialized anyway for other reasons. So may be not a lot of overhead :)",
+      "parentUuid": "bf2c3d87_4bd02f3c",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176f5f94_2e225dc9",
