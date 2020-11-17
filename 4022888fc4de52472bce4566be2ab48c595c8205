@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580a2c52_cbecef37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-17T18:02:26Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd7402b_8e651054",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-17T18:02:26Z",
+      "side": 1,
+      "message": "At this point I\u0027m lost, can\u0027t figure out inside which ifs we are now.\n\nWould it make sense to add a comment to the } else { line:\n\n} else {  // if (existing_value.IsAccessorPair()) ends\n\nI know you added DCHECKs for this purpose, but now it\u0027s not clear which of the 2 DCHECKs addresses the block that just ended and which is deeper.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60adf0d_32f843e5",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-17T18:02:26Z",
+      "side": 1,
+      "message": "In which sense? The DCHECK_IMPLIES above seem to tell us that existing_value is the AccessorInfo for \"length\" in that case.",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 67
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9f6b4d_b2de2abe",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-17T18:02:26Z",
+      "side": 1,
+      "message": "This is a quite long and very nested function (6 levels at least!). Would it be possible to structure this differently?\n\nYou might be able to decrease the nesting level by adding \"return\"s in suitable places. It would also play well with your DCHECKs I think. Not sure if that would make this func easier to understand.\n\n(Not insisting you do that in this CL though.)",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 1
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0502f6b_1d3d6362",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-17T18:02:26Z",
+      "side": 1,
+      "message": "Since you already found many more bugs by adding more tests, it might not be overkill to add a test where the computed property is between a getter and a setter. Should be covered by the other cases but... for completeness!",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 703,
+        "endChar": 5
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
