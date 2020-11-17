@@ -145,16 +145,18 @@ PropertyAccessInfo PropertyAccessInfo::StringLength(Zone* zone,
 
 // static
 MinimorphicLoadPropertyAccessInfo MinimorphicLoadPropertyAccessInfo::DataField(
-    int offset, bool is_inobject, Representation field_representation,
-    Type field_type) {
+    int offset, bool is_inobject, MaybeHandle<JSObject> holder,
+    Representation field_representation, Type field_type) {
   return MinimorphicLoadPropertyAccessInfo(kDataField, offset, is_inobject,
-                                           field_representation, field_type);
+                                           holder, field_representation,
+                                           field_type);
 }
 
 // static
 MinimorphicLoadPropertyAccessInfo MinimorphicLoadPropertyAccessInfo::Invalid() {
   return MinimorphicLoadPropertyAccessInfo(
-      kInvalid, -1, false, Representation::None(), Type::None());
+      kInvalid, -1, false, MaybeHandle<JSObject>(), Representation::None(),
+      Type::None());
 }
 
 PropertyAccessInfo::PropertyAccessInfo(Zone* zone)
@@ -206,11 +208,12 @@ PropertyAccessInfo::PropertyAccessInfo(
 }
 
 MinimorphicLoadPropertyAccessInfo::MinimorphicLoadPropertyAccessInfo(
-    Kind kind, int offset, bool is_inobject,
+    Kind kind, int offset, bool is_inobject, MaybeHandle<JSObject> holder,
     Representation field_representation, Type field_type)
     : kind_(kind),
       is_inobject_(is_inobject),
       offset_(offset),
+      holder_(holder),
       field_representation_(field_representation),
       field_type_(field_type) {}
 
@@ -526,16 +529,47 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
 
 MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     MinimorphicLoadPropertyAccessFeedback const& feedback) const {
-  DCHECK(feedback.handler()->IsSmi());
-  int handler = Smi::cast(*feedback.handler()).value();
+  DCHECK(feedback.handler().IsSmi() ||
+         feedback.handler().object()->IsDataHandler());
+  int handler;
+  MaybeHandle<JSObject> maybe_holder;
+  if (feedback.handler().IsSmi()) {
+    handler = feedback.handler().AsSmi();
+  } else {
+    DCHECK(feedback.handler().object()->IsDataHandler());
+    Handle<DataHandler> data_handler =
+        Handle<DataHandler>::cast(feedback.handler().object());
+    Object maybe_smi_handler = data_handler->smi_handler();
+    DCHECK(maybe_smi_handler.IsSmi());
+    handler = Smi::cast(maybe_smi_handler).value();
+    // Should we load the holder from the IC or look it up now?
+    Handle<JSObject> holder =
+        handle(JSObject::cast(
+                   data_handler->data1()->GetHeapObjectAssumeWeak(isolate())),
+               isolate());
+
+    // TODO(gsathya): This serialization happens only to keep
+    // CompilationDependencies::DependOnStablePrototypeChain happy.
+    // Should we change this to use a Handle<Map> rather than a MapRef?
+    // Or should we keep the serialization and move this dependency recording to
+    // JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess?
+    for (auto map : feedback.maps()) {
+      MapRef(broker(), map).SerializePrototype();
+    }
+
+    dependencies()->DependOnStablePrototypeChains(
+        feedback.maps(), kStartAtPrototype, JSObjectRef(broker(), holder));
+    maybe_holder = holder;
+  }
+
   bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
   bool is_double = LoadHandler::IsDoubleBits::decode(handler);
   int offset = LoadHandler::FieldIndexBits::decode(handler) * kTaggedSize;
   Representation field_rep =
       is_double ? Representation::Double() : Representation::Tagged();
   Type field_type = is_double ? Type::Number() : Type::Any();
-  return MinimorphicLoadPropertyAccessInfo::DataField(offset, is_inobject,
-                                                      field_rep, field_type);
+  return MinimorphicLoadPropertyAccessInfo::DataField(
+      offset, is_inobject, maybe_holder, field_rep, field_type);
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
