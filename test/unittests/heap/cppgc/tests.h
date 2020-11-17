@@ -8,12 +8,56 @@
 #include "include/cppgc/heap.h"
 #include "include/cppgc/platform.h"
 #include "src/heap/cppgc/heap.h"
+#include "src/heap/cppgc/trace-event.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace cppgc {
 namespace internal {
 namespace testing {
+class TestTracingControllerImpl {
+ public:
+  virtual ~TestTracingControllerImpl() = default;
+
+  virtual uint64_t AddTraceEvent(
+      char phase, const uint8_t* category_enabled_flag, const char* name,
+      const char* scope, uint64_t id, uint64_t bind_id, int32_t num_args,
+      const char** arg_names, const uint8_t* arg_types,
+      const uint64_t* arg_values,
+      std::unique_ptr<ConvertableToTraceFormat>* arg_convertables,
+      unsigned int flags) {
+    return 0;
+  }
+};
+
+class TestTracingController : public TracingController {
+ public:
+  virtual const uint8_t* GetCategoryGroupEnabled(const char* name) {
+    static uint8_t yes = 1;
+    return &yes;
+  }
+
+  virtual uint64_t AddTraceEvent(
+      char phase, const uint8_t* category_enabled_flag, const char* name,
+      const char* scope, uint64_t id, uint64_t bind_id, int32_t num_args,
+      const char** arg_names, const uint8_t* arg_types,
+      const uint64_t* arg_values,
+      std::unique_ptr<ConvertableToTraceFormat>* arg_convertables,
+      unsigned int flags) {
+    return tracing_controller_impl_->AddTraceEvent(
+        phase, category_enabled_flag, name, scope, id, bind_id, num_args,
+        arg_names, arg_types, arg_values, arg_convertables, flags);
+  }
+
+  void SetTestTracingControllerImpl(
+      std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl) {
+    tracing_controller_impl_ = std::move(tracing_controller_impl);
+  }
+
+ private:
+  std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl_ =
+      std::make_unique<TestTracingControllerImpl>();
+};
 
 class TestWithPlatform : public ::testing::Test {
  protected:
@@ -23,6 +67,12 @@ class TestWithPlatform : public ::testing::Test {
   TestPlatform& GetPlatform() const { return *platform_; }
 
   std::shared_ptr<TestPlatform> GetPlatformHandle() const { return platform_; }
+
+  void SetTestTracingControllerImpl(
+      std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl) {
+    static_cast<TestTracingController*>(platform_->GetTracingController())
+        ->SetTestTracingControllerImpl(std::move(tracing_controller_impl));
+  }
 
  protected:
   static std::shared_ptr<TestPlatform> platform_;
