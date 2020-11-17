@@ -159,7 +159,6 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         effect_edges++;
       }
     }
-    DCHECK_GT(effect_edges, 0);
   }
 
   // Verify that frame state has been inserted for the nodes that need it.
@@ -1625,6 +1624,12 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CHECK_GE(value_count, 2);
       CheckValueInputIs(node, 0, Type::ExternalPointer());  // callee
       CheckValueInputIs(node, 1, Type::Any());              // receiver
+      break;
+    case IrOpcode::kJSWasmCall:
+      // TODO(paolosev): Can we check some types here?
+      CHECK_GE(value_count, 3);
+      CheckTypeIs(node, Type::Any());
+      CheckValueInputIs(node, 0, Type::Any());
       break;
 
     // Machine operators
