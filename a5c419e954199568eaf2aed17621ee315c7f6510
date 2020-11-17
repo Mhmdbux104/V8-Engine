@@ -16,6 +16,75 @@
       "message": "PTAL\n\nFor now only with simple parse tests.\nWe should probably add more complex tests, but they probably have to live in the chrome, since we need a more complete embedder.",
       "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2043c977_1f80d545",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-17T13:38:33Z",
+      "side": 1,
+      "message": "can this be an enum?",
+      "range": {
+        "startLine": 1847,
+        "startChar": 38,
+        "endLine": 1847,
+        "endChar": 42
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cf0baf_c0ea1c83",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-17T13:38:33Z",
+      "side": 1,
+      "message": "hm, actually, rather than being on StreamedSource, would it make more sense to add a ScriptCompiler::StartStreamingModule and wire it into BackgroundCompileTask there?",
+      "range": {
+        "startLine": 2048,
+        "startChar": 9,
+        "endLine": 2048,
+        "endChar": 18
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bb8748_32c06bed",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-17T13:38:33Z",
+      "side": 1,
+      "message": "could this be a templated function, replaced on TYPE?",
+      "range": {
+        "startLine": 2650,
+        "startChar": 8,
+        "endLine": 2650,
+        "endChar": 24
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
