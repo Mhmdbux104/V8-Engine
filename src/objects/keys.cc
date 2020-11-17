@@ -184,27 +184,24 @@ ExceptionStatus KeyAccumulator::AddKeys(Handle<JSObject> array_like,
   return accessor->AddElementsToKeyAccumulator(array_like, this, convert);
 }
 
-MaybeHandle<FixedArray> FilterProxyKeys(KeyAccumulator* accumulator,
-                                        Handle<JSProxy> owner,
-                                        Handle<FixedArray> keys,
-                                        PropertyFilter filter) {
-  if (filter == ALL_PROPERTIES) {
+MaybeHandle<FixedArray> KeyAccumulator::FilterProxyKeys(
+    Handle<JSProxy> owner, Handle<FixedArray> keys) {
+  if (filter_ == ALL_PROPERTIES) {
     // Nothing to do.
     return keys;
   }
-  Isolate* isolate = accumulator->isolate();
   int store_position = 0;
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Name> key(Name::cast(keys->get(i)), isolate);
-    if (key->FilterKey(filter)) continue;  // Skip this key.
-    if (filter & ONLY_ENUMERABLE) {
+    Handle<Name> key(Name::cast(keys->get(i)), isolate_);
+    if (key->FilterKey(filter_)) continue;  // Skip this key.
+    if (filter_ & ONLY_ENUMERABLE) {
       PropertyDescriptor desc;
       Maybe<bool> found =
-          JSProxy::GetOwnPropertyDescriptor(isolate, owner, key, &desc);
+          JSProxy::GetOwnPropertyDescriptor(isolate_, owner, key, &desc);
       MAYBE_RETURN(found, MaybeHandle<FixedArray>());
       if (!found.FromJust()) continue;
       if (!desc.enumerable()) {
-        accumulator->AddShadowingKey(key);
+        AddShadowingKey(key);
         continue;
       }
     }
@@ -214,7 +211,7 @@ MaybeHandle<FixedArray> FilterProxyKeys(KeyAccumulator* accumulator,
     }
     store_position++;
   }
-  return FixedArray::ShrinkOrEmpty(isolate, keys, store_position);
+  return FixedArray::ShrinkOrEmpty(isolate_, keys, store_position);
 }
 
 // Returns "nothing" in case of exception, "true" on success.
@@ -223,8 +220,7 @@ Maybe<bool> KeyAccumulator::AddKeysFromJSProxy(Handle<JSProxy> proxy,
   // Postpone the enumerable check for for-in to the ForInFilter step.
   if (!is_for_in_) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate_, keys, FilterProxyKeys(this, proxy, keys, filter_),
-        Nothing<bool>());
+        isolate_, keys, FilterProxyKeys(proxy, keys), Nothing<bool>());
     if (mode_ == KeyCollectionMode::kOwnOnly) {
       // If we collect only the keys from a JSProxy do not sort or deduplicate.
       keys_ = keys;
@@ -751,29 +747,25 @@ Maybe<bool> KeyAccumulator::CollectOwnElementIndices(
   return CollectInterceptorKeys(receiver, object, kIndexed);
 }
 
-namespace {
-
 template <bool skip_symbols>
-base::Optional<int> CollectOwnPropertyNamesInternal(
-    Handle<JSObject> object, KeyAccumulator* keys,
-    Handle<DescriptorArray> descs, int start_index, int limit) {
+base::Optional<int> KeyAccumulator::CollectOwnPropertyNamesInternal(
+    Handle<JSObject> object, Handle<DescriptorArray> descs, int start_index,
+    int limit) {
   AllowHeapAllocation allow_gc;
   int first_skipped = -1;
-  PropertyFilter filter = keys->filter();
-  KeyCollectionMode mode = keys->mode();
   for (InternalIndex i : InternalIndex::Range(start_index, limit)) {
     bool is_shadowing_key = false;
     PropertyDetails details = descs->GetDetails(i);
 
-    if ((details.attributes() & filter) != 0) {
-      if (mode == KeyCollectionMode::kIncludePrototypes) {
+    if ((details.attributes() & filter_) != 0) {
+      if (mode_ == KeyCollectionMode::kIncludePrototypes) {
         is_shadowing_key = true;
       } else {
         continue;
       }
     }
 
-    if (filter & ONLY_ALL_CAN_READ) {
+    if (filter_ & ONLY_ALL_CAN_READ) {
       if (details.kind() != kAccessor) continue;
       Object accessors = descs->GetStrongValue(i);
       if (!accessors.IsAccessorInfo()) continue;
@@ -785,20 +777,19 @@ base::Optional<int> CollectOwnPropertyNamesInternal(
       if (first_skipped == -1) first_skipped = i.as_int();
       continue;
     }
-    if (key.FilterKey(keys->filter())) continue;
+    if (key.FilterKey(filter_)) continue;
 
     if (is_shadowing_key) {
       // This might allocate, but {key} is not used afterwards.
-      keys->AddShadowingKey(key, &allow_gc);
-      continue;
+      AddShadowingKey(key, &allow_gc);
     } else {
-      if (keys->AddKey(key, DO_NOT_CONVERT) != ExceptionStatus::kSuccess) {
-        return base::Optional<int>();
-      }
+      if (!AddKey(key, DO_NOT_CONVERT)) return base::Optional<int>();
     }
   }
   return first_skipped;
 }
+
+namespace {
 
 // Logic shared between different specializations of CopyEnumKeysTo.
 template <typename Dictionary>
@@ -1031,12 +1022,12 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
           object->map().instance_descriptors(kRelaxedLoad), isolate_);
       // First collect the strings,
       base::Optional<int> first_symbol =
-          CollectOwnPropertyNamesInternal<true>(object, this, descs, 0, limit);
+          CollectOwnPropertyNamesInternal<true>(object, descs, 0, limit);
       // then the symbols.
       RETURN_NOTHING_IF_NOT_SUCCESSFUL(first_symbol);
       if (first_symbol.value() != -1) {
         RETURN_NOTHING_IF_NOT_SUCCESSFUL(CollectOwnPropertyNamesInternal<false>(
-            object, this, descs, first_symbol.value(), limit));
+            object, descs, first_symbol.value(), limit));
       }
     } else if (object->IsJSGlobalObject()) {
       RETURN_NOTHING_IF_NOT_SUCCESSFUL(CollectKeysFromDictionary(
@@ -1062,7 +1053,7 @@ ExceptionStatus KeyAccumulator::CollectPrivateNames(Handle<JSReceiver> receiver,
     int limit = object->map().NumberOfOwnDescriptors();
     Handle<DescriptorArray> descs(
         object->map().instance_descriptors(kRelaxedLoad), isolate_);
-    CollectOwnPropertyNamesInternal<false>(object, this, descs, 0, limit);
+    CollectOwnPropertyNamesInternal<false>(object, descs, 0, limit);
   } else if (object->IsJSGlobalObject()) {
     RETURN_FAILURE_IF_NOT_SUCCESSFUL(CollectKeysFromDictionary(
         handle(JSGlobalObject::cast(*object).global_dictionary(kAcquireLoad),

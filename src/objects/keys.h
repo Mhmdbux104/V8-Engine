@@ -49,9 +49,6 @@ class KeyAccumulator final {
 
   Handle<FixedArray> GetKeys(
       GetKeysConversion convert = GetKeysConversion::kKeepNumbers);
-  Maybe<bool> CollectKeys(Handle<JSReceiver> receiver,
-                          Handle<JSReceiver> object);
-
   // Might return directly the object's enum_cache, copy the result before using
   // as an elements backing store for a JSObject.
   // Does not throw for uninitialized exports in module namespace objects, so
@@ -64,29 +61,25 @@ class KeyAccumulator final {
   V8_WARN_UNUSED_RESULT ExceptionStatus
   AddKey(Handle<Object> key, AddKeyConversion convert = DO_NOT_CONVERT);
 
-  // Jump to the next level, pushing the current |levelLength_| to
-  // |levelLengths_| and adding a new list to |elements_|.
-  Isolate* isolate() { return isolate_; }
-  // Filter keys based on their property descriptors.
-  PropertyFilter filter() { return filter_; }
-  // The collection mode defines whether we collect the keys from the prototype
-  // chain or only look at the receiver.
-  KeyCollectionMode mode() { return mode_; }
-  void set_skip_indices(bool value) { skip_indices_ = value; }
   // Shadowing keys are used to filter keys. This happens when non-enumerable
   // keys appear again on the prototype chain.
   void AddShadowingKey(Object key, AllowHeapAllocation* allow_gc);
-  void AddShadowingKey(Handle<Object> key);
+
+  Isolate* isolate() const { return isolate_; }
+  // Filter keys based on their property descriptors.
+  PropertyFilter filter() const { return filter_; }
 
  private:
   enum IndexedOrNamed { kIndexed, kNamed };
+
+  Maybe<bool> CollectKeys(Handle<JSReceiver> receiver,
+                          Handle<JSReceiver> object);
 
   V8_WARN_UNUSED_RESULT ExceptionStatus
   CollectPrivateNames(Handle<JSReceiver> receiver, Handle<JSObject> object);
   Maybe<bool> CollectAccessCheckInterceptorKeys(
       Handle<AccessCheckInfo> access_check_info, Handle<JSReceiver> receiver,
       Handle<JSObject> object);
-
   Maybe<bool> CollectInterceptorKeysInternal(
       Handle<JSReceiver> receiver, Handle<JSObject> object,
       Handle<InterceptorInfo> interceptor, IndexedOrNamed type);
@@ -98,6 +91,10 @@ class KeyAccumulator final {
                                        Handle<JSObject> object);
   Maybe<bool> CollectOwnPropertyNames(Handle<JSReceiver> receiver,
                                       Handle<JSObject> object);
+  template <bool skip_symbols>
+  base::Optional<int> CollectOwnPropertyNamesInternal(
+      Handle<JSObject> object, Handle<DescriptorArray> descs, int start_index,
+      int limit);
   Maybe<bool> CollectOwnKeys(Handle<JSReceiver> receiver,
                              Handle<JSObject> object);
   Maybe<bool> CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
@@ -109,6 +106,8 @@ class KeyAccumulator final {
       Handle<JSReceiver> receiver, Handle<JSObject> object,
       Handle<InterceptorInfo> interceptor, Handle<JSObject> result,
       IndexedOrNamed type);
+  V8_WARN_UNUSED_RESULT MaybeHandle<FixedArray> FilterProxyKeys(
+      Handle<JSProxy> owner, Handle<FixedArray> keys);
 
   Maybe<bool> AddKeysFromJSProxy(Handle<JSProxy> proxy,
                                  Handle<FixedArray> keys);
@@ -117,10 +116,15 @@ class KeyAccumulator final {
   V8_WARN_UNUSED_RESULT ExceptionStatus AddKeys(Handle<JSObject> array_like,
                                                 AddKeyConversion convert);
 
+  void AddShadowingKey(Handle<Object> key);
   bool IsShadowed(Handle<Object> key);
   bool HasShadowingKeys();
+
   Handle<OrderedHashSet> keys();
 
+  // The collection mode defines whether we collect the keys from the prototype
+  // chain or only look at the receiver.
+  KeyCollectionMode mode() const { return mode_; }
   // In case of for-in loops we have to treat JSProxy keys differently and
   // deduplicate them. Additionally we convert JSProxy keys back to array
   // indices.
@@ -139,7 +143,7 @@ class KeyAccumulator final {
     last_non_empty_prototype_ = object;
   }
   void set_may_have_elements(bool value) { may_have_elements_ = value; }
-
+  void set_skip_indices(bool value) { skip_indices_ = value; }
   Isolate* isolate_;
   // keys_ is either an Handle<OrderedHashSet> or in the case of own JSProxy
   // keys a Handle<FixedArray>. The OrderedHashSet is in-place converted to the
