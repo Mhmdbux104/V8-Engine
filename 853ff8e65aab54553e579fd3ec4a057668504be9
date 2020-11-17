@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e021928_0a8dde9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-17T12:49:33Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "853ff8e65aab54553e579fd3ec4a057668504be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8046d295_319cc908",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-17T12:49:33Z",
+      "side": 1,
+      "message": "Did you consider having two separate methods for these two cases?\n(Not sure if that would be simpler that maintaining a state variable).",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 24
+      },
+      "revId": "853ff8e65aab54553e579fd3ec4a057668504be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
