@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf2c3d87_4bd02f3c",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-17T09:19:28Z",
+      "side": 1,
+      "message": "I moved the dependency to heap-broker but I still need to do the serialization of the maps because the dependency recording interface works on a MapRef 😞",
+      "parentUuid": "c2135669_33d1fe5b",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "176f5f94_2e225dc9",
         "filename": "src/ic/ic.cc",
         "patchSetId": 5
