@@ -33,6 +33,167 @@
       "message": "Nico, you wanted to have a look at some changes here.",
       "revId": "3af98f4e7010c389d48da655725b003503312cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b2d9b6_b6b57a5a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Receiver?",
+      "range": {
+        "startLine": 1875,
+        "startChar": 28,
+        "endLine": 1875,
+        "endChar": 35
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7f6162_7df6c771",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Can the number of inputs befor first arguments change?\n\nIf not, I find a non-loop version preferable:\n\nProcessInput\u003cT\u003e(node, JSWasmCallNode::TargetIndex(), UseInfo::Any());\nProcessInput\u003cT\u003e(node, JSWasmCallNode::ReceiverIndex(), UseInfo::Any());",
+      "range": {
+        "startLine": 1876,
+        "startChar": 4,
+        "endLine": 1877,
+        "endChar": 47
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1242a75f_bc501a88",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Where is this information used, now that the changes to RepresentationChanger are gone?",
+      "range": {
+        "startLine": 1891,
+        "startChar": 24,
+        "endLine": 1891,
+        "endChar": 69
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe655a9a_bfbffef7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Why JSCallOrConstructNode here and not JSWasmCallNode?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 28,
+        "endLine": 1893,
+        "endChar": 64
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542dbae0_2f0f126b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Would you need to do if you want to change/narrow the type of a node during SL is to pass it as the 3rd (optional) argument to SetOutput so that the fixpoint engine is aware of that new type.\n\nI\u0027m not sure if setting the type on the node is allowed here or has any effect. In general, node types lose their meaning after SL phase.",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1912,
+        "endChar": 76
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b924690e_3f994920",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 1915,
+        "startChar": 6,
+        "endLine": 1915,
+        "endChar": 49
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a6b999_c3ebaaba",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-17T14:27:22Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, but I think this is not doing anything. The revisit_queue_ is used only during Propagate and Retype phases, but InlineWasmCall is executed only during Lower phase, which doesn\u0027t do fixpoint but just visits every node once.",
+      "range": {
+        "startLine": 4071,
+        "startChar": 8,
+        "endLine": 4071,
+        "endChar": 44
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
