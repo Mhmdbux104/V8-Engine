@@ -22,6 +22,30 @@
       },
       "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eec3ad5_796379d7",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-17T18:39:11Z",
+      "side": 0,
+      "message": "Not sure if we want that for the general LockShared, because it would be dependent on how the lock is used.\nMaybe we can do it for our own concurrent isolate locks? To have that DCHECK we would be answering the question of \"does my own thread/isolate acquired this lock and didn\u0027t release it\" by the time we want to acquire it. That could be solved with a thread_local bool per lock, which are only defined / used on DEBUG mode.\n\nLeaving this comment open to continue the discussion, but submitting the CL.",
+      "parentUuid": "1b144bed_32253d85",
+      "range": {
+        "startLine": 1387,
+        "startChar": 30,
+        "endLine": 1387,
+        "endChar": 40
+      },
+      "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
