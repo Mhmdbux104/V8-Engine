@@ -473,7 +473,7 @@ struct DeserializationUnit {
   std::unique_ptr<WasmCode> code;
 };
 
-class PublishQueue {
+class DeserializationQueue {
  public:
   void Add(std::unique_ptr<std::vector<DeserializationUnit>> batch) {
     base::MutexGuard guard(&mutex_);
@@ -486,9 +486,9 @@ class PublishQueue {
     while (queue_.empty()) {
       cv_.Wait(&mutex_);
     }
-    auto to_publish = std::move(queue_.front());
+    auto batch = std::move(queue_.front());
     queue_.pop();
-    return to_publish;
+    return batch;
   }
 
  private:
@@ -519,33 +519,30 @@ class V8_EXPORT_PRIVATE NativeModuleDeserializer {
 
 class NativeModuleDeserializerTask : public Task {
  public:
-  NativeModuleDeserializerTask(std::vector<DeserializationUnit>& units,
-                               NativeModuleDeserializer* deserializer,
-                               PublishQueue& publish_queue)
-      : queue_(units),
-        deserializer_(deserializer),
+  NativeModuleDeserializerTask(NativeModuleDeserializer* deserializer,
+                               DeserializationQueue& reloc_queue,
+                               DeserializationQueue& publish_queue)
+      : deserializer_(deserializer),
+        reloc_queue_(reloc_queue),
         publish_queue_(publish_queue) {}
 
   void Run() override {
     CODE_SPACE_WRITE_SCOPE
-    auto to_publish = std::make_unique<std::vector<DeserializationUnit>>();
-    for (size_t i = 0; i < queue_.size(); ++i) {
-      deserializer_->CopyAndRelocate(queue_[i]);
-      to_publish->push_back(std::move(queue_[i]));
-      constexpr int kBatchSize = 100;
-      if (to_publish->size() == kBatchSize) {
-        publish_queue_.Add(std::move(to_publish));
-        to_publish = std::make_unique<std::vector<DeserializationUnit>>();
+    for (;;) {
+      auto batch = reloc_queue_.Pop();
+      if (!batch) break;
+      for (auto& unit : *batch) {
+        deserializer_->CopyAndRelocate(unit);
       }
+      publish_queue_.Add(std::move(batch));
     }
-    publish_queue_.Add(std::move(to_publish));
     publish_queue_.Add(nullptr);
   }
 
  private:
-  std::vector<DeserializationUnit>& queue_;
   NativeModuleDeserializer* deserializer_;
-  PublishQueue& publish_queue_;
+  DeserializationQueue& reloc_queue_;
+  DeserializationQueue& publish_queue_;
 };
 
 NativeModuleDeserializer::NativeModuleDeserializer(NativeModule* native_module)
@@ -559,20 +556,28 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
   uint32_t total_fns = native_module_->num_functions();
   uint32_t first_wasm_fn = native_module_->num_imported_functions();
   WasmCodeRefScope wasm_code_ref_scope;
-  std::vector<DeserializationUnit> units;
-  units.reserve(total_fns - first_wasm_fn);
 
+  DeserializationQueue reloc_queue;
+  DeserializationQueue publish_queue;
+  auto task = std::make_unique<NativeModuleDeserializerTask>(this, reloc_queue,
+                                                             publish_queue);
+  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+
+  auto batch = std::make_unique<std::vector<DeserializationUnit>>();
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
     DeserializationUnit unit = ReadCodeAndAlloc(i, reader);
     if (unit.code) {
-      units.push_back(std::move(unit));
+      batch->push_back(std::move(unit));
+    }
+    constexpr int kBatchSize = 100;
+    if (batch->size() == kBatchSize) {
+      reloc_queue.Add(std::move(batch));
+      batch = std::make_unique<std::vector<DeserializationUnit>>();
     }
   }
 
-  PublishQueue publish_queue;
-  auto task = std::make_unique<NativeModuleDeserializerTask>(units, this,
-                                                             publish_queue);
-  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+  reloc_queue.Add(std::move(batch));
+  reloc_queue.Add(nullptr);
 
   for (;;) {
     auto batch = publish_queue.Pop();
