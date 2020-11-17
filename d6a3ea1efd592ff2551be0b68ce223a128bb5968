@@ -366,6 +366,24 @@
       "parentUuid": "54d74554_7d78d2fb",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66146243_bef16cf3",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-17T08:52:32Z",
+      "side": 1,
+      "message": "Thanks Jakob. So for the second point, what I meant was even if we have NCI code in the cache, we may miss checking for it. For ex:\n\n1. Create a closure, at that point there was no NCI code.\n2. A different native context generates NCI code and sets the bit on SFI\n3. We start executing closure from 1st step. In builtin compile lazy, we find that SFI has bytecode and simply use it. IIUC, we won\u0027t miss to this runtime function in such cases. Hence we miss the chance of using NCI code there. \n\nSo my question was more like should we be checking for may_have_cached_code bit on SFI in the builtin too? This isn\u0027t a blocking comment though.",
+      "parentUuid": "46ac4fff_fe7d9df3",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
