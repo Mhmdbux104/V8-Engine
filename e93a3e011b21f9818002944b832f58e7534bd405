@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2833cfd9_05bcaed6",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T18:23:33Z",
+      "side": 1,
+      "message": "\u003e We get the TracingController through the platform so that we can get the TracingController from libplatform when using cppgc\u0027s DefaultPlatform.\n\nThanks, that\u0027s unfortunately a good reason.",
+      "parentUuid": "914f8046_9a315fe0",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0677a29e_b82a6dd2",
@@ -586,6 +610,30 @@
       "side": 1,
       "message": "Because then the kNumScopeIds value is unhandled 😞",
       "parentUuid": "e3fb4ac4_76956104",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e95c08_5390cd94",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T18:23:33Z",
+      "side": 1,
+      "message": "We could add kLastScope \u003d \u003clast scope from macro\u003e which would make that work. It\u0027s not really an improvement IMHO, so up to you.",
+      "parentUuid": "2800ce4b_65650fc8",
       "range": {
         "startLine": 107,
         "startChar": 21,
