@@ -26,7 +26,7 @@ function testLoad(testPath, expectedPath) {
 }
 
 describe('V8 dependencies', () => {
-  it('test', () => {
+  it('mjsunit load', () => {
     testLoad(
         'mjsunit/test_load.js',
         'mjsunit/test_load_expected.js');
@@ -36,6 +36,12 @@ describe('V8 dependencies', () => {
     testLoad(
         'mjsunit/test_load_self.js',
         'mjsunit/test_load_self_expected.js');
+  });
+  it('inspector load', () => {
+    testLoad(
+        'inspector/test_load.js',
+        'inspector/test_load_expected.js');
+
   });
 });
 

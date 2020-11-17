@@ -91,6 +91,32 @@ class ScriptMutator {
     console.log('ERROR: Failed to find mjsunit.js');
   }
 
+  _addProtocolTestIfNeeded(dependencies, input) {
+    if (dependencies.has('inspector')) {
+      return;
+    }
+
+    if (!input.absPath.includes('inspector')) {
+      return;
+    }
+
+    // Find protocol-test.js
+    let protocolTestPath = input.absPath;
+    while (path.dirname(protocolTestPath) != protocolTestPath &&
+           path.basename(protocolTestPath) != 'inspector') {
+      protocolTestPath = path.dirname(protocolTestPath);
+    }
+
+    if (path.basename(protocolTestPath) == 'inspector') {
+      protocolTestPath = path.join(protocolTestPath, 'protocol-test.js');
+      dependencies.set('inspector', sourceHelpers.loadDependencyAbs(
+          input.baseDir, protocolTestPath));
+      return;
+    }
+
+    console.log('ERROR: Failed to find protocol-test.js');
+  }
+
   _addSpiderMonkeyShellIfNeeded(dependencies, input) {
     // Find shell.js files
     const shellJsPaths = new Array();
@@ -146,6 +172,7 @@ class ScriptMutator {
         // also need to load the dependencies they point to.
         this._addJSTestStubsIfNeeded(dependencies, input);
         this._addMjsunitIfNeeded(dependencies, input)
+        this._addProtocolTestIfNeeded(dependencies, input)
         this._addSpiderMonkeyShellIfNeeded(dependencies, input);
       } catch (e) {
         console.log(
