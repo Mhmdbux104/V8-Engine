@@ -39,6 +39,30 @@
       },
       "revId": "853ff8e65aab54553e579fd3ec4a057668504be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38e0afb_ae6fb14d",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-17T15:54:31Z",
+      "side": 1,
+      "message": "The state variable emulates what we currently have in blink:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/impl/unified_heap_controller.cc;drc\u003df50df03b5c021e63d80ecf09ea452fa9976071ea;bpv\u003d1;bpt\u003d1;l\u003d129?gsn\u003dAdvanceTracing\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fthird_party%2Fblink%2Frenderer%2Fplatform%2Fheap%2Fimpl%2Funified_heap_controller.cc%23e-O7hV7EjATfl24kG3XX3Q9mJYP1jcNS15AXziiK9YQ\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fthird_party%2Fblink%2Frenderer%2Fplatform%2Fheap%2Fimpl%2Funified_heap_controller.h%23E1hWgCRyLUYsK1LzLlxhSmMJ5Pivr6O8geVqo8MLTow\n\nI would like to have different methods for incremental and atomic pause unified heap marking, but the EmbedderHeapTracer doesn\u0027t currently support that.",
+      "parentUuid": "8046d295_319cc908",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 24
+      },
+      "revId": "853ff8e65aab54553e579fd3ec4a057668504be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
