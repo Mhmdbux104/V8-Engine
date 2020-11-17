@@ -15,22 +15,7 @@
 namespace cppgc {
 namespace internal {
 namespace testing {
-class TestTracingControllerImpl {
- public:
-  virtual ~TestTracingControllerImpl() = default;
-
-  virtual uint64_t AddTraceEvent(
-      char phase, const uint8_t* category_enabled_flag, const char* name,
-      const char* scope, uint64_t id, uint64_t bind_id, int32_t num_args,
-      const char** arg_names, const uint8_t* arg_types,
-      const uint64_t* arg_values,
-      std::unique_ptr<ConvertableToTraceFormat>* arg_convertables,
-      unsigned int flags) {
-    return 0;
-  }
-};
-
-class TestTracingController : public TracingController {
+class DelegatingTracingController : public TracingController {
  public:
   virtual const uint8_t* GetCategoryGroupEnabled(const char* name) {
     static uint8_t yes = 1;
@@ -44,19 +29,19 @@ class TestTracingController : public TracingController {
       const uint64_t* arg_values,
       std::unique_ptr<ConvertableToTraceFormat>* arg_convertables,
       unsigned int flags) {
-    return tracing_controller_impl_->AddTraceEvent(
+    return tracing_controller_->AddTraceEvent(
         phase, category_enabled_flag, name, scope, id, bind_id, num_args,
         arg_names, arg_types, arg_values, arg_convertables, flags);
   }
 
-  void SetTestTracingControllerImpl(
-      std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl) {
-    tracing_controller_impl_ = std::move(tracing_controller_impl);
+  void SetDelegatingTracingControllerImpl(
+      std::unique_ptr<TracingController> tracing_controller_impl) {
+    tracing_controller_ = std::move(tracing_controller_impl);
   }
 
  private:
-  std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl_ =
-      std::make_unique<TestTracingControllerImpl>();
+  std::unique_ptr<TracingController> tracing_controller_ =
+      std::make_unique<TracingController>();
 };
 
 class TestWithPlatform : public ::testing::Test {
@@ -68,10 +53,11 @@ class TestWithPlatform : public ::testing::Test {
 
   std::shared_ptr<TestPlatform> GetPlatformHandle() const { return platform_; }
 
-  void SetTestTracingControllerImpl(
-      std::unique_ptr<TestTracingControllerImpl> tracing_controller_impl) {
-    static_cast<TestTracingController*>(platform_->GetTracingController())
-        ->SetTestTracingControllerImpl(std::move(tracing_controller_impl));
+  void SetDelegatingTracingControllerImpl(
+      std::unique_ptr<TracingController> tracing_controller_impl) {
+    static_cast<DelegatingTracingController*>(platform_->GetTracingController())
+        ->SetDelegatingTracingControllerImpl(
+            std::move(tracing_controller_impl));
   }
 
  protected:

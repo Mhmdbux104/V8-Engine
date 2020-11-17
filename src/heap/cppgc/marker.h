@@ -49,7 +49,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
       kIncremental,
       kIncrementalAndConcurrent
     };
-    enum class IsForcedGC {
+    enum class IsForcedGC : uint8_t {
       kNotForced,
       kForced,
     };
