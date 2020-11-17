@@ -384,6 +384,24 @@
       "parentUuid": "46ac4fff_fe7d9df3",
       "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8336d7_a7d56368",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-17T11:11:42Z",
+      "side": 1,
+      "message": "Thanks Mythri, cleared up offline. Your point was that the NCI cache is not checked in the CompileLazy *builtin*; the *runtime* function is only called on slow paths of the builtin, so we may miss NCI code on the (common) fast paths.\n\nIt\u0027s unrelated to this CL, so I\u0027ll go ahead and land it - but thanks for that, will check it out right now and follow up.",
+      "parentUuid": "66146243_bef16cf3",
+      "revId": "d6a3ea1efd592ff2551be0b68ce223a128bb5968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
