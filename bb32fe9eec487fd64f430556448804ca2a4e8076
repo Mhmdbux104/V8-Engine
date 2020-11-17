@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63609090_f5168264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-17T17:08:00Z",
+      "side": 1,
+      "message": "I\u0027ve completely overhauled the testing of the various overwriting scenarios in a more principled fashion, making sure that I cover all possible cases.\n\nIn the process, I\u0027ve discovered and fixed 3 additional bugs in AddToDictionaryTemplate.\nThis function has become a behemoth of deep nesting and slight repetition now. Should I refactor it now, or wait until I also integrate the handling of OrderedNameDictionary (which will be a separate CL)?\n\nNote to self: Mark this as resolved once I\u0027ve also updated the corresponding bug.",
+      "revId": "bb32fe9eec487fd64f430556448804ca2a4e8076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

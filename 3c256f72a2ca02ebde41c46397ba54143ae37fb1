@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3285f3eb_765e32ae",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-17T17:08:00Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand when/why the existing value is and isn\u0027t a Smi at this point. This was already here like that, just making sure my new `else` branch need no further condition.",
+      "revId": "3c256f72a2ca02ebde41c46397ba54143ae37fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb67eef_d233e8d7",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-17T17:08:00Z",
+      "side": 1,
+      "message": "Same question here regarding smi-ness",
+      "revId": "3c256f72a2ca02ebde41c46397ba54143ae37fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

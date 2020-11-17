@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "94de6777_6be4cc20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-17T17:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d4e72a_6a7e1f63",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "75b36fc9d45c6b415ac43011cf6575427585b9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a09ef388_82c9bc55",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -95,6 +119,30 @@
       "writtenOn": "2020-11-16T16:10:27Z",
       "side": 1,
       "message": "For completeness, could you add these tests for the getOwnPropertyNames ordering\n\n1)\n\nclass C {\n  [ID(\u0027a\u0027)]() { return \u0027A1\u0027; }\n  b() { return \u0027B\u0027; }\n  set a(foo) {}\n}\n\nWithout this, the tests are not exercising all the branches you\u0027re adding, right?\n\n2)\n\nclass C {\n  get a() { return \u0027A2\u0027; }\n  b() { return \u0027B\u0027; }\n  [ID(\u0027a\u0027)]() { return \u0027A1\u0027; }\n}",
+      "range": {
+        "startLine": 81,
+        "startChar": 51,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "75b36fc9d45c6b415ac43011cf6575427585b9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a748ba06_ac19a8ca",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-17T17:08:00Z",
+      "side": 1,
+      "message": "Your two test cases here now correspond to TestOverwriting4A and TestOverwriting6B, respectively, in computed-property-names-classes.js.",
+      "parentUuid": "eee812c2_144b6959",
       "range": {
         "startLine": 81,
         "startChar": 51,
