@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "2aefd3b9f0b7acf34af03cfa8da0d825d1a9d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f697d6a0_b299963e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T16:25:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2aefd3b9f0b7acf34af03cfa8da0d825d1a9d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e288de_1d8e3964",
+        "filename": "tools/clusterfuzz/js_fuzzer/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T16:25:43Z",
+      "side": 1,
+      "message": "nit: How about making the former link to the latter with []()\n\nCould you maybe mention that https://crbug.com/v8/10891 is in the works for ease of access?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "2aefd3b9f0b7acf34af03cfa8da0d825d1a9d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
