@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e0048f_84f0ae94",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-17T18:29:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff21553b_1e58b08c",
+      "range": {
+        "startLine": 575,
+        "startChar": 28,
+        "endLine": 575,
+        "endChar": 46
+      },
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee8f6f60_e1bf1701",
@@ -160,6 +184,24 @@
       "side": 1,
       "message": "Good point. However devoting 100% of the main thread\u0027s time to copying and relocating would defeat the purpose since it would block publishing again. In the end the goal is to have a pipeline such that we can start publishing immediately and not block on each step (see dependent CLs for a prototype). This is partially done here since we don\u0027t block on copying anymore and I already see significant speedup.\nWhat do you think about adding a timeout to the Wait() so that we can detect the scenario you describe, and start contributing to background tasks only in this case?",
       "parentUuid": "ee8f6f60_e1bf1701",
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b548d23_0dd476fa",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-17T18:29:42Z",
+      "side": 1,
+      "message": "I think the design you chose is much simpler than what I had in mind, but does not easily allow the extension that I had in mind. Sorry for being imprecise there.\n\nNow, to clarify. What we have seen in the AutoCad bug recently is that it can happen that a background task is not scheduled for many seconds. In the current implementation, this would mean that the main thread is blocked for many seconds, without making any progress. In this case it would be better for the main thread to participate in the work of the worker thread until there is main thread work again. So we should not devote 100% of the main thread\u0027s time to copying and relocating, but before the main thread is blocking, it\u0027s better to do copying and relocating instead. I don\u0027t know how such an extension would fit into the current design though.",
+      "parentUuid": "0e3eda14_31cee154",
       "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
