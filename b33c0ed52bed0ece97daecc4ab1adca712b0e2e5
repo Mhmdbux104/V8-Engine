@@ -54,6 +54,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "014d90ab_4eaa72a0",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-17T09:46:40Z",
+      "side": 1,
+      "message": "From a quick chat from Georg, seems like we would do some changes in future anyway, so I guess this is good for now.\n\nMaybe just DCHECK here that prototype cell is still valid and check prototype cell is valid earlier when we determine if it is minimorphic access or not. Maybe for now we can fall back onto non-miminorphic access if prototype cell isn\u0027t valid.\n\nAlso +Georg to make sure this is inline with future TF plans for compilation dependencies. To summarize for Georg: This is what we want to do:\n1. Check prorotype_validity_cell in the IC is still valid.\n2. Use the holder information from IC\n3. Take stable map dependency on the prototype chain (from receiver_map\u0027s prototype till holder)\n\nCurrently, since all these happen on main thread we have no problem. In future, we somehow have to ensure that the dependencies are taken on the correct prototype chain. Wanted to make sure this would be OK in future.\n\nSathya, please correct if my understanding isn\u0027t correct.",
+      "parentUuid": "8ab35b73_b91a56d9",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb320781_6bef3d5c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4753,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-17T09:46:40Z",
+      "side": 1,
+      "message": "Also return MaybeObjectHandle() if prototype_validity_cell isn\u0027t valid anymore. Since we would be  using information in handler, we need to ensure it is still valid.",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2135669_33d1fe5b",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 5

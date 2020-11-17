@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3b0e1a_d527c548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-17T09:46:40Z",
+      "side": 1,
+      "message": "Georg, PTAL at my comment in access-info.cc",
+      "revId": "8370d7e2e2f4e7ef984a9e0652b6cad6032d9637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
