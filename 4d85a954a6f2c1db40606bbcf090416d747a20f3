@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b144bed_32253d85",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-17T17:17:16Z",
+      "side": 0,
+      "message": "Is there any way we can add some DCHECK in LockShared that ensures we don\u0027t lock it multiple times and end up with the same issue elsewhere? Not blocking this CL, that can be a followup if possible.",
+      "range": {
+        "startLine": 1387,
+        "startChar": 30,
+        "endLine": 1387,
+        "endChar": 40
+      },
+      "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
