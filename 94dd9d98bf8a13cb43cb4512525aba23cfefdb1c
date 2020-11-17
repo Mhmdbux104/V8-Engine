@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cb27f7_2a31822d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-17T13:01:54Z",
+      "side": 1,
+      "message": "Oops, I reviewed before realizing that I am only CCed.\nLGTM with a comment.",
+      "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7a756c_20f3fcdf",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-17T13:01:54Z",
+      "side": 1,
+      "message": "Conceptually, this should be part of CopyAndRelocate IMO.",
+      "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
