@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19e83559_b801f308",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:28:12Z",
+      "side": 1,
+      "message": "Why can\u0027t we refer to HeapBase? Is that because we have to be compatible with the other macros?",
+      "parentUuid": "0d4d3b71_f03a28a1",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0677a29e_b82a6dd2",
         "filename": "src/heap/cppgc/marker.h",
         "patchSetId": 3
@@ -502,6 +526,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3fb4ac4_76956104",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:28:12Z",
+      "side": 1,
+      "message": "Why not remove the default case at all which makes the compiler check that all cases are handled?",
+      "parentUuid": "ca290d3d_46099f63",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e46e717d_2c1da115",
         "filename": "src/heap/cppgc/stats-collector.h",
         "patchSetId": 3
@@ -632,6 +680,30 @@
       "side": 1,
       "message": "Consider the following example (visible in the next CL):\nThe kAtomicPauseSweepAndCompact scope needs to cover in CppHeap both compaction and sweeping, which means we shouldn\u0027t inline the scope to one of these phases and we should place it in CppHeap::TraceEpilogue.\nNotifySweepCompleted is called from the sweeper when we finish sweeping. Due to concurrent marking, it should be sweeper that notifies and we shouldn\u0027t notify from CppHeap. However, if sweeping is atomic, we notify before returning from Sweeper::Start, i.e. when the kAtomicPauseSweepAndCompact scope is still active.\n\nHaving the DCHECK on scope destruction would make complicate the implementation (imo significantly). I think the current implementation avoids that and also avoids risk of missing a scope (since InternalScope keeps a reference to the current event when it is created).\n\nwdyt?",
       "parentUuid": "670039ac_724efeac",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3971d7_0e26ec82",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-17T17:28:12Z",
+      "side": 1,
+      "message": "1) The current implementation calls NotifySweepingCompleted() before we finish sweeping. That\u0027s not consistent. \n\n2) More importantly, we\u0027ve lost the ability to tell when a GC is really finished, which previously was DCHECKed with NotifySweepingCompleted(). We now need to find a place where it\u0027s safe to pass the Event to UMA. Since we allow Scope to update the Event even outside of a GC cycle that may easily break.\n\nI think we should preserve the fact that we are always \"in a GC cycle\" when updating counters.",
+      "parentUuid": "0a4c8ef7_27acd95b",
       "range": {
         "startLine": 153,
         "startChar": 6,
