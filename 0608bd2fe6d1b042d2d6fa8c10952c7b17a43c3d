@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164f70b6_b6beb8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T08:28:17Z",
+      "side": 1,
+      "message": "lgtm, since n5x bot is happy now. But I can\u0027t say much about the actual test expectations here...",
+      "revId": "0608bd2fe6d1b042d2d6fa8c10952c7b17a43c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545918d9_44446e31",
+        "filename": "test/intl/regress-10527.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T08:28:17Z",
+      "side": 1,
+      "message": "nit: islamic",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "0608bd2fe6d1b042d2d6fa8c10952c7b17a43c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
