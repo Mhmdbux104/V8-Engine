@@ -16,6 +16,216 @@
       "message": "Thanks! PTAL again.",
       "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5753573f_adcb0fa8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5093,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "node.target()",
+      "range": {
+        "startLine": 5093,
+        "startChar": 30,
+        "endLine": 5093,
+        "endChar": 68
+      },
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c21d4f3_5b9a9221",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 5097,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "inputs[0] \u003d node.target();",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd16c8e2_81a4050e",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "Please add a comment for this one.",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3d54d6_8f594b38",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "Nit: IsolateData* isolate_data \u003d isolate-\u003eisolate_data();",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f4f30f_8a066d61",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "Hmm isn\u0027t it confusing that this value is written to only in the case of a fast API call? Then why not make it a bool? If possible, please also say something about the meaning of sample_info-\u003evm_state in the fast API call case.",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d6498c_1f5bb325",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "That should be one line further down?",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcf7889_6985c590",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3895,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "This seems irrelevant.",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e432c44_e0295de6",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3897,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "It\u0027s easy to see that\u0027s happening, but harder to understand why. Please add a short explanation.",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b294d3_160c2842",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "Please move that to the access of info[0].",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d55ba1d_2c03f5d0",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "This seems irrelevant.",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635acdc2_53d65ee1",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3991,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this is checking. I think you mean\n\n(*env)-\u003eGlobal()-\u003eSet(env.local(), v8_str(\"receiver\"), object).Check();",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f76a5c9_45285aaa",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-17T18:45:50Z",
+      "side": 1,
+      "message": "Why is this expected?",
+      "revId": "7ba9852f8ee333dc245ef9b3f59fe76bf2eb10a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
