@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844ef297_5fca2f15",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-17T15:59:45Z",
+      "side": 1,
+      "message": "Using ScriptType enum.",
+      "parentUuid": "2043c977_1f80d545",
+      "range": {
+        "startLine": 1847,
+        "startChar": 38,
+        "endLine": 1847,
+        "endChar": 42
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9cf0baf_c0ea1c83",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29d580f_c7e54d07",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-17T15:59:45Z",
+      "side": 1,
+      "message": "Moved to the BackgroundCompileTask",
+      "parentUuid": "a9cf0baf_c0ea1c83",
+      "range": {
+        "startLine": 2048,
+        "startChar": 9,
+        "endLine": 2048,
+        "endChar": 18
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96bb8748_32c06bed",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-17T13:38:33Z",
       "side": 1,
       "message": "could this be a templated function, replaced on TYPE?",
+      "range": {
+        "startLine": 2650,
+        "startChar": 8,
+        "endLine": 2650,
+        "endChar": 24
+      },
+      "revId": "a5c419e954199568eaf2aed17621ee315c7f6510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6eb364_a010c73e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-17T15:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bb8748_32c06bed",
       "range": {
         "startLine": 2650,
         "startChar": 8,
