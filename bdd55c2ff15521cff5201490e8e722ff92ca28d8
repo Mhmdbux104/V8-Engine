@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bdd55c2ff15521cff5201490e8e722ff92ca28d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582ea5d5_b062b65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-17T16:43:39Z",
+      "side": 1,
+      "message": "Thanks! This code is still slightly experimental. If more people are gonna use it, I might have a round of improvements on it.\n\nNote, I use this hack locally for experimenting with the fuzzer in normal mode:\nhttps://crrev.com/c/2516921\n\nBut I never planned on landing it.",
+      "revId": "bdd55c2ff15521cff5201490e8e722ff92ca28d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
