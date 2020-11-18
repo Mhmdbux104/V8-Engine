@@ -3091,7 +3091,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 void SerializerForBackgroundCompilation::ProcessMinimorphicPropertyAccess(
     MinimorphicLoadPropertyAccessFeedback const& feedback,
     FeedbackSource const& source) {
-  broker()->GetPropertyAccessInfo(feedback, source,
+  broker()->GetPropertyAccessInfo(feedback, source, dependencies(),
                                   SerializationPolicy::kSerializeIfNeeded);
 }
 
