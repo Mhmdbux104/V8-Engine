@@ -16,6 +16,23 @@
       "message": "Peter, PTAL. I am aware that this is a pretty big change for what we want to accomplish, but I didn\u0027t find a simpler way. I am open to suggestions :) ",
       "revId": "a23e940f5dccf460b57c7818c00f3552fec8c46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86bd18bb_4bf0f530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-11-18T16:04:18Z",
+      "side": 1,
+      "message": "LGTM! Thanks",
+      "revId": "a23e940f5dccf460b57c7818c00f3552fec8c46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
