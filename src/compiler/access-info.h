@@ -166,8 +166,8 @@ class MinimorphicLoadPropertyAccessInfo final {
  public:
   enum Kind { kInvalid, kDataField };
   static MinimorphicLoadPropertyAccessInfo DataField(
-      int offset, bool is_inobject, Representation field_representation,
-      Type field_type);
+      int offset, bool is_inobject, MaybeHandle<JSObject> holder,
+      Representation field_representation, Type field_type);
   static MinimorphicLoadPropertyAccessInfo Invalid();
 
   bool IsInvalid() const { return kind_ == kInvalid; }
@@ -176,15 +176,18 @@ class MinimorphicLoadPropertyAccessInfo final {
   int is_inobject() const { return is_inobject_; }
   Type field_type() const { return field_type_; }
   Representation field_representation() const { return field_representation_; }
+  MaybeHandle<JSObject> holder() const { return holder_; }
 
  private:
   MinimorphicLoadPropertyAccessInfo(Kind kind, int offset, bool is_inobject,
+                                    MaybeHandle<JSObject> holder,
                                     Representation field_representation,
                                     Type field_type);
 
   Kind kind_;
   bool is_inobject_;
   int offset_;
+  MaybeHandle<JSObject> holder_;
   Representation field_representation_;
   Type field_type_;
 };
