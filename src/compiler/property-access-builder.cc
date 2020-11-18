@@ -270,7 +270,14 @@ Node* PropertyAccessBuilder::BuildMinimorphicLoadDataField(
       kFullWriteBarrier,
       LoadSensitivity::kCritical,
       ConstFieldInfo::None()};
-  return BuildLoadDataField(name, lookup_start_object, field_access,
+
+  Node* storage = lookup_start_object;
+  Handle<JSObject> holder;
+  if (access_info.holder().ToHandle(&holder)) {
+    storage = jsgraph()->Constant(ObjectRef(broker(), holder));
+  }
+
+  return BuildLoadDataField(name, storage, field_access,
                             access_info.is_inobject(), effect, control);
 }
 
