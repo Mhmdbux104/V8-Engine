@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cae1c6_d3a85fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "Thanks Sathya! Mostly lgtm apart from one thing which I missed in my earlier review. I think we also need a compiler reviewer. I am not an owner on them. ",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3de672_1f085258",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "Maybe also a DCHECK that the prototype_validity cell is still valid  and Smi handler is LoadField kind? Check on LoadField kind should have been added before but I didn\u0027t realize :)",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067c090e_c09333c1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "I forgot to mention, we should also check that the map\u0027s prototype is the same for all maps given that we are taking a stable map dependency on prototype -\u003e holder.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08766428_40b8de6c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "We should also check that map\u0027s prototypes match here. We should pass in \u003cmap, handler\u003e pairs here and check handlers are the same and map\u0027s prototype is the same.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4182509b_d4129efd",
+        "filename": "src/objects/data-handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "Do you think we can move this to somewhere else? I can\u0027t think of a good place.  handler-configuration? I am fine as is too.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54f0d4c_7cc594c7",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:50:17Z",
+      "side": 1,
+      "message": "If prototype_validity_cell is on the map, I wonder why we don\u0027t take dependency on this instead of taking stable map dependencies. Not related to this cl, just wondering.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
