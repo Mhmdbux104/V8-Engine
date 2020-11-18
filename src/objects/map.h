@@ -639,6 +639,7 @@ class Map : public HeapObject {
   // Returns true if prototype validity cell value represents "valid" prototype
   // chain state.
   inline bool IsPrototypeValidityCellValid() const;
+  static inline bool IsPrototypeValidityCellValid(Object validity_cell);
 
   inline PropertyDetails GetLastDescriptorDetails(Isolate* isolate) const;
 

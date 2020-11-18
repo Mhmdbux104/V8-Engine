@@ -1920,11 +1920,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
 
   FeedbackSource const& feedback = p.feedback();
   Node* actual_value_map = __ LoadField(AccessBuilder::ForMap(), actual_value);
-  Node* actual_handler =
-      p.handler()->IsSmi()
-          ? __ SmiConstant(Smi::ToInt(*p.handler()))
-          : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
-
+  Node* actual_handler = __ Constant(p.handler());
   auto done = __ MakeLabel();
   auto call_builtin = __ MakeDeferredLabel();
 
