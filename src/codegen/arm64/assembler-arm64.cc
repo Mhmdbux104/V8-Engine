@@ -1414,6 +1414,23 @@ void Assembler::stlxrh(const Register& rs, const Register& rt,
   Emit(STLXR_h | Rs(rs) | Rt2(x31) | RnSP(rn) | Rt(rt));
 }
 
+void Assembler::prfm(int prfop, const MemOperand& addr) {
+  // Restricted support for prfm, only register offset.
+  // This can probably be merged with Assembler::LoadStore as we expand support.
+  DCHECK(addr.IsRegisterOffset());
+  DCHECK(is_uint5(prfop));
+  Instr memop = PRFM | prfop | RnSP(addr.base());
+  Emit(LoadStoreRegisterOffsetFixed | memop | Rm(addr.regoffset()) |
+       ExtendMode(UXTX));
+}
+
+void Assembler::prfm(PrefetchOperation prfop, const MemOperand& addr) {
+  // Restricted support for prfm, only register offset.
+  // This can probably be merged with Assembler::LoadStore as we expand support.
+  DCHECK(IsNamedPrefetchOperation(prfop));
+  prfm(static_cast<int>(prfop), addr);
+}
+
 void Assembler::NEON3DifferentL(const VRegister& vd, const VRegister& vn,
                                 const VRegister& vm, NEON3DifferentOp vop) {
   DCHECK(AreSameFormat(vn, vm));
