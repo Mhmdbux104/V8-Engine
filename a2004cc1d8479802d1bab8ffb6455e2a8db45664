@@ -16,6 +16,23 @@
       "message": "Dominik, PTAL @ heap",
       "revId": "a2004cc1d8479802d1bab8ffb6455e2a8db45664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2caa3c3_d4cdf30e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-18T12:30:02Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "a2004cc1d8479802d1bab8ffb6455e2a8db45664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
