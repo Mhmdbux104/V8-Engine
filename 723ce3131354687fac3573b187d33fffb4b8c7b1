@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8488fae1_a144ad45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T15:27:10Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc04a895_8255ddd6",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T15:27:10Z",
+      "side": 1,
+      "message": "I\u0027m surprised we didn\u0027t hit this on our test suite.",
+      "range": {
+        "startLine": 335,
+        "startChar": 26,
+        "endLine": 335,
+        "endChar": 42
+      },
+      "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
