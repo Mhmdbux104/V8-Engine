@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f45d9b3_ece72308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-18T09:42:42Z",
+      "side": 1,
+      "message": "PTAL. I hope this doesn\u0027t have a performance implication? There\u0027s already a runtime flag check, so I assume a second check will not have much impact in this place...",
+      "revId": "ccb12efca0367989b30275288b83be26fa481944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
