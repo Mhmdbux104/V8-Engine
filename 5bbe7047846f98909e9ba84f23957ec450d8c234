@@ -16,6 +16,57 @@
       "message": "Thanks for the comments, PTAL again.",
       "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3834e3f_3cfc272b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-18T10:27:02Z",
+      "side": 1,
+      "message": "Thanks. Lgtm modulo unused member. I still don\u0027t understand the profiler stuff but I leave that up to Peter.",
+      "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8731d8ea_900f154e",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-18T10:27:02Z",
+      "side": 1,
+      "message": "But sample_info-\u003evm_state might not be EXTERNAL in that case (as far as I understand), that\u0027s why the connection between sample_info and out_state is not clear to me.",
+      "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518a3c60_9fa815ef",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-18T10:27:02Z",
+      "side": 1,
+      "message": "I think this is unused now.",
+      "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
