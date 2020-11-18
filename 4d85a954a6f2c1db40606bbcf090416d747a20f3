@@ -70,6 +70,30 @@
       },
       "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d3bce7_80ec0337",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T11:24:09Z",
+      "side": 0,
+      "message": "+1, we should add something like AssertUnheld() in base::Mutex (except per-thread) and call that.",
+      "parentUuid": "9fc6180b_32924e7a",
+      "range": {
+        "startLine": 1387,
+        "startChar": 30,
+        "endLine": 1387,
+        "endChar": 40
+      },
+      "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
