@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c238fbb_acd2c64b",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-18T11:20:47Z",
+      "side": 1,
+      "message": "sample_info-\u003evm_state might be e.g. JS or COMPILER, because the fast calls don\u0027t create a CEntryFrame, that otherwise sets the state to e.g. EXTERNAL in case of regular API calls (see InvokeFunctionCallback in api.cc). That\u0027s why we\u0027re explicitly passing outstate \u003c- EXTERNAL, so that the caller can use this one instead. We don\u0027t want to simply modify the sample_info-\u003evm_state, because that should correspond to the actual isolate VM state.",
+      "parentUuid": "8731d8ea_900f154e",
+      "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "518a3c60_9fa815ef",
         "filename": "test/cctest/test-cpu-profiler.cc",
         "patchSetId": 26
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-18T10:27:02Z",
       "side": 1,
       "message": "I think this is unused now.",
+      "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052b4cf9_ce2f7ff9",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-18T11:20:47Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks!",
+      "parentUuid": "518a3c60_9fa815ef",
       "revId": "5bbe7047846f98909e9ba84f23957ec450d8c234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
