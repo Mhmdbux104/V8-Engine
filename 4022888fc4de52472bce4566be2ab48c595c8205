@@ -108,6 +108,30 @@
       },
       "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e569a2e7_ca14f3ff",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T09:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0502f6b_1d3d6362",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 703,
+        "endChar": 5
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
