@@ -6,8 +6,37 @@
 
 #include <errno.h>
 
+#if DEBUG
+#include <set>
+#endif
+
 namespace v8 {
 namespace base {
+
+namespace {
+#if DEBUG
+// Used for asserts to guarantee we are not re-locking a mutex on the same
+// thread.
+thread_local std::set<base::SharedMutex*> held_shared_mutexes;
+bool AssertNotHeld(SharedMutex* shared_mutex) {
+  return held_shared_mutexes.find(shared_mutex) == held_shared_mutexes.end();
+}
+
+bool AssertNotHeldAndInsert(SharedMutex* shared_mutex) {
+  const bool result = AssertNotHeld(shared_mutex);
+  held_shared_mutexes.insert(shared_mutex);
+  return result;
+}
+
+bool AssertHeldAndErase(SharedMutex* shared_mutex) {
+  auto it = held_shared_mutexes.find(shared_mutex);
+  const bool result = it != held_shared_mutexes.end();
+  held_shared_mutexes.erase(it);
+  return result;
+}
+
+#endif
+}  // namespace
 
 #if V8_OS_POSIX
 
@@ -164,18 +193,21 @@ SharedMutex::~SharedMutex() {
 }
 
 void SharedMutex::LockShared() {
+  DCHECK(AssertNotHeldAndInsert(this));
   int result = pthread_rwlock_rdlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::LockExclusive() {
+  DCHECK(AssertNotHeldAndInsert(this));
   int result = pthread_rwlock_wrlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::UnlockShared() {
+  DCHECK(AssertHeldAndErase(this));
   int result = pthread_rwlock_unlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
@@ -187,11 +219,21 @@ void SharedMutex::UnlockExclusive() {
 }
 
 bool SharedMutex::TryLockShared() {
-  return pthread_rwlock_tryrdlock(&native_handle_) == 0;
+  DCHECK(AssertNotHeld(this));
+  bool result = pthread_rwlock_tryrdlock(&native_handle_) == 0;
+#if DEBUG
+  if (result) held_shared_mutexes.insert(this);
+#endif
+  return result;
 }
 
 bool SharedMutex::TryLockExclusive() {
-  return pthread_rwlock_trywrlock(&native_handle_) == 0;
+  DCHECK(AssertNotHeld(this));
+  bool result = pthread_rwlock_trywrlock(&native_handle_) == 0;
+#if DEBUG
+  if (result) held_shared_mutexes.insert(this);
+#endif
+  return result;
 }
 
 #elif V8_OS_WIN
@@ -276,22 +318,42 @@ SharedMutex::SharedMutex() : native_handle_(SRWLOCK_INIT) {}
 
 SharedMutex::~SharedMutex() {}
 
-void SharedMutex::LockShared() { AcquireSRWLockShared(&native_handle_); }
+void SharedMutex::LockShared() {
+  DCHECK(AssertNotHeldAndInsert(this));
+  AcquireSRWLockShared(&native_handle_);
+}
 
-void SharedMutex::LockExclusive() { AcquireSRWLockExclusive(&native_handle_); }
+void SharedMutex::LockExclusive() {
+  DCHECK(AssertNotHeldAndInsert(this));
+  AcquireSRWLockExclusive(&native_handle_);
+}
 
-void SharedMutex::UnlockShared() { ReleaseSRWLockShared(&native_handle_); }
+void SharedMutex::UnlockShared() {
+  DCHECK(AssertHeldAndErase(this));
+  ReleaseSRWLockShared(&native_handle_);
+}
 
 void SharedMutex::UnlockExclusive() {
+  DCHECK(AssertHeldAndErase(this));
   ReleaseSRWLockExclusive(&native_handle_);
 }
 
 bool SharedMutex::TryLockShared() {
-  return TryAcquireSRWLockShared(&native_handle_);
+  DCHECK(AssertNotHeld(this));
+  bool result = TryAcquireSRWLockShared(&native_handle_);
+#if DEBUG
+  if (result) held_shared_mutexes.insert(this);
+#endif
+  return result;
 }
 
 bool SharedMutex::TryLockExclusive() {
-  return TryAcquireSRWLockExclusive(&native_handle_);
+  DCHECK(AssertNotHeld(this));
+  bool result = TryAcquireSRWLockExclusive(&native_handle_);
+#if DEBUG
+  if (result) held_shared_mutexes.insert(this);
+#endif
+  return result;
 }
 
 #elif V8_OS_STARBOARD
@@ -318,13 +380,25 @@ SharedMutex::SharedMutex() = default;
 
 SharedMutex::~SharedMutex() = default;
 
-void SharedMutex::LockShared() { native_handle_.AcquireReadLock(); }
+void SharedMutex::LockShared() {
+  DCHECK(AssertNotHeldAndInsert(this));
+  native_handle_.AcquireReadLock();
+}
 
-void SharedMutex::LockExclusive() { native_handle_.AcquireWriteLock(); }
+void SharedMutex::LockExclusive() {
+  DCHECK(AssertNotHeldAndInsert(this));
+  native_handle_.AcquireWriteLock();
+}
 
-void SharedMutex::UnlockShared() { native_handle_.ReleaseReadLock(); }
+void SharedMutex::UnlockShared() {
+  DCHECK(AssertHeldAndErase(this));
+  native_handle_.ReleaseReadLock();
+}
 
-void SharedMutex::UnlockExclusive() { native_handle_.ReleaseWriteLock(); }
+void SharedMutex::UnlockExclusive() {
+  DCHECK(AssertHeldAndErase(this));
+  native_handle_.ReleaseWriteLock();
+}
 
 bool SharedMutex::TryLockShared() { return false; }
 
