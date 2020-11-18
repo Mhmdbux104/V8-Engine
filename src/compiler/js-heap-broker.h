@@ -228,7 +228,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   MinimorphicLoadPropertyAccessInfo GetPropertyAccessInfo(
       MinimorphicLoadPropertyAccessFeedback const& feedback,
-      FeedbackSource const& source,
+      FeedbackSource const& source, CompilationDependencies* dependencies,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
