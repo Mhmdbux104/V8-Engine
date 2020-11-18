@@ -16,6 +16,24 @@
       "message": "This fixes a bug I introduced here in https://chromium-review.googlesource.com/c/v8/v8/+/2489692",
       "revId": "b0861bf14e50b70f839d6795a9e18feec0288a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d2d3e8_778f0054",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T12:15:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e58a3f5b_d6dc3c47",
+      "revId": "b0861bf14e50b70f839d6795a9e18feec0288a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

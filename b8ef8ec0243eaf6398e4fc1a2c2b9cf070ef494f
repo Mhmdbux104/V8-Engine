@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ae0409_92d898f7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6614,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T12:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4216d05d_d4822c28",
+      "range": {
+        "startLine": 6614,
+        "startChar": 8,
+        "endLine": 6614,
+        "endChar": 12
+      },
+      "revId": "b8ef8ec0243eaf6398e4fc1a2c2b9cf070ef494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd67cbe_49a0cbda",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd99de9_73d70abf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6628,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T12:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd67cbe_49a0cbda",
+      "range": {
+        "startLine": 6628,
+        "startChar": 5,
+        "endLine": 6628,
+        "endChar": 38
+      },
+      "revId": "b8ef8ec0243eaf6398e4fc1a2c2b9cf070ef494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddc29b5_3ec97dd5",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-11-18T12:03:52Z",
       "side": 1,
       "message": "entry",
+      "range": {
+        "startLine": 5175,
+        "startChar": 23,
+        "endLine": 5175,
+        "endChar": 32
+      },
+      "revId": "b8ef8ec0243eaf6398e4fc1a2c2b9cf070ef494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4702fee2_57191eb5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5175,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T12:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddc29b5_3ec97dd5",
       "range": {
         "startLine": 5175,
         "startChar": 23,
