@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "e2ec21c83fed1a7231ebe7029fdece0f4c74f4fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0303e518_7a0753af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T10:06:04Z",
+      "side": 1,
+      "message": "Thanks Jakob! lgtm.",
+      "revId": "e2ec21c83fed1a7231ebe7029fdece0f4c74f4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d41bd5_bc7bc9a5",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T10:06:04Z",
+      "side": 1,
+      "message": "Do we want to use the optimized code even when there is an existing feedback vector? Just double checking. I think it should be safe. Most likely collected feedback might be the same as expected by NCI optimized code and we would deopt otherwise.",
+      "revId": "e2ec21c83fed1a7231ebe7029fdece0f4c74f4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
