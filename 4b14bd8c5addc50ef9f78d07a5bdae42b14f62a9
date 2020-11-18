@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba7de42_3a0a622c",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85464c60_fbbae5b2",
+      "range": {
+        "startLine": 290,
+        "startChar": 65,
+        "endLine": 290,
+        "endChar": 73
+      },
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c086f154_c3e71998",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-11-18T11:27:31Z",
       "side": 1,
       "message": "// The existing accessor property overwrites the computed one, update\n// its enumeration order accordingly.\n\nor something like that.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a19f4f3_413e7a45",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c086f154_c3e71998",
       "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16c3619_6d088906",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9bf7fd32_834122a8",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfdd59d4_5451a748",
@@ -88,6 +148,24 @@
       "writtenOn": "2020-11-18T11:27:31Z",
       "side": 1,
       "message": "Here and in the comments below please replace\ns/value/data property/\ns/accessor/accessor property/",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d8f9f_fb884dab",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfdd59d4_5451a748",
       "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dc698a_a8c06eb6",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da986b4a_53b89ccc",
+      "range": {
+        "startLine": 346,
+        "startChar": 70,
+        "endLine": 346,
+        "endChar": 78
+      },
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ce1920_a70b2c51",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0f16ae_93f43602",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ce1920_a70b2c51",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a7dd36_5d38d54e",
@@ -145,6 +265,24 @@
       "writtenOn": "2020-11-18T11:27:31Z",
       "side": 1,
       "message": "FYI: o.constructor.prototype \u003d\u003d o.__proto__ (as long as nothing is monkey-patched)\n\nInstead of passing new C() into the helper you could have passed C.prototype directly. We are not so interested in checking that (new C()).f() returns proper value (via prototype chain walks), so checking C.prototype.f() would also be fine.\n\nAdditional benefit of such a change would be that it would be possible to pass C into the helper to check that overwriting of static methods also work properly. Although, I think we don\u0027t need to duplicate all these tests for static methods since we share the logic in the implementation.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00beb64c_f6cfbd6d",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve changed things such that the class is passed into the (now single) helper directly, without doing any tests specific to static methods.",
+      "parentUuid": "c0a7dd36_5d38d54e",
       "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

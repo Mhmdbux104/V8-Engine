@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "280952c6_0bc97282",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d46eda_3bf53b22",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a60adf0d_32f843e5",
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eeecffa_9d0446e9",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "595ca2a0_e38933d2",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 67
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9f6b4d_b2de2abe",
@@ -125,6 +173,30 @@
       "writtenOn": "2020-11-17T18:02:26Z",
       "side": 1,
       "message": "This is a quite long and very nested function (6 levels at least!). Would it be possible to structure this differently?\n\nYou might be able to decrease the nesting level by adding \"return\"s in suitable places. It would also play well with your DCHECKs I think. Not sure if that would make this func easier to understand.\n\n(Not insisting you do that in this CL though.)",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 1
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbd9a2f_4cda3d4a",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "As discussed elsewhere, will add the OrderedNameDictionary changes first, then consider refactoring this afterwards.",
+      "parentUuid": "ec9f6b4d_b2de2abe",
       "range": {
         "startLine": 357,
         "startChar": 0,

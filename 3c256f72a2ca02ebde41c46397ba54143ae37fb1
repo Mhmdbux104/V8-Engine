@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f564257e_3fa702ba",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3285f3eb_765e32ae",
+      "revId": "3c256f72a2ca02ebde41c46397ba54143ae37fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb67eef_d233e8d7",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-17T17:08:00Z",
       "side": 1,
       "message": "Same question here regarding smi-ness",
+      "revId": "3c256f72a2ca02ebde41c46397ba54143ae37fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5469482_49ef9575",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T14:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb67eef_d233e8d7",
       "revId": "3c256f72a2ca02ebde41c46397ba54143ae37fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
