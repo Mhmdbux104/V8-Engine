@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46f6278_f8cf072b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-18T19:08:53Z",
+      "side": 1,
+      "message": "Hi Jakob, managed to reproduce the issue, but I\u0027m still not sure what exactly is causing it, so disabling the test, PTAL.",
+      "revId": "73aebf4f548b16ca172676eddd829e8efe4542cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
