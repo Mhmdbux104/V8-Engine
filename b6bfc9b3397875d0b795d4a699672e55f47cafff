@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7270582a_c3daa0b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ace84b_f5d5bd99",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e7cae1c6_d3a85fce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 16
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6304b880_74a09c7c",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604684d4_28bba271",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3de672_1f085258",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-11-18T15:50:17Z",
       "side": 1,
       "message": "Maybe also a DCHECK that the prototype_validity cell is still valid  and Smi handler is LoadField kind? Check on LoadField kind should have been added before but I didn\u0027t realize :)",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3856f5_cc9c2e2b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "I think the handler type check makes sense but why do we need the validity_cell check here? It could\u0027ve been voided here and it\u0027s totally fine -- we have already copied the maps at this point and we do end up checking the stability of these maps later right?",
+      "parentUuid": "ee3de672_1f085258",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ad4fe0_156a7891",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Ah! For some reason, I thought SerializePrototype would walk up the prototype chain and serialize it but clearly it doesn\u0027t 😞",
+      "parentUuid": "3c50e7be_6e4af358",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "431dfe4f_0abd01b5",
@@ -99,6 +171,30 @@
       "writtenOn": "2020-11-18T15:56:30Z",
       "side": 1,
       "message": "base::Optional\u003cJSObjectRef\u003e",
+      "range": {
+        "startLine": 4587,
+        "startChar": 5,
+        "endLine": 4587,
+        "endChar": 32
+      },
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c3e60d_e547e277",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4587,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431dfe4f_0abd01b5",
       "range": {
         "startLine": 4587,
         "startChar": 5,
@@ -128,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65bb524e_a91181b0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Why? It\u0027s entirely fine to use the same handler for two objects having different prototypes. Added a test for this.",
+      "parentUuid": "067c090e_c09333c1",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8ea0042_9ef78dcb",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 16
@@ -139,6 +253,24 @@
       "writtenOn": "2020-11-18T15:56:30Z",
       "side": 1,
       "message": "It\u0027s hard to see what this loop is trying to do. Could you introduce some abstraction with an aptly named helper function perhaps?",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a17337_6aa9b2e5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4722,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ea0042_9ef78dcb",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +288,24 @@
       "writtenOn": "2020-11-18T15:56:30Z",
       "side": 1,
       "message": "Please use base::Optional\u003cJSObjectRef\u003e.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23edb4cc_0a7b2caf",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a438e52c_c0785f72",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fb71b6_d5f0e3aa",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "I followed the convention from BuildLoadDataField which uses storage for holder. Will update to holder",
+      "parentUuid": "57272135_7c9484a7",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08766428_40b8de6c",
@@ -196,6 +370,24 @@
       "writtenOn": "2020-11-18T15:50:17Z",
       "side": 1,
       "message": "We should also check that map\u0027s prototypes match here. We should pass in \u003cmap, handler\u003e pairs here and check handlers are the same and map\u0027s prototype is the same.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46bb43b_29f7ee48",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "\u003e We should also check that map\u0027s prototypes match here. We should pass in \u003cmap, handler\u003e pairs here and check handlers are the same and map\u0027s prototype is the same.\n\nWhy isn\u0027t it enough to check the holder? I do share your concern and don\u0027t feel entirely safe with this but I can\u0027t seem to think of an example where this would matter?",
+      "parentUuid": "08766428_40b8de6c",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +426,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeedf95_ae087fcb",
+        "filename": "src/objects/data-handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71612f60_dbd0dd00",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7653ac4_f35d3ce1",
+        "filename": "src/objects/data-handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Hmm, I definitely prefer this over handler-configuration -- this a method of DataHandler and it should exists within it\u0027s own .cc file.",
+      "parentUuid": "4182509b_d4129efd",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00fa32a2_c8812b4a",
@@ -247,6 +475,24 @@
       "writtenOn": "2020-11-18T15:56:30Z",
       "side": 1,
       "message": "Nit: Please write that in the same style as for validity_cell below, i.e.:\n\n  if (smi_handler().IsSmi() \u0026\u0026 that.smi_handler().IsSmi()) {\n    if (Smi::cast(smi_handler()).value() !\u003d\n        Smi::cast(that.smi_handler()).value()) {\n      return false;\n    }\n  } else {\n    return false;\n  }",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2162fa_04040611",
+        "filename": "src/objects/data-handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00fa32a2_c8812b4a",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -268,6 +514,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6984cf00_1dfabe11",
+        "filename": "src/objects/data-handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945aa0c0_78873ad2",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54f0d4c_7cc594c7",
@@ -281,6 +545,24 @@
       "writtenOn": "2020-11-18T15:50:17Z",
       "side": 1,
       "message": "If prototype_validity_cell is on the map, I wonder why we don\u0027t take dependency on this instead of taking stable map dependencies. Not related to this cl, just wondering.",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a658e6eb_b1a599fe",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T20:41:20Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t understand why do map stability checks rather than using this validity_cell -- I don\u0027t think it changes anything though? Georg, do you know?",
+      "parentUuid": "a54f0d4c_7cc594c7",
       "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
