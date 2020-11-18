@@ -16,6 +16,69 @@
       "message": "PTAL again",
       "revId": "f2d26932b2624c354a650c09710024d6077ddb46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061ff57e_b50676b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T11:33:01Z",
+      "side": 1,
+      "message": "Nice! Just some nits.",
+      "revId": "f2d26932b2624c354a650c09710024d6077ddb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac775c37_40e43ae0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T11:33:01Z",
+      "side": 1,
+      "message": "nit: CompileStreamedSource or similar",
+      "range": {
+        "startLine": 2653,
+        "startChar": 38,
+        "endLine": 2653,
+        "endChar": 51
+      },
+      "revId": "f2d26932b2624c354a650c09710024d6077ddb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb16af2_7800daa5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T11:33:01Z",
+      "side": 1,
+      "message": "this is fine for now, but possibly we could instead make module to defer finalization, by returning CompilationJob::RETRY_ON_MAIN_THREAD from FinalizeJob, like asm.js does.",
+      "range": {
+        "startLine": 1588,
+        "startChar": 45,
+        "endLine": 1588,
+        "endChar": 74
+      },
+      "revId": "f2d26932b2624c354a650c09710024d6077ddb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
