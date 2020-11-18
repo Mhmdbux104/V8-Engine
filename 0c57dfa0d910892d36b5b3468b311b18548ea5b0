@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7e332e_68b1fa4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-18T11:41:49Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that we move something to never-serialized without making sure that the dependencies still work correctly, so I\u0027m adding a few DCHECKs there.",
+      "revId": "0c57dfa0d910892d36b5b3468b311b18548ea5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
