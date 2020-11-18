@@ -94,6 +94,30 @@
       },
       "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4e797d_418e836b",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-18T14:03:41Z",
+      "side": 0,
+      "message": "Yes, it is undefined (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/platform/mutex.h;l\u003d224;drc\u003d2a3504e721ebe2abee4e498e6b679d56514cd2b7). Since there was a comment, I thought it was undefined on purpose.\n\nHow does a `thread_local set\u003cbase::SharedMutex\u003e mutexes_held;` sound? This would be a debug assert I am guessing. Then AssertUnheld() would be `DCHECK(mutexes_held.find(mutex) \u003d\u003d mutexes_held.end()).`",
+      "parentUuid": "58d3bce7_80ec0337",
+      "range": {
+        "startLine": 1387,
+        "startChar": 30,
+        "endLine": 1387,
+        "endChar": 40
+      },
+      "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
