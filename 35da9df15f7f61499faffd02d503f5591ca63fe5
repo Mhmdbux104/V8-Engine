@@ -16,6 +16,23 @@
       "message": "PTAL. This is a refactoring to allow adding more tests more easily.",
       "revId": "35da9df15f7f61499faffd02d503f5591ca63fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e927fb_15e6d25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-18T11:40:29Z",
+      "side": 1,
+      "message": "LGTM, nice abstraction.",
+      "revId": "35da9df15f7f61499faffd02d503f5591ca63fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
