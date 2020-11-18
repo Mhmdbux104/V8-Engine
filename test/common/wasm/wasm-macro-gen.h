@@ -442,6 +442,14 @@ inline WasmOpcode LoadStoreOpcodeOf(MachineType type, bool store) {
   index, val,                                                               \
       static_cast<byte>(v8::internal::wasm::LoadStoreOpcodeOf(type, true)), \
       alignment, ZERO_OFFSET
+#define WASM_LOAD_MEM_ALIGNMENT_OFFSET(type, offset, index, alignment)       \
+  index,                                                                     \
+      static_cast<byte>(v8::internal::wasm::LoadStoreOpcodeOf(type, false)), \
+      alignment, offset
+#define WASM_STORE_MEM_ALIGNMENT_OFFSET(type, offset, index, alignment, val) \
+  index, val,                                                                \
+      static_cast<byte>(v8::internal::wasm::LoadStoreOpcodeOf(type, true)),  \
+      alignment, offset
 
 #define WASM_CALL_FUNCTION0(index) kExprCallFunction, static_cast<byte>(index)
 #define WASM_CALL_FUNCTION(index, ...) \
