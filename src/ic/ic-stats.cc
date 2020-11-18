@@ -83,10 +83,9 @@ const char* ICStats::GetOrCacheFunctionName(JSFunction function) {
   }
   SharedFunctionInfo shared = function.shared();
   ic_infos_[pos_].is_optimized = function.HasAttachedOptimizedCode();
-  char* function_name = shared.DebugName().ToCString().release();
-  function_name_map_.insert(
-      std::make_pair(function_ptr, std::unique_ptr<char[]>(function_name)));
-  return function_name;
+  auto it = function_name_map_.insert(
+      std::make_pair(function_ptr, shared.DebugNameCStr()));
+  return it.first->second.get();
 }
 
 ICInfo::ICInfo()
