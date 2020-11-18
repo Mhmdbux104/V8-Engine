@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05d46eda_3bf53b22",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "Yeah, having the\n  // !existing_value.IsAccessorPair() \ncomment would help readability.",
+      "parentUuid": "2cd7402b_8e651054",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a60adf0d_32f843e5",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-17T18:02:26Z",
       "side": 1,
       "message": "In which sense? The DCHECK_IMPLIES above seem to tell us that existing_value is the AccessorInfo for \"length\" in that case.",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 67
+      },
+      "revId": "4022888fc4de52472bce4566be2ab48c595c8205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595ca2a0_e38933d2",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "The properties in the class templates could be method definitions (when the value will be a JSFunction) or the Function\u0027s \"length\" property which is implemented as a C++ callback (and thus we have an AccessorInfo object containing pointers to C++ getter/setter as a value).\nThe checks above \"guarantee\" that we expect to see only AccessorPair, AccessorInfo (for the length property) OR a Smi. In the latter case the Smi encodes the index of the actual value in the args array.",
+      "parentUuid": "a60adf0d_32f843e5",
       "range": {
         "startLine": 281,
         "startChar": 8,

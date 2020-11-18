@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843212e6_ff7dec8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "OMG! More thanks for fixing this ))\nlgtm with nits",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85464c60_fbbae5b2",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "Set",
+      "range": {
+        "startLine": 290,
+        "startChar": 65,
+        "endLine": 290,
+        "endChar": 73
+      },
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c086f154_c3e71998",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "// The existing accessor property overwrites the computed one, update\n// its enumeration order accordingly.\n\nor something like that.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf7fd32_834122a8",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "See the answer above.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdd59d4_5451a748",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "Here and in the comments below please replace\ns/value/data property/\ns/accessor/accessor property/",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da986b4a_53b89ccc",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "Set",
+      "range": {
+        "startLine": 346,
+        "startChar": 70,
+        "endLine": 346,
+        "endChar": 78
+      },
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ce1920_a70b2c51",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "You can have just one helper if you customize expectations based on the result of Object.getOwnPropertyDescriptor(proto, \u0027b\u0027). This way you could also handle the (weird) case when only the setter is defined.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a7dd36_5d38d54e",
+        "filename": "test/mjsunit/es6/computed-property-names-classes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T11:27:31Z",
+      "side": 1,
+      "message": "FYI: o.constructor.prototype \u003d\u003d o.__proto__ (as long as nothing is monkey-patched)\n\nInstead of passing new C() into the helper you could have passed C.prototype directly. We are not so interested in checking that (new C()).f() returns proper value (via prototype chain walks), so checking C.prototype.f() would also be fine.\n\nAdditional benefit of such a change would be that it would be possible to pass C into the helper to check that overwriting of static methods also work properly. Although, I think we don\u0027t need to duplicate all these tests for static methods since we share the logic in the implementation.",
+      "revId": "4b14bd8c5addc50ef9f78d07a5bdae42b14f62a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
