@@ -9,11 +9,14 @@
 namespace {
 
 using v8::Context;
+using v8::FixedArray;
 using v8::HandleScope;
 using v8::Isolate;
 using v8::Local;
+using v8::Location;
 using v8::MaybeLocal;
 using v8::Module;
+using v8::ModuleRequest;
 using v8::Promise;
 using v8::ScriptCompiler;
 using v8::ScriptOrigin;
@@ -46,74 +49,107 @@ MaybeLocal<Module> ResolveCallback(Local<Context> context,
 
 TEST(ModuleInstantiationFailures1) {
   bool prev_top_level_await = i::FLAG_harmony_top_level_await;
+  bool prev_import_assertions = i::FLAG_harmony_import_assertions;
   for (auto top_level_await : {true, false}) {
-    i::FLAG_harmony_top_level_await = top_level_await;
-    Isolate* isolate = CcTest::isolate();
-    HandleScope scope(isolate);
-    LocalContext env;
-    v8::TryCatch try_catch(isolate);
+    for (auto import_assertions : {true, false}) {
+      i::FLAG_harmony_top_level_await = top_level_await;
+      i::FLAG_harmony_import_assertions = import_assertions;
+      Isolate* isolate = CcTest::isolate();
+      HandleScope scope(isolate);
+      LocalContext env;
+      v8::TryCatch try_catch(isolate);
 
-    Local<Module> module;
-    {
-      Local<String> source_text = v8_str(
-          "import './foo.js';\n"
-          "export {} from './bar.js';");
-      ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
-      ScriptCompiler::Source source(source_text, origin);
-      module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
-      CHECK_EQ(2, module->GetModuleRequestsLength());
-      CHECK(v8_str("./foo.js")->StrictEquals(module->GetModuleRequest(0)));
-      v8::Location loc = module->GetModuleRequestLocation(0);
-      CHECK_EQ(0, loc.GetLineNumber());
-      CHECK_EQ(7, loc.GetColumnNumber());
-      CHECK(v8_str("./bar.js")->StrictEquals(module->GetModuleRequest(1)));
-      loc = module->GetModuleRequestLocation(1);
-      CHECK_EQ(1, loc.GetLineNumber());
-      CHECK_EQ(15, loc.GetColumnNumber());
+      Local<Module> module;
+      {
+        Local<String> source_text = v8_str(
+            "import './foo.js';\n"
+            "export {} from './bar.js';");
+        ScriptOrigin origin =
+            ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+        ScriptCompiler::Source source(source_text, origin);
+        module =
+            ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+        CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+        if (import_assertions) {
+          Local<FixedArray> module_requests = module->GetModuleRequests();
+          CHECK_EQ(2, module_requests->Length());
+          Local<ModuleRequest> module_request_0 =
+              module_requests->Get(env.local(), 0).As<ModuleRequest>();
+          CHECK(v8_str("./foo.js")
+                    ->StrictEquals(module_request_0->GetSpecifier()));
+          int offset = module_request_0->GetSourceOffset();
+          CHECK_EQ(7, offset);
+          Location loc = module->SourceOffsetToLocation(offset);
+          CHECK_EQ(0, loc.GetLineNumber());
+          CHECK_EQ(7, loc.GetColumnNumber());
+          Local<ModuleRequest> module_request_1 =
+              module_requests->Get(env.local(), 1).As<ModuleRequest>();
+          CHECK(v8_str("./bar.js")
+                    ->StrictEquals(module_request_1->GetSpecifier()));
+          offset = module_request_1->GetSourceOffset();
+          CHECK_EQ(34, offset);
+          loc = module->SourceOffsetToLocation(offset);
+          CHECK_EQ(1, loc.GetLineNumber());
+          CHECK_EQ(15, loc.GetColumnNumber());
+        } else {
+          CHECK_EQ(2, module->GetModuleRequestsLength());
+          CHECK(v8_str("./foo.js")->StrictEquals(module->GetModuleRequest(0)));
+          Location loc = module->GetModuleRequestLocation(0);
+          CHECK_EQ(0, loc.GetLineNumber());
+          CHECK_EQ(7, loc.GetColumnNumber());
+          CHECK(v8_str("./bar.js")->StrictEquals(module->GetModuleRequest(1)));
+          loc = module->GetModuleRequestLocation(1);
+          CHECK_EQ(1, loc.GetLineNumber());
+          CHECK_EQ(15, loc.GetColumnNumber());
+        }
+      }
+
+      // Instantiation should fail.
+      {
+        v8::TryCatch inner_try_catch(isolate);
+        CHECK(module->InstantiateModule(env.local(), ResolveCallback)
+                  .IsNothing());
+        CHECK(inner_try_catch.HasCaught());
+        CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+        CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      }
+
+      // Start over again...
+      {
+        Local<String> source_text = v8_str(
+            "import './dep1.js';\n"
+            "export {} from './bar.js';");
+        ScriptOrigin origin =
+            ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+        ScriptCompiler::Source source(source_text, origin);
+        module =
+            ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+      }
+
+      // dep1.js
+      {
+        Local<String> source_text = v8_str("");
+        ScriptOrigin origin =
+            ModuleOrigin(v8_str("dep1.js"), CcTest::isolate());
+        ScriptCompiler::Source source(source_text, origin);
+        dep1 = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+      }
+
+      // Instantiation should fail because a sub-module fails to resolve.
+      {
+        v8::TryCatch inner_try_catch(isolate);
+        CHECK(module->InstantiateModule(env.local(), ResolveCallback)
+                  .IsNothing());
+        CHECK(inner_try_catch.HasCaught());
+        CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
+        CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      }
+
+      CHECK(!try_catch.HasCaught());
     }
-
-    // Instantiation should fail.
-    {
-      v8::TryCatch inner_try_catch(isolate);
-      CHECK(
-          module->InstantiateModule(env.local(), ResolveCallback).IsNothing());
-      CHECK(inner_try_catch.HasCaught());
-      CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
-    }
-
-    // Start over again...
-    {
-      Local<String> source_text = v8_str(
-          "import './dep1.js';\n"
-          "export {} from './bar.js';");
-      ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
-      ScriptCompiler::Source source(source_text, origin);
-      module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    }
-
-    // dep1.js
-    {
-      Local<String> source_text = v8_str("");
-      ScriptOrigin origin = ModuleOrigin(v8_str("dep1.js"), CcTest::isolate());
-      ScriptCompiler::Source source(source_text, origin);
-      dep1 = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    }
-
-    // Instantiation should fail because a sub-module fails to resolve.
-    {
-      v8::TryCatch inner_try_catch(isolate);
-      CHECK(
-          module->InstantiateModule(env.local(), ResolveCallback).IsNothing());
-      CHECK(inner_try_catch.HasCaught());
-      CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
-    }
-
-    CHECK(!try_catch.HasCaught());
   }
   i::FLAG_harmony_top_level_await = prev_top_level_await;
+  i::FLAG_harmony_import_assertions = prev_import_assertions;
 }
 
 TEST(ModuleInstantiationFailures2) {
@@ -211,41 +247,46 @@ static MaybeLocal<Module> CompileSpecifierAsModuleResolveCallback(
 
 TEST(ModuleEvaluation) {
   bool prev_top_level_await = i::FLAG_harmony_top_level_await;
+  bool prev_import_assertions = i::FLAG_harmony_import_assertions;
   for (auto top_level_await : {true, false}) {
-    i::FLAG_harmony_top_level_await = top_level_await;
+    for (auto import_assertions : {true, false}) {
+      i::FLAG_harmony_top_level_await = top_level_await;
+      i::FLAG_harmony_import_assertions = import_assertions;
 
-    Isolate* isolate = CcTest::isolate();
-    HandleScope scope(isolate);
-    LocalContext env;
-    v8::TryCatch try_catch(isolate);
+      Isolate* isolate = CcTest::isolate();
+      HandleScope scope(isolate);
+      LocalContext env;
+      v8::TryCatch try_catch(isolate);
 
-    Local<String> source_text = v8_str(
-        "import 'Object.expando = 5';"
-        "import 'Object.expando *= 2';");
-    ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
-    ScriptCompiler::Source source(source_text, origin);
-    Local<Module> module =
-        ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
-    CHECK(module
-              ->InstantiateModule(env.local(),
-                                  CompileSpecifierAsModuleResolveCallback)
-              .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+      Local<String> source_text = v8_str(
+          "import 'Object.expando = 5';"
+          "import 'Object.expando *= 2';");
+      ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+      ScriptCompiler::Source source(source_text, origin);
+      Local<Module> module =
+          ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK(module
+                ->InstantiateModule(env.local(),
+                                    CompileSpecifierAsModuleResolveCallback)
+                .FromJust());
+      CHECK_EQ(Module::kInstantiated, module->GetStatus());
 
-    MaybeLocal<Value> result = module->Evaluate(env.local());
-    CHECK_EQ(Module::kEvaluated, module->GetStatus());
-    if (i::FLAG_harmony_top_level_await) {
-      Local<Promise> promise = Local<Promise>::Cast(result.ToLocalChecked());
-      CHECK_EQ(promise->State(), v8::Promise::kFulfilled);
-      CHECK(promise->Result()->IsUndefined());
-    } else {
-      CHECK(!result.IsEmpty());
-      ExpectInt32("Object.expando", 10);
+      MaybeLocal<Value> result = module->Evaluate(env.local());
+      CHECK_EQ(Module::kEvaluated, module->GetStatus());
+      if (i::FLAG_harmony_top_level_await) {
+        Local<Promise> promise = Local<Promise>::Cast(result.ToLocalChecked());
+        CHECK_EQ(promise->State(), v8::Promise::kFulfilled);
+        CHECK(promise->Result()->IsUndefined());
+      } else {
+        CHECK(!result.IsEmpty());
+        ExpectInt32("Object.expando", 10);
+      }
+      CHECK(!try_catch.HasCaught());
     }
-    CHECK(!try_catch.HasCaught());
   }
   i::FLAG_harmony_top_level_await = prev_top_level_await;
+  i::FLAG_harmony_import_assertions = prev_import_assertions;
 }
 
 TEST(ModuleEvaluationError1) {
