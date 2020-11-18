@@ -16,6 +16,52 @@
       "message": "I fixed the inconsistency you pointed out. PTAL.",
       "revId": "d7ba829490000a7e32c972b69ec0550bbbacf5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4108fa_a49a582b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-18T15:09:33Z",
+      "side": 1,
+      "message": "I\u0027m afraid this isn\u0027t currently doing what you want it to do.\n\nThe subtypes map is implemented as an array of (conceptual) pairs: [type1, map1, type2, map2, ...]. AFAICS this code is only creating the type \"keys\", i.e. [type1, type2, type3, type4]. The kFuncRttSub test doesn\u0027t notice this because the func type is at an odd index, where it isn\u0027t found, so (rtt.sub func (rtt.canon)) will allocate a fresh RTT. I haven\u0027t tried it, but I\u0027m pretty sure that if you compared the test\u0027s result to roots.wasm_rttcanon_funcref_map() it would be a different object. And if you used eq or extern instead of func, you\u0027d get a crash, because a Smi would be used as a Map.\n\nI see two solutions:\n(1) Fix the initialization code. Up here, allocate an array list for 8 entries, and initialize every other entry: [Smi(eq), _, Smi(func), _, Smi(extern), _, Smi(i31), _]. Below, when creating the built-in RTTs for the other types, populate the remaining entries, roughly:\n\n  wasm_rttcanon_anyref_map().wasm_type_info().supertypes().Set(\n      1, wasm_rttcanon_eqref_map());\n\n(2) Don\u0027t cache the built-in subtypes of anyref, and instead special-case them in AllocateSubRtt() in module-instantiate.cc; roughly:\n\n  if (type \u003d\u003d kEq \u0026\u0026 parent.is_identical_to(\n      isolate()-\u003eroots()-\u003ewasm_rttcanon_anyref_map())) {\n    rtt \u003d isolate()-\u003eroots()-\u003ewasm_rttcanon_eqref_map();\n  }\n\nMaybe we should even generalize (2) and never cache any subtypes (builtin or custom) of anyref. Then we can even go back to using some random existing map as anyref_sentinel_map. It would still show up in other RTTs\u0027 supertypes list, but it wouldn\u0027t have a subtypes list itself.",
+      "range": {
+        "startLine": 640,
+        "startChar": 6,
+        "endLine": 640,
+        "endChar": 79
+      },
+      "revId": "d7ba829490000a7e32c972b69ec0550bbbacf5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5647a1_b4d90b4e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-18T15:09:33Z",
+      "side": 1,
+      "message": "We should also cache all these maps in anyref_map\u0027s subtypes list. And we should have a test that verifies that this caching works. (And we should have custom code for that so that list is only grown once, to avoid quadratic complexity.)\nAt least, please add a TODO.",
+      "range": {
+        "startLine": 630,
+        "startChar": 6,
+        "endLine": 630,
+        "endChar": 33
+      },
+      "revId": "d7ba829490000a7e32c972b69ec0550bbbacf5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
