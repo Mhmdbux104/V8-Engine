@@ -517,6 +517,7 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_externref)
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_funcref)
     ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_i31ref)
+    ALLOCATE_MAP(WASM_STRUCT_TYPE, 0, wasm_rttcanon_anyref)
     ALLOCATE_MAP(WASM_TYPE_INFO_TYPE, WasmTypeInfo::kSize, wasm_type_info)
 
     ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
@@ -617,28 +618,74 @@ bool Heap::CreateInitialMaps() {
   }
 
   // Set up the WasmTypeInfo objects for built-in generic Wasm RTTs.
-#define ALLOCATE_TYPE_INFO(which)                                           \
-  {                                                                         \
-    int slot_count = ArrayList::kHeaderFields;                              \
-    if (!AllocateRaw(ArrayList::SizeFor(slot_count), AllocationType::kOld)  \
-             .To(&obj)) {                                                   \
-      return false;                                                         \
-    }                                                                       \
-    obj.set_map_after_allocation(roots.array_list_map());                   \
-    ArrayList subtypes = ArrayList::cast(obj);                              \
-    subtypes.set_length(slot_count);                                        \
-    subtypes.SetLength(0);                                                  \
-    if (!AllocateRaw(WasmTypeInfo::kSize, AllocationType::kOld).To(&obj)) { \
-      return false;                                                         \
-    }                                                                       \
-    obj.set_map_after_allocation(roots.wasm_type_info_map(),                \
-                                 SKIP_WRITE_BARRIER);                       \
-    WasmTypeInfo type_info = WasmTypeInfo::cast(obj);                       \
-    type_info.set_subtypes(subtypes);                                       \
-    type_info.set_supertypes(roots.empty_fixed_array());                    \
-    type_info.set_parent(roots.null_map());                                 \
-    type_info.clear_foreign_address(isolate());                             \
-    wasm_rttcanon_##which##_map().set_wasm_type_info(type_info);            \
+  {
+    /* Subtypes */
+    constexpr int kBuiltinAnyrefSubtypeCount = 4;
+    int slot_count = ArrayList::kHeaderFields + kBuiltinAnyrefSubtypeCount;
+    if (!AllocateRaw(ArrayList::SizeFor(slot_count), AllocationType::kOld)
+             .To(&obj)) {
+      return false;
+    }
+    obj.set_map_after_allocation(roots.array_list_map());
+    ArrayList subtypes = ArrayList::cast(obj);
+    subtypes.set_length(slot_count);
+    subtypes.SetLength(kBuiltinAnyrefSubtypeCount);
+    using v8::internal::wasm::HeapType;
+    uint32_t builtin_subtype_codes[] = {HeapType::kEq, HeapType::kFunc,
+                                        HeapType::kExtern, HeapType::kI31};
+    STATIC_ASSERT(kBuiltinAnyrefSubtypeCount ==
+                  arraysize(builtin_subtype_codes));
+    for (int i = 0; i < static_cast<int>(arraysize(builtin_subtype_codes));
+         i++) {
+      subtypes.Set(i, Smi::FromInt(static_cast<int>(builtin_subtype_codes[i])),
+                   SKIP_WRITE_BARRIER);
+    }
+    /* TypeInfo */
+    if (!AllocateRaw(WasmTypeInfo::kSize, AllocationType::kOld).To(&obj)) {
+      return false;
+    }
+    obj.set_map_after_allocation(roots.wasm_type_info_map(),
+                                 SKIP_WRITE_BARRIER);
+    WasmTypeInfo type_info = WasmTypeInfo::cast(obj);
+    type_info.set_subtypes(subtypes);
+    type_info.set_supertypes(roots.empty_fixed_array());
+    type_info.set_parent(roots.null_map());
+    type_info.clear_foreign_address(isolate());
+    wasm_rttcanon_anyref_map().set_wasm_type_info(type_info);
+  }
+
+#define ALLOCATE_TYPE_INFO(which)                                              \
+  {                                                                            \
+    /* Subtypes */                                                             \
+    int slot_count = ArrayList::kHeaderFields;                                 \
+    if (!AllocateRaw(ArrayList::SizeFor(slot_count), AllocationType::kOld)     \
+             .To(&obj)) {                                                      \
+      return false;                                                            \
+    }                                                                          \
+    obj.set_map_after_allocation(roots.array_list_map());                      \
+    ArrayList subtypes = ArrayList::cast(obj);                                 \
+    subtypes.set_length(slot_count);                                           \
+    subtypes.SetLength(0);                                                     \
+    /* Supertypes */                                                           \
+    if (!AllocateRaw(FixedArray::SizeFor(1), AllocationType::kOld).To(&obj)) { \
+      return false;                                                            \
+    }                                                                          \
+    obj.set_map_after_allocation(roots.fixed_array_map(), SKIP_WRITE_BARRIER); \
+    FixedArray supertypes = FixedArray::cast(obj);                             \
+    supertypes.set_length(1);                                                  \
+    supertypes.set(0, wasm_rttcanon_anyref_map());                             \
+    /* TypeInfo */                                                             \
+    if (!AllocateRaw(WasmTypeInfo::kSize, AllocationType::kOld).To(&obj)) {    \
+      return false;                                                            \
+    }                                                                          \
+    obj.set_map_after_allocation(roots.wasm_type_info_map(),                   \
+                                 SKIP_WRITE_BARRIER);                          \
+    WasmTypeInfo type_info = WasmTypeInfo::cast(obj);                          \
+    type_info.set_subtypes(subtypes);                                          \
+    type_info.set_supertypes(supertypes);                                      \
+    type_info.set_parent(wasm_rttcanon_anyref_map());                          \
+    type_info.clear_foreign_address(isolate());                                \
+    wasm_rttcanon_##which##_map().set_wasm_type_info(type_info);               \
   }
 
   ALLOCATE_TYPE_INFO(eqref)
