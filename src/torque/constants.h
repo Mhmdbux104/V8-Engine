@@ -103,8 +103,10 @@ static const char* const ANNOTATION_EXPORT = "@export";
 static const char* const ANNOTATION_DO_NOT_GENERATE_CAST = "@doNotGenerateCast";
 static const char* const ANNOTATION_USE_PARENT_TYPE_CHECKER =
     "@useParentTypeChecker";
-// Generate C++ accessors with relaxed write semantics.
+// Generate C++ accessors with special access semantics.
 static const char* const ANNOTATION_RELAXED_WRITE = "@relaxedWrite";
+static const char* const ANNOTATION_RELEASE_WRITE = "@releaseWrite";
+static const char* const ANNOTATION_ACQUIRE_READ = "@aquireRead";
 
 inline bool IsConstexprName(const std::string& name) {
   return name.substr(0, std::strlen(CONSTEXPR_TYPE_PREFIX)) ==

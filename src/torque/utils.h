@@ -171,6 +171,16 @@ void PrintCommaSeparatedList(std::ostream& os, const T& list) {
   os << PrintList(list, ", ");
 }
 
+inline std::string PrependComma(std::string s) {
+  if (s.empty()) return s;
+  return ", " + s;
+}
+
+inline std::string AppendComma(std::string s) {
+  if (s.empty()) return s;
+  return s + ", ";
+}
+
 struct BottomOffset {
   size_t offset;
 
