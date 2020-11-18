@@ -97,6 +97,30 @@
       },
       "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeed7323_8358b6f4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-18T19:06:32Z",
+      "side": 1,
+      "message": "Ah, indeed. I wrote this comment before I saw pt.5 ))",
+      "parentUuid": "34e830f5_6f95f8f5",
+      "range": {
+        "startLine": 335,
+        "startChar": 26,
+        "endLine": 335,
+        "endChar": 42
+      },
+      "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
