@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61982068_5a402484",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T12:37:32Z",
+      "side": 1,
+      "message": "not necessarily, since we _do_ want to allow safepoints in the job execution (since the job execution may unpark the local heap and access it)",
+      "parentUuid": "ab437637_7d34ead5",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "156db0cf_bd9d9f87",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 1
@@ -116,6 +134,30 @@
       "writtenOn": "2020-11-16T15:56:45Z",
       "side": 1,
       "message": "Maybe DISALLOW_GARBAGE_COLLECTION here and in other fields?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bc6de0_b6351fba",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T12:37:32Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "156db0cf_bd9d9f87",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -162,6 +204,24 @@
       "writtenOn": "2020-11-16T15:56:45Z",
       "side": 1,
       "message": "Actually the no_gc.Release() approach seems nicer than the AllowGCScope when no_gc is available.",
+      "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24baf109_aeb13658",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T12:37:32Z",
+      "side": 1,
+      "message": "Nice idea.",
+      "parentUuid": "1a905c43_f9cc2f0c",
       "revId": "284acfdb8ab6038dc73f4aa75803f18da60d5f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
