@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bf2c8d_d2f50a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-18T13:59:27Z",
+      "side": 1,
+      "message": "This is ready to land. Will cleanup the old config files after this.",
+      "revId": "5cc144a92b64abdf955ac4c6a97a7503fbcc79b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e171b2d2_f3ddd247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-18T13:59:27Z",
+      "side": 1,
+      "message": "What remains here then is fixing the massage templates. This is necessary work for tree closers as well. Yes lower priority; I am ramping up to tree closers with this.",
+      "parentUuid": "2838d9ef_830903f6",
+      "revId": "dda2c50a6e748985c2f8b19aa6e4c82c178dad21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c301df6_19d51500",
