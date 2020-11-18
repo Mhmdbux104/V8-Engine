@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0115434_926b9b12",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-18T15:52:16Z",
+      "side": 1,
+      "message": "As discussed, we do not need to cache subtypes of anyref, due to the optimization in compiler. I removed the subtype initialization code from here.",
+      "parentUuid": "bd4108fa_a49a582b",
+      "range": {
+        "startLine": 640,
+        "startChar": 6,
+        "endLine": 640,
+        "endChar": 79
+      },
+      "revId": "d7ba829490000a7e32c972b69ec0550bbbacf5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e5647a1_b4d90b4e",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-18T15:09:33Z",
       "side": 1,
       "message": "We should also cache all these maps in anyref_map\u0027s subtypes list. And we should have a test that verifies that this caching works. (And we should have custom code for that so that list is only grown once, to avoid quadratic complexity.)\nAt least, please add a TODO.",
+      "range": {
+        "startLine": 630,
+        "startChar": 6,
+        "endLine": 630,
+        "endChar": 33
+      },
+      "revId": "d7ba829490000a7e32c972b69ec0550bbbacf5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5cf301_98853081",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-18T15:52:16Z",
+      "side": 1,
+      "message": "As discussed, we do not need to cache subtypes of anyref, due to the optimization in compiler.",
+      "parentUuid": "4e5647a1_b4d90b4e",
       "range": {
         "startLine": 630,
         "startChar": 6,
