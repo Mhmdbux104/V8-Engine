@@ -16,6 +16,23 @@
       "message": "PTAL - this fixes the issue I mentioned offline.",
       "revId": "0990596807177d450e5ea40d851c4c92823f1d8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c0d852_74467ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-18T15:52:33Z",
+      "side": 1,
+      "message": "Thanks! lgtm. (you need a compiler owner though).",
+      "revId": "0990596807177d450e5ea40d851c4c92823f1d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
