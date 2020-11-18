@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db2585b_1c18fe4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-11-18T10:00:01Z",
+      "side": 1,
+      "message": "With the exception of those `if for_test:` everything lgtm.",
+      "revId": "13a849f46fae3edc5eefdd1016c19fa2c6ddd5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
