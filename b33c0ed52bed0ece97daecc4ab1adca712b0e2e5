@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c525a4d2_a2ee70db",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4753,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb320781_6bef3d5c",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2135669_33d1fe5b",
@@ -175,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1206353b_55e8836a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176f5f94_2e225dc9",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ce7abd_827e3f78",
@@ -188,6 +224,24 @@
       "writtenOn": "2020-11-16T19:36:45Z",
       "side": 1,
       "message": "How about doing this in UpdatePolymorphicIC where we iterate over maps_and_handlers already?",
+      "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117efe90_c4bdeaa9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-18T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ce7abd_827e3f78",
       "revId": "b33c0ed52bed0ece97daecc4ab1adca712b0e2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
