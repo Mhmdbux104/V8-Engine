@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553f727f_9199af66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-18T12:39:58Z",
+      "side": 1,
+      "message": "Thanks for the comments. Feel free to +1 the other related CLs as well if you\u0027re taking a look anyway. :) Otherwise Andreas will review.",
+      "parentUuid": "57cb27f7_2a31822d",
+      "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74326184_7a84de73",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99463ec_d69f2c7f",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-18T12:39:58Z",
+      "side": 1,
+      "message": "Looks like it works, done.",
+      "parentUuid": "74326184_7a84de73",
+      "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b7a756c_20f3fcdf",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-11-17T13:01:54Z",
       "side": 1,
       "message": "Conceptually, this should be part of CopyAndRelocate IMO.",
+      "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55f2403_d75bbec4",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-18T12:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b7a756c_20f3fcdf",
       "revId": "94dd9d98bf8a13cb43cb4512525aba23cfefdb1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
