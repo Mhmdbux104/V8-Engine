@@ -204,6 +204,24 @@
       "parentUuid": "0e3eda14_31cee154",
       "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63afc075_5aefcc1e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-18T15:42:59Z",
+      "side": 1,
+      "message": "Please take another look. I integrated the next CL of the chain because it actually made it easier to do what we discussed earlier.\nNow the main thread participates in copy and relocation, and in the end only blocks if there are pending units processed by the background task. This should solve the scenario you described.",
+      "parentUuid": "4b548d23_0dd476fa",
+      "revId": "3fb51d5e55061a03eaaf3bbe81cd11a51289a0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
