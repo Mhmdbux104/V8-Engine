@@ -118,6 +118,30 @@
       },
       "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e9f638_aafa12cb",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T14:08:51Z",
+      "side": 0,
+      "message": "sg, maybe AssertUnheldByThisThread to distinguish from AssertUnheld (which is \"by any thread\").",
+      "parentUuid": "1f4e797d_418e836b",
+      "range": {
+        "startLine": 1387,
+        "startChar": 30,
+        "endLine": 1387,
+        "endChar": 40
+      },
+      "revId": "4d85a954a6f2c1db40606bbcf090416d747a20f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
