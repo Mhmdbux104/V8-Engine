@@ -50,6 +50,24 @@
       "message": "Do we want to use the optimized code even when there is an existing feedback vector? Just double checking. I think it should be safe. Most likely collected feedback might be the same as expected by NCI optimized code and we would deopt otherwise.",
       "revId": "e2ec21c83fed1a7231ebe7029fdece0f4c74f4fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820f5a30_b64807f2",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-18T10:14:55Z",
+      "side": 1,
+      "message": "FB/Code mismatch is an issue and I\u0027ll have to handle it in followup work. An example:\n\n - The feedback slot says \u0027uninitialized\u0027.\n - The NCI code was generated for a more specific value. This matches the state of the world, so no deopt occurs.\n - On tierup to TF, the \u0027uninitialized\u0027 slot triggers a soft deopt.\n\nSo ultimately, the new feedback vector must contain at least as much information as the old FV at the time of NCI codegen.",
+      "parentUuid": "15d41bd5_bc7bc9a5",
+      "revId": "e2ec21c83fed1a7231ebe7029fdece0f4c74f4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
