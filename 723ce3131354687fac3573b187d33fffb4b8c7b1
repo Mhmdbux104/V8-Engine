@@ -73,6 +73,30 @@
       },
       "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e830f5_6f95f8f5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-18T17:21:34Z",
+      "side": 1,
+      "message": "What do you mean?\nThe cast is necessary because I weakened the type of |properties|.\nIn its current state, this cast does of course fail when V8_DICT_MODE_PROTOTYPES_BOOL is enabled, due to the new allocation of |properties|. But in its current form this CL is not intended to pass the test suite with V8_DICT_MODE_PROTOTYPES_BOOL enabled.\n\nIn pt 5 of this CL sequence I add a runtime bailout here.",
+      "parentUuid": "fc04a895_8255ddd6",
+      "range": {
+        "startLine": 335,
+        "startChar": 26,
+        "endLine": 335,
+        "endChar": 42
+      },
+      "revId": "723ce3131354687fac3573b187d33fffb4b8c7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
