@@ -222,7 +222,7 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
   {
     // Weakness callbacks and pre-finalizers are forbidden from allocating
     // objects.
-    cppgc::internal::ObjectAllocator::NoAllocationScope no_allocation_scope_(
+    cppgc::internal::ObjectAllocator::NoAllocationScope no_gc_scope_(
         object_allocator_);
     marker_->LeaveAtomicPause();
     prefinalizer_handler()->InvokePreFinalizers();
