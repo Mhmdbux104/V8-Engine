@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2e25fb_3971ed56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-18T12:33:12Z",
+      "side": 1,
+      "message": "verwaest@ owner PTAL src/d8/* and src/debug/* changes",
+      "revId": "3f581fda0c056489b75a412a8338249d161f3306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
