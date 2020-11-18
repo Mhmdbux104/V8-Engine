@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57504af_3e1191c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-18T11:12:50Z",
+      "side": 1,
+      "message": "thanks all, as discussed we\u0027d want to get rid of for_test in an eventual followup",
+      "revId": "1fcdfcf4ee085081999931a966414489a17a5602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
