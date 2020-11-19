@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca62d112_f3ff4a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "This is a really nice addition!\nCan you also like issue 11135, which might also be caused by undefined behaviour in SharedMutex?",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441a10c4_2408294e",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "At first I thought this should be a std::unordered_set, such that insertion, lookup, and erasing an element are all amortized constant time. But then I realized that the number of elements in that set will typically be really low. Is that the reason why you chose std::set? (I am not sure about the performance difference for small sets.)",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2573b8d_8b122834",
@@ -37,6 +71,64 @@
         "endLine": 21,
         "endChar": 18
       },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf52fe1a_62e4be14",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "Ack, this should not have \"Assert\" in it\u0027s name.",
+      "parentUuid": "b2573b8d_8b122834",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d389ad_b06e608c",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "Insert returns an iterator and a boolean which tells you whether it was inserted into the set. That avoid one of the two current tree-walks in std::set.",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309b29bd_cf36acea",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "There is also an erase method which takes the key and returns the number of elements erased (0 or 1). The code would get simpler by using this method instead.",
       "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +174,53 @@
         "startChar": 1,
         "endLine": 250,
         "endChar": 3
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18a036e_370a2fde",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "I think this was just an oversight. The same preconditions should hold as for LockShared.",
+      "parentUuid": "6226ca6c_0f095054",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144c6fce_d5b3908e",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T09:49:53Z",
+      "side": 1,
+      "message": "nit: This should be \"TryLockExclusive\" (or just \"it\").",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 16
       },
       "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
