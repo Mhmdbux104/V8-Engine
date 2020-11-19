@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f1c8c1_d538a9e5",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-11-19T18:39:09Z",
+      "side": 1,
+      "message": "It might be better to leave these out, if they can never be used, to make compiler\u0027s work easier.",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 0
+      },
+      "revId": "dc75a33a1ac663e06cc97eead06e31998a8e7d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
