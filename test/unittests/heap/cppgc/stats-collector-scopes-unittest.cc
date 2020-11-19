@@ -11,8 +11,7 @@ namespace internal {
 
 namespace {
 
-class TestTracingControllerImplForScopes
-    : public testing::TestTracingControllerImpl {
+class DelegatingTracingControllerImplForScopes : public TracingController {
  public:
   virtual uint64_t AddTraceEvent(
       char phase, const uint8_t* category_enabled_flag, const char* name,
@@ -45,21 +44,23 @@ class TestTracingControllerImplForScopes
   static std::vector<uint64_t> stored_arg_values;
 };
 
-bool TestTracingControllerImplForScopes::check_expectations = false;
-size_t TestTracingControllerImplForScopes::AddTraceEvent_callcount = 0u;
-const char* TestTracingControllerImplForScopes::expected_name = nullptr;
-int32_t TestTracingControllerImplForScopes::stored_num_args = 0;
-std::vector<std::string> TestTracingControllerImplForScopes::stored_arg_names;
-std::vector<uint8_t> TestTracingControllerImplForScopes::stored_arg_types;
-std::vector<uint64_t> TestTracingControllerImplForScopes::stored_arg_values;
+bool DelegatingTracingControllerImplForScopes::check_expectations = false;
+size_t DelegatingTracingControllerImplForScopes::AddTraceEvent_callcount = 0u;
+const char* DelegatingTracingControllerImplForScopes::expected_name = nullptr;
+int32_t DelegatingTracingControllerImplForScopes::stored_num_args = 0;
+std::vector<std::string>
+    DelegatingTracingControllerImplForScopes::stored_arg_names;
+std::vector<uint8_t> DelegatingTracingControllerImplForScopes::stored_arg_types;
+std::vector<uint64_t>
+    DelegatingTracingControllerImplForScopes::stored_arg_values;
 
 class CppgcTracingScopesTest : public testing::TestWithHeap {
   using Config = Marker::MarkingConfig;
 
  public:
   CppgcTracingScopesTest() {
-    SetTestTracingControllerImpl(
-        std::make_unique<TestTracingControllerImplForScopes>());
+    SetDelegatingTracingControllerImpl(
+        std::make_unique<DelegatingTracingControllerImplForScopes>());
   }
 
   void StartGC() {
@@ -68,35 +69,38 @@ class CppgcTracingScopesTest : public testing::TestWithHeap {
                      Config::MarkingType::kIncremental};
     GetMarkerRef() = MarkerFactory::CreateAndStartMarking<Marker>(
         Heap::From(GetHeap())->AsBase(), GetPlatformHandle().get(), config);
-    TestTracingControllerImplForScopes::check_expectations = true;
+    DelegatingTracingControllerImplForScopes::check_expectations = true;
   }
 
   void EndGC() {
-    TestTracingControllerImplForScopes::check_expectations = false;
+    DelegatingTracingControllerImplForScopes::check_expectations = false;
     GetMarkerRef()->FinishMarking(Config::StackState::kNoHeapPointers);
     GetMarkerRef().reset();
     Heap::From(GetHeap())->stats_collector()->NotifySweepingCompleted();
   }
 
-  void ResetTestTracingController(const char* expected_name = nullptr) {
-    TestTracingControllerImplForScopes::AddTraceEvent_callcount = 0u;
-    TestTracingControllerImplForScopes::stored_num_args = 0;
-    TestTracingControllerImplForScopes::stored_arg_names.clear();
-    TestTracingControllerImplForScopes::stored_arg_types.clear();
-    TestTracingControllerImplForScopes::stored_arg_values.clear();
-    TestTracingControllerImplForScopes::expected_name = expected_name;
+  void ResetDelegatingTracingController(const char* expected_name = nullptr) {
+    DelegatingTracingControllerImplForScopes::AddTraceEvent_callcount = 0u;
+    DelegatingTracingControllerImplForScopes::stored_num_args = 0;
+    DelegatingTracingControllerImplForScopes::stored_arg_names.clear();
+    DelegatingTracingControllerImplForScopes::stored_arg_types.clear();
+    DelegatingTracingControllerImplForScopes::stored_arg_values.clear();
+    DelegatingTracingControllerImplForScopes::expected_name = expected_name;
   }
 
   void FindArgument(std::string name, uint8_t type, uint64_t value) {
     int i = 0;
-    for (; i < TestTracingControllerImplForScopes::stored_num_args; ++i) {
+    for (; i < DelegatingTracingControllerImplForScopes::stored_num_args; ++i) {
       if (name.compare(
-              TestTracingControllerImplForScopes::stored_arg_names[i]) == 0)
+              DelegatingTracingControllerImplForScopes::stored_arg_names[i]) ==
+          0)
         break;
     }
-    EXPECT_LT(i, TestTracingControllerImplForScopes::stored_num_args);
-    EXPECT_EQ(type, TestTracingControllerImplForScopes::stored_arg_types[i]);
-    EXPECT_EQ(value, TestTracingControllerImplForScopes::stored_arg_values[i]);
+    EXPECT_LT(i, DelegatingTracingControllerImplForScopes::stored_num_args);
+    EXPECT_EQ(type,
+              DelegatingTracingControllerImplForScopes::stored_arg_types[i]);
+    EXPECT_EQ(value,
+              DelegatingTracingControllerImplForScopes::stored_arg_values[i]);
   }
 };
 
@@ -104,34 +108,38 @@ class CppgcTracingScopesTest : public testing::TestWithHeap {
 
 TEST_F(CppgcTracingScopesTest, DisabledScope) {
   StartGC();
-  ResetTestTracingController();
+  ResetDelegatingTracingController();
   {
     StatsCollector::DisabledScope scope(
-        *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1);
+        *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist);
   }
-  EXPECT_EQ(0u, TestTracingControllerImplForScopes::AddTraceEvent_callcount);
+  EXPECT_EQ(0u,
+            DelegatingTracingControllerImplForScopes::AddTraceEvent_callcount);
   EndGC();
 }
 
 TEST_F(CppgcTracingScopesTest, EnabledScope) {
   {
     StartGC();
-    ResetTestTracingController("CppGC.MainThreadScopeForTests1");
+    ResetDelegatingTracingController("CppGC.MarkProcessMarkingWorklist");
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1);
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist);
     }
-    EXPECT_EQ(2u, TestTracingControllerImplForScopes::AddTraceEvent_callcount);
+    EXPECT_EQ(
+        2u, DelegatingTracingControllerImplForScopes::AddTraceEvent_callcount);
     EndGC();
   }
   {
     StartGC();
-    ResetTestTracingController("CppGC.MainThreadScopeForTests2");
+    ResetDelegatingTracingController("CppGC.MarkProcessWriteBarrierWorklist");
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests2);
+          *Heap::From(GetHeap()),
+          StatsCollector::kMarkProcessWriteBarrierWorklist);
     }
-    EXPECT_EQ(2u, TestTracingControllerImplForScopes::AddTraceEvent_callcount);
+    EXPECT_EQ(
+        2u, DelegatingTracingControllerImplForScopes::AddTraceEvent_callcount);
     EndGC();
   }
 }
@@ -140,34 +148,34 @@ TEST_F(CppgcTracingScopesTest, EnabledScopeWithArgs) {
   // Scopes always add 2 arguments: epoch and is_forced_gc.
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1);
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist);
     }
-    EXPECT_EQ(2, TestTracingControllerImplForScopes::stored_num_args);
+    EXPECT_EQ(2, DelegatingTracingControllerImplForScopes::stored_num_args);
     EndGC();
   }
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1,
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist,
           "arg1", 1);
     }
-    EXPECT_EQ(3, TestTracingControllerImplForScopes::stored_num_args);
+    EXPECT_EQ(3, DelegatingTracingControllerImplForScopes::stored_num_args);
     EndGC();
   }
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1,
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist,
           "arg1", 1, "arg2", 2);
     }
-    EXPECT_EQ(4, TestTracingControllerImplForScopes::stored_num_args);
+    EXPECT_EQ(4, DelegatingTracingControllerImplForScopes::stored_num_args);
     EndGC();
   }
 }
@@ -175,10 +183,10 @@ TEST_F(CppgcTracingScopesTest, EnabledScopeWithArgs) {
 TEST_F(CppgcTracingScopesTest, CheckScopeArgs) {
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1,
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist,
           "uint_arg", 13u, "bool_arg", false);
     }
     FindArgument("uint_arg", TRACE_VALUE_TYPE_UINT, 13);
@@ -187,10 +195,10 @@ TEST_F(CppgcTracingScopesTest, CheckScopeArgs) {
   }
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1,
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist,
           "neg_int_arg", -5, "pos_int_arg", 7);
     }
     FindArgument("neg_int_arg", TRACE_VALUE_TYPE_INT, -5);
@@ -199,12 +207,12 @@ TEST_F(CppgcTracingScopesTest, CheckScopeArgs) {
   }
   {
     StartGC();
-    ResetTestTracingController();
+    ResetDelegatingTracingController();
     double double_value = 1.2;
     const char* string_value = "test";
     {
       StatsCollector::EnabledScope scope(
-          *Heap::From(GetHeap()), StatsCollector::kMainThreadScopeForTests1,
+          *Heap::From(GetHeap()), StatsCollector::kMarkProcessMarkingWorklist,
           "string_arg", string_value, "double_arg", double_value);
     }
     FindArgument("string_arg", TRACE_VALUE_TYPE_STRING,
@@ -216,10 +224,14 @@ TEST_F(CppgcTracingScopesTest, CheckScopeArgs) {
 }
 
 TEST_F(CppgcTracingScopesTest, InitalScopesAreZero) {
-  StartGC();
-  EndGC();
+  StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
+  stats_collector->NotifyMarkingStarted(
+      GarbageCollector::Config::CollectionType::kMajor,
+      GarbageCollector::Config::IsForcedGC::kNotForced);
+  stats_collector->NotifyMarkingCompleted(0);
+  stats_collector->NotifySweepingCompleted();
   const StatsCollector::Event& event =
-      Heap::From(GetHeap())->stats_collector()->GetPreviousEventForTesting();
+      stats_collector->GetPreviousEventForTesting();
   for (int i = 0; i < StatsCollector::kNumScopeIds; ++i) {
     EXPECT_TRUE(event.scope_data[i].IsZero());
   }
@@ -230,8 +242,11 @@ TEST_F(CppgcTracingScopesTest, InitalScopesAreZero) {
 
 TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
   for (int scope_id = 0; scope_id < StatsCollector::kNumScopeIds; ++scope_id) {
-    StartGC();
-    TestTracingControllerImplForScopes::check_expectations = false;
+    StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
+    stats_collector->NotifyMarkingStarted(
+        GarbageCollector::Config::CollectionType::kMajor,
+        GarbageCollector::Config::IsForcedGC::kNotForced);
+    DelegatingTracingControllerImplForScopes::check_expectations = false;
     {
       StatsCollector::EnabledScope scope(
           *Heap::From(GetHeap()),
@@ -241,9 +256,10 @@ TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
         // Force time to progress before destroying scope.
       }
     }
-    EndGC();
+    stats_collector->NotifyMarkingCompleted(0);
+    stats_collector->NotifySweepingCompleted();
     const StatsCollector::Event& event =
-        Heap::From(GetHeap())->stats_collector()->GetPreviousEventForTesting();
+        stats_collector->GetPreviousEventForTesting();
     for (int i = 0; i < StatsCollector::kNumScopeIds; ++i) {
       if (i == scope_id)
         EXPECT_LT(v8::base::TimeDelta(), event.scope_data[i]);
@@ -259,8 +275,11 @@ TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
 TEST_F(CppgcTracingScopesTest, TestIndividualConcurrentScopes) {
   for (int scope_id = 0; scope_id < StatsCollector::kNumConcurrentScopeIds;
        ++scope_id) {
-    StartGC();
-    TestTracingControllerImplForScopes::check_expectations = false;
+    StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
+    stats_collector->NotifyMarkingStarted(
+        GarbageCollector::Config::CollectionType::kMajor,
+        GarbageCollector::Config::IsForcedGC::kNotForced);
+    DelegatingTracingControllerImplForScopes::check_expectations = false;
     {
       StatsCollector::EnabledConcurrentScope scope(
           *Heap::From(GetHeap()),
@@ -270,9 +289,10 @@ TEST_F(CppgcTracingScopesTest, TestIndividualConcurrentScopes) {
         // Force time to progress before destroying scope.
       }
     }
-    EndGC();
+    stats_collector->NotifyMarkingCompleted(0);
+    stats_collector->NotifySweepingCompleted();
     const StatsCollector::Event& event =
-        Heap::From(GetHeap())->stats_collector()->GetPreviousEventForTesting();
+        stats_collector->GetPreviousEventForTesting();
     for (int i = 0; i < StatsCollector::kNumScopeIds; ++i) {
       EXPECT_TRUE(event.scope_data[i].IsZero());
     }
