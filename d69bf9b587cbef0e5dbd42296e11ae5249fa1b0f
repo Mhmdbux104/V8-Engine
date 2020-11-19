@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e48bda2_8fc7fad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "SG, updated description",
+      "parentUuid": "ca62d112_f3ff4a2b",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441a10c4_2408294e",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-19T09:49:53Z",
       "side": 1,
       "message": "At first I thought this should be a std::unordered_set, such that insertion, lookup, and erasing an element are all amortized constant time. But then I realized that the number of elements in that set will typically be really low. Is that the reason why you chose std::set? (I am not sure about the performance difference for small sets.)",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580da4a9_af942019",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Not a particular reason, I can change it to unordered_set.",
+      "parentUuid": "441a10c4_2408294e",
       "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2be624_37c40283",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf52fe1a_62e4be14",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d389ad_b06e608c",
@@ -116,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f9dcd9_21c1b395",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d389ad_b06e608c",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309b29bd_cf36acea",
@@ -129,6 +207,24 @@
       "writtenOn": "2020-11-19T09:49:53Z",
       "side": 1,
       "message": "There is also an erase method which takes the key and returns the number of elements erased (0 or 1). The code would get simpler by using this method instead.",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ff9cbe_1098699d",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309b29bd_cf36acea",
       "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b96faa_8d344d20",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Ack, added the undefined comment.",
+      "parentUuid": "b18a036e_370a2fde",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "144c6fce_d5b3908e",
@@ -216,6 +336,30 @@
       "writtenOn": "2020-11-19T09:49:53Z",
       "side": 1,
       "message": "nit: This should be \"TryLockExclusive\" (or just \"it\").",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 16
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e78b52_d9a00a1f",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T10:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "144c6fce_d5b3908e",
       "range": {
         "startLine": 258,
         "startChar": 8,
