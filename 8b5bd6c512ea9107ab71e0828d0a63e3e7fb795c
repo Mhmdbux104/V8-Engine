@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ef95a6_177d7370",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-19T13:49:23Z",
+      "side": 1,
+      "message": "Could you not publish the batches processed by worker threads here as well?",
+      "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
