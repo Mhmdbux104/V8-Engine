@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b509e6d_abc3ebb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-19T17:35:40Z",
+      "side": 1,
+      "message": "PTAL. Please suggest if there is a better way to TNodify this.\n\nThanks,\nMythri.",
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c934e1a_c3b200e7",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-19T17:35:40Z",
+      "side": 1,
+      "message": "This function is called from Torque code. Let me know if there is a better way of TNodifying this one.",
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
