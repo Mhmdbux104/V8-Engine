@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae3b0ed_be7516f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T13:46:22Z",
+      "side": 1,
+      "message": "lgtm with nits and suggestions",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9456854f_da207f55",
+        "filename": "src/compiler/pipeline-statistics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T13:46:22Z",
+      "side": 1,
+      "message": "Why not info-\u003eshared_info().DebugNameCStr()?",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39bbe8b_1766834d",
@@ -54,6 +88,64 @@
         "endLine": 88,
         "endChar": 31
       },
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5727b0_556f8def",
+        "filename": "src/ic/ic-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T13:46:22Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d39bbe8b_1766834d",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f47afd_70c49d53",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T13:46:22Z",
+      "side": 1,
+      "message": "It seems it might be useful to have an overload accepting Handle\u003cJSFunction\u003e from which the SFI should be taken.",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a17ff2_df21ddfc",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T13:46:22Z",
+      "side": 1,
+      "message": "An alternative approach might be to avoid creation of SFI handlers by changing the signature to\n  DebugName(Isolate* isolate, SharedFunctionInfo shared).\nCallers always have the Isolate* and |shared| is not used after we queried the name from it.",
       "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
