@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96a7c2d_487c79e6",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-19T17:12:37Z",
+      "side": 1,
+      "message": "Note, we usually use the chromium.org emails. Could you change to those where they exist? Not sure about skyostil.",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
