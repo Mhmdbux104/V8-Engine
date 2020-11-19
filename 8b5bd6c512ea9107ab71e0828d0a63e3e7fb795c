@@ -34,6 +34,24 @@
       "parentUuid": "87ef95a6_177d7370",
       "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f342c305_ccd1fa0e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-19T14:58:05Z",
+      "side": 1,
+      "message": "Maybe you could add an {is_empty} function to the queue. If it {is_empty} is false, you can call Pop() without blocking. if {is_empty} is true, you can participate in the work. It does not matter too much is {is_emtpy} is true, but right after the call an element gets inserted.",
+      "parentUuid": "6988e6f9_d4f0269e",
+      "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
