@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9144997b_9f59d2b2",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T11:07:05Z",
+      "side": 1,
+      "message": "Another option might be to have a single set per SharedLock, and insert the thread_id into that set (the set would need to be protected with it\u0027s own lock though), this would avoid using thread_locals at all.",
+      "parentUuid": "ecd479ac_d9b7772b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffa1990_2850c69d",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 3
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "The problem with that solution is that we might already have the lock, trying to acquire it again but since we failed to do so we never hit the DCHECK. Asserting that we weren\u0027t holding it before even trying feels like the way to go.\n\nI also thought about adding and removing if we couldn\u0027t acquire it:\n  DCHECK(TryInsertSharedMutex(this));\n  bool result \u003d pthread_rwlock_tryrdlock(\u0026native_handle_) \u003d\u003d 0;\n  if (!result) DCHECK(TryEraseSharedMutex(this));\n  return result",
       "parentUuid": "3ffa1990_2850c69d",
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d150e711_1689afe5",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T11:07:05Z",
+      "side": 1,
+      "message": "I wasn\u0027t suggesting removing the DCHECK(SharedMutexNotHeld(this)), just replacing this raw access to held_shared_mutexes with TryInsertSharedMutex (also so we can remove the #ifdef DEBUG).  I\u0027m fine with either this or your other approach of inserting it first and removing if we don\u0027t get the lock.",
+      "parentUuid": "25695928_f5102c6f",
       "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
