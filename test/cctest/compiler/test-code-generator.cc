@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/base/utils/random-number-generator.h"
+#include "src/codegen/aligned-slot-allocator.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/macro-assembler-inl.h"
@@ -14,7 +15,6 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
-
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/code-assembler-tester.h"
 #include "test/cctest/compiler/function-tester.h"
@@ -375,6 +375,7 @@ class TestEnvironment : public HandleAndZoneScope {
 #endif
   static constexpr int kDoubleRegisterCount = 6;
 
+  // Use slot counts that guarantee alignment for all operand sizes.
   static constexpr int kTaggedSlotCount = 64;
   static constexpr int kFloat32SlotCount = 64;
   static constexpr int kFloat64SlotCount = 64;
@@ -425,7 +426,7 @@ class TestEnvironment : public HandleAndZoneScope {
     // therefore slots to perform moves on start at -2.
     test_signature.AddParam(
         LinkageLocation::ForCallerFrameSlot(-1, MachineType::AnyTagged()));
-    int slot_parameter_n = -2;
+    const int kSlotOffset = -2;
     const int kTotalStackParameterCount = stack_slot_count_ + 1;
 
     // Initialise registers.
@@ -525,9 +526,10 @@ class TestEnvironment : public HandleAndZoneScope {
       // been allocated.
       if (entry->second > 0) {
         // Keep a map of (MachineRepresentation . std::vector<int>) with
-        // allocated slots to pick from for each representation.
-        int slot = slot_parameter_n;
-        slot_parameter_n -= (GetSlotSizeInBytes(rep) / kSystemPointerSize);
+        // allocated slots to pick from for each representation. Offset the
+        // slot by -1 since frame numbering is always off by 1. TODO(explain)
+        int num_slots = GetSlotSizeInBytes(rep) / kSystemPointerSize;
+        int slot = kSlotOffset - slot_allocator_.Allocate(num_slots);
         AddStackSlot(&test_signature, rep, slot);
         entry->second--;
       }
@@ -944,6 +946,7 @@ class TestEnvironment : public HandleAndZoneScope {
       allocated_registers_;
   std::map<MachineRepresentation, std::vector<AllocatedOperand>>
       allocated_slots_;
+  AlignedSlotAllocator slot_allocator_;
   int stack_slot_count_;
 };
 
@@ -985,9 +988,10 @@ class CodeGeneratorTester {
       if (GetSpillSlot(&old_slot) != spill_slots_.end()) {
         continue;
       }
+      int rep_size = GetSlotSizeInBytes(rep);
       LocationOperand new_slot =
           AllocatedOperand(LocationOperand::STACK_SLOT, rep,
-                           frame_.AllocateSpillSlot(GetSlotSizeInBytes(rep)));
+                           frame_.AllocateSpillSlot(rep_size, rep_size));
       // Artificially create space on the stack by allocating a new slot.
       if (extra_stack_space > 0) {
         frame_.AllocateSpillSlot(extra_stack_space);
