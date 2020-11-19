@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ff39ee_136d01b7",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:49:45Z",
+      "side": 1,
+      "message": "Done\n\nAfter we finish migrating blink, I would like to restructure the scopes a bit and them more encapsulated in the relevant components. kAtomicPauseSweepAndCompact for example can be replaced with kAtomicPauseSweep and kAtomicPauseCompact scopes.\nWe can\u0027t do that now because it will break our existing metrics.",
+      "parentUuid": "2fa83f04_1a3253cd",
+      "range": {
+        "startLine": 249,
+        "startChar": 53,
+        "endLine": 249,
+        "endChar": 73
+      },
+      "revId": "69a89ed9a2f79c6d5296aa8a125a6b864f61e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d8de8e_8cc08780",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-19T11:28:54Z",
       "side": 1,
       "message": "Same comment as in unified heap.",
+      "range": {
+        "startLine": 166,
+        "startChar": 33,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "69a89ed9a2f79c6d5296aa8a125a6b864f61e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92672687_b5f17509",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d8de8e_8cc08780",
       "range": {
         "startLine": 166,
         "startChar": 33,
