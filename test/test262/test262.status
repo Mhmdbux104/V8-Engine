@@ -558,7 +558,6 @@
 
   # http://crbug/v8/10447
   'intl402/Intl/getCanonicalLocales/transformed-ext-canonical': [FAIL],
-  'intl402/Intl/getCanonicalLocales/transformed-ext-invalid': [FAIL],
   'intl402/Intl/getCanonicalLocales/unicode-ext-canonicalize-region': [FAIL],
   'intl402/Intl/getCanonicalLocales/unicode-ext-canonicalize-subdivision': [FAIL],
   'intl402/Intl/getCanonicalLocales/unicode-ext-canonicalize-yes-to-true': [FAIL],
