@@ -16,6 +16,46 @@
       "message": "+jgruber for compiler, debug, and deoptimizer\n+ishell of ic",
       "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1080db_a1185e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-19T13:14:57Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39bbe8b_1766834d",
+        "filename": "src/ic/ic-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-19T13:14:57Z",
+      "side": 1,
+      "message": "oO somehow the previous version was less obfuscated. What about first fetching the unique_ptr, inserting it into the pair, and returning ptr.release()?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
