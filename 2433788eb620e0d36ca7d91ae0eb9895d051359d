@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de313fd3_2c89bb3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T15:46:16Z",
+      "side": 1,
+      "message": "Thanks, comments addressed. PTAL at the one fix and remaining questions.",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9456854f_da207f55",
@@ -65,6 +82,24 @@
       "writtenOn": "2020-11-19T13:46:22Z",
       "side": 1,
       "message": "Why not info-\u003eshared_info().DebugNameCStr()?",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3efc56e_4f277702",
+        "filename": "src/compiler/pipeline-statistics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T15:46:16Z",
+      "side": 1,
+      "message": "Ack, missed this one. Switched to DebugNameCStr, and used \"function_name_.assign\" instead of the assignment to make it look less like a dangling pointer ;)",
+      "parentUuid": "9456854f_da207f55",
       "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +153,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c04be131_664a09ad",
+        "filename": "src/ic/ic-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T15:46:16Z",
+      "side": 1,
+      "message": "Interesting, I found the previous version pretty convoluted. It released the unique_ptr, just to reconstruct a new unique_ptr in the map.\n\nLooking at the code again, we can actually unify all three map lookups into a single one. This makes it a lot more readable IMO and avoids all those unique_ptr dances. PTAL at this location specifically.",
+      "parentUuid": "3a5727b0_556f8def",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80f47afd_70c49d53",
         "filename": "src/objects/js-function.cc",
         "patchSetId": 3
@@ -135,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9e61c29_e37299d7",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T15:46:16Z",
+      "side": 1,
+      "message": "Would that live on JSFunction then, or on SharedFunctionInfo?\nAre you fine with doing this in a separate CL?",
+      "parentUuid": "80f47afd_70c49d53",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5a17ff2_df21ddfc",
         "filename": "src/objects/shared-function-info.cc",
         "patchSetId": 3
@@ -146,6 +223,24 @@
       "writtenOn": "2020-11-19T13:46:22Z",
       "side": 1,
       "message": "An alternative approach might be to avoid creation of SFI handlers by changing the signature to\n  DebugName(Isolate* isolate, SharedFunctionInfo shared).\nCallers always have the Isolate* and |shared| is not used after we queried the name from it.",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73414dbc_bbc66041",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-19T15:46:16Z",
+      "side": 1,
+      "message": "That would create an API that takes an unhandlified pointer and returns a handle. During my first weeks in the V8 team I was tought by Michael Starzinger that that\u0027s a no-go. Hence I went for the fully handlified API.",
+      "parentUuid": "b5a17ff2_df21ddfc",
       "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
