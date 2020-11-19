@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96e7d726_1f67cf86",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-19T09:37:09Z",
+      "side": 1,
+      "message": "We don\u0027t take dependency on the new prototype chains. So if the prototype changes then there would be a problem.\n\nFor ex: if we see map1-\u003e proto2 -\u003e proto3 and holder is proto3, we take dependencies on proto2 and proto3 and it works fine.\n\nIf the new map is map2 -\u003e proto1 -\u003e proto2 -\u003e proto3, and the holder is still proto3 it is fine to use the code but we should also take dependency on proto1. Otherwise if the field gets added on proto1 then proto1 becomes holder and we will incorrectly read it off proto3. It is possible to add dependencies here, assuming we always have TP code on FV but that requires a bit more thinking with tiering up. So For now, I think it\u0027s just easier to check they are same prototype, so dependencies are installed properly.",
+      "parentUuid": "65bb524e_a91181b0",
+      "revId": "b6bfc9b3397875d0b795d4a699672e55f47cafff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8ea0042_9ef78dcb",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 16
