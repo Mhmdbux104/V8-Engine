@@ -644,6 +644,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f60941a_d19ef59e",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T09:19:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure how that would help, so I\u0027m leaving as is.",
+      "parentUuid": "66e95c08_5390cd94",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46e717d_2c1da115",
@@ -800,6 +824,30 @@
       "side": 1,
       "message": "1) The current implementation calls NotifySweepingCompleted() before we finish sweeping. That\u0027s not consistent. \n\n2) More importantly, we\u0027ve lost the ability to tell when a GC is really finished, which previously was DCHECKed with NotifySweepingCompleted(). We now need to find a place where it\u0027s safe to pass the Event to UMA. Since we allow Scope to update the Event even outside of a GC cycle that may easily break.\n\nI think we should preserve the fact that we are always \"in a GC cycle\" when updating counters.",
       "parentUuid": "0a4c8ef7_27acd95b",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "e93a3e011b21f9818002944b832f58e7534bd405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f6fd22_f23a8d1a",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T09:19:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3971d7_0e26ec82",
       "range": {
         "startLine": 153,
         "startChar": 6,
