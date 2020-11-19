@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013bcf94_83c99030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "looks good just nits",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8943d470_ae7f19f4",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede28b1e_25fed012",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "Please \n  return Just(true);",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7b82ec_15ed6674",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "And here.\nAnd please add a DCHECK_EQ(mode, kPropertyAdditionOrder);",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd5b80e_36391cd1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "UNREACHABLE();",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc453f6_d296b7f8",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "Could you please rename it to PropertiesEnumerationMode, move it to globals.h and also drop ForEachEnumerationMode enum in favor of PropertiesEnumerationMode.",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73820962_b9a79518",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T10:07:02Z",
+      "side": 1,
+      "message": "Please make the |mode| parameter explicit and put it before the excluded_properties.",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
