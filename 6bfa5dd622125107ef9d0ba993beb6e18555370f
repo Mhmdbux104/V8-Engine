@@ -16,6 +16,69 @@
       "message": "lgtm",
       "revId": "6bfa5dd622125107ef9d0ba993beb6e18555370f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f83065_671b9378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T08:10:24Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "6bfa5dd622125107ef9d0ba993beb6e18555370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b552dbb_691d8964",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T08:10:24Z",
+      "side": 1,
+      "message": "Mega nit: the style guide says we should avoid abbreviations, and make_empty is only 2 additional chars :)",
+      "range": {
+        "startLine": 1593,
+        "startChar": 28,
+        "endLine": 1593,
+        "endChar": 36
+      },
+      "revId": "6bfa5dd622125107ef9d0ba993beb6e18555370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919653ed_d20e3f5e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T08:10:24Z",
+      "side": 1,
+      "message": "Is it currently possible that V8_DICT_MODE_PROTOTYPES_BOOL is true but the properties_instance_type is NAME_DICTIONARY_TYPE?\n\n(If it\u0027s possible now, it won\u0027t be much longer, right?)\n\nOr if it\u0027s not possible, this could be written more defensively:\n\n  if (V8_DICT_MODE_PROTOTYPES_BOOL) {\n    Branch(InstanceTypeEqual(properties_instance_type, ORDERED_NAME_DICTIONARY_TYPE),\n           \u0026if_ordered_property_dictionary, \u0026if_fixed_array);\n  } else {\n    Branch(InstanceTypeEqual(properties_instance_type, NAME_DICTIONARY_TYPE),\n           \u0026if_property_dictionary, \u0026if_fixed_array);\n  }\n\n(Assuming that if_fixed_array asserts it really is a FixedArray.)",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1801,
+        "endChar": 51
+      },
+      "revId": "6bfa5dd622125107ef9d0ba993beb6e18555370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
