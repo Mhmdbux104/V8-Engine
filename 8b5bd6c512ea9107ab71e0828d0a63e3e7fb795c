@@ -16,6 +16,24 @@
       "message": "Could you not publish the batches processed by worker threads here as well?",
       "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6988e6f9_d4f0269e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-11-19T14:31:15Z",
+      "side": 1,
+      "message": "By getting them from the publish queue? This would block the main thread again if the background task is not scheduled, which is what we\u0027re trying to avoid.\nIn the loop below we can Pop() because we only enter the loop if there are batches that were not processed here, which only happens if the background task was already scheduled and took work from the reloc queue.",
+      "parentUuid": "87ef95a6_177d7370",
+      "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
