@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6629b28_1fa4c0c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-19T16:10:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ef95a6_177d7370",
@@ -68,6 +85,24 @@
       "side": 1,
       "message": "This might make the current CL a bit faster, but next I plan to move publishing to a background task so that we can start publishing even earlier. At this point it won\u0027t make sense to do more publishing in the main thread since it can\u0027t be parallelized and would just create more lock contention.",
       "parentUuid": "f342c305_ccd1fa0e",
+      "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b127de33_220b3a15",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-19T16:10:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33c43a1f_00b02612",
       "revId": "8b5bd6c512ea9107ab71e0828d0a63e3e7fb795c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
