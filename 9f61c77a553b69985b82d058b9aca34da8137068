@@ -16,6 +16,23 @@
       "message": "oops, forgot to add reveiwer",
       "revId": "9f61c77a553b69985b82d058b9aca34da8137068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d49283c_e3f3d13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T15:20:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9f61c77a553b69985b82d058b9aca34da8137068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
