@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4bfe2e2_8538606d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-19T12:23:53Z",
+      "side": 1,
+      "message": "I\u0027ve update the comment and the CL description to make the intent a bit clearer.",
+      "revId": "18c674fc7dd0fa1b215a2749d72a6b8f8cf2e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
