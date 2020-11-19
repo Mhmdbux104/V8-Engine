@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2287165_7d868b46",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T17:47:35Z",
+      "side": 1,
+      "message": "As discussed offline, I had a version that worked using an unordered set of thread ids per SharedMutex but then I wasn\u0027t able to upload it since the thread ids are in src/execution and this file is in src/base.",
+      "parentUuid": "d9c06143_62aa4056",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffa1990_2850c69d",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 3
