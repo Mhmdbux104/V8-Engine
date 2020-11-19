@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5feb5773_0ba607ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T14:02:02Z",
+      "side": 1,
+      "message": "thanks for the review!",
+      "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb55e4a_4ccae2c9",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8001eaca_a9fe807d",
+        "filename": "test/debugger/regress/regress-crbug-1148758.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T14:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb55e4a_4ccae2c9",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf36ef7_a63ea914",
@@ -54,6 +95,24 @@
       "writtenOn": "2020-11-19T13:55:23Z",
       "side": 1,
       "message": "Please move that into the compiler directory instead of debugger. Please also remove the --future, that will result in more coverage.",
+      "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcb4c1f_7c88c367",
+        "filename": "test/debugger/regress/regress-crbug-1148758.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-19T14:02:02Z",
+      "side": 1,
+      "message": "Oops, the file location was a mistake.\n\nReplaced --future with --super-ic. With only --super-ic but no --future, this is https://bugs.chromium.org/p/v8/issues/detail?id\u003d11161 . But should be fine.",
+      "parentUuid": "0cf36ef7_a63ea914",
       "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
