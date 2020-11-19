@@ -175,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "813267ec_74c4c28b",
+        "filename": "src/ic/ic-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T16:03:13Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "c04be131_664a09ad",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f47afd_70c49d53",
@@ -206,6 +230,24 @@
       "side": 1,
       "message": "Would that live on JSFunction then, or on SharedFunctionInfo?\nAre you fine with doing this in a separate CL?",
       "parentUuid": "80f47afd_70c49d53",
+      "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f45518c_908e92c2",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-19T16:03:13Z",
+      "side": 1,
+      "message": "Sure, I was mostly thinking out loud.",
+      "parentUuid": "c9e61c29_e37299d7",
       "revId": "2433788eb620e0d36ca7d91ae0eb9895d051359d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
