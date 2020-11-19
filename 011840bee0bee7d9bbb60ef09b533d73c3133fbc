@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b73d434_d298f33b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8943d470_ae7f19f4",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede28b1e_25fed012",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-19T10:07:02Z",
       "side": 1,
       "message": "Please \n  return Just(true);",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b1de1f_6aa4437a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede28b1e_25fed012",
       "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a42ac7_49e9b559",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7b82ec_15ed6674",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd5b80e_36391cd1",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-11-19T10:07:02Z",
       "side": 1,
       "message": "UNREACHABLE();",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06322701_b705cf7a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd5b80e_36391cd1",
       "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a51f06_10155319",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abc453f6_d296b7f8",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73820962_b9a79518",
@@ -116,6 +206,24 @@
       "writtenOn": "2020-11-19T10:07:02Z",
       "side": 1,
       "message": "Please make the |mode| parameter explicit and put it before the excluded_properties.",
+      "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e054337b_88ebc275",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-11-19T18:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73820962_b9a79518",
       "revId": "011840bee0bee7d9bbb60ef09b533d73c3133fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
