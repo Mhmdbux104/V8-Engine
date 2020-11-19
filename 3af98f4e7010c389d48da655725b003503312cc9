@@ -272,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ee9d254_13632d3f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-19T12:52:31Z",
+      "side": 1,
+      "message": "Okay, but VisitJSWasmCall is run in propagation phase, so it would do the right thing. I think it is important to update the type using the SetOutput argument to make sure the graph is consistent after reaching the fixpoint. I still think we should not update the node\u0027s type directly here. Instead we should check which case is missing in RepresentationChanger and add the correct conversion there. \n\nI\u0027m curios why the restriction_type is not used to update the node\u0027s type during lowering. \n\nWe can dicuss this again on GVC or we look at that in a follow up.",
+      "parentUuid": "c609963d_632e5ab8",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1912,
+        "endChar": 76
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b924690e_3f994920",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 24
