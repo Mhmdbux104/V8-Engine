@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0224f6c6_7a1e6e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-11-19T11:23:14Z",
+      "side": 1,
+      "message": "Please note that the owners have been decided according to this sheet: https://docs.google.com/spreadsheets/d/1kV7SsHgxFu5NKHR4G93jTYOjP9fIwt8AACBNhqd48Yw/edit?usp\u003dsharing",
+      "revId": "3b3b54d0dc0b3a750b02fea2098aa56fa22db8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
