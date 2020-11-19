@@ -3110,9 +3110,10 @@ void Isolate::Deinit() {
   // This stops cancelable tasks (i.e. concurrent marking tasks)
   cancelable_task_manager()->CancelAndWait();
 
+  heap_.TearDown();
+
   main_thread_local_isolate_.reset();
 
-  heap_.TearDown();
   FILE* logfile = logger_->TearDownAndGetLogFile();
   if (logfile != nullptr) base::Fclose(logfile);
 
