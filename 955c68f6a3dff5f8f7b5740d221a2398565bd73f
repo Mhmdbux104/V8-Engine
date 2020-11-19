@@ -39,6 +39,29 @@
       },
       "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30130b6_84e4029c",
+        "filename": "notify.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-19T18:47:41Z",
+      "side": 1,
+      "message": "+Ulan: \nDoes this exist? Should all memory sheriffs be notified on failures on the gc fuzzers? I wonder if there\u0027s also a grotations email, like v8-waterfall-sheriff@grotations.appspotmail.com above...",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
