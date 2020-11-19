@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eff641d_9a80f246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T09:31:56Z",
+      "side": 1,
+      "message": "Ross PTAL\nClemens can you PTAL at the comment in mutex.h?",
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2573b8d_8b122834",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T09:31:56Z",
+      "side": 1,
+      "message": "naming nit: Should this not be named with the prefix \"Assert\" since they don\u0027t technically assert anything?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b457584f_0f7f4bf8",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T09:31:56Z",
+      "side": 1,
+      "message": "Should we AssertNotHeld here for consistency too? Even though this won\u0027t actually try to acquire the lock",
+      "range": {
+        "startLine": 403,
+        "startChar": 35,
+        "endLine": 403,
+        "endChar": 36
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6226ca6c_0f095054",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T09:31:56Z",
+      "side": 1,
+      "message": "Not sure if TryLockShared\u0027s comment is different and does not talk about it being undefined. Could it have been a missing comment when it was added on https://chromium-review.googlesource.com/c/v8/v8/+/1477731. Clemens, do you remember if TryLockShared is different?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "d69bf9b587cbef0e5dbd42296e11ae5249fa1b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
