@@ -740,6 +740,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d8616d2_529a525d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-19T16:24:29Z",
+      "side": 1,
+      "message": "BTW, you should be able to use kScratchRegister to do the `x \u0026 ~kMapWordMetadataMask` here. On CPUs that support BMI1 you can use andnq instead of andq and notq.",
+      "parentUuid": "81be6552_16584b28",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d009d669_d487728a",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 15
