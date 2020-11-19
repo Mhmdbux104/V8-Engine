@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65702f7b_f5a799aa",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "Answered with a new comment on the latest PS.",
+      "parentUuid": "877977ff_32d51a15",
+      "range": {
+        "startLine": 252,
+        "startChar": 51,
+        "endLine": 252,
+        "endChar": 78
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caabff2c_70634d85",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a1f554_e162de66",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "We can leave it out for now. Ultimately we want to add more info to scopes to allow debugging using trace files.",
+      "parentUuid": "caabff2c_70634d85",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 63
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50bd7b8e_505f2f66",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-16T16:20:30Z",
       "side": 1,
       "message": "In blink we have a separate scope for flushing v8 references. Now they are part of the bail out scopes since these references are treated via the regular bail out mechanism.",
+      "range": {
+        "startLine": 416,
+        "startChar": 34,
+        "endLine": 416,
+        "endChar": 53
+      },
+      "revId": "395098f7b40699e74a929e6b844b5b6f88a89220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d429149c_2a23a373",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50bd7b8e_505f2f66",
       "range": {
         "startLine": 416,
         "startChar": 34,

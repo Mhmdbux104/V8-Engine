@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017ac43e_2475f67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "lgtm % the one scope change that seems incompatible",
+      "revId": "69a89ed9a2f79c6d5296aa8a125a6b864f61e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa83f04_1a3253cd",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "Answering your comment with a new one:\n\nKeeping that here as is requires updating catapult as we introduce another \"top level\" scope that we are interested in. In the old world we only cared about kAtomicPauseSweepAndCompact as it contained all interesting other scopes.\n\nEssentially: All kAtomicPause* scopes are top-level and known to catapult.",
+      "range": {
+        "startLine": 249,
+        "startChar": 53,
+        "endLine": 249,
+        "endChar": 73
+      },
+      "revId": "69a89ed9a2f79c6d5296aa8a125a6b864f61e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d8de8e_8cc08780",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-19T11:28:54Z",
+      "side": 1,
+      "message": "Same comment as in unified heap.",
+      "range": {
+        "startLine": 166,
+        "startChar": 33,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "69a89ed9a2f79c6d5296aa8a125a6b864f61e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
