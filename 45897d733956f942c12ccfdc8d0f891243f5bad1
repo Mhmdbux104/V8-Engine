@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76a4d00_703f167c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T10:27:41Z",
+      "side": 1,
+      "message": "Approach looks fine, but I have questions about using C++11 thread_local storage.",
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024a3ba2_38594e32",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T10:27:41Z",
+      "side": 1,
+      "message": "thread_local storage class is banned on Chromium\u0027s C++ guide: \nhttps://chromium-cpp.appspot.com/\n\n+Ulan it does look like we\u0027ve used thread_local a couple of times in V8 - is there a reason it is safe for us but not Chromium?  Having a look at the discussion thread [1], it looks like thread_local works fine for POD data but there might be issues with more complex objects with destructors. It looks like we\u0027ve only used thread_local for POD data in V8 so far, so I\u0027m not sure about using it here, maybe we should explicitly use Thread::GetThreadLocal instead, WDYT?\n\n[1] https://groups.google.com/a/chromium.org/g/cxx/c/h7O5BdtWCZw",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffa1990_2850c69d",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T10:27:41Z",
+      "side": 1,
+      "message": "if (result) DCHECK(TryInsertSharedMutex(this));",
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286d777a_58af9b05",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-19T10:27:41Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
