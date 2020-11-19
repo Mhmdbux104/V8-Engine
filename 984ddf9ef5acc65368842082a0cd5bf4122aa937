@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b87a5f0_e9a18c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:29:55Z",
+      "side": 1,
+      "message": "Oops, I applied this changes only the next CL. Fixed now.",
+      "parentUuid": "5a299ce5_2f9d4ca6",
+      "revId": "984ddf9ef5acc65368842082a0cd5bf4122aa937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46a322b_81946862",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-19T11:17:08Z",
       "side": 1,
       "message": "nit: maybe CPPGC_... to maintain the prefix we use elsewhere.",
+      "range": {
+        "startLine": 3824,
+        "startChar": 15,
+        "endLine": 3824,
+        "endChar": 32
+      },
+      "revId": "984ddf9ef5acc65368842082a0cd5bf4122aa937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a138e1c2_15ba6c7d",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46a322b_81946862",
       "range": {
         "startLine": 3824,
         "startChar": 15,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbef1c1a_252efb19",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 4426,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f529d23_125786a4",
+      "range": {
+        "startLine": 4426,
+        "startChar": 5,
+        "endLine": 4426,
+        "endChar": 9
+      },
+      "revId": "984ddf9ef5acc65368842082a0cd5bf4122aa937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea7cd8da_a76053e2",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "616ab6ec_5da6800b",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7cd8da_a76053e2",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "984ddf9ef5acc65368842082a0cd5bf4122aa937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d33231f_1a6644ba",
@@ -100,6 +190,30 @@
       "writtenOn": "2020-11-19T11:17:08Z",
       "side": 1,
       "message": "nit: Remove default params? I thought we agreed that test should make them explicit.",
+      "range": {
+        "startLine": 204,
+        "startChar": 28,
+        "endLine": 204,
+        "endChar": 42
+      },
+      "revId": "984ddf9ef5acc65368842082a0cd5bf4122aa937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e3a059_9b013f93",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-19T12:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d33231f_1a6644ba",
       "range": {
         "startLine": 204,
         "startChar": 28,
