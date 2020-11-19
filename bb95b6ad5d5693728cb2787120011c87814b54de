@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e250387_56d553b0",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-19T15:40:04Z",
+      "side": 1,
+      "message": "This is actually a change: It now aligns to kTaggedSize instead of sizeof(void*).",
+      "range": {
+        "startLine": 628,
+        "startChar": 34,
+        "endLine": 628,
+        "endChar": 43
+      },
+      "revId": "bb95b6ad5d5693728cb2787120011c87814b54de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
