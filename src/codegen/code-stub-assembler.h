@@ -3156,6 +3156,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   Node* PrepareValueForWriteToTypedArray(TNode<Object> input,
                                          ElementsKind elements_kind,
                                          TNode<Context> context);
+  template <typename T>
+  TNode<T> PrepareValueForWriteToTypedArrayTyped(TNode<Object> input,
+                                                 ElementsKind elements_kind,
+                                                 TNode<Context> context);
 
   template <typename T>
   TNode<T> PrepareValueForWriteToTypedArray(TNode<Object> input,
