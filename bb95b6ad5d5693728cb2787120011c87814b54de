@@ -22,6 +22,30 @@
       },
       "revId": "bb95b6ad5d5693728cb2787120011c87814b54de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1f9a56_3fe3450b",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-11-19T17:41:19Z",
+      "side": 1,
+      "message": "Great! I like saving four bytes per function, and I especially like making the C++ and Torque definitions of things agree.",
+      "parentUuid": "4e250387_56d553b0",
+      "range": {
+        "startLine": 628,
+        "startChar": 34,
+        "endLine": 628,
+        "endChar": 43
+      },
+      "revId": "bb95b6ad5d5693728cb2787120011c87814b54de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
