@@ -62,6 +62,30 @@
       },
       "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbfe152_7d2f932e",
+        "filename": "notify.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-19T19:07:20Z",
+      "side": 1,
+      "message": "Yes, it is the email of v8 memory sheriffs.",
+      "parentUuid": "c30130b6_84e4029c",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "955c68f6a3dff5f8f7b5740d221a2398565bd73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
