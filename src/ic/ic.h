@@ -147,6 +147,7 @@ class IC {
     nexus()->ExtractMaps(&target_maps_);
   }
 
+  static bool IsMinimorphic(MaybeObjectHandle a, MaybeObjectHandle b);
   Isolate* isolate_;
 
   bool vector_set_;
