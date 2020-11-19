@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb55e4a_4ccae2c9",
+        "filename": "test/debugger/regress/regress-crbug-1148758.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-19T13:55:23Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf36ef7_a63ea914",
+        "filename": "test/debugger/regress/regress-crbug-1148758.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-19T13:55:23Z",
+      "side": 1,
+      "message": "Please move that into the compiler directory instead of debugger. Please also remove the --future, that will result in more coverage.",
+      "revId": "c843021c478d0c6790c1d898ee2fc1ab8a919dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
