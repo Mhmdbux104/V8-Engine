@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d2a3138_40d3acf6",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-19T15:32:29Z",
+      "side": 1,
+      "message": "Let me see if I got things straight:\n * Instead of thread_local unordered_set\u003cSharedMutex*\u003e, we have a static base::Thread::LocalStorageKey which is actually a pointer to an unordered_set\u003cSharedMutex*\u003e\n * To use the set, we use GetThreadLocal, we modify the set and then use SetThreadLocal.\n * To initialize it, we would need to call base::Thread::CreateThreadLocalKey once per thread. Do we need to create the set here too?\n * There is no need to delete the LocalStorageKey (i.e. the set) manually\n\nThe only proper example I see is in isolate.h so I am not sure how much of that implementation is applicable here.",
+      "parentUuid": "5bba925e_20a25a3b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffa1990_2850c69d",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 3
