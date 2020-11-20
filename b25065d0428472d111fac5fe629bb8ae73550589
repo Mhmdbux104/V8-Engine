@@ -33,6 +33,24 @@
       "message": "LAB can\u0027t be freed when resetting main_thread_local_isolate_ after the heap is torn down.",
       "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e33fa0a_315e7e2b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T09:40:02Z",
+      "side": 1,
+      "message": "Not too happy about this though. Maybe we should do this as part of Heap::TearDown?",
+      "parentUuid": "ec2240b6_1d7366d7",
+      "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
