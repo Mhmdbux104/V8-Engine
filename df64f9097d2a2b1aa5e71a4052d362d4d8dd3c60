@@ -33,6 +33,23 @@
       "message": "Done",
       "revId": "df64f9097d2a2b1aa5e71a4052d362d4d8dd3c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4951b443_54991d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T11:32:13Z",
+      "side": 1,
+      "message": "Did you forget to +1 the CL?",
+      "revId": "df64f9097d2a2b1aa5e71a4052d362d4d8dd3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
