@@ -90,8 +90,9 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::EnsureGrowable(
 }
 
 template <class Derived, int entrysize>
+template <typename LocalIsolate>
 Handle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
-    Isolate* isolate, Handle<Derived> table) {
+    LocalIsolate* isolate, Handle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
   int nof = table->NumberOfElements();
@@ -471,6 +472,50 @@ int OrderedNameDictionary::NumberOfEnumerableProperties() {
 }
 
 template <typename LocalIsolate>
+void OrderedNameDictionary::AddAt(LocalIsolate* isolate, Name key, Object value,
+                                  PropertyDetails details, int entry) {
+  DisallowHeapAllocation gc;
+
+  DCHECK_LT(entry, UsedCapacity());
+
+  // Read the existing bucket values.
+  int hash = key.hash();
+  int bucket = HashToBucket(hash);
+  int previous_entry = HashToEntryRaw(hash);
+
+  int new_index = EntryToIndexRaw(entry);
+  set(new_index, key);
+  set(new_index + kValueOffset, value);
+
+  // TODO(gsathya): Optimize how PropertyDetails are stored in this
+  // dictionary to save memory (by reusing padding?) and performance
+  // (by not doing the Smi conversion).
+  set(new_index + kPropertyDetailsOffset, details.AsSmi());
+
+  set(new_index + kChainOffset, Smi::FromInt(previous_entry));
+  // Point the bucket to the new entry.
+  set(HashTableStartIndex() + bucket, Smi::FromInt(entry));
+}
+
+template <typename LocalIsolate>
+void OrderedNameDictionary::AddAtReserved(LocalIsolate* isolate, Name key,
+                                          Object value, PropertyDetails details,
+                                          InternalIndex entry) {
+  DCHECK(entry.is_found());
+  DCHECK(!IsKey(ReadOnlyRoots(isolate), KeyAt(entry)));
+
+  int nof = NumberOfElements();
+  int nod = NumberOfDeletedElements();
+
+  // When reserving, the entry was counted as being deleted, turn into present
+  // entry.
+  SetNumberOfElements(nof + 1);
+  SetNumberOfDeletedElements(nod - 1);
+
+  AddAt(isolate, key, value, details, entry.as_int());
+}
+
+template <typename LocalIsolate>
 MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
     LocalIsolate* isolate, Handle<OrderedNameDictionary> table,
     Handle<Name> key, Handle<Object> value, PropertyDetails details) {
@@ -482,26 +527,14 @@ MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
   if (!table_candidate.ToHandle(&table)) {
     return table_candidate;
   }
-  // Read the existing bucket values.
-  int hash = key->hash();
-  int bucket = table->HashToBucket(hash);
-  int previous_entry = table->HashToEntryRaw(hash);
+
   int nof = table->NumberOfElements();
-  // Insert a new entry at the end,
-  int new_entry = nof + table->NumberOfDeletedElements();
-  int new_index = table->EntryToIndexRaw(new_entry);
-  table->set(new_index, *key);
-  table->set(new_index + kValueOffset, *value);
-
-  // TODO(gsathya): Optimize how PropertyDetails are stored in this
-  // dictionary to save memory (by reusing padding?) and performance
-  // (by not doing the Smi conversion).
-  table->set(new_index + kPropertyDetailsOffset, details.AsSmi());
-
-  table->set(new_index + kChainOffset, Smi::FromInt(previous_entry));
-  // and point the bucket to the new entry.
-  table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
+  int nod = table->NumberOfDeletedElements();
+  int new_entry = nof + nod;
   table->SetNumberOfElements(nof + 1);
+
+  table->AddAt(isolate, *key, *value, details, new_entry);
+
   return table;
 }
 
@@ -520,9 +553,40 @@ void OrderedNameDictionary::SetEntry(InternalIndex entry, Object key,
   this->set(index + kPropertyDetailsOffset, details.AsSmi());
 }
 
+// static
+template <typename LocalIsolate>
+InternalIndex OrderedNameDictionary::ReserveEntry(LocalIsolate* isolate,
+                                                  Object value,
+                                                  PropertyDetails details) {
+  DisallowHeapAllocation gc;
+
+  DCHECK_LT(UsedCapacity(), Capacity());
+
+  int nof = NumberOfElements();
+  int nod = NumberOfDeletedElements();
+  int new_entry_raw = nof + nod;
+  InternalIndex new_entry(new_entry_raw);
+  int new_index = EntryToIndexRaw(new_entry_raw);
+
+  // We add to the deleted elements rather than active ones,
+  // such that the invariant is maintained that iterating over the data table
+  // and checking IsKey on each key slot should yield true NumberOfElements()
+  // times.
+  SetNumberOfDeletedElements(nod + 1);
+
+  Object hole = ReadOnlyRoots(isolate).the_hole_value();
+
+  SetEntry(new_entry, hole, value, details);
+
+  // The reserved entry should is not part of any chain.
+  set(new_index + kChainOffset, Smi::FromInt(kNotFound));
+
+  return new_entry;
+}
+template <typename LocalIsolate>
 Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
-    Isolate* isolate, Handle<OrderedNameDictionary> table,
-    InternalIndex entry) {
+    LocalIsolate* isolate, Handle<OrderedNameDictionary> table,
+    InternalIndex entry, bool shrink) {
   DCHECK(entry.is_found());
 
   Object hole = ReadOnlyRoots(isolate).the_hole_value();
@@ -534,7 +598,10 @@ Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
   int nod = table->NumberOfDeletedElements();
   table->SetNumberOfDeletedElements(nod + 1);
 
-  return Shrink(isolate, table);
+  if (shrink) {
+    table = Shrink(isolate, table);
+  }
+  return table;
 }
 
 template <typename LocalIsolate>
@@ -672,6 +739,30 @@ OrderedNameDictionary::Add(LocalIsolate* isolate,
                            Handle<OrderedNameDictionary> table,
                            Handle<Name> key, Handle<Object> value,
                            PropertyDetails details);
+
+template V8_EXPORT_PRIVATE InternalIndex OrderedNameDictionary::ReserveEntry(
+    Isolate* isolate, Object value, PropertyDetails details);
+
+template V8_EXPORT_PRIVATE InternalIndex OrderedNameDictionary::ReserveEntry(
+    LocalIsolate* isolate, Object value, PropertyDetails details);
+
+template V8_EXPORT_PRIVATE Handle<OrderedNameDictionary>
+OrderedNameDictionary::DeleteEntry(Isolate* isolate,
+                                   Handle<OrderedNameDictionary> table,
+                                   InternalIndex entry, bool shrink);
+
+template V8_EXPORT_PRIVATE Handle<OrderedNameDictionary>
+OrderedNameDictionary::DeleteEntry(LocalIsolate* isolate,
+                                   Handle<OrderedNameDictionary> table,
+                                   InternalIndex entry, bool shrink);
+
+template V8_EXPORT_PRIVATE void OrderedNameDictionary::AddAtReserved(
+    Isolate* isolate, Name key, Object value, PropertyDetails details,
+    InternalIndex entry);
+
+template V8_EXPORT_PRIVATE void OrderedNameDictionary::AddAtReserved(
+    LocalIsolate* isolate, Name key, Object value, PropertyDetails details,
+    InternalIndex entry);
 
 template <>
 Handle<SmallOrderedHashSet>
