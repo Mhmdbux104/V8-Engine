@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e29c96_363c0c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-20T09:36:29Z",
+      "side": 1,
+      "message": "I think overall it is a good solution. I have some comments",
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13441d8e_f65dd99a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-20T09:36:29Z",
+      "side": 1,
+      "message": "Please add a static assert that T is one of the expected types. We have similar asserts with TIndex.\n\nAlso nit: Rename T to TValue? That would be more in line with TIndex",
+      "range": {
+        "startLine": 436,
+        "startChar": 24,
+        "endLine": 436,
+        "endChar": 25
+      },
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c934e1a_c3b200e7",
@@ -31,6 +71,52 @@
       "writtenOn": "2020-11-19T17:35:40Z",
       "side": 1,
       "message": "This function is called from Torque code. Let me know if there is a better way of TNodifying this one.",
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d578b0f_e49eee98",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9964,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-20T09:36:29Z",
+      "side": 1,
+      "message": "I think these two cases are now not needed",
+      "range": {
+        "startLine": 9963,
+        "startChar": 0,
+        "endLine": 9964,
+        "endChar": 28
+      },
+      "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ad2bd4_5f8aaf79",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9970,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-20T09:36:29Z",
+      "side": 1,
+      "message": "Is this method still used? The one that returns Node* I mean",
+      "range": {
+        "startLine": 9970,
+        "startChar": 25,
+        "endLine": 9970,
+        "endChar": 57
+      },
       "revId": "78c84dd9aac434a5ab41f095ccd4f094ec72aea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
