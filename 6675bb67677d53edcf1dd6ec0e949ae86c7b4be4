@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7830197_03051cbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T10:10:07Z",
+      "side": 1,
+      "message": "Thanks for pointing that out! Pretty sure, I\u0027ve done that wrong a few times already...",
+      "parentUuid": "896eec2e_64033017",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "6675bb67677d53edcf1dd6ec0e949ae86c7b4be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c457612a_fe0a6a5d",
