@@ -68,6 +68,41 @@
       "parentUuid": "4951b443_54991d21",
       "revId": "df64f9097d2a2b1aa5e71a4052d362d4d8dd3c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7907564_67d29412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T12:39:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "df64f9097d2a2b1aa5e71a4052d362d4d8dd3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690cd02b_ef4d33c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T12:39:33Z",
+      "side": 1,
+      "message": "Yes, that redness doesn\u0027t seem to come from this CL though (those builders are also red for other unrelated CLs).",
+      "parentUuid": "abb7ad44_1b97506c",
+      "revId": "df64f9097d2a2b1aa5e71a4052d362d4d8dd3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
