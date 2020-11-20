@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349c1cc7_77b68067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T08:18:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2240b6_1d7366d7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-11-20T08:18:37Z",
+      "side": 1,
+      "message": "LAB can\u0027t be freed when resetting main_thread_local_isolate_ after the heap is torn down.",
+      "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
