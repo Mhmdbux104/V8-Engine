@@ -34,6 +34,23 @@
       "parentUuid": "92eaead5_8da6981d",
       "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938d32da_94ee4ed6",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-11-20T16:04:04Z",
+      "side": 1,
+      "message": "Hi Omer,\n\nWe are getting this compilation error with GCC (debug):\n\nerror: enumeral mismatch in conditional expression: \u0027cppgc::internal::StatsCollector::ScopeId\u0027 vs \u0027cppgc::internal::StatsCollector::ConcurrentScopeId\u0027",
+      "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
