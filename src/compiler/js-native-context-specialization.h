@@ -262,6 +262,7 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   Zone* zone() const { return zone_; }
   Zone* shared_zone() const { return shared_zone_; }
   bool should_disallow_heap_access() const;
+  bool should_disallow_heap_access_for_property_access() const;
 
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
