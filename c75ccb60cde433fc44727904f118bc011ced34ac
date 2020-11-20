@@ -758,6 +758,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f63598f1_7c1aff70",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "The function Builtins_InterpreterEntryTrampoline calls CmpObjectType and passes kScratchRegister as the map register.\nThen CmpObjectType passes the kScratchRegister to LoadMap. So we have a register clash here...",
+      "parentUuid": "4d8616d2_529a525d",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d009d669_d487728a",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 15

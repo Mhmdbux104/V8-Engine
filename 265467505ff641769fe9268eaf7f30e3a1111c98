@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "012f8a28_d285ea62",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 10551,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0668c3b0_0ee33d26",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3561b4c5_2297804e",
@@ -267,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91906d9d_ef73c75a",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Seems I\u0027m not able to use MapWord::FromMap in roots-inl.h. There is a recursively header inclusion here (roots-inl.h -\u003e ... -\u003e objects-inl.h -\u003e roots-inl.h).\n\nMoving the definition of MapWord::FromMap(Map) from objects-inl.h to objects.h does not solve the problem as well. Because Map is still an incomplete type in objects.h.\n\nNot sure if it is an good idea to move the definition to other -inl.h headers. This may make the code more confusing.",
+      "parentUuid": "d0f68250_4d977059",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a1ad8fc_00b829a5",
         "filename": "src/roots/roots.h",
         "patchSetId": 16
@@ -367,6 +409,24 @@
       "side": 1,
       "message": "Thanks!\n\nIf you pass in the filler map word, there\u0027s no point in naming the function WriteFillerMap*. I\u0027d just name it WriteMapWord. Also please define it for now as a local function (anonymous namespace) here in this file instead of making it a JSObject method. (Unless you anticipate more usess.)",
       "parentUuid": "13809733_a1075935",
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e57865_bd2302c1",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908ecc33_ac703df3",
       "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

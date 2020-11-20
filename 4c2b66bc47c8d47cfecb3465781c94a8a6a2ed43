@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e07e5902_35b96065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "For the v8_linux64_rel_ng_triggered bot, the failure also happens to the v8 master branch, if using x64 build and pointer compression is disabled. I remember I\u0027ve fired a bug about this months ago.",
+      "parentUuid": "f8d48937_f3dfa253",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "577b2dd0_b3b296e4",
         "filename": "include/v8-internal.h",
         "patchSetId": 19
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-16T18:02:17Z",
       "side": 1,
       "message": "The comment is a bit confusing. How about:\n\n// XORing a (non-compressed) map with this mask ensures that the two\n// low-order bits are 0b10. The 0 at the end makes this look like a Smi,\n// although real Smis have all lower 32 bits unset. We only rely on these\n// values passing as Smis in very few places.\nstatic constexpr int kMapWordXorMask \u003d 0b11;",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9770ca_46e2cdaf",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577b2dd0_b3b296e4",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7578adcb_ea4890be",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d1fded5_f062e206",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d18666c_dd0c1868",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-11-16T18:02:17Z",
       "side": 1,
       "message": "Please put the definition on one line and move the comment above that line. Also capitalise the first word of a sentence and use a period at the end.\n\nHowever, this comment here doesn\u0027t make sense to me. I see two interpretations:\n- Only a map word has the last two bits set. That\u0027s not true.\n- Only a map word has the last but one bit (corresponding to 0b10) set. That\u0027s not true either.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f52fa9_b781b49b",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d18666c_dd0c1868",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4606327a_79090f59",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6366c9f5_0448f33e",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f17ad3fa_cffff135",
@@ -99,6 +189,24 @@
       "writtenOn": "2020-11-17T08:21:15Z",
       "side": 1,
       "message": "This is already checked for all cases in VisitLoad.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5f937a_eb4edbab",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f17ad3fa_cffff135",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebcede3_6edabe3f",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc89dbf_6e9e2906",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "439b4999_208f81a8",
@@ -133,6 +259,24 @@
       "writtenOn": "2020-11-17T08:21:15Z",
       "side": 1,
       "message": "Please move this up.",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1a0d1c_b2f2c26a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439b4999_208f81a8",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba3391d_0bfe2929",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293816c4_1e2cec88",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dc14a80_38a02dd9",
@@ -167,6 +329,24 @@
       "writtenOn": "2020-11-17T08:21:15Z",
       "side": 1,
       "message": "Did you consider what I had written in my very first message:\nInstead of adding a flag to MachineType and to StoreRepresentation, could we instead introduce a new MachineRepresentation for packed maps?",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7911d9fa_4455fd7a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done. I added a new MachineRepresentation::kMapWord and removed StoreRepresentation::store_to_header_ and MachineType::in_header.",
+      "parentUuid": "8dc14a80_38a02dd9",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f60db4d_0e9a0162",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033313b8_7dacd23f",
+      "range": {
+        "startLine": 366,
+        "startChar": 62,
+        "endLine": 366,
+        "endChar": 75
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c937534b_93576fcb",
@@ -207,6 +411,24 @@
       "writtenOn": "2020-11-17T08:21:15Z",
       "side": 1,
       "message": "This path will never be taken. How about putting the whole function inside #ifdef, as well as its call (together with a DCHECK at the call site that the in_header flag is false otherwise).",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f230c9_9f1d78ff",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c937534b_93576fcb",
       "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +456,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bec0b3_05ed88ac",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a638321b_e1600630",
+      "range": {
+        "startLine": 420,
+        "startChar": 14,
+        "endLine": 420,
+        "endChar": 20
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bf6eee_19b7f9a7",
@@ -251,6 +497,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2e1742_51cd2f2e",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bf6eee_19b7f9a7",
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fe3ab0d_f697c843",
@@ -264,6 +528,30 @@
       "writtenOn": "2020-11-16T18:02:17Z",
       "side": 1,
       "message": "MapWord",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "4c2b66bc47c8d47cfecb3465781c94a8a6a2ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a359c441_a7b62864",
+        "filename": "src/objects/property-array.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-11-20T14:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe3ab0d_f697c843",
       "range": {
         "startLine": 38,
         "startChar": 17,
