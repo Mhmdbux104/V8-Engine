@@ -16,6 +16,24 @@
       "message": "Hmm that doesn\u0027t make much sense since is_concurrent_inlining() normally implies FLAG_turbo_direct_heap_access. We may want to remove this should_disallow_heap_access method, let me think about it.",
       "revId": "a22eb800b679d1885939c1fdae27ce8a9e51e987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73274582_289f2145",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-20T16:39:34Z",
+      "side": 1,
+      "message": "Ack, thanks. Meanwhile I\u0027ll try to pull this change out of the rest of the CL.",
+      "parentUuid": "b437851e_b0f82234",
+      "revId": "a22eb800b679d1885939c1fdae27ce8a9e51e987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
