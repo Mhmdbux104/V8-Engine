@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d45995d_57cb6eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-20T15:43:56Z",
+      "side": 1,
+      "message": "I\u0027ve removed the regression test, since it needs the --turbo-nci, and this seems to fail in some bots.",
+      "revId": "009519222054042563bb6bd783a776cb197979ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
