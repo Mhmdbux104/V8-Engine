@@ -113,7 +113,7 @@ class ClassBoilerplate : public FixedArray {
   template <typename LocalIsolate, typename Dictionary>
   static void AddToPropertiesTemplate(LocalIsolate* isolate,
                                       Handle<Dictionary> dictionary,
-                                      InternalIndex reserved_dict_entry,
+                                      InternalIndex reserved_entry,
                                       Handle<Name> name, int key_index,
                                       ValueKind value_kind, Smi value);
 

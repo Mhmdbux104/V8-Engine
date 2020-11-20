@@ -93,17 +93,17 @@ template <typename LocalIsolate>
 Handle<NameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
     LocalIsolate* isolate, Handle<NameDictionary> dictionary,
     InternalIndex reserved_entry, Handle<Name> name, Handle<Object> value,
-    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+    PropertyDetails details) {
   DCHECK(reserved_entry.is_not_found());
   return NameDictionary::AddNoUpdateNextEnumerationIndex(
-      isolate, dictionary, name, value, details, entry_out);
+      isolate, dictionary, name, value, details, nullptr);
 }
 
 template <typename LocalIsolate>
 Handle<OrderedNameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
     LocalIsolate* isolate, Handle<OrderedNameDictionary> dictionary,
     InternalIndex reserved_entry, Handle<Name> name, Handle<Object> value,
-    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+    PropertyDetails details) {
   // If we reserved an entry for this already, use it. Otherwise, do normal add.
   if (reserved_entry.is_found()) {
     dictionary->AddAtReserved(isolate, *name, *value, details, reserved_entry);
@@ -120,12 +120,12 @@ template <typename LocalIsolate>
 Handle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
     LocalIsolate* isolate, Handle<NumberDictionary> dictionary,
     InternalIndex reserved_entry, uint32_t element, Handle<Object> value,
-    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+    PropertyDetails details) {
   DCHECK(reserved_entry.is_not_found());
   // NumberDictionary does not maintain the enumeration order, so it's
   // a normal Add().
   return NumberDictionary::Add(isolate, dictionary, element, value, details,
-                               entry_out);
+                               nullptr);
 }
 
 template <typename Dictionary>
@@ -157,276 +157,265 @@ inline int GetExistingValueIndex(Object value) {
   return value.IsSmi() ? Smi::ToInt(value) : kAccessorNotDefined;
 }
 
+// Adds a property that has not been seen before.
 template <typename LocalIsolate, typename Dictionary, typename Key>
-void AddToDictionaryTemplate(LocalIsolate* isolate,
-                             Handle<Dictionary> dictionary,
-                             InternalIndex reserved_dict_entry, Key key,
-                             int key_index,
-                             ClassBoilerplate::ValueKind value_kind,
-                             Smi value) {
-  InternalIndex entry = dictionary->FindEntry(isolate, key);
+void AddNonExistingToDictionaryTemplate(LocalIsolate* isolate,
+                                        Handle<Dictionary> dictionary,
+                                        InternalIndex reserved_entry, Key key,
+                                        int key_index,
+                                        ClassBoilerplate::ValueKind value_kind,
+                                        Smi value) {
+  constexpr bool is_elements_dictionary =
+      std::is_same<Dictionary, NumberDictionary>::value;
+  int enum_order =
+      Dictionary::kIsOrderedDictionaryType || is_elements_dictionary
+          ? kDummyEnumerationIndex
+          : ComputeEnumerationIndex(key_index);
+  Handle<Object> value_handle;
+  PropertyDetails details(
+      value_kind != ClassBoilerplate::kData ? kAccessor : kData, DONT_ENUM,
+      PropertyCellType::kNoCell, enum_order);
+  if (value_kind == ClassBoilerplate::kData) {
+    value_handle = handle(value, isolate);
+  } else {
+    AccessorComponent component = value_kind == ClassBoilerplate::kGetter
+                                      ? ACCESSOR_GETTER
+                                      : ACCESSOR_SETTER;
+    Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
+    pair->set(component, value);
+    value_handle = pair;
+  }
 
-  const bool is_elements_dictionary =
+  // Add value to the dictionary without updating next enumeration index.
+  Handle<Dictionary> dict = DictionaryAddNoUpdateNextEnumerationIndex(
+      isolate, dictionary, reserved_entry, key, value_handle, details);
+
+  // It is crucial to avoid dictionary reallocations because it may remove
+  // potential gaps in enumeration indices values that are necessary for
+  // inserting computed properties into right places in the enumeration order.
+  CHECK_EQ(*dict, *dictionary);
+
+  DictionaryUpdateMaxNumberKey(dictionary, key);
+}
+
+// Handles a new property (with either a computed or static name) where an
+// existing property of the same name exists.
+template <typename LocalIsolate, typename Dictionary, typename Key>
+void AddExistingToDictionaryTemplate(LocalIsolate* isolate,
+                                     Handle<Dictionary> dictionary,
+                                     InternalIndex reserved_entry, Key new_key,
+                                     InternalIndex existing_entry,
+                                     int new_key_index,
+                                     ClassBoilerplate::ValueKind new_value_kind,
+                                     Smi new_value) {
+  constexpr bool is_elements_dictionary =
       std::is_same<Dictionary, NumberDictionary>::value;
   STATIC_ASSERT(is_elements_dictionary !=
                 (std::is_same<Dictionary, NameDictionary>::value ||
                  std::is_same<Dictionary, OrderedNameDictionary>::value));
 
-  if (entry.is_not_found()) {
-    // Entry not found, add new one.
-    int enum_order =
-        Dictionary::kIsOrderedDictionaryType || is_elements_dictionary
-            ? kDummyEnumerationIndex
-            : ComputeEnumerationIndex(key_index);
-    Handle<Object> value_handle;
-    PropertyDetails details(
-        value_kind != ClassBoilerplate::kData ? kAccessor : kData, DONT_ENUM,
-        PropertyCellType::kNoCell, enum_order);
-    if (value_kind == ClassBoilerplate::kData) {
-      value_handle = handle(value, isolate);
-    } else {
-      AccessorComponent component = value_kind == ClassBoilerplate::kGetter
-                                        ? ACCESSOR_GETTER
-                                        : ACCESSOR_SETTER;
-      Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
-      pair->set(component, value);
-      value_handle = pair;
-    }
+  Object existing_value = dictionary->ValueAt(existing_entry);
 
-    // Add value to the dictionary without updating next enumeration index.
-    Handle<Dictionary> dict = DictionaryAddNoUpdateNextEnumerationIndex(
-        isolate, dictionary, reserved_dict_entry, key, value_handle, details,
-        &entry);
+  // Indicates whether the new property appears after the existing one in the
+  // class.
+  bool new_overwrites_existing;
 
-    // It is crucial to avoid dictionary reallocations because it may remove
-    // potential gaps in enumeration indices values that are necessary for
-    // inserting computed properties into right places in the enumeration order.
-    CHECK_EQ(*dict, *dictionary);
+  // If |new_overrides_existing| holds, indicates what value to updating
+  // existing property with.
+  Object value_to_overwrite_with;
 
-    DictionaryUpdateMaxNumberKey(dictionary, key);
+  // Protects |value_to_overwrite_with|.
+  DisallowGarbageCollection no_gc;
 
-  } else {
-    // Entry found, update it.
-    int enum_order_existing =
-        Dictionary::kIsOrderedDictionaryType
-            ? kDummyEnumerationIndex
-            : dictionary->DetailsAt(entry).dictionary_index();
-    int enum_order_computed =
-        Dictionary::kIsOrderedDictionaryType || is_elements_dictionary
-            ? kDummyEnumerationIndex
-            : ComputeEnumerationIndex(key_index);
+  if (new_value_kind == ClassBoilerplate::kData) {
+    // New value is a normal method.
+    if (existing_value.IsAccessorPair()) {
+      AccessorPair current_pair = AccessorPair::cast(existing_value);
 
-    Object existing_value = dictionary->ValueAt(entry);
-    if (value_kind == ClassBoilerplate::kData) {
-      // Computed value is a normal method.
-      if (existing_value.IsAccessorPair()) {
-        AccessorPair current_pair = AccessorPair::cast(existing_value);
+      int existing_getter_index = GetExistingValueIndex(current_pair.getter());
+      int existing_setter_index = GetExistingValueIndex(current_pair.setter());
+      // At least one of the accessors must already be defined.
+      STATIC_ASSERT(kAccessorNotDefined < 0);
+      DCHECK(existing_getter_index >= 0 || existing_setter_index >= 0);
 
-        int existing_getter_index =
-            GetExistingValueIndex(current_pair.getter());
-        int existing_setter_index =
-            GetExistingValueIndex(current_pair.setter());
-        // At least one of the accessors must already be defined.
-        STATIC_ASSERT(kAccessorNotDefined < 0);
-        DCHECK(existing_getter_index >= 0 || existing_setter_index >= 0);
-        if (existing_getter_index < key_index &&
-            existing_setter_index < key_index) {
-          // Either both getter and setter were defined before the computed
-          // method or just one of them was defined before while the other one
-          // was not defined yet, so overwrite property to kData.
-          PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
-                                  enum_order_existing);
-          dictionary->DetailsAtPut(entry, details);
-          dictionary->ValueAtPut(entry, value);
+      if (existing_getter_index != kAccessorNotDefined &&
+          existing_getter_index < new_key_index &&
+          new_key_index < existing_setter_index) {
+        // Getter was defined and it was done before the new method
+        // and then it was overwritten by the new method which
+        // in turn is subsequently overwritten by the existing setter method. So
+        // we clear the getter.
+        current_pair.set_getter(*isolate->factory()->null_value());
+        return;
 
-        } else if (existing_getter_index != kAccessorNotDefined &&
-                   existing_getter_index < key_index) {
-          DCHECK_LT(key_index, existing_setter_index);
-          // Getter was defined and it was done before the computed method
-          // and then it was overwritten by the current computed method which
-          // in turn was later overwritten by the setter method. So we clear
-          // the getter.
-          current_pair.set_getter(*isolate->factory()->null_value());
+      } else if (existing_setter_index != kAccessorNotDefined &&
+                 existing_setter_index < new_key_index &&
+                 new_key_index < existing_getter_index) {
+        // Setter was defined and it was done before the new method
+        // and then it was overwritten by the new method which
+        // in turn is subsequently overwritten by the existing getter method. So
+        // we clear the setter.
+        current_pair.set_setter(*isolate->factory()->null_value());
+        return;
 
-        } else if (existing_setter_index != kAccessorNotDefined &&
-                   existing_setter_index < key_index) {
-          DCHECK_LT(key_index, existing_getter_index);
-          // Setter was defined and it was done before the computed method
-          // and then it was overwritten by the current computed method which
-          // in turn was later overwritten by the getter method. So we clear
-          // the setter.
-          current_pair.set_setter(*isolate->factory()->null_value());
+      } else {
+        new_overwrites_existing = existing_getter_index < new_key_index &&
+                                  existing_setter_index < new_key_index;
 
+        if (new_overwrites_existing) {
+          // If |new_overrides_existing| holds, then either both getter and
+          // setter were defined before the new method or just one of them
+          // was defined before while the other one was not defined yet, so
+          // overwrite property to kData.
+          value_to_overwrite_with = new_value;
         } else {
-          // One of the following cases holds:
-          // The computed method was defined before ...
+          // Otherwise, if |new_overrides_existing| is false, one of the
+          // following cases holds: The new method was defined before ...
           // 1.) the getter and setter, both of which are defined,
           // 2.) the getter, and the setter isn't defined,
           // 3.) the setter, and the getter isn't defined.
-          // Therefore, the computed value is overwritten, receiving the
-          // computed property's enum index.
-          DCHECK(key_index < existing_getter_index ||
+          // Therefore, the new value is overwritten, receiving the
+          // new property's enum index.
+          DCHECK(new_key_index < existing_getter_index ||
                  existing_getter_index == kAccessorNotDefined);
-          DCHECK(key_index < existing_setter_index ||
+          DCHECK(new_key_index < existing_setter_index ||
                  existing_setter_index == kAccessorNotDefined);
           DCHECK(existing_getter_index != kAccessorNotDefined ||
                  existing_setter_index != kAccessorNotDefined);
-          if (!is_elements_dictionary) {
-            // The enum index is unused by elements dictionaries,
-            // which is why we don't need to update the property details if
-            // |is_elements_dictionary| holds.
-
-            PropertyDetails details(kAccessor, DONT_ENUM,
-                                    PropertyCellType::kNoCell,
-                                    enum_order_computed);
-            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
-              Handle<OrderedNameDictionary> ord_dict =
-                  Handle<OrderedNameDictionary>::cast(dictionary);
-              Name key = ord_dict->NameAt(entry);
-
-              // Keep the data of the existing entry, but move it to the
-              // reserved entry earlier on in the table. Must not shrink the
-              // table to prevent reallocation.
-              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
-                                                 false);
-              ord_dict->AddAtReserved(isolate, key, existing_value, details,
-                                      reserved_dict_entry);
-            } else {
-              dictionary->DetailsAtPut(entry, details);
-            }
-          }
-        }
-      } else {  // if (existing_value.IsAccessorPair()) ends here
-        DCHECK(value_kind == ClassBoilerplate::kData);
-
-        DCHECK_IMPLIES(!existing_value.IsSmi(),
-                       existing_value.IsAccessorInfo());
-        DCHECK_IMPLIES(!existing_value.IsSmi(),
-                       AccessorInfo::cast(existing_value).name() ==
-                           *isolate->factory()->length_string());
-        if (!existing_value.IsSmi() || Smi::ToInt(existing_value) < key_index) {
-          // Overwrite existing data property  because it was defined before the
-          // computed one (AccessorInfo "length" property is always defined
-          // before).
-          PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
-                                  enum_order_existing);
-          dictionary->DetailsAtPut(entry, details);
-          dictionary->ValueAtPut(entry, value);
-        } else {
-          // The computed value appears before the existing one. Set the
-          // existing entry's enum index to that of the computed one.
-          if (!is_elements_dictionary) {
-            // The enum index is unused by elements dictionaries,
-            // which is why we don't need to update the property details if
-            // |is_elements_dictionary| holds.
-
-            PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
-                                    enum_order_computed);
-            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
-              Handle<OrderedNameDictionary> ord_dict =
-                  Handle<OrderedNameDictionary>::cast(dictionary);
-              Name key = ord_dict->NameAt(entry);
-
-              // Keep the data of the existing entry, but move it to the
-              // reserved entry earlier on in the table. Must not shrink the
-              // table to prevent reallocation.
-              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
-                                                 false);
-              ord_dict->AddAtReserved(isolate, key, existing_value, details,
-                                      reserved_dict_entry);
-            } else {
-              dictionary->DetailsAtPut(entry, details);
-            }
-          }
         }
       }
-    } else {  // if (value_kind == ClassBoilerplate::kData) ends here
-      AccessorComponent component = value_kind == ClassBoilerplate::kGetter
-                                        ? ACCESSOR_GETTER
-                                        : ACCESSOR_SETTER;
-      if (existing_value.IsAccessorPair()) {
-        // Update respective component of existing AccessorPair.
-        AccessorPair current_pair = AccessorPair::cast(existing_value);
+    } else {  // if (existing_value.IsAccessorPair()) ends here
+      DCHECK(new_value_kind == ClassBoilerplate::kData);
 
-        int existing_component_index =
-            GetExistingValueIndex(current_pair.get(component));
-        if (existing_component_index < key_index) {
-          current_pair.set(component, value);
-        } else {
-          // The existing accessor property overwrites the computed one, update
-          // its enumeration order accordingly.
+      DCHECK_IMPLIES(!existing_value.IsSmi(), existing_value.IsAccessorInfo());
+      DCHECK_IMPLIES(!existing_value.IsSmi(),
+                     AccessorInfo::cast(existing_value).name() ==
+                         *isolate->factory()->length_string());
 
-          if (!is_elements_dictionary) {
-            // The enum index is unused by elements dictionaries,
-            // which is why we don't need to update the property details if
-            // |is_elements_dictionary| holds.
-
-            PropertyDetails details(kAccessor, DONT_ENUM,
-                                    PropertyCellType::kNoCell,
-                                    enum_order_computed);
-            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
-              Handle<OrderedNameDictionary> ord_dict =
-                  Handle<OrderedNameDictionary>::cast(dictionary);
-              Name key = ord_dict->NameAt(entry);
-
-              // Keep the data of the existing entry, but move it to the
-              // reserved entry earlier on in the table. Must not shrink the
-              // table to prevent reallocation.
-              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
-                                                 false);
-              ord_dict->AddAtReserved(isolate, key, existing_value, details,
-                                      reserved_dict_entry);
-            } else {
-              dictionary->DetailsAtPut(entry, details);
-            }
-          }
-        }
-
-      } else {
-        DCHECK(!existing_value.IsAccessorPair());
-        DCHECK(value_kind != ClassBoilerplate::kData);
-
-        if (!existing_value.IsSmi() || Smi::ToInt(existing_value) < key_index) {
-          // Overwrite the existing data property because it was defined before
-          // the computed accessor property.
-          Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
-          pair->set(component, value);
-          PropertyDetails details(kAccessor, DONT_ENUM,
-                                  PropertyCellType::kNoCell,
-                                  enum_order_existing);
-          dictionary->DetailsAtPut(entry, details);
-          dictionary->ValueAtPut(entry, *pair);
-        } else {
-          // The computed accessor property appears before the existing data
-          // property. Set the existing entry's enum index to that of the
-          // computed one.
-
-          PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
-                                  enum_order_computed);
-          if (!is_elements_dictionary) {
-            // The enum index is unused by elements dictionaries,
-            // which is why we don't need to update the property details if
-            // |is_elements_dictionary| holds.
-
-            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
-              Handle<OrderedNameDictionary> ord_dict =
-                  Handle<OrderedNameDictionary>::cast(dictionary);
-              Name key = ord_dict->NameAt(entry);
-
-              // Keep the data of the existing entry, but move it to the
-              // reserved entry earlier on in the table. Must not shrink the
-              // table to prevent reallocation.
-              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
-                                                 false);
-              ord_dict->AddAtReserved(isolate, key, existing_value, details,
-                                      reserved_dict_entry);
-            } else {
-              dictionary->DetailsAtPut(entry, details);
-            }
-          }
-        }
+      // Overwrite existing data property if it was defined before the
+      // new one (AccessorInfo "length" property is always defined
+      // before).
+      new_overwrites_existing =
+          !existing_value.IsSmi() || Smi::ToInt(existing_value) < new_key_index;
+      if (new_overwrites_existing) {
+        value_to_overwrite_with = new_value;
       }
     }
+  } else {  // if (value_kind == ClassBoilerplate::kData) ends here
+    AccessorComponent component = new_value_kind == ClassBoilerplate::kGetter
+                                      ? ACCESSOR_GETTER
+                                      : ACCESSOR_SETTER;
+    if (existing_value.IsAccessorPair()) {
+      // Update respective component of existing AccessorPair.
+      AccessorPair current_pair = AccessorPair::cast(existing_value);
+
+      int existing_component_index =
+          GetExistingValueIndex(current_pair.get(component));
+
+      new_overwrites_existing = existing_component_index < new_key_index;
+
+      if (new_overwrites_existing) {
+        current_pair.set(component, new_value);
+        return;
+      }
+
+    } else {
+      DCHECK(!existing_value.IsAccessorPair());
+      DCHECK(new_value_kind != ClassBoilerplate::kData);
+
+      // See earlier comment regarding |length| accessor.
+      DCHECK_IMPLIES(!existing_value.IsSmi(), existing_value.IsAccessorInfo());
+      DCHECK_IMPLIES(!existing_value.IsSmi(),
+                     AccessorInfo::cast(existing_value).name() ==
+                         *isolate->factory()->length_string());
+
+      // Overwrite the existing data property if it was defined before
+      // the new accessor property.
+      new_overwrites_existing =
+          !existing_value.IsSmi() || Smi::ToInt(existing_value) < new_key_index;
+
+      if (new_overwrites_existing) {
+        // |no_gc| is only here to protect |value_to_overwrite_with|.
+        DCHECK_EQ(value_to_overwrite_with, Object());
+        AllowGarbageCollection allow_gc;
+
+        Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
+        pair->set(component, new_value);
+        value_to_overwrite_with = *pair;
+      }
+    }
+  }
+
+  // If we made it here, update existing property based on
+  // |new_overrides_existing| and |value_to_overwrite_with|.
+
+  if (new_overwrites_existing) {
+    // We actually need to overwrite the existing property's value.
+    int enum_order_existing =
+        Dictionary::kIsOrderedDictionaryType
+            ? kDummyEnumerationIndex
+            : dictionary->DetailsAt(existing_entry).dictionary_index();
+    PropertyKind new_property_kind =
+        new_value_kind == ClassBoilerplate::kData ? kData : kAccessor;
+
+    PropertyDetails details(new_property_kind, DONT_ENUM,
+                            PropertyCellType::kNoCell, enum_order_existing);
+
+    dictionary->DetailsAtPut(existing_entry, details);
+    dictionary->ValueAtPut(existing_entry, value_to_overwrite_with);
+  } else {
+    DCHECK_EQ(value_to_overwrite_with, Object());
+
+    // We only need to patch up the enumeration order.
+    if (!is_elements_dictionary) {
+      // The enum index is unused by elements dictionaries,
+      // which is why we don't need to update the property details if
+      // |is_elements_dictionary| holds.
+
+      int enum_order_new =
+          Dictionary::kIsOrderedDictionaryType || is_elements_dictionary
+              ? kDummyEnumerationIndex
+              : ComputeEnumerationIndex(new_key_index);
+      PropertyKind existing_property_kind =
+          existing_value.IsAccessorPair() ? kAccessor : kData;
+      PropertyDetails details(existing_property_kind, DONT_ENUM,
+                              PropertyCellType::kNoCell, enum_order_new);
+
+      if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+        Handle<OrderedNameDictionary> ord_dict =
+            Handle<OrderedNameDictionary>::cast(dictionary);
+        Name key = ord_dict->NameAt(existing_entry);
+
+        // Keep the data of the existing entry, but move it to the
+        // reserved entry earlier on in the table. Must not shrink the
+        // table to prevent reallocation.
+        OrderedNameDictionary::DeleteEntry(isolate, ord_dict, existing_entry,
+                                           false);
+        ord_dict->AddAtReserved(isolate, key, existing_value, details,
+                                reserved_entry);
+      } else {
+        dictionary->DetailsAtPut(existing_entry, details);
+      }
+    }
+  }
+}
+
+template <typename LocalIsolate, typename Dictionary, typename Key>
+void AddToDictionaryTemplate(LocalIsolate* isolate,
+                             Handle<Dictionary> dictionary,
+                             InternalIndex reserved_entry, Key key,
+                             int key_index,
+                             ClassBoilerplate::ValueKind value_kind,
+                             Smi value) {
+  InternalIndex existing_entry = dictionary->FindEntry(isolate, key);
+
+  if (existing_entry.is_not_found()) {
+    AddNonExistingToDictionaryTemplate(isolate, dictionary, reserved_entry, key,
+                                       key_index, value_kind, value);
+  } else {
+    AddExistingToDictionaryTemplate(isolate, dictionary, reserved_entry, key,
+                                    existing_entry, key_index, value_kind,
+                                    value);
   }
 }
 
@@ -652,25 +641,25 @@ class ObjectDescriptor {
 template <typename LocalIsolate, typename PropertyDict>
 void ClassBoilerplate::AddToPropertiesTemplate(
     LocalIsolate* isolate, Handle<PropertyDict> dictionary,
-    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    InternalIndex reserved_entry, Handle<Name> name, int key_index,
     ClassBoilerplate::ValueKind value_kind, Smi value) {
   DCHECK_EQ((std::is_same<PropertyDict, OrderedNameDictionary>::value),
-            reserved_dict_entry.is_found());
+            reserved_entry.is_found());
 
-  AddToDictionaryTemplate(isolate, dictionary, reserved_dict_entry, name,
-                          key_index, value_kind, value);
+  AddToDictionaryTemplate(isolate, dictionary, reserved_entry, name, key_index,
+                          value_kind, value);
 }
 template void ClassBoilerplate::AddToPropertiesTemplate(
     Isolate* isolate, Handle<NameDictionary> dictionary,
-    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    InternalIndex reserved_entry, Handle<Name> name, int key_index,
     ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
     LocalIsolate* isolate, Handle<NameDictionary> dictionary,
-    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    InternalIndex reserved_entry, Handle<Name> name, int key_index,
     ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
     Isolate* isolate, Handle<OrderedNameDictionary> dictionary,
-    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    InternalIndex reserved_entry, Handle<Name> name, int key_index,
     ClassBoilerplate::ValueKind value_kind, Smi value);
 
 template <typename LocalIsolate>
