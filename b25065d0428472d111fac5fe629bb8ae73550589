@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fb51ff_9193b9a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-20T09:48:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2240b6_1d7366d7",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Not too happy about this though. Maybe we should do this as part of Heap::TearDown?",
       "parentUuid": "ec2240b6_1d7366d7",
+      "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330607e6_223f5d2b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-20T09:48:32Z",
+      "side": 1,
+      "message": "In the upcoming refactoring I free all labs (main and background) in Heap::TearDown:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2512905/19/src/heap/heap.cc#5484\n\nEither place would be okay because this line will be removed anyway.",
+      "parentUuid": "9e33fa0a_315e7e2b",
       "revId": "b25065d0428472d111fac5fe629bb8ae73550589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
