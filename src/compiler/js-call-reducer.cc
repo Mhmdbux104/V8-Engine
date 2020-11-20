@@ -2203,7 +2203,13 @@ TNode<Object> PromiseBuiltinReducerAssembler::ReducePromiseConstructor(
 #undef _
 
 bool JSCallReducer::should_disallow_heap_access() const {
-  return broker_->is_concurrent_inlining();
+  return broker_->is_concurrent_inlining() && !FLAG_turbo_direct_heap_access;
+}
+
+bool JSCallReducer::should_disallow_heap_access_for_property_access() const {
+  // TODO(leszeks): This should be the same as should_disallow_heap_access once
+  // direct heap access is supported for property access.
+  return broker()->is_concurrent_inlining();
 }
 
 Reduction JSCallReducer::ReplaceWithSubgraph(JSCallReducerAssembler* gasm,
@@ -2607,21 +2613,26 @@ Reduction JSCallReducer::ReduceFunctionPrototypeBind(Node* node) {
   MapRef first_receiver_map(broker(), receiver_maps[0]);
   bool const is_constructor = first_receiver_map.is_constructor();
 
-  if (should_disallow_heap_access() &&
+  if (!first_receiver_map.is_never_serialized() &&
       !first_receiver_map.serialized_prototype()) {
     TRACE_BROKER_MISSING(broker(),
                          "serialized prototype on map " << first_receiver_map);
     return inference.NoChange();
   }
+  DCHECK_IMPLIES(!first_receiver_map.serialized_prototype(),
+                 !should_disallow_heap_access());
   ObjectRef const prototype = first_receiver_map.prototype();
   for (Handle<Map> const map : receiver_maps) {
     MapRef receiver_map(broker(), map);
 
-    if (should_disallow_heap_access() && !receiver_map.serialized_prototype()) {
+    if (!receiver_map.is_never_serialized() &&
+        !receiver_map.serialized_prototype()) {
       TRACE_BROKER_MISSING(broker(),
                            "serialized prototype on map " << receiver_map);
       return inference.NoChange();
     }
+    DCHECK_IMPLIES(!receiver_map.serialized_prototype(),
+                   !should_disallow_heap_access());
 
     // Check for consistency among the {receiver_maps}.
     STATIC_ASSERT(LAST_TYPE == LAST_FUNCTION_TYPE);
@@ -2727,10 +2738,11 @@ Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
   HeapObjectMatcher m(target);
   if (m.HasResolvedValue() && m.Ref(broker()).IsJSFunction()) {
     JSFunctionRef function = m.Ref(broker()).AsJSFunction();
-    if (should_disallow_heap_access() && !function.serialized()) {
+    if (!function.is_never_serialized() && !function.serialized()) {
       TRACE_BROKER_MISSING(broker(), "Serialize call on function " << function);
       return NoChange();
     }
+    DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
     context = jsgraph()->Constant(function.context());
   } else {
     context = effect = graph()->NewNode(
@@ -2800,19 +2812,25 @@ Reduction JSCallReducer::ReduceObjectGetPrototype(Node* node, Node* object) {
   MapHandles const& object_maps = inference.GetMaps();
 
   MapRef candidate_map(broker(), object_maps[0]);
-  if (should_disallow_heap_access() && !candidate_map.serialized_prototype()) {
+  if (!candidate_map.is_never_serialized() &&
+      !candidate_map.serialized_prototype()) {
     TRACE_BROKER_MISSING(broker(), "prototype for map " << candidate_map);
     return inference.NoChange();
   }
+  DCHECK_IMPLIES(!candidate_map.serialized_prototype(),
+                 !should_disallow_heap_access());
   ObjectRef candidate_prototype = candidate_map.prototype();
 
   // Check if we can constant-fold the {candidate_prototype}.
   for (size_t i = 0; i < object_maps.size(); ++i) {
     MapRef object_map(broker(), object_maps[i]);
-    if (should_disallow_heap_access() && !object_map.serialized_prototype()) {
+    if (!object_map.is_never_serialized() &&
+        !object_map.serialized_prototype()) {
       TRACE_BROKER_MISSING(broker(), "prototype for map " << object_map);
       return inference.NoChange();
     }
+    DCHECK_IMPLIES(!object_map.serialized_prototype(),
+                   !should_disallow_heap_access());
     if (IsSpecialReceiverInstanceType(object_map.instance_type()) ||
         !object_map.prototype().equals(candidate_prototype)) {
       // We exclude special receivers, like JSProxy or API objects that
@@ -4001,10 +4019,11 @@ bool ShouldUseCallICFeedback(Node* node) {
 }  // namespace
 
 bool JSCallReducer::IsBuiltinOrApiFunction(JSFunctionRef function) const {
-  if (should_disallow_heap_access() && !function.serialized()) {
+  if (!function.is_never_serialized() && !function.serialized()) {
     TRACE_BROKER_MISSING(broker(), "data for function " << function);
     return false;
   }
+  DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
 
   // TODO(neis): Add a way to check if function template info isn't serialized
   // and add a warning in such cases. Currently we can't tell if function
@@ -4029,10 +4048,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     ObjectRef target_ref = m.Ref(broker());
     if (target_ref.IsJSFunction()) {
       JSFunctionRef function = target_ref.AsJSFunction();
-      if (should_disallow_heap_access() && !function.serialized()) {
+      if (!function.is_never_serialized() && !function.serialized()) {
         TRACE_BROKER_MISSING(broker(), "data for function " << function);
         return NoChange();
       }
+      DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
 
       // Don't inline cross native context.
       if (!function.native_context().equals(native_context())) {
@@ -4042,10 +4062,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       return ReduceJSCall(node, function.shared());
     } else if (target_ref.IsJSBoundFunction()) {
       JSBoundFunctionRef function = target_ref.AsJSBoundFunction();
-      if (should_disallow_heap_access() && !function.serialized()) {
+      if (!function.is_never_serialized() && !function.serialized()) {
         TRACE_BROKER_MISSING(broker(), "data for function " << function);
         return NoChange();
       }
+      DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
 
       ObjectRef bound_this = function.bound_this();
       ConvertReceiverMode const convert_mode =
@@ -4663,11 +4684,12 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
 
     if (target_ref.IsJSFunction()) {
       JSFunctionRef function = target_ref.AsJSFunction();
-      if (should_disallow_heap_access() && !function.serialized()) {
+      if (!function.is_never_serialized() && !function.serialized()) {
         TRACE_BROKER_MISSING(broker(),
                              "function, not serialized: " << function);
         return NoChange();
       }
+      DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
 
       // Do not reduce constructors with break points.
       if (function.shared().HasBreakInfo()) return NoChange();
@@ -4726,11 +4748,12 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       }
     } else if (target_ref.IsJSBoundFunction()) {
       JSBoundFunctionRef function = target_ref.AsJSBoundFunction();
-      if (should_disallow_heap_access() && !function.serialized()) {
+      if (function.is_never_serialized() && !function.serialized()) {
         TRACE_BROKER_MISSING(broker(),
                              "function, not serialized: " << function);
         return NoChange();
       }
+      DCHECK_IMPLIES(!function.serialized(), !should_disallow_heap_access());
 
       ObjectRef bound_target_function = function.bound_target_function();
       FixedArrayRef bound_arguments = function.bound_arguments();
@@ -6388,10 +6411,13 @@ bool JSCallReducer::DoPromiseChecks(MapInference* inference) {
   for (Handle<Map> map : receiver_maps) {
     MapRef receiver_map(broker(), map);
     if (!receiver_map.IsJSPromiseMap()) return false;
-    if (should_disallow_heap_access() && !receiver_map.serialized_prototype()) {
+    if (!receiver_map.is_never_serialized() &&
+        !receiver_map.serialized_prototype()) {
       TRACE_BROKER_MISSING(broker(), "prototype for map " << receiver_map);
       return false;
     }
+    DCHECK_IMPLIES(!receiver_map.serialized_prototype(),
+                   !should_disallow_heap_access());
     if (!receiver_map.prototype().equals(
             native_context().promise_prototype())) {
       return false;
@@ -7609,7 +7635,7 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   ZoneVector<PropertyAccessInfo> access_infos(graph()->zone());
   AccessInfoFactory access_info_factory(broker(), dependencies(),
                                         graph()->zone());
-  if (should_disallow_heap_access()) {
+  if (should_disallow_heap_access_for_property_access()) {
     // Obtain precomputed access infos from the broker.
     for (auto map : regexp_maps) {
       MapRef map_ref(broker(), map);

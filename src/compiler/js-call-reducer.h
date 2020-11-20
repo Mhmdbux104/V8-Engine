@@ -239,6 +239,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Flags flags() const { return flags_; }
   CompilationDependencies* dependencies() const { return dependencies_; }
   bool should_disallow_heap_access() const;
+  bool should_disallow_heap_access_for_property_access() const;
 
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
