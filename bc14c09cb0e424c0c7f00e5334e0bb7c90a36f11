@@ -16,6 +16,23 @@
       "message": "As discussed the other day. PTAL.",
       "revId": "bc14c09cb0e424c0c7f00e5334e0bb7c90a36f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdb90e5_584f0e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-11-20T16:51:58Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "bc14c09cb0e424c0c7f00e5334e0bb7c90a36f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
