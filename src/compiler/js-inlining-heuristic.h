@@ -84,6 +84,8 @@ class JSInliningHeuristic final : public AdvancedReducer {
                                       StateCloneMode mode);
   Candidate CollectFunctions(Node* node, int functions_size);
 
+  bool should_disallow_heap_access() const;
+
   CommonOperatorBuilder* common() const;
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
