@@ -16,6 +16,24 @@
       "message": "This API addition is problematic, because it requires embedders to provide an implementation as soon as they update v8. This is blocking the roll currently: https://crrev.com/c/2550589\n\nShouldn\u0027t we provide a default implementation, which could potentially be removed again after the next branch?",
       "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3ab68c_b5791c5c",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-20T13:56:38Z",
+      "side": 1,
+      "message": "I think we just sticked to the V8 platform here [1]. The tricky part is that we are required to return a non-null pointer here, which we cannot really provide a default implementation.\n\nI will try to find a solution for this one.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-platform.h;l\u003d689?q\u003dGetTracingController\u0026ss\u003dchromium",
+      "parentUuid": "92eaead5_8da6981d",
+      "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
