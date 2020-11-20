@@ -458,7 +458,17 @@ bool AddDescriptorsByTemplate(
   // templates.
   int i = 0;
   while (i < computed_properties_length) {
-    int flags = Smi::ToInt(computed_properties->get(i++));
+    int computed_properties_entry = Smi::ToInt(computed_properties->get(i++));
+    int flags;
+    InternalIndex reserved_entry = InternalIndex::NotFound();
+    if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+      reserved_entry = InternalIndex(computed_properties_entry);
+      Handle<OrderedNameDictionary> dict =
+          Handle<OrderedNameDictionary>::cast(properties_dictionary_template);
+      flags = Smi::ToInt(dict->ValueAt(reserved_entry));
+    } else {
+      flags = computed_properties_entry;
+    }
 
     ValueKind value_kind = ComputedEntryFlags::ValueKindBits::decode(flags);
     int key_index = ComputedEntryFlags::KeyIndexBits::decode(flags);
@@ -474,8 +484,9 @@ bool AddDescriptorsByTemplate(
 
     } else {
       name = isolate->factory()->InternalizeName(name);
-      ClassBoilerplate::AddToPropertiesTemplate(
-          isolate, properties_dictionary, name, key_index, value_kind, value);
+      ClassBoilerplate::AddToPropertiesTemplate(isolate, properties_dictionary,
+                                                reserved_entry, name, key_index,
+                                                value_kind, value);
     }
   }
 
