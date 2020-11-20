@@ -73,7 +73,8 @@ class OrderedHashTable : public FixedArray {
 
   // Returns an OrderedHashTable (possibly |table|) that's shrunken
   // if possible.
-  static Handle<Derived> Shrink(Isolate* isolate, Handle<Derived> table);
+  template <typename LocalIsolate>
+  static Handle<Derived> Shrink(LocalIsolate* isolate, Handle<Derived> table);
 
   // Returns a new empty OrderedHashTable and records the clearing so that
   // existing iterators can be updated.
@@ -759,6 +760,10 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
     : public OrderedHashTable<OrderedNameDictionary, 3> {
   using Base = OrderedHashTable<OrderedNameDictionary, 3>;
 
+  template <typename LocalIsolate>
+  void AddAt(LocalIsolate* isolate, Name key, Object value,
+             PropertyDetails details, int entry);
+
  public:
   DECL_CAST(OrderedNameDictionary)
   DECL_PRINTER(OrderedNameDictionary)
@@ -768,8 +773,32 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
       LocalIsolate* isolate, Handle<OrderedNameDictionary> table,
       Handle<Name> key, Handle<Object> value, PropertyDetails details);
 
+  // Adds a mapping from |key| to |value and |details| to the dictionary,
+  // similar to Add. However, instead of adding a new entry at the end of the
+  // data table (and thus making the new entry the last one in the enumeration
+  // order), the data is stored at |entry|, which must have been obtained by
+  // calling ReserveEntry. This means that the new mapping receives the same
+  // enumeration index as if we had called Add(..., key, value, details) earlier
+  // when we called ReserveEntry instead.
+  template <typename LocalIsolate>
+  void AddAtReserved(LocalIsolate* isolate, Name key, Object value,
+                     PropertyDetails details, InternalIndex entry);
+
   void SetEntry(InternalIndex entry, Object key, Object value,
                 PropertyDetails details);
+
+  // Reserves an entry in the table, so that it can be filled by AddAtReserved
+  // later. This occupies a new entry at the end of the data table, just as Add
+  // does. However, we only write the value and property details fields, and the
+  // key is left as the hole value. This means that when iterating the
+  // table, a reserved entry is ignored when checking it with IsKey.
+  // Instead of increasing the element count (as Add does), we
+  // increase the deleted element count. Reserved entries are lost when
+  // reallocating/rehashing. The table must have sufficient capacity to add a
+  // single entry when calling this method.
+  template <typename LocalIsolate>
+  InternalIndex ReserveEntry(LocalIsolate* isolate, Object value,
+                             PropertyDetails details);
 
   template <typename LocalIsolate>
   InternalIndex FindEntry(LocalIsolate* isolate, Object key);
@@ -788,9 +817,10 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
 
   Object SlowReverseLookup(Isolate* isolate, Object value);
 
+  template <typename LocalIsolate>
   static Handle<OrderedNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<OrderedNameDictionary> table,
-      InternalIndex entry);
+      LocalIsolate* isolate, Handle<OrderedNameDictionary> table,
+      InternalIndex entry, bool shrink = true);
 
   template <typename LocalIsolate>
   static MaybeHandle<OrderedNameDictionary> Allocate(

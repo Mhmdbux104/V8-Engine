@@ -91,9 +91,10 @@ void AddToDescriptorArrayTemplate(
 
 template <typename LocalIsolate>
 Handle<NameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
-    LocalIsolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    Handle<Object> value, PropertyDetails details,
-    InternalIndex* entry_out = nullptr) {
+    LocalIsolate* isolate, Handle<NameDictionary> dictionary,
+    InternalIndex reserved_entry, Handle<Name> name, Handle<Object> value,
+    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+  DCHECK(reserved_entry.is_not_found());
   return NameDictionary::AddNoUpdateNextEnumerationIndex(
       isolate, dictionary, name, value, details, entry_out);
 }
@@ -101,19 +102,26 @@ Handle<NameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
 template <typename LocalIsolate>
 Handle<OrderedNameDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
     LocalIsolate* isolate, Handle<OrderedNameDictionary> dictionary,
-    Handle<Name> name, Handle<Object> value, PropertyDetails details,
-    InternalIndex* entry_out = nullptr) {
-  // OrderedNameDictionary does not maintain the enumeration order in property
-  // details, so it's a normal Add().
-  return OrderedNameDictionary::Add(isolate, dictionary, name, value, details)
-      .ToHandleChecked();
+    InternalIndex reserved_entry, Handle<Name> name, Handle<Object> value,
+    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+  // If we reserved an entry for this already, use it. Otherwise, do normal add.
+  if (reserved_entry.is_found()) {
+    dictionary->AddAtReserved(isolate, *name, *value, details, reserved_entry);
+    return dictionary;
+  } else {
+    // OrderedNameDictionary does not maintain the enumeration order in property
+    // details, so it's a normal Add().
+    return OrderedNameDictionary::Add(isolate, dictionary, name, value, details)
+        .ToHandleChecked();
+  }
 }
 
 template <typename LocalIsolate>
 Handle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
     LocalIsolate* isolate, Handle<NumberDictionary> dictionary,
-    uint32_t element, Handle<Object> value, PropertyDetails details,
-    InternalIndex* entry_out = nullptr) {
+    InternalIndex reserved_entry, uint32_t element, Handle<Object> value,
+    PropertyDetails details, InternalIndex* entry_out = nullptr) {
+  DCHECK(reserved_entry.is_not_found());
   // NumberDictionary does not maintain the enumeration order, so it's
   // a normal Add().
   return NumberDictionary::Add(isolate, dictionary, element, value, details,
@@ -151,7 +159,8 @@ inline int GetExistingValueIndex(Object value) {
 
 template <typename LocalIsolate, typename Dictionary, typename Key>
 void AddToDictionaryTemplate(LocalIsolate* isolate,
-                             Handle<Dictionary> dictionary, Key key,
+                             Handle<Dictionary> dictionary,
+                             InternalIndex reserved_dict_entry, Key key,
                              int key_index,
                              ClassBoilerplate::ValueKind value_kind,
                              Smi value) {
@@ -186,7 +195,9 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
 
     // Add value to the dictionary without updating next enumeration index.
     Handle<Dictionary> dict = DictionaryAddNoUpdateNextEnumerationIndex(
-        isolate, dictionary, key, value_handle, details, &entry);
+        isolate, dictionary, reserved_dict_entry, key, value_handle, details,
+        &entry);
+
     // It is crucial to avoid dictionary reallocations because it may remove
     // potential gaps in enumeration indices values that are necessary for
     // inserting computed properties into right places in the enumeration order.
@@ -264,9 +275,25 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
             // The enum index is unused by elements dictionaries,
             // which is why we don't need to update the property details if
             // |is_elements_dictionary| holds.
-            PropertyDetails details = dictionary->DetailsAt(entry);
-            details = details.set_index(enum_order_computed);
-            dictionary->DetailsAtPut(entry, details);
+
+            PropertyDetails details(kAccessor, DONT_ENUM,
+                                    PropertyCellType::kNoCell,
+                                    enum_order_computed);
+            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+              Handle<OrderedNameDictionary> ord_dict =
+                  Handle<OrderedNameDictionary>::cast(dictionary);
+              Name key = ord_dict->NameAt(entry);
+
+              // Keep the data of the existing entry, but move it to the
+              // reserved entry earlier on in the table. Must not shrink the
+              // table to prevent reallocation.
+              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
+                                                 false);
+              ord_dict->AddAtReserved(isolate, key, existing_value, details,
+                                      reserved_dict_entry);
+            } else {
+              dictionary->DetailsAtPut(entry, details);
+            }
           }
         }
       } else {  // if (existing_value.IsAccessorPair()) ends here
@@ -278,8 +305,9 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
                        AccessorInfo::cast(existing_value).name() ==
                            *isolate->factory()->length_string());
         if (!existing_value.IsSmi() || Smi::ToInt(existing_value) < key_index) {
-          // Overwrite existing value because it was defined before the computed
-          // one (AccessorInfo "length" property is always defined before).
+          // Overwrite existing data property  because it was defined before the
+          // computed one (AccessorInfo "length" property is always defined
+          // before).
           PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
                                   enum_order_existing);
           dictionary->DetailsAtPut(entry, details);
@@ -294,7 +322,21 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
 
             PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
                                     enum_order_computed);
-            dictionary->DetailsAtPut(entry, details);
+            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+              Handle<OrderedNameDictionary> ord_dict =
+                  Handle<OrderedNameDictionary>::cast(dictionary);
+              Name key = ord_dict->NameAt(entry);
+
+              // Keep the data of the existing entry, but move it to the
+              // reserved entry earlier on in the table. Must not shrink the
+              // table to prevent reallocation.
+              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
+                                                 false);
+              ord_dict->AddAtReserved(isolate, key, existing_value, details,
+                                      reserved_dict_entry);
+            } else {
+              dictionary->DetailsAtPut(entry, details);
+            }
           }
         }
       }
@@ -322,7 +364,21 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
             PropertyDetails details(kAccessor, DONT_ENUM,
                                     PropertyCellType::kNoCell,
                                     enum_order_computed);
-            dictionary->DetailsAtPut(entry, details);
+            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+              Handle<OrderedNameDictionary> ord_dict =
+                  Handle<OrderedNameDictionary>::cast(dictionary);
+              Name key = ord_dict->NameAt(entry);
+
+              // Keep the data of the existing entry, but move it to the
+              // reserved entry earlier on in the table. Must not shrink the
+              // table to prevent reallocation.
+              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
+                                                 false);
+              ord_dict->AddAtReserved(isolate, key, existing_value, details,
+                                      reserved_dict_entry);
+            } else {
+              dictionary->DetailsAtPut(entry, details);
+            }
           }
         }
 
@@ -345,14 +401,28 @@ void AddToDictionaryTemplate(LocalIsolate* isolate,
           // property. Set the existing entry's enum index to that of the
           // computed one.
 
+          PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
+                                  enum_order_computed);
           if (!is_elements_dictionary) {
             // The enum index is unused by elements dictionaries,
             // which is why we don't need to update the property details if
             // |is_elements_dictionary| holds.
 
-            PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
-                                    enum_order_computed);
-            dictionary->DetailsAtPut(entry, details);
+            if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+              Handle<OrderedNameDictionary> ord_dict =
+                  Handle<OrderedNameDictionary>::cast(dictionary);
+              Name key = ord_dict->NameAt(entry);
+
+              // Keep the data of the existing entry, but move it to the
+              // reserved entry earlier on in the table. Must not shrink the
+              // table to prevent reallocation.
+              OrderedNameDictionary::DeleteEntry(isolate, ord_dict, entry,
+                                                 false);
+              ord_dict->AddAtReserved(isolate, key, existing_value, details,
+                                      reserved_dict_entry);
+            } else {
+              dictionary->DetailsAtPut(entry, details);
+            }
           }
         }
       }
@@ -415,6 +485,10 @@ class ObjectDescriptor {
           properties_dictionary_template_ = NameDictionary::New(
               isolate, need_space_for, AllocationType::kOld);
         }
+#ifdef DEBUG
+        original_properties_dictionary_template_ =
+            properties_dictionary_template_;
+#endif
       } else {
         descriptor_array_template_ = DescriptorArray::Allocate(
             isolate, 0, property_count_ + property_slack_,
@@ -448,13 +522,13 @@ class ObjectDescriptor {
       if (V8_DICT_MODE_PROTOTYPES_BOOL) {
         properties_dictionary_template_ =
             DictionaryAddNoUpdateNextEnumerationIndex(
-                isolate, properties_ordered_dictionary_template(), name, value,
-                details);
+                isolate, properties_ordered_dictionary_template(),
+                InternalIndex::NotFound(), name, value, details);
       } else {
         properties_dictionary_template_ =
             DictionaryAddNoUpdateNextEnumerationIndex(
-                isolate, properties_dictionary_template(), name, value,
-                details);
+                isolate, properties_dictionary_template(),
+                InternalIndex::NotFound(), name, value, details);
       }
     } else {
       Descriptor d = is_accessor
@@ -471,12 +545,13 @@ class ObjectDescriptor {
     if (HasDictionaryProperties()) {
       UpdateNextEnumerationIndex(value_index);
       if (V8_DICT_MODE_PROTOTYPES_BOOL) {
-        AddToDictionaryTemplate(isolate,
-                                properties_ordered_dictionary_template(), name,
-                                value_index, value_kind, value);
+        AddToDictionaryTemplate(
+            isolate, properties_ordered_dictionary_template(),
+            InternalIndex::NotFound(), name, value_index, value_kind, value);
       } else {
-        AddToDictionaryTemplate(isolate, properties_dictionary_template(), name,
-                                value_index, value_kind, value);
+        AddToDictionaryTemplate(isolate, properties_dictionary_template(),
+                                InternalIndex::NotFound(), name, value_index,
+                                value_kind, value);
       }
     } else {
       temp_handle_.PatchValue(value);
@@ -489,16 +564,34 @@ class ObjectDescriptor {
                           ClassBoilerplate::ValueKind value_kind,
                           int value_index) {
     Smi value = Smi::FromInt(value_index);
-    AddToDictionaryTemplate(isolate, elements_dictionary_template_, element,
-                            value_index, value_kind, value);
+    AddToDictionaryTemplate(isolate, elements_dictionary_template_,
+                            InternalIndex::NotFound(), element, value_index,
+                            value_kind, value);
   }
 
-  void AddComputed(ClassBoilerplate::ValueKind value_kind, int key_index) {
+  void AddComputed(LocalIsolate* isolate,
+                   ClassBoilerplate::ValueKind value_kind, int key_index) {
     int value_index = key_index + 1;
     UpdateNextEnumerationIndex(value_index);
 
     int flags = EncodeComputedEntry(value_kind, key_index);
-    computed_properties_->set(current_computed_index_++, Smi::FromInt(flags));
+    if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+      Handle<OrderedNameDictionary> dict =
+          properties_ordered_dictionary_template();
+
+      Object value = Smi::FromInt(flags);
+      PropertyDetails dummy_details = PropertyDetails::Empty();
+      InternalIndex reserved =
+          dict->ReserveEntry(isolate, value, dummy_details);
+
+      // Instead of storing |flags| directly in |computed_properties_|,
+      // we write the entry we reserved in the properties dictionary into
+      // |computed_properties_|. We store |flags| at the reserved entry.
+      computed_properties_->set(current_computed_index_++,
+                                Smi::FromInt(reserved.as_int()));
+    } else {
+      computed_properties_->set(current_computed_index_++, Smi::FromInt(flags));
+    }
   }
 
   void UpdateNextEnumerationIndex(int value_index) {
@@ -509,6 +602,10 @@ class ObjectDescriptor {
 
   void Finalize(LocalIsolate* isolate) {
     if (HasDictionaryProperties()) {
+      // The property dict must not have been reallocated, which would
+      // remove reserved entries.
+      DCHECK_EQ(*properties_dictionary_template_,
+                *original_properties_dictionary_template_);
       DCHECK_EQ(current_computed_index_, computed_properties_->length());
       if (!V8_DICT_MODE_PROTOTYPES_BOOL) {
         properties_dictionary_template()->set_next_enumeration_index(
@@ -537,6 +634,12 @@ class ObjectDescriptor {
 
   Handle<DescriptorArray> descriptor_array_template_;
 
+#ifdef DEBUG
+  // Used to check that properties_dictionary_template_ is not
+  // reallocated.
+  Handle<HeapObject> original_properties_dictionary_template_;
+#endif
+
   // Is either a NameDictionary or OrderedNameDictionary.
   Handle<HeapObject> properties_dictionary_template_;
 
@@ -548,28 +651,34 @@ class ObjectDescriptor {
 
 template <typename LocalIsolate, typename PropertyDict>
 void ClassBoilerplate::AddToPropertiesTemplate(
-    LocalIsolate* isolate, Handle<PropertyDict> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Smi value) {
-  AddToDictionaryTemplate(isolate, dictionary, name, key_index, value_kind,
-                          value);
+    LocalIsolate* isolate, Handle<PropertyDict> dictionary,
+    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    ClassBoilerplate::ValueKind value_kind, Smi value) {
+  DCHECK_EQ((std::is_same<PropertyDict, OrderedNameDictionary>::value),
+            reserved_dict_entry.is_found());
+
+  AddToDictionaryTemplate(isolate, dictionary, reserved_dict_entry, name,
+                          key_index, value_kind, value);
 }
 template void ClassBoilerplate::AddToPropertiesTemplate(
-    Isolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
+    Isolate* isolate, Handle<NameDictionary> dictionary,
+    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
-    LocalIsolate* isolate, Handle<NameDictionary> dictionary, Handle<Name> name,
-    int key_index, ClassBoilerplate::ValueKind value_kind, Smi value);
+    LocalIsolate* isolate, Handle<NameDictionary> dictionary,
+    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    ClassBoilerplate::ValueKind value_kind, Smi value);
 template void ClassBoilerplate::AddToPropertiesTemplate(
     Isolate* isolate, Handle<OrderedNameDictionary> dictionary,
-    Handle<Name> name, int key_index, ClassBoilerplate::ValueKind value_kind,
-    Smi value);
+    InternalIndex reserved_dict_entry, Handle<Name> name, int key_index,
+    ClassBoilerplate::ValueKind value_kind, Smi value);
 
 template <typename LocalIsolate>
 void ClassBoilerplate::AddToElementsTemplate(
     LocalIsolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
     int key_index, ClassBoilerplate::ValueKind value_kind, Smi value) {
-  AddToDictionaryTemplate(isolate, dictionary, key, key_index, value_kind,
-                          value);
+  AddToDictionaryTemplate(isolate, dictionary, InternalIndex::NotFound(), key,
+                          key_index, value_kind, value);
 }
 template void ClassBoilerplate::AddToElementsTemplate(
     Isolate* isolate, Handle<NumberDictionary> dictionary, uint32_t key,
@@ -683,7 +792,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
     if (property->is_computed_name()) {
       int computed_name_index = dynamic_argument_index;
       dynamic_argument_index += 2;  // Computed name and value indices.
-      desc.AddComputed(value_kind, computed_name_index);
+      desc.AddComputed(isolate, value_kind, computed_name_index);
       continue;
     }
     int value_index = dynamic_argument_index++;
