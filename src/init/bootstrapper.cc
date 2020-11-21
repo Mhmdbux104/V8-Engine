@@ -1828,6 +1828,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                               Builtins::kArrayPrototypeToString, 0, false);
 
     Handle<JSObject> unscopables = factory->NewJSObjectWithNullProto();
+    native_context()->set_array_unscopables(*unscopables);
     InstallTrueValuedProperty(isolate_, unscopables, "copyWithin");
     InstallTrueValuedProperty(isolate_, unscopables, "entries");
     InstallTrueValuedProperty(isolate_, unscopables, "fill");
@@ -4402,6 +4403,10 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
 
     SimpleInstallFunction(isolate(), array_prototype, "at",
                           Builtins::kArrayPrototypeAt, 1, true);
+
+    Handle<JSObject> unscopables(native_context()->array_unscopables(),
+                                 isolate());
+    InstallTrueValuedProperty(isolate(), unscopables, "at");
   }
 
   {
