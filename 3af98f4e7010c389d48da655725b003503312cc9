@@ -296,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fc3b8e7_4ff0a343",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-22T23:47:01Z",
+      "side": 1,
+      "message": "I think the best solution is to set the type in Typer. Currently Typer was always setting Type::Any() for JSWasmCall nodes, but I think the type should match the return type of the Wasm function:\n\nType Typer::Visitor::TypeJSWasmCall(Node* node) {\n  const JSWasmCallParameters\u0026 op_params \u003d JSWasmCallParametersOf(node-\u003eop());\n  const wasm::FunctionSig* wasm_signature \u003d op_params.signature();\n  if (wasm_signature-\u003ereturn_count() \u003e 0) {\n    return JSWasmCallNode::TypeForWasmType(wasm_signature-\u003eGetReturn());\n  }\n  return Type::Any();\n}\n\nWith this change (and other small fixes) all tests pass with FLAG_experimental_inline_js_wasm_calls set to \u0027true\u0027 by default.\n\nI have currently problems uploading new CLs; I seem to have lost permission, git cl upload says:\nremote: PERMISSION_DENIED: The caller does not have permission\nI hope to solve this soon.",
+      "parentUuid": "7ee9d254_13632d3f",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1912,
+        "endChar": 76
+      },
+      "revId": "3af98f4e7010c389d48da655725b003503312cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b924690e_3f994920",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 24
