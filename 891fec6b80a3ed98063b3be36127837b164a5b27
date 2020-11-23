@@ -16,6 +16,23 @@
       "message": "+Jakob for simulator OWNERS, ptal, thanks!",
       "revId": "891fec6b80a3ed98063b3be36127837b164a5b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b389100_45992af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-23T12:00:03Z",
+      "side": 1,
+      "message": "Simulator LGTM.",
+      "revId": "891fec6b80a3ed98063b3be36127837b164a5b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
