@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7dbd13_6aa173a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-23T17:19:42Z",
+      "side": 1,
+      "message": "Addressing some comments out of the way. The main problem still persists. Working on it.",
+      "revId": "c9953b03f000b1f818335f4ed79c074c6993a208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
