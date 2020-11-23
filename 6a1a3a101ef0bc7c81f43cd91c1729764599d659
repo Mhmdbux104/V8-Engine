@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b525d12_eb93f074",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 3828,
+      "author": {
+        "id": 1173914
+      },
+      "writtenOn": "2020-11-23T14:24:05Z",
+      "side": 1,
+      "message": "Should this define be exported as a public_config or all_dependents_config?\n\nWe\u0027re seeing some error messages [1] on the linux-perfetto-rel CI bot [2], which builds chromium with use_perfetto_client_library \u003d true, which in turn defines V8_USE_PERFETTO -- and that changes what is available in TracingController and src/tracing/trace-event.h.\n\nNow the errors we see seem to indicate that src/heap/cppgc/trace-event.h redefines the macros within the chromium build, instead of relying on src/tracing/trace-event.h. I\u0027m hoping that\u0027s not intentional... 😊\n\n[1] https://ci.chromium.org/p/chromium/builders/ci/linux-perfetto-rel/13630\n[2] https://ci.chromium.org/p/chromium/builders/ci/linux-perfetto-rel",
+      "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92eaead5_8da6981d",
         "filename": "include/cppgc/platform.h",
         "patchSetId": 9
