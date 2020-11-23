@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8382ab8c_57d8d910",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-23T18:05:39Z",
+      "side": 1,
+      "message": "One of the solutions was to use a pointer so I thought about using unique_ptr. Are unique_ptr considered POD? If so, would the patchset diff 4..6 be okay?",
+      "parentUuid": "b2287165_7d868b46",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffa1990_2850c69d",
         "filename": "src/base/platform/mutex.cc",
         "patchSetId": 3
