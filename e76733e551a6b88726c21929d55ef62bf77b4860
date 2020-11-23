@@ -50,6 +50,24 @@
       "message": "Looks like Etienne is OOO. Let\u0027s try to get this in before the 8.8 branch.",
       "revId": "e76733e551a6b88726c21929d55ef62bf77b4860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d96baf_ac094258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-23T16:36:44Z",
+      "side": 1,
+      "message": "Sorry I was OOO. I was hoping to land it before leaving but https://bugs.chromium.org/p/v8/issues/detail?id\u003d11089 showed up. The fix for that issue doesn\u0027t play well with this change, which I think is why this got reverted. I\u0027ll see how we can put this together.",
+      "parentUuid": "c85ceff6_ea6047a0",
+      "revId": "e76733e551a6b88726c21929d55ef62bf77b4860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
