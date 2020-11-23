@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abeacbcb_0af3fdad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:51:45Z",
+      "side": 1,
+      "message": "+1 to ishell@\u0027s comments, otherwise LGTM",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93161017_38353fe2",
@@ -140,6 +157,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "909f2f3f_6d5059db",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:51:45Z",
+      "side": 1,
+      "message": "Would it make sense to add DisallowHeapAllocation? (Or is there one already in this monster function, can\u0027t tell...)",
+      "range": {
+        "startLine": 417,
+        "startChar": 57,
+        "endLine": 418,
+        "endChar": 47
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40178d82_37b1be9c",
         "filename": "src/objects/literal-objects.h",
         "patchSetId": 6
@@ -219,6 +259,29 @@
         "startChar": 17,
         "endLine": 505,
         "endChar": 38
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c9af67_39fdcd06",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:51:45Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but why two DisallowHeapAllocations here? :)",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 31
       },
       "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
