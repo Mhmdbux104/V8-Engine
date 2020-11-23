@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d04a1d_8c8d1306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:57:16Z",
+      "side": 1,
+      "message": "lgtm pls wait for ishell@",
+      "revId": "19d0c62f97dda38af40fb92280802f1e14c331cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3726d6_75524ac4",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:57:16Z",
+      "side": 1,
+      "message": "Would it make sense to add DisallowHeapAllocation?",
+      "range": {
+        "startLine": 193,
+        "startChar": 11,
+        "endLine": 193,
+        "endChar": 52
+      },
+      "revId": "19d0c62f97dda38af40fb92280802f1e14c331cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94d3a5f_aa57d22e",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-23T09:57:16Z",
+      "side": 1,
+      "message": "The code is carefully constructed so that if we made it here, new_overwrites_existing will be set (every branch either sets it or returns). But this is a bit fragile... For extra fun, some platforms initialize booleans to false and on some platforms you get whatever value was there in memory.\n\nI wonder if there\u0027s a way to make this condition obvious. But no concrete ideas here. (Except ugly ones like using something which has an \"uninitialized\" value in addition to true and false.)",
+      "range": {
+        "startLine": 349,
+        "startChar": 5,
+        "endLine": 349,
+        "endChar": 23
+      },
+      "revId": "19d0c62f97dda38af40fb92280802f1e14c331cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
