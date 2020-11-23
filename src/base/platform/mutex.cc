@@ -6,8 +6,42 @@
 
 #include <errno.h>
 
+#if DEBUG
+#include <unordered_set>
+#endif  // DEBUG
+
 namespace v8 {
 namespace base {
+
+namespace {
+#if DEBUG
+// Used for asserts to guarantee we are not re-locking a mutex on the same
+// thread.
+using TSet = std::unordered_set<base::SharedMutex*>;
+thread_local std::unique_ptr<TSet> held_shared_mutexes =
+    std::make_unique<TSet>();
+
+// Returns true iff {shared_mutex} is not present in {held_shared_mutexes}, or
+// if it hasn't been created.
+bool SharedMutexNotHeld(SharedMutex* shared_mutex) {
+  return held_shared_mutexes->find(shared_mutex) == held_shared_mutexes->end();
+}
+
+// Tries to insert {shared_mutex} into {held_shared_mutexes}. Returns true iff
+// it is wasn't present in the set.
+// If it hasn't been created yet, it creates it.
+bool TryInsertSharedMutex(SharedMutex* shared_mutex) {
+  return held_shared_mutexes->insert(shared_mutex).second;
+}
+
+// Tries to erase {shared_mutex} from {held_shared_mutexes}. Returns true iff it
+// was present in the set.
+// If it erases the last element, then deletes the set as well.
+bool TryEraseSharedMutex(SharedMutex* shared_mutex) {
+  return held_shared_mutexes->erase(shared_mutex) != 0;
+}
+#endif  // DEBUG
+}  // namespace
 
 #if V8_OS_POSIX
 
@@ -164,18 +198,21 @@ SharedMutex::~SharedMutex() {
 }
 
 void SharedMutex::LockShared() {
+  DCHECK(TryInsertSharedMutex(this));
   int result = pthread_rwlock_rdlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::LockExclusive() {
+  DCHECK(TryInsertSharedMutex(this));
   int result = pthread_rwlock_wrlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::UnlockShared() {
+  DCHECK(TryEraseSharedMutex(this));
   int result = pthread_rwlock_unlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
@@ -187,11 +224,17 @@ void SharedMutex::UnlockExclusive() {
 }
 
 bool SharedMutex::TryLockShared() {
-  return pthread_rwlock_tryrdlock(&native_handle_) == 0;
+  DCHECK(SharedMutexNotHeld(this));
+  bool result = pthread_rwlock_tryrdlock(&native_handle_) == 0;
+  if (result) DCHECK(TryInsertSharedMutex(this));
+  return result;
 }
 
 bool SharedMutex::TryLockExclusive() {
-  return pthread_rwlock_trywrlock(&native_handle_) == 0;
+  DCHECK(SharedMutexNotHeld(this));
+  bool result = pthread_rwlock_trywrlock(&native_handle_) == 0;
+  if (result) DCHECK(TryInsertSharedMutex(this));
+  return result;
 }
 
 #elif V8_OS_WIN
@@ -276,22 +319,38 @@ SharedMutex::SharedMutex() : native_handle_(SRWLOCK_INIT) {}
 
 SharedMutex::~SharedMutex() {}
 
-void SharedMutex::LockShared() { AcquireSRWLockShared(&native_handle_); }
+void SharedMutex::LockShared() {
+  DCHECK(TryInsertSharedMutex(this));
+  AcquireSRWLockShared(&native_handle_);
+}
 
-void SharedMutex::LockExclusive() { AcquireSRWLockExclusive(&native_handle_); }
+void SharedMutex::LockExclusive() {
+  DCHECK(TryInsertSharedMutex(this));
+  AcquireSRWLockExclusive(&native_handle_);
+}
 
-void SharedMutex::UnlockShared() { ReleaseSRWLockShared(&native_handle_); }
+void SharedMutex::UnlockShared() {
+  DCHECK(TryEraseSharedMutex(this));
+  ReleaseSRWLockShared(&native_handle_);
+}
 
 void SharedMutex::UnlockExclusive() {
+  DCHECK(TryEraseSharedMutex(this));
   ReleaseSRWLockExclusive(&native_handle_);
 }
 
 bool SharedMutex::TryLockShared() {
-  return TryAcquireSRWLockShared(&native_handle_);
+  DCHECK(SharedMutexNotHeld(this));
+  bool result = TryAcquireSRWLockShared(&native_handle_);
+  if (result) DCHECK(TryInsertSharedMutex(this));
+  return result;
 }
 
 bool SharedMutex::TryLockExclusive() {
-  return TryAcquireSRWLockExclusive(&native_handle_);
+  DCHECK(SharedMutexNotHeld(this));
+  bool result = TryAcquireSRWLockExclusive(&native_handle_);
+  if (result) DCHECK(TryInsertSharedMutex(this));
+  return result;
 }
 
 #elif V8_OS_STARBOARD
@@ -318,17 +377,35 @@ SharedMutex::SharedMutex() = default;
 
 SharedMutex::~SharedMutex() = default;
 
-void SharedMutex::LockShared() { native_handle_.AcquireReadLock(); }
+void SharedMutex::LockShared() {
+  DCHECK(TryInsertSharedMutex(this));
+  native_handle_.AcquireReadLock();
+}
 
-void SharedMutex::LockExclusive() { native_handle_.AcquireWriteLock(); }
+void SharedMutex::LockExclusive() {
+  DCHECK(TryInsertSharedMutex(this));
+  native_handle_.AcquireWriteLock();
+}
 
-void SharedMutex::UnlockShared() { native_handle_.ReleaseReadLock(); }
+void SharedMutex::UnlockShared() {
+  DCHECK(TryEraseSharedMutex(this));
+  native_handle_.ReleaseReadLock();
+}
 
-void SharedMutex::UnlockExclusive() { native_handle_.ReleaseWriteLock(); }
+void SharedMutex::UnlockExclusive() {
+  DCHECK(TryEraseSharedMutex(this));
+  native_handle_.ReleaseWriteLock();
+}
 
-bool SharedMutex::TryLockShared() { return false; }
+bool SharedMutex::TryLockShared() {
+  DCHECK(SharedMutexNotHeld(this));
+  return false;
+}
 
-bool SharedMutex::TryLockExclusive() { return false; }
+bool SharedMutex::TryLockExclusive() {
+  DCHECK(SharedMutexNotHeld(this));
+  return false;
+}
 #endif  // V8_OS_STARBOARD
 
 }  // namespace base
