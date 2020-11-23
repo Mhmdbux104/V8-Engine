@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93161017_38353fe2",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "It seems we don\u0027t have to re-read the name, it\u0027s still in the |key| argument.\nI think it\u0027ll make things simpler if you put this whole block to a template function\n  DictionaryDeleteAndAddAtReserved(entry, reserved_entry, Handle\u003cName\u003e key, Object existing_value, details);\n\nor DictionaryMoveEntryToReserved or something like that.\nThe idea is similar to the one behind existence of DictionaryAddNoUpdateNextEnumerationIndex helper.\n\nThus you\u0027ll not have to do casts and reload name just to handle different Key types and you\u0027ll have a reusable function.\n\nIf you manage to find a suitable name for then you can even extract the whole if (!is_elements_dictionary) block to the helper function.",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae327a5_e303790e",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "Please introduce a non-shrinking OrderedNameDictionary::DeleteEntryNoShrink().\n\nOtherwize GCmole might complain that we are using raw (non-handlified) values across the calls that might allocate.",
+      "range": {
+        "startLine": 290,
+        "startChar": 14,
+        "endLine": 290,
+        "endChar": 48
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ab75c8_7a8ed682",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "Extra space in the comment!",
+      "range": {
+        "startLine": 308,
+        "startChar": 46,
+        "endLine": 308,
+        "endChar": 47
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c9b3c3_7cbaf9da",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "data property",
+      "range": {
+        "startLine": 316,
+        "startChar": 26,
+        "endLine": 316,
+        "endChar": 32
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab9f065_d9baae87",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "DictionaryDeleteAndAddAtReserved(...);",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d86d4e_79f32061",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "DictionaryDeleteAndAddAtReserved(...)",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab33b5ea_77dee082",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "DictionaryDeleteAndAddAtReserved(...)",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40178d82_37b1be9c",
+        "filename": "src/objects/literal-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "I saw you are renaming them in the follow-up CL, but please rename them all in this CL to be uniform.\n\nYou might want to consider making this argument last one and defaulted to NotFound, it might make the code nicer.",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 116,
+        "endChar": 71
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd787a00_5d725d02",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "The isolate doesn\u0027t seem to be necessary here.",
+      "range": {
+        "startLine": 475,
+        "startChar": 34,
+        "endLine": 475,
+        "endChar": 55
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64859a31_d0445ae0",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8898dc_89e1065b",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "This could be just a GetReadOnlyRoots() call.",
+      "range": {
+        "startLine": 505,
+        "startChar": 17,
+        "endLine": 505,
+        "endChar": 38
+      },
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0cf985_6898704d",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-23T09:30:40Z",
+      "side": 1,
+      "message": "Please add an empty line between functions.",
+      "revId": "6447dffcea3b8e58a7b9b6bab0742cc1bd2e566a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
