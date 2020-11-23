@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "4297ead1f6e0ce700ced9b2e840483fdd1cf4f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7a80de_347898c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-23T18:37:35Z",
+      "side": 1,
+      "message": "Thanks for the quick fix, LGTM (with a minor nit).",
+      "revId": "4297ead1f6e0ce700ced9b2e840483fdd1cf4f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e37782_7915eb36",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-23T18:37:35Z",
+      "side": 1,
+      "message": "nit: Now that this is not the real queue any more, this could be simplified to:\nfor (auto\u0026 task : tasks) {\n  task-\u003eRun();\n  task.reset();\n}",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "4297ead1f6e0ce700ced9b2e840483fdd1cf4f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
