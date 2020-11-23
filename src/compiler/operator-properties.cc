@@ -16,7 +16,7 @@ namespace compiler {
 // static
 bool OperatorProperties::HasContextInput(const Operator* op) {
   IrOpcode::Value opcode = static_cast<IrOpcode::Value>(op->opcode());
-  return IrOpcode::IsJsOpcode(opcode);
+  return IrOpcode::IsJsOpcode(opcode) || opcode == IrOpcode::kJSWasmCall;
 }
 
 // static
@@ -244,6 +244,7 @@ bool OperatorProperties::HasFrameStateInput(const Operator* op) {
     case IrOpcode::kJSObjectIsArray:
     case IrOpcode::kJSRegExpTest:
     case IrOpcode::kJSGetImportMeta:
+    case IrOpcode::kJSWasmCall:
 
     // Iterator protocol operations
     case IrOpcode::kJSGetIterator:
