@@ -33,6 +33,24 @@
       "message": "Could you get this off Array.prototype without putting it in the NativeContext? It\u0027d be easy to forget that the slot is unneeded except for initialization for the harmony flag when we remove the flag down the road.",
       "revId": "6344f1ca0e115b4dc77e4018b2f80c39ed5ff0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad8acc7_ce7e9772",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-11-23T17:53:31Z",
+      "side": 1,
+      "message": "Using js GetProperty or is there some internal way to get the property?",
+      "parentUuid": "b5093db3_269636b5",
+      "revId": "6344f1ca0e115b4dc77e4018b2f80c39ed5ff0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
