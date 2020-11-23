@@ -33,6 +33,23 @@
       "message": "I verified that you indeed contributed a lot to MIPS platform support. I\u0027d like to let Hannes have the last say in this though.",
       "revId": "de836608aa548f5f1cfee70fbe8f45a2ba7cddae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31624d87_13cc4e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-11-23T09:40:38Z",
+      "side": 1,
+      "message": "Thanks Zhao, I am happy to make you MIPS owner \\o/",
+      "revId": "de836608aa548f5f1cfee70fbe8f45a2ba7cddae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
