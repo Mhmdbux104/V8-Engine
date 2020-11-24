@@ -124,7 +124,6 @@ v8_source_set("cppgc_unittests_sources") {
   configs = [
     "../..:external_config",
     "../..:internal_config_base",
-    "../..:cppgc_base_config",
   ]
 
   deps = [
@@ -440,7 +439,6 @@ v8_source_set("unittests_sources") {
   }
 
   configs = [
-    "../..:cppgc_base_config",
     "../..:external_config",
     "../..:internal_config_base",
   ]

@@ -423,6 +423,7 @@ config("internal_config") {
     "//build/config/compiler:wexit_time_destructors",
     ":internal_config_base",
     ":v8_header_features",
+    ":cppgc_header_features",
   ]
 
   if (is_component_build) {
@@ -460,20 +461,6 @@ config("libbase_config") {
   }
 }
 
-# This config should be applied to code using the cppgc_base.
-config("cppgc_base_config") {
-  defines = []
-  if (cppgc_enable_object_names) {
-    defines += [ "CPPGC_SUPPORTS_OBJECT_NAMES" ]
-  }
-  if (cppgc_enable_caged_heap) {
-    defines += [ "CPPGC_CAGED_HEAP" ]
-  }
-  if (cppgc_enable_young_generation) {
-    defines += [ "CPPGC_YOUNG_GENERATION" ]
-  }
-}
-
 # This config should be applied to code using the libsampler.
 config("libsampler_config") {
   include_dirs = [ "include" ]
@@ -483,7 +470,10 @@ config("libsampler_config") {
 # itself.
 config("external_config") {
   defines = []
-  configs = [ ":v8_header_features" ]
+  configs = [
+    ":v8_header_features",
+    ":cppgc_header_features",
+  ]
   if (is_component_build) {
     defines += [ "USING_V8_SHARED" ]
   }
@@ -534,6 +524,22 @@ config("v8_header_features") {
   }
 }
 
+config("cppgc_header_features") {
+  visibility = [ ":*" ]
+
+  defines = []
+
+  if (cppgc_enable_object_names) {
+    defines += [ "CPPGC_SUPPORTS_OBJECT_NAMES" ]
+  }
+  if (cppgc_enable_caged_heap) {
+    defines += [ "CPPGC_CAGED_HEAP" ]
+  }
+  if (cppgc_enable_young_generation) {
+    defines += [ "CPPGC_YOUNG_GENERATION" ]
+  }
+}
+
 # Put defines here that are only used in our internal files and NEVER in
 # external headers that embedders (such as chromium and node) might include.
 config("features") {
@@ -542,7 +548,10 @@ config("features") {
 
   defines = []
 
-  configs = [ ":v8_header_features" ]
+  configs = [
+    ":v8_header_features",
+    ":cppgc_header_features",
+  ]
 
   if (v8_embedder_string != "") {
     defines += [ "V8_EMBEDDER_STRING=\"$v8_embedder_string\"" ]
@@ -1966,7 +1975,10 @@ v8_header_set("v8_version") {
 # can depend upon to get basic v8 types.
 v8_header_set("v8_headers") {
   configs = [ ":internal_config" ]
-  public_configs = [ ":v8_header_features" ]
+  public_configs = [
+    ":v8_header_features",
+    ":cppgc_header_features",
+  ]
 
   sources = [
     "include/v8-cppgc.h",
@@ -3820,10 +3832,7 @@ v8_source_set("v8_base_without_compiler") {
     ]
   }
 
-  configs = [
-    ":internal_config",
-    ":cppgc_base_config",
-  ]
+  configs = [ ":internal_config" ]
 
   defines = [ "CPPGC_BUILD_IN_V8" ]
 
@@ -4410,7 +4419,10 @@ v8_source_set("v8_cppgc_shared") {
 # can depend upon to get basic cppgc types.
 v8_header_set("cppgc_headers") {
   configs = [ ":internal_config" ]
-  public_configs = [ ":v8_header_features" ]
+  public_configs = [
+    ":v8_header_features",
+    ":cppgc_header_features",
+  ]
 
   sources = [
     "include/cppgc/garbage-collected.h",
@@ -4540,10 +4552,7 @@ v8_source_set("cppgc_base") {
     ]
   }
 
-  configs = [
-    ":internal_config",
-    ":cppgc_base_config",
-  ]
+  configs = [ ":internal_config" ]
 
   public_deps = [
     ":v8_cppgc_shared",
