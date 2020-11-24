@@ -1103,6 +1103,14 @@ int DisassemblerIA32::AVXInstruction(byte* data) {
         current += PrintRightXMMOperand(current);
         AppendToBuffer(",%s", NameOfXMMRegister(regop));
         break;
+      case 0x12:
+        AppendToBuffer("vmovlps %s,", NameOfXMMRegister(regop));
+        current += PrintRightXMMOperand(current);
+        break;
+      case 0x16:
+        AppendToBuffer("vmovhps %s,", NameOfXMMRegister(regop));
+        current += PrintRightXMMOperand(current);
+        break;
       case 0x28:
         AppendToBuffer("vmovaps %s,", NameOfXMMRegister(regop));
         current += PrintRightXMMOperand(current);
@@ -1816,7 +1824,19 @@ int DisassemblerIA32::InstructionDecode(v8::internal::Vector<char> out_buffer,
       case 0x0F: {
         byte f0byte = data[1];
         const char* f0mnem = F0Mnem(f0byte);
-        if (f0byte == 0x18) {
+        if (f0byte == 0x12) {
+          data += 2;
+          int mod, regop, rm;
+          get_modrm(*data, &mod, &regop, &rm);
+          AppendToBuffer("movlps %s,%s", NameOfXMMRegister(regop),
+                         NameOfXMMRegister(rm));
+        } else if (f0byte == 0x16) {
+          data += 2;
+          int mod, regop, rm;
+          get_modrm(*data, &mod, &regop, &rm);
+          AppendToBuffer("movhps %s,%s", NameOfXMMRegister(regop),
+                         NameOfXMMRegister(rm));
+        } else if (f0byte == 0x18) {
           data += 2;
           int mod, regop, rm;
           get_modrm(*data, &mod, &regop, &rm);
