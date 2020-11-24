@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384ee12a_a1e2788e",
+        "filename": "src/diagnostics/ia32/disasm-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-11-24T18:34:41Z",
+      "side": 1,
+      "message": "nit: s/use/uses also s/and/but",
+      "range": {
+        "startLine": 1820,
+        "startChar": 33,
+        "endLine": 1820,
+        "endChar": 36
+      },
+      "revId": "34925b4c93fd11ebcfc969755b795b7e1198b56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
