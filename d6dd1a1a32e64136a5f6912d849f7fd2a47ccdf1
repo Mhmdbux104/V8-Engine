@@ -16,6 +16,40 @@
       "message": "Igor, Jakob, PTAL",
       "revId": "d6dd1a1a32e64136a5f6912d849f7fd2a47ccdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d2d9d5_87bb6a9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-24T14:36:06Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "d6dd1a1a32e64136a5f6912d849f7fd2a47ccdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1177ab3c_8d3fa158",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-24T14:36:06Z",
+      "side": 1,
+      "message": "Drive-by comment: I wonder, what\u0027s the point of having CompareChars and CompareCharsUnsigned if they do the same thing.",
+      "revId": "d6dd1a1a32e64136a5f6912d849f7fd2a47ccdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
