@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e736f6b0_c19b34fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T13:17:42Z",
+      "side": 1,
+      "message": "Preliminary CL for https://crbug.com/1152412 - will still work on also adding differential fuzzing and finish design doc.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fee080b_88daafee",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T13:17:42Z",
+      "side": 1,
+      "message": "Any idea why this is detected in ASAN release, but not in ASAN debug?",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 23
+      },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
