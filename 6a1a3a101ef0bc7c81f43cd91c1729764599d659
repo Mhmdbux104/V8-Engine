@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbddee9_4790a89b",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 3828,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-24T19:45:19Z",
+      "side": 1,
+      "message": "\u003e Thanks! I\u0027ll keep an eye on a v8 roll \u0026 the effect on the CI :)\n\u003e \n\u003e As a FYI, longer term our plan is to remove v8::TracingController and rely entirely on the perfetto SDK in v8. (This requires node \u0026 chrome, and any other v8 embedders to switch to perfetto as well, so is probably still a little while out.) At that point, we\u0027ll probably want to switch to the perfetto SDK in cppgc, too.\n\nI think that would be amazing. I realize this will take some time, but can you provide some estimate when this may happen?",
+      "parentUuid": "dc1a84e7_a59f1ffb",
+      "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92eaead5_8da6981d",
