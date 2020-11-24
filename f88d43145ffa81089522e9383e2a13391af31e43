@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbadbf69_09df0aad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "This needs a \"chromium:\" prefix.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e736f6b0_c19b34fe",
@@ -14,6 +31,74 @@
       "writtenOn": "2020-11-24T13:17:42Z",
       "side": 1,
       "message": "Preliminary CL for https://crbug.com/1152412 - will still work on also adding differential fuzzing and finish design doc.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68545210_cd9ada13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "Curious to see where this is going :) \n\nGenerally LGTM, left some comments.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50e3052_1ce260b1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "Since this option is always available (and false by default) I am not sure if all the \"#ifdef V8_ENABLE_ERROR_SIMULATION\" are worth it. Is there any technical reason for having them? Or could we just always include that code?",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab30d609_c043e2a6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "Nit: new code should use std::unique_ptr to avoid the need to manually delete at every exit of this function.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d021b0_9bfe416d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "This could be a single statement using unique_ptr:\nauto* storage \u003d std::make_unique\u003cstd::vector\u003cbool\u003e\u003e().get();\n\nThis will allocate the memory, get the pointer for the result of the expression, then invoke the destructor.",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +122,47 @@
         "endLine": 2636,
         "endChar": 23
       },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3e4673_d5a5f96b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "No, that\u0027s surprising. I would have expected any ASan configuration to catch this.",
+      "parentUuid": "8fee080b_88daafee",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 23
+      },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0f8aed_45acfdc7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T15:05:05Z",
+      "side": 1,
+      "message": "Isn\u0027t this just calling an uninitialized pointer? For a CFI violation, you could initialize it by a pointer to a function of different type.",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
