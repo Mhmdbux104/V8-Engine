@@ -277,6 +277,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kIA32I8x16ExtractLaneS:
     case kSSEI8x16ReplaceLane:
     case kAVXI8x16ReplaceLane:
+    case kIA32Pinsrb:
+    case kIA32Pinsrw:
+    case kIA32Pinsrd:
+    case kIA32S128Load64Lane:
     case kSSEI8x16SConvertI16x8:
     case kAVXI8x16SConvertI16x8:
     case kIA32I8x16Neg:
