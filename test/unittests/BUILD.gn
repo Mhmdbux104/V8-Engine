@@ -445,7 +445,6 @@ v8_source_set("unittests_sources") {
   }
 
   configs = [
-    "../..:cppgc_base_config",
     "../..:external_config",
     "../..:internal_config_base",
   ]
