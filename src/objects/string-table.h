@@ -26,12 +26,16 @@ class StringTableKey {
   // base version.
   Handle<String> AsHandle(Isolate* isolate) = delete;
 
+  // The individual keys will have their own IsMatch, we shouldn't call the
+  // base version.
+  bool IsMatch(Isolate* isolate, String string) = delete;
+  bool IsMatch(LocalIsolate* isolate, String string) = delete;
+
   uint32_t raw_hash_field() const {
     DCHECK_NE(0, raw_hash_field_);
     return raw_hash_field_;
   }
 
-  virtual bool IsMatch(String string) = 0;
   inline uint32_t hash() const;
   int length() const { return length_; }
 

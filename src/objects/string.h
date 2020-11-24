@@ -322,6 +322,16 @@ class String : public TorqueGeneratedString<String, Name> {
   inline bool IsEqualTo(
       Vector<const Char> str,
       EqualityType eq_type = EqualityType::kWholeString) const;
+  template <typename Char>
+  inline bool IsEqualTo(
+      Isolate* isolate, Vector<const Char> str,
+      EqualityType eq_type = EqualityType::kWholeString) const {
+    return IsEqualTo(str, eq_type);
+  }
+  template <typename Char>
+  inline bool IsEqualTo(
+      LocalIsolate* isolate, Vector<const Char> str,
+      EqualityType eq_type = EqualityType::kWholeString) const;
 
   V8_EXPORT_PRIVATE bool HasOneBytePrefix(Vector<const char> str);
   V8_EXPORT_PRIVATE inline bool IsOneByteEqualTo(Vector<const char> str);
@@ -444,6 +454,9 @@ class String : public TorqueGeneratedString<String, Name> {
   template <typename sinkchar>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   static void WriteToFlat(String source, sinkchar* sink, int from, int to);
+  template <typename sinkchar>
+  static void WriteToFlat(String source, sinkchar* sink, int from, int to,
+                          const SharedStringAccessGuardIfNeeded&);
 
   static inline bool IsAscii(const char* chars, int length) {
     return IsAscii(reinterpret_cast<const uint8_t*>(chars), length);
@@ -513,6 +526,12 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Implementation of the Get() public methods. Do not use directly.
   V8_INLINE uint16_t GetImpl(int index);
+
+  // Implementation of the IsEqualTo() public methods. Do not use directly.
+  template <typename Char>
+  V8_INLINE bool IsEqualToImpl(
+      Vector<const Char> str, EqualityType eq_type,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
       Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
