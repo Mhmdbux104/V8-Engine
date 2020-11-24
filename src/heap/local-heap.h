@@ -157,6 +157,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void EnsurePersistentHandles();
 
+  void SwitchIntoRunningState() { state_ = ThreadState::Running; }
+
   V8_INLINE bool IsSafepointRequested() {
     return safepoint_requested_.load(std::memory_order_relaxed);
   }
