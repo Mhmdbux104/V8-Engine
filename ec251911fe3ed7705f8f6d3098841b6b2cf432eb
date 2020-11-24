@@ -33,6 +33,24 @@
       "message": "Unrelated to this CL, but related to this function:\n\nI\u0027m still curious whether the modifications made in this function break the Array/TypedArray fast paths.\n\nAfter the InitializeExperimentalGlobal call, we reinitialize the String prototype, but not Array/TypedArray afaict. Could you please double-check?\n\nSee set_initial_array_prototype, set_typed_array_prototype.",
       "revId": "ec251911fe3ed7705f8f6d3098841b6b2cf432eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67db7def_27743801",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-11-24T15:20:24Z",
+      "side": 1,
+      "message": "Maybe I\u0027m misunderstanding, but it looks like that string code is updating a reference to the map, not the prototype. AFAICT there is no equiv to `string_function_prototype_map` on NativeContext.",
+      "parentUuid": "c002b6de_94e668cc",
+      "revId": "ec251911fe3ed7705f8f6d3098841b6b2cf432eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
