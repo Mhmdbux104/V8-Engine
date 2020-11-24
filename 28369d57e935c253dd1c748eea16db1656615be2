@@ -16,6 +16,41 @@
       "message": "PTAL. Now I added also the correctness-fuzzing parts. I tested all error types with different build types locally (i.e. with the same gn args as our different clusterfuzz builders).\n\nWasn\u0027t able to create a detectable msan error yet...\n\nBefore landing the CL, I\u0027ll polish the small doc first and send it around.",
       "revId": "28369d57e935c253dd1c748eea16db1656615be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466a78eb_d3677b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t MSan detect uses of uninitialized memory, and asan doesn\u0027t?\nThen something like this should work:\n\nint uninitialized[1];\nif (uninitialized[0]) fflush(stdout);  // Or any other code in the if.",
+      "parentUuid": "3bfad8b9_42b5d22f",
+      "revId": "28369d57e935c253dd1c748eea16db1656615be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef51b14_1824296e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "C-style casts are forbidden in the style guide (and it seems to confuse clang-format). Does a reinterpret_cast work? Otherwise we would have to fall back to a bit_cast (from src/base/macros.h).",
+      "revId": "28369d57e935c253dd1c748eea16db1656615be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

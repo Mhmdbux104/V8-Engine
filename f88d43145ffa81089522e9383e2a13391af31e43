@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2c522bc_835c390a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "Ack, d8 code should not end up in any embedder.",
+      "parentUuid": "b43d52fc_3b8331e3",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab30d609_c043e2a6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -142,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7f4a81a_9497ea4e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "Sorry, I should have been more precise. There are two direct ways to initialize the unique_ptr:\n\n    rng.reset(new base::RandomNumberGenerator(seed));\n\nor\n\n    rng \u003d std::make_unique\u003cbase::RandomNumberGenerator\u003e(seed);\n\nThe latter is a tad nicer IMO, since it avoids the explicit \"new\" expression.",
+      "parentUuid": "479f6715_05b804f9",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20d021b0_9bfe416d",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "Compiler is too smart. Can the warning line be suppressed? I inlined the old code to make this simpler.\n\n../../src/d8/d8.cc:2632:19: error: object backing the pointer will be destroyed at the end of the full-expression [-Werror,-Wdangling-gsl]\n  auto* storage \u003d std::make_unique\u003cstd::vector\u003cbool\u003e\u003e().get();",
       "parentUuid": "20d021b0_9bfe416d",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76ea177_82fb09ad",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "Aha, damn smart compilers.\nCurrent code is also fine then.",
+      "parentUuid": "07cfbd76_30ec94fa",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +290,30 @@
       "side": 1,
       "message": "Accessing with at() seems to be caught in release and debug. Will go with that.",
       "parentUuid": "6d3e4673_d5a5f96b",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 23
+      },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f953f3_37aa81ab",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:58:54Z",
+      "side": 1,
+      "message": "This is now two errors in one:\n1) Use after free.\n2) Accessing out of bounds.\n\nI would suggest removing the latter by initializing the vector with a few elements (\"new std::vector\u003cbool\u003e(3)\").",
+      "parentUuid": "75445c8b_588d3b99",
       "range": {
         "startLine": 2635,
         "startChar": 2,
