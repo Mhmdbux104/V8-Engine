@@ -33,6 +33,24 @@
       "message": "lgtm\n\nPlease verify that pdfium and perfetto still build correctly (actually checking perfetto should suffice). I believe they will but just to be sure.",
       "revId": "8f283e12d3af66bc39b5f5a16ce41c2a36b09f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fb9599_c17ddd06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-24T19:44:14Z",
+      "side": 1,
+      "message": "I checked that `fxjs` in Chromium builds and the embedder files indeed get compiled with the defines we want for the specific features.",
+      "parentUuid": "ce966bb6_aecab405",
+      "revId": "8f283e12d3af66bc39b5f5a16ce41c2a36b09f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
