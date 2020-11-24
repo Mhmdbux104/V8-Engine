@@ -50,6 +50,23 @@
       "message": "Hannes, could you please look at: interpreter, json, string, zone, parsing\nThanks",
       "revId": "2440e758ff96cb5ee43a36d1026a2216c04654fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf80fd90_4e70f589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-11-24T16:32:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2440e758ff96cb5ee43a36d1026a2216c04654fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
