@@ -51,6 +51,24 @@
       "parentUuid": "c002b6de_94e668cc",
       "revId": "ec251911fe3ed7705f8f6d3098841b6b2cf432eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe0ec33_407116c5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-24T15:31:31Z",
+      "side": 1,
+      "message": "SGTM in that case.",
+      "parentUuid": "67db7def_27743801",
+      "revId": "ec251911fe3ed7705f8f6d3098841b6b2cf432eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
