@@ -51,6 +51,8 @@ class LocalHandleScope {
   Handle<T> CloseAndEscape(Handle<T> handle_value);
 
   V8_INLINE static Address* GetHandle(LocalHeap* local_heap, Address value);
+  V8_EXPORT_PRIVATE static Address* GetMainThreadHandle(LocalHeap* local_heap,
+                                                        Address value);
 
  private:
   // Prevent heap allocation or illegal handle scopes.
@@ -60,6 +62,11 @@ class LocalHandleScope {
   // Close the handle scope resetting limits to a previous state.
   static inline void CloseScope(LocalHeap* local_heap, Address* prev_next,
                                 Address* prev_limit);
+
+  V8_EXPORT_PRIVATE void OpenMainThreadScope(LocalHeap* local_heap);
+  V8_EXPORT_PRIVATE void CloseMainThreadScope(LocalHeap* local_heap,
+                                              Address* prev_next,
+                                              Address* prev_limit);
 
   LocalHeap* local_heap_;
   Address* prev_limit_;
