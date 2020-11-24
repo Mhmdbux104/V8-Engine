@@ -2593,7 +2593,75 @@ void Shell::OnExit(v8::Isolate* isolate) {
 
   delete counters_file_;
   delete counter_map_;
+
+  base::RandomNumberGenerator* rng;
+  int64_t seed = internal::FLAG_random_seed;
+  if (seed != 0) {
+    rng = new base::RandomNumberGenerator(seed);
+  } else {
+    rng = new base::RandomNumberGenerator();
+  }
+
+  int* i = new int[10];
+  i[5] = 0;
+  if (i[rng->NextInt(9)])
+    USE(i);
+
+#ifdef V8_ENABLE_ERROR_SIMULATION
+  //SimulateErrors();
+#endif
 }
+
+
+#ifdef V8_ENABLE_ERROR_SIMULATION
+void dummy(){
+}
+
+void Shell::SimulateErrors() {
+  // Simulate several errors detectable by fuzzers behind a flag.
+  if (!options.simulate_errors) return;
+
+  // Initialize a fresh RNG to not interfere with JS execution.
+  base::RandomNumberGenerator* rng;
+  int64_t seed = internal::FLAG_random_seed;
+  if (seed != 0) {
+    rng = new base::RandomNumberGenerator(seed);
+  } else {
+    rng = new base::RandomNumberGenerator();
+  }
+
+  // Simulate non-sanitizer error types.
+  double p = rng->NextDouble();
+  if (p < 0.33) {
+    FATAL("Simulated error.");
+  } else if (p < 0.66) {
+    DCHECK_NULL(rng);
+  }
+
+  int* i = new int[10];
+  i[5] = 0;
+  if (i[rng->NextInt(9)])
+    USE(i);
+
+  // Simulate undefined behavior.
+  int32_t val = -1;
+  USE(val << 8);
+
+  // Simulate use-after-free.
+  std::vector<bool>* storage = new std::vector<bool>();
+  delete storage;
+  storage->size();
+
+
+  struct A {
+    void (*func)();
+  };
+  A a;
+  a.func();
+
+  delete rng;
+}
+#endif
 
 static FILE* FOpen(const char* path, const char* mode) {
 #if defined(_MSC_VER) && (defined(_WIN32) || defined(_WIN64))
@@ -3339,6 +3407,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       break;
     } else if (strcmp(argv[i], "--no-arguments") == 0) {
       options.include_arguments = false;
+      argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--simulate-errors") == 0) {
+      options.simulate_errors = true;
       argv[i] = nullptr;
     } else if (strcmp(argv[i], "--stress-opt") == 0) {
       options.stress_opt = true;
