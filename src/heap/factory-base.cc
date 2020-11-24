@@ -513,6 +513,19 @@ Handle<SeqTwoByteString> FactoryBase<Impl>::NewTwoByteInternalizedString(
 }
 
 template <typename Impl>
+Handle<SeqOneByteString>
+FactoryBase<Impl>::NewOneByteInternalizedStringFromTwoByte(
+    const Vector<const uc16>& str, uint32_t raw_hash_field) {
+  Handle<SeqOneByteString> result =
+      AllocateRawOneByteInternalizedString(str.length(), raw_hash_field);
+  DisallowGarbageCollection no_gc;
+  CopyChars(
+      result->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
+      str.begin(), str.length());
+  return result;
+}
+
+template <typename Impl>
 MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawOneByteString(
     int length, AllocationType allocation) {
   if (length > String::kMaxLength || length < 0) {
