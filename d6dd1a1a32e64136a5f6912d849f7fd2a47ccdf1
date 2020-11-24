@@ -50,6 +50,24 @@
       "message": "Drive-by comment: I wonder, what\u0027s the point of having CompareChars and CompareCharsUnsigned if they do the same thing.",
       "revId": "d6dd1a1a32e64136a5f6912d849f7fd2a47ccdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57d3096_2543bb6c",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-24T14:39:56Z",
+      "side": 1,
+      "message": "Yeah, hard to say -- I wasn\u0027t sure so I chose not to change it here.",
+      "parentUuid": "1177ab3c_8d3fa158",
+      "revId": "d6dd1a1a32e64136a5f6912d849f7fd2a47ccdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
