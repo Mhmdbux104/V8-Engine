@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "589afca3_bfb563bb",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-24T13:12:52Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "7338ac0a_add64361",
+      "revId": "e55984711806f4c98f740fd444f022f4e3c2bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517e34a0_d817c5a7",
@@ -99,6 +117,24 @@
       "writtenOn": "2020-11-19T17:41:19Z",
       "side": 1,
       "message": "Looks like this should be uint16. (Also, I\u0027m a little surprised the compiler didn\u0027t complain about this.)",
+      "revId": "e55984711806f4c98f740fd444f022f4e3c2bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d74ced9_9388b8a6",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-24T13:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517e34a0_d817c5a7",
       "revId": "e55984711806f4c98f740fd444f022f4e3c2bf9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
