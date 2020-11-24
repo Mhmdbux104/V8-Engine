@@ -33,6 +33,23 @@
       "message": "Thanks, LGTM.\n\n(Emanuel is OOO, so I am doing the wasm review.)",
       "revId": "05feba21ff97d10b7885057eadcfdd094832b448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12c3e5e_748a9374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:34:58Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "05feba21ff97d10b7885057eadcfdd094832b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
