@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22f67218_422e37a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbadbf69_09df0aad",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e736f6b0_c19b34fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43d52fc_3b8331e3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "I was worried about having any performance impact. But I guess a single flag check is negligible.\n\nMy other worry was to have such nasty code in the shipped executable. But I assume as long as we keep it d8 only it won\u0027t end up in any embedder\u0027s exe, right?\n\nIn that case I\u0027d remove this.",
+      "parentUuid": "c50e3052_1ce260b1",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab30d609_c043e2a6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "479f6715_05b804f9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "Done. Though not sure if most elegantly. My C++ is a bit rusty.",
+      "parentUuid": "ab30d609_c043e2a6",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20d021b0_9bfe416d",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -99,6 +153,24 @@
       "writtenOn": "2020-11-24T15:05:05Z",
       "side": 1,
       "message": "This could be a single statement using unique_ptr:\nauto* storage \u003d std::make_unique\u003cstd::vector\u003cbool\u003e\u003e().get();\n\nThis will allocate the memory, get the pointer for the result of the expression, then invoke the destructor.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cfbd76_30ec94fa",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "Compiler is too smart. Can the warning line be suppressed? I inlined the old code to make this simpler.\n\n../../src/d8/d8.cc:2632:19: error: object backing the pointer will be destroyed at the end of the full-expression [-Werror,-Wdangling-gsl]\n  auto* storage \u003d std::make_unique\u003cstd::vector\u003cbool\u003e\u003e().get();",
+      "parentUuid": "20d021b0_9bfe416d",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75445c8b_588d3b99",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "Accessing with at() seems to be caught in release and debug. Will go with that.",
+      "parentUuid": "6d3e4673_d5a5f96b",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 23
+      },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd0f8aed_45acfdc7",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -163,6 +259,24 @@
       "writtenOn": "2020-11-24T15:05:05Z",
       "side": 1,
       "message": "Isn\u0027t this just calling an uninitialized pointer? For a CFI violation, you could initialize it by a pointer to a function of different type.",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dec1e8_9fac9b53",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "Changed it. But calling the uninitialized pointer seems to give similar CFI output. But the new code doesn\u0027t segfault, so I can drop the additional useless dcheck.",
+      "parentUuid": "cd0f8aed_45acfdc7",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bfad8b9_42b5d22f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-24T17:46:41Z",
+      "side": 1,
+      "message": "PTAL. Now I added also the correctness-fuzzing parts. I tested all error types with different build types locally (i.e. with the same gn args as our different clusterfuzz builders).\n\nWasn\u0027t able to create a detectable msan error yet...\n\nBefore landing the CL, I\u0027ll polish the small doc first and send it around.",
+      "revId": "28369d57e935c253dd1c748eea16db1656615be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
