@@ -18,6 +18,230 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965437ab_9d3ff63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Great work so far, Wenyu. Looks like this is converging. \n\nSome more comments from my side. Mostly nits.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3fcaf7_4b8cf821",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Can this go inside V8_MAP_PACKING ifdef?",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 42
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4364b72_60763574",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "The else case seems redundant because the constants are used only within V8_MAP_PACKING.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 6
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f79d15_348bcc46",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "include/* is our public API. The less code we expose here, the better.\n\nWdyt about the following plan:\n1) Keep only UnpackMapWord in this file because it is used by GetInstanceType\n2) Remove all other functions.\n3) Introduce internal functions as methods of MapWord:\n   - MapWord::Pack, MapWord::Unpack, MapWord::IsPacked.",
+      "range": {
+        "startLine": 383,
+        "startChar": 47,
+        "endLine": 383,
+        "endChar": 58
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe524b3d_06af2890",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "We can fix this in a follow-up CL: I think PackMapWord should take two inputs. One is the new map value and another is the existing mapword with the existing metadata.\n\nTo make it concrete, consider an operation that updates the map of an object (in pseudocode):\nobject.map.store(new_map);\n\nWith map packing the operation would become:\nobject.map.store(PackMapWord(new_map, object.map.load());\n\nwhere PackMapWord(new_map, old_mapword) is defined as\nreturn ((new_map \u0026 ~kMapWordMetadataMask) | (old_mapword \u0026 kMapWordMetadataMask)) ^ kMapWordXorMask",
+      "range": {
+        "startLine": 384,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 27
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95911c94_10a3f483",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Can we postpone this to the follow-up CL (see comment above). So that packing and unpacking is symmetric?",
+      "range": {
+        "startLine": 390,
+        "startChar": 22,
+        "endLine": 390,
+        "endChar": 43
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0814da_a2fc18a4",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "How about naming this IsPackedMap? (also see my comment about about MapWord::IsPacked).",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 33
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33d4592_e25e7728",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Is this kMapWordMetadataMask?",
+      "range": {
+        "startLine": 397,
+        "startChar": 12,
+        "endLine": 397,
+        "endChar": 30
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4639b9fe_dcafaa80",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 69
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9ea50b_a2f83bb3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2693,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "This looks like a leftover from debugging. Can we remove this? (We can keep it if there is a reason why pending_message_obj is special and we need to check its map).",
+      "range": {
+        "startLine": 2692,
+        "startChar": 1,
+        "endLine": 2693,
+        "endChar": 64
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27a0bf5_36b40ef3",
@@ -195,6 +419,282 @@
         "startChar": 11,
         "endLine": 197,
         "endChar": 38
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0882e5_91491c12",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Since packed fillers look like Smi, we don\u0027t need this guard.\n\nObject::VerifyPointer would bailout anyways.",
+      "range": {
+        "startLine": 548,
+        "startChar": 4,
+        "endLine": 549,
+        "endChar": 45
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f746601e_bec7d085",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Is this actually needed? I think the concurrent marker would bailout anyway because packed filler map looks like a SMI.\n\nIf it is needed, let\u0027s guard this behind #ifdef because it introduces runtime overhead:\n\n#ifdef V8_MAP_PACKING\nif (object.IsFillerMap(isolate_)) {\n  // Skip filler maps because they are packed maps.\n  continue;\n}\n#endif",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3711095_4ea81685",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "I don\u0027t this this is needed (see my comments above)",
+      "range": {
+        "startLine": 1187,
+        "startChar": 26,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6562f228_deac4af4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4343,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Nit: we can remove negations in both parts using contraposition (!a \u003d\u003e !b) is the same as (b \u003d\u003e a)",
+      "range": {
+        "startLine": 4343,
+        "startChar": 21,
+        "endLine": 4343,
+        "endChar": 22
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c4c2d6_ecb81f07",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Not used.",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 1
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de771c4_5b0ee29e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Nit: let\u0027s name this is_slack_tracking_in_progress",
+      "range": {
+        "startLine": 442,
+        "startChar": 62,
+        "endLine": 442,
+        "endChar": 79
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc7ba4f_7309a22c",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t seems like a useful helper.\n\nThe callers could just do\nDCHECK(object.map().IsMap());",
+      "range": {
+        "startLine": 717,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 0
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73332a7e_572b02c7",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "kTaggedSize",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a5d81f_8cb1663e",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "This function looks the same as set_map_after_allocation, so I think it can be removed.",
+      "range": {
+        "startLine": 793,
+        "startChar": 17,
+        "endLine": 793,
+        "endChar": 50
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d055c6_c32130b3",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Should be \"Relaxed\"",
+      "range": {
+        "startLine": 811,
+        "startChar": 19,
+        "endLine": 811,
+        "endChar": 26
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4921396_7ccd9070",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "This should be 0?",
+      "range": {
+        "startLine": 717,
+        "startChar": 61,
+        "endLine": 717,
+        "endChar": 63
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8d1342_c5226e03",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-24T17:28:55Z",
+      "side": 1,
+      "message": "Is this cast needed?",
+      "range": {
+        "startLine": 717,
+        "startChar": 26,
+        "endLine": 717,
+        "endChar": 46
       },
       "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
