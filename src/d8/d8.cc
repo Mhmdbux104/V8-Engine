@@ -2593,7 +2593,55 @@ void Shell::OnExit(v8::Isolate* isolate) {
 
   delete counters_file_;
   delete counter_map_;
+
+#ifdef V8_ENABLE_ERROR_SIMULATION
+  SimulateErrors();
+#endif
 }
+
+#ifdef V8_ENABLE_ERROR_SIMULATION
+void Dummy(char* arg) {}
+
+void Shell::SimulateErrors() {
+  // Simulate several errors detectable by fuzzers behind a flag.
+  if (!options.simulate_errors) return;
+
+  // Initialize a fresh RNG to not interfere with JS execution.
+  std::unique_ptr<base::RandomNumberGenerator> rng;
+  int64_t seed = internal::FLAG_random_seed;
+  if (seed != 0) {
+    rng = std::unique_ptr<base::RandomNumberGenerator>(
+        new base::RandomNumberGenerator(seed));
+  } else {
+    rng = std::unique_ptr<base::RandomNumberGenerator>(
+        new base::RandomNumberGenerator());
+  }
+
+  // Cause an observable difference for differential fuzzing.
+  printf("___fake_difference___\n");
+
+  // Simulate non-sanitizer error types with a certain probability.
+  double p = rng->NextDouble();
+  if (p < 0.2) {
+    FATAL("Fake error.");
+  } else if (p < 0.4) {
+    DCHECK(false);
+  }
+
+  // Simulate undefined behavior.
+  int32_t val = -1;
+  USE(val << 8);
+
+  // Simulate use-after-free.
+  std::vector<bool>* storage = new std::vector<bool>();
+  delete storage;
+  USE(storage->at(1));
+
+  // Violate CFI.
+  void (*func)() = (void (*)()) & Dummy;
+  func();
+}
+#endif
 
 static FILE* FOpen(const char* path, const char* mode) {
 #if defined(_MSC_VER) && (defined(_WIN32) || defined(_WIN64))
@@ -3339,6 +3387,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       break;
     } else if (strcmp(argv[i], "--no-arguments") == 0) {
       options.include_arguments = false;
+      argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--simulate-errors") == 0) {
+      options.simulate_errors = true;
       argv[i] = nullptr;
     } else if (strcmp(argv[i], "--stress-opt") == 0) {
       options.stress_opt = true;
