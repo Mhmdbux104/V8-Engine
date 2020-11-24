@@ -16,6 +16,23 @@
       "message": "The third and last changelist for wasm-event renaming!",
       "revId": "05feba21ff97d10b7885057eadcfdd094832b448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89576f05_02de57d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-24T17:05:46Z",
+      "side": 1,
+      "message": "Thanks, LGTM.\n\n(Emanuel is OOO, so I am doing the wasm review.)",
+      "revId": "05feba21ff97d10b7885057eadcfdd094832b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
