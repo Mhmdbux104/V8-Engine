@@ -99,6 +99,9 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
 
   TVARIABLE(HeapObject, var_throwaway, UndefinedConstant());
 
+  RunContextPromiseHook(Context::PROMISE_HOOK_INIT_FUNCTION_INDEX, context,
+                        outer_promise, promise);
+
   // Deal with PromiseHooks and debug support in the runtime. This
   // also allocates the throwaway promise, which is only needed in
   // case of PromiseHooks or debugging.
@@ -169,6 +172,9 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
                           on_reject_sfi);
 
   TVARIABLE(HeapObject, var_throwaway, UndefinedConstant());
+
+  RunContextPromiseHook(Context::PROMISE_HOOK_INIT_FUNCTION_INDEX, context,
+                        outer_promise, promise);
 
   // Deal with PromiseHooks and debug support in the runtime. This
   // also allocates the throwaway promise, which is only needed in
@@ -300,6 +306,38 @@ TNode<Context> AsyncBuiltinsAssembler::AllocateAsyncIteratorValueUnwrapContext(
   StoreContextElementNoWriteBarrier(context, ValueUnwrapContext::kDoneSlot,
                                     done);
   return context;
+}
+
+void AsyncBuiltinsAssembler::RunContextPromiseHook(
+    int id, TNode<Context> context, TNode<HeapObject> promise_or_capability,
+    TNode<HeapObject> parent) {
+  DCHECK(id >= Context::PROMISE_HOOK_INIT_FUNCTION_INDEX &&
+         id <= Context::PROMISE_HOOK_RESOLVE_FUNCTION_INDEX);
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  const TNode<Object> promise_hook_obj = LoadContextElement(native_context, id);
+
+  Label hook(this, Label::kDeferred), done_hook(this);
+
+  Branch(IsUndefined(promise_hook_obj), &done_hook, &hook);
+  BIND(&hook);
+  {
+    const TNode<JSFunction> promise_hook = CAST(promise_hook_obj);
+    // Get to the underlying JSPromise instance.
+    TNode<HeapObject> promise = Select<HeapObject>(
+            IsPromiseCapability(promise_or_capability),
+            [=] {
+              return CAST(LoadObjectField(promise_or_capability,
+                                          PromiseCapability::kPromiseOffset));
+            },
+            [=] { return promise_or_capability; });
+    GotoIf(IsUndefined(promise), &done_hook);
+    {
+      ScopedExceptionHandler handler(this, &done_hook, nullptr);
+      Call(context, promise_hook, UndefinedConstant(), promise, parent);
+    }
+    Goto(&done_hook);
+  }
+  BIND(&done_hook);
 }
 
 TF_BUILTIN(AsyncIteratorValueUnwrap, AsyncBuiltinsAssembler) {
