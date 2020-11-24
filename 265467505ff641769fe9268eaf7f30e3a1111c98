@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6f0f73c_a365e94d",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "You can move the definition of one_pointer_filler_map_word to the roots.cc file.",
+      "parentUuid": "91906d9d_ef73c75a",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "265467505ff641769fe9268eaf7f30e3a1111c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a1ad8fc_00b829a5",
         "filename": "src/roots/roots.h",
         "patchSetId": 16

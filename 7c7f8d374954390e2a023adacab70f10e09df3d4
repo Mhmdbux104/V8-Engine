@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79539fe1_14727e23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Wenyu, when you upload a new patch set, please run the bots (click the CQ DRY RUN button) and make sure everything is green (except for the known issue).",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27a0bf5_36b40ef3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 10387,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Can\u0027t you now just use LoadMap here?",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eced8fc_8caa1a82",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Hmm the description of Reference says that object can be Smi 0.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66685ed9_48488d62",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Please move it after LoadRoot, since the comment talks about LoadRoot.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9828b962_c14f2a6c",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "I thought it\u0027s always tagged like a Smi.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba4dd6c_7077342e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Please switch the order.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2061b9cb_9d317833",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer if we inline the comparison and remove the store_to_header method.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5272776c_a3a6de74",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "It\u0027s confusing that this UnpackMapWord also does the load, whereas the other definition(s) called UnpackMapWord don\u0027t. Please rename this one or move the load out of it.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0b41a7_26066a6d",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "Did I understand correctly that in the case for which you added the Phi path, the Phi has a single value input? I\u0027m hoping we can turn this into a loop that returns true if all offsets are kMapOffset and false if none is a MapOffset, and no other case is possible.",
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97439581_174b42c3",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "This should be \u003d\u003d.",
+      "range": {
+        "startLine": 166,
+        "startChar": 18,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ce1532_f3a21906",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "This should be negated.",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 38
+      },
+      "revId": "7c7f8d374954390e2a023adacab70f10e09df3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

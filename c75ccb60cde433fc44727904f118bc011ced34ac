@@ -776,6 +776,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63f28279_5b0513ce",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-24T16:23:11Z",
+      "side": 1,
+      "message": "You\u0027re right. That\u0027s unfortunate. Then please add a comment here saying that this must be in sync with Internals::UnpackMapWord, and vice versa.",
+      "parentUuid": "f63598f1_7c1aff70",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d009d669_d487728a",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 15
