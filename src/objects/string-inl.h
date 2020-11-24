@@ -318,19 +318,14 @@ class SequentialStringKey final : public StringTableKey {
 
   bool IsMatch(String s) override { return s.IsEqualTo(chars_); }
 
-  Handle<String> AsHandle(Isolate* isolate) {
-    if (sizeof(Char) == 1) {
-      return isolate->factory()->NewOneByteInternalizedString(
-          Vector<const uint8_t>::cast(chars_), raw_hash_field());
-    }
-    return isolate->factory()->NewTwoByteInternalizedString(
-        Vector<const uint16_t>::cast(chars_), raw_hash_field());
-  }
-
+  template <typename LocalIsolate>
   Handle<String> AsHandle(LocalIsolate* isolate) {
     if (sizeof(Char) == 1) {
       return isolate->factory()->NewOneByteInternalizedString(
           Vector<const uint8_t>::cast(chars_), raw_hash_field());
+    } else if (convert_) {
+      return isolate->factory()->NewOneByteInternalizedStringFromTwoByte(
+          Vector<const uint16_t>::cast(chars_), raw_hash_field());
     }
     return isolate->factory()->NewTwoByteInternalizedString(
         Vector<const uint16_t>::cast(chars_), raw_hash_field());
