@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbb778b0_5e753d4f",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T17:27:52Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve removed this. I think the best option is to bailout here, but add TryMigrateInstance in the generated code if we know we might have deprecated maps - that way we hopefully don\u0027t end up in a bailout loop in the common case, but don\u0027t deopt code just for the odd migration.",
+      "parentUuid": "141abad0_48587906",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c800f18_4a6db2a8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-25T16:32:49Z",
       "side": 1,
       "message": "I think we earlier needed actual_value because of TryMigrateInstance. Maybe we can just pass actual_value_map now? I am also OK to leave it as actual_value if in future we somehow want to support TryMigrateInstance.\n\n__DynamicMapCheckIfNot means Deoptimize if DynamicMapCheck fails right? How about __DeoptimizeUnlessDynamicMapChecks or __DeoptimizeIfNotDynamicMapChecks?",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cde516_f8b13987",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T17:27:52Z",
+      "side": 1,
+      "message": "\u003e I think we earlier needed actual_value because of TryMigrateInstance. Maybe we can just pass actual_value_map now? I am also OK to leave it as actual_value if in future we somehow want to support TryMigrateInstance.\n\nGood idea, done.\n\n\u003e __DynamicMapCheckIfNot means Deoptimize if DynamicMapCheck fails right? How about __DeoptimizeUnlessDynamicMapChecks or __DeoptimizeIfNotDynamicMapChecks?\n\nNo not really, it is doing a dynamic map check (i.e., calling the builtin) if the \"check\" is false, the deoptimization is dependent on whether or not the dynamic map check decides it needs to deoptimize or not, not really this check here. I think I like DynamicMapCheckIfNot since it mirrors DeoptimizeIfNot, but specifies that we will call the dynamic map builtin in the else case instead of directly deopting. WDYT?",
+      "parentUuid": "8c800f18_4a6db2a8",
       "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb88e219_36a2d752",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T17:27:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9da0c3a3_cd5a0643",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a348b847_b606d90e",
@@ -99,6 +153,24 @@
       "writtenOn": "2020-11-25T16:32:49Z",
       "side": 1,
       "message": "Maybe it is safe to use DeoptimizeReason here, but earlier we couldn\u0027t use deoptimize reason since it is not recorded without --trace-deopt. We introduced a new Bailout deopt type because of that. IIRC we were trying to use deoptimizeReason in Runtime_NotifyDeoptimized function. I don\u0027t understand this too well where this reason is coming from. Maybe it is safe here but just mentioning just in case. With Runtime_NotifyDeoptimize we were trying to get it from RelocInfo:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/deoptimizer/deoptimizer.cc;l\u003d2496",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b70ee1_f277af3b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T17:27:52Z",
+      "side": 1,
+      "message": "We have the deopt_reason here always (this is called during codegen, not during the actual deoptimization) so it should be safe. Thanks for the pointers though.",
+      "parentUuid": "a348b847_b606d90e",
       "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
