@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9f79c3_7a190321",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T10:39:55Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I figured.",
+      "parentUuid": "a616f9ac_29778cef",
+      "range": {
+        "startLine": 865,
+        "startChar": 35,
+        "endLine": 865,
+        "endChar": 58
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a2f3b63_0965f842",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-25T09:51:22Z",
       "side": 1,
       "message": "See method right above (GetFirstChar). Can we do something like that too?",
+      "range": {
+        "startLine": 3226,
+        "startChar": 3,
+        "endLine": 3226,
+        "endChar": 4
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0f39d1_605bb217",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T10:39:55Z",
+      "side": 1,
+      "message": "We could, but it\u0027d mean two implementations of TryStringToDouble (with and without LocalIsolate). Is that worth it?",
+      "parentUuid": "7a2f3b63_0965f842",
       "range": {
         "startLine": 3226,
         "startChar": 3,
@@ -112,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06dcea9d_6af58a11",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T10:39:55Z",
+      "side": 1,
+      "message": "We don\u0027t strictly need to, this method is currently only called on the main thread, but we can. Probably we actually want to add _another_ overload to IsEqualTo which takes a string access lock scope.",
+      "parentUuid": "771ba317_408feabd",
+      "range": {
+        "startLine": 387,
+        "startChar": 18,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "863be8e1_72348748",
         "filename": "src/objects/string.h",
         "patchSetId": 3
@@ -123,6 +195,30 @@
       "writtenOn": "2020-11-25T09:51:22Z",
       "side": 1,
       "message": "WDYT about flipping these arguments and having \n  Vector\u003cconst Char\u003e str, Isolate* isolate \u003d nullptr\n? This would make it so we would have one less method, since both the non-LocalIsolate are the same. This is how I implemented ::Get() for example.\n\nIf you do this change, please update the order in the LocalIsolate one too.",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 47
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd3eddc_6cf82b9a",
+        "filename": "src/objects/string.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T10:39:55Z",
+      "side": 1,
+      "message": "If I were to do that, then callers with non-default EqualityType would have to either pass a valid `Isolate*`, or `static_cast\u003cIsolate*\u003e(nullptr)` and assume that it\u0027s safe. That doesn\u0027t feel right -- I can move Isolate to be the second param, but I\u0027d want to keep the no-Isolate overload.",
+      "parentUuid": "863be8e1_72348748",
       "range": {
         "startLine": 339,
         "startChar": 6,
