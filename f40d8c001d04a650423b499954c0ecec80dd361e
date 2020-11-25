@@ -39,6 +39,30 @@
       },
       "revId": "f40d8c001d04a650423b499954c0ecec80dd361e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe862177_ef0d1594",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-11-25T13:01:02Z",
+      "side": 1,
+      "message": "After discussing offline, I am using a vector instead now.",
+      "parentUuid": "a8ceeb88_865d9eb7",
+      "range": {
+        "startLine": 553,
+        "startChar": 14,
+        "endLine": 553,
+        "endChar": 48
+      },
+      "revId": "f40d8c001d04a650423b499954c0ecec80dd361e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
