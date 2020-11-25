@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c99f397_58c9ebe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Some first comments, I did not get through the whole CL yet.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbaf5b4_cb65de51",
@@ -242,6 +259,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "393c9233_5bd23425",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "It seems that this is the only use of {EncodeWasmReturnType}. Could you define this function here locally, in an anonymous namespace, instead of adding it to value-type.h/cc?",
+      "range": {
+        "startLine": 2206,
+        "startChar": 15,
+        "endLine": 2206,
+        "endChar": 35
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd620ff_0e82e690",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3103,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "It seems that this is the only use of {DecodeWasmReturnType}. Could you define this function here locally, in an anonymous namespace, instead of adding it to value-type.h/cc?",
+      "range": {
+        "startLine": 3103,
+        "startChar": 16,
+        "endLine": 3103,
+        "endChar": 36
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f943ce8_82f41151",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 2
@@ -312,6 +375,349 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44ffcaf3_721b16ab",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Can you write a comment which explains what this encoding is about? Is it in essence just a cast from wasm::ValueType::Kind to int, and back?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18d4e22_fa2612b9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "nit: newlines between declarations.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6975721_50c0be18",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Just as a question: Why did you add this test as a cctest and not as an mjsunit test, written in JavaScript? It seems like this test could have been written much more easily in JavaScript.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2aaebd_0fd4591e",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Is it not possible to put this struct into a namespace?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d128ef98_68cc34c0",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Could this be a function instead of a macro? Functions are easier to debug IMO.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bff5b6_a0baec72",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "In the WebAssembly modules you define below you only have a single import, which is the {callback}. I think we should not make the import object bigger than necessary. In other words, just define the import object as {env: \"{ callback: function(num) {} } }\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e55d7dd_030e5f10",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "nit: let or const.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15827d07_72eac2f6",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "nit: let or const.",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7ffa28_7204280c",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Don\u0027t you need another call to \"test\" here, to run the optimized code? As far as I understand, so far you prepare the function for optimization, then you optimize it, but then you never call the optimized function.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d96d95_1229a5a7",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Same as above, you don\u0027t need such a complicated import object here, as most imports are not used in the first place.",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8093d5_b17f2267",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Nit: let or const.",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b56729c_d2a1a425",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Why do you define b as a boolean but use it as a number?",
+      "range": {
+        "startLine": 189,
+        "startChar": 15,
+        "endLine": 189,
+        "endChar": 20
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1934ba2_745229de",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "nit: let",
+      "range": {
+        "startLine": 195,
+        "startChar": 13,
+        "endLine": 195,
+        "endChar": 17
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec773d8e_b81b36e9",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Same as above, please remove the unnecessary parts of the import object.",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 268,
+        "endChar": 11
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73a03e9_09226ca6",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Same as above, should you not call test at least once after optimization?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c90df9_797d3226",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Why do you disable the test for these configurations here, and not in cctest.status?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 32
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5422da7c_f1251624",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "You could change the flag value with a FlagScope, see https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d26685;drc\u003da48fcd6d3bdeaf7f6541b7de5c9609841ecd4dd2. This would reset the flag value after the test. This is not really needed, because in cctests tests don\u0027t get executed in the same process. I think it would still be good practice though.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f693d4f9_86a121e0",
         "filename": "test/cctest/test-js-to-wasm.cc",
         "patchSetId": 2
@@ -328,6 +734,92 @@
         "startChar": 0,
         "endLine": 376,
         "endChar": 44
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61452a30_8212eb17",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "The return value is not double here.",
+      "range": {
+        "startLine": 417,
+        "startChar": 5,
+        "endLine": 417,
+        "endChar": 12
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430d28ec_b99a7b17",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Should this be \"callback\" here?",
+      "range": {
+        "startLine": 537,
+        "startChar": 9,
+        "endLine": 537,
+        "endChar": 20
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312070b9_c2248efa",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Is there a reason why you put all these tests into a single function? For debugging it would be much better if these tests were in separate functions.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74eaba26_7eaa892d",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-25T08:26:10Z",
+      "side": 1,
+      "message": "Is it really necessary for this CL to add this new macro here? You could just use WASM_STORE_MEM and WASM_LOAD_MEM and adjust the index instead of the offset. Also the alignment should not really make a difference in the test. You can just use index\u003dWASM_I32V(index) and offset\u003d0 instead of index\u003dWASM_ZERO and offset\u003dx.",
+      "range": {
+        "startLine": 445,
+        "startChar": 8,
+        "endLine": 445,
+        "endChar": 38
       },
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
