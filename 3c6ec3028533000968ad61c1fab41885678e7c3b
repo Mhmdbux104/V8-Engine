@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710bcf1d_7fc6d0db",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T08:56:50Z",
+      "side": 1,
+      "message": "We could in theory, but it\u0027s not necessary in practice, anyone using this class will need the -inl.h file too. The bodies of this class\u0027s functions would mostly have to be in here anyway.",
+      "parentUuid": "5ff76dab_78794ee1",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3639f264_5006cf97",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-25T06:12:29Z",
       "side": 1,
       "message": "Intended? So both Isolate and LocalIsolate types are called \u0027local_isolate\u0027? Same below. In other spots, LocalIsolate is called \u0027isolate\u0027, a bit confusing :)",
+      "range": {
+        "startLine": 35,
+        "startChar": 52,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcdeb2a_07d38903",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T08:56:50Z",
+      "side": 1,
+      "message": "Oops, copy \u0026 paste error.\n\nThe times where LocalIsolate is just called isolate are semi-intentional; they\u0027re usually places where a method was ported to use the LocalIsolate, and this minimised the changes to the method body. Plus, \"local_isolate\" gets pretty verbose.",
+      "parentUuid": "3639f264_5006cf97",
       "range": {
         "startLine": 35,
         "startChar": 52,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5684408_e46caebf",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T08:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c940c150_c7139fcb",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d95812c_ea96e26f",
@@ -71,6 +131,24 @@
       "writtenOn": "2020-11-25T06:12:29Z",
       "side": 1,
       "message": "Maybe a sentence explaining when to use which version, given there\u0027s now two isolate-tied ones + 1.",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a81d0c_ed54e7ea",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T08:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d95812c_ea96e26f",
       "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
