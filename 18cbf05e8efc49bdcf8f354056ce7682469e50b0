@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ff2895_ba9c3c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T15:36:11Z",
+      "side": 1,
+      "message": "I did make such a breakage, yeah, plus gcmole runs its own mini-testsuite on each run so it would have caught behavioural changes.\n\nI didn\u0027t check speed locally, there could well be a Python vs Lua slowdown, or maybe it\u0027s not enough regex caching -- now that this translation CL has landed, we could look at performance improvements and making the code more idiomatic.",
+      "parentUuid": "33c3cad9_7d0ec3ba",
+      "revId": "18cbf05e8efc49bdcf8f354056ce7682469e50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4776037d_62b7edb1",
