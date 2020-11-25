@@ -16,6 +16,23 @@
       "message": "Hi reviewers, relanding this with a fix to vmov encoding, and an assertion verification in the simulator.\nPlease look at PS2 for the fix delta to original patch (PS3 is a commit message change). Thanks!",
       "revId": "34d77646118987fa0845b3d46d8a0a2f06dbd72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fef21e_5be1e1b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-11-25T11:26:12Z",
+      "side": 1,
+      "message": "The change LGTM. What about the remaining failure in the odroid job?",
+      "revId": "34d77646118987fa0845b3d46d8a0a2f06dbd72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
