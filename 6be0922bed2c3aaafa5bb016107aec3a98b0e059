@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3ad57a_4a8e28cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T16:00:00Z",
+      "side": 1,
+      "message": "Seems like this might be pretty expensive since a thread is almost always only going to be holding a single shared lock at a time, and so it will be allocating and deleting the set every time, but I guess that\u0027s OK for a debug build as long as it doesn\u0027t severely slow down the tests. LGTM assuming Ulan is happy.",
+      "revId": "6be0922bed2c3aaafa5bb016107aec3a98b0e059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8078fdc7_0397f7c7",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T16:00:00Z",
+      "side": 1,
+      "message": "nit - ifdef\u0027s outside namespace",
+      "revId": "6be0922bed2c3aaafa5bb016107aec3a98b0e059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
