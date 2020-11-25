@@ -16,6 +16,24 @@
       "message": "Please abandon this one, since you created a replacement.",
       "revId": "9c6c43d2efef7bf7ed13fec1530eb5cc4a8581a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d969ad_e176119c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472037
+      },
+      "writtenOn": "2020-11-25T10:57:08Z",
+      "side": 1,
+      "message": "I cannot abandon it, that\u0027s the problem. :-|\nI still can reply to comments, but I don\u0027t have rights to Abandon or CQ Dry Run.\n\nDo you know whom I should ask for help, or if there a higher authority that can at least close this CL?",
+      "parentUuid": "974e9839_dd635bb9",
+      "revId": "9c6c43d2efef7bf7ed13fec1530eb5cc4a8581a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
