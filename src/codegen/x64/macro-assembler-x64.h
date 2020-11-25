@@ -515,6 +515,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void RetpolineJump(Register reg);
 
+  void CallForDeoptWithResume(Builtins::Name target, Label* exit, Label* ret);
   void CallForDeoptimization(Builtins::Name target, int deopt_id, Label* exit,
                              DeoptimizeKind kind,
                              Label* jump_deoptimization_entry_label);

@@ -482,6 +482,8 @@ const char* Deoptimizer::MessageFor(DeoptimizeKind kind, bool reuse_code) {
       return "deopt-lazy";
     case DeoptimizeKind::kBailout:
       return "bailout";
+    case DeoptimizeKind::kEagerWithResume:
+      return "eager-with-resume";
   }
 }
 
@@ -566,22 +568,32 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
     int non_lazy_deopt_count = deopt_data.NonLazyDeoptCount().value();
     Address lazy_deopt_start =
         deopt_start + non_lazy_deopt_count * kNonLazyDeoptExitSize;
+    int lazy_deopt_count = deopt_data.LazyDeoptCount().value();
+    Address call_maybe_deopt_start =
+        lazy_deopt_start + lazy_deopt_count * kLazyDeoptExitSize;
     // The deoptimization exits are sorted so that lazy deopt exits appear last.
     static_assert(DeoptimizeKind::kLazy == kLastDeoptimizeKind,
                   "lazy deopts are expected to be emitted last");
     // from_ is the value of the link register after the call to the
     // deoptimizer, so for the last lazy deopt, from_ points to the first
-    // non-lazy deopt, so we use <=.
+    // non-lazy deopt, so we use <=, similarly for the last non-lazy deopt and
+    // the first deopt with resume entry.
     if (from_ <= lazy_deopt_start) {
       int offset =
           static_cast<int>(from_ - kNonLazyDeoptExitSize - deopt_start);
       DCHECK_EQ(0, offset % kNonLazyDeoptExitSize);
       bailout_id_ = offset / kNonLazyDeoptExitSize;
-    } else {
+    } else if (from_ <= call_maybe_deopt_start) {
       int offset =
           static_cast<int>(from_ - kLazyDeoptExitSize - lazy_deopt_start);
       DCHECK_EQ(0, offset % kLazyDeoptExitSize);
       bailout_id_ = non_lazy_deopt_count + (offset / kLazyDeoptExitSize);
+    } else {
+      int offset = static_cast<int>(from_ - kNonLazyDeoptExitSize -
+                                    call_maybe_deopt_start);
+      DCHECK_EQ(0, offset % kDeoptWithResumeExitSize);
+      bailout_id_ = non_lazy_deopt_count + lazy_deopt_count +
+                    (offset / kDeoptWithResumeExitSize);
     }
   }
 }
@@ -626,8 +638,16 @@ void Deoptimizer::DeleteFrameDescriptions() {
 #endif  // DEBUG
 }
 
-Builtins::Name Deoptimizer::GetDeoptimizationEntry(Isolate* isolate,
-                                                   DeoptimizeKind kind) {
+Builtins::Name Deoptimizer::GetDeoptWithResumeBuiltin(DeoptimizeReason reason) {
+  switch (reason) {
+    case DeoptimizeReason::kDynamicMapCheck:
+      return Builtins::kDynamicMapChecksTrampoline;
+    default:
+      UNREACHABLE();
+  }
+}
+
+Builtins::Name Deoptimizer::GetDeoptimizationEntry(DeoptimizeKind kind) {
   switch (kind) {
     case DeoptimizeKind::kEager:
       return Builtins::kDeoptimizationEntry_Eager;
@@ -637,6 +657,9 @@ Builtins::Name Deoptimizer::GetDeoptimizationEntry(Isolate* isolate,
       return Builtins::kDeoptimizationEntry_Bailout;
     case DeoptimizeKind::kLazy:
       return Builtins::kDeoptimizationEntry_Lazy;
+    case DeoptimizeKind::kEagerWithResume:
+      // Will call a builtin before continuing in a deoptimization entry.
+      UNREACHABLE();
   }
 }
 
