@@ -18,6 +18,91 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab790f5_6db92271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T16:32:49Z",
+      "side": 1,
+      "message": "Thanks Ross! It looks good from my side. I added a few minor comments. I am not familiar with the parts related to the new deoptimize kind (basically changes in compiler/backend). Remaining parts look good to me.",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141abad0_48587906",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T16:32:49Z",
+      "side": 1,
+      "message": "Maybe we can just drop this check if we are only bailing out? If the deprecated matches the map in the feedback vector maybe we could continue using optimized code. If the map doesn\u0027t match we bailout anyway. Other option is to deopt, but then maybe we can move it to after the Monomorphic check given deopt is more expensive and keeping optimized code where possible may be better?",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c800f18_4a6db2a8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T16:32:49Z",
+      "side": 1,
+      "message": "I think we earlier needed actual_value because of TryMigrateInstance. Maybe we can just pass actual_value_map now? I am also OK to leave it as actual_value if in future we somehow want to support TryMigrateInstance.\n\n__DynamicMapCheckIfNot means Deoptimize if DynamicMapCheck fails right? How about __DeoptimizeUnlessDynamicMapChecks or __DeoptimizeIfNotDynamicMapChecks?",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da0c3a3_cd5a0643",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T16:32:49Z",
+      "side": 1,
+      "message": "Similar to my earlier comment maybe DeoptUnlessDynamicMapCheck.",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a348b847_b606d90e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T16:32:49Z",
+      "side": 1,
+      "message": "Maybe it is safe to use DeoptimizeReason here, but earlier we couldn\u0027t use deoptimize reason since it is not recorded without --trace-deopt. We introduced a new Bailout deopt type because of that. IIRC we were trying to use deoptimizeReason in Runtime_NotifyDeoptimized function. I don\u0027t understand this too well where this reason is coming from. Maybe it is safe here but just mentioning just in case. With Runtime_NotifyDeoptimize we were trying to get it from RelocInfo:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/deoptimizer/deoptimizer.cc;l\u003d2496",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bc16ce2_a1133e03",
