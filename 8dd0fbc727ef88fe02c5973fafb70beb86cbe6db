@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5787796f_fdfabe48",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T11:15:08Z",
+      "side": 1,
+      "message": "Ack, something to solve when that happens.",
+      "parentUuid": "d0b402e3_3855ed08",
+      "range": {
+        "startLine": 3226,
+        "startChar": 3,
+        "endLine": 3226,
+        "endChar": 4
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60829624_ccf7d540",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "Ack. Can we add a DCHECK that it is not needed? (i.e with ::IsNeeded). I know it is another DCHECK and it is not technically needed today. However, that would A) make it clear why we are not passing it down and B) not rely on IsEqualTo\u0027s implementation to DCHECK this. WDYT?",
       "parentUuid": "06dcea9d_6af58a11",
+      "range": {
+        "startLine": 387,
+        "startChar": 18,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4bc3f05_f0cc6064",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T11:15:08Z",
+      "side": 1,
+      "message": "SG. In fact, I\u0027ll just remove the LocalIsolate templating entirely, it\u0027s not needed.",
+      "parentUuid": "61165349_8bc7cfcc",
       "range": {
         "startLine": 387,
         "startChar": 18,
