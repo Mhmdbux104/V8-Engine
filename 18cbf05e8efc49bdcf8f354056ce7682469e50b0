@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c3cad9_7d0ec3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T14:46:04Z",
+      "side": 1,
+      "message": "Thanks for doing this! I have a few fly-by nits.\n\nDid you try to make a breakage that gcmole can detect, after this change?\n\nAlso, I looked at a few runs after this landed. It might be noise, but can it be that it\u0027s ~1 minute slower now? If that\u0027s just the difference between lua and python then whatever. Just want to ensure that we still check all the same files...",
+      "revId": "18cbf05e8efc49bdcf8f354056ce7682469e50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4776037d_62b7edb1",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T14:46:04Z",
+      "side": 1,
+      "message": "nit: alphasort imports.",
+      "revId": "18cbf05e8efc49bdcf8f354056ce7682469e50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f94bb5_0018721b",
+        "filename": "tools/gcmole/run-gcmole.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T14:46:04Z",
+      "side": 1,
+      "message": "nit: sys.executable\nSo that we use the same exe that also called this script. This will be important when we gradually switch from python2 to python3. And also for using vpython.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "18cbf05e8efc49bdcf8f354056ce7682469e50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
