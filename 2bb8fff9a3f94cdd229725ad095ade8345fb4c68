@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9574bc22_fe59d099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T19:35:15Z",
+      "side": 1,
+      "message": "PTAL.\n\nThanks,\nMythri.",
+      "revId": "2bb8fff9a3f94cdd229725ad095ade8345fb4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a96e067_0f704d11",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T19:35:15Z",
+      "side": 1,
+      "message": "I am not entirely sure if we need this at all. This somehow seems to be helping v8.browsing. I am not 100% sure, but looks like the improvements with this change are real. On other benchmarks I don\u0027t think there is a lot of impact. I am keeping this for now and I thought I will investigate a bit more later to see why there is an improvement or adjust heuristics, so we scale based on function size or something similar. I am also happy to do it the other way. Drop it for now and check later.\n\nPinpoint jobs here:\nwith small function opt for TP-\u003eTF: https://pinpoint-dot-chromeperf.appspot.com/job/102045c7520000\nwithout small function opt: https://pinpoint-dot-chromeperf.appspot.com/job/1387b547520000",
+      "revId": "2bb8fff9a3f94cdd229725ad095ade8345fb4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d203ebd9_d99b4b01",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-25T19:35:15Z",
+      "side": 1,
+      "message": "This will go away after I make updating the ticks uniform i.e fix this TODO: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/runtime-profiler.cc;l\u003d304.\n\nLast time I tried there were some regressions. I will work on this next week.",
+      "revId": "2bb8fff9a3f94cdd229725ad095ade8345fb4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
