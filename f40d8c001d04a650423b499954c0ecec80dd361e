@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f487df17_6e1592e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-25T10:58:30Z",
+      "side": 1,
+      "message": "Looks good overall. One suggestion.",
+      "revId": "f40d8c001d04a650423b499954c0ecec80dd361e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ceeb88_865d9eb7",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-11-25T10:58:30Z",
+      "side": 1,
+      "message": "We could use pared_allocation_buffer.lower_bound({size_in_bytes, kNullAddress}) here to get to the right element.",
+      "range": {
+        "startLine": 553,
+        "startChar": 14,
+        "endLine": 553,
+        "endChar": 48
+      },
+      "revId": "f40d8c001d04a650423b499954c0ecec80dd361e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
