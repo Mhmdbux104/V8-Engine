@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67d4d139_e744a044",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T15:48:45Z",
+      "side": 1,
+      "message": "Alright. I removed the conditions.",
+      "parentUuid": "e2c522bc_835c390a",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab30d609_c043e2a6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Sorry, I should have been more precise. There are two direct ways to initialize the unique_ptr:\n\n    rng.reset(new base::RandomNumberGenerator(seed));\n\nor\n\n    rng \u003d std::make_unique\u003cbase::RandomNumberGenerator\u003e(seed);\n\nThe latter is a tad nicer IMO, since it avoids the explicit \"new\" expression.",
       "parentUuid": "479f6715_05b804f9",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ffb0d8_c23b299b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f4a81a_9497ea4e",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +261,24 @@
       "side": 1,
       "message": "Aha, damn smart compilers.\nCurrent code is also fine then.",
       "parentUuid": "07cfbd76_30ec94fa",
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f02875_481e73a0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T15:48:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d76ea177_82fb09ad",
       "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -314,6 +368,30 @@
       "side": 1,
       "message": "This is now two errors in one:\n1) Use after free.\n2) Accessing out of bounds.\n\nI would suggest removing the latter by initializing the vector with a few elements (\"new std::vector\u003cbool\u003e(3)\").",
       "parentUuid": "75445c8b_588d3b99",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2636,
+        "endChar": 23
+      },
+      "revId": "f88d43145ffa81089522e9383e2a13391af31e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c084c0d3_9327f825",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-25T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f953f3_37aa81ab",
       "range": {
         "startLine": 2635,
         "startChar": 2,
