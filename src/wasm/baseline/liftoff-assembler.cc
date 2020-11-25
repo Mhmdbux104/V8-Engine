@@ -973,7 +973,9 @@ void LiftoffAssembler::MoveToReturnLocations(
                                   ? LoadI64HalfIntoRegister(slot, half)
                                   : LoadToRegister(slot, {});
         ValueType lowered_type = needs_gp_pair ? kWasmI32 : return_type;
-        StoreCallerFrameSlot(reg, -loc.AsCallerFrameSlot(), lowered_type);
+        int offset = call_descriptor->GetOffsetToReturns();
+        StoreCallerFrameSlot(reg, -loc.AsCallerFrameSlot() - offset,
+                             lowered_type);
       }
     }
   }
