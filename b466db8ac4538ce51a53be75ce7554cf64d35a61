@@ -35,6 +35,142 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3397e18_a2624fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "Just saw the fly by and got interested, a few drive-by comments below:",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbaf5b4_cb65de51",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "Why not create an ExternalReference pointing to thread_local_top()-\u003ethread_in_wasm_flag_address_? Doing the address calculation manually works, but is a bit unexpected, and possibly codegen using an ExternalReference is better.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f1e689_64c30d30",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "nit: this list is alpha-sorted.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8770587_ce79fcd0",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "q: Given this is exactly the same as TypeConversionStackParameterDescriptor, could we make that one more generic instead of adding a second named copy?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbfdf7a_f25c5ae5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "nit: Move this up an use n.Parameters() above?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1bf9b1_c47d54a8",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "Unless arity/arity_without_implicit_args are both called, please remove one of them (preferably remove `arity`).",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d212f47_a337c231",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "The name is a bit confusing.. \u0027JS\u0027 prefixes usually mean JS operators. Actually, looking at the exceptions in the next file, should JSWasmCall be a JS operator? \n\nAlso I just realized that the JSWasmCallNodeWrapper is defined in js-operator.h, and the actual operator in simplified-operators.h.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae52ba74_e24e0db3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "nit: n.Parameters()?",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535fc039_a5d2ede5",
@@ -122,6 +258,53 @@
         "startChar": 47,
         "endLine": 737,
         "endChar": 51
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb4b360_d22b3543",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "I\u0027d suggest a \u0027turbo-...\u0027 name for the flag, given it configures TF behavior.",
+      "parentUuid": "0f943ce8_82f41151",
+      "range": {
+        "startLine": 737,
+        "startChar": 47,
+        "endLine": 737,
+        "endChar": 51
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb69f7eb_faa3af01",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:44:48Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
       },
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
