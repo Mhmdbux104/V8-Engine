@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9ebe8b_807a05b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T16:06:06Z",
+      "side": 1,
+      "message": "Ack, seems pretty expensive. Maybe OK for debugging, but I think we could optimize for the most common case of \u003c\u003d1 held mutexes by having another\nthread_local base::SharedMutex* single_held_shared_mutex \u003d nullptr;\n\nAs long as \u003c\u003d1 mutex are held, we would only manipulate this field, without allocating anything.\nWDYT?",
+      "parentUuid": "3a3ad57a_4a8e28cd",
+      "revId": "6be0922bed2c3aaafa5bb016107aec3a98b0e059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8078fdc7_0397f7c7",
