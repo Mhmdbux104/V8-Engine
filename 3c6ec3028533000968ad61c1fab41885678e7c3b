@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e64b51_cd3d6083",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T08:59:45Z",
+      "side": 1,
+      "message": "Sure, it\u0027s clear that that things work the way they are; it\u0027s just unexpected to have entire class defs in an inl.h file.",
+      "parentUuid": "710bcf1d_7fc6d0db",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3639f264_5006cf97",
