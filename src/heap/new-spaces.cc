@@ -262,6 +262,13 @@ void SemiSpace::PrependPage(Page* page) {
   }
 }
 
+void SemiSpace::MovePageToTheEnd(Page* page) {
+  DCHECK_EQ(page->owner(), this);
+  memory_chunk_list_.Remove(page);
+  memory_chunk_list_.PushBack(page);
+  current_page_ = page;
+}
+
 void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   // We won't be swapping semispaces without data in them.
   DCHECK(from->first_page());
@@ -415,6 +422,10 @@ void NewSpace::TearDown() {
   from_space_.TearDown();
 }
 
+void NewSpace::ResetParkedAllocationBuffers() {
+  parked_allocation_buffers.clear();
+}
+
 void NewSpace::Flip() { SemiSpace::Swap(&from_space_, &to_space_); }
 
 void NewSpace::Grow() {
@@ -465,10 +476,10 @@ bool NewSpace::Rebalance() {
          from_space_.EnsureCurrentCapacity();
 }
 
-void NewSpace::UpdateLinearAllocationArea() {
+void NewSpace::UpdateLinearAllocationArea(Address known_top) {
   AdvanceAllocationObservers();
 
-  Address new_top = to_space_.page_low();
+  Address new_top = known_top == 0 ? to_space_.page_low() : known_top;
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_.top());
   allocation_info_.Reset(new_top, to_space_.page_high());
   // The order of the following two stores is important.
@@ -509,15 +520,21 @@ bool NewSpace::AddFreshPage() {
   Address top = allocation_info_.top();
   DCHECK(!OldSpace::IsAtPageStart(top));
 
+  // Clear remainder of current page.
+  Address limit = Page::FromAllocationAreaAddress(top)->area_end();
+  int remaining_in_page = static_cast<int>(limit - top);
+  heap()->CreateFillerObjectAt(top, remaining_in_page, ClearRecordedSlots::kNo);
+
   if (!to_space_.AdvancePage()) {
     // No more pages left to advance.
     return false;
   }
 
-  // Clear remainder of current page.
-  Address limit = Page::FromAllocationAreaAddress(top)->area_end();
-  int remaining_in_page = static_cast<int>(limit - top);
-  heap()->CreateFillerObjectAt(top, remaining_in_page, ClearRecordedSlots::kNo);
+  if (FLAG_allocation_buffer_parking && heap()->gc_state() == Heap::NOT_IN_GC &&
+      remaining_in_page >= kAllocationBufferParkingThreshold) {
+    parked_allocation_buffers.insert(
+        std::pair<int, Address>(remaining_in_page, top));
+  }
   UpdateLinearAllocationArea();
 
   return true;
@@ -526,6 +543,23 @@ bool NewSpace::AddFreshPage() {
 bool NewSpace::AddFreshPageSynchronized() {
   base::MutexGuard guard(&mutex_);
   return AddFreshPage();
+}
+
+bool NewSpace::AddParkedAllocationBuffer(int size_in_bytes,
+                                         AllocationAlignment alignment) {
+  if (!parked_allocation_buffers.empty()) {
+    auto it = parked_allocation_buffers.begin();
+    int parked_size = it->first;
+    Address start = it->second;
+    int filler_size = Heap::GetFillToAlign(start, alignment);
+    if (size_in_bytes + filler_size > parked_size) return false;
+    parked_allocation_buffers.erase(it);
+    Page* page = Page::FromAddress(start);
+    to_space_.MovePageToTheEnd(page);
+    UpdateLinearAllocationArea(start);
+    return true;
+  }
+  return false;
 }
 
 bool NewSpace::EnsureAllocation(int size_in_bytes,
@@ -544,7 +578,9 @@ bool NewSpace::EnsureAllocation(int size_in_bytes,
 
   // Not enough room in the page, try to allocate a new one.
   if (!AddFreshPage()) {
-    return false;
+    if (!FLAG_allocation_buffer_parking ||
+        !AddParkedAllocationBuffer(size_in_bytes, alignment))
+      return false;
   }
 
   old_top = allocation_info_.top();
@@ -660,7 +696,7 @@ void NewSpace::Verify(Isolate* isolate) {
   for (int i = 0; i < kNumTypes; i++) {
     external_space_bytes[static_cast<ExternalBackingStoreType>(i)] = 0;
   }
-
+  Address previous = 0;
   while (current != top()) {
     if (!Page::IsAlignedToPageSize(current)) {
       // The allocation pointer should not be in the middle of an object.
@@ -668,7 +704,6 @@ void NewSpace::Verify(Isolate* isolate) {
             current < top());
 
       HeapObject object = HeapObject::FromAddress(current);
-
       // The first word should be a map, and we expect all map pointers to
       // be in map space or read-only space.
       Map map = object.map();
@@ -692,7 +727,7 @@ void NewSpace::Verify(Isolate* isolate) {
         size_t size = external_string.ExternalPayloadSize();
         external_space_bytes[ExternalBackingStoreType::kExternalString] += size;
       }
-
+      previous = current;
       current += size;
     } else {
       // At end of page, switch to next page.

@@ -863,6 +863,7 @@ void Heap::GarbageCollectionPrologueInSafepoint() {
 
   UpdateNewSpaceAllocationCounter();
   CheckNewSpaceExpansionCriteria();
+  new_space_->ResetParkedAllocationBuffers();
 }
 
 size_t Heap::SizeOfObjects() {
@@ -1570,7 +1571,6 @@ bool Heap::CollectGarbage(AllocationSpace space,
   if (collector == MARK_COMPACTOR) {
     committed_memory_before = CommittedOldGenerationMemory();
   }
-
   {
     tracer()->Start(collector, gc_reason, collector_reason);
     DCHECK(AllowGarbageCollection::IsAllowed());

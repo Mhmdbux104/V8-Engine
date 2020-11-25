@@ -2441,6 +2441,7 @@ TEST(OptimizedAllocationAlwaysInNewSpace) {
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
   heap::SimulateFullSpace(CcTest::heap()->new_space());
+  printf("after simulate full space\n");
   AlwaysAllocateScopeForTesting always_allocate(CcTest::heap());
   v8::Local<v8::Value> res = CompileRun(
       "function c(x) {"
@@ -2463,7 +2464,8 @@ TEST(OptimizedAllocationAlwaysInNewSpace) {
 
   i::Handle<JSReceiver> o =
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res));
-
+  printf("owner: %d %lx %p\n", Page::FromHeapObject(*o)->owner()->identity(),
+         o->address(), Page::FromHeapObject(*o));
   CHECK(Heap::InYoungGeneration(*o));
 }
 
