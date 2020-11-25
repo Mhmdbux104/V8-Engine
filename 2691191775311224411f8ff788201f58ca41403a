@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7173bafb_ba49ab82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-25T10:22:19Z",
+      "side": 1,
+      "message": "unsupported?",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "2691191775311224411f8ff788201f58ca41403a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c4ca0760_50870856",
@@ -31,6 +54,23 @@
       "writtenOn": "2020-11-24T21:21:13Z",
       "side": 1,
       "message": "Please take a look!",
+      "revId": "2691191775311224411f8ff788201f58ca41403a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210b2740_2f33f1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-25T10:22:19Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "2691191775311224411f8ff788201f58ca41403a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
