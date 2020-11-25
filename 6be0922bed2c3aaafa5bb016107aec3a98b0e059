@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05681f1e_01aac52e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T16:41:42Z",
+      "side": 1,
+      "message": "You\u0027re right, I had the logic transposed in my head.",
+      "parentUuid": "dd0d2d5a_fef2a803",
+      "revId": "6be0922bed2c3aaafa5bb016107aec3a98b0e059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8078fdc7_0397f7c7",
