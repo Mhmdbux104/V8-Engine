@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93e4c89_974b9c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T11:07:30Z",
+      "side": 1,
+      "message": "LGTM. Last comment, and I leave that one up to you.",
+      "revId": "d6d761aaebcfcf39bfbd6011c0a4e5159b42b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
