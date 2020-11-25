@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4b7d30_4cd2d2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "Overall LGTM, thanks! I have a couple of comments",
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a616f9ac_29778cef",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "When creating the StringData, we are serializing and we should be on the main thread. Then I think this will return nullptr every time since we wouldn\u0027t have a local isolate attached to the broker (i.e. outside of LocalIsolateScope range).\n\nThis may be why you are getting nullptr and have to check for it in ::IsNeeded (or at least one of the reasons).",
+      "range": {
+        "startLine": 865,
+        "startChar": 35,
+        "endLine": 865,
+        "endChar": 58
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2f3b63_0965f842",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "See method right above (GetFirstChar). Can we do something like that too?",
+      "range": {
+        "startLine": 3226,
+        "startChar": 3,
+        "endLine": 3226,
+        "endChar": 4
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60829624_ccf7d540",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "Are these new includes needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771ba317_408feabd",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "Should we be passing the isolate down here too?",
+      "range": {
+        "startLine": 387,
+        "startChar": 18,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863be8e1_72348748",
+        "filename": "src/objects/string.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-25T09:51:22Z",
+      "side": 1,
+      "message": "WDYT about flipping these arguments and having \n  Vector\u003cconst Char\u003e str, Isolate* isolate \u003d nullptr\n? This would make it so we would have one less method, since both the non-LocalIsolate are the same. This is how I implemented ::Get() for example.\n\nIf you do this change, please update the order in the LocalIsolate one too.",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 47
+      },
+      "revId": "8dd0fbc727ef88fe02c5973fafb70beb86cbe6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
