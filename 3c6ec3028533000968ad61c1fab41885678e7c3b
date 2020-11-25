@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff76dab_78794ee1",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:12:29Z",
+      "side": 1,
+      "message": "Drive-by: This is the first time I\u0027ve seen an entire class declared in an -inl.h. Feels pretty strange.. Could we move it to string.h?",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3639f264_5006cf97",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:12:29Z",
+      "side": 1,
+      "message": "Intended? So both Isolate and LocalIsolate types are called \u0027local_isolate\u0027? Same below. In other spots, LocalIsolate is called \u0027isolate\u0027, a bit confusing :)",
+      "range": {
+        "startLine": 35,
+        "startChar": 52,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c940c150_c7139fcb",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:12:29Z",
+      "side": 1,
+      "message": "Why keep them then? With the removed \u0027override\u0027 on subclasses, they look unrelated to subclass methods. It\u0027s unclear whether there\u0027s virtual dispatch involved in these calls or not.. If possible, I\u0027d prefer removing the base class methods.",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d95812c_ea96e26f",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-25T06:12:29Z",
+      "side": 1,
+      "message": "Maybe a sentence explaining when to use which version, given there\u0027s now two isolate-tied ones + 1.",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
