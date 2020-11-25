@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fe4879_6a9fbf2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-25T01:41:52Z",
+      "side": 1,
+      "message": "This is a duplicate of my previous CL https://chromium-review.googlesource.com/c/v8/v8/+/2376165/; I seem to have lost ownership of my previous CL when I unlinked my work account from an associated gmail account.\nThis is unfortunate, but unless there is a way to regain ownership of the previous CL, this new CL should help to continue the work. \n\nThe Base Patchset here is identical to the final patchset of https://chromium-review.googlesource.com/c/v8/v8/+/2376165/, only rebased. The additional patchsets fix a few build/test errors.",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18030b61_d5ad62a9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6358,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-25T01:41:52Z",
+      "side": 1,
+      "message": "When we build the type conversion nodes for an inlined JSToWasm call we need to pass a FrameState, so that exceptions thrown in this \u0027FromJS\u0027 code are handled correctly.",
+      "range": {
+        "startLine": 6358,
+        "startChar": 15,
+        "endLine": 6358,
+        "endChar": 42
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada9b97f_3a9cd1ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7296,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-25T01:41:52Z",
+      "side": 1,
+      "message": "Now we need to cache two CallDescriptor, without/with FrameState. Same for tagged_non_smi_to_int32_operator_ and tagged_to_float64_operator_ above.",
+      "range": {
+        "startLine": 7296,
+        "startChar": 43,
+        "endLine": 7296,
+        "endChar": 46
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f943ce8_82f41151",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-25T01:41:52Z",
+      "side": 1,
+      "message": "Temporarily set to true fro CQ Dry runs.",
+      "range": {
+        "startLine": 737,
+        "startChar": 47,
+        "endLine": 737,
+        "endChar": 51
+      },
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
