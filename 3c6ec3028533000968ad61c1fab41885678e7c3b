@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2666fbf9_91c363b0",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-25T09:25:30Z",
+      "side": 1,
+      "message": "We have a couple of places where there are free functions declared/defined only in -inl files (without a corresponding .h declaration), I see this as roughly equivalent. Without -inl files, I could imagine this class definition being fully in .cc, rather than in .h, and that pattern does exist elsewhere.",
+      "parentUuid": "85e64b51_cd3d6083",
+      "revId": "3c6ec3028533000968ad61c1fab41885678e7c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3639f264_5006cf97",
