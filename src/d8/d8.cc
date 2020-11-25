@@ -2593,6 +2593,54 @@ void Shell::OnExit(v8::Isolate* isolate) {
 
   delete counters_file_;
   delete counter_map_;
+
+  if (options.simulate_errors) {
+    // Simulate several errors detectable by fuzzers behind a flag.
+    SimulateErrors();
+  }
+}
+
+void Dummy(char* arg) {}
+
+void Shell::SimulateErrors() {
+  // Initialize a fresh RNG to not interfere with JS execution.
+  std::unique_ptr<base::RandomNumberGenerator> rng;
+  int64_t seed = internal::FLAG_random_seed;
+  if (seed != 0) {
+    rng = std::make_unique<base::RandomNumberGenerator>(seed);
+  } else {
+    rng = std::make_unique<base::RandomNumberGenerator>();
+  }
+
+  // Cause an observable difference for differential fuzzing.
+  printf("___fake_difference___\n");
+
+  // Simulate non-sanitizer error types with a certain probability.
+  double p = rng->NextDouble();
+  if (p < 0.2) {
+    FATAL("Fake error.");
+  } else if (p < 0.4) {
+    DCHECK(false);
+  }
+
+  // Simulate undefined behavior.
+  int32_t val = -1;
+  USE(val << 8);
+
+  // Simulate use-after-free.
+  std::vector<bool>* storage = new std::vector<bool>(3);
+  delete storage;
+  USE(storage->at(1));
+
+  // Simulate use-of-uninitialized-value.
+  int uninitialized[1];
+  if (uninitialized[0]) {
+    USE(uninitialized);
+  }
+
+  // Violate CFI.
+  void (*func)() = (void (*)()) & Dummy;
+  func();
 }
 
 static FILE* FOpen(const char* path, const char* mode) {
@@ -3339,6 +3387,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       break;
     } else if (strcmp(argv[i], "--no-arguments") == 0) {
       options.include_arguments = false;
+      argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--simulate-errors") == 0) {
+      options.simulate_errors = true;
       argv[i] = nullptr;
     } else if (strcmp(argv[i], "--stress-opt") == 0) {
       options.stress_opt = true;
