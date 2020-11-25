@@ -4245,6 +4245,46 @@ void Builtins::Generate_DeoptimizationEntry_Lazy(MacroAssembler* masm) {
   Generate_DeoptimizationEntry(masm, DeoptimizeKind::kLazy);
 }
 
+void Builtins::Generate_DynamicMapChecksTrampoline(MacroAssembler* masm) {
+  FrameScope scope(masm, StackFrame::MANUAL);
+  __ EnterFrame(StackFrame::INTERNAL);
+
+  // Only save the registers that the DynamicMapChecks builtin can clobber.
+  DynamicMapChecksDescriptor descriptor;
+  RegList registers = descriptor.allocatable_registers();
+  __ SaveRegisters(registers);
+
+  __ Call(BUILTIN_CODE(masm->isolate(), DynamicMapChecks),
+          RelocInfo::CODE_TARGET);
+
+  Label deopt, bailout;
+  __ cmpq(rax, Immediate(static_cast<int>(DynamicMapChecksStatus::kSuccess)));
+  __ j(not_equal, &deopt);
+
+  __ RestoreRegisters(registers);
+  __ LeaveFrame(StackFrame::INTERNAL);
+  __ Ret();
+
+  __ bind(&deopt);
+  __ cmpq(rax, Immediate(static_cast<int>(DynamicMapChecksStatus::kBailout)));
+  __ j(equal, &bailout);
+
+  if (FLAG_debug_code) {
+    __ cmpq(rax, Immediate(static_cast<int>(DynamicMapChecksStatus::kDeopt)));
+    __ Assert(equal, AbortReason::kExpectedOptimizationSentinel);
+  }
+  __ RestoreRegisters(registers);
+  __ LeaveFrame(StackFrame::INTERNAL);
+  __ Jump(BUILTIN_CODE(masm->isolate(), DeoptimizationEntry_Eager),
+          RelocInfo::CODE_TARGET);
+
+  __ bind(&bailout);
+  __ RestoreRegisters(registers);
+  __ LeaveFrame(StackFrame::INTERNAL);
+  __ Jump(BUILTIN_CODE(masm->isolate(), DeoptimizationEntry_Bailout),
+          RelocInfo::CODE_TARGET);
+}
+
 #undef __
 
 }  // namespace internal
