@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba3ad79_b56160b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T13:40:46Z",
+      "side": 1,
+      "message": "Jakob / Mythri - this is the approach I\u0027ve been looking at to reduce the dynamic map codegen. I\u0027ve only got x64 support right now, but will add ports once you are both reasonably happy with the approach. PTAL, thanks.",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc16ce2_a1133e03",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps2.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-25T13:40:46Z",
+      "side": 1,
+      "message": "This change is due to removing the TryMigrateInstance from the builtin.",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
