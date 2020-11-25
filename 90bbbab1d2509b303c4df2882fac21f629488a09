@@ -16,6 +16,109 @@
       "message": "Added the 1 mutex held case. Since it started to have more complicated logic I added some extra DCHECKs for good measure.",
       "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf619543_3e537467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T18:39:27Z",
+      "side": 1,
+      "message": "Thanks, this indeed looks like the right approach. The code is overly complex though, I suggest some simplifications below.",
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b968a42f_81498935",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T18:39:27Z",
+      "side": 1,
+      "message": "Simpler:\nreturn single_held_shared_mutex !\u003d shared_mutex \u0026\u0026\n  (!held_shared_mutexes || held_shared_mutexes.count(shared_mutex) \u003d\u003d 0);",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0569cdf1_335c709d",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T18:39:27Z",
+      "side": 1,
+      "message": "You can use an initializer list when constructing the set:\nheld_shared_mutexes \u003d new TSet({single_held_shared_mutex, shared_mutex});\nsingle_held_shared_mutex \u003d nullptr;",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18caeec_c95a27b6",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T18:39:27Z",
+      "side": 1,
+      "message": "if (single_held_shared_mutex \u003d\u003d shared_mutex) {\n  single_held_shared_mutex \u003d nullptr;\n  return true;\n}\nif (held_shared_mutexes \u0026\u0026 held_shared_mutexes-\u003eerase(shared_mutex)) {\n  ...\n  return true;\n}\nreturn false;",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ed9644_9b676f8f",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T18:39:27Z",
+      "side": 1,
+      "message": "I would suggest to skip this optimization, and just keep the set as long as it\u0027s not empty. I.e. just\nif (held_shared_mutexes.empty()) {\n  delete held_shared_mutexes;\n  held_shared_mutexes \u003d nullptr;\n}",
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
