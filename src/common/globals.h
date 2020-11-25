@@ -472,6 +472,7 @@ enum class DeoptimizeKind : uint8_t {
   kSoft,
   kBailout,
   kLazy,
+  kEagerWithResume,
 };
 constexpr DeoptimizeKind kFirstDeoptimizeKind = DeoptimizeKind::kEager;
 constexpr DeoptimizeKind kLastDeoptimizeKind = DeoptimizeKind::kLazy;
@@ -490,6 +491,8 @@ inline std::ostream& operator<<(std::ostream& os, DeoptimizeKind kind) {
       return os << "Lazy";
     case DeoptimizeKind::kBailout:
       return os << "Bailout";
+    case DeoptimizeKind::kEagerWithResume:
+      return os << "EagerMaybeResume";
   }
 }
 

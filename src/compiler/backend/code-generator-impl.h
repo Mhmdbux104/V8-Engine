@@ -211,6 +211,7 @@ class DeoptimizationExit : public ZoneObject {
   }
   SourcePosition pos() const { return pos_; }
   Label* label() { return &label_; }
+  Label* continue_label() { return &continue_label_; }
   BailoutId bailout_id() const { return bailout_id_; }
   int translation_id() const { return translation_id_; }
   int pc_offset() const { return pc_offset_; }
@@ -227,6 +228,7 @@ class DeoptimizationExit : public ZoneObject {
   int deoptimization_id_;
   const SourcePosition pos_;
   Label label_;
+  Label continue_label_;
   const BailoutId bailout_id_;
   const int translation_id_;
   const int pc_offset_;
