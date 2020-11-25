@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "414b57eb731e493af0d3a10d2c4b873a68928c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec1f2fa_0c80ad2b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T15:51:30Z",
+      "side": 1,
+      "message": "Maybe say that this is caught by ASan, whereas the next thing is caught by MSan.",
+      "revId": "414b57eb731e493af0d3a10d2c4b873a68928c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538ce8a3_0a05ac2e",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-25T15:51:30Z",
+      "side": 1,
+      "message": "This needs to be removed, since the call is also not guarded by an ifdef now.",
+      "revId": "414b57eb731e493af0d3a10d2c4b873a68928c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
