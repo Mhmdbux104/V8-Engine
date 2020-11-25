@@ -2463,7 +2463,6 @@ TEST(OptimizedAllocationAlwaysInNewSpace) {
 
   i::Handle<JSReceiver> o =
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res));
-
   CHECK(Heap::InYoungGeneration(*o));
 }
 
