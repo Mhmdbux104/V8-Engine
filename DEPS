@@ -256,7 +256,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '41850cbe98f0a78e228b31506244cef91b76d10b',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '69ddb34a8c47a846ba557e5e4f134ad04d494563',
   'tools/luci-go': {
       'packages': [
         {
