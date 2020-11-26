@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d949c5c9_28041a8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-26T15:17:32Z",
+      "side": 1,
+      "message": "Well, you can\u0027t easily pass a mutable slice to a part of the code that works with const slices, even though that\u0027s semantically sound. We could add an explicit conversion to enable this, so it\u0027s not a showstopper.",
+      "parentUuid": "4d19ac2e_b4807ca8",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4937466_52e0975d",
@@ -100,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c46ec63e_5d1631fe",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-26T15:17:32Z",
+      "side": 1,
+      "message": "Yes, this is correct under the assumption that the length is non-negative: A negative index is mapped to a big positive number for an unsigned comparison.",
+      "parentUuid": "374d0090_94b15501",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9104ed7c_b75cb7a2",
         "filename": "src/builtins/torque-internal.tq",
         "patchSetId": 3
@@ -134,6 +182,30 @@
       "writtenOn": "2020-11-26T14:13:12Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary here and above.",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e84abd_bdf99309",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-26T15:17:32Z",
+      "side": 1,
+      "message": "True, but I find it easier to read this way, because we are guaranteed to have a value here. Above, it could also hide a bug if we didn\u0027t unpack the optional.",
+      "parentUuid": "4dccbd8e_8e27e2bd",
       "range": {
         "startLine": 149,
         "startChar": 15,
