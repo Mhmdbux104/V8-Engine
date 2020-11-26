@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "45bf3471a06c5b4b5310c6e22566d4360d374db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c7d179_972f5263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-26T12:00:13Z",
+      "side": 1,
+      "message": "Thanks for the fix and the improved comment(s). Can we add a regression test for this?",
+      "revId": "45bf3471a06c5b4b5310c6e22566d4360d374db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
