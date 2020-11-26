@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f23970b_4bfeeae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-26T13:48:22Z",
+      "side": 1,
+      "message": "Alright, let\u0027s land this and see how it goes on the Clusterfuzz side. If https://crbug.com/983128 has too much negative impact on the daily variance, we can either fix it on CF side or think about several deterministic flags.",
+      "revId": "189e6d6b5db00d3a25df52152175a85899fed23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
