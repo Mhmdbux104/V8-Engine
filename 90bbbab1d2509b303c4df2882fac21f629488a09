@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47558f5_b3ddb2af",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-26T09:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b968a42f_81498935",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0569cdf1_335c709d",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-25T18:39:27Z",
       "side": 1,
       "message": "You can use an initializer list when constructing the set:\nheld_shared_mutexes \u003d new TSet({single_held_shared_mutex, shared_mutex});\nsingle_held_shared_mutex \u003d nullptr;",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbaa9a7_aee10665",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-26T09:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0569cdf1_335c709d",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb94728c_0eca1fce",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-26T09:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18caeec_c95a27b6",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ed9644_9b676f8f",
@@ -117,6 +189,24 @@
       "writtenOn": "2020-11-25T18:39:27Z",
       "side": 1,
       "message": "I would suggest to skip this optimization, and just keep the set as long as it\u0027s not empty. I.e. just\nif (held_shared_mutexes.empty()) {\n  delete held_shared_mutexes;\n  held_shared_mutexes \u003d nullptr;\n}",
+      "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ac49f8_a03603a5",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-26T09:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ed9644_9b676f8f",
       "revId": "90bbbab1d2509b303c4df2882fac21f629488a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
