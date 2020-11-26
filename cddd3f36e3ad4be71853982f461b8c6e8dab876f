@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f8c067_0bc21459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-26T14:01:26Z",
+      "side": 1,
+      "message": "PTAL. Will discuss the expected number of cases in the doc.",
+      "revId": "cddd3f36e3ad4be71853982f461b8c6e8dab876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
