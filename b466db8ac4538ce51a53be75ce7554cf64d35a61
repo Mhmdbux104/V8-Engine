@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6169b2ee_3d087845",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-26T11:46:12Z",
+      "side": 1,
+      "message": "If I add:\n\n- external-reference.h:\n#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE(V)                                \\\n...\n  V(address_of_thread_in_wasm_flag, \"thread_in_wasm_flag\")                     \\\n\n- external-reference.cc:\nExternalReference ExternalReference::address_of_thread_in_wasm_flag(\n    Isolate* isolate) {\n  return ExternalReference(isolate-\u003ethread_in_wasm_flag_address());\n}\n\n- isolate.h:\n  Address thread_in_wasm_flag_address() {\n    return thread_local_top()-\u003ethread_in_wasm_flag_address_;\n  }\n\n\n- builtins-wasm-gen.cc:\nTF_BUILTIN(JSToWasmLazyDeoptContinuation, WasmBuiltinsAssembler) {\n  // Reset thread_in_wasm_flag.\n  TNode\u003cExternalReference\u003e thread_in_wasm_flag_address \u003d ExternalConstant(\n      ExternalReference::address_of_thread_in_wasm_flag(isolate()));\n  StoreNoWriteBarrier(MachineRepresentation::kWord32, thread_in_wasm_flag_address,\n      Int32Constant(0));\n  ...\n}\n\nI get, in mksnapshot:\nUnknown external reference 00000136006F3840.\n\u003cunresolved\u003e\nReturn code is C0000005\n\nand debugging:\n \tv8_libbase.dll!v8::base::OS::Abort() Line 928\tC++\n\u003e\tmksnapshot.exe!v8::internal::ExternalReferenceEncoder::Encode(unsigned __int64 address) Line 80\tC++\n \tmksnapshot.exe!v8::internal::TurboAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(v8::internal::Isolate * isolate, const v8::internal::ExternalReference \u0026 reference) Line 105\tC++\n \tmksnapshot.exe!v8::internal::TurboAssemblerBase::IndirectLoadExternalReference(v8::internal::Register destination, v8::internal::ExternalReference reference) Line 74\tC++\n \tmksnapshot.exe!v8::internal::TurboAssembler::Move(v8::internal::Register dst, v8::internal::ExternalReference ext) Line 1064\tC++\n \tmksnapshot.exe!v8::internal::compiler::CodeGenerator::AssembleMove::\u003cunnamed-tag\u003e::operator()(v8::internal::Register dst, v8::internal::compiler::Constant src) Line 4650\tC++\n \tmksnapshot.exe!v8::internal::compiler::CodeGenerator::AssembleMove(v8::internal::compiler::InstructionOperand * source, v8::internal::compiler::InstructionOperand * destination) Line 4773\tC++\n \t... \tmksnapshot.exe!v8::internal::compiler::AssembleCodePhase::Run(v8::internal::compiler::PipelineData * data, v8::internal::Zone * temp_zone) Line 2370\tC++\n \t...\nmksnapshot.exe!v8::internal::compiler::CodeAssembler::GenerateCode(v8::internal::compiler::CodeAssemblerState * state, const v8::internal::AssemblerOptions \u0026 options, const v8::internal::ProfileDataFromFile * profile_data) Line 186\t\n\nIt cannot find an address in the ExternalReferenceEncoder map... What am I missing?",
+      "parentUuid": "9eb61656_59ba4221",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55f1e689_64c30d30",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 2
@@ -241,6 +259,24 @@
       "side": 1,
       "message": "Just using TypeConversionStackParameterDescriptor is unexpected too.. Wdyt about defining e.g. a \n\n OneStackParameterDescriptor\n\ntogether with typedefs\n\n using TypeConversionStackParameterDescriptor \u003d OneStackParameterDescriptor;\n using JSToWasmCallDescriptor \u003d OneStackParameterDescriptor;",
       "parentUuid": "3c14f9a2_1571ddf5",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb10fe7_25eb2922",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-26T11:46:12Z",
+      "side": 1,
+      "message": "It is not possible to share the same class for two interface descriptor. In:\n\n#define DECLARE_DESCRIPTOR(name, base)                                         \\\n  DECLARE_DESCRIPTOR_WITH_BASE(name, base)                                     \\\n protected:                                                                    \\\n  void InitializePlatformSpecific(CallInterfaceDescriptorData* data) override; \\\n  name(CallDescriptors::Key key) : base(key) {}                                \\\n\nthe name is used as a key in:\n\n#define DEF_KEY(name, ...) \\\n  CallDescriptors::Key name##Descriptor::key() { return CallDescriptors::name; }\nINTERFACE_DESCRIPTOR_LIST(DEF_KEY)\n#undef DEF_KEY\n\nIt is possible to reuse \u0027OneStackParameterDescriptor\u0027 without typedefs, otherwise the alternative is to create two different descriptor classes.",
+      "parentUuid": "015c193d_990596d1",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -364,6 +400,24 @@
       "side": 1,
       "message": "The name is fine, the placement was unexpected; as a JS operator, it should got into the correct list here, be defined in js-operator.h, and have a node wrapper defined in js-operator.h.",
       "parentUuid": "0ce6ef52_8d05cdb1",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e1f886_12544d6f",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-26T11:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8b1995_01016111",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

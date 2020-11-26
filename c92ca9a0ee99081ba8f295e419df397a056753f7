@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0659df36_bbb40e8a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-26T11:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4866795b_4fb525ee",
+      "range": {
+        "startLine": 3505,
+        "startChar": 29,
+        "endLine": 3506,
+        "endChar": 74
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94ef3824_f9a1bef3",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-26T07:22:41Z",
       "side": 1,
       "message": "This should go into the appropriate JS list now.",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a325d9_611ce923",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-26T11:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ef3824_f9a1bef3",
       "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
