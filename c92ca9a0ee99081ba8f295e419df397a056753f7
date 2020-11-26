@@ -39,6 +39,40 @@
       "message": "This should go into the appropriate JS list now.",
       "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd977d16_9c578c4e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6533,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "Nit: It is not good to do a refactoring like this one as part of such a big CL. The big CL is already complicated enough by itself. I would even prefer that you extract this refactoring from this CL and land it as a separate CL.\n\nAbout the refactoring itself, I\u0027m not 100% convinced that it makes the code better. It\u0027s easy to miss when the ModifyThreadInWasmFlagScope closes and emits nodes that reset the thread-in-wasm flag. I think it\u0027s better to reset the flag explicitly, to make it obvious that something is happening after the call.",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62f9e17_1592de6d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7317,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "Can you add a comment here why you cache two different operators and not just one? How can it even happen that both different operators are used at the same time?",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -824,6 +824,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73c625f_28fe3ef1",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "709f3c7f_e3c762bd",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d128ef98_68cc34c0",
@@ -855,6 +873,24 @@
       "side": 1,
       "message": "The same macro is defined in test-grow-memory.cc and test-run-wasm-module.cc.",
       "parentUuid": "d128ef98_68cc34c0",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e29d9ae_5c9924cd",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "It would be good to remove the macro in these files as well. However, not in this CL.",
+      "parentUuid": "fc041f9d_be8eb8d2",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1031,6 +1067,24 @@
       "side": 1,
       "message": "Not sure if I am missing something here, but I double-checked and the additional call to test() is not necessary, I see the compiled code being called.",
       "parentUuid": "ae7ffa28_7204280c",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8448870_0d07096e",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94fbf55b_40d006fe",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1305,6 +1359,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d834109e_955dd46e",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1442cda3_02b15d0b",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8c90df9_797d3226",
@@ -1535,6 +1607,24 @@
       "side": 1,
       "message": "I copied the structure of TEST(FastApiCalls).",
       "parentUuid": "312070b9_c2248efa",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013c8d46_d41c7e19",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-26T11:15:42Z",
+      "side": 1,
+      "message": "I don\u0027t know about this particular test. Maybe there is a reason why all tests are put into a single function there. Here I don\u0027t see a good reason. int test-streaming-compilation.cc we use a macro to share the setup code between different tests. If you cannot think of a better way, you can also use such a macro here.",
+      "parentUuid": "09e2d5e3_8b8a22b5",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
