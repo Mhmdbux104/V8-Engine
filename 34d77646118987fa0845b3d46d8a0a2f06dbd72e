@@ -33,6 +33,24 @@
       "message": "The change LGTM. What about the remaining failure in the odroid job?",
       "revId": "34d77646118987fa0845b3d46d8a0a2f06dbd72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cda4b8_ded47340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-26T01:51:12Z",
+      "side": 1,
+      "message": "I missed that, fixed in latest PS, thanks!",
+      "parentUuid": "a3fef21e_5be1e1b9",
+      "revId": "34d77646118987fa0845b3d46d8a0a2f06dbd72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
