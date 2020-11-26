@@ -33,6 +33,7 @@ class JSSet : public TorqueGeneratedJSSet<JSSet, JSCollection> {
   static void Initialize(Handle<JSSet> set, Isolate* isolate);
   static void Clear(Isolate* isolate, Handle<JSSet> set);
   void Rehash(Isolate* isolate);
+  void Rehash(LocalIsolate* isolate) { UNREACHABLE(); }
 
   // Dispatched behavior.
   DECL_PRINTER(JSSet)
@@ -60,6 +61,7 @@ class JSMap : public TorqueGeneratedJSMap<JSMap, JSCollection> {
   static void Initialize(Handle<JSMap> map, Isolate* isolate);
   static void Clear(Isolate* isolate, Handle<JSMap> map);
   void Rehash(Isolate* isolate);
+  void Rehash(LocalIsolate* isolate) { UNREACHABLE(); }
 
   // Dispatched behavior.
   DECL_PRINTER(JSMap)

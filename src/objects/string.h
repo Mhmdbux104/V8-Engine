@@ -170,7 +170,8 @@ class String : public TorqueGeneratedString<String, Name> {
     friend class IterableSubString;
   };
 
-  void MakeThin(Isolate* isolate, String canonical);
+  template <typename LocalIsolate>
+  void MakeThin(LocalIsolate* isolate, String canonical);
 
   template <typename Char>
   V8_INLINE Vector<const Char> GetCharVector(
@@ -218,6 +219,7 @@ class String : public TorqueGeneratedString<String, Name> {
   // be used.
   V8_INLINE uint16_t Get(int index, Isolate* isolate = nullptr);
   V8_INLINE uint16_t Get(int index, LocalIsolate* local_isolate);
+  V8_INLINE uint16_t Get(int index, const SharedStringAccessGuardIfNeeded&);
 
   // ES6 section 7.1.3.1 ToNumber Applied to the String Type
   static Handle<Object> ToNumber(Isolate* isolate, Handle<String> subject);
@@ -531,6 +533,10 @@ class String : public TorqueGeneratedString<String, Name> {
   template <class Visitor>
   static inline ConsString VisitFlat(Visitor* visitor, String string,
                                      int offset = 0);
+  template <class Visitor>
+  static inline ConsString VisitFlat(
+      Visitor* visitor, String string,
+      const SharedStringAccessGuardIfNeeded& access_guard, int offset = 0);
 
   template <typename LocalIsolate>
   static Handle<FixedArray> CalculateLineEnds(LocalIsolate* isolate,
@@ -541,9 +547,6 @@ class String : public TorqueGeneratedString<String, Name> {
   friend class Name;
   friend class StringTableInsertionKey;
   friend class InternalizedStringKey;
-
-  // Implementation of the Get() public methods. Do not use directly.
-  V8_INLINE uint16_t GetImpl(int index);
 
   // Implementation of the IsEqualTo() public methods. Do not use directly.
   template <typename Char>
@@ -557,6 +560,8 @@ class String : public TorqueGeneratedString<String, Name> {
   // Slow case of String::Equals.  This implementation works on any strings
   // but it is most efficient on strings that are almost flat.
   V8_EXPORT_PRIVATE bool SlowEquals(String other);
+  V8_EXPORT_PRIVATE bool SlowEquals(String other,
+                                    const SharedStringAccessGuardIfNeeded&);
 
   V8_EXPORT_PRIVATE static bool SlowEquals(Isolate* isolate, Handle<String> one,
                                            Handle<String> two);
@@ -567,6 +572,8 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Compute and set the hash code.
   V8_EXPORT_PRIVATE uint32_t ComputeAndSetHash();
+  V8_EXPORT_PRIVATE uint32_t
+  ComputeAndSetHash(const SharedStringAccessGuardIfNeeded&);
 
   TQ_OBJECT_CONSTRUCTORS(String)
 };

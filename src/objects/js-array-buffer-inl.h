@@ -31,6 +31,10 @@ void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kBackingStoreOffset, isolate);
 }
 
+void JSArrayBuffer::AllocateExternalPointerEntries(LocalIsolate* isolate) {
+  UNREACHABLE();
+}
+
 size_t JSArrayBuffer::byte_length() const {
   return ReadField<size_t>(kByteLengthOffset);
 }
@@ -49,6 +53,10 @@ void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value) {
   WriteExternalPointerField(kBackingStoreOffset, isolate,
                             reinterpret_cast<Address>(value),
                             kArrayBufferBackingStoreTag);
+}
+
+void JSArrayBuffer::set_backing_store(LocalIsolate* isolate, void* value) {
+  UNREACHABLE();
 }
 
 uint32_t JSArrayBuffer::GetBackingStoreRefForDeserialization() const {
@@ -188,6 +196,9 @@ bool JSArrayBufferView::WasDetached() const {
 void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kExternalPointerOffset, isolate);
 }
+void JSTypedArray::AllocateExternalPointerEntries(LocalIsolate* isolate) {
+  UNREACHABLE();
+}
 
 size_t JSTypedArray::length() const { return ReadField<size_t>(kLengthOffset); }
 
@@ -265,12 +276,22 @@ void JSTypedArray::SetOffHeapDataPtr(Isolate* isolate, void* base,
   DCHECK_EQ(address, reinterpret_cast<Address>(DataPtr()));
 }
 
+void JSTypedArray::SetOffHeapDataPtr(LocalIsolate* isolate, void* base,
+                                     Address offset) {
+  UNREACHABLE();
+}
+
 void JSTypedArray::SetOnHeapDataPtr(Isolate* isolate, HeapObject base,
                                     Address offset) {
   set_base_pointer(base);
   set_external_pointer(
       isolate, offset + ExternalPointerCompensationForOnHeapArray(isolate));
   DCHECK_EQ(base.ptr() + offset, reinterpret_cast<Address>(DataPtr()));
+}
+
+void JSTypedArray::SetOnHeapDataPtr(LocalIsolate* isolate, HeapObject base,
+                                    Address offset) {
+  UNREACHABLE();
 }
 
 bool JSTypedArray::is_on_heap() const {
@@ -311,10 +332,18 @@ void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kDataPointerOffset, isolate);
 }
 
+void JSDataView::AllocateExternalPointerEntries(LocalIsolate* isolate) {
+  UNREACHABLE();
+}
+
 void JSDataView::set_data_pointer(Isolate* isolate, void* value) {
   WriteExternalPointerField(kDataPointerOffset, isolate,
                             reinterpret_cast<Address>(value),
                             kDataViewDataPointerTag);
+}
+
+void JSDataView::set_data_pointer(LocalIsolate* isolate, void* value) {
+  UNREACHABLE();
 }
 
 }  // namespace internal

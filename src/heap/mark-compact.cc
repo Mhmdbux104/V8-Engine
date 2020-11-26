@@ -2269,7 +2269,7 @@ void MarkCompactCollector::ClearFullMapTransitions() {
         if (constructor_or_backpointer.IsSmi()) {
           DCHECK(isolate()->has_active_deserializer());
           DCHECK_EQ(constructor_or_backpointer,
-                    Deserializer::uninitialized_field_value());
+                    UninitializedDeserializerFieldValue());
           continue;
         }
         Map parent = Map::cast(map.constructor_or_backpointer());

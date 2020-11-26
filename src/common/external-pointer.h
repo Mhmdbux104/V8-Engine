@@ -31,6 +31,11 @@ V8_INLINE void InitExternalPointerField(Address field_address,
 V8_INLINE void InitExternalPointerField(Address field_address, Isolate* isolate,
                                         Address value, ExternalPointerTag tag);
 
+V8_INLINE void InitExternalPointerField(Address address, LocalIsolate* isolate,
+                                        Address value, ExternalPointerTag tag) {
+  UNREACHABLE();
+}
+
 // Reads external pointer for the field, and decodes it if the sandbox is
 // enabled.
 V8_INLINE Address ReadExternalPointerField(Address field_address,

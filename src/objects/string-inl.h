@@ -9,6 +9,7 @@
 #include "src/common/external-pointer-inl.h"
 #include "src/common/external-pointer.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate-utils.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions-inl.h"
@@ -567,15 +568,15 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 uint16_t String::Get(int index, Isolate* isolate) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
-  return GetImpl(index);
+  return Get(index, SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
 uint16_t String::Get(int index, LocalIsolate* local_isolate) {
-  SharedStringAccessGuardIfNeeded scope(local_isolate);
-  return GetImpl(index);
+  return Get(index, SharedStringAccessGuardIfNeeded(local_isolate));
 }
 
-uint16_t String::GetImpl(int index) {
+uint16_t String::Get(int index,
+                     const SharedStringAccessGuardIfNeeded& access_guard) {
   DCHECK(index >= 0 && index < length());
 
   class StringGetDispatcher : public AllStatic {
@@ -622,9 +623,20 @@ String String::GetUnderlying() {
   return TaggedField<String, kUnderlyingOffset>::load(*this);
 }
 
+// static
 template <class Visitor>
 ConsString String::VisitFlat(Visitor* visitor, String string,
                              const int offset) {
+  DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(string));
+  return VisitFlat(visitor, string,
+                   SharedStringAccessGuardIfNeeded::NotNeeded(), offset);
+}
+
+// static
+template <class Visitor>
+ConsString String::VisitFlat(
+    Visitor* visitor, String string,
+    const SharedStringAccessGuardIfNeeded& access_guard, const int offset) {
   DisallowGarbageCollection no_gc;
   int slice_offset = offset;
   const int length = string.length();
@@ -634,13 +646,15 @@ ConsString String::VisitFlat(Visitor* visitor, String string,
     switch (type & (kStringRepresentationMask | kStringEncodingMask)) {
       case kSeqStringTag | kOneByteStringTag:
         visitor->VisitOneByteString(
-            SeqOneByteString::cast(string).GetChars(no_gc) + slice_offset,
+            SeqOneByteString::cast(string).GetChars(no_gc, access_guard) +
+                slice_offset,
             length - offset);
         return ConsString();
 
       case kSeqStringTag | kTwoByteStringTag:
         visitor->VisitTwoByteString(
-            SeqTwoByteString::cast(string).GetChars(no_gc) + slice_offset,
+            SeqTwoByteString::cast(string).GetChars(no_gc, access_guard) +
+                slice_offset,
             length - offset);
         return ConsString();
 
