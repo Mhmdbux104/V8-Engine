@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4866795b_4fb525ee",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T07:22:41Z",
+      "side": 1,
+      "message": "If you like, a way to avoid the ternary here would be to use ArgumentIndex (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-operator.h;l\u003d1289;drc\u003dcdcf3c313417ed65871c899f4aa44225e93368c0), which does not depend on ArgumentCount.",
+      "range": {
+        "startLine": 3505,
+        "startChar": 29,
+        "endLine": 3506,
+        "endChar": 74
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ef3824_f9a1bef3",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T07:22:41Z",
+      "side": 1,
+      "message": "This should go into the appropriate JS list now.",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

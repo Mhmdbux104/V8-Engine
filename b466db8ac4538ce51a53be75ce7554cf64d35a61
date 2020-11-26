@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eb61656_59ba4221",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T07:22:41Z",
+      "side": 1,
+      "message": "How does it fail? The value at mksnapshot-time shouldn\u0027t matter since it\u0027s only used when the builtin runs. As an example, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/external-reference.cc;l\u003d480;drc\u003df47e59e045404c6829514f13b3a009354a355a7e (and its uses).",
+      "parentUuid": "51b44e06_6104661f",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55f1e689_64c30d30",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 2
@@ -205,6 +223,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a8770587_ce79fcd0",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015c193d_990596d1",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T07:22:41Z",
+      "side": 1,
+      "message": "Just using TypeConversionStackParameterDescriptor is unexpected too.. Wdyt about defining e.g. a \n\n OneStackParameterDescriptor\n\ntogether with typedefs\n\n using TypeConversionStackParameterDescriptor \u003d OneStackParameterDescriptor;\n using JSToWasmCallDescriptor \u003d OneStackParameterDescriptor;",
+      "parentUuid": "3c14f9a2_1571ddf5",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +346,24 @@
       "side": 1,
       "message": "I think this is a new kind of JSCall, so it is a JS operator? What could be a better name in your opinion?\nMoved the operator from simplified-operators.h into js-operator.h.",
       "parentUuid": "3d212f47_a337c231",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8b1995_01016111",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T07:22:41Z",
+      "side": 1,
+      "message": "The name is fine, the placement was unexpected; as a JS operator, it should got into the correct list here, be defined in js-operator.h, and have a node wrapper defined in js-operator.h.",
+      "parentUuid": "0ce6ef52_8d05cdb1",
       "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
