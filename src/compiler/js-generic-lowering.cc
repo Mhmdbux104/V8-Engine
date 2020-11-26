@@ -839,7 +839,8 @@ void JSGenericLowering::LowerJSConstructForwardVarargs(Node* node) {
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       zone(), callable.descriptor(), arg_count + 1, flags);
   Node* stub_code = jsgraph()->HeapConstant(callable.code());
-  Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+  Node* stub_arity =
+      jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
   Node* start_index = jsgraph()->Uint32Constant(p.start_index());
   Node* receiver = jsgraph()->UndefinedConstant();
   node->InsertInput(zone(), 0, stub_code);
@@ -872,7 +873,8 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* stub_arity =
+        jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
     Node* receiver = jsgraph()->UndefinedConstant();
     Node* feedback_vector = node->RemoveInput(n.FeedbackVectorIndex());
@@ -896,7 +898,8 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* stub_arity =
+        jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
     Node* receiver = jsgraph()->UndefinedConstant();
     node->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 0, stub_code);
@@ -1001,7 +1004,8 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
 
     // The single available register is needed for `slot`, thus `spread` remains
     // on the stack here.
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count - kTheSpread);
+    Node* stub_arity = jsgraph()->Int32Constant(
+        arg_count + kArgcAdditionForReceiver - kTheSpread);
     Node* receiver = jsgraph()->UndefinedConstant();
     Node* feedback_vector = node->RemoveInput(n.FeedbackVectorIndex());
     Node* spread = node->RemoveInput(n.LastArgumentIndex());
@@ -1033,7 +1037,8 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
 
     // We pass the spread in a register, not on the stack.
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count - kTheSpread);
+    Node* stub_arity = jsgraph()->Int32Constant(
+        arg_count + kArgcAdditionForReceiver - kTheSpread);
     Node* receiver = jsgraph()->UndefinedConstant();
     DCHECK(n.FeedbackVectorIndex() > n.LastArgumentIndex());
     node->RemoveInput(n.FeedbackVectorIndex());
@@ -1059,7 +1064,8 @@ void JSGenericLowering::LowerJSCallForwardVarargs(Node* node) {
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       zone(), callable.descriptor(), arg_count + 1, flags);
   Node* stub_code = jsgraph()->HeapConstant(callable.code());
-  Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+  Node* stub_arity =
+      jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
   Node* start_index = jsgraph()->Uint32Constant(p.start_index());
   node->InsertInput(zone(), 0, stub_code);
   node->InsertInput(zone(), 2, stub_arity);
@@ -1083,7 +1089,8 @@ void JSGenericLowering::LowerJSCall(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + 1, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* stub_arity =
+        jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 2, stub_arity);
@@ -1096,7 +1103,8 @@ void JSGenericLowering::LowerJSCall(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + 1, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* stub_arity =
+        jsgraph()->Int32Constant(arg_count + kArgcAdditionForReceiver);
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 2, stub_arity);
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
@@ -1192,7 +1200,8 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
 
     // We pass the spread in a register, not on the stack.
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count - kTheSpread);
+    Node* stub_arity = jsgraph()->Int32Constant(
+        arg_count + kArgcAdditionForReceiver - kTheSpread);
 
     // Register argument inputs are followed by stack argument inputs (such as
     // feedback_vector). Both are listed in ascending order. Note that
@@ -1224,7 +1233,8 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
 
     // We pass the spread in a register, not on the stack.
-    Node* stub_arity = jsgraph()->Int32Constant(arg_count - kTheSpread);
+    Node* stub_arity = jsgraph()->Int32Constant(
+        arg_count + kArgcAdditionForReceiver - kTheSpread);
 
     // Shuffling inputs.
     // Before: {target, receiver, ...args, spread, vector}.

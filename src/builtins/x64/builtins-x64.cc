@@ -252,7 +252,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
 
   // TODO(pthier): InvokeFunction expects the receiver to be included in rax.
   // Remove the following statement once argc on the stack includes the
-  // receiver.
+  // receiver. Remove the following statement once the receiver is included in
+  // the argument count on the stack.
   if (kArgcAdditionForReceiver != 0) {
     __ addq(rax, Immediate(kArgcAdditionForReceiver));
   }
@@ -1357,12 +1358,6 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   __ PushReturnAddressFrom(kScratchRegister);  // Re-push return address.
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
-    // TODO(pthier): CallWithSpread still expects argument count without
-    // receiver. Remove the following statement once it does expect argc
-    // including the reciever.
-    if (kArgcAdditionForReceiver != 0) {
-      __ subq(rax, Immediate(kArgcAdditionForReceiver));
-    }
     __ Jump(BUILTIN_CODE(masm->isolate(), CallWithSpread),
             RelocInfo::CODE_TARGET);
   } else {
@@ -1393,13 +1388,6 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   //           they are to be pushed onto the stack.
   // -----------------------------------
   __ AssertReceiverInArgc();
-  if (kArgcAdditionForReceiver != 0) {
-    // Subtract receiver from argument count on entry until all builtins handle
-    // it correctly.
-    // TODO(pthier): Remove the following line once ArrayConstructorImpl and
-    // Construct with spread expect argc including the receiver.
-    __ subq(rax, Immediate(kArgcAdditionForReceiver));
-  }
 
   Label stack_overflow;
 
@@ -1414,8 +1402,14 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     __ decl(rax);
   }
 
+  // Don't push the receiver
+  Register argc_without_receiver = rax;
+  if (kArgcAdditionForReceiver != 0) {
+    __ leaq(r11, Operand(rax, -kArgcAdditionForReceiver));
+    argc_without_receiver = r11;
+  }
   // rcx and r8 will be modified.
-  Generate_InterpreterPushArgs(masm, rax, rcx, r8);
+  Generate_InterpreterPushArgs(masm, argc_without_receiver, rcx, r8);
 
   // Push slot for the receiver to be constructed.
   __ Push(Immediate(0));
@@ -1435,23 +1429,19 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     // context at this point).
     __ AssertFunction(rdi);
     // TODO(pthier): ArrayConstructorImpl still expects rax without receiver.
+    // Remove the following statement once ArrayConstructorImpl expects the
+    // receiver to be included in rax.
+    if (kArgcAdditionForReceiver != 0) {
+      __ subq(rax, Immediate(kArgcAdditionForReceiver));
+    }
     // Jump to the constructor function (rax, rbx, rdx passed on).
     Handle<Code> code = BUILTIN_CODE(masm->isolate(), ArrayConstructorImpl);
     __ Jump(code, RelocInfo::CODE_TARGET);
   } else if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
-    // TODO(pthier): ConstructWithSpread still expects rax without receiver.
-    // Call the constructor (rax, rdx, rdi passed on).
     __ Jump(BUILTIN_CODE(masm->isolate(), ConstructWithSpread),
             RelocInfo::CODE_TARGET);
   } else {
     DCHECK_EQ(InterpreterPushArgsMode::kOther, mode);
-    // Construct expects the argument count including the receiver.
-    // TODO(pthier): Remove the following line once ArrayConstructorImpl and
-    // ConstructWithSpread expect argc including the receiver and therefore
-    // don't need to sub 1 on entry.
-    if (kArgcAdditionForReceiver != 0) {
-      __ addq(rax, Immediate(kArgcAdditionForReceiver));
-    }
     // Call the constructor (rax, rdx, rdi passed on).
     __ Jump(BUILTIN_CODE(masm->isolate(), Construct), RelocInfo::CODE_TARGET);
   }
@@ -2057,16 +2047,13 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
   // ----------- S t a t e -------------
   //  -- rdi    : target
-  //  -- rax    : number of parameters on the stack (not including the receiver)
+  //  -- rax    : number of parameters on the stack (including the receiver)
   //  -- rbx    : arguments list (a FixedArray)
   //  -- rcx    : len (number of elements to push from args)
   //  -- rdx    : new.target (for [[Construct]])
   //  -- rsp[0] : return address
   // -----------------------------------
-
-  // TODO(pthier): CallOrConstructVarargs should expect argc to include the
-  // receiver.
-
+  __ AssertReceiverInArgc();
   Register scratch = r11;
 
   if (masm->emit_debug_code()) {
@@ -2100,8 +2087,11 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ movq(src, rsp);
     __ leaq(kScratchRegister, Operand(rcx, times_system_pointer_size, 0));
     __ AllocateStackSpace(kScratchRegister);
-    __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                    // +2 for receiver and return address.
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+    __ leaq(
+        num,
+        Operand(rax,  // Number of words to copy.
+                1 + (1 - kArgcAdditionForReceiver)));  // +1 for return address.
     __ Set(current, 0);
     __ jmp(&check);
     __ bind(&copy);
@@ -2139,12 +2129,6 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ addq(rax, current);
   }
 
-  // TODO(pthier): Call and Construct builtins expect the receiver to be
-  // included in the argument count. Remove the following statement once
-  // CallOrConstructVarargs handles argc including the receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    __ addq(rax, Immediate(kArgcAdditionForReceiver));
-  }
   // Tail-call to the actual Call or Construct builtin.
   __ Jump(code, RelocInfo::CODE_TARGET);
 
@@ -2157,16 +2141,13 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                       CallOrConstructMode mode,
                                                       Handle<Code> code) {
   // ----------- S t a t e -------------
-  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rax : the number of arguments (including the receiver)
   //  -- rdx : the new target (for [[Construct]] calls)
   //  -- rdi : the target to call (can be any Object)
   //  -- rcx : start index (to support rest parameters)
   // -----------------------------------
-
-  // TODO(pthier): CallOrConstructForwardVarargs should expect argc to include
-  // the receiver.
-
   __ AssertReceiverInArgc();
+
   // Check if new.target has a [[Construct]] internal method.
   if (mode == CallOrConstructMode::kConstruct) {
     Label new_target_constructor, new_target_not_constructor;
@@ -2219,7 +2200,7 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   __ j(less_equal, &stack_done);
   {
     // ----------- S t a t e -------------
-    //  -- rax : the number of arguments already in the stack (not including the
+    //  -- rax : the number of arguments already in the stack (including the
     //  receiver)
     //  -- rbx : point to the caller stack frame
     //  -- rcx : start index (to support rest parameters)
@@ -2240,8 +2221,12 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
       __ movq(src, rsp);
       __ leaq(kScratchRegister, Operand(r8, times_system_pointer_size, 0));
       __ AllocateStackSpace(kScratchRegister);
-      __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                      // +2 for receiver and return address.
+      DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+      __ leaq(
+          num,
+          Operand(
+              rax,                                   // Number of words to copy.
+              1 + (1 - kArgcAdditionForReceiver)));  // +1 for return address.
       __ Set(current, 0);
       __ jmp(&check);
       __ bind(&copy);
