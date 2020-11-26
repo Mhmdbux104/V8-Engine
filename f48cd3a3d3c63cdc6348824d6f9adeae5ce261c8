@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c882fb11_d0f0c302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-11-26T14:07:52Z",
+      "side": 1,
+      "message": "Test added. I also decided to make the implementation similar to br_if, for sake of consistency. PTAL.",
+      "revId": "f48cd3a3d3c63cdc6348824d6f9adeae5ce261c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
