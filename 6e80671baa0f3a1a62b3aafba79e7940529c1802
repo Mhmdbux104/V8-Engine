@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9eb8b3_6d8ec4ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T14:18:52Z",
+      "side": 1,
+      "message": "A general q here: we could avoid argument setup by storing a tuple {pc_offset, args...} OOL; then the DMCTrampoline could figure out arguments based on the return address. The sequence would then be:\n\n  cmp actual_map, expected_map\n  jz after_deopt_point\n  call DynamicMapChecksTrampoline\n after_deopt_point:\n\nDid you consider something in that direction?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799b1752_9151c6b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T14:18:52Z",
+      "side": 1,
+      "message": "Is this the actual sequence? Why is {slot,handler} set up here and not after the failed map check?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81bf701f_b66a417c",
