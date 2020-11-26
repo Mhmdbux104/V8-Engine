@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86c72ca3_1235d946",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T12:12:32Z",
+      "side": 1,
+      "message": "I think you defined the extref as the value of \n\n thread_local_top()-\u003ethread_in_wasm_flag_address_\n\nInstead it must be the address of that variable. See the THREAD_LOCAL_TOP_ADDRESS macro in isolate.h and related uses in external-reference.cc.",
+      "parentUuid": "6169b2ee_3d087845",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55f1e689_64c30d30",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 2
