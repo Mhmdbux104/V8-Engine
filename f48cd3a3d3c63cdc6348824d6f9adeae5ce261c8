@@ -16,6 +16,23 @@
       "message": "Test added. I also decided to make the implementation similar to br_if, for sake of consistency. PTAL.",
       "revId": "f48cd3a3d3c63cdc6348824d6f9adeae5ce261c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8e91c6_5cec7f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-26T14:09:34Z",
+      "side": 1,
+      "message": "Ack, LGTM.",
+      "revId": "f48cd3a3d3c63cdc6348824d6f9adeae5ce261c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
