@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fd2605_68b20aad",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-26T16:00:53Z",
+      "side": 1,
+      "message": "Sorry, maybe I should have been more clear. We already have the bots described in the bug. The bug is only about having them on CQ. This is the bot I asked for.\n\nCould you add it as 100% experiment to CQ? Then we can analyze it for a couple of runs and then make it mandatory...",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 31
+      },
+      "revId": "759329f4299dcb1c034900b399acbd912f4862d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
