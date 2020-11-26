@@ -1,0 +1,403 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf701f_b66a417c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Nice! I\u0027m curious to see how this improves perf in NCI code as well. My main comment is about naming, imo we should make an effort to find a good consistent naming scheme now, that fits in well with the existing CheckMaps and DeoptimizeX opcodes.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dff77ae_574d5f2f",
+        "filename": "src/builtins/builtins-ic-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "nit: This file defines wrappers for IC builtins, which are themselves defined in accessor-assembler.cc; a map check builtin feels unexpected here. Wdyt of putting it in our catch-all bucket builtins-internal-gen?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e59776d_c6be994c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "q: Is this frame needed? It doesn\u0027t look like anything here allocates. If not, we could skip the frame setup/teardown, and use the normal LoadFVFromFrame helper (without skipping a frame).",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406b6555_ec7ad027",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "nit: kUnexpectedDynamicMapChecksStatus",
+      "range": {
+        "startLine": 4274,
+        "startChar": 35,
+        "endLine": 4274,
+        "endChar": 63
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc9ed38_774d0bd5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "LoadFromParentFrame(StandardFrameConstants::kCallerFPOffset)?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c6fc0d_d7263dfc",
+        "filename": "src/codegen/x64/interface-descriptors-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "q: Why not arg_reg_X like RecordWrite? The actual set of required regs around the call is {allocatable_regs UNION arg_and_return_regs}, no?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22db3f4_9d748467",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Please add documentation here.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09828b32_51f3e58b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "kEagerWithResume?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0f13b2_59afde7c",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Please comment here or at the getter what this is and how it\u0027s used.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0828d17f_e88438b9",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Intended? The operator does deoptimize.",
+      "range": {
+        "startLine": 3181,
+        "startChar": 32,
+        "endLine": 3181,
+        "endChar": 50
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d4cb4c_5005adad",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Please describe what these args are. Ideally through a NodeWrapper for DynamicMapCheck, see StartNode and the node wrappers in js-operator.h for examples. Through that the node inputs (here and also below) could be accessed by name.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9ef767_3d7b0e05",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "q: because we promise the builtin doesn\u0027t touch them?",
+      "range": {
+        "startLine": 455,
+        "startChar": 48,
+        "endLine": 455,
+        "endChar": 63
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f60015_1285525d",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "We should figure out a consistent naming scheme. Currently, we have\n\n DynamicCheckMaps (simplified op)\n DynamicMapChecks (builtin)\n \nand now\n\n DynamicMapCheckUnless (common op)\n DynamicMapCheckIfNot (gasm method)\n\nGiven these are all related to the CheckMaps operator, I\u0027d prefer we converge towards that (\u0027Maps\u0027 plural, \u0027Check\u0027 first).\n\nAlso, since the new common op is a combination of kDeoptimize and the map checks, it\u0027d be nice if the name would reflect that. Currently it\u0027s neither clear that it deopts, nor that it\u0027s the low-level version of DynamicCheckMaps. Something like kDynamicCheckMapsMaybeDeoptimize?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010f7398_2561c934",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Why do we need this parameter if all values are fixed?",
+      "range": {
+        "startLine": 793,
+        "startChar": 14,
+        "endLine": 793,
+        "endChar": 34
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2825a0_afa16abc",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "This operator is pretty intricate; please add a comment.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a70719b_baa1f709",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Could this be rewritten as\n\n GotoIf(check, \u0026done);\n DynamicCheckMap(...);\n Goto(\u0026done);\n\n, or does folding the branch into the operator gain us anything? \n\nIf possible, I\u0027d prefer extracting the branch out of the operator.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739610a2_34fe580f",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "nit: IfNot/Unless (if the operator is changed to DynamicCheckMaps, this comment becomes irrelevant).",
+      "range": {
+        "startLine": 810,
+        "startChar": 37,
+        "endLine": 810,
+        "endChar": 42
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5d7103_c581ed90",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "What does \u0027call_maybe\u0027 mean? Maybe \u0027eager_with_resume_deopt_start\u0027?",
+      "range": {
+        "startLine": 586,
+        "startChar": 24,
+        "endLine": 586,
+        "endChar": 35
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d749f2bc_2b401708",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "\u0027EagerWithResume\u0027 for consistency with the DeoptimizeKind enum",
+      "range": {
+        "startLine": 594,
+        "startChar": 29,
+        "endLine": 594,
+        "endChar": 34
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c54d52_efb9d467",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": "Suggestion: CHECK_EQ(reason, kDMC) instead of the switch.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dad5726_e2b55ac3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-26T10:17:33Z",
+      "side": 1,
+      "message": ".. \"The deoptimization entry builtin is selected in the DynamicMapChecksTrampoline builtin.\"\n\nAnd please call Deoptimizer::GetDeoptimizationEntry from the builtin impl to make the connection.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
