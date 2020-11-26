@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed7a186_ad2ffbac",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-26T15:58:15Z",
+      "side": 1,
+      "message": "Thanks, SG. I think we can add TryMigrateInstance in a followup cl, I don\u0027t think it\u0027s important now given it doesn\u0027t seem to be a major loop even in maps.",
+      "parentUuid": "dbb778b0_5e753d4f",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c800f18_4a6db2a8",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "\u003e I think we earlier needed actual_value because of TryMigrateInstance. Maybe we can just pass actual_value_map now? I am also OK to leave it as actual_value if in future we somehow want to support TryMigrateInstance.\n\nGood idea, done.\n\n\u003e __DynamicMapCheckIfNot means Deoptimize if DynamicMapCheck fails right? How about __DeoptimizeUnlessDynamicMapChecks or __DeoptimizeIfNotDynamicMapChecks?\n\nNo not really, it is doing a dynamic map check (i.e., calling the builtin) if the \"check\" is false, the deoptimization is dependent on whether or not the dynamic map check decides it needs to deoptimize or not, not really this check here. I think I like DynamicMapCheckIfNot since it mirrors DeoptimizeIfNot, but specifies that we will call the dynamic map builtin in the else case instead of directly deopting. WDYT?",
       "parentUuid": "8c800f18_4a6db2a8",
+      "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b45021f_b3af4170",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-26T15:58:15Z",
+      "side": 1,
+      "message": "Ya, DynamicMapCheckIfNot is good . The only reason I was thinking of a different name is because it isn\u0027t obvious from DynamicMapCheckIfNot that we may deopt  / bailout from here. Though this is a special type of deopt and my suggestion would be confusing too.",
+      "parentUuid": "55cde516_f8b13987",
       "revId": "ea8b09a9dfbb7343d5cca5b3936bc54b229a29e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
