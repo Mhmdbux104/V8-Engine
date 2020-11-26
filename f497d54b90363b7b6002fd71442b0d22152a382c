@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d19ac2e_b4807ca8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-26T14:13:12Z",
+      "side": 1,
+      "message": "Which consequences does this imply?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4937466_52e0975d",
@@ -31,6 +54,92 @@
       "writtenOn": "2020-11-25T18:27:47Z",
       "side": 1,
       "message": "Great idea, LGTM",
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5f5f95_9bf81be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-26T14:13:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374d0090_94b15501",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-26T14:13:12Z",
+      "side": 1,
+      "message": "Is this correct for negative inputs?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9104ed7c_b75cb7a2",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-26T14:13:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dccbd8e_8e27e2bd",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-26T14:13:12Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary here and above.",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 16
+      },
       "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
