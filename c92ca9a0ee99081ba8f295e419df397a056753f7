@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "594d2fd5_d1201408",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-27T09:03:41Z",
+      "side": 1,
+      "message": "It has always been xmm1, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/wasm-linkage.h;l\u003d39;drc\u003de7cb911a93f372a6dbbeacab8f0a615c0c58a9c4. It\u0027s not clear why.",
+      "parentUuid": "475c3080_c576643f",
+      "range": {
+        "startLine": 221,
+        "startChar": 49,
+        "endLine": 221,
+        "endChar": 53
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75e803cf_19b2f812",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
