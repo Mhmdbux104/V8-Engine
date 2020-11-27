@@ -10,8 +10,7 @@ const kBailout: constexpr int32
     generates 'static_cast<int>(DynamicMapChecksStatus::kBailout)';
 const kDeopt: constexpr int32
     generates 'static_cast<int>(DynamicMapChecksStatus::kDeopt)';
-extern runtime TryMigrateInstance(implicit context: Context)(Object): Object;
-extern macro LoadFeedbackVectorForStub(): FeedbackVector;
+extern macro LoadFeedbackVectorForStubWithTrampoline(): FeedbackVector;
 
 macro PerformPolymorphicCheck(
     expectedPolymorphicArray: HeapObject, actualMap: Map,
@@ -85,11 +84,10 @@ macro PerformMonomorphicCheck(
 // fails then we return kFailure status.
 //
 // For other cases, we bailout to the runtime.
-builtin DynamicMapChecks(implicit context: Context)(
-    slotIndex: intptr, actualValue: HeapObject,
-    actualHandler: Smi|DataHandler): int32 {
-  const feedbackVector = LoadFeedbackVectorForStub();
-  let actualMap = actualValue.map;
+@export
+macro DynamicMapChecks(
+    slotIndex: intptr, actualMap: Map, actualHandler: Smi|DataHandler): int32 {
+  const feedbackVector = LoadFeedbackVectorForStubWithTrampoline();
   const feedback = feedbackVector[slotIndex];
   try {
     const maybePolymorphicArray =
@@ -98,15 +96,6 @@ builtin DynamicMapChecks(implicit context: Context)(
         maybePolymorphicArray, actualMap, actualHandler);
   } label MigrateAndDoMonomorphicCheck {
     const expectedMap = GetHeapObjectAssumeWeak(feedback) otherwise Deopt;
-    if (IsDeprecatedMap(actualMap)) {
-      // TODO(gsathya): Should this migration happen before the
-      // polymorphic check?
-      const result = TryMigrateInstance(actualValue);
-      if (TaggedIsSmi(result)) {
-        return kDeopt;
-      }
-      actualMap = actualValue.map;
-    }
     return PerformMonomorphicCheck(
         feedbackVector, slotIndex, expectedMap, actualMap, actualHandler);
   } label Deopt {
