@@ -116,6 +116,9 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   FRIEND_TEST(CompilerDispatcherTest, AsyncAbortAllRunningWorkerTask);
   FRIEND_TEST(CompilerDispatcherTest, CompileMultipleOnBackgroundThread);
 
+  // JobTask for PostJob API.
+  class JobTask;
+
   struct Job {
     explicit Job(BackgroundCompileTask* task_arg);
     ~Job();
@@ -140,9 +143,8 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
 
   void WaitForJobIfRunningOnBackground(Job* job);
   JobMap::const_iterator GetJobFor(Handle<SharedFunctionInfo> shared) const;
-  void ScheduleMoreWorkerTasksIfNeeded();
   void ScheduleIdleTaskFromAnyThread(const base::MutexGuard&);
-  void DoBackgroundWork();
+  void DoBackgroundWork(JobDelegate* delegate);
   void DoIdleWork(double deadline_in_seconds);
   // Returns iterator to the inserted job.
   JobMap::const_iterator InsertJob(std::unique_ptr<Job> job);
@@ -156,10 +158,12 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   Platform* platform_;
   size_t max_stack_size_;
 
+  std::unique_ptr<JobHandle> job_handle_;
+
   // Copy of FLAG_trace_compiler_dispatcher to allow for access from any thread.
   bool trace_compiler_dispatcher_;
 
-  std::unique_ptr<CancelableTaskManager> task_manager_;
+  std::unique_ptr<CancelableTaskManager> idle_task_manager_;
 
   // Id for next job to be added
   JobId next_job_id_;
@@ -177,9 +181,6 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
 
   // True if an idle task is scheduled to be run.
   bool idle_task_scheduled_;
-
-  // Number of scheduled or running WorkerTask objects.
-  int num_worker_tasks_;
 
   // The set of jobs that can be run on a background thread.
   std::unordered_set<Job*> pending_background_jobs_;
