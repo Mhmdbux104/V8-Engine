@@ -33,6 +33,24 @@
       "message": "LGTM, nice work, thanks!",
       "revId": "d6cf75ee597c05aa22aa2b0a6112c2a6c1bfcb05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef2645d_e78360b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-11-27T08:55:11Z",
+      "side": 1,
+      "message": "Thanks... I\u0027m still swamped. Liviu, can I defer this review to you?",
+      "parentUuid": "5a4f67dd_800687f7",
+      "revId": "d6cf75ee597c05aa22aa2b0a6112c2a6c1bfcb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
