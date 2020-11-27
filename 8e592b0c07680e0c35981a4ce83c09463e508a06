@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8663a4cb_8d1cb024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T16:46:44Z",
+      "side": 1,
+      "message": "Simon, PTAL.\nThe mess with stress_incremental_marking is a bit unfortunate, but there are already two issues open for that: https://crbug.com/v8/10747 and https://crbug.com/v8/10748",
+      "revId": "8e592b0c07680e0c35981a4ce83c09463e508a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
