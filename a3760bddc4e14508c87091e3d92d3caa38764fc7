@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed4363e_ad43783e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-27T15:11:32Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710bd4df_899a1edd",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-27T15:11:32Z",
+      "side": 1,
+      "message": "Kraken doesn\u0027t like 130. Leaving it at 132 for now :). Maybe that is the reason we have 48 and not 50 for kOSRBytecodeSizeAllowancePerTick",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e7fb14_e3694432",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-11-27T15:11:32Z",
+      "side": 1,
+      "message": "I will unify MarkCandidationsForOptimizationFromBytecode and MarkCandidatesForOptimizationFromCode in a followup cl. I want to keep this minimal so it is easy to revert if some regressions come up. I checked on my desktop and it\u0027s mostly good but graphs don\u0027t always correspond to what I measure locally.",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
