@@ -35,6 +35,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d442cf_e78de974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "Nice, glad to see more Job use cases!",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80513f21_45aa4a4d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "Small optimization:\nTo avoid lock here, we can maintain relaxed atomic count |available_background_jobs_|, that\u0027s written under a lock (incremented in Enqueue and decremented in DoBackgroundWork) and read without a lock here.\n\nTo avoid deadlocks, we must be extra careful with a lock that\u0027s taken inside GetMaxConcurrency(), since GetMaxConcurrency may be called under ThreadPool internal lock, thus calling any ThreadPool API under that lock might cause deadlocks. The easy way out is to avoid taking any lock inside GetMaxConcurrency.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab5fc30_9463afb3",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "Nit: IsRunning() is being renamed IsValid() (though both exposed still). Let\u0027s use IsValid()",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 52
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f01d2c2_0693685b",
@@ -54,6 +117,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccdea61e_af0b6798",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "FYI: If Cancel() is called, job_handle_ is unusable, so Enqueue should never be called after AbortAll.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a603c680_07fa3968",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "Cancel() above ensures all workers return. At this point, it should be safe to simply do\nDCHECK(running_background_jobs_.empty());\npending_background_jobs_.clear()\n\nI got confused reading WaitForJobIfRunningOnBackground at first as I thought it was waiting for the (canceled) job to make progress.",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f8484e5_cc935269",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 1
@@ -65,6 +174,29 @@
       "writtenOn": "2020-11-27T18:12:30Z",
       "side": 1,
       "message": "If we move to concurrent finalization, do we need the complexity of idle task manager? Maybe we could just post an idle task for each completed compile?",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8753d95b_e2eeaf63",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-27T18:49:01Z",
+      "side": 1,
+      "message": "DefaultJob (created with NewDefaultJobHandle()) uses CallOnWorkerThread under the hood. I\u0027m wondering if we can easily get the desired behavior by overriding CallOnWorkerThread. Something like:\n\n  std::unique_ptr\u003cv8::JobHandle\u003e PostJob(\n      v8::TaskPriority priority,\n      std::unique_ptr\u003cv8::JobTask\u003e job_task) override {\n    return v8::platform::NewDefaultJobHandle(\n        this, priority, std::move(job_task), 1);\n  }\n\n  void CallOnWorkerThread(std::unique_ptr\u003cv8::Task\u003e task) override {\n    worker_tasks_.push_back(std::move(task));\n  }\n\nRunning all worker_tasks_ ensures Job work is done (and unlike explicitly calling Join(), doesn\u0027t affect the handle state).",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 29
+      },
       "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
