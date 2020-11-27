@@ -3650,7 +3650,7 @@ class LiftoffCompiler {
     // Set the length of the segment to '0' to drop it.
     LiftoffRegister one_reg = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(one_reg, WasmValue(1));
-    __ Store(seg_size_array, seg_index.gp(), 0, one_reg, StoreType::kI32Store,
+    __ Store(seg_size_array, seg_index.gp(), 0, one_reg, StoreType::kI32Store8,
              pinned);
   }
 
