@@ -1045,7 +1045,7 @@ TEST(DeoptExitSizeIsFixed) {
   STATIC_ASSERT(static_cast<int>(kFirstDeoptimizeKind) == 0);
   for (int i = 0; i < kDeoptimizeKindCount; i++) {
     DeoptimizeKind kind = static_cast<DeoptimizeKind>(i);
-    Builtins::Name target = Deoptimizer::GetDeoptimizationEntry(isolate, kind);
+    Builtins::Name target = Deoptimizer::GetDeoptimizationEntry(kind);
     Label before_exit;
     masm.bind(&before_exit);
     masm.CallForDeoptimization(target, 42, &before_exit, kind, nullptr);
