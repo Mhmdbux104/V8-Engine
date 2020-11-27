@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64e841c_c939c7a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Yes that\u0027s something I\u0027ve considered and is what the TODO on line 3182 of instruction-selector.cc. I\u0027d rather not allocate a seperate object just for these arguments, so I was thinking about storing them next to the deoptimization call so the DMCTrampoline can just read an offset from the caller pc address, but doing so would make the deoptimization call have a different size depending on the number of these arguments.\n\nEither way, this is something for a future CL.",
+      "parentUuid": "bc9eb8b3_6d8ec4ae",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "799b1752_9151c6b3",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-26T14:18:52Z",
       "side": 1,
       "message": "Is this the actual sequence? Why is {slot,handler} set up here and not after the failed map check?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5426dfb_9bdb7219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Because that introduces another jump / branch which would need to be deferred and so would introduce additional register spills, so actually ends up more expensive overall than a couple of immediate load instructions on the fast-path. As above, I\u0027ll try to remove these instructions in a followup CL.",
+      "parentUuid": "799b1752_9151c6b3",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e4e8ef6_ca95fc12",
+        "filename": "src/builtins/builtins-ic-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "I don\u0027t know, the DynamicMapCheck is an IC operation - the torque file is preceeded with \"ic-\", and it is in-effect a replacement for a LoadIC in the case of minimorphic state.  I\u0027d prefer to keep it here, or move it to a different file if you really don\u0027t like it here, rather than moving to a catch-all bucket.",
+      "parentUuid": "3dff77ae_574d5f2f",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e59776d_c6be994c",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -99,6 +153,24 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "q: Is this frame needed? It doesn\u0027t look like anything here allocates. If not, we could skip the frame setup/teardown, and use the normal LoadFVFromFrame helper (without skipping a frame).",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4412f6a0_02231075",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "We need the frame because: \n - we are storing the registers on the frame\n - we are calling the builtin and so need a frame in order to do a call.",
+      "parentUuid": "8e59776d_c6be994c",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d58565_3b5c4359",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Good catch, thanks. Done.",
+      "parentUuid": "406b6555_ec7ad027",
+      "range": {
+        "startLine": 4274,
+        "startChar": 35,
+        "endLine": 4274,
+        "endChar": 63
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc9ed38_774d0bd5",
@@ -139,6 +235,24 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "LoadFromParentFrame(StandardFrameConstants::kCallerFPOffset)?",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f3344a_cab40c63",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9566,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "LoadFromParentFrame returns a TNode\u003cObject\u003e, which doesn\u0027t work for the RawPtrT needed here unfortunately.",
+      "parentUuid": "3fc9ed38_774d0bd5",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a39b431_619e12f0",
+        "filename": "src/codegen/x64/interface-descriptors-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "arg_reg_X is the C calling convention arguments, which isn\u0027t really something we need or want here. This  set of arguments is the set which was previously being used as args and return registers, plus rdi and rsi which are needed by Torque code (e.g., for debug check calls).",
+      "parentUuid": "88c6fc0d_d7263dfc",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c22db3f4_9d748467",
@@ -173,6 +305,24 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "Please add documentation here.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804c180d_0d9f566a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22db3f4_9d748467",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c01279_640ca4e4",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09828b32_51f3e58b",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de0f13b2_59afde7c",
@@ -207,6 +375,24 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "Please comment here or at the getter what this is and how it\u0027s used.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99d5d67_e0f0434c",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0f13b2_59afde7c",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +420,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c042f257_17087c6e",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "It doesn\u0027t lazy deoptimize, which is what this operator means (confusing I know...). I added a comment.",
+      "parentUuid": "0828d17f_e88438b9",
+      "range": {
+        "startLine": 3181,
+        "startChar": 32,
+        "endLine": 3181,
+        "endChar": 50
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71d4cb4c_5005adad",
@@ -251,6 +461,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e71f21_578ba5cb",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Done. Also used DynamicMapChecksDescriptor::k\u003cName\u003e for the linkage location indicies.",
+      "parentUuid": "71d4cb4c_5005adad",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9ef767_3d7b0e05",
@@ -264,6 +492,30 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "q: because we promise the builtin doesn\u0027t touch them?",
+      "range": {
+        "startLine": 455,
+        "startChar": 48,
+        "endLine": 455,
+        "endChar": 63
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1dd4167_1927a935",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Yes indeed.",
+      "parentUuid": "bd9ef767_3d7b0e05",
       "range": {
         "startLine": 455,
         "startChar": 48,
@@ -293,6 +545,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80bac3aa_6f38d1e5",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "We also need to have the \"Unless\" / \"IfNot\" in the name since it is a check just like DeoptimizeIfNot/DeoptimizeUnless.\n\nI\u0027d suggest:\n DynamicCheckMaps (simplified op)\n DynamicCheckMaps (builtin)\n DynamicCheckMapsWithDeoptUnless (common op)\n DynamicCheckMapsWithDeoptUnless (gasm method)\n\nWDYT?",
+      "parentUuid": "36f60015_1285525d",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "010f7398_2561c934",
         "filename": "src/compiler/common-operator.cc",
         "patchSetId": 5
@@ -304,6 +574,30 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "Why do we need this parameter if all values are fixed?",
+      "range": {
+        "startLine": 793,
+        "startChar": 14,
+        "endLine": 793,
+        "endChar": 34
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e5f0ce_30cd6c62",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "We might want to pass a FeedbackSource in the future, so I\u0027d prefer to keep this here for that possibility.",
+      "parentUuid": "010f7398_2561c934",
       "range": {
         "startLine": 793,
         "startChar": 14,
@@ -348,6 +642,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff7b74f_b821ffb1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Folding the branch into the check definitely buys us something since it avoids inserting extra branches / basic blocks into the codegen. This is a straightline instruction from the point of view of codegen, just like DeoptimizeIf/Unless which is what I\u0027m modeling this operator on.",
+      "parentUuid": "2a70719b_baa1f709",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "739610a2_34fe580f",
@@ -361,6 +673,30 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "nit: IfNot/Unless (if the operator is changed to DynamicCheckMaps, this comment becomes irrelevant).",
+      "range": {
+        "startLine": 810,
+        "startChar": 37,
+        "endLine": 810,
+        "endChar": 42
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b4230d_4a554e70",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "I was following the president of DeoptimizeIfNot/DeoptimizeUnless. I agree this is unecessary though, will rename.",
+      "parentUuid": "739610a2_34fe580f",
       "range": {
         "startLine": 810,
         "startChar": 37,
@@ -394,6 +730,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4b7a13_50ef97e8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Ahh leftover from a previous rename - done.",
+      "parentUuid": "5a5d7103_c581ed90",
+      "range": {
+        "startLine": 586,
+        "startChar": 24,
+        "endLine": 586,
+        "endChar": 35
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d749f2bc_2b401708",
@@ -407,6 +767,30 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": "\u0027EagerWithResume\u0027 for consistency with the DeoptimizeKind enum",
+      "range": {
+        "startLine": 594,
+        "startChar": 29,
+        "endLine": 594,
+        "endChar": 34
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ed169a_2990d2ea",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d749f2bc_2b401708",
       "range": {
         "startLine": 594,
         "startChar": 29,
@@ -434,6 +818,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b4d252_ace9d5ae",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Personally I find the switch a clearer expression of the intention of the function, even if it is a couple of extra lines for the single case we have right now (and the compiler will almost certainly boil the code down to the same as in your suggestion). I\u0027ll leave this for now but will change it if you object.",
+      "parentUuid": "33c54d52_efb9d467",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dad5726_e2b55ac3",
@@ -447,6 +849,24 @@
       "writtenOn": "2020-11-26T10:17:33Z",
       "side": 1,
       "message": ".. \"The deoptimization entry builtin is selected in the DynamicMapChecksTrampoline builtin.\"\n\nAnd please call Deoptimizer::GetDeoptimizationEntry from the builtin impl to make the connection.",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1bf3dd_9d729703",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:26:09Z",
+      "side": 1,
+      "message": "Added, but modified the text to avoid making this specific to DynamicMapChecksTrampoline which might bitrot if we add more of these EagerWithResume style deopts for different builtins.",
+      "parentUuid": "0dad5726_e2b55ac3",
       "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
