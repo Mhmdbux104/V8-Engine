@@ -16,6 +16,23 @@
       "message": "PTAL... @Igor: Please also take a look as Victor is not owner of codegen.",
       "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23126b9e_97b61fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-11-27T18:28:56Z",
+      "side": 1,
+      "message": "PTAL... @Igor: Please also take a look as Victor is not owner of codegen.",
+      "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
