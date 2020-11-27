@@ -305,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80863787_bc82dfac",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-27T16:51:01Z",
+      "side": 1,
+      "message": "Resolving since we found a solution we are happy with.",
+      "parentUuid": "267acb3f_80277dfc",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "45897d733956f942c12ccfdc8d0f891243f5bad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffa1990_2850c69d",
