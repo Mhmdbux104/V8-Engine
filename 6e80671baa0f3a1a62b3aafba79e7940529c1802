@@ -479,6 +479,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3cef94_5119ff24",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T12:31:42Z",
+      "side": 1,
+      "message": "Actually dropped the DynamicMapChecksDescriptor::k\u003cName\u003e for the linkage location indicies change since GetInputLocation doesn\u0027t match DynamicMapChecksDescriptor::k\u003cName\u003e for indices.",
+      "parentUuid": "c0e71f21_578ba5cb",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9ef767_3d7b0e05",
