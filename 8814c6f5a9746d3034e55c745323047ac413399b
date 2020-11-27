@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8814c6f5a9746d3034e55c745323047ac413399b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c636abb0_3906e9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-27T17:50:16Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "8814c6f5a9746d3034e55c745323047ac413399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b0f234_c56118f7",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-27T17:50:16Z",
+      "side": 1,
+      "message": "nit: I don\u0027t know if that\u0027s really worth it, since we would need to expose ScriptType in v8.h, but wouldn\u0027t be nice to have ScriptType here instead?",
+      "range": {
+        "startLine": 2132,
+        "startChar": 53,
+        "endLine": 2132,
+        "endChar": 67
+      },
+      "revId": "8814c6f5a9746d3034e55c745323047ac413399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
