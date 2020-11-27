@@ -2700,25 +2700,25 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingScript(
 
 ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreaming(
     Isolate* v8_isolate, StreamedSource* source) {
+  return StartStreamingInternal(v8_isolate, source, false);
+}
+
+ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingModule(
+    Isolate* v8_isolate, StreamedSource* source) {
+  return StartStreamingInternal(v8_isolate, source, true);
+}
+
+ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingInternal(
+    Isolate* v8_isolate, ScriptCompiler::StreamedSource* source,
+    bool is_module) {
   if (!i::FLAG_script_streaming) return nullptr;
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ASSERT_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::ScriptStreamingData* data = source->impl();
   std::unique_ptr<i::BackgroundCompileTask> task =
-      std::make_unique<i::BackgroundCompileTask>(data, isolate,
-                                                 i::ScriptType::kClassic);
-  data->task = std::move(task);
-  return new ScriptCompiler::ScriptStreamingTask(data);
-}
-
-ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingModule(
-    Isolate* v8_isolate, StreamedSource* source) {
-  if (!i::FLAG_script_streaming) return nullptr;
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-  i::ScriptStreamingData* data = source->impl();
-  std::unique_ptr<i::BackgroundCompileTask> task =
-      std::make_unique<i::BackgroundCompileTask>(data, isolate,
-                                                 i::ScriptType::kModule);
+      std::make_unique<i::BackgroundCompileTask>(
+          data, isolate,
+          is_module ? i::ScriptType::kModule : i::ScriptType::kClassic);
   data->task = std::move(task);
   return new ScriptCompiler::ScriptStreamingTask(data);
 }

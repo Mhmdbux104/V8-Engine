@@ -2126,6 +2126,10 @@ class V8_EXPORT ScriptCompiler {
   static V8_WARN_UNUSED_RESULT MaybeLocal<UnboundScript> CompileUnboundInternal(
       Isolate* isolate, Source* source, CompileOptions options,
       NoCacheReason no_cache_reason);
+
+  static ScriptStreamingTask* StartStreamingInternal(Isolate* isolate,
+                                                     StreamedSource* source,
+                                                     bool is_module);
 };
 
 
