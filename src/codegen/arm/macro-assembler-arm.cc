@@ -2585,6 +2585,20 @@ void TurboAssembler::ResetSpeculationPoisonRegister() {
   mov(kSpeculationPoisonRegister, Operand(-1));
 }
 
+void TurboAssembler::CallForDeoptWithResume(
+    Builtins::Name target, Label* exit, Label* ret,
+    Label* jump_deoptimization_entry_label) {
+  BlockConstPoolScope block_const_pool(this);
+  ldr(ip, MemOperand(kRootRegister,
+                     IsolateData::builtin_entry_slot_offset(target)));
+  Call(ip);
+  DCHECK_EQ(SizeOfCodeGeneratedSince(exit), Deoptimizer::kNonLazyDeoptExitSize);
+
+  b(ret);
+  DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
+            Deoptimizer::kEagerWithResumeDeoptExitSize);
+}
+
 void TurboAssembler::CallForDeoptimization(Builtins::Name target, int,
                                            Label* exit, DeoptimizeKind kind,
                                            Label*) {

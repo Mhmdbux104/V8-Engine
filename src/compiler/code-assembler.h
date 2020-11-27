@@ -451,8 +451,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
         }
         TNode<ExternalReference> function = code_assembler_->ExternalConstant(
             ExternalReference::check_object_type());
-        code_assembler_->CallCFunction(
-            function, MachineType::AnyTagged(),
+        code_assembler_->CallCFunctionWithCallerSavedRegisters(
+            function, MachineType::AnyTagged(), kDontSaveFPRegs,
             std::make_pair(MachineType::AnyTagged(), node_),
             std::make_pair(MachineType::TaggedSigned(),
                            code_assembler_->SmiConstant(
