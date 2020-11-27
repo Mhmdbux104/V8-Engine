@@ -22,6 +22,30 @@
       },
       "revId": "366493b8f3a3e8638b3bc3dcfa5333dbb02fa198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a98b19_533c7ae9",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-11-27T11:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a677f67_3ec3d2bb",
+      "range": {
+        "startLine": 461,
+        "startChar": 6,
+        "endLine": 461,
+        "endChar": 26
+      },
+      "revId": "366493b8f3a3e8638b3bc3dcfa5333dbb02fa198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
