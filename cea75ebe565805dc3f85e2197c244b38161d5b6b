@@ -67,6 +67,74 @@
       "message": "Please restructure this code such that the node is in a consistent state when you pass it to your new function, i.e. either don\u0027t insert the extra input above or also change the operator.",
       "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040ab2db_134a9b8c",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-27T13:33:54Z",
+      "side": 1,
+      "message": "Please define a function for this and use it here, above, and below.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8fb2fd_c95d79d9",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-27T13:33:54Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b94463_90667cee",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-27T13:33:54Z",
+      "side": 1,
+      "message": "Please make this\n\nDCHECK_IMPLIES(reduction.replacement() !\u003d node, V8_HEAP_SANDBOX_BOOL || V8_MAP_PACKING_BOOL)\n\nV8_MAP_PACKING_BOOL should be defined in flag-definitions.h as a compile-time constant bool and can be used also in other places instead of #ifdef to make the code more readable.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dec193b_c57f967b",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-27T13:33:54Z",
+      "side": 1,
+      "message": "if (V8_HEAP_SANDBOX_BOOL || V8_MAP_PACK)  ...",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
