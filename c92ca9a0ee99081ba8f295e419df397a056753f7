@@ -1,6 +1,86 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47ad1cc_d262958b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Thanks for persisting with this effort, really nice to see the development and the test that you added!\nMostly looking good % nits from my side until now, I still want to review the tests, but wanted to share some feedback already.",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475c3080_c576643f",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Why not use xmm0 here too? Do we need the regular FP and the Wasm FP return registers simultaneously?",
+      "range": {
+        "startLine": 221,
+        "startChar": 49,
+        "endLine": 221,
+        "endChar": 53
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e803cf_19b2f812",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3458,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we could improve the function\u0027s readability by swapping the if-else cases here in order to do the return on line 3474 earlier, WDYT?",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39250a4c_82b2af7d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: Put this in a named constant, same for the 4 at the end of the line.",
+      "range": {
+        "startLine": 3492,
+        "startChar": 29,
+        "endLine": 3492,
+        "endChar": 30
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4866795b_4fb525ee",
@@ -50,6 +130,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfdd76d8_2153e142",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: parameter count?",
+      "range": {
+        "startLine": 1414,
+        "startChar": 69,
+        "endLine": 1414,
+        "endChar": 78
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94ef3824_f9a1bef3",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 4
@@ -85,6 +188,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca8f9143_f3f8ffa7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Could this be nullptr?",
+      "range": {
+        "startLine": 1856,
+        "startChar": 29,
+        "endLine": 1856,
+        "endChar": 43
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019db1b1_74df169e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Not sure if this could fail, but maybe add a DCHECK that this value is larger than JSWasmCallNode::FirstArgumentIndex() + wasm_arg_count, to ensure the loop below does some work.",
+      "range": {
+        "startLine": 1884,
+        "startChar": 8,
+        "endLine": 1884,
+        "endChar": 26
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe75c506_85f19921",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: that\u0027s the default, you could omit it.",
+      "range": {
+        "startLine": 1900,
+        "startChar": 57,
+        "endLine": 1900,
+        "endChar": 68
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a83b22_7ecadbd1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3996,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: put this in a named constant.",
+      "range": {
+        "startLine": 3996,
+        "startChar": 18,
+        "endLine": 3996,
+        "endChar": 19
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff01b66b_bd548570",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4111,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Does it make sense to check that this is not nullptr at this point?",
+      "range": {
+        "startLine": 4111,
+        "startChar": 10,
+        "endLine": 4111,
+        "endChar": 22
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea9eb60_cc1f4d5a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6205,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: maybe hardcode \"true\" and \"false\" here and 2 lines below. I\u0027m not sure though we want to rely on the integer representation of a bool variable to index within an array, will check in the coding guidelines.",
+      "range": {
+        "startLine": 6205,
+        "startChar": 54,
+        "endLine": 6205,
+        "endChar": 71
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd977d16_9c578c4e",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -102,6 +343,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "485bb256_5444e650",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6533,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "I initially thought it was me that suggested this refactoring, but I\u0027m not sure anymore. Now that I\u0027m reading Andreas\u0027es comment, I agree that it could be done as a small follow-up CL, if we want to do it at all. Having the Scope class might be good if we use it in more than one place, otherwise explicitness beats ease of use I guess. Let\u0027s hear others too.",
+      "parentUuid": "cd977d16_9c578c4e",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f62f9e17_1592de6d",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -113,6 +372,69 @@
       "writtenOn": "2020-11-26T11:15:42Z",
       "side": 1,
       "message": "Can you add a comment here why you cache two different operators and not just one? How can it even happen that both different operators are used at the same time?",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95dba4a_0a90810c",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "nit: check that the index is in-bounds.",
+      "range": {
+        "startLine": 157,
+        "startChar": 69,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026a94e1_8c34b33e",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "I\u0027d normally have suggested some code reuse with the 3 cases above, but I see the one before them is also heavily copy-pasted, so I guess that\u0027s fine for the sake of code readability.",
+      "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d051f3a1_294a3a09",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T08:58:21Z",
+      "side": 1,
+      "message": "Is it guaranteed that this index is in bounds?",
+      "range": {
+        "startLine": 671,
+        "startChar": 27,
+        "endLine": 671,
+        "endChar": 57
+      },
       "revId": "c92ca9a0ee99081ba8f295e419df397a056753f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
