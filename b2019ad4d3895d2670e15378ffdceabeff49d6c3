@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c089bd10_09c0d4b7",
+        "filename": "tools/clusterfuzz/v8_smoke_tests.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-11-27T13:43:58Z",
+      "side": 0,
+      "message": "Omg, I didn\u0027t even know we had such terms. If taken out of context, it sounds pretty bad indeed.",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "b2019ad4d3895d2670e15378ffdceabeff49d6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
