@@ -189,7 +189,7 @@ class EmbeddedData final {
   static constexpr int PadAndAlignCode(int size) {
     // Ensure we have at least one byte trailing the actual builtin
     // instructions which we can later fill with int3.
-    return RoundUp<kCodeAlignment>(size + 1);
+    return RoundUp<kEmbeddedCodeAlignment>(size + 1);
   }
   static constexpr int PadAndAlignData(int size) {
     // Ensure we have at least one byte trailing the actual builtin
