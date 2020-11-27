@@ -230,7 +230,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
         static_cast<uint32_t>(code.raw_instruction_size());
     uint32_t metadata_size = static_cast<uint32_t>(code.raw_metadata_size());
 
-    DCHECK_EQ(0, raw_code_size % kCodeAlignment);
+    DCHECK_EQ(0, raw_code_size % kEmbeddedCodeAlignment);
     layout_descriptions[i].instruction_offset = raw_code_size;
     layout_descriptions[i].instruction_length = instruction_size;
     layout_descriptions[i].metadata_offset = raw_data_size;
