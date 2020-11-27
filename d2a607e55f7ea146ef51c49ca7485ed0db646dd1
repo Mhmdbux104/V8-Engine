@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1af81eb_10fe9a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T18:35:46Z",
+      "side": 1,
+      "message": "Ulan, PTAL.\nLeszeks as C++ expert in case there is any difference between typedef and using that I missed.",
+      "revId": "d2a607e55f7ea146ef51c49ca7485ed0db646dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
