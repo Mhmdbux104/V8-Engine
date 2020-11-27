@@ -22,6 +22,30 @@
       },
       "revId": "a9cc5fe306f6fab8f01504068df50e2275f96227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8192e6_a08f0bb3",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-27T15:07:43Z",
+      "side": 0,
+      "message": "Yes, this can now fail when inlining the JS-\u003eWasm call wrapper.",
+      "parentUuid": "af596516_bab01908",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 31
+      },
+      "revId": "a9cc5fe306f6fab8f01504068df50e2275f96227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
