@@ -29,6 +29,7 @@ bitfield struct ScopeFlags extends uint32 {
   receiver_variable: VariableAllocationInfo: 2 bit;
   has_class_brand: bool: 1 bit;
   has_saved_class_variable_index: bool: 1 bit;
+  has_saved_home_object_variable_index: bool: 1 bit;
   has_new_target: bool: 1 bit;
   // TODO(cbruni): Combine with function variable field when only storing the
   // function name.

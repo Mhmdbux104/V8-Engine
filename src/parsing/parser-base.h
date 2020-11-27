@@ -781,6 +781,12 @@ class ParserBase {
     return zone()->template New<ClassScope>(zone(), parent, is_anonymous);
   }
 
+  Scope* NewBlockScopeForObjectLiteral() {
+    Scope* scope = NewScope(BLOCK_SCOPE);
+    scope->set_is_block_scope_for_object_literal();
+    return scope;
+  }
+
   Scope* NewScope(ScopeType scope_type) const {
     return NewScopeWithParent(scope(), scope_type);
   }
@@ -2629,6 +2635,10 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseObjectLiteral() {
   Consume(Token::LBRACE);
   AccumulationScope accumulation_scope(expression_scope());
 
+  Scope* block_scope = NewBlockScopeForObjectLiteral();
+  BlockState block_state(&scope_, block_scope);
+  block_scope->set_start_position(pos);
+
   while (!Check(Token::RBRACE)) {
     FuncNameInferrerState fni_state(&fni_);
 
@@ -2660,6 +2670,9 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseObjectLiteral() {
 
     fni_.Infer();
   }
+
+  block_scope->set_end_position(end_position());
+  Scope* s = block_scope->FinalizeBlockScope();
 
   // In pattern rewriter, we rewrite rest property to call out to a
   // runtime function passing all the other properties as arguments to
@@ -3573,6 +3586,17 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
   int pos = position();
 
   DeclarationScope* scope = GetReceiverScope();
+  printf("DeclarationScope for super expression is %p\n", scope);
+  Scope* home_object_scope = scope->GetHomeObjectScope();
+  printf("home object scope for super expression is %p\n", home_object_scope);
+  // FIXME: now make sure the var gets allocated and stuff
+  Variable* home_object = home_object_scope->home_object_variable();
+  if (home_object == nullptr) {
+    home_object = home_object_scope->DeclareHomeObjectVariable(ast_value_factory());
+    home_object->set_is_used();
+    home_object->ForceContextAllocation();
+  }
+
   FunctionKind kind = scope->function_kind();
   if (IsConciseMethod(kind) || IsAccessorFunction(kind) ||
       IsClassConstructor(kind)) {
@@ -3589,6 +3613,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
         impl()->ReportMessage(MessageTemplate::kOptionalChainingNoSuper);
         return impl()->FailureExpression();
       }
+      // FIXME: maybe not needed?
       scope->RecordSuperPropertyUsage();
       UseThis();
       return impl()->NewSuperPropertyReference(pos);
@@ -4594,6 +4619,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
       class_scope->class_variable()->ForceContextAllocation();
     }
   }
+
+  // FIXME: force ctxt allocation of the home object variable here? (Add also for object literals.)
 
   return impl()->RewriteClassLiteral(class_scope, name, &class_info,
                                      class_token_pos, end_pos);
