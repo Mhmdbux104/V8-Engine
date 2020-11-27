@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93f988c7_66841f6a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-27T12:55:40Z",
+      "side": 1,
+      "message": "Have you considered using the MapWord MachineType only when V8_MAP_PACKING is defined? Such that we don\u0027t have to translate MapWord to TaggedPointer.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22
