@@ -16,6 +16,177 @@
       "message": "PTAL",
       "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56286c3e_51356faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "Phew, all this addition, subtraction, and division by magic constants makes the code hard to verify. I guess that fuzzers and gc-stress bots will tell us if we get it wrong...\n\nThe general strategy LGTM, some comments below, mostly for limiting the performance impact.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d106f4_e0ba6d00",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "nit: \"const auto\u0026 slot\", to prevent copying.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44666251_c3feefa9",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "Should we move this to the very beginning of the loop? Overall, we only care about reference types, so we can immediately continue if it\u0027s not a reference type.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7658aa_82959a8d",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "Since we have this twice now, we should move it to a named function.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 29
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5d3323_a2973761",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "Should this be GetTaggedSlotsForOOLCode? At least I have not seen the terminology of \"safepoint slots\" before.",
+      "range": {
+        "startLine": 185,
+        "startChar": 21,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30043651_badc035f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "These two fields will be empty most of the time (until GC is widely used). Can we move them to a zone-allocated struct similar to SpilledRegistersForInspection? This will make the OutOfLineCode struct a few words smaller.\n(The std::vector\u003cint\u003e would also be a ZoneVector then.)",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2cba16_ada687df",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "This does a full stack walk, even though we expect most functions to not use reference types for now.\nWDYT about introducing a boolean flag which is set when we see the first reference type (per function), and skipping this call if the flag is false?",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26e1016_7d190dc7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "All this code could be guarded by an \"if (ool-\u003ereferences_info !\u003d nullptr)\" (or however you decide to call it) if you implement the optimization proposed above.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc6bd2f_aa5c90eb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-27T15:48:56Z",
+      "side": 1,
+      "message": "Do we really need safepoint info for traps? They never return, so we should not need to rewrite tagged values in this frame on a GC.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
