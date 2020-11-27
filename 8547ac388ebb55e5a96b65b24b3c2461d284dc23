@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bf210d_5d8c1777",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-27T20:02:40Z",
+      "side": 0,
+      "message": "My understanding is that this scope is no longer needed and if we want to find the equivalent then we will just filter in the metric for marking steps that are nested in a v8 step.\nSame applies to AtomicPauseMarkRoots and AtomicPauseMarkTransitiveClosure.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "8547ac388ebb55e5a96b65b24b3c2461d284dc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

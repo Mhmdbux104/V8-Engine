@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c25c24_84b11096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-27T20:02:40Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1440fe5_03c8f4a3",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-27T20:02:40Z",
+      "side": 1,
+      "message": "The name is not ideal but I think it\u0027s better than \u0027MarkStart\u0027. Same goes for MarkIncrementalFinalize, MarkAtomicEpilogue, and MarkAtomicPrologue.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7759ce_989bf87b",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-11-27T20:02:40Z",
+      "side": 1,
+      "message": "We can probably drop this scope (and maybe a few others).",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
