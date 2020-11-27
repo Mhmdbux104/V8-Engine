@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1549648_a9a93aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T16:47:49Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710bd4df_899a1edd",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08f3980_39e682f6",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T16:47:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "710bd4df_899a1edd",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e7fb14_e3694432",
@@ -48,6 +83,24 @@
       "writtenOn": "2020-11-27T15:11:32Z",
       "side": 1,
       "message": "I will unify MarkCandidationsForOptimizationFromBytecode and MarkCandidatesForOptimizationFromCode in a followup cl. I want to keep this minimal so it is easy to revert if some regressions come up. I checked on my desktop and it\u0027s mostly good but graphs don\u0027t always correspond to what I measure locally.",
+      "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1694d71_6cd7eab6",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T16:47:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47e7fb14_e3694432",
       "revId": "a3760bddc4e14508c87091e3d92d3caa38764fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
