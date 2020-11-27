@@ -134,6 +134,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Trap() override;
   void DebugBreak() override;
 
+  void CallForDeoptWithResume(Builtins::Name target, Label* exit, Label* ret,
+                              Label* jump_deoptimization_entry_label);
   void CallForDeoptimization(Builtins::Name target, int deopt_id, Label* exit,
                              DeoptimizeKind kind,
                              Label* jump_deoptimization_entry_label);
