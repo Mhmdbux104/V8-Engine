@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30aef99_d7866400",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 3828,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2020-11-27T21:39:33Z",
+      "side": 1,
+      "message": "It is indeed a lengthy migration and we are still working out the final dependencies on the Chrome side. Right now we\u0027re nearing step 6 on the plan here[1]. 2021H1 is my conservative estimate, but don\u0027t quote me on that :)\n\n[1] https://docs.google.com/document/d/1f7tt4cb-JcA5bQFR1oXk60ncJPpkL02_Hi_Bc6MfTQk/edit#heading\u003dh.o6epujb3udco",
+      "parentUuid": "acbddee9_4790a89b",
+      "revId": "6a1a3a101ef0bc7c81f43cd91c1729764599d659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92eaead5_8da6981d",
