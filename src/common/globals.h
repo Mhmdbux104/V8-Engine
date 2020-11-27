@@ -547,6 +547,8 @@ constexpr intptr_t kDoubleAlignmentMask = kDoubleAlignment - 1;
 constexpr int kCodeAlignmentBits = 5;
 constexpr intptr_t kCodeAlignment = 1 << kCodeAlignmentBits;
 constexpr intptr_t kCodeAlignmentMask = kCodeAlignment - 1;
+constexpr intptr_t kEmbeddedCodeAlignmentBits = 4;
+constexpr intptr_t kEmbeddedCodeAlignment = 1 << kEmbeddedCodeAlignmentBits;
 
 const Address kWeakHeapObjectMask = 1 << 1;
 
