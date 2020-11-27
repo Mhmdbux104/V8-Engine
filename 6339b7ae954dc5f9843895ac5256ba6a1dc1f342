@@ -50,6 +50,23 @@
       "message": "Sorry for missing the discussion. I like the latest version. lgtm!",
       "revId": "6339b7ae954dc5f9843895ac5256ba6a1dc1f342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09ebc5c_48d66780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T16:43:13Z",
+      "side": 1,
+      "message": "LGTM too, thanks",
+      "revId": "6339b7ae954dc5f9843895ac5256ba6a1dc1f342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
