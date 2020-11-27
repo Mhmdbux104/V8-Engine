@@ -16,6 +16,80 @@
       "message": "Etienne, Ross, PTAL.",
       "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbca54e_54633724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T18:12:30Z",
+      "side": 1,
+      "message": "Overall looks good to me with a couple of questions. Will be good to get rid of this custom scheduling code.",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f01d2c2_0693685b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T18:12:30Z",
+      "side": 1,
+      "message": "Is there a reason we do this hear rather than doing it in the constructor (when the dispatcher is enabled at least)?",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8484e5_cc935269",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T18:12:30Z",
+      "side": 1,
+      "message": "If we move to concurrent finalization, do we need the complexity of idle task manager? Maybe we could just post an idle task for each completed compile?",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3284c0ab_0f3712cb",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-27T18:12:30Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure, why are we posting jobs wrapping each in the queue, and then re-posting the original jobs below? Can we do without the multiple levels of wrapping?",
+      "range": {
+        "startLine": 319,
+        "startChar": 43,
+        "endLine": 319,
+        "endChar": 67
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
