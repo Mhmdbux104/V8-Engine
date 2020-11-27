@@ -2013,6 +2013,17 @@ bool TurboAssembler::IsNearCallOffset(int64_t offset) {
   return is_int26(offset);
 }
 
+void TurboAssembler::CallForDeoptWithResume(
+    Builtins::Name target, Label* exit, Label* ret,
+    Label* jump_deoptimization_entry_label) {
+  bl(jump_deoptimization_entry_label);
+  DCHECK_EQ(SizeOfCodeGeneratedSince(exit), Deoptimizer::kNonLazyDeoptExitSize);
+
+  b(ret);
+  DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
+            Deoptimizer::kEagerWithResumeDeoptExitSize);
+}
+
 void TurboAssembler::CallForDeoptimization(
     Builtins::Name target, int deopt_id, Label* exit, DeoptimizeKind kind,
     Label* jump_deoptimization_entry_label) {
