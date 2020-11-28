@@ -21,7 +21,7 @@
 #include 'src/objects/stack-frame-info.h'
 #include 'src/objects/synthetic-module.h'
 #include 'src/objects/template-objects.h'
-#include 'src/torque/runtime-support.h'
+#include 'src/torque/runtime/support.h'
 
 type void;
 type never;
