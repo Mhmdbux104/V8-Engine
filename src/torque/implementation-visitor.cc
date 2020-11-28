@@ -154,7 +154,7 @@ void ImplementationVisitor::BeginRuntimeMacrosFile() {
   std::ostream& header = runtime_macros_h_;
 
   source << "#include \"torque-generated/runtime-macros.h\"\n\n";
-  source << "#include \"src/torque/runtime-macro-shims.h\"\n";
+  source << "#include \"src/torque/runtime/macro-shims.h\"\n";
   for (const std::string& include_path : GlobalContext::CppIncludes()) {
     source << "#include " << StringLiteralQuote(include_path) << "\n";
   }
