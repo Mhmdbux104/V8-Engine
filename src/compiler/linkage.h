@@ -394,6 +394,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
 
   int GetStackParameterDelta(const CallDescriptor* tail_caller) const;
 
+  int GetOffsetToReturns() const;
+
   int GetTaggedParameterSlots() const;
 
   bool CanTailCall(const CallDescriptor* callee) const;
