@@ -88,11 +88,11 @@ void ImplementationVisitor::BeginGeneratedFiles() {
     // Output beginning of CSA .h file.
     {
       std::ostream& out = GlobalContext::GeneratedPerFile(file).csa_headerfile;
-      std::string headerDefine =
+      std::string header_define =
           "V8_GEN_TORQUE_GENERATED_" +
-          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_H_";
-      out << "#ifndef " << headerDefine << "\n";
-      out << "#define " << headerDefine << "\n\n";
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_CSA_H_";
+      out << "#ifndef " << header_define << "\n";
+      out << "#define " << header_define << "\n\n";
       out << "#include \"src/builtins/torque-csa-header-includes.h\"\n";
       out << "\n";
 
@@ -115,6 +115,43 @@ void ImplementationVisitor::BeginGeneratedFiles() {
       out << "namespace v8 {\n";
       out << "namespace internal {\n";
     }
+    // Output beginning of class definition .inc file.
+    {
+      std::ostream& out =
+          GlobalContext::GeneratedPerFile(file).class_definition_headerfile_top;
+      std::string header_define =
+          "V8_GEN_TORQUE_GENERATED_" +
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_INC_";
+      out << "#ifndef " << header_define << "\n";
+      out << "#define " << header_define << "\n\n";
+
+      // No namespaces; expected usage is to #include this file within
+      // v8::internal or the correct namespace.
+    }
+    // Output beginning of class definition -inl.inc file.
+    {
+      std::ostream& out = GlobalContext::GeneratedPerFile(file)
+                              .class_definition_inline_headerfile_top;
+      std::string header_define =
+          "V8_GEN_TORQUE_GENERATED_" +
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_INL_INC_";
+      out << "#ifndef " << header_define << "\n";
+      out << "#define " << header_define << "\n\n";
+
+      // -inl.inc file includes the corresponding .inc file, to ensure that
+      // functions are declared before usage if various -inl.inc files include
+      // each other.
+      out << "#include \"torque-generated/"
+          << SourceFileMap::PathFromV8RootWithoutExtension(file)
+          << "-tq.inc\"\n\n";
+
+      // Generated functions may use shim functions that fill the role of
+      // functions that are defined in CSA.
+      out << "#include \"src/torque/runtime-macro-shims.inc\"\n\n";
+
+      // No namespaces; expected usage is to #include this file within
+      // v8::internal or the correct namespace.
+    }
   }
 }
 
@@ -130,14 +167,14 @@ void ImplementationVisitor::EndGeneratedFiles() {
     {
       std::ostream& out = GlobalContext::GeneratedPerFile(file).csa_headerfile;
 
-      std::string headerDefine =
+      std::string header_define =
           "V8_GEN_TORQUE_GENERATED_" +
-          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_H_";
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_CSA_H_";
 
       out << "}  // namespace internal\n"
           << "}  // namespace v8\n"
           << "\n";
-      out << "#endif  // " << headerDefine << "\n";
+      out << "#endif  // " << header_define << "\n";
     }
     {
       std::ostream& out =
@@ -146,47 +183,25 @@ void ImplementationVisitor::EndGeneratedFiles() {
       out << "} // namespace v8\n";
       out << "} // namespace internal\n";
     }
+    {
+      std::ostream& out =
+          GlobalContext::GeneratedPerFile(file).class_definition_headerfile;
+
+      std::string header_define =
+          "V8_GEN_TORQUE_GENERATED_" +
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_INC_";
+      out << "#endif  // " << header_define << "\n";
+    }
+    {
+      std::ostream& out = GlobalContext::GeneratedPerFile(file)
+                              .class_definition_inline_headerfile;
+
+      std::string header_define =
+          "V8_GEN_TORQUE_GENERATED_" +
+          UnderlinifyPath(SourceFileMap::PathFromV8Root(file)) + "_INL_INC_";
+      out << "#endif  // " << header_define << "\n";
+    }
   }
-}
-
-void ImplementationVisitor::BeginRuntimeMacrosFile() {
-  std::ostream& source = runtime_macros_cc_;
-  std::ostream& header = runtime_macros_h_;
-
-  source << "#include \"torque-generated/runtime-macros.h\"\n\n";
-  source << "#include \"src/torque/runtime-macro-shims.h\"\n";
-  for (const std::string& include_path : GlobalContext::CppIncludes()) {
-    source << "#include " << StringLiteralQuote(include_path) << "\n";
-  }
-  source << "\n";
-
-  source << "namespace v8 {\n"
-         << "namespace internal {\n"
-         << "\n";
-
-  const char* kHeaderDefine = "V8_GEN_TORQUE_GENERATED_RUNTIME_MACROS_H_";
-  header << "#ifndef " << kHeaderDefine << "\n";
-  header << "#define " << kHeaderDefine << "\n\n";
-  header << "#include \"src/builtins/torque-csa-header-includes.h\"\n";
-  header << "\n";
-
-  header << "namespace v8 {\n"
-         << "namespace internal {\n"
-         << "\n";
-}
-
-void ImplementationVisitor::EndRuntimeMacrosFile() {
-  std::ostream& source = runtime_macros_cc_;
-  std::ostream& header = runtime_macros_h_;
-
-  source << "}  // namespace internal\n"
-         << "}  // namespace v8\n"
-         << "\n";
-
-  header << "\n}  // namespace internal\n"
-         << "}  // namespace v8\n"
-         << "\n";
-  header << "#endif  // V8_GEN_TORQUE_GENERATED_RUNTIME_MACROS_H_\n";
 }
 
 void ImplementationVisitor::Visit(NamespaceConstant* decl) {
@@ -1696,14 +1711,21 @@ void ImplementationVisitor::GenerateImplementation(const std::string& dir) {
     WriteFile(base_filename + "-tq-csa.cc", streams.csa_ccfile.str());
     WriteFile(base_filename + "-tq-csa.h", streams.csa_headerfile.str());
     WriteFile(base_filename + "-tq.inc",
-              streams.class_definition_headerfile.str());
+              streams.class_definition_headerfile_top.str() +
+                  streams.class_definition_headerfile.str());
+    std::stringstream class_definition_inline_headerfile_includes;
+    for (const std::string& include :
+         streams.class_definition_inline_headerfile_includes) {
+      class_definition_inline_headerfile_includes
+          << "#include " << StringLiteralQuote(include) << "\n";
+    }
+    class_definition_inline_headerfile_includes << "\n";
     WriteFile(base_filename + "-tq-inl.inc",
-              streams.class_definition_inline_headerfile.str());
+              streams.class_definition_inline_headerfile_top.str() +
+                  class_definition_inline_headerfile_includes.str() +
+                  streams.class_definition_inline_headerfile.str());
     WriteFile(base_filename + "-tq.cc", streams.class_definition_ccfile.str());
   }
-
-  WriteFile(dir + "/runtime-macros.h", runtime_macros_h_.str());
-  WriteFile(dir + "/runtime-macros.cc", runtime_macros_cc_.str());
 }
 
 void ImplementationVisitor::GenerateMacroFunctionDeclaration(std::ostream& o,
@@ -1719,6 +1741,9 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
     const Signature& signature, const NameVector& parameter_names,
     bool pass_code_assembler_state) {
   std::vector<std::string> generated_parameter_names;
+  if (output_type_ == OutputType::kCC) {
+    o << "inline ";
+  }
   if (signature.return_type->IsVoidOrNever()) {
     o << "void";
   } else {
@@ -2677,10 +2702,18 @@ VisitResult ImplementationVisitor::GenerateCall(
 
     // If we're currently generating a C++ macro and it's calling another macro,
     // then we need to make sure that we also generate C++ code for the called
-    // macro.
+    // macro, and also that the generated inline header includes the generated
+    // inline header that contains the called macro.
     if (output_type_ == OutputType::kCC && !inline_macro) {
       if (auto* torque_macro = TorqueMacro::DynamicCast(macro)) {
         GlobalContext::EnsureInCCOutputList(torque_macro);
+        if (auto* streams = CurrentFileStreams::Get()) {
+          streams->class_definition_inline_headerfile_includes.insert(
+              "torque-generated/" +
+              SourceFileMap::PathFromV8RootWithoutExtension(
+                  torque_macro->Position().source) +
+              "-tq-inl.inc");
+        }
       }
     }
 
@@ -4197,7 +4230,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
     // Emit forward declarations.
     for (const ClassType* type : TypeOracle::GetClasses()) {
       auto& streams = GlobalContext::GeneratedPerFile(type->AttributedToFile());
-      std::ostream& header = streams.class_definition_headerfile;
+      std::ostream& header = streams.class_definition_headerfile_top;
       header << "class " << type->GetGeneratedTNodeTypeName() << ";\n";
       forward_declarations << "class " << type->GetGeneratedTNodeTypeName()
                            << ";\n";
@@ -4686,12 +4719,19 @@ void ImplementationVisitor::GenerateClassVerifiers(
     cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
     cc_contents << "#include "
                    "\"src/objects/all-objects-inl.h\"\n";
-    cc_contents << "#include \"torque-generated/runtime-macros.h\"\n";
 
     IncludeObjectMacrosScope object_macros(cc_contents);
 
     NamespaceScope h_namespaces(h_contents, {"v8", "internal"});
     NamespaceScope cc_namespaces(cc_contents, {"v8", "internal"});
+
+    // Include all of the generated -inl.inc files in case they weren't included
+    // in any -inl.h files accessible from all-objects-inl.h.
+    for (SourceId file : SourceFileMap::AllSources()) {
+      cc_contents << "#include \"torque-generated/" +
+                         SourceFileMap::PathFromV8RootWithoutExtension(file) +
+                         "-tq-inl.inc\"\n";
+    }
 
     // Generate forward declarations to avoid including any headers.
     h_contents << "class Isolate;\n";
