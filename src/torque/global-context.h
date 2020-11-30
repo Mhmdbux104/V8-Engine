@@ -62,8 +62,21 @@ class GlobalContext : public ContextualClass<GlobalContext> {
   struct PerFileStreams {
     std::stringstream csa_headerfile;
     std::stringstream csa_ccfile;
+
+    // Part 1 of the generated .inc file contains the include guard and forward
+    // declarations.
+    std::stringstream class_definition_headerfile_top;
+    // Part 2 of the generated .inc file can use the forward declarations from
+    // part 1.
     std::stringstream class_definition_headerfile;
+
+    // The lines before the #include statements in the generated -inl.inc file.
+    std::stringstream class_definition_inline_headerfile_top;
+    // Files that should be #included in the generated -inl.inc file.
+    std::unordered_set<std::string> class_definition_inline_headerfile_includes;
+    // The main content of the generated -inl.inc file.
     std::stringstream class_definition_inline_headerfile;
+
     std::stringstream class_definition_ccfile;
   };
   static PerFileStreams& GeneratedPerFile(SourceId file) {
