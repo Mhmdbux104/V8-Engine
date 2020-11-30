@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c737bf_f6091b62",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "Since the job isn\u0027t scheduled until SetHandle, at which point  an immediate NotifyConcurrencyIncrease has no effect, this could be skipped.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd077b6_46d29118",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "This is never used, UNREACHABLE would be sufficient?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 3
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f800ff_2e32428c",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "This is never used, UNREACHABLE would be sufficient?",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 3
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93e124e_9a256913",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "I\u0027m deprecating IsCompleted(), but in the meantime, it should be implemented as:\nIsCompleted() final { return !IsActive(); }",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432f708e_9d15218e",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "I\u0027d be more accurate to return true whenever |handle_|\u003d\u003dfalse, since JobHandle::IsValid() is usually true after PostJob(), and until join/cancel, yielding:\n\nreturn !handle_ || handle_-\u003eIsValid();",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 64
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7e0793_809a7e3f",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "Combining comment above on NotifyConcurrencyIncrease, and the fact that  Join/Cancel/CancelAndDetach are mutually exclusive (e.g. Cancel can\u0027t be called after Join), it would be valid and simpler to hold a single PendingOp. The possible outcomes I see:\n\nSetHandle -\u003e one of Join/Cancel/CancelAndDetach was requested, which is immediately applied, after which the handle is invalid and won\u0027t be used.\nSetHandle -\u003e no immediate operation, in which case forthcoming operations can be delegated to the handle.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 5
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a882ba62_a7309c9c",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "The platform assumes that only 1 job is ever posted at a time?",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 22
+      },
+      "revId": "42f05adb209082e92b3f8bb2790f627c19f39566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f99f06_5df6cf31",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "Yes, relaxed is good enough; there are memory fences between GetMaxConcurrency and NotifyConcurrencyIncrease.\n\nIf |lock| is taken in GetMaxConcurrency, then unsafe operations to do under |lock| are (usually caught by tsan):\n- PostJob/CallOnWorkerThread\n- NotifyConcurrencyIncrease\n- Join/Cancel\nI don\u0027t think there\u0027s any issues with the current CL.\nChecking JobHandle::IsValid() under lock is fine however, re-assigning with PostJob() would be unsafe.",
+      "parentUuid": "837036f5_44cd694e",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aab5fc30_9463afb3",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 1
@@ -248,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2621ad96_924e79b5",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "If job_handle_ is assigned, but eventually join/cancel, it goes invalid, and can\u0027t be used anymore (|job_handle_| still evaluates to true, but JobHandle::IsValid() returns false, which is similar to std::thread::joinable()).\nThis would be DCHECKed anyway when calling other methods, so most likely no changes is needed. \n\nHowever, *if* there\u0027s a possibility that |job_handle_| is invalid here, either\n- AbortAll happens in sequence with Enqueue: we can guard against it with JobHandle::IsValid(), and either re-assign or no-op (I\u0027d assume we want to skip and no-op).\n- AbortAll() is called concurrently, without synchronization with Enqueue, on different threads, then that\u0027s more complex, but I don\u0027t think that\u0027s the case?",
+      "parentUuid": "63f26f52_dc7bde9a",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a603c680_07fa3968",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 1
@@ -341,6 +389,30 @@
       "side": 1,
       "message": "MockPlatform already sets CallOnWorkerThread to UNREACHABLE, so we\u0027d probably need another Platform wrapper to make this possible, and we\u0027d still be relying on a specific job implementation detail. I was hoping to rather write something that explicitly only uses the Jobs API to test this.",
       "parentUuid": "8753d95b_e2eeaf63",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 29
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf582db_d5b68644",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-30T20:38:46Z",
+      "side": 1,
+      "message": "Fair enough, having an explicit handle sounds good.\nThe objective seems very similar to \ntest/cctest/wasm/test-streaming-compilation.cc\nand\ntest/cctest/wasm/test-wasm-metrics.cc\nso maybe (hopefully) this can be used in those tests as well.",
+      "parentUuid": "486f1d14_3fc35e07",
       "range": {
         "startLine": 141,
         "startChar": 6,
