@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c74c6b_2ef97868",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fdb664_bbdb2e16",
+      "revId": "4b1eebba65e9636f72d65ccf1c934b00502774c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f80f2be_a16e702e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4683d6_c9f9da58",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f80f2be_a16e702e",
+      "revId": "4b1eebba65e9636f72d65ccf1c934b00502774c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a72da0a_ced4d2e0",
@@ -82,6 +118,24 @@
       "writtenOn": "2020-11-30T14:18:47Z",
       "side": 1,
       "message": "Can we call GetTotalFrameSize inside GenerateOutOfLineCode and avoid passing it as an argument?",
+      "revId": "4b1eebba65e9636f72d65ccf1c934b00502774c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592796c2_241ab64f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a72da0a_ced4d2e0",
       "revId": "4b1eebba65e9636f72d65ccf1c934b00502774c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
