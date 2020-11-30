@@ -28285,7 +28285,10 @@ TEST(FastApiCalls) {
   CallAndCheck<uint64_t>(0, Behavior::kNoException,
                          expected_path_for_64bit_test, v8_num(-0.0));
 
+<<<<<<< HEAD   (012113 Version 8.8.278.9)
 #ifndef V8_TARGET_ARCH_ARM64
+=======
+>>>>>>> CHANGE (61741d [mips][turbofan] Fix CheckedFloat64ToInt64 on mips64)
   // TODO(mslekova): We deopt for unsafe integers, but ultimately we want to
   // stay on the fast path.
   CallAndCheck<int64_t>(std::numeric_limits<int64_t>::min(),
