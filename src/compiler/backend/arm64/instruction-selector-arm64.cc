@@ -5,7 +5,10 @@
 #include "src/base/bits.h"
 #include "src/base/platform/wrappers.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/codegen/machine-type.h"
+#include "src/common/globals.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
+#include "src/compiler/machine-operator.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 
@@ -635,6 +638,61 @@ void InstructionSelector::VisitPrefetchNonTemporal(Node* node) {
   opcode |= AddressingModeField::encode(kMode_MRR);
   opcode |= MiscField::encode(PLDL1STRM);
   Emit(opcode, 0, nullptr, 2, inputs);
+}
+
+void InstructionSelector::VisitLoadLane(Node* node) {
+  LoadLaneParameters params = LoadLaneParametersOf(node->op());
+  DCHECK(
+      params.rep == MachineType::Int8() || params.rep == MachineType::Int16() ||
+      params.rep == MachineType::Int32() || params.rep == MachineType::Int64());
+
+  InstructionCode opcode = kArm64LoadLane;
+  opcode |= MiscField::encode(params.rep.MemSize() * kBitsPerByte);
+
+  // ARM64 supports unaligned loads
+  DCHECK_NE(params.kind, MemoryAccessKind::kUnaligned);
+
+  Arm64OperandGenerator g(this);
+
+  // ld1 only supports post-index or no offset, so manually construct address.
+  InstructionOperand inputs_for_add[2];
+  inputs_for_add[0] = g.UseRegister(node->InputAt(0));
+  inputs_for_add[1] = g.UseRegister(node->InputAt(1));
+  InstructionOperand addr = g.TempRegister();
+  Emit(kArm64Add, 1, &addr, 2, inputs_for_add);
+
+  opcode |= AddressingModeField::encode(kMode_MRI);
+
+  Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(2)),
+       g.UseImmediate(params.laneidx), addr, g.TempImmediate(0));
+}
+
+void InstructionSelector::VisitStoreLane(Node* node) {
+  StoreLaneParameters params = StoreLaneParametersOf(node->op());
+  DCHECK_LE(MachineRepresentation::kWord8, params.rep);
+  DCHECK_GE(MachineRepresentation::kWord64, params.rep);
+
+  InstructionCode opcode = kArm64StoreLane;
+  opcode |= MiscField::encode(ElementSizeInBytes(params.rep) * kBitsPerByte);
+
+  Arm64OperandGenerator g(this);
+
+  // st1 only supports post-index or no offset, so manually construct address.
+  InstructionOperand inputs_for_add[2];
+  inputs_for_add[0] = g.UseRegister(node->InputAt(0));
+  inputs_for_add[1] = g.UseRegister(node->InputAt(1));
+  InstructionOperand addr = g.TempRegister();
+  Emit(kArm64Add, 1, &addr, 2, inputs_for_add);
+
+  opcode |= AddressingModeField::encode(kMode_MRI);
+
+  InstructionOperand inputs[4];
+  inputs[0] = g.UseRegister(node->InputAt(2));
+  inputs[1] = g.UseImmediate(params.laneidx);
+  inputs[2] = addr;
+  inputs[3] = g.TempImmediate(0);
+
+  Emit(opcode, 0, nullptr, 4, inputs);
 }
 
 void InstructionSelector::VisitLoadTransform(Node* node) {
