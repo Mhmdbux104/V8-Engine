@@ -43,6 +43,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64397058_635110f4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3456,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T17:03:33Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to depend on anything from JSCallReducer, so you can make it a local function (anonymous namespace) instead.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222055b6_389f3635",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T17:03:33Z",
+      "side": 1,
+      "message": "Please add a comment justifying why we can do it on some platforms but not on others.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fbc4567_1015ca9b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -117,6 +151,57 @@
       "writtenOn": "2020-11-30T13:23:54Z",
       "side": 1,
       "message": "Please add a comment to this function, explaining why the choice of UseInfo depends on the argument having Type::NumberOrOddball.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15e1e03_96e2f2d8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T17:03:33Z",
+      "side": 1,
+      "message": "Please use (... \u003d\u003d 1) here and put a DCHECK_EQ(..., 0) into the else branch.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a13a5f7_63013032",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T17:03:33Z",
+      "side": 1,
+      "message": "It seems that if the return type is I64 then the code produced by BuildInlinedJSToWasmWrapper will allocate a BigInt for the signed 64-bit integer result. However, by using JSWasmCallNode::TypeForWasmType here, you are claiming that the result will have MachineRepresentation::kWord64. I think this must be kTaggedPointer instead. Or am I missing something?\n\nI found one test in your CL that looks like it returns a BigInt but it also talks about deopt, so not sure if another one is needed.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e8122f_83db92fa",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T17:03:33Z",
+      "side": 1,
+      "message": "If you haven\u0027t already, could you add a test where the wasm call triggers (probably via another call) a lazy deopt of the JS function that we are compiling?",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
