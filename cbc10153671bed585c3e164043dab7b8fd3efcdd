@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc4732a_f2f29d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T10:17:52Z",
+      "side": 1,
+      "message": "Actually, doing the rename in a separate follow-up is also fine by me.",
+      "parentUuid": "038a6aa0_c618fa60",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063b42cb_9a3aa2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T10:17:52Z",
+      "side": 1,
+      "message": "LGTM with remaining comments",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21fb930_9e7baa07",
