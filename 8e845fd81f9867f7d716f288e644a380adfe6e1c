@@ -16,6 +16,24 @@
       "message": "+Maya for compiler OWNERS.",
       "revId": "8e845fd81f9867f7d716f288e644a380adfe6e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0345ba9_d276370c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-11-30T19:30:08Z",
+      "side": 1,
+      "message": "To clarify, +Maya for OWNERS of src/compiler/linkage.*",
+      "parentUuid": "fa4af0b8_6a183d60",
+      "revId": "8e845fd81f9867f7d716f288e644a380adfe6e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
