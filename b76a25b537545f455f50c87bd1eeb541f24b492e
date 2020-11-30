@@ -50,6 +50,24 @@
       "message": "Would it make sense to test 1-byte LEB section length as well?",
       "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c3c085_ec34afd7",
+        "filename": "test/inspector/debugger/wasm-script-code-offset.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-30T11:10:19Z",
+      "side": 1,
+      "message": "That\u0027s what the test above is testing. Or do you think we are missing the case with 1-byte section length and 5-byte functions count?",
+      "parentUuid": "5d20cc45_67d7ae4d",
+      "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
