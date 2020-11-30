@@ -16,6 +16,23 @@
       "message": "Ah, I thought this inspector needs owner LGTM, but it seems that test/inspector/OWNERS has no effect (because it does not set noparent).\nAlso moving Andreas to reviewers, because it makes more sense to have a wasm owner review this.",
       "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5449cb_525d3812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-30T06:40:19Z",
+      "side": 1,
+      "message": "overall lgtm, I\u0027ll leave the detailed review to Andreas :)",
+      "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
