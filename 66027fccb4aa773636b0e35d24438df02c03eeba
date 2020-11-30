@@ -198,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ae918e_75178d4a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-30T16:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af751d46_dd6a2bdf",
+      "range": {
+        "startLine": 1103,
+        "startChar": 55,
+        "endLine": 1103,
+        "endChar": 56
+      },
+      "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0859eab_f7cffe49",
@@ -245,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7885211_c9983cd2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13004,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-30T16:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1513a3f6_8c7c2bfc",
+      "range": {
+        "startLine": 13004,
+        "startChar": 64,
+        "endLine": 13004,
+        "endChar": 65
+      },
+      "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328277eb_2b4952ea",
@@ -276,6 +324,24 @@
       "side": 1,
       "message": "Yes, the idea is to treat this as GetLengthWithoutReceiver(). I added clarifying comments.\nThis way all builtins work as expected once we add the receiver to argc. That is actually the main point of this CL.",
       "parentUuid": "328277eb_2b4952ea",
+      "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8155cb_90c2b2a8",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3799,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-30T16:55:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be844f03_93e1f0bf",
       "revId": "66027fccb4aa773636b0e35d24438df02c03eeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

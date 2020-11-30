@@ -16,6 +16,23 @@
       "message": "Thank you both for your feedback!\n@Igor: I think there is some confusion about this CL and the current status of my starter project. This CL is meant to be independent of my starter project. None of the changes with respect to argc including the receiver have landed yet. So argc is still without the receiver and kArgcAdditionForReceiver is not declared yet. I hope some of my comments and why I don\u0027t use kArgcAdditionForReceiver here makes more sense now.",
       "revId": "86866279d0ab617192db529e0aef8c505b1827e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd32fe99_84fc7fda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-30T16:55:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "86866279d0ab617192db529e0aef8c505b1827e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
