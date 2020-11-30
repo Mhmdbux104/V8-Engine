@@ -84,9 +84,9 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                      Isolate* isolate);
 
   // Finalize and install code from previously run background compile task.
-  static bool FinalizeBackgroundCompileTask(
-      BackgroundCompileTask* task, Handle<SharedFunctionInfo> shared_info,
-      Isolate* isolate, ClearExceptionFlag flag);
+  static bool FinalizeBackgroundCompileTask(BackgroundCompileTask* task,
+                                            Isolate* isolate,
+                                            ClearExceptionFlag flag);
 
   // Finalize and install optimized code from previously run job.
   static bool FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
@@ -467,7 +467,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   // |function_literal| and can be finalized with
   // Compiler::FinalizeBackgroundCompileTask.
   BackgroundCompileTask(
-      const ParseInfo* outer_parse_info, const AstRawString* function_name,
+      LocalIsolate* isolate, const ParseInfo* outer_parse_info,
+      Handle<SharedFunctionInfo> shared_info,
       const FunctionLiteral* function_literal,
       WorkerThreadRuntimeCallStats* worker_thread_runtime_stats,
       TimedHistogram* timer, int max_stack_size);
@@ -502,6 +503,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   Handle<Script> GetScript(Isolate* isolate);
 
  private:
+  LocalIsolateFactory local_isolate_factory_;
+
   // Data needed for parsing, and data needed to to be passed between thread
   // between parsing and compilation. These need to be initialized before the
   // compilation starts.
@@ -510,6 +513,10 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   std::unique_ptr<ParseInfo> info_;
   std::unique_ptr<Parser> parser_;
 
+  // Existing SharedFunctionInfo if we have one (for compiling inner functions).
+  std::unique_ptr<PersistentHandles> input_persistent_handles_;
+  MaybeHandle<SharedFunctionInfo> input_shared_info_;
+
   // Data needed for finalizing compilation after background compilation.
   UnoptimizedCompilationJobList compilation_jobs_;
 
@@ -517,8 +524,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   // TODO(leszeks): When these are available, the above fields are not. We
   // should add some stricter type-safety or DCHECKs to ensure that the user of
   // the task knows this.
-  Isolate* isolate_for_local_isolate_;
-  std::unique_ptr<PersistentHandles> persistent_handles_;
+  std::unique_ptr<PersistentHandles> output_persistent_handles_;
   MaybeHandle<SharedFunctionInfo> outer_function_sfi_;
   Handle<Script> script_;
   IsCompiledScope is_compiled_scope_;

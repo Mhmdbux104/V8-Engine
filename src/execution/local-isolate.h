@@ -12,6 +12,7 @@
 #include "src/handles/maybe-handles.h"
 #include "src/heap/local-factory.h"
 #include "src/heap/local-heap.h"
+#include "src/utils/pointer-with-payload.h"
 
 namespace v8 {
 namespace internal {
@@ -84,6 +85,7 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
 
  private:
   friend class v8::internal::LocalFactory;
+  friend class LocalIsolateFactory;
 
   LocalHeap heap_;
 
@@ -94,6 +96,17 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   std::unique_ptr<LocalLogger> logger_;
   ThreadId const thread_id_;
   Address const stack_limit_;
+};
+
+class LocalIsolateFactory {
+ public:
+  explicit LocalIsolateFactory(Isolate* isolate);
+  explicit LocalIsolateFactory(LocalIsolate* isolate);
+
+  std::unique_ptr<LocalIsolate> MakeLocalIsolate(ThreadKind kind);
+
+ private:
+  Isolate* isolate_;
 };
 
 }  // namespace internal

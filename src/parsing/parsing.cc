@@ -9,7 +9,9 @@
 #include "src/ast/ast.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/handles/local-handles.h"
 #include "src/handles/maybe-handles.h"
+#include "src/heap/local-heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
@@ -52,7 +54,7 @@ bool ParseProgram(ParseInfo* info, Handle<Script> script,
       ScannerStream::For(isolate, source));
   info->set_character_stream(std::move(stream));
 
-  Parser parser(info);
+  Parser parser(isolate->main_thread_local_isolate(), info, script);
 
   // Ok to use Isolate here; this function is only called in the main thread.
   DCHECK(parser.parsing_on_main_thread_);
@@ -83,7 +85,7 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
                          shared_info->EndPosition()));
   info->set_character_stream(std::move(stream));
 
-  Parser parser(info);
+  Parser parser(isolate->main_thread_local_isolate(), info, script);
 
   // Ok to use Isolate here; this function is only called in the main thread.
   DCHECK(parser.parsing_on_main_thread_);

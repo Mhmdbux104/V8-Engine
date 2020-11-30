@@ -80,12 +80,10 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
                      size_t max_stack_size);
   ~CompilerDispatcher();
 
-  base::Optional<JobId> Enqueue(const ParseInfo* outer_parse_info,
-                                const AstRawString* function_name,
+  base::Optional<JobId> Enqueue(LocalIsolate* isolate,
+                                const ParseInfo* outer_parse_info,
+                                Handle<SharedFunctionInfo> shared_info,
                                 const FunctionLiteral* function_literal);
-
-  // Registers the given |function| with the compilation job |job_id|.
-  void RegisterSharedFunctionInfo(JobId job_id, SharedFunctionInfo function);
 
   // Returns true if there is a pending job with the given id.
   bool IsEnqueued(JobId job_id) const;
@@ -117,22 +115,21 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   class JobTask;
 
   struct Job {
+    enum class State {
+      kPending,
+      kRunning,
+      kReadyToFinalize,
+      kFinalized,
+      kAbortRequested,
+      kAborted
+    };
+
     explicit Job(BackgroundCompileTask* task_arg);
     ~Job();
 
-    bool IsReadyToFinalize(const base::MutexGuard&) {
-      return has_run && (!function.is_null() || aborted);
-    }
-
-    bool IsReadyToFinalize(base::Mutex* mutex) {
-      base::MutexGuard lock(mutex);
-      return IsReadyToFinalize(lock);
-    }
-
     std::unique_ptr<BackgroundCompileTask> task;
     MaybeHandle<SharedFunctionInfo> function;
-    bool has_run;
-    bool aborted;
+    State state;
   };
 
   using JobMap = std::map<JobId, std::unique_ptr<Job>>;

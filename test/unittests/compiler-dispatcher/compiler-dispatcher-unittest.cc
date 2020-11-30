@@ -102,16 +102,16 @@ class CompilerDispatcherTest : public TestWithNativeContext {
             FunctionLiteral::kShouldEagerCompile, shared->StartPosition(), true,
             shared->function_literal_id(), nullptr);
 
-    return dispatcher->Enqueue(outer_parse_info.get(), function_name,
+    return dispatcher->Enqueue(isolate->main_thread_local_isolate(),
+                               outer_parse_info.get(), shared,
                                function_literal);
   }
 
  protected:
   void SetUp() override {
-    // TODO(leszeks): Support background finalization in compiler dispatcher.
-    if (FLAG_finalize_streaming_on_background) {
+    if (!FLAG_finalize_streaming_on_background) {
       GTEST_SKIP_(
-          "Parallel compile tasks don't yet support background finalization");
+          "Parallel compile tasks don't support non-background finalization");
     }
   }
 };
@@ -424,10 +424,6 @@ TEST_F(CompilerDispatcherTest, IsEnqueued) {
 
   ASSERT_TRUE(job_id);
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
-  ASSERT_FALSE(dispatcher.IsEnqueued(shared));  // SFI not yet registered.
-
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
-  ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_TRUE(dispatcher.IsEnqueued(shared));
 
   dispatcher.AbortAll();
@@ -449,7 +445,6 @@ TEST_F(CompilerDispatcherTest, FinishNow) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
 
   ASSERT_TRUE(dispatcher.FinishNow(shared));
   // Finishing removes the SFI from the queue.
@@ -486,7 +481,6 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 
   // Register SFI, which should schedule another idle task to finalize the
   // compilation.
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
   ASSERT_TRUE(platform.IdleTaskPending());
   platform.RunIdleTask(1000.0, 0.0);
 
@@ -508,14 +502,14 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
 
   // Run compile steps.
   platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   // Job should be ready to finalize.
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_EQ(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_TRUE(platform.IdleTaskPending());
 
   // Grant no idle time and have time advance beyond it in one step.
@@ -527,7 +521,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
 
   // Job should be ready to finalize.
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_EQ(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
 
   // Now grant a lot of idle time and freeze time.
   platform.RunIdleTask(1000.0, 0.0);
@@ -555,16 +550,15 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
 
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
-
   // Run compile steps.
   platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   // Both jobs should be ready to finalize.
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE((++dispatcher.jobs_.begin())->second->has_run);
+  ASSERT_EQ(dispatcher.jobs_[*job_id_1]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
+  ASSERT_EQ(dispatcher.jobs_[*job_id_2]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_TRUE(platform.IdleTaskPending());
 
   // Grant a small anount of idle time and have time advance beyond it in one
@@ -573,7 +567,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
 
   // Only one of the jobs should be finalized.
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_EQ(dispatcher.jobs_[*job_id_1]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_NE(dispatcher.IsEnqueued(shared_1), dispatcher.IsEnqueued(shared_2));
   ASSERT_NE(shared_1->is_compiled(), shared_2->is_compiled());
   ASSERT_TRUE(platform.IdleTaskPending());
@@ -605,9 +600,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskException) {
       test::CreateSharedFunctionInfo(i_isolate(), script);
   ASSERT_FALSE(shared->is_compiled());
 
-  base::Optional<CompilerDispatcher::JobId> job_id =
-      EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
 
   // Run compile steps and finalize.
   platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
@@ -630,15 +623,12 @@ TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
-
-  ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
 
   ASSERT_TRUE(dispatcher.IsEnqueued(shared));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_NE(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_TRUE(platform.JobTasksPending());
 
   // This does not block, but races with the FinishNow() call below.
@@ -664,13 +654,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
       test::CreateSharedFunctionInfo(i_isolate(), nullptr);
   ASSERT_FALSE(shared_2->is_compiled());
 
-  base::Optional<CompilerDispatcher::JobId> job_id_1 =
-      EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_1);
-  base::Optional<CompilerDispatcher::JobId> job_id_2 =
-      EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
-
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_1);
+  EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
 
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_1));
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_2));
@@ -704,9 +689,7 @@ TEST_F(CompilerDispatcherTest, FinishNowException) {
       test::CreateSharedFunctionInfo(i_isolate(), script);
   ASSERT_FALSE(shared->is_compiled());
 
-  base::Optional<CompilerDispatcher::JobId> job_id =
-      EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
 
   ASSERT_FALSE(dispatcher.FinishNow(shared));
 
@@ -731,13 +714,11 @@ TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
 
-  ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_NE(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_TRUE(platform.JobTasksPending());
 
   dispatcher.AbortJob(*job_id);
@@ -761,13 +742,11 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
 
-  ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
+  ASSERT_NE(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
   ASSERT_TRUE(platform.JobTasksPending());
 
   // Have dispatcher block on the background thread when running the job.
@@ -787,8 +766,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   // Unblock background thread, and wait for job to complete.
   {
     base::LockGuard<base::Mutex> lock(&dispatcher.mutex_);
-    dispatcher.main_thread_blocking_on_job_ =
-        dispatcher.jobs_.begin()->second.get();
+    dispatcher.main_thread_blocking_on_job_ = dispatcher.jobs_[*job_id].get();
     dispatcher.semaphore_for_testing_.Signal();
     while (dispatcher.main_thread_blocking_on_job_ != nullptr) {
       dispatcher.main_thread_blocking_signal_.Wait(&dispatcher.mutex_);
@@ -799,8 +777,8 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->aborted);
+  ASSERT_EQ(dispatcher.jobs_[*job_id]->state,
+            CompilerDispatcher::Job::State::kAborted);
   ASSERT_FALSE(platform.JobTasksPending());
   ASSERT_TRUE(platform.IdleTaskPending());
 
@@ -827,9 +805,7 @@ TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
   Handle<SharedFunctionInfo> shared(f->shared(), i_isolate());
   ASSERT_FALSE(shared->is_compiled());
 
-  base::Optional<CompilerDispatcher::JobId> job_id =
-      EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared);
-  dispatcher->RegisterSharedFunctionInfo(*job_id, *shared);
+  EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared);
 
   // Now force the function to run and ensure CompileLazy finished and dequeues
   // it from the dispatcher.
@@ -857,13 +833,8 @@ TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
   Handle<SharedFunctionInfo> shared_1(lazy1->shared(), i_isolate());
   ASSERT_FALSE(shared_1->is_compiled());
 
-  base::Optional<CompilerDispatcher::JobId> job_id_1 =
-      EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_1);
-  dispatcher->RegisterSharedFunctionInfo(*job_id_1, *shared_1);
-
-  base::Optional<CompilerDispatcher::JobId> job_id_2 =
-      EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_2);
-  dispatcher->RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_1);
+  EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_2);
 
   ASSERT_TRUE(dispatcher->IsEnqueued(shared_1));
   ASSERT_TRUE(dispatcher->IsEnqueued(shared_2));
@@ -889,15 +860,15 @@ TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
 
   base::Optional<CompilerDispatcher::JobId> job_id_1 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
 
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
 
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
-  ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_FALSE((++dispatcher.jobs_.begin())->second->has_run);
+  ASSERT_NE(dispatcher.jobs_[*job_id_1]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
+  ASSERT_NE(dispatcher.jobs_[*job_id_2]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
 
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_1));
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_2));
@@ -911,8 +882,10 @@ TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
   ASSERT_TRUE(platform.IdleTaskPending());
   ASSERT_FALSE(platform.JobTasksPending());
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
-  ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE((++dispatcher.jobs_.begin())->second->has_run);
+  ASSERT_EQ(dispatcher.jobs_[*job_id_1]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
+  ASSERT_EQ(dispatcher.jobs_[*job_id_2]->state,
+            CompilerDispatcher::Job::State::kReadyToFinalize);
 
   // Now grant a lot of idle time and freeze time.
   platform.RunIdleTask(1000.0, 0.0);

@@ -1196,7 +1196,12 @@ bool PreparePendingException(LocalIsolate* isolate, ParseInfo* parse_info) {
 
 bool FailWithPreparedPendingException(
     Isolate* isolate, Handle<Script> script,
-    const PendingCompilationErrorHandler* pending_error_handler) {
+    const PendingCompilationErrorHandler* pending_error_handler,
+    Compiler::ClearExceptionFlag flag = Compiler::KEEP_EXCEPTION) {
+  if (flag == Compiler::CLEAR_EXCEPTION) {
+    return FailAndClearPendingException(isolate);
+  }
+
   if (!isolate->has_pending_exception()) {
     if (pending_error_handler->has_pending_error()) {
       pending_error_handler->ReportErrors(isolate, script);
@@ -1210,13 +1215,9 @@ bool FailWithPreparedPendingException(
 bool FailWithPendingException(Isolate* isolate, Handle<Script> script,
                               ParseInfo* parse_info,
                               Compiler::ClearExceptionFlag flag) {
-  if (flag == Compiler::CLEAR_EXCEPTION) {
-    return FailAndClearPendingException(isolate);
-  }
-
   PreparePendingException(isolate, parse_info);
-  return FailWithPreparedPendingException(isolate, script,
-                                          parse_info->pending_error_handler());
+  return FailWithPreparedPendingException(
+      isolate, script, parse_info->pending_error_handler(), flag);
 }
 
 void FinalizeUnoptimizedCompilation(
@@ -1268,25 +1269,6 @@ void FinalizeUnoptimizedScriptCompilation(
                                  finalize_unoptimized_compilation_data_list);
 
   script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
-
-  UnoptimizedCompileState::ParallelTasks* parallel_tasks =
-      compile_state->parallel_tasks();
-  if (parallel_tasks) {
-    CompilerDispatcher* dispatcher = parallel_tasks->dispatcher();
-    for (auto& it : *parallel_tasks) {
-      FunctionLiteral* literal = it.first;
-      CompilerDispatcher::JobId job_id = it.second;
-      MaybeHandle<SharedFunctionInfo> maybe_shared_for_task =
-          script->FindSharedFunctionInfo(isolate,
-                                         literal->function_literal_id());
-      Handle<SharedFunctionInfo> shared_for_task;
-      if (maybe_shared_for_task.ToHandle(&shared_for_task)) {
-        dispatcher->RegisterSharedFunctionInfo(job_id, *shared_for_task);
-      } else {
-        dispatcher->AbortJob(job_id);
-      }
-    }
-  }
 
   if (isolate->NeedsSourcePositionsForProfiling()) {
     Script::InitLineEnds(isolate, script);
@@ -1375,35 +1357,6 @@ RuntimeCallCounterId RuntimeCallCounterIdForCompileBackground(
   return RuntimeCallCounterId::kCompileBackgroundFunction;
 }
 
-MaybeHandle<SharedFunctionInfo> CompileAndFinalizeOnBackgroundThread(
-    ParseInfo* parse_info, AccountingAllocator* allocator,
-    Handle<Script> script, LocalIsolate* isolate,
-    FinalizeUnoptimizedCompilationDataList*
-        finalize_unoptimized_compilation_data_list,
-    DeferredFinalizationJobDataList* jobs_to_retry_finalization_on_main_thread,
-    IsCompiledScope* is_compiled_scope) {
-  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-               "V8.CompileCodeBackground");
-  RuntimeCallTimerScope runtimeTimer(
-      parse_info->runtime_call_stats(),
-      RuntimeCallCounterIdForCompileBackground(parse_info));
-
-  Handle<SharedFunctionInfo> shared_info =
-      CreateTopLevelSharedFunctionInfo(parse_info, script, isolate);
-
-  if (!IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
-          isolate, shared_info, script, parse_info, allocator,
-          is_compiled_scope, finalize_unoptimized_compilation_data_list,
-          jobs_to_retry_finalization_on_main_thread)) {
-    return kNullMaybeHandle;
-  }
-
-  // Character stream shouldn't be used again.
-  parse_info->ResetCharacterStream();
-
-  return shared_info;
-}
-
 // TODO(leszeks): Remove this once off-thread finalization is always on.
 void CompileOnBackgroundThread(ParseInfo* parse_info,
                                AccountingAllocator* allocator,
@@ -1460,12 +1413,12 @@ DeferredFinalizationJobData::DeferredFinalizationJobData(
 
 BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
                                              Isolate* isolate, ScriptType type)
-    : flags_(UnoptimizedCompileFlags::ForToplevelCompile(
+    : local_isolate_factory_(isolate),
+      flags_(UnoptimizedCompileFlags::ForToplevelCompile(
           isolate, true, construct_language_mode(FLAG_use_strict),
           REPLMode::kNo, type)),
       compile_state_(isolate),
       info_(std::make_unique<ParseInfo>(isolate, flags_, &compile_state_)),
-      isolate_for_local_isolate_(isolate),
       start_position_(0),
       end_position_(0),
       function_literal_id_(kFunctionLiteralIdTopLevel),
@@ -1488,16 +1441,17 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
 }
 
 BackgroundCompileTask::BackgroundCompileTask(
-    const ParseInfo* outer_parse_info, const AstRawString* function_name,
+    LocalIsolate* isolate, const ParseInfo* outer_parse_info,
+    Handle<SharedFunctionInfo> shared_info,
     const FunctionLiteral* function_literal,
     WorkerThreadRuntimeCallStats* worker_thread_runtime_stats,
     TimedHistogram* timer, int max_stack_size)
-    : flags_(UnoptimizedCompileFlags::ForToplevelFunction(
+    : local_isolate_factory_(isolate),
+      flags_(UnoptimizedCompileFlags::ForToplevelFunction(
           outer_parse_info->flags(), function_literal)),
       compile_state_(*outer_parse_info->state()),
-      info_(ParseInfo::ForToplevelFunction(flags_, &compile_state_,
-                                           function_literal, function_name)),
-      isolate_for_local_isolate_(nullptr),
+      info_(std::make_unique<ParseInfo>(isolate, flags_, &compile_state_)),
+      input_shared_info_(shared_info),
       start_position_(function_literal->start_position()),
       end_position_(function_literal->end_position()),
       function_literal_id_(function_literal->function_literal_id()),
@@ -1523,6 +1477,15 @@ BackgroundCompileTask::BackgroundCompileTask(
     info_->set_consumed_preparse_data(
         ConsumedPreparseData::For(info_->zone(), serialized_data));
   }
+
+  info_->CheckFlagsForFunctionFromScript(Script::cast(shared_info->script()));
+
+  std::unique_ptr<PersistentHandles> saved_handles =
+      isolate->heap()->DetachPersistentHandles();
+  input_shared_info_ = isolate->heap()->NewPersistentHandle(shared_info);
+  input_persistent_handles_ = isolate->heap()->DetachPersistentHandles();
+  if (saved_handles)
+    isolate->heap()->AttachPersistentHandles(std::move(saved_handles));
 }
 
 BackgroundCompileTask::~BackgroundCompileTask() = default;
@@ -1577,9 +1540,37 @@ void BackgroundCompileTask::Run() {
   info_->character_stream()->set_runtime_call_stats(
       info_->runtime_call_stats());
 
+  std::unique_ptr<LocalIsolate> isolate_owner =
+      local_isolate_factory_.MakeLocalIsolate(ThreadKind::kBackground);
+
+  LocalIsolate* isolate = isolate_owner.get();
+  if (input_persistent_handles_) {
+    isolate->heap()->AttachPersistentHandles(
+        std::move(input_persistent_handles_));
+  }
+  LocalHandleScope handle_scope(isolate);
+
+  Handle<Script> script;
+  {
+    UnparkedScope unparked_scope(isolate);
+    if (info_->flags().is_toplevel()) {
+      // We don't have the script source, origin, or details yet, so use default
+      // values for them. These will be fixed up during the main-thread merge.
+      script = info_->CreateScript(
+          isolate, isolate->factory()->empty_string(), kNullMaybeHandle,
+          ScriptOriginOptions(false, false, false, info_->flags().is_module()));
+    } else {
+      Handle<SharedFunctionInfo> shared_info =
+          input_shared_info_.ToHandleChecked();
+      script = handle(Script::cast(shared_info->script()), isolate);
+      info_->set_function_name(
+          info_->GetOrCreateAstValueFactory()->GetString(shared_info->Name()));
+    }
+  }
+
   // Parser needs to stay alive for finalizing the parsing on the main
   // thread.
-  parser_.reset(new Parser(info_.get()));
+  parser_.reset(new Parser(isolate, info_.get(), script));
   parser_->InitializeEmptyScopeChain(info_.get());
 
   parser_->ParseOnBackground(info_.get(), start_position_, end_position_,
@@ -1594,38 +1585,53 @@ void BackgroundCompileTask::Run() {
                                 &compilation_jobs_);
     }
   } else {
-    DCHECK(info_->flags().is_toplevel());
+    UnparkedScope unparked_scope(isolate);
 
-    LocalIsolate isolate(isolate_for_local_isolate_, ThreadKind::kBackground);
-    UnparkedScope unparked_scope(isolate.heap());
-    LocalHandleScope handle_scope(&isolate);
+    info_->ast_value_factory()->Internalize(isolate);
 
-    info_->ast_value_factory()->Internalize(&isolate);
-
-    // We don't have the script source, origin, or details yet, so use default
-    // values for them. These will be fixed up during the main-thread merge.
-    Handle<Script> script = info_->CreateScript(
-        &isolate, isolate.factory()->empty_string(), kNullMaybeHandle,
-        ScriptOriginOptions(false, false, false, info_->flags().is_module()));
-
-    parser_->HandleSourceURLComments(&isolate, script);
-
-    MaybeHandle<SharedFunctionInfo> maybe_result;
-    if (info_->literal() != nullptr) {
-      maybe_result = CompileAndFinalizeOnBackgroundThread(
-          info_.get(), compile_state_.allocator(), script, &isolate,
-          &finalize_unoptimized_compilation_data_,
-          &jobs_to_retry_finalization_on_main_thread_, &is_compiled_scope_);
-    } else {
-      DCHECK(compile_state_.pending_error_handler()->has_pending_error());
-      PreparePendingException(&isolate, info_.get());
+    if (info_->flags().is_toplevel()) {
+      parser_->HandleSourceURLComments(isolate, script);
     }
 
-    outer_function_sfi_ =
-        isolate.heap()->NewPersistentMaybeHandle(maybe_result);
-    script_ = isolate.heap()->NewPersistentHandle(script);
+    MaybeHandle<SharedFunctionInfo> maybe_result;
+    {
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.CompileCodeBackground");
+      RuntimeCallTimerScope runtimeTimer(
+          info_->runtime_call_stats(),
+          RuntimeCallCounterIdForCompileBackground(info_.get()));
 
-    persistent_handles_ = isolate.heap()->DetachPersistentHandles();
+      if (info_->literal() != nullptr) {
+        Handle<SharedFunctionInfo> shared_info;
+        if (!input_shared_info_.ToHandle(&shared_info)) {
+          DCHECK(info_->flags().is_toplevel());
+          shared_info =
+              CreateTopLevelSharedFunctionInfo(info_.get(), script, isolate);
+        }
+
+        if (IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
+                isolate, shared_info, script, info_.get(),
+                compile_state_.allocator(), &is_compiled_scope_,
+                &finalize_unoptimized_compilation_data_,
+                &jobs_to_retry_finalization_on_main_thread_)) {
+          maybe_result = shared_info;
+        }
+      }
+    }
+
+    if (maybe_result.is_null()) {
+      DCHECK(compile_state_.pending_error_handler()->has_pending_error());
+      PreparePendingException(isolate, info_.get());
+    }
+
+    // Character stream shouldn't be used again.
+    info_->ResetCharacterStream();
+
+    outer_function_sfi_ =
+        isolate->heap()->NewPersistentMaybeHandle(maybe_result);
+    script_ = isolate->heap()->NewPersistentHandle(script);
+
+    output_persistent_handles_ = isolate->heap()->DetachPersistentHandles();
 
     {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -1880,45 +1886,41 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
 }
 
 // static
-bool Compiler::FinalizeBackgroundCompileTask(
-    BackgroundCompileTask* task, Handle<SharedFunctionInfo> shared_info,
-    Isolate* isolate, ClearExceptionFlag flag) {
-  DCHECK(!FLAG_finalize_streaming_on_background);
+bool Compiler::FinalizeBackgroundCompileTask(BackgroundCompileTask* task,
+                                             Isolate* isolate,
+                                             ClearExceptionFlag flag) {
+  DCHECK(FLAG_finalize_streaming_on_background);
 
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.FinalizeBackgroundCompileTask");
   RuntimeCallTimerScope runtimeTimer(
       isolate, RuntimeCallCounterId::kCompileFinalizeBackgroundCompileTask);
   HandleScope scope(isolate);
-  ParseInfo* parse_info = task->info();
-  DCHECK(!parse_info->flags().is_toplevel());
-  DCHECK(!shared_info->is_compiled());
 
-  Handle<Script> script(Script::cast(shared_info->script()), isolate);
-  parse_info->CheckFlagsForFunctionFromScript(*script);
+  MaybeHandle<SharedFunctionInfo> maybe_result;
+  Handle<Script> script = task->GetScript(isolate);
 
-  task->parser()->UpdateStatistics(isolate, script);
-  task->parser()->HandleSourceURLComments(isolate, script);
-
-  if (task->compilation_jobs()->empty()) {
-    // Parsing or compile failed on background thread - report error messages.
-    return FailWithPendingException(isolate, script, parse_info, flag);
-  }
-
-  // Parsing has succeeded - finalize compilation.
-  parse_info->ast_value_factory()->Internalize(isolate);
-  if (!FinalizeAllUnoptimizedCompilationJobs(
-          parse_info, isolate, script, task->compilation_jobs(),
+  // We might not have been able to finalize all jobs on the background
+  // thread (e.g. asm.js jobs), so finalize those deferred jobs now.
+  if (FinalizeDeferredUnoptimizedCompilationJobs(
+          isolate, script, task->jobs_to_retry_finalization_on_main_thread(),
+          task->compile_state()->pending_error_handler(),
           task->finalize_unoptimized_compilation_data())) {
-    // Finalization failed - throw an exception.
-    return FailWithPendingException(isolate, script, parse_info, flag);
+    maybe_result = task->GetOuterFunctionSfi(isolate);
   }
+
+  Handle<SharedFunctionInfo> result;
+  if (!maybe_result.ToHandle(&result)) {
+    return FailWithPreparedPendingException(
+        isolate, script, task->compile_state()->pending_error_handler(), flag);
+  }
+
   FinalizeUnoptimizedCompilation(
-      isolate, script, parse_info->flags(), parse_info->state(),
+      isolate, script, task->flags(), task->compile_state(),
       *task->finalize_unoptimized_compilation_data());
 
   DCHECK(!isolate->has_pending_exception());
-  DCHECK(shared_info->is_compiled());
+  DCHECK(result->is_compiled());
   return true;
 }
 

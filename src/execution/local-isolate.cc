@@ -42,5 +42,15 @@ bool StackLimitCheck::HasOverflowed(LocalIsolate* local_isolate) {
   return GetCurrentStackPosition() < local_isolate->stack_limit();
 }
 
+LocalIsolateFactory::LocalIsolateFactory(Isolate* isolate)
+    : isolate_(isolate) {}
+LocalIsolateFactory::LocalIsolateFactory(LocalIsolate* local_isolate)
+    : isolate_(local_isolate->isolate_) {}
+
+std::unique_ptr<LocalIsolate> LocalIsolateFactory::MakeLocalIsolate(
+    ThreadKind kind) {
+  return std::make_unique<LocalIsolate>(isolate_, kind);
+}
+
 }  // namespace internal
 }  // namespace v8
