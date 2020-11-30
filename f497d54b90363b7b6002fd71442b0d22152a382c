@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4071977_c7f17bb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-30T10:36:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d949c5c9_28041a8b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4937466_52e0975d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -146,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd969646_60a7b344",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-30T10:36:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c46ec63e_5d1631fe",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9104ed7c_b75cb7a2",
@@ -206,6 +254,30 @@
       "side": 1,
       "message": "True, but I find it easier to read this way, because we are guaranteed to have a value here. Above, it could also hide a bug if we didn\u0027t unpack the optional.",
       "parentUuid": "4dccbd8e_8e27e2bd",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "f497d54b90363b7b6002fd71442b0d22152a382c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5614fa4a_175f4a89",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-11-30T10:36:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37e84abd_bdf99309",
       "range": {
         "startLine": 149,
         "startChar": 15,
