@@ -147,6 +147,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54373db5_202d92d6",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T12:26:41Z",
+      "side": 1,
+      "message": "eager_and_bailout_deopt_count is fine with me. It\u0027s rarely used so the length doesn\u0027t matter too much.",
+      "parentUuid": "ef3c10c5_3e527359",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68b0e271_15a5095e",
         "filename": "src/compiler/common-operator.h",
         "patchSetId": 12
