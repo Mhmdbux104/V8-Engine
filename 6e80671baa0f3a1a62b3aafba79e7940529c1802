@@ -581,6 +581,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec72075a_2193f9a4",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T07:07:28Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "80bac3aa_6f38d1e5",
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "010f7398_2561c934",
         "filename": "src/compiler/common-operator.cc",
         "patchSetId": 5
@@ -616,6 +634,30 @@
       "side": 1,
       "message": "We might want to pass a FeedbackSource in the future, so I\u0027d prefer to keep this here for that possibility.",
       "parentUuid": "010f7398_2561c934",
+      "range": {
+        "startLine": 793,
+        "startChar": 14,
+        "endLine": 793,
+        "endChar": 34
+      },
+      "revId": "6e80671baa0f3a1a62b3aafba79e7940529c1802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27c0558_8304c789",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T07:07:28Z",
+      "side": 1,
+      "message": "How concrete is this future? If we\u0027re not sure, IMO it\u0027d make sense to keep it simple and parameter-less for now and add a parameter later once it\u0027s needed (that\u0027s an easy change). Also, it\u0027d be possible to parameterize only by the FeedbackSource if that\u0027s the only part that\u0027s needed.",
+      "parentUuid": "09e5f0ce_30cd6c62",
       "range": {
         "startLine": 793,
         "startChar": 14,
