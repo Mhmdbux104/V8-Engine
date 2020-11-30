@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2055852f_0533d404",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-30T10:37:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab5fc30_9463afb3",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 52
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f01d2c2_0693685b",
@@ -153,6 +177,24 @@
       "side": 1,
       "message": "I was assuming that late setting of FLAG_compiler_dispatcher was the reason there\u0027s an IsEnabled in the first place, otherwise it\u0027d have made more sense to make the compiler_dispacter field on Isolate optionally nullptr. If this isn\u0027t the case, I can change both.",
       "parentUuid": "0f01d2c2_0693685b",
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c236fb0_ca4beb52",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-11-30T10:37:12Z",
+      "side": 1,
+      "message": "Moved to the constructor, and changed compiler dispatcher to only be created with FLAG_compiler_dispatcher.",
+      "parentUuid": "a28e43f1_45ef2e07",
       "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
