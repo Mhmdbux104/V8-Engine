@@ -91,7 +91,7 @@ const kColors = [
 class DOM {
   static div(classes) {
     const node = document.createElement('div');
-    if (classes !== void 0) {
+    if (classes !== undefined) {
       if (typeof classes === 'string') {
         node.className = classes;
       } else {
