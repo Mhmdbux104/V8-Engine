@@ -51,6 +51,24 @@
       "parentUuid": "52ba377d_4eb3626f",
       "revId": "bffa23ea05af9fc71d3bafc71256ded09825f702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2bc2eb_7d62aaf5",
+        "filename": "src/objects/object-macros-undef.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T15:55:42Z",
+      "side": 1,
+      "message": "Good :)",
+      "parentUuid": "135583bc_3b7475c9",
+      "revId": "bffa23ea05af9fc71d3bafc71256ded09825f702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
