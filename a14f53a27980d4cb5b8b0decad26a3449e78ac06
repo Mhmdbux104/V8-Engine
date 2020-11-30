@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a9ee9d_68990293",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d106f4_e0ba6d00",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44666251_c3feefa9",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cfe011_4c2c78d8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44666251_c3feefa9",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7658aa_82959a8d",
@@ -82,6 +118,30 @@
       "writtenOn": "2020-11-27T15:48:56Z",
       "side": 1,
       "message": "Since we have this twice now, we should move it to a named function.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 29
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c3c675_2bd53c75",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7658aa_82959a8d",
       "range": {
         "startLine": 508,
         "startChar": 0,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c356cdf9_e4a756a1",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5d3323_a2973761",
+      "range": {
+        "startLine": 185,
+        "startChar": 21,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30043651_badc035f",
@@ -128,6 +212,30 @@
       "writtenOn": "2020-11-27T15:48:56Z",
       "side": 1,
       "message": "These two fields will be empty most of the time (until GC is widely used). Can we move them to a zone-allocated struct similar to SpilledRegistersForInspection? This will make the OutOfLineCode struct a few words smaller.\n(The std::vector\u003cint\u003e would also be a ZoneVector then.)",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e3ed79_0feaf2e8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30043651_badc035f",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790bbcaa_396b3979",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "This code is executed once in the beginning of a function, and once at the beginning of a loop. Initializing a boolean flag which is set when there is a reference type would take time similar to the full stack walk, and there are not that many loops. Overall I\u0027m not convinced that maintaining such a flag would give us much benefit. Additionally we would have to add verification code for the flag, which could make debug code even slower.\n\nNote that for traps we don\u0027t generate safepoint information anymore now if debugging is off. With safepoints for traps, the situation would be different.",
+      "parentUuid": "3f2cba16_ada687df",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26e1016_7d190dc7",
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ade53b_32735d20",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26e1016_7d190dc7",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbc6bd2f_aa5c90eb",
@@ -185,6 +329,24 @@
       "writtenOn": "2020-11-27T15:48:56Z",
       "side": 1,
       "message": "Do we really need safepoint info for traps? They never return, so we should not need to rewrite tagged values in this frame on a GC.",
+      "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1c3dc4_d629c4c5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T12:18:25Z",
+      "side": 1,
+      "message": "In debug code we need the safepoint, so that the frame can be inspected. For normal code we don\u0027t, as far as I can tell. I updated the code.",
+      "parentUuid": "cbc6bd2f_aa5c90eb",
       "revId": "a14f53a27980d4cb5b8b0decad26a3449e78ac06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
