@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/codegen/arm/constants-arm.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -3287,6 +3288,36 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Simd128Register dst = i.OutputSimd128Register();
       __ vmov(dst.high(), 0);
       __ vld1(Neon64, NeonListOperand(dst.low()), i.NeonInputOperand(0));
+      break;
+    }
+    case kArmS128LoadLane: {
+      Simd128Register dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+      auto dt = static_cast<NeonDataType>(MiscField::decode(instr->opcode()));
+      int u = NeonU(dt);
+      NeonSize sz = NeonDataTypeToSize(dt);
+      NeonListOperand dst_list = NeonListOperand(u ? dst.high() : dst.low());
+
+      if (sz == Neon64) {
+        // vld1s is not valid for Neon64.
+        __ vld1(Neon64, dst_list, i.NeonInputOperand(2));
+      } else {
+        __ vld1s(sz, dst_list, i.InputUint8(1), i.NeonInputOperand(2));
+      }
+      break;
+    }
+    case kArmS128StoreLane: {
+      Simd128Register src = i.InputSimd128Register(0);
+      auto dt = static_cast<NeonDataType>(MiscField::decode(instr->opcode()));
+      int u = NeonU(dt);
+      NeonSize sz = NeonDataTypeToSize(dt);
+      NeonListOperand src_list = NeonListOperand(u ? src.high() : src.low());
+      if (sz == Neon64) {
+        // vst1s is not valid for Neon64.
+        __ vst1(Neon64, src_list, i.NeonInputOperand(2));
+      } else {
+        __ vst1s(sz, src_list, i.InputUint8(1), i.NeonInputOperand(2));
+      }
       break;
     }
     case kWord32AtomicLoadInt8:
