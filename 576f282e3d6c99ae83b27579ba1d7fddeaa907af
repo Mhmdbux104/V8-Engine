@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e4aa22_390c9b94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:41:00Z",
+      "side": 1,
+      "message": "+Ulan for the scope names as well here to have one sync point. ",
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1440fe5_03c8f4a3",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21651279_0ba4c429",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:41:00Z",
+      "side": 1,
+      "message": "Names look good to me.",
+      "parentUuid": "e1440fe5_03c8f4a3",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c7759ce_989bf87b",
@@ -54,6 +95,30 @@
       "writtenOn": "2020-11-27T20:02:40Z",
       "side": 1,
       "message": "We can probably drop this scope (and maybe a few others).",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "576f282e3d6c99ae83b27579ba1d7fddeaa907af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593ee440_a53486b1",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:41:00Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s do as a follow up.",
+      "parentUuid": "3c7759ce_989bf87b",
       "range": {
         "startLine": 53,
         "startChar": 4,

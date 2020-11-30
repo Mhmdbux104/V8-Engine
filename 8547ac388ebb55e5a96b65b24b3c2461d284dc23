@@ -22,6 +22,30 @@
       },
       "revId": "8547ac388ebb55e5a96b65b24b3c2461d284dc23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0a01f4_c13df75f",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:41:00Z",
+      "side": 0,
+      "message": "The scope was not just needed for Catapult but also in combination with other scopes (nested in V8 scope) to compute the time spent in unified heap marking for UMA.\n\nIndependent of how we compute it, we will have\n  V8.GC.Cycle.MainThread.Full.Mark\nwhich will cover it.",
+      "parentUuid": "14bf210d_5d8c1777",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "8547ac388ebb55e5a96b65b24b3c2461d284dc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
