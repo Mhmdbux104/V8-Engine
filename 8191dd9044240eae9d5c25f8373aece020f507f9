@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9a78d7_5975d95d",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-11-30T12:30:56Z",
+      "side": 1,
+      "message": "missing semi colon broke the app :P",
+      "revId": "8191dd9044240eae9d5c25f8373aece020f507f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
