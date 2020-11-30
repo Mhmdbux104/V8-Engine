@@ -86,6 +86,24 @@
       "parentUuid": "b1c3c085_ec34afd7",
       "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a959111_be0a9814",
+        "filename": "test/inspector/debugger/wasm-script-code-offset.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-30T11:27:53Z",
+      "side": 1,
+      "message": "Ack, landing as-is then.",
+      "parentUuid": "eda81f14_5c6442d5",
+      "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
