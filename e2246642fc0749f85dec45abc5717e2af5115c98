@@ -50,6 +50,24 @@
       "message": "Unrelated build failure? Landing by hand.",
       "revId": "e2246642fc0749f85dec45abc5717e2af5115c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9914f7_59e70162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-30T16:13:03Z",
+      "side": 1,
+      "message": "As I said, we still don\u0027t have full CQ support for branches AFAIK. That\u0027s why we usually add those footers: https://v8.dev/docs/merge-patch#option-2%3A-using-gerrit",
+      "parentUuid": "a44f4935_fcdc1bd5",
+      "revId": "e2246642fc0749f85dec45abc5717e2af5115c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
