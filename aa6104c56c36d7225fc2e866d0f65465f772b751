@@ -41,6 +41,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f78c6c_0ba74173",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2c9395_bcafe79e",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd49f0e1_377827d4",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2c9395_bcafe79e",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64397058_635110f4",
@@ -54,6 +102,24 @@
       "writtenOn": "2020-11-30T17:03:33Z",
       "side": 1,
       "message": "This doesn\u0027t seem to depend on anything from JSCallReducer, so you can make it a local function (anonymous namespace) instead.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e05113_c1ada6f0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3456,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64397058_635110f4",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3078ac3_0617a465",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Actually this is a remnant of an initial support for lazy deopt, that was quite convoluted and used ASM code. But now that the lazy deopt builtin is in CSA and quite simple there is no real reason why this hould not work on all platforms.\n\nThe only thing left to do for the other platforms is to support lazy-deopt with floating point return type. For x64/ia32 I define a register constant kFPReturnRegisterWasm, used in Deoptimizer::TranslatedValueForWasmReturnType, which is xmm1. But I am not familiar on how a f32|f64 Wasm function result is returned on the other platforms... where should I look?",
+      "parentUuid": "222055b6_389f3635",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fbc4567_1015ca9b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -88,6 +172,54 @@
       "writtenOn": "2020-11-30T06:54:37Z",
       "side": 1,
       "message": "\u0026\u0026",
+      "range": {
+        "startLine": 3475,
+        "startChar": 41,
+        "endLine": 3475,
+        "endChar": 43
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986f0cbf_9e49bfb1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fbc4567_1015ca9b",
+      "range": {
+        "startLine": 3475,
+        "startChar": 41,
+        "endLine": 3475,
+        "endChar": 43
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f6c528_2c16fe54",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fbc4567_1015ca9b",
       "range": {
         "startLine": 3475,
         "startChar": 41,
@@ -121,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2314b08_bd528127",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Actually no, good catch.",
+      "parentUuid": "0f67ec2e_edd4b1f1",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9300ed5f_673baff7",
@@ -134,6 +290,24 @@
       "writtenOn": "2020-11-30T06:54:37Z",
       "side": 1,
       "message": "nit: Please add to the \u0027Call operations\u0027 section above.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b063977d_508afbc3",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9300ed5f_673baff7",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +329,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d50ec98_d9c8a480",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76976f0f_6c985c6e",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15e1e03_96e2f2d8",
@@ -168,6 +360,24 @@
       "writtenOn": "2020-11-30T17:03:33Z",
       "side": 1,
       "message": "Please use (... \u003d\u003d 1) here and put a DCHECK_EQ(..., 0) into the else branch.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4de1f1e_958502b2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15e1e03_96e2f2d8",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +401,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "861cd5bb_d55d6c72",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Tests for this are (in test/cctest/test-js-to-wasm.cc) TestFastJSWasmCall_I64Arg and TestFastJSWasmCall_LazyDeopt_I64Result.\n\nI understand that it makes sense to claim kTaggedPointer as result type. However when I try that I see that the int64 returned by the Wasm function becomes the result of the JS-\u003eWasm call; a ChangeUint64ToBigInt node is not inserted anymore in the IR.\nWhen specifying kWord64, the conversion is inserted by SimplifiedLowering::LowerAllNodes()-\u003eRepresentationSelector::VisitReturn\u003cLOWER\u003e()-\u003eRepresentationSelector::ProcessInput\u003cLOWER\u003e()-\u003eRepresentationSelector::ConvertInput(), where the input node is the JSWasmCall.\nIt goes to: RepresentationChanger::GetRepresentationFor(), with node\u003d\u003dJSWasmCall, output_rep\u003d\u003dkWord64, output_type\u003d\u003dType::BigInt(), use_node\u003d\u003dReturn, use_info\u003d\u003dAnyTagged and executes this:\n\n  // Rematerialize any truncated BigInt if user is not expecting a BigInt.\n  if (output_type.Is(Type::BigInt()) \u0026\u0026\n      output_rep \u003d\u003d MachineRepresentation::kWord64 \u0026\u0026\n      use_info.type_check() !\u003d TypeCheckKind::kBigInt) {\n    node \u003d\n        InsertConversion(node, simplified()-\u003eChangeUint64ToBigInt(), use_node);\n    output_rep \u003d MachineRepresentation::kTaggedPointer;\n  }",
+      "parentUuid": "3a13a5f7_63013032",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
@@ -202,6 +430,24 @@
       "writtenOn": "2020-11-30T17:03:33Z",
       "side": 1,
       "message": "If you haven\u0027t already, could you add a test where the wasm call triggers (probably via another call) a lazy deopt of the JS function that we are compiling?",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8fc9d6_8acc8536",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "There are a few tests for this case in test/cctest/test-js-to-wasm.cc (See for example TestFastJSWasmCall_LazyDeopt_I32Result).",
+      "parentUuid": "71e8122f_83db92fa",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -229,6 +475,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34a6642_3b5d8ea6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "It looks like it is still true, the only exceptions are IrOpcode::kJSToNumber:, IrOpcode::kJSToNumberConvertBigInt, IrOpcode::kJSToNumeric.",
+      "parentUuid": "81f55e20_b504e472",
+      "range": {
+        "startLine": 3836,
+        "startChar": 28,
+        "endLine": 3836,
+        "endChar": 45
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a771920_6ab00c74",
@@ -242,6 +512,24 @@
       "writtenOn": "2020-11-30T06:54:37Z",
       "side": 1,
       "message": "nit: add braces.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98257131_e5e5a652",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3853,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a771920_6ab00c74",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +557,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc5410c_0029cd33",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed17db0_8bb2dc68",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 13
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88420250_699aa346",
@@ -282,6 +594,30 @@
       "writtenOn": "2020-11-30T06:54:37Z",
       "side": 1,
       "message": "LT",
+      "range": {
+        "startLine": 671,
+        "startChar": 2,
+        "endLine": 671,
+        "endChar": 11
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7989dd6_5134befd",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-11-30T23:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88420250_699aa346",
       "range": {
         "startLine": 671,
         "startChar": 2,
