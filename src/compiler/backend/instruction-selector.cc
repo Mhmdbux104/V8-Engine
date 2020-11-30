@@ -2825,7 +2825,7 @@ void InstructionSelector::VisitI64x2SignSelect(Node* node) { UNIMPLEMENTED(); }
 
 #if !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
 // TODO(v8:10997) Prototype i64x2.bitmask.
-void InstructionSelector::VisitI64x2BitMask(Node* node) { UNIMPLEMENTED(); }
+// void InstructionSelector::VisitI64x2BitMask(Node* node) { UNIMPLEMENTED(); }
 #endif  // !V8_TARGET_ARCH_X64 && !V8_TARGET_ARCH_ARM64
 
 void InstructionSelector::VisitFinishRegion(Node* node) { EmitIdentity(node); }
