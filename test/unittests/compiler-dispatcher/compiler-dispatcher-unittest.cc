@@ -4,6 +4,7 @@
 
 #include "src/compiler-dispatcher/compiler-dispatcher.h"
 
+#include <memory>
 #include <sstream>
 
 #include "include/v8-platform.h"
@@ -11,6 +12,7 @@
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
+#include "src/base/platform/condition-variable.h"
 #include "src/base/platform/semaphore.h"
 #include "src/codegen/compiler.h"
 #include "src/flags/flags.h"
@@ -38,7 +40,6 @@ class CompilerDispatcherTestFlags {
     FLAG_single_threaded = true;
     FlagList::EnforceFlagImplications();
     FLAG_compiler_dispatcher = true;
-    FLAG_finalize_streaming_on_background = false;
   }
 
   static void RestoreFlags() {
@@ -117,19 +118,149 @@ class CompilerDispatcherTest : public TestWithNativeContext {
 
 namespace {
 
+// A JobTask which wraps another JobTask, in a non-owning way. This way a
+// JobTask can be posted without transferring ownership to PostJob.
+class JobTaskWrapper final : public JobTask {
+ public:
+  explicit JobTaskWrapper(JobTask* job_task) : wrapped_(job_task) {}
+  void Run(JobDelegate* delegate) final { wrapped_->Run(delegate); }
+
+  size_t GetMaxConcurrency(size_t worker_count) const final {
+    return wrapped_->GetMaxConcurrency(worker_count);
+  }
+
+ private:
+  JobTask* wrapped_;
+};
+
+// A JobHandle which wraps another JobHandle, that can be set later. Any
+// methods called on the wrapper before the inner JobHandle is set will be
+// deferred until it is set. Used for emulating PostJob, which has to return
+// JobHandle, in a way such that the Job can actually be posted later.
+class DelayedJobHandle final : public JobHandle {
+ public:
+  class Setter {
+   public:
+    void SetHandle(std::unique_ptr<JobHandle> handle) {
+      if (!owner_) return;
+      owner_->SetHandle(std::move(handle));
+    }
+    void JoinAndResetHandle(std::unique_ptr<JobHandle> handle) {
+      if (!owner_) return;
+      owner_->Join();
+      owner_->SetHandle(std::move(handle));
+    }
+    bool OwnerIsValid() const { return owner_ && owner_->IsValid(); }
+
+   private:
+    friend class DelayedJobHandle;
+    DelayedJobHandle* owner_ = nullptr;
+  };
+
+  explicit DelayedJobHandle(std::shared_ptr<Setter> setter) : setter_(setter) {
+    setter->owner_ = this;
+  }
+  ~DelayedJobHandle() final { setter_->owner_ = nullptr; }
+
+  void NotifyConcurrencyIncrease() final {
+    if (handle_) {
+      handle_->NotifyConcurrencyIncrease();
+    } else {
+      pending_.push_back(kNotifyConcurrencyIncrease);
+    }
+  }
+  void Join() final {
+    if (handle_) {
+      handle_->Join();
+    } else {
+      pending_.push_back(kJoin);
+    }
+  }
+  void Cancel() final {
+    if (handle_) {
+      handle_->Cancel();
+    } else {
+      pending_.push_back(kCancel);
+    }
+  }
+  void CancelAndDetach() final {
+    if (handle_) {
+      handle_->CancelAndDetach();
+    } else {
+      pending_.push_back(kCancelAndDetach);
+    }
+  }
+  bool IsCompleted() final { return handle_ && handle_->IsCompleted(); }
+  bool IsActive() final { return handle_ && handle_->IsActive(); }
+  bool IsRunning() final { return handle_ && handle_->IsRunning(); }
+  bool IsValid() final { return handle_ && handle_->IsValid(); }
+
+  std::shared_ptr<Setter> setter() { return setter_; }
+
+ private:
+  enum PendingOp {
+    kNotifyConcurrencyIncrease,
+    kJoin,
+    kCancel,
+    kCancelAndDetach
+  };
+
+  void SetHandle(std::unique_ptr<JobHandle> handle) {
+    CHECK_IMPLIES(handle_ != nullptr, pending_.empty());
+    handle_ = std::move(handle);
+    for (PendingOp op : pending_) {
+      switch (op) {
+        case kNotifyConcurrencyIncrease:
+          handle_->NotifyConcurrencyIncrease();
+          break;
+        case kJoin:
+          handle_->Join();
+          break;
+        case kCancel:
+          handle_->Cancel();
+          break;
+        case kCancelAndDetach:
+          handle_->CancelAndDetach();
+          break;
+      }
+    }
+    pending_.clear();
+  }
+
+  std::shared_ptr<Setter> setter_;
+  std::unique_ptr<JobHandle> handle_;
+  std::vector<PendingOp> pending_;
+};
+
+// A JobHandle which only allows cancelling.
+class OnlyCancelJobHandle final : public JobHandle {
+ public:
+  void NotifyConcurrencyIncrease() final { UNREACHABLE(); }
+  void Join() final { UNREACHABLE(); }
+  void Cancel() final { did_cancel = true; }
+  void CancelAndDetach() final { did_cancel = true; }
+  bool IsCompleted() final { return did_cancel; }
+  bool IsActive() final { return !did_cancel; }
+  bool IsRunning() final { return !did_cancel; }
+  bool IsValid() final { return !did_cancel; }
+
+ private:
+  bool did_cancel = false;
+};
+
 class MockPlatform : public v8::Platform {
  public:
   MockPlatform()
       : time_(0.0),
         time_step_(0.0),
         idle_task_(nullptr),
-        sem_(0),
         tracing_controller_(V8::GetCurrentPlatform()->GetTracingController()) {}
   ~MockPlatform() override {
-    base::MutexGuard lock(&mutex_);
-    EXPECT_TRUE(foreground_tasks_.empty());
-    EXPECT_TRUE(worker_tasks_.empty());
-    EXPECT_TRUE(idle_task_ == nullptr);
+    if (job_task_) {
+      EXPECT_FALSE(job_handle_setter_->OwnerIsValid());
+    }
+    base::MutexGuard lock(&idle_task_mutex_);
+    EXPECT_EQ(idle_task_, nullptr);
   }
   MockPlatform(const MockPlatform&) = delete;
   MockPlatform& operator=(const MockPlatform&) = delete;
@@ -142,8 +273,7 @@ class MockPlatform : public v8::Platform {
   }
 
   void CallOnWorkerThread(std::unique_ptr<Task> task) override {
-    base::MutexGuard lock(&mutex_);
-    worker_tasks_.push_back(std::move(task));
+    UNREACHABLE();
   }
 
   void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
@@ -154,8 +284,16 @@ class MockPlatform : public v8::Platform {
   bool IdleTasksEnabled(v8::Isolate* isolate) override { return true; }
 
   std::unique_ptr<JobHandle> PostJob(
-      TaskPriority priority, std::unique_ptr<JobTask> job_state) override {
-    UNREACHABLE();
+      TaskPriority priority, std::unique_ptr<JobTask> job_task) override {
+    DCHECK_NULL(job_task_);
+    job_task_ = std::move(job_task);
+    job_priority_ = priority;
+
+    // The JobHandle returned now will wrap the JobHandle returned by the real
+    // PostTask. Its setter is owned by both this class (which is used to set
+    // it), and by the DelayedJobHandle returned from this PostJob call.
+    job_handle_setter_ = std::make_shared<DelayedJobHandle::Setter>();
+    return std::make_unique<DelayedJobHandle>(job_handle_setter_);
   }
 
   double MonotonicallyIncreasingTime() override {
@@ -173,127 +311,59 @@ class MockPlatform : public v8::Platform {
 
   void RunIdleTask(double deadline_in_seconds, double time_step) {
     time_step_ = time_step;
-    IdleTask* task;
+    std::unique_ptr<IdleTask> task;
     {
-      base::MutexGuard lock(&mutex_);
-      task = idle_task_;
-      ASSERT_TRUE(idle_task_ != nullptr);
-      idle_task_ = nullptr;
+      base::MutexGuard lock(&idle_task_mutex_);
+      task.swap(idle_task_);
     }
     task->Run(deadline_in_seconds);
-    delete task;
   }
 
   bool IdleTaskPending() {
-    base::MutexGuard lock(&mutex_);
-    return idle_task_;
+    base::MutexGuard lock(&idle_task_mutex_);
+    return idle_task_ != nullptr;
   }
 
-  bool WorkerTasksPending() {
-    base::MutexGuard lock(&mutex_);
-    return !worker_tasks_.empty();
+  bool JobTaskPending() { return job_task_ != nullptr; }
+
+  void RunJobTasksAndBlock(Platform* platform) {
+    // Actually post job task in the queue, and set the delayed handle. This
+    // std::move clears the `job_task_` field.
+    job_handle_setter_->SetHandle(
+        platform->PostJob(job_priority_, std::move(job_task_)));
+
+    // Then join that job task. This invalidates the job handle, but
+    // CompilerDispatcher still wants to be able to cancel the job it posted, so
+    // update the job's handle to a mock JobHandle that only allows cancelling.
+    job_handle_setter_->JoinAndResetHandle(
+        std::make_unique<OnlyCancelJobHandle>());
   }
 
-  bool ForegroundTasksPending() {
-    base::MutexGuard lock(&mutex_);
-    return !foreground_tasks_.empty();
+  void RunJobTasks(Platform* platform) {
+    // Actually post job task in the queue, and set the delayed handle. This
+    // std::move clears the `job_task_` field.
+    job_handle_setter_->SetHandle(
+        platform->PostJob(job_priority_, std::move(job_task_)));
   }
 
-  void RunWorkerTasksAndBlock(Platform* platform) {
-    std::vector<std::unique_ptr<Task>> tasks;
-    {
-      base::MutexGuard lock(&mutex_);
-      tasks.swap(worker_tasks_);
-    }
-    platform->CallOnWorkerThread(
-        std::make_unique<TaskWrapper>(this, std::move(tasks), true));
-    sem_.Wait();
-  }
-
-  void RunWorkerTasks(Platform* platform) {
-    std::vector<std::unique_ptr<Task>> tasks;
-    {
-      base::MutexGuard lock(&mutex_);
-      tasks.swap(worker_tasks_);
-    }
-    platform->CallOnWorkerThread(
-        std::make_unique<TaskWrapper>(this, std::move(tasks), false));
-  }
-
-  void RunForegroundTasks() {
-    std::vector<std::unique_ptr<Task>> tasks;
-    {
-      base::MutexGuard lock(&mutex_);
-      tasks.swap(foreground_tasks_);
-    }
-    for (auto& task : tasks) {
-      task->Run();
-      // Reset |task| before running the next one.
-      task.reset();
-    }
-  }
-
-  void ClearWorkerTasks() {
-    std::vector<std::unique_ptr<Task>> tasks;
-    {
-      base::MutexGuard lock(&mutex_);
-      tasks.swap(worker_tasks_);
-    }
-  }
-
-  void ClearForegroundTasks() {
-    std::vector<std::unique_ptr<Task>> tasks;
-    {
-      base::MutexGuard lock(&mutex_);
-      tasks.swap(foreground_tasks_);
-    }
-  }
+  void ClearJobs() { job_task_.reset(); }
 
   void ClearIdleTask() {
-    base::MutexGuard lock(&mutex_);
-    ASSERT_TRUE(idle_task_ != nullptr);
-    delete idle_task_;
-    idle_task_ = nullptr;
+    base::MutexGuard lock(&idle_task_mutex_);
+    CHECK_NOT_NULL(idle_task_);
+    idle_task_.reset();
   }
 
  private:
-  class TaskWrapper : public Task {
-   public:
-    TaskWrapper(MockPlatform* platform,
-                std::vector<std::unique_ptr<Task>> tasks, bool signal)
-        : platform_(platform), tasks_(std::move(tasks)), signal_(signal) {}
-    ~TaskWrapper() override = default;
-    TaskWrapper(const TaskWrapper&) = delete;
-    TaskWrapper& operator=(const TaskWrapper&) = delete;
-
-    void Run() override {
-      for (auto& task : tasks_) {
-        task->Run();
-        // Reset |task| before running the next one.
-        task.reset();
-      }
-      if (signal_) platform_->sem_.Signal();
-    }
-
-   private:
-    MockPlatform* platform_;
-    std::vector<std::unique_ptr<Task>> tasks_;
-    bool signal_;
-  };
-
   class MockForegroundTaskRunner final : public TaskRunner {
    public:
     explicit MockForegroundTaskRunner(MockPlatform* platform)
         : platform_(platform) {}
 
-    void PostTask(std::unique_ptr<v8::Task> task) override {
-      base::MutexGuard lock(&platform_->mutex_);
-      platform_->foreground_tasks_.push_back(std::move(task));
-    }
+    void PostTask(std::unique_ptr<v8::Task> task) override { UNREACHABLE(); }
 
     void PostNonNestableTask(std::unique_ptr<v8::Task> task) override {
-      // The mock platform does not nest tasks.
-      PostTask(std::move(task));
+      UNREACHABLE();
     }
 
     void PostDelayedTask(std::unique_ptr<Task> task,
@@ -303,9 +373,9 @@ class MockPlatform : public v8::Platform {
 
     void PostIdleTask(std::unique_ptr<IdleTask> task) override {
       DCHECK(IdleTasksEnabled());
-      base::MutexGuard lock(&platform_->mutex_);
+      base::MutexGuard lock(&platform_->idle_task_mutex_);
       ASSERT_TRUE(platform_->idle_task_ == nullptr);
-      platform_->idle_task_ = task.release();
+      platform_->idle_task_ = std::move(task);
     }
 
     bool IdleTasksEnabled() override { return true; }
@@ -319,14 +389,17 @@ class MockPlatform : public v8::Platform {
   double time_;
   double time_step_;
 
-  // Protects all *_tasks_.
-  base::Mutex mutex_;
+  // The posted JobTask, the priority it was posted under, and a setter for the
+  // delayed JobHandle.
+  std::unique_ptr<JobTask> job_task_;
+  TaskPriority job_priority_;
+  std::shared_ptr<DelayedJobHandle::Setter> job_handle_setter_;
 
-  IdleTask* idle_task_;
-  std::vector<std::unique_ptr<Task>> worker_tasks_;
-  std::vector<std::unique_ptr<Task>> foreground_tasks_;
+  // The posted idle task.
+  std::unique_ptr<IdleTask> idle_task_;
 
-  base::Semaphore sem_;
+  // Protects idle_task_.
+  base::Mutex idle_task_mutex_;
 
   v8::TracingController* tracing_controller_;
 };
@@ -364,8 +437,7 @@ TEST_F(CompilerDispatcherTest, IsEnqueued) {
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
 
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_TRUE(platform.WorkerTasksPending());
-  platform.ClearWorkerTasks();
+  ASSERT_TRUE(platform.JobTaskPending());
 }
 
 TEST_F(CompilerDispatcherTest, FinishNow) {
@@ -386,7 +458,6 @@ TEST_F(CompilerDispatcherTest, FinishNow) {
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   ASSERT_TRUE(shared->is_compiled());
 
-  platform.ClearWorkerTasks();
   ASSERT_FALSE(platform.IdleTaskPending());
   dispatcher.AbortAll();
 }
@@ -402,10 +473,10 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  ASSERT_TRUE(platform.WorkerTasksPending());
+  ASSERT_TRUE(platform.JobTaskPending());
 
   // Run compile steps.
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   // Since we haven't yet registered the SFI for the job, it should still be
   // enqueued and waiting.
@@ -421,7 +492,7 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   ASSERT_TRUE(shared->is_compiled());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   ASSERT_FALSE(platform.IdleTaskPending());
   dispatcher.AbortAll();
 }
@@ -440,7 +511,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
   dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
 
   // Run compile steps.
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   // Job should be ready to finalize.
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
@@ -464,7 +535,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   ASSERT_TRUE(shared->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   dispatcher.AbortAll();
 }
 
@@ -488,7 +559,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
   dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
 
   // Run compile steps.
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   // Both jobs should be ready to finalize.
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
@@ -514,7 +585,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
                dispatcher.IsEnqueued(shared_2));
   ASSERT_TRUE(shared_1->is_compiled() && shared_2->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   dispatcher.AbortAll();
 }
 
@@ -539,13 +610,12 @@ TEST_F(CompilerDispatcherTest, IdleTaskException) {
   dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
 
   // Run compile steps and finalize.
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
   platform.RunIdleTask(1000.0, 0.0);
 
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_FALSE(i_isolate()->has_pending_exception());
-  platform.ClearWorkerTasks();
   dispatcher.AbortAll();
 }
 
@@ -568,17 +638,17 @@ TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
   ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE(platform.WorkerTasksPending());
+  ASSERT_TRUE(platform.JobTaskPending());
 
   // This does not block, but races with the FinishNow() call below.
-  platform.RunWorkerTasks(V8::GetCurrentPlatform());
+  platform.RunJobTasks(V8::GetCurrentPlatform());
 
   ASSERT_TRUE(dispatcher.FinishNow(shared));
   // Finishing removes the SFI from the queue.
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   ASSERT_TRUE(shared->is_compiled());
   if (platform.IdleTaskPending()) platform.ClearIdleTask();
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   dispatcher.AbortAll();
 }
 
@@ -605,7 +675,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_2));
 
   // Run compile steps and finalize.
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
   platform.RunIdleTask(1000.0, 0.0);
 
   ASSERT_FALSE(dispatcher.IsEnqueued(shared_1));
@@ -613,7 +683,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
   ASSERT_TRUE(shared_1->is_compiled());
   ASSERT_TRUE(shared_2->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   dispatcher.AbortAll();
 }
 
@@ -645,7 +715,6 @@ TEST_F(CompilerDispatcherTest, FinishNowException) {
 
   i_isolate()->clear_pending_exception();
   ASSERT_FALSE(platform.IdleTaskPending());
-  platform.ClearWorkerTasks();
   dispatcher.AbortAll();
 }
 
@@ -667,7 +736,7 @@ TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
   ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE(platform.WorkerTasksPending());
+  ASSERT_TRUE(platform.JobTaskPending());
 
   dispatcher.AbortJob(*job_id);
 
@@ -675,7 +744,6 @@ TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
   ASSERT_FALSE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  platform.ClearWorkerTasks();
   dispatcher.AbortAll();
 }
 
@@ -697,7 +765,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
   ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
-  ASSERT_TRUE(platform.WorkerTasksPending());
+  ASSERT_TRUE(platform.JobTaskPending());
 
   // Have dispatcher block on the background thread when running the job.
   {
@@ -706,7 +774,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   }
 
   // Start background thread and wait until it is about to run the job.
-  platform.RunWorkerTasks(V8::GetCurrentPlatform());
+  platform.RunJobTasks(V8::GetCurrentPlatform());
   while (dispatcher.block_for_testing_.Value()) {
   }
 
@@ -730,7 +798,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
   ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
   ASSERT_TRUE(dispatcher.jobs_.begin()->second->aborted);
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   ASSERT_TRUE(platform.IdleTaskPending());
 
   // Runt the pending idle task
@@ -740,7 +808,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
   ASSERT_FALSE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(shared->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   dispatcher.AbortAll();
 }
 
@@ -833,12 +901,12 @@ TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
   ASSERT_FALSE(shared_1->is_compiled());
   ASSERT_FALSE(shared_2->is_compiled());
   ASSERT_FALSE(platform.IdleTaskPending());
-  ASSERT_TRUE(platform.WorkerTasksPending());
+  ASSERT_TRUE(platform.JobTaskPending());
 
-  platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
+  platform.RunJobTasksAndBlock(V8::GetCurrentPlatform());
 
   ASSERT_TRUE(platform.IdleTaskPending());
-  ASSERT_FALSE(platform.WorkerTasksPending());
+  ASSERT_FALSE(platform.JobTaskPending());
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
   ASSERT_TRUE(dispatcher.jobs_.begin()->second->has_run);
   ASSERT_TRUE((++dispatcher.jobs_.begin())->second->has_run);

@@ -164,7 +164,7 @@ UnoptimizedCompileState::UnoptimizedCompileState(Isolate* isolate)
       allocator_(isolate->allocator()),
       ast_string_constants_(isolate->ast_string_constants()),
       logger_(isolate->logger()),
-      parallel_tasks_(isolate->compiler_dispatcher()->IsEnabled()
+      parallel_tasks_(isolate->compiler_dispatcher()
                           ? new ParallelTasks(isolate->compiler_dispatcher())
                           : nullptr) {}
 
