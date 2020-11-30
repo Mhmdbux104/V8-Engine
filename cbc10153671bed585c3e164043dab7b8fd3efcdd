@@ -129,6 +129,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef3c10c5_3e527359",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-30T11:59:23Z",
+      "side": 1,
+      "message": "Do you have a suggestion for a name? My only idea is eager_and_bailout_deopt_count but that seems excessive (and will possibly bitrot)",
+      "parentUuid": "f2113c7f_1094a499",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68b0e271_15a5095e",
         "filename": "src/compiler/common-operator.h",
         "patchSetId": 12
