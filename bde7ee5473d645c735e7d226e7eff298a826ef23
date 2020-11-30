@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec81210_5b9cb17f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:18:06Z",
+      "side": 1,
+      "message": "That\u0027s just a using declaration. The change as is LGTM, but I don\u0027t see a way that this doesn\u0027t get introduced again in the next refactoring.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "bde7ee5473d645c735e7d226e7eff298a826ef23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9e7f3b_307ccde0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-11-30T08:18:06Z",
+      "side": 1,
+      "message": "Which version and what error message did you encounter? We have a few MSVC bots that we track as well which didn\u0027t break.",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "bde7ee5473d645c735e7d226e7eff298a826ef23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
