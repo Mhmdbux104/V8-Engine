@@ -113,6 +113,19 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
   outer_scope_->AddInnerScope(this);
 }
 
+Variable* Scope::DeclareHomeObjectVariable(AstValueFactory* ast_value_factory) {
+  DCHECK_NULL(home_object_variable_);
+  bool was_added;
+  // FIXME: maybe we don't need to add a new name..
+  home_object_variable_ =
+      Declare(zone(), ast_value_factory->dot_home_object_string(),
+              VariableMode::kConst, NORMAL_VARIABLE,
+              InitializationFlag::kCreatedInitialized,
+              MaybeAssignedFlag::kNotAssigned, &was_added);
+  DCHECK(was_added);
+  return home_object_variable_;
+}
+
 DeclarationScope::DeclarationScope(Zone* zone,
                                    AstValueFactory* ast_value_factory,
                                    REPLMode repl_mode)
@@ -188,6 +201,21 @@ ClassScope::ClassScope(Isolate* isolate, Zone* zone,
     Variable* var = DeclareClassVariable(
         ast_value_factory, ast_value_factory->GetString(handle(name, isolate)),
         kNoSourcePosition);
+    var->AllocateTo(VariableLocation::CONTEXT,
+                    Context::MIN_CONTEXT_SLOTS + index);
+  }
+
+  if (scope_info->HasSavedHomeObjectVariableIndex()) {
+    int index = scope_info->SavedHomeObjectVariableContextLocalIndex();
+    DCHECK_GE(index, 0);
+    DCHECK_LT(index, scope_info->ContextLocalCount());
+    DCHECK_EQ(scope_info->ContextLocalMode(index), VariableMode::kConst);
+    DCHECK_EQ(scope_info->ContextLocalInitFlag(index),
+              InitializationFlag::kCreatedInitialized);
+    DCHECK_EQ(scope_info->ContextLocalMaybeAssignedFlag(index),
+              MaybeAssignedFlag::kNotAssigned);
+    Variable* var =
+        DeclareHomeObjectVariable(ast_value_factory);
     var->AllocateTo(VariableLocation::CONTEXT,
                     Context::MIN_CONTEXT_SLOTS + index);
   }
@@ -307,6 +335,9 @@ void Scope::SetDefaults() {
   is_repl_mode_scope_ = false;
 
   deserialized_scope_uses_external_cache_ = false;
+
+  should_save_home_object_variable_index_ = false;
+  is_block_scope_for_object_literal_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -742,6 +773,7 @@ Scope* Scope::FinalizeBlockScope() {
          !AsDeclarationScope()->sloppy_eval_can_extend_vars());
 
   // This block does not need a context.
+  DCHECK(!is_class_scope());
   num_heap_slots_ = 0;
 
   // Mark scope as removed by making it its own sibling.
@@ -1378,6 +1410,15 @@ DeclarationScope* Scope::GetReceiverScope() {
   return scope->AsDeclarationScope();
 }
 
+Scope* Scope::GetHomeObjectScope() {
+  Scope* scope = this;
+  while (!scope->is_home_object_scope()) {
+    scope = scope->outer_scope();
+    DCHECK_NOT_NULL(scope);
+  }
+  return scope;
+}
+
 DeclarationScope* Scope::GetScriptScope() {
   Scope* scope = this;
   while (!scope->is_script_scope()) {
@@ -1850,6 +1891,17 @@ void Scope::Print(int n) {
       PrintVar(n1, class_scope->class_variable());
     }
   }
+
+  // FIXME: this is duplicate, is the class var also duplicated?
+  if (home_object_variable() != nullptr) {
+    Indent(n1, "// home object var");
+    PrintF("%s%s:\n",
+           home_object_variable()->is_used() ? ", used" : ", unused",
+           should_save_home_object_variable_index()
+               ? ", index saved"
+               : ", index not saved");
+    PrintVar(n1, home_object_variable());
+ }
 
   // Print inner scopes (disable by providing negative n).
   if (n >= 0) {
@@ -2430,7 +2482,8 @@ void Scope::AllocateVariablesRecursively() {
     // scope.
     bool must_have_context =
         scope->is_with_scope() || scope->is_module_scope() ||
-        scope->IsAsmModule() || scope->ForceContextForLanguageMode() ||
+        scope->is_class_scope() || scope->IsAsmModule() ||
+        scope->ForceContextForLanguageMode() ||
         (scope->is_function_scope() &&
          scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) ||
         (scope->is_block_scope() && scope->is_declaration_scope() &&

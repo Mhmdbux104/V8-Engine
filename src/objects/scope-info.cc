@@ -666,6 +666,10 @@ bool ScopeInfo::HasSavedClassVariableIndex() const {
   return HasSavedClassVariableIndexBit::decode(Flags());
 }
 
+bool ScopeInfo::HasSavedHomeObjectVariableIndex() const {
+  return HasSavedHomeObjectVariableIndexBit::decode(Flags());
+}
+
 bool ScopeInfo::HasNewTarget() const {
   return HasNewTargetBit::decode(Flags());
 }
@@ -926,6 +930,14 @@ int ScopeInfo::SavedClassVariableContextLocalIndex() const {
   return -1;
 }
 
+int ScopeInfo::SavedHomeObjectVariableContextLocalIndex() const {
+  if (length() > 0 && HasSavedHomeObjectVariableIndexBit::decode(Flags())) {
+    int index = Smi::ToInt(get(SavedHomeObjectVariableInfoIndex()));
+    return index - Context::MIN_CONTEXT_SLOTS;
+  }
+  return -1;
+}
+
 int ScopeInfo::ReceiverContextSlotIndex() const {
   if (length() > 0 && ReceiverVariableBits::decode(Flags()) ==
                           VariableAllocationInfo::CONTEXT) {
@@ -963,8 +975,12 @@ int ScopeInfo::SavedClassVariableInfoIndex() const {
   return ContextLocalInfosIndex() + ContextLocalCount();
 }
 
-int ScopeInfo::ReceiverInfoIndex() const {
+int ScopeInfo::SavedHomeObjectVariableInfoIndex() const {
   return SavedClassVariableInfoIndex() + (HasSavedClassVariableIndex() ? 1 : 0);
+}
+
+int ScopeInfo::ReceiverInfoIndex() const {
+  return SavedHomeObjectVariableInfoIndex() + (HasSavedHomeObjectVariableIndex() ? 1 : 0);
 }
 
 int ScopeInfo::FunctionNameInfoIndex() const {

@@ -30,6 +30,8 @@ using NeedsPrivateNameContextChainRecalcField =
     InnerScopeCallsEvalField::Next<bool, 1>;
 using ShouldSaveClassVariableIndexField =
     NeedsPrivateNameContextChainRecalcField::Next<bool, 1>;
+using ShouldSaveHomeObjectVariableIndexField =
+    ShouldSaveClassVariableIndexField::Next<bool, 1>;
 
 using VariableMaybeAssignedField = base::BitField8<bool, 0, 1>;
 using VariableContextAllocatedField = VariableMaybeAssignedField::Next<bool, 1>;
@@ -686,6 +688,18 @@ void BaseConsumedPreparseData<Data>::RestoreDataForScope(
     var->set_is_used();
     var->ForceContextAllocation();
     scope->AsClassScope()->set_should_save_class_variable_index();
+  }
+  if (ShouldSaveHomeObjectVariableIndexField::decode(scope_data_flags)) {
+    Variable* var = scope->AsClassScope()->DeclareHomeObjectVariable(
+          ast_value_factory);
+      AstNodeFactory factory(ast_value_factory, zone);
+      Declaration* declaration =
+          factory.NewVariableDeclaration(kNoSourcePosition);
+      scope->declarations()->Add(declaration);
+      declaration->set_var(var);
+    var->set_is_used();
+    var->ForceContextAllocation();
+    scope->set_should_save_home_object_variable_index();
   }
 
   if (scope->is_function_scope()) {

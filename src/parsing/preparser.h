@@ -566,7 +566,7 @@ class PreParserFactory {
     return PreParserExpression::Default();
   }
   PreParserExpression NewObjectLiteral(
-      const PreParserExpressionList& properties, int boilerplate_properties,
+      const PreParserExpressionList& properties, int boilerplate_properties, Scope* scope,
       int pos, bool has_rest_property) {
     return PreParserExpression::ObjectLiteral();
   }
