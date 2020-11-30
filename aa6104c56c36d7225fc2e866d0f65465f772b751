@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd98769_3aad1d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "Thanks, just a few final nits from me.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2c9395_bcafe79e",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "naming nit: address_of_thread_in_wasm_flag_address since the extref points to the memory location holding the address. Or thread_in_wasm_flag_address_address is fine too (would be more consistent with the name of the isolate accessor).",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbc4567_1015ca9b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "\u0026\u0026",
+      "range": {
+        "startLine": 3475,
+        "startChar": 41,
+        "endLine": 3475,
+        "endChar": 43
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f67ec2e_edd4b1f1",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9300ed5f_673baff7",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "nit: Please add to the \u0027Call operations\u0027 section above.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f55e20_b504e472",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "Not your CL, but I wonder if this still applies. It\u0027s not apparent from the code below at least.",
+      "range": {
+        "startLine": 3836,
+        "startChar": 28,
+        "endLine": 3836,
+        "endChar": 45
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a771920_6ab00c74",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3853,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "nit: add braces.",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed17db0_8bb2dc68",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "LT",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 13
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88420250_699aa346",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-30T06:54:37Z",
+      "side": 1,
+      "message": "LT",
+      "range": {
+        "startLine": 671,
+        "startChar": 2,
+        "endLine": 671,
+        "endChar": 11
+      },
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
