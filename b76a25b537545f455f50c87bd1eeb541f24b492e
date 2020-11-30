@@ -33,6 +33,23 @@
       "message": "overall lgtm, I\u0027ll leave the detailed review to Andreas :)",
       "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d20cc45_67d7ae4d",
+        "filename": "test/inspector/debugger/wasm-script-code-offset.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-30T08:31:52Z",
+      "side": 1,
+      "message": "Would it make sense to test 1-byte LEB section length as well?",
+      "revId": "b76a25b537545f455f50c87bd1eeb541f24b492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
