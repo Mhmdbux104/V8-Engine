@@ -900,6 +900,9 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   void RecordSpillLocation(Zone* zone, int gap_index,
                            InstructionOperand* operand);
   void SetSpillOperand(InstructionOperand* operand);
+  void SetSlotForConstRange(AllocatedOperand* operand);
+  AllocatedOperand* GetSlotForConstRange();
+  bool HasSlotForConstRange();
   void SetSpillStartIndex(int start) {
     spill_start_index_ = std::min(start, spill_start_index_);
   }
@@ -1038,6 +1041,11 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
     InstructionOperand* spill_operand_;
     SpillRange* spill_range_;
   };
+
+  // If at least one use of a live range defined by a constant operand requires
+  // a non-fixed slot (MUST_HAVE_SLOT policy), we allocate a new spill slot for
+  // the range and store it in the following field.
+  AllocatedOperand* slot_for_const_range_;
 
   union {
     SpillMoveInsertionList* spill_move_insertion_locations_;
