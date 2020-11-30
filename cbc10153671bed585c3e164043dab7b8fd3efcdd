@@ -20,6 +20,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d21fb930_9e7baa07",
+        "filename": "src/builtins/builtins-ic-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T09:40:32Z",
+      "side": 1,
+      "message": "Nit: map",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350d9755_d8536e5d",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T09:40:32Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, please update this comment. It talks about a non-existing kFailure return value.",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65931b3f_78214879",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T09:40:32Z",
+      "side": 1,
+      "message": "Is there any chance these two could be merged?",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2113c7f_1094a499",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-11-30T09:40:32Z",
+      "side": 1,
+      "message": "This name no longer makes sense since it doesn\u0027t include eager-with-resume deopts.",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68b0e271_15a5095e",
         "filename": "src/compiler/common-operator.h",
         "patchSetId": 12
