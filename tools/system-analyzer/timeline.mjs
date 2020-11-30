@@ -260,7 +260,7 @@ class Chunk {
 
   getBreakdown(keyFunction) {
     if (this.items.length === 0) return [];
-    if (keyFunction === void 0) {
+    if (keyFunction === undefined) {
       keyFunction = each => each;
     }
     const typeToindex = new Map();
@@ -270,7 +270,7 @@ class Chunk {
       const each = this.items[i];
       const type = keyFunction(each);
       const index = typeToindex.get(type);
-      if (index === void 0) {
+      if (index === undefined) {
         typeToindex.set(type, breakdown.length);
         breakdown.push([type, 0]);
       } else {
