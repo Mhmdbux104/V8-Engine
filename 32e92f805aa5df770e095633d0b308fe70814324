@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a21251c_51af4a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-11-30T14:02:23Z",
+      "side": 1,
+      "message": "Man, this is kind of a milestone, I think, thx Tobias!",
+      "revId": "32e92f805aa5df770e095633d0b308fe70814324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
