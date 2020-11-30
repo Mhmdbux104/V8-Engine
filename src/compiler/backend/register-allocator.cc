@@ -476,15 +476,6 @@ UsePosition* LiveRange::NextRegisterPosition(LifetimePosition start) const {
   return pos;
 }
 
-UsePosition* LiveRange::NextSlotPosition(LifetimePosition start) const {
-  for (UsePosition* pos = NextUsePosition(start); pos != nullptr;
-       pos = pos->next()) {
-    if (pos->type() != UsePositionType::kRequiresSlot) continue;
-    return pos;
-  }
-  return nullptr;
-}
-
 bool LiveRange::CanBeSpilled(LifetimePosition pos) const {
   // We cannot spill a live range that has a use requiring a register
   // at the current or the immediate next position.
@@ -816,6 +807,7 @@ TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
       vreg_(vreg),
       last_child_id_(0),
       spill_operand_(nullptr),
+      slot_for_const_range_(nullptr),
       spill_move_insertion_locations_(nullptr),
       spilled_in_deferred_blocks_(false),
       has_preassigned_slot_(false),
@@ -899,6 +891,22 @@ void TopLevelLiveRange::SetSpillOperand(InstructionOperand* operand) {
   DCHECK(!operand->IsUnallocated() && !operand->IsImmediate());
   set_spill_type(SpillType::kSpillOperand);
   spill_operand_ = operand;
+}
+
+void TopLevelLiveRange::SetSlotForConstRange(AllocatedOperand* operand) {
+  DCHECK(HasSpillOperand());
+  DCHECK(GetSpillOperand()->IsConstant());
+  DCHECK(operand->IsStackSlot());
+  slot_for_const_range_ = operand;
+}
+
+AllocatedOperand* TopLevelLiveRange::GetSlotForConstRange() {
+  DCHECK(HasSlotForConstRange());
+  return slot_for_const_range_;
+}
+
+bool TopLevelLiveRange::HasSlotForConstRange() {
+  return slot_for_const_range_ != nullptr;
 }
 
 void TopLevelLiveRange::SetSpillRange(SpillRange* spill_range) {
@@ -1761,6 +1769,23 @@ void ConstraintBuilder::MeetConstraintsBefore(int instr_index) {
       continue;  // Ignore immediates.
     }
     UnallocatedOperand* cur_input = UnallocatedOperand::cast(input);
+    if (cur_input->HasSlotPolicy()) {
+      TopLevelLiveRange* range =
+          data()->GetOrCreateLiveRangeFor(cur_input->virtual_register());
+      if (range->HasSpillOperand() && range->GetSpillOperand()->IsConstant() &&
+          !range->HasSlotForConstRange()) {
+        int width = ByteWidthForStackSlot(range->representation());
+        int index = data()->frame()->AllocateSpillSlot(width);
+        AllocatedOperand* slot = AllocatedOperand::New(
+            allocation_zone(), LocationOperand::STACK_SLOT,
+            range->representation(), index);
+        range->SetSlotForConstRange(slot);
+        int input_vreg = cur_input->virtual_register();
+        UnallocatedOperand input_copy(UnallocatedOperand::REGISTER_OR_SLOT,
+                                      input_vreg);
+        data()->AddGapMove(instr_index, Instruction::END, input_copy, *slot);
+      }
+    }
     if (cur_input->HasFixedPolicy()) {
       int input_vreg = cur_input->virtual_register();
       UnallocatedOperand input_copy(UnallocatedOperand::REGISTER_OR_SLOT,
@@ -4519,9 +4544,14 @@ void OperandAssigner::CommitAssignment() {
     if (top_range == nullptr || top_range->IsEmpty()) continue;
     InstructionOperand spill_operand;
     if (top_range->HasSpillOperand()) {
-      spill_operand = *top_range->TopLevel()->GetSpillOperand();
-    } else if (top_range->TopLevel()->HasSpillRange()) {
-      spill_operand = top_range->TopLevel()->GetSpillRangeOperand();
+      if (top_range->GetSpillOperand()->IsConstant() &&
+          top_range->HasSlotForConstRange()) {
+        spill_operand = *top_range->GetSlotForConstRange();
+      } else {
+        spill_operand = *top_range->GetSpillOperand();
+      }
+    } else if (top_range->HasSpillRange()) {
+      spill_operand = top_range->GetSpillRangeOperand();
     }
     if (top_range->is_phi()) {
       data()->GetPhiMapValueFor(top_range)->CommitAssignment(
