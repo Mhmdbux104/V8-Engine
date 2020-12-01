@@ -545,6 +545,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2959a2d9_cf226d7a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-01T12:33:34Z",
+      "side": 1,
+      "message": "With TaggedPointer, in TestFastJSWasmCall_I64Arg since ChangeUint64ToBigInt is not inserted a number is returned in place of a BigInt.",
+      "parentUuid": "36a5a1e1_5dd36baa",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
