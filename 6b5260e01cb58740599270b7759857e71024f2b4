@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6b5260e01cb58740599270b7759857e71024f2b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554e8500_58be25ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-01T13:50:01Z",
+      "side": 1,
+      "message": "Thank you! lgtm on the src/ parts, skimmed tools/ but I\u0027m not too familiar with that.",
+      "revId": "6b5260e01cb58740599270b7759857e71024f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
