@@ -322,17 +322,8 @@ class Callable : public Scope {
     return !ShouldBeInlined(output_type);
   }
 
-  static std::string PrefixNameForCCOutput(const std::string& name) {
-    // If a Torque macro requires a C++ runtime function to be generated, then
-    // the generated function begins with this prefix to avoid any naming
-    // collisions with the generated CSA function for the same macro.
-    return "TqRuntime" + name;
-  }
-
   // Name to use in runtime C++ code.
-  virtual std::string CCName() const {
-    return PrefixNameForCCOutput(ExternalName());
-  }
+  virtual std::string CCName() const { return ExternalName(); }
 
  protected:
   Callable(Declarable::Kind kind, std::string external_name,
@@ -421,8 +412,7 @@ class TorqueMacro : public Macro {
   std::string CCName() const override {
     // Exported functions must have unique and C++-friendly readable names, so
     // prefer those wherever possible.
-    return PrefixNameForCCOutput(IsExportedToCSA() ? ReadableName()
-                                                   : ExternalName());
+    return IsExportedToCSA() ? ReadableName() : ExternalName();
   }
 
  protected:
