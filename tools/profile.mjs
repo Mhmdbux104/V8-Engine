@@ -146,6 +146,21 @@ export class Profile {
   }
 
   /**
+   * Parser for dynamic code optimization state.
+   */
+  static parseState(s) {
+    switch (s) {
+      case '':
+        return this.CodeState.COMPILED;
+      case '~':
+        return this.CodeState.OPTIMIZABLE;
+      case '*':
+        return this.CodeState.OPTIMIZED;
+    }
+    throw new Error(`unknown code state: ${s}`);
+  }
+
+  /**
    * Called whenever the specified operation has failed finding a function
    * containing the specified address. Should be overriden by subclasses.
    * See the Profile.Operation enum for the list of
@@ -602,7 +617,7 @@ class DynamicFuncCodeEntry extends CodeEntry {
     this.state = state;
   }
 
-  static STATE_PREFIX = ["", "~", "*"];
+  static STATE_PREFIX = ["", "~", "-", "+", "*"];
   getState() {
     return DynamicFuncCodeEntry.STATE_PREFIX[this.state];
   }
