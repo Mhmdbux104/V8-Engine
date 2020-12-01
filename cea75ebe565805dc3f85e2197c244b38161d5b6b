@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d88e90a1_bbe0271a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "After a discussion with Steve, we think MachineRepresentation::kMapWord is part of the bottleneck this CL is trying to build. It should always exist regardless whether V8_MAP_PACKING is enabled or not.",
+      "parentUuid": "93f988c7_66841f6a",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-27T12:28:23Z",
       "side": 1,
       "message": "This looks wrong.\nI think the issue is that the node you\u0027re passing is already in an inconsistent state.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b659089_4e404a75",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d30bad8_7c81e66f",
       "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74af5a5_ad124c37",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac1ab956_63c2b42d",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040ab2db_134a9b8c",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-11-27T13:33:54Z",
       "side": 1,
       "message": "Please define a function for this and use it here, above, and below.",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b25992_f32d1ce8",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040ab2db_134a9b8c",
       "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7ed749_0c3ea8ab",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b8fb2fd_c95d79d9",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b94463_90667cee",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f55d9a5_ed057170",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b94463_90667cee",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dec193b_c57f967b",
@@ -133,6 +241,24 @@
       "writtenOn": "2020-11-27T13:33:54Z",
       "side": 1,
       "message": "if (V8_HEAP_SANDBOX_BOOL || V8_MAP_PACK)  ...",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a0b06e_3e7de4e4",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-01T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dec193b_c57f967b",
       "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
