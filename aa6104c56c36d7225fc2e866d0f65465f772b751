@@ -581,6 +581,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b110d31b_57c1bb99",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-01T13:03:01Z",
+      "side": 1,
+      "message": "Ah I see. Because we have a js_wasm_call_data, the ToJS is getting skipped.\n\nSo an easy workaround (until we have signed Bigint64 support) would be to not skip the ToJS on return value for I64.",
+      "parentUuid": "a3cb5630_e9955447",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
