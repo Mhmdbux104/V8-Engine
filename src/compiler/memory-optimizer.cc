@@ -252,6 +252,16 @@ bool MemoryOptimizer::AllocationTypeNeedsUpdateToOld(Node* const node,
   return false;
 }
 
+void MemoryOptimizer::ReplaceUsesAndKillNode(Node* node, Reduction reduction) {
+  // Replace all uses of node and kill the node to make sure we don't leave
+  // dangling dead uses.
+  DCHECK_NE(reduction.replacement(), node);
+  NodeProperties::ReplaceUses(node, reduction.replacement(),
+                              graph_assembler_.effect(),
+                              graph_assembler_.control());
+  node->Kill();
+}
+
 void MemoryOptimizer::VisitAllocateRaw(Node* node,
                                        AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
@@ -289,12 +299,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
       node, allocation_type, allocation.allow_large_objects(), &state);
   CHECK(reduction.Changed() && reduction.replacement() != node);
 
-  // Replace all uses of node and kill the node to make sure we don't leave
-  // dangling dead uses.
-  NodeProperties::ReplaceUses(node, reduction.replacement(),
-                              graph_assembler_.effect(),
-                              graph_assembler_.control());
-  node->Kill();
+  ReplaceUsesAndKillNode(node, reduction);
 
   EnqueueUses(state->effect(), state);
 }
@@ -302,8 +307,15 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
 void MemoryOptimizer::VisitLoadFromObject(Node* node,
                                           AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kLoadFromObject, node->opcode());
-  memory_lowering()->ReduceLoadFromObject(node);
+  Reduction reduction = memory_lowering()->ReduceLoadFromObject(node);
   EnqueueUses(node, state);
+#ifdef V8_MAP_PACKING
+  if (reduction.replacement() != node) {
+    ReplaceUsesAndKillNode(node, reduction);
+  }
+#else
+  USE(reduction);
+#endif
 }
 
 void MemoryOptimizer::VisitStoreToObject(Node* node,
@@ -328,16 +340,14 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
   // lowering, so we can proceed iterating the graph from the node uses.
   EnqueueUses(node, state);
 
-  // Node can be replaced only when V8_HEAP_SANDBOX_BOOL is enabled and
-  // when loading an external pointer value.
-  DCHECK_IMPLIES(!V8_HEAP_SANDBOX_BOOL, reduction.replacement() == node);
-  if (V8_HEAP_SANDBOX_BOOL && reduction.replacement() != node) {
-    // Replace all uses of node and kill the node to make sure we don't leave
-    // dangling dead uses.
-    NodeProperties::ReplaceUses(node, reduction.replacement(),
-                                graph_assembler_.effect(),
-                                graph_assembler_.control());
-    node->Kill();
+  // Node can be replaced under two cases:
+  //   1. V8_HEAP_SANDBOX_BOOL is enabled and loading an external pointer value.
+  //   2. V8_MAP_PACKING_BOOL is enabled.
+  DCHECK_IMPLIES(!V8_HEAP_SANDBOX_BOOL && !V8_MAP_PACKING_BOOL,
+                 reduction.replacement() == node);
+  if ((V8_HEAP_SANDBOX_BOOL || V8_MAP_PACKING_BOOL) &&
+      reduction.replacement() != node) {
+    ReplaceUsesAndKillNode(node, reduction);
   }
 }
 

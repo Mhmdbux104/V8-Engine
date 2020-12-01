@@ -21,6 +21,7 @@ enum class MachineRepresentation : uint8_t {
   kWord16,
   kWord32,
   kWord64,
+  kMapWord,            // (uncompressed) MapWord
   kTaggedSigned,       // (uncompressed) Smi
   kTaggedPointer,      // (uncompressed) HeapObject
   kTagged,             // (uncompressed) Object (Smi or HeapObject)
@@ -83,6 +84,10 @@ class MachineType {
 
   constexpr bool IsNone() const {
     return representation() == MachineRepresentation::kNone;
+  }
+
+  constexpr bool IsMapWord() const {
+    return representation() == MachineRepresentation::kMapWord;
   }
 
   constexpr bool IsSigned() const {
@@ -170,6 +175,9 @@ class MachineType {
     return MachineType(MachineRepresentation::kTaggedPointer,
                        MachineSemantic::kAny);
   }
+  constexpr static MachineType MapInHeader() {
+    return MachineType(MachineRepresentation::kMapWord, MachineSemantic::kAny);
+  }
   constexpr static MachineType TaggedSigned() {
     return MachineType(MachineRepresentation::kTaggedSigned,
                        MachineSemantic::kInt32);
@@ -246,8 +254,8 @@ V8_INLINE size_t hash_value(MachineRepresentation rep) {
 }
 
 V8_INLINE size_t hash_value(MachineType type) {
-  return static_cast<size_t>(type.representation()) +
-         static_cast<size_t>(type.semantic()) * 16;
+  return (static_cast<size_t>(type.representation()) * 2) +
+         (static_cast<size_t>(type.semantic()) * 32);
 }
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -261,7 +269,8 @@ inline bool IsFloatingPoint(MachineRepresentation rep) {
 
 inline bool CanBeTaggedPointer(MachineRepresentation rep) {
   return rep == MachineRepresentation::kTagged ||
-         rep == MachineRepresentation::kTaggedPointer;
+         rep == MachineRepresentation::kTaggedPointer ||
+         rep == MachineRepresentation::kMapWord;
 }
 
 inline bool CanBeTaggedSigned(MachineRepresentation rep) {
@@ -306,6 +315,7 @@ V8_EXPORT_PRIVATE inline constexpr int ElementSizeLog2Of(
     case MachineRepresentation::kTaggedSigned:
     case MachineRepresentation::kTaggedPointer:
     case MachineRepresentation::kTagged:
+    case MachineRepresentation::kMapWord:
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
       return kTaggedSizeLog2;
