@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14799687_71e15208",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-01T08:57:38Z",
+      "side": 1,
+      "message": "nit: unintentional (?) repeat",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "d739d4d7b8766ee322f8a0f178a23502a68c2049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ae9bb18_914851d1",
@@ -14,6 +37,57 @@
       "writtenOn": "2020-11-30T12:08:36Z",
       "side": 1,
       "message": "PTAL (this time with some c++ code to have a look at)",
+      "revId": "d739d4d7b8766ee322f8a0f178a23502a68c2049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ab886b_75db6db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-01T08:57:38Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "d739d4d7b8766ee322f8a0f178a23502a68c2049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5631a629_21fa051c",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-01T08:57:38Z",
+      "side": 1,
+      "message": "nit: afaik we should always end comments with dots?",
+      "revId": "d739d4d7b8766ee322f8a0f178a23502a68c2049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c16e67_fe37d95c",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-01T08:57:38Z",
+      "side": 1,
+      "message": "nit: add semicolon at end of line",
       "revId": "d739d4d7b8766ee322f8a0f178a23502a68c2049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
