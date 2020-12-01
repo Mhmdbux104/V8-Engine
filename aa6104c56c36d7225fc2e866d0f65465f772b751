@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ec5f17_2c6e4a45",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-01T11:54:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "4f0d66e8_1145b143",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fbc4567_1015ca9b",
@@ -485,6 +503,24 @@
       "side": 1,
       "message": "\"I understand that it makes sense to claim kTaggedPointer as result type. However when I try that I see that the int64 returned by the Wasm function becomes the result of the JS-\u003eWasm call; a ChangeUint64ToBigInt node is not inserted anymore in the IR.\"\n\nAnd that is correct. There should, however, be a call to a I64ToBigInt builtin or stub. See wasm-compiler\u0027s BuildChangeInt64ToBigInt.",
       "parentUuid": "1564c55c_7dc645db",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2e8cfa_af91cc9f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-01T11:54:03Z",
+      "side": 1,
+      "message": "What should we do next here?",
+      "parentUuid": "e7646a6c_81cc0408",
       "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
