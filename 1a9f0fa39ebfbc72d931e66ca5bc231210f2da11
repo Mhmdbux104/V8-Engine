@@ -67,6 +67,23 @@
       "message": "@leszeks: PTAL at src/execution",
       "revId": "1a9f0fa39ebfbc72d931e66ca5bc231210f2da11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2486a1_fb7b0460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-01T13:12:12Z",
+      "side": 1,
+      "message": "I\u0027m not an owner here -- Igor, PTAL",
+      "revId": "1a9f0fa39ebfbc72d931e66ca5bc231210f2da11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
