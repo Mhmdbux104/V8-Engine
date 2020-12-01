@@ -52,9 +52,6 @@ class ScopeInfo : public FixedArray {
   // True if this scope is a (var) declaration scope.
   bool is_declaration_scope() const;
 
-  // True if this scope is a class scope.
-  bool is_class_scope() const;
-
   // Does this scope make a sloppy eval call?
   bool SloppyEvalCanExtendVars() const;
 
@@ -80,9 +77,12 @@ class ScopeInfo : public FixedArray {
   // Does this scope has class brand (for private methods)?
   bool HasClassBrand() const;
 
-  // Does this scope contains a saved class variable context local slot index
+  // Does this scope contain a saved class variable context local slot index
   // for checking receivers of static private methods?
   bool HasSavedClassVariableIndex() const;
+
+  // Does this scope contain a saved home object variable context local slot index?
+  bool HasSavedHomeObjectVariableIndex() const;
 
   // Does this scope declare a "new.target" binding?
   bool HasNewTarget() const;
@@ -106,6 +106,8 @@ class ScopeInfo : public FixedArray {
 
   // Return if this is a function scope with "use asm".
   inline bool IsAsmModule() const;
+
+  inline bool IsBlockScopeForObjectLiteral() const;
 
   inline bool HasSimpleParameters() const;
 
@@ -182,6 +184,11 @@ class ScopeInfo : public FixedArray {
   // and it contains static private methods that may be accessed.
   // Otherwise returns a value < 0.
   int SavedClassVariableContextLocalIndex() const;
+
+  // Returns the index of the saved home object variable in context local slots
+  // if scope contains methods which need the home object. Otherwise returns a
+  // value < 0.
+  int SavedHomeObjectVariableContextLocalIndex() const;
 
   FunctionKind function_kind() const;
 
@@ -312,6 +319,7 @@ class ScopeInfo : public FixedArray {
   int ContextLocalNamesIndex() const;
   int ContextLocalInfosIndex() const;
   int SavedClassVariableInfoIndex() const;
+  int SavedHomeObjectVariableInfoIndex() const;
   int ReceiverInfoIndex() const;
   int FunctionNameInfoIndex() const;
   int InferredFunctionNameIndex() const;

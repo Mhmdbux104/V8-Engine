@@ -146,6 +146,10 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
       scope->is_class_scope()
           ? scope->AsClassScope()->should_save_class_variable_index()
           : false;
+  const bool should_save_home_object_variable_index =
+      scope->is_block_scope()
+          ? scope->should_save_home_object_variable_index()
+          : false;
   const bool has_function_name =
       function_name_info != VariableAllocationInfo::NONE;
   const bool has_position_info = NeedsPositionInfo(scope->scope_type());
@@ -159,6 +163,7 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
 
   const int length = kVariablePartIndex + 2 * context_local_count +
                      (should_save_class_variable_index ? 1 : 0) +
+                     (should_save_home_object_variable_index ? 1 : 0) +
                      (has_receiver ? 1 : 0) +
                      (has_function_name ? kFunctionNameEntries : 0) +
                      (has_inferred_function_name ? 1 : 0) +
@@ -201,6 +206,8 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
         HasClassBrandBit::encode(has_brand) |
         HasSavedClassVariableIndexBit::encode(
             should_save_class_variable_index) |
+        HasSavedHomeObjectVariableIndexBit::encode(
+            should_save_home_object_variable_index) |
         HasNewTargetBit::encode(has_new_target) |
         FunctionVariableBits::encode(function_name_info) |
         HasInferredFunctionNameBit::encode(has_inferred_function_name) |
@@ -215,6 +222,7 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
             scope->private_name_lookup_skips_outer_class()) |
         HasContextExtensionSlotBit::encode(scope->HasContextExtensionSlot()) |
         IsReplModeScopeBit::encode(scope->is_repl_mode_scope()) |
+        IsBlockScopeForObjectLiteralBit::encode(scope->is_block_scope_for_object_literal()) |
         HasLocalsBlockListBit::encode(false);
     scope_info.SetFlags(flags);
 
@@ -314,6 +322,15 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
       Variable* class_variable = scope->AsClassScope()->class_variable();
       DCHECK_EQ(class_variable->location(), VariableLocation::CONTEXT);
       scope_info.set(index++, Smi::FromInt(class_variable->index()));
+    }
+
+    // If the scope is a class scope or a block scope for an object literal,
+    // and the home object variable is needed, save the context slot index of
+    // the home object variable.
+    if (should_save_home_object_variable_index) {
+      Variable* home_object_variable = scope->home_object_variable();
+      DCHECK_EQ(home_object_variable->location(), VariableLocation::CONTEXT);
+      scope_info.set(index++, Smi::FromInt(home_object_variable->index()));
     }
 
     // If the receiver is allocated, add its index.
@@ -625,6 +642,7 @@ int ScopeInfo::ContextLength() const {
         scope_type() == WITH_SCOPE || scope_type() == CLASS_SCOPE ||
         (scope_type() == BLOCK_SCOPE && SloppyEvalCanExtendVars() &&
          is_declaration_scope()) ||
+        (scope_type() == BLOCK_SCOPE && IsBlockScopeForObjectLiteral()) ||
         (scope_type() == FUNCTION_SCOPE && SloppyEvalCanExtendVars()) ||
         (scope_type() == FUNCTION_SCOPE && IsAsmModule()) ||
         scope_type() == MODULE_SCOPE;
@@ -664,6 +682,10 @@ bool ScopeInfo::HasClassBrand() const {
 
 bool ScopeInfo::HasSavedClassVariableIndex() const {
   return HasSavedClassVariableIndexBit::decode(Flags());
+}
+
+bool ScopeInfo::HasSavedHomeObjectVariableIndex() const {
+  return HasSavedHomeObjectVariableIndexBit::decode(Flags());
 }
 
 bool ScopeInfo::HasNewTarget() const {
@@ -926,6 +948,14 @@ int ScopeInfo::SavedClassVariableContextLocalIndex() const {
   return -1;
 }
 
+int ScopeInfo::SavedHomeObjectVariableContextLocalIndex() const {
+  if (length() > 0 && HasSavedHomeObjectVariableIndexBit::decode(Flags())) {
+    int index = Smi::ToInt(get(SavedHomeObjectVariableInfoIndex()));
+    return index - Context::MIN_CONTEXT_SLOTS;
+  }
+  return -1;
+}
+
 int ScopeInfo::ReceiverContextSlotIndex() const {
   if (length() > 0 && ReceiverVariableBits::decode(Flags()) ==
                           VariableAllocationInfo::CONTEXT) {
@@ -963,8 +993,12 @@ int ScopeInfo::SavedClassVariableInfoIndex() const {
   return ContextLocalInfosIndex() + ContextLocalCount();
 }
 
-int ScopeInfo::ReceiverInfoIndex() const {
+int ScopeInfo::SavedHomeObjectVariableInfoIndex() const {
   return SavedClassVariableInfoIndex() + (HasSavedClassVariableIndex() ? 1 : 0);
+}
+
+int ScopeInfo::ReceiverInfoIndex() const {
+  return SavedHomeObjectVariableInfoIndex() + (HasSavedHomeObjectVariableIndex() ? 1 : 0);
 }
 
 int ScopeInfo::FunctionNameInfoIndex() const {

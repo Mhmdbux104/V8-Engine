@@ -1200,6 +1200,9 @@ class PreParser : public ParserBase<PreParser> {
     scope->DeclareClassVariable(ast_value_factory(), name.string_,
                                 class_token_pos);
   }
+  V8_INLINE void DeclareHomeObjectVariable(Scope* scope) {
+    scope->DeclareHomeObjectVariable(ast_value_factory());
+  }
   V8_INLINE void DeclarePublicClassMethod(const PreParserIdentifier& class_name,
                                           const PreParserExpression& property,
                                           bool is_constructor,
