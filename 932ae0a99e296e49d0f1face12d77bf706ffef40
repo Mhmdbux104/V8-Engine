@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a5edf4_4e6891da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-01T09:18:59Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "932ae0a99e296e49d0f1face12d77bf706ffef40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e9590b_d62ae933",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-11-30T21:34:21Z",
       "side": 1,
       "message": "The only reason we are not internalizing this right away is that we already have all the infrastructure we need for a fast GetWriteBarrierType() check on the API. We can use the slot of the reference to get the C++ heap and check whether marking is on.\n\nIf we want to do that using V8, we would need to use the value and implement something like heap-write-barrier-inl.h on v8.h :/\n\nwdyt?",
+      "range": {
+        "startLine": 92,
+        "startChar": 36,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "932ae0a99e296e49d0f1face12d77bf706ffef40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1f24a8_4afc9b0a",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-01T09:18:59Z",
+      "side": 1,
+      "message": "As discussed offline, this approach sg.",
+      "parentUuid": "c1e9590b_d62ae933",
       "range": {
         "startLine": 92,
         "startChar": 36,
