@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75d213fe_7e37ea49",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-01T22:58:16Z",
+      "side": 1,
+      "message": "I think Zhi has been changing the copy/assign macro. Looking at our definition of this one, I don\u0027t think we want to inline it (it would look weird IMHO).\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/macros.h;drc\u003dba681fdb939007147cdb5ad339be9a5264daa2d3;l\u003d147",
+      "parentUuid": "beb1e930_851d8833",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbae1ce8_c56adafe",
         "filename": "test/unittests/codegen/aligned-slot-allocator-unittest.cc",
         "patchSetId": 30
@@ -54,6 +78,24 @@
       "writtenOn": "2020-12-01T16:38:24Z",
       "side": 1,
       "message": "Nit: you could check the return value of Reserve here.",
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7b5b9d_2158bf3a",
+        "filename": "test/unittests/codegen/aligned-slot-allocator-unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-01T22:58:16Z",
+      "side": 1,
+      "message": "Good catch. I have been thinking this test could be improved by adding a method to the Test class \u0027Reserve\u0027 that would be more thorough, so I did that, and it tests the return value. WDYT?",
+      "parentUuid": "cbae1ce8_c56adafe",
       "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
