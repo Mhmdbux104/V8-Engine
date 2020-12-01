@@ -455,6 +455,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1564c55c_7dc645db",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-12-01T09:24:15Z",
+      "side": 1,
+      "message": "Georg is right here. From a conceptual point of view, it is the right thing to set an output type of BigInt and provide this using a Word64 representation and have the RepresentationChanger insert the construction back to a BigInt on the heap, if the user happens to need that. However, support for Word64-represented BigInts is very limited currently. The only way to produce this combination is by means of BigInt.asUintN, which is why BigInts represented as Word64 are assumed to be unsigned.\n\nI wanted to add support for BigInt.asIntN - and thus for signed BigInts in Word64 representation - at some point, but this requires significant work.",
+      "parentUuid": "4250ff9f_ef552552",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
