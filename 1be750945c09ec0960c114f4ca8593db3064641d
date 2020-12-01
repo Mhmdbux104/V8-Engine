@@ -56,6 +56,30 @@
       },
       "revId": "1be750945c09ec0960c114f4ca8593db3064641d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72423015_9e85a02a",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-01T09:05:08Z",
+      "side": 1,
+      "message": "Np, I agree, done! (and for the other file as well)",
+      "parentUuid": "6aba0263_a7e5e764",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "1be750945c09ec0960c114f4ca8593db3064641d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
