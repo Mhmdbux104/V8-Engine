@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92993d2c_af12bf32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-01T07:21:21Z",
+      "side": 1,
+      "message": "LGTM on the test and wasm parts. I did not take a close look on the inlining itself.",
+      "revId": "0da8fe6dc145a6eac117f69239a1a5ed37044651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
