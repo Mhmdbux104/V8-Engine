@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b19330_c902f2de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-01T15:54:25Z",
+      "side": 1,
+      "message": "Ross, PTAL. I think this can almost be considered a cleanup!",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
