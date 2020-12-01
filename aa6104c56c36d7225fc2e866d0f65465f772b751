@@ -597,6 +597,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee145cbe_b49fe66f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-01T17:34:20Z",
+      "side": 1,
+      "message": "Good idea! Done. Also added a test to verify the case of Wasm functions returning a negative i64.",
+      "parentUuid": "b110d31b_57c1bb99",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e8122f_83db92fa",
