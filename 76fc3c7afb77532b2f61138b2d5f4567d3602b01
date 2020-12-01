@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c53389_8125826f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-01T09:40:38Z",
+      "side": 1,
+      "message": "PTAL. Keeping the experiment that passes --simulate-errors, but reverting the CL made the flag unknown and caused a small bug flood: https://crbug.com/1153871#c2\n\nThis should make this more robust in the future...",
+      "revId": "76fc3c7afb77532b2f61138b2d5f4567d3602b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d585939_3217f74f",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-01T09:40:38Z",
+      "side": 1,
+      "message": "I kept those for now as both have other occurrences in the code, but I don\u0027t believe they are ever showing up.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "76fc3c7afb77532b2f61138b2d5f4567d3602b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
