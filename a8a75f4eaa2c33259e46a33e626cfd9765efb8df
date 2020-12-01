@@ -16,6 +16,46 @@
       "message": "Jakob for simulator\nBill for everything\nv8-arm-ports for arm assembler, disassembler, simulator, codegen",
       "revId": "a8a75f4eaa2c33259e46a33e626cfd9765efb8df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a267679_dcf07ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-01T13:29:25Z",
+      "side": 1,
+      "message": "Simulator LGTM with a nit.",
+      "revId": "a8a75f4eaa2c33259e46a33e626cfd9765efb8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c815ca4_55c83366",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-01T13:29:25Z",
+      "side": 1,
+      "message": "nit: {} please",
+      "range": {
+        "startLine": 4471,
+        "startChar": 8,
+        "endLine": 4471,
+        "endChar": 59
+      },
+      "revId": "a8a75f4eaa2c33259e46a33e626cfd9765efb8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
