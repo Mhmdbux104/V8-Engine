@@ -42,7 +42,7 @@ class CompilerDispatcher::JobTask : public v8::JobTask {
 };
 
 CompilerDispatcher::Job::Job(BackgroundCompileTask* task_arg)
-    : task(task_arg), has_run(false), aborted(false) {}
+    : task(task_arg), state(Job::State::kPending) {}
 
 CompilerDispatcher::Job::~Job() = default;
 
@@ -76,7 +76,8 @@ CompilerDispatcher::~CompilerDispatcher() {
 }
 
 base::Optional<CompilerDispatcher::JobId> CompilerDispatcher::Enqueue(
-    const ParseInfo* outer_parse_info, const AstRawString* function_name,
+    LocalIsolate* local_isolate, const ParseInfo* outer_parse_info,
+    Handle<SharedFunctionInfo> shared_info,
     const FunctionLiteral* function_literal) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherEnqueue");
@@ -84,21 +85,28 @@ base::Optional<CompilerDispatcher::JobId> CompilerDispatcher::Enqueue(
       isolate_, RuntimeCallCounterId::kCompileEnqueueOnDispatcher);
 
   std::unique_ptr<Job> job = std::make_unique<Job>(new BackgroundCompileTask(
-      outer_parse_info, function_name, function_literal,
+      local_isolate, outer_parse_info, shared_info, function_literal,
       worker_thread_runtime_call_stats_, background_compile_timer_,
       static_cast<int>(max_stack_size_)));
-  JobMap::const_iterator it = InsertJob(std::move(job));
-  JobId id = it->first;
-  if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: enqueued job %zu for function literal id %d\n",
-           id, function_literal->function_literal_id());
-  }
 
   // Post a a background worker task to perform the compilation on the worker
   // thread.
+  JobId id;
   {
     base::MutexGuard lock(&mutex_);
+    JobMap::const_iterator it = InsertJob(std::move(job));
+    id = it->first;
+    if (trace_compiler_dispatcher_) {
+      PrintF(
+          "CompilerDispatcher: enqueued job %zu for function literal id %d "
+          "and ",
+          id, function_literal->function_literal_id());
+      shared_info->ShortPrint();
+      PrintF("\n");
+    }
     pending_background_jobs_.insert(it->second.get());
+    shared_to_unoptimized_job_id_.Insert(shared_info, id);
+
     num_jobs_for_background_ += 1;
     VerifyBackgroundTaskCount(lock);
   }
@@ -113,36 +121,6 @@ bool CompilerDispatcher::IsEnqueued(Handle<SharedFunctionInfo> function) const {
 
 bool CompilerDispatcher::IsEnqueued(JobId job_id) const {
   return jobs_.find(job_id) != jobs_.end();
-}
-
-void CompilerDispatcher::RegisterSharedFunctionInfo(
-    JobId job_id, SharedFunctionInfo function) {
-  DCHECK_NE(jobs_.find(job_id), jobs_.end());
-
-  if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: registering ");
-    function.ShortPrint();
-    PrintF(" with job id %zu\n", job_id);
-  }
-
-  // Make a global handle to the function.
-  Handle<SharedFunctionInfo> function_handle = Handle<SharedFunctionInfo>::cast(
-      isolate_->global_handles()->Create(function));
-
-  // Register mapping.
-  auto job_it = jobs_.find(job_id);
-  DCHECK_NE(job_it, jobs_.end());
-  Job* job = job_it->second.get();
-  shared_to_unoptimized_job_id_.Insert(function_handle, job_id);
-
-  {
-    base::MutexGuard lock(&mutex_);
-    job->function = function_handle;
-    if (job->IsReadyToFinalize(lock)) {
-      // Schedule an idle task to finalize job if it is ready.
-      ScheduleIdleTaskFromAnyThread(lock);
-    }
-  }
 }
 
 void CompilerDispatcher::WaitForJobIfRunningOnBackground(Job* job) {
@@ -182,15 +160,14 @@ bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
   Job* job = it->second.get();
   WaitForJobIfRunningOnBackground(job);
 
-  if (!job->has_run) {
+  if (job->state == Job::State::kPending) {
     job->task->Run();
-    job->has_run = true;
+    job->state = Job::State::kReadyToFinalize;
   }
 
-  DCHECK(job->IsReadyToFinalize(&mutex_));
-  DCHECK(!job->aborted);
+  DCHECK_EQ(job->state, Job::State::kReadyToFinalize);
   bool success = Compiler::FinalizeBackgroundCompileTask(
-      job->task.get(), function, isolate_, Compiler::KEEP_EXCEPTION);
+      job->task.get(), isolate_, Compiler::KEEP_EXCEPTION);
 
   DCHECK_NE(success, isolate_->has_pending_exception());
   RemoveJob(it);
@@ -212,13 +189,13 @@ void CompilerDispatcher::AbortJob(JobId job_id) {
   } else {
     // Job is currently running on the background thread, wait until it's done
     // and remove job then.
-    job->aborted = true;
+    job->state = Job::State::kAbortRequested;
   }
 }
 
 void CompilerDispatcher::AbortAll() {
   idle_task_manager_->TryAbortAll();
-  job_handle_->Cancel();
+  if (job_handle_->IsValid()) job_handle_->Cancel();
 
   {
     base::MutexGuard lock(&mutex_);
@@ -286,12 +263,14 @@ void CompilerDispatcher::DoBackgroundWork(JobDelegate* delegate) {
       base::MutexGuard lock(&mutex_);
       num_jobs_for_background_ -= running_background_jobs_.erase(job);
       VerifyBackgroundTaskCount(lock);
-
-      job->has_run = true;
-      if (job->IsReadyToFinalize(lock)) {
+      if (job->state == Job::State::kRunning) {
+        job->state = Job::State::kReadyToFinalize;
         // Schedule an idle task to finalize the compilation on the main thread
         // if the job has a shared function info registered.
         ScheduleIdleTaskFromAnyThread(lock);
+      } else {
+        DCHECK_EQ(job->state, Job::State::kAbortRequested);
+        job->state = Job::State::kAborted;
       }
 
       if (main_thread_blocking_on_job_ == job) {
@@ -324,13 +303,13 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
     {
       base::MutexGuard lock(&mutex_);
       for (it = jobs_.cbegin(); it != jobs_.cend(); ++it) {
-        if (it->second->IsReadyToFinalize(lock)) break;
+        if (it->second->state == Job::State::kReadyToFinalize) break;
       }
       // Since we hold the lock here, we can be sure no jobs have become ready
       // for finalization while we looped through the list.
       if (it == jobs_.cend()) return;
 
-      DCHECK(it->second->IsReadyToFinalize(lock));
+      DCHECK_EQ(it->second->state, Job::State::kReadyToFinalize);
       DCHECK_EQ(running_background_jobs_.find(it->second.get()),
                 running_background_jobs_.end());
       DCHECK_EQ(pending_background_jobs_.find(it->second.get()),
@@ -338,10 +317,11 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
     }
 
     Job* job = it->second.get();
-    if (!job->aborted) {
-      Compiler::FinalizeBackgroundCompileTask(
-          job->task.get(), job->function.ToHandleChecked(), isolate_,
-          Compiler::CLEAR_EXCEPTION);
+    if (job->state == Job::State::kReadyToFinalize) {
+      Compiler::FinalizeBackgroundCompileTask(job->task.get(), isolate_,
+                                              Compiler::CLEAR_EXCEPTION);
+    } else {
+      DCHECK_EQ(job->state, Job::State::kAborted);
     }
     RemoveJob(it);
   }

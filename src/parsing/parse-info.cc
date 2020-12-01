@@ -4,6 +4,8 @@
 
 #include "src/parsing/parse-info.h"
 
+#include <memory>
+
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/ast.h"
@@ -208,23 +210,10 @@ ParseInfo::ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
                     isolate->counters()->runtime_call_stats());
 }
 
-// static
-std::unique_ptr<ParseInfo> ParseInfo::ForToplevelFunction(
-    const UnoptimizedCompileFlags flags, UnoptimizedCompileState* compile_state,
-    const FunctionLiteral* literal, const AstRawString* function_name) {
-  std::unique_ptr<ParseInfo> result(new ParseInfo(flags, compile_state));
-
-  // Clone the function_name AstRawString into the ParseInfo's own
-  // AstValueFactory.
-  const AstRawString* cloned_function_name =
-      result->GetOrCreateAstValueFactory()->CloneFromOtherFactory(
-          function_name);
-
-  // Setup function specific details.
-  DCHECK(!literal->is_toplevel());
-  result->set_function_name(cloned_function_name);
-
-  return result;
+ParseInfo::ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
+                     UnoptimizedCompileState* state)
+    : ParseInfo(flags, state) {
+  SetPerThreadState(0, nullptr);
 }
 
 ParseInfo::~ParseInfo() = default;
@@ -325,13 +314,20 @@ void ParseInfo::CheckFlagsForFunctionFromScript(Script script) {
 }
 
 void UnoptimizedCompileState::ParallelTasks::Enqueue(
-    ParseInfo* outer_parse_info, const AstRawString* function_name,
+    LocalIsolate* local_isolate, ParseInfo* outer_parse_info,
+    Handle<Script> script, const AstRawString* function_name,
     FunctionLiteral* literal) {
-  base::Optional<CompilerDispatcher::JobId> job_id =
-      dispatcher_->Enqueue(outer_parse_info, function_name, literal);
-  if (job_id) {
-    enqueued_jobs_.emplace_front(std::make_pair(literal, *job_id));
-  }
+  DCHECK(FLAG_finalize_streaming_on_background);
+
+  Handle<SharedFunctionInfo> shared_info =
+      local_isolate->factory()->NewSharedFunctionInfoForLiteral(literal, script,
+                                                                false);
+
+  base::Optional<CompilerDispatcher::JobId> job_id = dispatcher_->Enqueue(
+      local_isolate, outer_parse_info, shared_info, literal);
+  if (!job_id) return;
+
+  enqueued_jobs_.emplace_front(std::make_pair(literal, *job_id));
 }
 
 }  // namespace internal
