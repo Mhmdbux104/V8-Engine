@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a1051e57d0b1110813117b29708b57871eb610f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36b4d1d_b1741dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-01T13:32:54Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nFor the record, an alternative that would allow us to keep the DCHECK might have been to surround it with `#if !THREAD_SANITIZER`.",
+      "revId": "a1051e57d0b1110813117b29708b57871eb610f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
