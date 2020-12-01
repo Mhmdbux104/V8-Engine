@@ -6,6 +6,7 @@
 #define V8_OBJECTS_HEAP_OBJECT_INL_H_
 
 #include "src/objects/heap-object.h"
+#include "src/torque/runtime-macro-shims.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
