@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eaacc6b_26c349a4",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-01T14:43:03Z",
+      "side": 1,
+      "message": "Why not include this in the \u0027if\u0027 condition?\n\nSame for simulator.",
+      "range": {
+        "startLine": 2272,
+        "startChar": 6,
+        "endLine": 2272,
+        "endChar": 15
+      },
+      "revId": "1ccd4f9cfd458c963f47ba9c037de89a47266fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
