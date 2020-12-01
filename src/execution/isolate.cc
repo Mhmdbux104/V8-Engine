@@ -3103,9 +3103,10 @@ void Isolate::Deinit() {
   delete heap_profiler_;
   heap_profiler_ = nullptr;
 
-  compiler_dispatcher_->AbortAll();
-  delete compiler_dispatcher_;
-  compiler_dispatcher_ = nullptr;
+  if (compiler_dispatcher_) {
+    compiler_dispatcher_->AbortAll();
+    compiler_dispatcher_.reset();
+  }
 
   // This stops cancelable tasks (i.e. concurrent marking tasks)
   cancelable_task_manager()->CancelAndWait();
@@ -3524,8 +3525,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   interpreter_ = new interpreter::Interpreter(this);
   string_table_.reset(new StringTable(this));
 
-  compiler_dispatcher_ =
-      new CompilerDispatcher(this, V8::GetCurrentPlatform(), FLAG_stack_size);
+  if (FLAG_compiler_dispatcher) {
+    compiler_dispatcher_ = std::make_unique<CompilerDispatcher>(
+        this, V8::GetCurrentPlatform(), FLAG_stack_size);
+  }
 
   // Enable logging before setting up the heap
   logger_->SetUp(this);
