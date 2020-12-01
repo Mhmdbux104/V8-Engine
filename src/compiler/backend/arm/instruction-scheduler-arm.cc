@@ -327,6 +327,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArmS128Load32x2U:
     case kArmS128Load32Zero:
     case kArmS128Load64Zero:
+    case kArmS128LoadLane:
       return kIsLoadOperation;
 
     case kArmVstrF32:
@@ -348,6 +349,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArmWord32AtomicPairXor:
     case kArmWord32AtomicPairExchange:
     case kArmWord32AtomicPairCompareExchange:
+    case kArmS128StoreLane:
       return kHasSideEffect;
 
 #define CASE(Name) case k##Name:
