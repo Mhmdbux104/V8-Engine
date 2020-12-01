@@ -527,6 +527,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36a5a1e1_5dd36baa",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-01T12:05:28Z",
+      "side": 1,
+      "message": "I still think choosing TaggedPointer is the right thing given the call to I64ToBigInt. What exactly happens?",
+      "parentUuid": "4b2e8cfa_af91cc9f",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
