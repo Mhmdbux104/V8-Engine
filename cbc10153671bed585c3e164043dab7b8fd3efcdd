@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bbabc5_dedeb8aa",
+        "filename": "src/builtins/builtins-ic-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-01T17:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21fb930_9e7baa07",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350d9755_d8536e5d",
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc0c385_e708e009",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-01T17:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350d9755_d8536e5d",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65931b3f_78214879",
@@ -106,6 +148,24 @@
       "writtenOn": "2020-11-30T09:40:32Z",
       "side": 1,
       "message": "Is there any chance these two could be merged?",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380923a0_5fa205dc",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-01T17:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65931b3f_78214879",
       "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4830c462_97955508",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-01T17:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54373db5_202d92d6",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68b0e271_15a5095e",
@@ -176,6 +254,24 @@
       "writtenOn": "2020-11-30T07:07:28Z",
       "side": 1,
       "message": "Would \n\n return FrameState{NodeProperties::GetFrameStateInput(node())};\n\nwork? That\u0027s how it\u0027s implemented here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-operator.h;l\u003d1059;drc\u003dcdcf3c313417ed65871c899f4aa44225e93368c0",
+      "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a73a8b_33e817a8",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-01T17:10:34Z",
+      "side": 1,
+      "message": "Unfortunately not, the node has the frame state as a normal input node, it doesn\u0027t have a GetFrameStateInput input (they are implicit frame state inputs for JS nodes AFAIK). I\u0027d like to keep it this way since it\u0027s the same as DeoptimizeIfNot operator which is the most similar conceptually.",
+      "parentUuid": "68b0e271_15a5095e",
       "revId": "cbc10153671bed585c3e164043dab7b8fd3efcdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
