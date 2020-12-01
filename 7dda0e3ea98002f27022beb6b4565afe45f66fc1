@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744035c9_a0f1890b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-01T16:38:24Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb1e930_851d8833",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-01T16:38:24Z",
+      "side": 1,
+      "message": "Nit: I think it would be good to inline this macro here. Zhi is working at the moment on removing these macros.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbae1ce8_c56adafe",
+        "filename": "test/unittests/codegen/aligned-slot-allocator-unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-01T16:38:24Z",
+      "side": 1,
+      "message": "Nit: you could check the return value of Reserve here.",
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
