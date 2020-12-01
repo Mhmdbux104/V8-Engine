@@ -7,13 +7,16 @@
 function TestBuiltinSubclassing(Builtin) {
   assertTrue(%HasFastProperties(Builtin));
   assertTrue(%HasFastProperties(Builtin.prototype));
-  assertTrue(%HasFastProperties(Builtin.prototype.__proto__));
+  if(!%IsDictPropertyConstTracking())
+    assertTrue(%HasFastProperties(Builtin.prototype.__proto__));
 
   class SubClass extends Builtin {}
 
   assertTrue(%HasFastProperties(Builtin));
-  assertTrue(%HasFastProperties(Builtin.prototype));
-  assertTrue(%HasFastProperties(Builtin.prototype.__proto__));
+  if(!%IsDictPropertyConstTracking()) {
+    assertTrue(%HasFastProperties(Builtin.prototype));
+    assertTrue(%HasFastProperties(Builtin.prototype.__proto__));
+  }
 }
 
 let TypedArray = Uint8Array.__proto__;

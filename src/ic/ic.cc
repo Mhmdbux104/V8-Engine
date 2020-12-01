@@ -422,7 +422,7 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
 
   if (MigrateDeprecated(isolate(), object)) use_ic = false;
 
-  JSObject::MakePrototypesFast(object, kStartAtReceiver, isolate());
+  JSObject::OptimizePrototypeChain(object, kStartAtReceiver, isolate());
   update_lookup_start_object_map(object);
 
   LookupIterator::Key key(isolate(), name);
@@ -993,7 +993,8 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
       }
       if (lookup->constness() == PropertyConstness::kConst &&
           !holder_is_lookup_start_object) {
-        DCHECK(!lookup->is_dictionary_holder());
+        DCHECK_IMPLIES(!V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
+                       !lookup->is_dictionary_holder());
 
         Handle<Object> value = lookup->GetDataValue();
 
@@ -1567,7 +1568,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
     return TypeError(MessageTemplate::kNonObjectPropertyStore, object, name);
   }
 
-  JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
+  JSObject::OptimizePrototypeChain(object, kStartAtPrototype, isolate());
   LookupIterator::Key key(isolate(), name);
   LookupIterator it(isolate(), object, key);
 
@@ -1803,11 +1804,17 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
         }
         TRACE_HANDLER_STATS(isolate(), StoreIC_StoreNormalDH);
         DCHECK(holder.is_identical_to(receiver));
+        PropertyConstness constness = V8_DICT_PROPERTY_CONST_TRACKING_BOOL
+                                          ? constness = lookup->constness()
+                                          : PropertyConstness::kMutable;
+        DCHECK_IMPLIES(!V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
+                       lookup->constness() == PropertyConstness::kMutable);
         // TODO(v8:11167) don't create slow hanlder once OrderedNameDictionary
         // supported.
-        Handle<Smi> handler = V8_DICT_MODE_PROTOTYPES_BOOL
-                                  ? StoreHandler::StoreSlow(isolate())
-                                  : StoreHandler::StoreNormal(isolate());
+        Handle<Smi> handler =
+            V8_DICT_MODE_PROTOTYPES_BOOL
+                ? StoreHandler::StoreSlow(isolate())
+                : StoreHandler::StoreNormal(isolate(), constness);
         return MaybeObjectHandle(handler);
       }
 
@@ -2179,7 +2186,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
     return store_handle;
   }
 
-  JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
+  JSObject::OptimizePrototypeChain(object, kStartAtPrototype, isolate());
 
   // TODO(jkummerow): Refactor the condition logic here and below.
   bool use_ic = (state() != NO_FEEDBACK) && FLAG_use_ic &&

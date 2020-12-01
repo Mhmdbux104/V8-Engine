@@ -941,6 +941,8 @@ void AccessorAssembler::HandleLoadICProtoHandler(
 
   BIND(&is_smi);
   {
+    // If the "holder" in the handler is a smi, then it is not actually
+    // a holder object, but a constant value.
     CSA_ASSERT(
         this,
         WordEqual(
@@ -1037,10 +1039,11 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     TNode<Int32T> handler_word = SmiToInt32(CAST(handler));
 
     Label if_fast_smi(this), if_proxy(this), if_interceptor(this),
-        if_slow(this);
+        if_slow(this), if_constant(this);
 
     STATIC_ASSERT(StoreHandler::kGlobalProxy + 1 == StoreHandler::kNormal);
-    STATIC_ASSERT(StoreHandler::kNormal + 1 == StoreHandler::kInterceptor);
+    STATIC_ASSERT(StoreHandler::kNormal + 1 == StoreHandler::kConstNormal);
+    STATIC_ASSERT(StoreHandler::kConstNormal + 1 == StoreHandler::kInterceptor);
     STATIC_ASSERT(StoreHandler::kInterceptor + 1 == StoreHandler::kSlow);
     STATIC_ASSERT(StoreHandler::kSlow + 1 == StoreHandler::kProxy);
     STATIC_ASSERT(StoreHandler::kProxy + 1 == StoreHandler::kKindsNumber);
@@ -1057,7 +1060,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     GotoIf(Word32Equal(handler_kind, Int32Constant(StoreHandler::kSlow)),
            &if_slow);
     CSA_ASSERT(this,
-               Word32Equal(handler_kind, Int32Constant(StoreHandler::kNormal)));
+               Word32Or(Word32Equal(handler_kind,
+                                    Int32Constant(StoreHandler::kConstNormal)),
+                        Word32Equal(handler_kind,
+                                    Int32Constant(StoreHandler::kNormal))));
     TNode<NameDictionary> properties = CAST(LoadSlowProperties(CAST(holder)));
 
     TVARIABLE(IntPtrT, var_name_index);
@@ -1074,9 +1080,25 @@ void AccessorAssembler::HandleStoreICHandlerCase(
       STATIC_ASSERT(kData == 0);
       GotoIf(IsSetWord32(details, kTypeAndReadOnlyMask), miss);
 
+      if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
+        GotoIf(Word32Equal(handler_kind,
+                           Int32Constant(StoreHandler::kConstNormal)),
+               &if_constant);
+      }
+
       StoreValueByKeyIndex<NameDictionary>(properties, var_name_index.value(),
                                            p->value());
       Return(p->value());
+    }
+
+    if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
+      BIND(&if_constant);
+      {
+        TNode<Object> prev_value =
+            LoadValueByKeyIndex(properties, var_name_index.value());
+        GotoIfNot(TaggedEqual(prev_value, p->value()), miss);
+        Return(p->value());
+      }
     }
 
     BIND(&if_fast_smi);
@@ -1297,8 +1319,9 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
 }
 
 TNode<BoolT> AccessorAssembler::IsPropertyDetailsConst(TNode<Uint32T> details) {
-  return Word32Equal(DecodeWord32<PropertyDetails::ConstnessField>(details),
-                     Int32Constant(static_cast<int32_t>(VariableMode::kConst)));
+  return Word32Equal(
+      DecodeWord32<PropertyDetails::ConstnessField>(details),
+      Int32Constant(static_cast<int32_t>(PropertyConstness::kConst)));
 }
 
 void AccessorAssembler::OverwriteExistingFastDataProperty(

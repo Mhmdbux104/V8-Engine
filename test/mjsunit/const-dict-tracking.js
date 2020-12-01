@@ -1,0 +1,253 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// Flags: --allow-natives-syntax
+//
+// Tests tracking of const-ness of properties stored in dictionary
+// mode prototypes.
+
+
+var unique_id = 0;
+// Creates a function with unique SharedFunctionInfo to ensure the feedback
+// vector is unique for each test case.
+function MakeFunctionWithUniqueSFI(...args) {
+  assertTrue(args.length > 0);
+  var body = `/* Unique comment: ${unique_id++} */ ` + args.pop();
+  return new Function(...args, body);
+}
+
+
+// Invalidation by store handler.
+(function() {
+  var proto = Object.create(null);
+  proto.z = 1;
+  if (%IsDictPropertyConstTracking())
+    assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proto);
+
+  function read_z(expected) {
+    assertEquals(expected, o.z);
+  }
+  function update_z(new_value) {
+    proto.z = new_value;
+  }
+
+  %PrepareFunctionForOptimization(read_z);
+  for (var i = 0; i < 4; i++) {
+    read_z(1);
+  }
+
+  %PrepareFunctionForOptimization(update_z);
+  for (var i = 0; i < 4; i++) {
+    // Overwriting with same value maintains const-ness.
+    update_z(1);
+  }
+
+
+  assertTrue(%HasOwnConstDataProperty(proto, "z"));
+
+  update_z(2);
+
+  assertFalse(%HasOwnConstDataProperty(proto, "z"));
+  read_z(2);
+})();
+
+
+// Invalidation by store handler created before becoming a prototype.
+(function() {
+  var proto = Object.create(null);
+  proto.z = 1;
+  assertFalse(%HasFastProperties(proto));
+
+  function read_z(o, expected) {
+    assertEquals(expected, o.z);
+  }
+  function update_z(new_value) {
+    proto.z = new_value;
+  }
+
+  %PrepareFunctionForOptimization(update_z);
+  for (var i = 0; i < 4; i++) {
+    // Overwriting with same value maintains const-ness.
+    update_z(1);
+  }
+
+  if (%IsDictPropertyConstTracking())
+    assertTrue(%HasOwnConstDataProperty(proto, "z"));
+
+  var o = Object.create(proto);
+  %PrepareFunctionForOptimization(read_z);
+  for (var i = 0; i < 4; i++) {
+    read_z(o, 1);
+  }
+
+  update_z(2);
+
+  assertFalse(%HasOwnConstDataProperty(proto, "z"));
+  read_z(2);
+})();
+
+
+function testbench(o, proto, update_proto, check_constness) {
+  var check_z = MakeFunctionWithUniqueSFI("p", "expected",
+                                          "assertEquals(expected, p.z);");
+
+  if (check_constness && %IsDictPropertyConstTracking())
+    assertTrue(%HasOwnConstDataProperty(proto, "z"));
+  %PrepareFunctionForOptimization(check_z);
+  for (var i = 0; i < 4; i++) {
+    check_z(o, "1");
+  }
+
+  update_proto();
+
+  if (%IsDictPropertyConstTracking()) {
+    if (check_constness)
+      assertFalse(%HasOwnConstDataProperty(proto, "z"));
+    assertFalse(%HasFastProperties(proto));
+  }
+
+  check_z(o, "2");
+}
+
+
+// Simple update.
+(function() {
+  var proto = Object.create(null);
+  proto.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proto);
+
+  function update_z() {
+    proto.z = "2";
+  }
+
+  testbench(o, proto, update_z, true);
+})();
+
+// Update using Object.assign.
+(function() {
+  var proto = Object.create(null);
+  proto.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proto);
+
+  function update_z() {
+    Object.assign(proto, {z: "2"});
+  }
+
+  testbench(o, proto, update_z, true);
+})();
+
+// Update using Object.defineProperty
+(function() {
+  var proto = Object.create(null);
+  proto.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proto);
+
+  function update_z() {
+    Object.defineProperty(proto, 'z', {
+      value: "2",
+      configurable: true,
+      enumerable: true,
+      writable: true
+    });
+  }
+
+  testbench(o, proto, update_z, true);
+})();
+
+
+// Update using setter on
+(function() {
+  var proto = Object.create(null);
+  Object.defineProperty(proto, "z", {
+    get : function () {return this.z_val;},
+    set : function (new_z) {this.z_val = new_z;}
+  });
+
+  proto.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proto);
+
+  function update_z() {
+    proto.z = "2";
+  }
+
+  testbench(o, proto, update_z, false);
+})();
+
+
+// Proxy test 1: Update via proxy
+(function() {
+  var proto = Object.create(null);
+
+  var proxy = new Proxy(proto, {});
+
+  proxy.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proxy);
+
+  function update_z() {
+    proxy.z = "2";
+  }
+
+  testbench(o, proto, update_z, false);
+})();
+
+
+// Proxy test 2: Update on proto
+(function() {
+  var proto = Object.create(null);
+
+  var proxy = new Proxy(proto, {});
+
+  proto.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proxy);
+
+  function update_z() {
+    proto.z = "2";
+  }
+
+  testbench(o, proto, update_z, false);
+  //%DebugPrint(proxy);
+})();
+
+
+// Proxy test 3: Update intercepted
+(function() {
+  var proto = Object.create(null);
+
+  var handler = {
+    get: function(target, prop) {
+      return target.the_value;
+    },
+    set: function(target, prop, value) {
+     return target.the_value = value;
+    }
+  };
+
+  var proxy = new Proxy(proto, handler);
+
+  proxy.z = "1";
+  assertFalse(%HasFastProperties(proto));
+
+  var o = Object.create(proxy);
+
+  function update_z() {
+    proxy.z = "2";
+  }
+
+  testbench(o, proto, update_z, false);
+
+})();
