@@ -16,6 +16,46 @@
       "message": "lgtm",
       "revId": "1be750945c09ec0960c114f4ca8593db3064641d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466244b5_14e3afcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-12-01T08:57:16Z",
+      "side": 1,
+      "message": "sorry, gerrit dropped the comment on the initial reply",
+      "revId": "1be750945c09ec0960c114f4ca8593db3064641d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aba0263_a7e5e764",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-12-01T08:57:16Z",
+      "side": 1,
+      "message": "super-nit (sorry!): I think it\u0027s slightly more readable (maybe I am just used to it?) to have the deleted block separated by newlines before and after (like you did in default-platform.h).",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "1be750945c09ec0960c114f4ca8593db3064641d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
