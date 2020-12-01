@@ -281,14 +281,7 @@ Expression* Parser::NewThrowError(Runtime::FunctionId id,
 }
 
 Expression* Parser::NewSuperPropertyReference(int pos) {
-  // this_function[home_object_symbol]
-  VariableProxy* this_function_proxy =
-      NewUnresolved(ast_value_factory()->this_function_string(), pos);
-  Expression* home_object_symbol_literal = factory()->NewSymbolLiteral(
-      AstSymbol::kHomeObjectSymbol, kNoSourcePosition);
-  Expression* home_object = factory()->NewProperty(
-      this_function_proxy, home_object_symbol_literal, pos);
-  return factory()->NewSuperPropertyReference(home_object, pos);
+  return factory()->NewSuperPropertyReference(pos);
 }
 
 Expression* Parser::NewSuperCallReference(int pos) {
@@ -807,7 +800,7 @@ Expression* Parser::WrapREPLResult(Expression* value) {
 
   ScopedPtrList<ObjectLiteralProperty> properties(pointer_buffer());
   properties.Add(property);
-  return factory()->NewObjectLiteral(properties, false, kNoSourcePosition,
+  return factory()->NewObjectLiteral(properties, false, nullptr, kNoSourcePosition,
                                      false);
 }
 
@@ -2713,13 +2706,12 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     int end_position;
     LanguageMode language_mode;
     int num_inner_functions;
-    bool uses_super_property;
     if (stack_overflow()) return true;
     *produced_preparse_data =
         consumed_preparse_data_->GetDataForSkippableFunction(
             main_zone(), function_scope->start_position(), &end_position,
             num_parameters, function_length, &num_inner_functions,
-            &uses_super_property, &language_mode);
+            &language_mode);
 
     function_scope->outer_scope()->SetMustUsePreparseData();
     function_scope->set_is_skipped_function(true);
@@ -2727,9 +2719,6 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     scanner()->SeekForward(end_position - 1);
     Expect(Token::RBRACE);
     SetLanguageMode(function_scope, language_mode);
-    if (uses_super_property) {
-      function_scope->RecordSuperPropertyUsage();
-    }
     SkipFunctionLiterals(num_inner_functions);
     function_scope->ResetAfterPreparsing(ast_value_factory_, false);
     return true;
@@ -2990,6 +2979,17 @@ void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
   Declaration* declaration = factory()->NewVariableDeclaration(class_token_pos);
   scope->declarations()->Add(declaration);
   declaration->set_var(class_variable);
+}
+
+void Parser::DeclareHomeObjectVariable(Scope* scope) {
+  // Declare a special class variable for anonymous classes with the dot
+  // if we need to save it for static private method access.
+  Variable* home_object_variable =
+      scope->DeclareHomeObjectVariable(ast_value_factory());
+  // FIXME: is it important that we add it to the declarations()?
+  Declaration* declaration = factory()->NewVariableDeclaration(kNoSourcePosition);
+  scope->declarations()->Add(declaration);
+  declaration->set_var(home_object_variable);
 }
 
 // TODO(gsathya): Ideally, this should just bypass scope analysis and

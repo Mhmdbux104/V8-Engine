@@ -566,7 +566,7 @@ class PreParserFactory {
     return PreParserExpression::Default();
   }
   PreParserExpression NewObjectLiteral(
-      const PreParserExpressionList& properties, int boilerplate_properties,
+      const PreParserExpressionList& properties, int boilerplate_properties, Scope* scope,
       int pos, bool has_rest_property) {
     return PreParserExpression::ObjectLiteral();
   }
@@ -1199,6 +1199,9 @@ class PreParser : public ParserBase<PreParser> {
     // if we need to save it for static private method access.
     scope->DeclareClassVariable(ast_value_factory(), name.string_,
                                 class_token_pos);
+  }
+  V8_INLINE void DeclareHomeObjectVariable(Scope* scope) {
+    scope->DeclareHomeObjectVariable(ast_value_factory());
   }
   V8_INLINE void DeclarePublicClassMethod(const PreParserIdentifier& class_name,
                                           const PreParserExpression& property,
