@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d01eb9a_4a94bd32",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-01T02:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf59018_62398eee",
+      "revId": "23c71c1358737a538b27fd2c03587f341bb43008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f059fbd_efa480d3",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-30T12:02:02Z",
       "side": 1,
       "message": "Would it be simpler to write this as follows?\n\n```\nEmit(kArm64Add, g.TempRegister(), g.UseRegister(node-\u003eInputAt(0)), g.UseRegister(node-\u003eInputAt(1)));\n```",
+      "revId": "23c71c1358737a538b27fd2c03587f341bb43008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaeb6f0_9792afd3",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-01T02:57:41Z",
+      "side": 1,
+      "message": "Good suggestion, fixed.",
+      "parentUuid": "2f059fbd_efa480d3",
       "revId": "23c71c1358737a538b27fd2c03587f341bb43008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
