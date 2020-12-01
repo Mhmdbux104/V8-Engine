@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2959d89_f7589ba5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3464,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-01T12:50:05Z",
+      "side": 1,
+      "message": "This should be V8_TARGET_ARCH_32_BIT",
+      "range": {
+        "startLine": 3464,
+        "startChar": 12,
+        "endLine": 3464,
+        "endChar": 31
+      },
+      "revId": "c19154444ed9477631bc5b009901f60c676faa81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
