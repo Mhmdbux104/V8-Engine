@@ -1506,7 +1506,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   AccountingAllocator* allocator() { return allocator_; }
 
   CompilerDispatcher* compiler_dispatcher() const {
-    return compiler_dispatcher_;
+    return compiler_dispatcher_.get();
   }
 
   bool IsInAnyContext(Object object, uint32_t index);
@@ -1878,7 +1878,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // through all compilations (and thus all JSHeapBroker instances).
   Zone* compiler_zone_ = nullptr;
 
-  CompilerDispatcher* compiler_dispatcher_ = nullptr;
+  std::unique_ptr<CompilerDispatcher> compiler_dispatcher_;
 
   using InterruptEntry = std::pair<InterruptCallback, void*>;
   std::queue<InterruptEntry> api_interrupts_queue_;
