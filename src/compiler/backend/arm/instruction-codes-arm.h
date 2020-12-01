@@ -334,6 +334,8 @@ namespace compiler {
   V(ArmS128Load32x2U)              \
   V(ArmS128Load32Zero)             \
   V(ArmS128Load64Zero)             \
+  V(ArmS128LoadLane)               \
+  V(ArmS128StoreLane)              \
   V(ArmWord32AtomicPairLoad)       \
   V(ArmWord32AtomicPairStore)      \
   V(ArmWord32AtomicPairAdd)        \
