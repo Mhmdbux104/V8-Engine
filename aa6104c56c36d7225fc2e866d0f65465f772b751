@@ -419,6 +419,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4250ff9f_ef552552",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-01T08:26:19Z",
+      "side": 1,
+      "message": "If ChangeUint64ToBigInt gets inserted then the result will be wrong for negative values because the word will be interpreted as unsigned.\n\nNico, can you please help sort this out.",
+      "parentUuid": "861cd5bb_d55d6c72",
+      "revId": "aa6104c56c36d7225fc2e866d0f65465f772b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e8122f_83db92fa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
