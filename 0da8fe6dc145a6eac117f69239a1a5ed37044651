@@ -16,6 +16,29 @@
       "message": "LGTM on the test and wasm parts. I did not take a close look on the inlining itself.",
       "revId": "0da8fe6dc145a6eac117f69239a1a5ed37044651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6326ba2a_84441998",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-12-01T09:45:21Z",
+      "side": 1,
+      "message": "These functions may be called from the background thread, while JS is still executing. Are those functions safe in such a situation?",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 1
+      },
+      "revId": "0da8fe6dc145a6eac117f69239a1a5ed37044651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
