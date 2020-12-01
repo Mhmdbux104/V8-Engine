@@ -444,13 +444,19 @@ class DynamicCheckMapsParameters final {
  public:
   enum ICState { kMonomorphic, kPolymorphic };
 
-  DynamicCheckMapsParameters(CheckMapsFlags flags, Handle<Object> handler,
+  DynamicCheckMapsParameters(CheckMapsFlags flags, MaybeHandle<Smi> smi_handler,
+                             MaybeHandle<HeapObject> data_handler,
                              ZoneHandleSet<Map> const& maps,
                              const FeedbackSource& feedback)
-      : flags_(flags), handler_(handler), maps_(maps), feedback_(feedback) {}
+      : flags_(flags),
+        smi_handler_(smi_handler),
+        data_handler_(data_handler),
+        maps_(maps),
+        feedback_(feedback) {}
 
   CheckMapsFlags flags() const { return flags_; }
-  Handle<Object> handler() const { return handler_; }
+  MaybeHandle<Smi> smi_handler() const { return smi_handler_; }
+  MaybeHandle<HeapObject> data_handler() const { return data_handler_; }
   ZoneHandleSet<Map> const& maps() const { return maps_; }
   FeedbackSource const& feedback() const { return feedback_; }
   ICState state() const {
@@ -459,7 +465,8 @@ class DynamicCheckMapsParameters final {
 
  private:
   CheckMapsFlags const flags_;
-  Handle<Object> const handler_;
+  MaybeHandle<Smi> const smi_handler_;
+  MaybeHandle<HeapObject> const data_handler_;
   ZoneHandleSet<Map> const maps_;
   FeedbackSource const feedback_;
 };
@@ -900,7 +907,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckInternalizedString();
   const Operator* CheckMaps(CheckMapsFlags, ZoneHandleSet<Map>,
                             const FeedbackSource& = FeedbackSource());
-  const Operator* DynamicCheckMaps(CheckMapsFlags flags, Handle<Object> handler,
+  const Operator* DynamicCheckMaps(CheckMapsFlags flags,
+                                   MaybeHandle<Smi> smi_handler,
+                                   MaybeHandle<HeapObject> data_handler,
                                    ZoneHandleSet<Map> const& maps,
                                    const FeedbackSource& feedback);
   const Operator* CheckNotTaggedHole();

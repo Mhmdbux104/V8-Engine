@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/js-heap-broker.h"
+
 #include "src/common/globals.h"
 #include "src/compiler/heap-refs.h"
 
@@ -720,8 +721,7 @@ class HeapNumberData : public HeapObjectData {
  public:
   HeapNumberData(JSHeapBroker* broker, ObjectData** storage,
                  Handle<HeapNumber> object)
-      : HeapObjectData(broker, storage, object), value_(object->value()) {
-  }
+      : HeapObjectData(broker, storage, object), value_(object->value()) {}
 
   double value() const { return value_; }
 
@@ -1019,8 +1019,7 @@ class BigIntData : public HeapObjectData {
  public:
   BigIntData(JSHeapBroker* broker, ObjectData** storage, Handle<BigInt> object)
       : HeapObjectData(broker, storage, object),
-        as_uint64_(object->AsUint64(nullptr)) {
-  }
+        as_uint64_(object->AsUint64(nullptr)) {}
 
   uint64_t AsUint64() const { return as_uint64_; }
 
@@ -1580,8 +1579,7 @@ class FixedDoubleArrayData : public FixedArrayBaseData {
 FixedDoubleArrayData::FixedDoubleArrayData(JSHeapBroker* broker,
                                            ObjectData** storage,
                                            Handle<FixedDoubleArray> object)
-    : FixedArrayBaseData(broker, storage, object), contents_(broker->zone()) {
-}
+    : FixedArrayBaseData(broker, storage, object), contents_(broker->zone()) {}
 
 void FixedDoubleArrayData::SerializeContents(JSHeapBroker* broker) {
   if (serialized_contents_) return;
@@ -4583,13 +4581,15 @@ bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
 }
 
 MinimorphicLoadPropertyAccessFeedback::MinimorphicLoadPropertyAccessFeedback(
-    NameRef const& name, FeedbackSlotKind slot_kind, Handle<Object> handler,
-    ZoneVector<Handle<Map>> const& maps, bool has_migration_target_maps)
+    NameRef const& name, FeedbackSlotKind slot_kind,
+    MaybeHandle<Smi> smi_handler, MaybeHandle<HeapObject> data_handler,
+    base::Optional<JSObjectRef> holder, ZoneVector<Handle<Map>> const& maps)
     : ProcessedFeedback(kMinimorphicPropertyAccess, slot_kind),
       name_(name),
-      handler_(handler),
-      maps_(maps),
-      has_migration_target_maps_(has_migration_target_maps) {
+      smi_handler_(smi_handler),
+      data_handler_(data_handler),
+      holder_(holder),
+      maps_(maps) {
   DCHECK(IsLoadICKind(slot_kind));
 }
 
@@ -4662,52 +4662,88 @@ void FilterRelevantReceiverMaps(Isolate* isolate, MapHandles* maps) {
   maps->erase(out, end);
 }
 
-MaybeObjectHandle TryGetMinimorphicHandler(
-    std::vector<MapAndHandler> const& maps_and_handlers, FeedbackSlotKind kind,
-    Handle<NativeContext> native_context, bool is_turboprop) {
-  if (!is_turboprop || !FLAG_turbo_dynamic_map_checks || !IsLoadICKind(kind)) {
-    return MaybeObjectHandle();
+bool ExtractSmiHandler(MaybeObjectHandle handler, Smi* smi_handler) {
+  if (handler.is_null()) return false;
+  DCHECK(!handler->IsCleared());
+
+  if (handler.object()->IsSmi()) {
+    *smi_handler = handler.object()->ToSmi();
+    return true;
   }
 
-  // Don't use dynamic map checks when loading properties from Array.prototype.
-  // Using dynamic map checks prevents constant folding and hence does not
-  // inline the array builtins. We only care about monomorphic cases here. For
-  // polymorphic loads currently we don't inline the builtins even without
-  // dynamic map checks.
+  if (handler.object()->IsDataHandler()) {
+    Handle<DataHandler> data_handler =
+        Handle<DataHandler>::cast(handler.object());
+    Object maybe_smi_handler = data_handler->smi_handler();
+    if (!maybe_smi_handler.IsSmi()) return false;
+    *smi_handler = Smi::cast(maybe_smi_handler);
+    return true;
+  }
+
+  return false;
+}
+
+bool TryGetMinimorphicHandler(
+    JSHeapBroker* broker, std::vector<MapAndHandler> const& maps_and_handlers,
+    FeedbackSlotKind kind, Handle<NativeContext> native_context,
+    bool is_turboprop, Handle<Object>* handler,
+    base::Optional<JSObjectRef>* holder) {
+  if (!is_turboprop || !FLAG_turbo_dynamic_map_checks || !IsLoadICKind(kind)) {
+    return false;
+  }
+
+  // Don't use dynamic map checks when loading properties from
+  // Array.prototype. Using dynamic map checks prevents constant folding and
+  // hence does not inline the array builtins. We only care about monomorphic
+  // cases here. For polymorphic loads currently we don't inline the builtins
+  // even without dynamic map checks.
   if (maps_and_handlers.size() == 1 &&
       *maps_and_handlers[0].first ==
           native_context->initial_array_prototype().map()) {
-    return MaybeObjectHandle();
+    return false;
   }
+
+  if (maps_and_handlers.size() == 0) return false;
 
   MaybeObjectHandle initial_handler;
   for (MapAndHandler map_and_handler : maps_and_handlers) {
     auto map = map_and_handler.first;
     MaybeObjectHandle handler = map_and_handler.second;
-    if (handler.is_null()) return MaybeObjectHandle();
+
+    if (handler.is_null()) return false;
     DCHECK(!handler->IsCleared());
-    // TODO(mythria): extend this to DataHandlers too
-    if (!handler.object()->IsSmi()) return MaybeObjectHandle();
-    if (LoadHandler::GetHandlerKind(handler.object()->ToSmi()) !=
-        LoadHandler::Kind::kField) {
-      return MaybeObjectHandle();
+
+    Smi smi_handler;
+    if (!ExtractSmiHandler(handler, &smi_handler)) return false;
+
+    if (LoadHandler::GetHandlerKind(smi_handler) != LoadHandler::Kind::kField) {
+      return false;
     }
+
+    if (handler.object()->IsDataHandler()) {
+      Handle<DataHandler> data_handler =
+          Handle<DataHandler>::cast(handler.object());
+      Object validity_cell = data_handler->validity_cell();
+      if (!Map::IsPrototypeValidityCellValid(validity_cell)) return false;
+
+      *holder = JSObjectRef(
+          broker, handle(JSObject::cast(
+                             data_handler->data1()->GetHeapObjectAssumeWeak()),
+                         broker->isolate()));
+    }
+
     CHECK(!map->IsJSGlobalProxyMap());
     if (initial_handler.is_null()) {
       initial_handler = handler;
     } else if (!handler.is_identical_to(initial_handler)) {
-      return MaybeObjectHandle();
+      return false;
     }
   }
-  return initial_handler;
+
+  *handler = initial_handler.object();
+  return true;
 }
 
-bool HasMigrationTargets(const MapHandles& maps) {
-  for (Handle<Map> map : maps) {
-    if (map->is_migration_target()) return true;
-  }
-  return false;
-}
 }  // namespace
 
 bool JSHeapBroker::CanUseFeedback(const FeedbackNexus& nexus) const {
@@ -4737,14 +4773,21 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
 
   base::Optional<NameRef> name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
-  MaybeObjectHandle handler = TryGetMinimorphicHandler(
-      maps_and_handlers, kind, target_native_context().object(),
-      is_turboprop());
-  if (!handler.is_null()) {
-    return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
-        *name, kind, handler.object(),
-        ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()),
-        HasMigrationTargets(maps));
+
+  Handle<Object> handler;
+  base::Optional<JSObjectRef> holder = base::nullopt;
+  if (TryGetMinimorphicHandler(this, maps_and_handlers, kind,
+                               target_native_context().object(), is_turboprop(),
+                               &handler, &holder)) {
+    if (handler->IsSmi()) {
+      return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
+          *name, kind, Handle<Smi>::cast(handler), MaybeHandle<HeapObject>(),
+          holder, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()));
+    } else {
+      return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
+          *name, kind, MaybeHandle<Smi>(), Handle<HeapObject>::cast(handler),
+          holder, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()));
+    }
   }
 
   FilterRelevantReceiverMaps(isolate(), &maps);

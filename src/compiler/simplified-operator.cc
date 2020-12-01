@@ -291,10 +291,12 @@ bool operator==(DynamicCheckMapsParameters const& lhs,
                 DynamicCheckMapsParameters const& rhs) {
   // FeedbackSource is sufficient as an equality check. FeedbackSource uniquely
   // determines all other properties (handler, flags and the monomorphic map
-  DCHECK_IMPLIES(lhs.feedback() == rhs.feedback(),
-                 lhs.flags() == rhs.flags() && lhs.state() == rhs.state() &&
-                     lhs.handler().address() == rhs.handler().address() &&
-                     lhs.maps() == rhs.maps());
+  DCHECK_IMPLIES(
+      lhs.feedback() == rhs.feedback(),
+      lhs.flags() == rhs.flags() && lhs.state() == rhs.state() &&
+          lhs.smi_handler().address() == rhs.smi_handler().address() &&
+          lhs.data_handler().address() == rhs.data_handler().address() &&
+          lhs.maps() == rhs.maps());
   return lhs.feedback() == rhs.feedback();
 }
 
@@ -307,8 +309,9 @@ size_t hash_value(DynamicCheckMapsParameters const& p) {
 
 std::ostream& operator<<(std::ostream& os,
                          DynamicCheckMapsParameters const& p) {
-  return os << p.handler() << ", " << p.feedback() << "," << p.state() << ","
-            << p.flags() << "," << p.maps();
+  return os << p.smi_handler().address() << ", " << p.data_handler().address()
+            << "," << p.feedback() << "," << p.state() << "," << p.flags()
+            << "," << p.maps();
 }
 
 DynamicCheckMapsParameters const& DynamicCheckMapsParametersOf(
@@ -1487,9 +1490,11 @@ const Operator* SimplifiedOperatorBuilder::CheckMaps(
 }
 
 const Operator* SimplifiedOperatorBuilder::DynamicCheckMaps(
-    CheckMapsFlags flags, Handle<Object> handler,
-    ZoneHandleSet<Map> const& maps, const FeedbackSource& feedback) {
-  DynamicCheckMapsParameters const parameters(flags, handler, maps, feedback);
+    CheckMapsFlags flags, MaybeHandle<Smi> smi_handler,
+    MaybeHandle<HeapObject> data_handler, ZoneHandleSet<Map> const& maps,
+    const FeedbackSource& feedback) {
+  DynamicCheckMapsParameters const parameters(flags, smi_handler, data_handler,
+                                              maps, feedback);
   return zone()->New<Operator1<DynamicCheckMapsParameters>>(  // --
       IrOpcode::kDynamicCheckMaps,                            // opcode
       Operator::kNoThrow | Operator::kNoWrite,                // flags

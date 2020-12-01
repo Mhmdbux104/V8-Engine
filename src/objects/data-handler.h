@@ -32,6 +32,9 @@ class DataHandler : public Struct {
   // Returns number of optional data fields available in the object.
   inline int data_field_count() const;
 
+  // This performs deep equality checks of the fields recursively.
+  bool DeepEquals(DataHandler that) const;
+
   // [data1-3]: These are optional general-purpose fields whose content and
   // presence depends on the handler kind.
   DECL_ACCESSORS(data1, MaybeObject)

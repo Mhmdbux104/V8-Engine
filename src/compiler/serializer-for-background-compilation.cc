@@ -3091,6 +3091,16 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 void SerializerForBackgroundCompilation::ProcessMinimorphicPropertyAccess(
     MinimorphicLoadPropertyAccessFeedback const& feedback,
     FeedbackSource const& source) {
+  if (feedback.holder().has_value()) {
+    for (auto map_handle : feedback.maps()) {
+      MapRef map(broker(), map_handle);
+      // TODO(gsathya): Should we only serialize until we reach the holder?
+      while (map.IsJSObjectMap()) {
+        map.SerializePrototype();
+        map = map.prototype().map();
+      }
+    }
+  }
   broker()->GetPropertyAccessInfo(feedback, source,
                                   SerializationPolicy::kSerializeIfNeeded);
 }

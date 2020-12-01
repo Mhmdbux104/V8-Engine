@@ -374,9 +374,34 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
   ConfigureVectorState(name, maps_and_handlers);
 }
 
+bool IC::IsMinimorphic(MaybeObjectHandle a, MaybeObjectHandle b) {
+  DCHECK(!a.is_null());
+  DCHECK(!a->IsCleared());
+  DCHECK(!b.is_null());
+  DCHECK(!b->IsCleared());
+
+  if (a->IsSmi() && b->IsSmi()) {
+    return a->ToSmi().value() == b->ToSmi().value();
+  } else if (a->IsHeapObject() && b->IsHeapObject()) {
+    HeapObject heap_objA = a->GetHeapObject();
+    HeapObject heap_objB = b->GetHeapObject();
+
+    if (!heap_objA.IsDataHandler() || !heap_objB.IsDataHandler()) {
+      return false;
+    }
+
+    DataHandler handlerA = DataHandler::cast(heap_objA);
+    DataHandler handlerB = DataHandler::cast(heap_objB);
+    return handlerA.DeepEquals(handlerB);
+  }
+
+  return false;
+}
+
 void IC::ConfigureVectorState(
     Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   DCHECK(!IsGlobalIC());
+
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
   nexus()->ConfigurePolymorphic(name, maps_and_handlers);
@@ -576,7 +601,8 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);
   int deprecated_maps = 0;
   int handler_to_overwrite = -1;
-
+  MaybeObjectHandle minimorphic_handler;
+  bool is_minimorphic = true;
   {
     DisallowHeapAllocation no_gc;
     int i = 0;
@@ -584,6 +610,14 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       if (it.handler()->IsCleared()) continue;
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
       Handle<Map> existing_map = handle(it.map(), isolate());
+
+      if (minimorphic_handler.is_null()) {
+        minimorphic_handler = existing_handler;
+      } else if (!minimorphic_handler.is_identical_to(existing_handler)) {
+        // A reference equality is enough here as we perform the deep equality
+        // check before inserting the handler into the feedback vector.
+        is_minimorphic = false;
+      }
 
       maps_and_handlers.push_back(
           MapAndHandler(existing_map, existing_handler));
@@ -631,14 +665,21 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
     ConfigureVectorState(name, lookup_start_object_map(), handler);
   } else {
     if (is_keyed() && nexus()->GetName() != *name) return false;
+
+    MaybeObjectHandle updated_handler = handler;
+    if (IsLoadIC() && is_minimorphic &&
+        IC::IsMinimorphic(handler, minimorphic_handler)) {
+      updated_handler = minimorphic_handler;
+    }
+
     if (handler_to_overwrite >= 0) {
-      maps_and_handlers[handler_to_overwrite].second = handler;
+      maps_and_handlers[handler_to_overwrite].second = updated_handler;
       if (!map.is_identical_to(
               maps_and_handlers.at(handler_to_overwrite).first)) {
         maps_and_handlers[handler_to_overwrite].first = map;
       }
     } else {
-      maps_and_handlers.push_back(MapAndHandler(map, handler));
+      maps_and_handlers.push_back(MapAndHandler(map, updated_handler));
     }
 
     ConfigureVectorState(name, maps_and_handlers);
