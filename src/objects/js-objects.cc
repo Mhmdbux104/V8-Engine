@@ -3012,8 +3012,14 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
       value = handle(descs->GetStrongValue(isolate, i), isolate);
     }
     DCHECK(!value.is_null());
-    PropertyDetails d(details.kind(), details.attributes(),
-                      PropertyCellType::kNoCell);
+    PropertyDetails d = PropertyDetails::Empty();
+    if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
+      d = PropertyDetails(details.kind(), details.attributes(),
+                          details.constness());
+    } else {
+      d = PropertyDetails(details.kind(), details.attributes(),
+                          PropertyCellType::kMutable);
+    }
     if (V8_DICT_MODE_PROTOTYPES_BOOL) {
       ord_dictionary =
           OrderedNameDictionary::Add(isolate, ord_dictionary, key, value, d)
@@ -3575,15 +3581,20 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
     }
 
     DCHECK_EQ(kField, details.location());
-    DCHECK_EQ(PropertyConstness::kMutable, details.constness());
+    DCHECK_IMPLIES(!V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
+                   PropertyConstness::kMutable == details.constness());
 
     Descriptor d;
     if (details.kind() == kData) {
-      // Ensure that we make constant field only when elements kind is not
+      // Ensure that we make constant field when elements kind is not
       // transitionable.
       PropertyConstness constness = is_transitionable_elements_kind
                                         ? PropertyConstness::kMutable
                                         : PropertyConstness::kConst;
+      if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
+        constness = GeneralizeConstness(constness, details.constness());
+      }
+
       d = Descriptor::DataField(
           key, current_offset, details.attributes(), constness,
           // TODO(verwaest): value->OptimalRepresentation();
@@ -4402,9 +4413,9 @@ void JSObject::PrototypeRegistryCompactionCallback(HeapObject value,
 }
 
 // static
-void JSObject::MakePrototypesFast(Handle<Object> receiver,
-                                  WhereToStart where_to_start,
-                                  Isolate* isolate) {
+void JSObject::OptimizePrototypeChain(Handle<Object> receiver,
+                                      WhereToStart where_to_start,
+                                      Isolate* isolate) {
   if (!receiver->IsJSReceiver()) return;
   for (PrototypeIterator iter(isolate, Handle<JSReceiver>::cast(receiver),
                               where_to_start);
@@ -4418,7 +4429,8 @@ void JSObject::MakePrototypesFast(Handle<Object> receiver,
       // prototypes will have been marked already as well.
       if (current_map.should_be_fast_prototype_map()) return;
       Handle<Map> map(current_map, isolate);
-      Map::SetShouldBeFastPrototypeMap(map, true, isolate);
+      Map::SetShouldBeFastPrototypeMap(
+          map, !V8_DICT_PROPERTY_CONST_TRACKING_BOOL, isolate);
       JSObject::OptimizeAsPrototype(current_obj);
     }
   }
@@ -4428,6 +4440,7 @@ static bool PrototypeBenefitsFromNormalization(Handle<JSObject> object) {
   DisallowGarbageCollection no_gc;
   if (!object->HasFastProperties()) return false;
   if (object->IsJSGlobalProxy()) return false;
+  // TODO(emrich) make bootstrapper create dict mode prototypes, too?
   if (object->GetIsolate()->bootstrapper()->IsActive()) return false;
   return !object->map().is_prototype_map() ||
          !object->map().should_be_fast_prototype_map();
@@ -4444,6 +4457,10 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
                                   "NormalizeAsPrototype");
   }
   if (object->map().is_prototype_map()) {
+    // TODO(emrich): Eventually, we want to have:
+    // DCHECK_IMPLIES(V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
+    //               object->map().is_dictionary_map());
+
     if (object->map().should_be_fast_prototype_map() &&
         !object->HasFastProperties()) {
       JSObject::MigrateSlowToFast(object, 0, "OptimizeAsPrototype");
@@ -4451,6 +4468,9 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
   } else {
     Handle<Map> new_map =
         Map::Copy(isolate, handle(object->map(), isolate), "CopyAsPrototype");
+    DCHECK_IMPLIES(object->map().is_dictionary_map(),
+                   new_map->is_dictionary_map());
+
     JSObject::MigrateToMap(isolate, object, new_map);
     object->map().set_is_prototype_map(true);
 

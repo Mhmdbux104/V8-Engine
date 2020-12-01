@@ -25,7 +25,7 @@ namespace {
 // deletions during a for-in.
 MaybeHandle<HeapObject> Enumerate(Isolate* isolate,
                                   Handle<JSReceiver> receiver) {
-  JSObject::MakePrototypesFast(receiver, kStartAtReceiver, isolate);
+  JSObject::OptimizePrototypeChain(receiver, kStartAtReceiver, isolate);
   FastKeyAccumulator accumulator(isolate, receiver,
                                  KeyCollectionMode::kIncludePrototypes,
                                  ENUMERABLE_STRINGS, true);

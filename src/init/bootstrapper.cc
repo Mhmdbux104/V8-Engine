@@ -480,11 +480,11 @@ V8_NOINLINE Handle<JSFunction> CreateFunction(
       inobject_properties, IMMUTABLE);
 
   // Make the JSFunction's prototype object fast.
-  JSObject::MakePrototypesFast(handle(result->prototype(), isolate),
-                               kStartAtReceiver, isolate);
+  JSObject::OptimizePrototypeChain(handle(result->prototype(), isolate),
+                                   kStartAtReceiver, isolate);
 
   // Make the resulting JSFunction object fast.
-  JSObject::MakePrototypesFast(result, kStartAtReceiver, isolate);
+  JSObject::OptimizePrototypeChain(result, kStartAtReceiver, isolate);
   result->shared().set_native(true);
   return result;
 }
@@ -527,7 +527,7 @@ V8_NOINLINE Handle<JSFunction> SimpleCreateFunction(Isolate* isolate,
   Handle<JSFunction> fun =
       CreateFunctionForBuiltinWithoutPrototype(isolate, name, call);
   // Make the resulting JSFunction object fast.
-  JSObject::MakePrototypesFast(fun, kStartAtReceiver, isolate);
+  JSObject::OptimizePrototypeChain(fun, kStartAtReceiver, isolate);
   fun->shared().set_native(true);
 
   if (adapt) {

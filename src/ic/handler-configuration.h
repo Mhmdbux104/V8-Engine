@@ -206,6 +206,7 @@ class StoreHandler final : public DataHandler {
     kApiSetterHolderIsPrototype,
     kGlobalProxy,
     kNormal,
+    kConstNormal,
     kInterceptor,
     kSlow,
     kProxy,
@@ -290,7 +291,8 @@ class StoreHandler final : public DataHandler {
   static inline Handle<Smi> StoreGlobalProxy(Isolate* isolate);
 
   // Creates a Smi-handler for storing a property to a slow object.
-  static inline Handle<Smi> StoreNormal(Isolate* isolate);
+  static inline Handle<Smi> StoreNormal(Isolate* isolate,
+                                        PropertyConstness constness);
 
   // Creates a Smi-handler for storing a property to an interceptor.
   static inline Handle<Smi> StoreInterceptor(Isolate* isolate);
