@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a554403_b7f32e08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-12-01T19:07:52Z",
+      "side": 1,
+      "message": "verwaest@ for code review, hpayer@ for signoff for adding this flag.\n\nWe\u0027re at Phase 3 of the doc [0] for removing builtin subclassing from the language, where we need to actually assess what breaks in the wild. The only way to do that unfortunately is to build in the proposed behavior and see what breaks.\n\nThis CL only adds the flag and support in Array.from. I plan to distribute the effort to implement support for the flag via this spreadsheet [1].\n\nThere is a small risk of performance regression due to the extra branches. WDYT?\n\n[0] https://docs.google.com/document/d/1YDfpZDKEhiPWjcr4RPIpU3ZuHsccDg0k7QpKQBQKsLE/edit#heading\u003dh.3adfmgi1j1c9\n[1] https://docs.google.com/spreadsheets/d/1JMmLHbM-pDPbf-1DBuAVIK5xf2zEb5fAiepRfs0rIO4/edit?usp\u003dsharing",
+      "revId": "bcf996b20bcba4d64f08756568f649d8ea7134c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
