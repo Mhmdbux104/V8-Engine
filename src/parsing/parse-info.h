@@ -159,7 +159,8 @@ class V8_EXPORT_PRIVATE UnoptimizedCompileState {
       DCHECK_NOT_NULL(dispatcher_);
     }
 
-    void Enqueue(ParseInfo* outer_parse_info, const AstRawString* function_name,
+    void Enqueue(LocalIsolate* local_isolate, ParseInfo* outer_parse_info,
+                 Handle<Script> script, const AstRawString* function_name,
                  FunctionLiteral* literal);
 
     using EnqueuedJobsIterator =
@@ -203,13 +204,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
  public:
   ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
             UnoptimizedCompileState* state);
-
-  // Creates a new parse info based on parent top-level |outer_parse_info| for
-  // function |literal|.
-  static std::unique_ptr<ParseInfo> ForToplevelFunction(
-      const UnoptimizedCompileFlags flags,
-      UnoptimizedCompileState* compile_state, const FunctionLiteral* literal,
-      const AstRawString* function_name);
+  ParseInfo(LocalIsolate* isolate, const UnoptimizedCompileFlags flags,
+            UnoptimizedCompileState* state);
 
   ~ParseInfo();
 

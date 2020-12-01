@@ -417,12 +417,15 @@ Expression* Parser::NewV8RuntimeFunctionForFuzzing(
   return factory()->NewCallRuntime(function, permissive_args, pos);
 }
 
-Parser::Parser(ParseInfo* info)
+Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info,
+               Handle<Script> script)
     : ParserBase<Parser>(
           info->zone(), &scanner_, info->stack_limit(), info->extension(),
           info->GetOrCreateAstValueFactory(), info->pending_error_handler(),
           info->runtime_call_stats(), info->logger(), info->flags(), true),
+      local_isolate_(local_isolate),
       info_(info),
+      script_(script),
       scanner_(info->character_stream(), flags()),
       preparser_zone_(info->zone()->allocator(), "pre-parser-zone"),
       reusable_preparser_(nullptr),
@@ -721,8 +724,8 @@ ZonePtrList<const AstRawString>* Parser::PrepareWrappedArguments(
   ZonePtrList<const AstRawString>* arguments_for_wrapped_function =
       zone->New<ZonePtrList<const AstRawString>>(arguments_length, zone);
   for (int i = 0; i < arguments_length; i++) {
-    const AstRawString* argument_string = ast_value_factory()->GetString(
-        Handle<String>(String::cast(arguments->get(i)), isolate));
+    const AstRawString* argument_string =
+        ast_value_factory()->GetString(String::cast(arguments->get(i)));
     arguments_for_wrapped_function->Add(argument_string, zone);
   }
   return arguments_for_wrapped_function;
@@ -840,8 +843,7 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   int function_literal_id = shared_info->function_literal_id();
 
   // Initialize parser state.
-  Handle<String> name(shared_info->Name(), isolate);
-  info->set_function_name(ast_value_factory()->GetString(name));
+  info->set_function_name(ast_value_factory()->GetString(shared_info->Name()));
   scanner_.Initialize();
 
   FunctionLiteral* result;
@@ -2685,7 +2687,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
 
   if (should_post_parallel_task) {
     // Start a parallel parse / compile task on the compiler dispatcher.
-    info()->parallel_tasks()->Enqueue(info(), function_name, function_literal);
+    info()->parallel_tasks()->Enqueue(local_isolate_, info(), script_,
+                                      function_name, function_literal);
   }
 
   if (should_infer_name) {
