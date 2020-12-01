@@ -45,7 +45,7 @@ class V8_EXPORT_PRIVATE NodeProperties final {
 
   static int PastFrameStateIndex(Node* node) {
     return FirstFrameStateIndex(node) +
-           OperatorProperties::GetFrameStateInputCount(node->op());
+           OperatorProperties::GetFrameStatgit eInputCount(node->op());
   }
 
   static int PastEffectIndex(Node* node) {
