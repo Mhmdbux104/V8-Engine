@@ -2486,6 +2486,7 @@ void PipelineImpl::Serialize() {
     Run<HeapBrokerInitializationPhase>();
     Run<SerializationPhase>();
     data->broker()->StopSerializing();
+    isolate()->heap()->PublishPendingAllocations();
   }
   data->EndPhaseKind();
 }
