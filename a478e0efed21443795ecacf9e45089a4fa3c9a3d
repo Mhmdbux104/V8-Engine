@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "a478e0efed21443795ecacf9e45089a4fa3c9a3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f09c73_23a9cfcf",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-02T14:21:34Z",
+      "side": 1,
+      "message": "pls update this to include flag required to log API events",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 25
+      },
+      "revId": "a478e0efed21443795ecacf9e45089a4fa3c9a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e608be4_0fc60d53",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-02T14:21:34Z",
+      "side": 1,
+      "message": "pls no\n\nalso keep this similar in style with handleShowEntries",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 56
+      },
+      "revId": "a478e0efed21443795ecacf9e45089a4fa3c9a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
