@@ -669,8 +669,9 @@ void NewSpace::VerifyTop() {
   DCHECK_LE(allocation_info_.start(), allocation_info_.top());
   DCHECK_LE(allocation_info_.top(), allocation_info_.limit());
 
-  // Ensure that original_top_ always equals LAB start.
-  DCHECK_EQ(original_top_, allocation_info_.start());
+  // // Ensure that original_top_ always equals LAB start.
+  DCHECK_LE(original_top_, allocation_info_.top());
+  DCHECK_LE(allocation_info_.start(), original_top_);
 
   // Ensure that limit() is <= original_limit_, original_limit_ always needs
   // to be end of curent to space page.
