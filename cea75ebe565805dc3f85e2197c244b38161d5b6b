@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "272af39c_dba3094a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T08:39:31Z",
+      "side": 1,
+      "message": "Okay, that perspective makes sense to me too, but then I\u0027m confused why you change it back to TaggedPointer here when map packing is disabled.",
+      "parentUuid": "d88e90a1_bbe0271a",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22

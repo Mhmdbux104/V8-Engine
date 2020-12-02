@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2483f70_74b76707",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T08:39:31Z",
+      "side": 1,
+      "message": "Why did you have to change this?",
+      "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652801a5_ca074f54",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T08:39:31Z",
+      "side": 1,
+      "message": "Please pass in \"Node* replacement\" instead of Reduction.",
+      "range": {
+        "startLine": 255,
+        "startChar": 57,
+        "endLine": 255,
+        "endChar": 76
+      },
+      "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
