@@ -830,13 +830,14 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   CONVERT_SMI_ARG_CHECKED(filter_value, 1);
   PropertyFilter filter = static_cast<PropertyFilter>(filter_value);
 
-  Handle<FixedArray> keys;
+  Handle<JSArray> keys;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, keys,
-      KeyAccumulator::GetKeys(object, KeyCollectionMode::kOwnOnly, filter,
-                              GetKeysConversion::kConvertToString));
+      KeyAccumulator::GetKeysAsJSArray(object, KeyCollectionMode::kOwnOnly,
+                                       filter,
+                                       GetKeysConversion::kConvertToString));
 
-  return *isolate->factory()->NewJSArrayWithElements(keys);
+  return *keys;
 }
 
 RUNTIME_FUNCTION(Runtime_ToFastProperties) {
