@@ -104,11 +104,16 @@ V8_EXPORT MaybeHandle<Object> DebugEvaluate::WebAssembly(
     Handle<String> source, bool throw_on_side_effect) {
   Isolate* isolate = instance->GetIsolate();
 
+  base::ElapsedTimer timer;
+  timer.Start();
+
   StackTraceFrameIterator it(isolate, frame_id);
   if (!it.is_wasm()) return isolate->factory()->undefined_value();
   WasmFrame* frame = WasmFrame::cast(it.frame());
 
   Handle<JSProxy> context_extension = WasmJs::GetJSDebugProxy(frame);
+
+  auto t1 = timer.Restart();
 
   DisableBreak disable_break_scope(isolate->debug(), /*disable=*/true);
 
@@ -116,11 +121,13 @@ V8_EXPORT MaybeHandle<Object> DebugEvaluate::WebAssembly(
   if (!GetFunctionInfo(isolate, source, REPLMode::kNo).ToHandle(&shared_info)) {
     return {};
   }
+  auto t2 = timer.Restart();
 
   Handle<ScopeInfo> scope_info =
       ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
   Handle<Context> context = isolate->factory()->NewWithContext(
       isolate->native_context(), scope_info, context_extension);
+  auto t3 = timer.Restart();
 
   Handle<Object> result;
   if (!DebugEvaluate::Evaluate(isolate, shared_info, context, context_extension,
@@ -128,6 +135,10 @@ V8_EXPORT MaybeHandle<Object> DebugEvaluate::WebAssembly(
            .ToHandle(&result)) {
     return {};
   }
+  auto t4 = timer.Restart();
+
+  fprintf(stderr, "*** DebugEvaluate::WebAssembly: GetJSDebugProxy %lld ms / Compile %lld ms / WithScope %lld ms / Evaluate %lld ms\n",
+  (long long)t1.InMilliseconds(), (long long)t2.InMilliseconds(), (long long)t3.InMilliseconds(), (long long)t4.InMilliseconds());
 
   return result;
 }
