@@ -16,6 +16,97 @@
       "message": "Ross, PTAL. I think this can almost be considered a cleanup!",
       "revId": "bf9cf172b3396918be715c84caade859028ee816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c865cea5_2699f5fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-02T12:00:26Z",
+      "side": 1,
+      "message": "Nice, overall looks good with a couple of comments.",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c15bedc_4d161802",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-02T12:00:26Z",
+      "side": 1,
+      "message": "Is having persistent handles we need to detach and reattach a thing we expect to happen? If so can we have some helper somewhere to make this more obvious, maybe a scoped object that clears and restores the persistent handles to enable us to create a new persistent handles?",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7eb8a6_d491facb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-02T12:00:26Z",
+      "side": 1,
+      "message": "How about:\nif (info_-\u003eflags().is_toplevel()) {\n  shared_info \u003d\n              CreateTopLevelSharedFunctionInfo(info_.get(), script, isolate);\n} else {\n  shared_info \u003d input_shared_info_.ToHandleChecked();\n}\n\n?",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8a9e80_026b297a",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-02T12:00:26Z",
+      "side": 1,
+      "message": "nit - please remove the extra \"a\" while you are here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63aa66e0_776bb854",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-02T12:00:26Z",
+      "side": 1,
+      "message": "Where do we set the job to kRunning? Could we add a job-\u003eRun() function that sets the state to kRunning, runs the task, then sets it to kReadyToFinalize if it succeeded?",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
