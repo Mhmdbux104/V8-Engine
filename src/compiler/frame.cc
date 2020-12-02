@@ -15,6 +15,7 @@ Frame::Frame(int fixed_frame_size_in_slots)
       frame_slot_count_(fixed_frame_size_in_slots),
       spill_slot_count_(0),
       return_slot_count_(0),
+      return_alignment_(0),
       allocated_registers_(nullptr),
       allocated_double_registers_(nullptr) {}
 
@@ -26,6 +27,7 @@ int Frame::AlignFrame(int alignment) {
       alignment_slots - (return_slot_count_ & (alignment_slots - 1));
   if (return_delta != alignment_slots) {
     frame_slot_count_ += return_delta;
+    return_alignment_ += return_delta;
   }
   int delta = alignment_slots - (frame_slot_count_ & (alignment_slots - 1));
   if (delta != alignment_slots) {

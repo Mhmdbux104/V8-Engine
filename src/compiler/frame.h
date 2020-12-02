@@ -96,6 +96,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   inline int GetFixedSlotCount() const { return fixed_slot_count_; }
   inline int GetSpillSlotCount() const { return spill_slot_count_; }
   inline int GetReturnSlotCount() const { return return_slot_count_; }
+  inline int GetReturnAlignment() const { return return_alignment_; }
 
   void SetAllocatedRegisters(BitVector* regs) {
     DCHECK_NULL(allocated_registers_);
@@ -173,6 +174,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   int frame_slot_count_;
   int spill_slot_count_;
   int return_slot_count_;
+  int return_alignment_ = 0;
   BitVector* allocated_registers_;
   BitVector* allocated_double_registers_;
 };
