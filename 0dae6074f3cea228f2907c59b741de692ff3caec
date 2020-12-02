@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee8c343_b80369cb",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T13:17:32Z",
+      "side": 1,
+      "message": "Done. Thanks for the pointer to the style guide!",
+      "parentUuid": "7e578ca8_71fa90d4",
+      "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba75403_1a4a32a9",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-02T09:53:43Z",
       "side": 1,
       "message": "mini-nit: Here I would have expected the copy constructor (even if deleted) right after the default constructor (i.e. before the move constructor). For the assignment operators it\u0027s less clear where they belong, but grouped with the respective constructor seems fine.",
+      "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0da249_bc50cf32",
+        "filename": "src/codegen/label.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T13:17:32Z",
+      "side": 1,
+      "message": "I moved both of these up, right below the default constructor.",
+      "parentUuid": "aba75403_1a4a32a9",
       "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
