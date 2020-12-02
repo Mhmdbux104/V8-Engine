@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e619a605_21a832b8",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-02T06:42:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75d213fe_7e37ea49",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbae1ce8_c56adafe",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Good catch. I have been thinking this test could be improved by adding a method to the Test class \u0027Reserve\u0027 that would be more thorough, so I did that, and it tests the return value. WDYT?",
       "parentUuid": "cbae1ce8_c56adafe",
+      "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf238e86_f27ab171",
+        "filename": "test/unittests/codegen/aligned-slot-allocator-unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-02T06:42:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d7b5b9d_2158bf3a",
       "revId": "7dda0e3ea98002f27022beb6b4565afe45f66fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
