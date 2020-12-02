@@ -16,6 +16,24 @@
       "message": "Can you add a regression test please?",
       "revId": "738071eb65337ded04829b9971fae34994e02610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d477d666_c41f3cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-12-02T12:32:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cbcabc17_8bfd5290",
+      "revId": "738071eb65337ded04829b9971fae34994e02610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
