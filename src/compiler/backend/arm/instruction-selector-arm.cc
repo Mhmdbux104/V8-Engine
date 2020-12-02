@@ -6,6 +6,7 @@
 #include "src/base/enum-set.h"
 #include "src/base/iterator.h"
 #include "src/base/platform/wrappers.h"
+#include "src/codegen/machine-type.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
@@ -498,6 +499,80 @@ void InstructionSelector::VisitStackSlot(Node* node) {
 void InstructionSelector::VisitAbortCSAAssert(Node* node) {
   ArmOperandGenerator g(this);
   Emit(kArchAbortCSAAssert, g.NoOutput(), g.UseFixed(node->InputAt(0), r1));
+}
+
+void InstructionSelector::VisitStoreLane(Node* node) {
+  StoreLaneParameters params = StoreLaneParametersOf(node->op());
+  InstructionCode opcode = kArchNop;
+  uint8_t laneidx = params.laneidx;
+
+  if (params.rep == MachineRepresentation::kWord8) {
+    opcode = laneidx < 8 ? kArmS128StoreLaneLow : kArmS128StoreLaneHigh;
+    opcode |= MiscField::encode(Neon8);
+    laneidx %= 8;
+  } else if (params.rep == MachineRepresentation::kWord16) {
+    opcode = laneidx < 4 ? kArmS128StoreLaneLow : kArmS128StoreLaneHigh;
+    opcode |= MiscField::encode(Neon16);
+    laneidx %= 4;
+  } else if (params.rep == MachineRepresentation::kWord32) {
+    opcode = laneidx < 2 ? kArmS128StoreLaneLow : kArmS128StoreLaneHigh;
+    opcode |= MiscField::encode(Neon32);
+    laneidx %= 2;
+  } else if (params.rep == MachineRepresentation::kWord64) {
+    opcode = laneidx < 1 ? kArmS128StoreLaneLow : kArmS128StoreLaneHigh;
+    opcode |= MiscField::encode(Neon64);
+    laneidx %= 1;
+  } else {
+    UNREACHABLE();
+  }
+
+  ArmOperandGenerator g(this);
+  InstructionOperand inputs[4];
+  size_t input_count = 4;
+  inputs[0] = g.UseRegister(node->InputAt(2));
+  inputs[1] = g.UseImmediate(laneidx);
+  inputs[2] = g.UseRegister(node->InputAt(0));
+  inputs[3] = g.UseRegister(node->InputAt(1));
+  EmitAddBeforeS128LoadStore(this, &opcode, &input_count, &inputs[2]);
+  Emit(opcode, 0, nullptr, input_count, inputs);
+}
+
+void InstructionSelector::VisitLoadLane(Node* node) {
+  LoadLaneParameters params = LoadLaneParametersOf(node->op());
+  InstructionCode opcode = kArchNop;
+  uint8_t laneidx = params.laneidx;
+
+  // Unsigned NEON data type represents that we should load to high D reg.
+  if (params.rep == MachineType::Int8()) {
+    opcode = laneidx < 8 ? kArmS128LoadLaneLow : kArmS128LoadLaneHigh;
+    opcode |= MiscField::encode(Neon8);
+    laneidx %= 8;
+  } else if (params.rep == MachineType::Int16()) {
+    opcode = laneidx < 4 ? kArmS128LoadLaneLow : kArmS128LoadLaneHigh;
+    opcode |= MiscField::encode(Neon16);
+    laneidx %= 4;
+  } else if (params.rep == MachineType::Int32()) {
+    opcode = laneidx < 2 ? kArmS128LoadLaneLow : kArmS128LoadLaneHigh;
+    opcode |= MiscField::encode(Neon32);
+    laneidx %= 2;
+  } else if (params.rep == MachineType::Int64()) {
+    opcode = laneidx < 1 ? kArmS128LoadLaneLow : kArmS128LoadLaneHigh;
+    opcode |= MiscField::encode(Neon64);
+    laneidx %= 1;
+  } else {
+    UNREACHABLE();
+  }
+
+  ArmOperandGenerator g(this);
+  InstructionOperand output = g.DefineSameAsFirst(node);
+  InstructionOperand inputs[4];
+  size_t input_count = 4;
+  inputs[0] = g.UseRegister(node->InputAt(2));
+  inputs[1] = g.UseImmediate(laneidx);
+  inputs[2] = g.UseRegister(node->InputAt(0));
+  inputs[3] = g.UseRegister(node->InputAt(1));
+  EmitAddBeforeS128LoadStore(this, &opcode, &input_count, &inputs[2]);
+  Emit(opcode, 1, &output, input_count, inputs);
 }
 
 void InstructionSelector::VisitLoadTransform(Node* node) {
