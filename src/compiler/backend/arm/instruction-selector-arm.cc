@@ -542,6 +542,7 @@ void InstructionSelector::VisitLoadLane(Node* node) {
   InstructionCode opcode = kArchNop;
   uint8_t laneidx = params.laneidx;
 
+  // Unsigned NEON data type represents that we should load to high D reg.
   if (params.rep == MachineType::Int8()) {
     opcode = laneidx < 8 ? kArmS128LoadLaneLow : kArmS128LoadLaneHigh;
     opcode |= MiscField::encode(Neon8);
