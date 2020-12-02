@@ -16,6 +16,40 @@
       "message": "Jakob for simulator.\nBill for everything.\nv8-arm-ports for codegen, assembler, disassembler, simulator.\nPtal, thanks!",
       "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36d5f59_3f67c280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-02T14:59:40Z",
+      "side": 1,
+      "message": "LGTM with one suggestion.",
+      "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b5dd92_687e741c",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-02T14:59:40Z",
+      "side": 1,
+      "message": "Perhaps you could use a macro for these visitors?",
+      "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
