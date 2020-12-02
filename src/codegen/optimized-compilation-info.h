@@ -260,6 +260,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   // We retain a reference the bytecode array specifically to ensure it doesn't
   // get flushed while we are optimizing the code.
+  // TODO(mvstanton): This means that the feedback cell won't be changed, right?
   Handle<BytecodeArray> bytecode_array_;
   Handle<SharedFunctionInfo> shared_info_;
   Handle<JSFunction> closure_;

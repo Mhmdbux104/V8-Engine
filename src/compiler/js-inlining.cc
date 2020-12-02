@@ -433,15 +433,22 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
                                                        shared_info->object());
   }
 
-  TRACE("Inlining " << *shared_info << " into " << outer_shared_info
-                    << ((exception_target != nullptr) ? " (inside try-block)"
-                                                      : ""));
   // Determine the target's feedback vector and its context.
   Node* context;
   FeedbackCellRef feedback_cell = DetermineCallContext(node, &context);
-  CHECK(broker()->IsSerializedForCompilation(
-      *shared_info, feedback_cell.value().AsFeedbackVector()));
+  base::Optional<FeedbackVectorRef> feedback_vector = feedback_cell.value();
+  if (!feedback_vector.has_value()) {
+    TRACE("Not inlining " << *shared_info << " into " << outer_shared_info
+                          << " because the feedback vector can't be found.");
+    return NoChange();
+  }
 
+  CHECK(broker()->IsSerializedForCompilation(*shared_info,
+                                             feedback_vector.value()));
+
+  TRACE("Inlining " << *shared_info << " into " << outer_shared_info
+                    << ((exception_target != nullptr) ? " (inside try-block)"
+                                                      : ""));
   // ----------------------------------------------------------------
   // After this point, we've made a decision to inline this function.
   // We shall not bailout from inlining if we got here.

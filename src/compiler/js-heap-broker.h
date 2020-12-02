@@ -152,6 +152,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // Like the previous but wraps argument in handle first (for convenience).
   ObjectData* GetOrCreateData(Object);
 
+  // Gets data only if we have it.
+  ObjectData* GetData(Handle<Object>) const;
+
   // Check if {object} is any native context's %ArrayPrototype% or
   // %ObjectPrototype%.
   bool IsArrayOrObjectPrototype(const JSObjectRef& object) const;

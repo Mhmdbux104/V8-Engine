@@ -1413,7 +1413,9 @@ class FeedbackCellData : public HeapObjectData {
 FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<FeedbackCell> object)
     : HeapObjectData(broker, storage, object),
-      value_(broker->GetOrCreateData(object->value())) {}
+      value_(object->value().IsFeedbackVector()
+                 ? broker->GetOrCreateData(object->value())
+                 : nullptr) {}
 
 class FeedbackVectorData : public HeapObjectData {
  public:
@@ -2805,6 +2807,11 @@ ObjectData* JSHeapBroker::GetOrCreateData(Object object) {
   return GetOrCreateData(CanonicalPersistentHandle(object));
 }
 
+ObjectData* JSHeapBroker::GetData(Handle<Object> object) const {
+  RefsMap::Entry* entry = refs_->Lookup(object.address());
+  return (entry != nullptr) ? entry->value : nullptr;
+}
+
 #define DEFINE_IS_AND_AS(Name)                                    \
   bool ObjectRef::Is##Name() const { return data()->Is##Name(); } \
   Name##Ref ObjectRef::As##Name() const {                         \
@@ -3605,7 +3612,34 @@ BIMODAL_ACCESSOR_C(SharedFunctionInfo, SharedFunctionInfo::Inlineability,
 
 BIMODAL_ACCESSOR_C(String, int, length)
 
-BIMODAL_ACCESSOR(FeedbackCell, HeapObject, value)
+base::Optional<FeedbackVectorRef> FeedbackCellRef::value() const {
+  if (data_->should_access_heap()) {
+    AllowHandleAllocationIfNeeded handle_allocation(data_->kind(),
+                                                    broker()->mode());
+    AllowHandleDereferenceIfNeeded handle_dereference(data_->kind(),
+                                                      broker()->mode());
+    // Note that we use the synchronized accessor.
+    Object value = object()->synchronized_value(kAcquireLoad);
+    if (!value.IsFeedbackVector()) return base::nullopt;
+    auto vector_handle = broker()->CanonicalPersistentHandle(value);
+    if (broker()->mode() == JSHeapBroker::kDisabled) {
+      return FeedbackVectorRef(broker(), vector_handle);
+    } else if (broker()->mode() == JSHeapBroker::kSerializing) {
+      ObjectData* data = broker()->GetOrCreateData(vector_handle);
+      return FeedbackVectorRef(broker(), data);
+    } else {
+      ObjectData* data = broker()->GetData(vector_handle);
+      if (data != nullptr) {
+        return FeedbackVectorRef(broker(), data);
+      } else {
+        return base::nullopt;
+      }
+    }
+  }
+  ObjectData* vector =
+      ObjectRef::data()->AsFeedbackCell()->value()->AsFeedbackVector();
+  return FeedbackVectorRef(broker(), vector);
+}
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
     InternalIndex descriptor_index) const {
@@ -4068,10 +4102,10 @@ Float64 FixedDoubleArrayData::Get(int i) const {
 
 base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
     const {
-  if (value().IsFeedbackVector()) {
-    FeedbackVectorRef vector = value().AsFeedbackVector();
+  if (value()->IsFeedbackVector()) {
+    FeedbackVectorRef vector = value()->AsFeedbackVector();
     if (vector.serialized()) {
-      return value().AsFeedbackVector().shared_function_info();
+      return value()->AsFeedbackVector().shared_function_info();
     }
   }
   return base::nullopt;

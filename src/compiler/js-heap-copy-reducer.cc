@@ -29,7 +29,8 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kCheckClosure: {
       FeedbackCellRef cell(broker(), FeedbackCellOf(node->op()));
-      FeedbackVectorRef feedback_vector = cell.value().AsFeedbackVector();
+      // TODO(mvstanton): ensure feedback vector is there.
+      FeedbackVectorRef feedback_vector = cell.value()->AsFeedbackVector();
       feedback_vector.Serialize();
       break;
     }

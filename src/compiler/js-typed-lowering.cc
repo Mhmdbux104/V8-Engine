@@ -1716,7 +1716,8 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
     shared = SharedFunctionInfoRef(broker(), ccp.shared_info());
   } else if (target->opcode() == IrOpcode::kCheckClosure) {
     FeedbackCellRef cell(broker(), FeedbackCellOf(target->op()));
-    shared = cell.value().AsFeedbackVector().shared_function_info();
+    // TODO(mvstanton): prove that value is a feedback vector.
+    shared = cell.value()->AsFeedbackVector().shared_function_info();
   }
 
   if (shared.has_value()) {
