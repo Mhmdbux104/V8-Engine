@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8a0feb2_6e0bdf7c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T12:03:27Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with the memento stuff. I suspect that we don\u0027t actually know that what we read at this address is a map, suggesting that LoadMap is not the appropriate operation.\n\nCan you instead do a normal load and then compare the value against LoadRootMapWord(RootIndex::kAllocationMementoMap)?\n\nAlternatively, define a function like\n    TNode\u003cBoolT\u003e IsMemento(TNode\u003cHeapObject\u003e)\n\nthat does the load using\n    LoadObjectField\u003cObject\u003e(object, HeapObject::kMapOffset)\n\nNote the Object template parameter instead of Map. This brings me to my next comment:\n\nI don\u0027t think the current distinction of LoadObjectField based on the template parameter is a good idea. Doing something like\n    LoadObjectField\u003cObject\u003e(object, HeapObject::kMapOffset)\nwhere T is not Map should be possible and correctly unpack the map.",
+      "parentUuid": "cc03e11a_9e9b87c6",
+      "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "652801a5_ca074f54",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 23

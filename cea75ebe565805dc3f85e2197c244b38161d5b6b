@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d13f1d83_86c4cff1",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T12:03:27Z",
+      "side": 1,
+      "message": "Yes I understand that this is how you implemented it. I\u0027m just wondering if it\u0027s clearer to keep MapWord.\n\nWe can go with what you have now but please add an explanation of kMapWord to machine-type.h. Something like this:\n\nkMapWord is the representation of a map word, i.e. a map in the header of a HeapObject.\n- If V8_PACK_... is disabled, a map word is just the map itself. Hence kMapWord\n  is equivalent to kTaggedPointer -- in fact it will be translated to\n  kTaggedPointer during memory lowering.\n- If V8_PACK_... is enabled, a map word is a Smi-like encoding of a map and\n  some meta data. Memory lowering of kMapWord loads/stores produces low-level\n  kTaggedPointer loads/stores plus the necessary decode/encode operations.\nIn either case, the kMapWord representation is not used after memory lowering.\n\nPlease correct me if I got anything wrong.",
+      "parentUuid": "dbedb264_7bc7943e",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22
