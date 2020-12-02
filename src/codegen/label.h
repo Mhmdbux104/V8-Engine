@@ -46,6 +46,11 @@ class Label {
 #endif
 #endif
 
+  // Disallow copy construction and assignment, but allow move construction and
+  // move assignment on selected platforms (see above).
+  Label(const Label&) = delete;
+  Label& operator=(const Label&) = delete;
+
 #ifdef DEBUG
   V8_INLINE ~Label() {
     DCHECK(!is_linked());
@@ -100,10 +105,6 @@ class Label {
   friend class Assembler;
   friend class Displacement;
   friend class RegExpBytecodeGenerator;
-
-  // Disallow copy construction and assignment, but allow move construction and
-  // move assignment on selected platforms (see above).
-  DISALLOW_COPY_AND_ASSIGN(Label);
 };
 
 }  // namespace internal

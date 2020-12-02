@@ -463,6 +463,9 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
                         v8::ScriptType type);
   ~BackgroundCompileTask();
 
+  BackgroundCompileTask(const BackgroundCompileTask&) = delete;
+  BackgroundCompileTask& operator=(const BackgroundCompileTask&) = delete;
+
   // Creates a new task that when run will parse and compile the
   // |function_literal| and can be finalized with
   // Compiler::FinalizeBackgroundCompileTask.
@@ -534,8 +537,6 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
   TimedHistogram* timer_;
   LanguageMode language_mode_;
-
-  DISALLOW_COPY_AND_ASSIGN(BackgroundCompileTask);
 };
 
 // Contains all data which needs to be transmitted between threads for
@@ -546,6 +547,9 @@ struct ScriptStreamingData {
       ScriptCompiler::StreamedSource::Encoding encoding);
   ~ScriptStreamingData();
 
+  ScriptStreamingData(const ScriptStreamingData&) = delete;
+  ScriptStreamingData& operator=(const ScriptStreamingData&) = delete;
+
   void Release();
 
   // Internal implementation of v8::ScriptCompiler::StreamedSource.
@@ -554,8 +558,6 @@ struct ScriptStreamingData {
 
   // Task that performs background parsing and compilation.
   std::unique_ptr<BackgroundCompileTask> task;
-
-  DISALLOW_COPY_AND_ASSIGN(ScriptStreamingData);
 };
 
 }  // namespace internal
