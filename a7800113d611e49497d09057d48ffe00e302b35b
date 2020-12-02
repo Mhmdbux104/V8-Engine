@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c02a349_cc96aa4b",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T13:32:07Z",
+      "side": 1,
+      "message": "Good suggestion, change the name to be clearer.",
+      "parentUuid": "ee2b639d_d8e0e7df",
+      "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f07d80d_fa42f244",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-02T11:51:44Z",
       "side": 1,
       "message": "nit: This can be moved out of the `if/else`.",
+      "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc4d3f2_faa4f5ed",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5687,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T13:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f07d80d_fa42f244",
       "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
