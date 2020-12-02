@@ -11,6 +11,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/scope-info-inl.h"
 #include "src/objects/string-set-inl.h"
 #include "src/roots/roots.h"
 

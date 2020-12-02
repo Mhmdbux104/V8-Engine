@@ -19,6 +19,8 @@
 namespace v8 {
 namespace internal {
 
+#include "torque-generated/src/objects/scope-info-tq.inc"
+
 template <typename T>
 class Handle;
 class Isolate;
@@ -36,12 +38,25 @@ class Zone;
 
 // This object provides quick access to scope info details for runtime
 // routines.
-class ScopeInfo : public FixedArray {
+class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, FixedArrayBase> {
  public:
   DEFINE_TORQUE_GENERATED_SCOPE_FLAGS()
 
-  DECL_CAST(ScopeInfo)
   DECL_PRINTER(ScopeInfo)
+
+  // For refactoring, clone some FixedArray member functions. Eventually this
+  // class will get fully out of the business of pretending to be a FixedArray.
+  inline Object get(int index) const;
+  inline Object get(IsolateRoot isolate, int index) const;
+  // Setter that uses write barrier.
+  inline void set(int index, Object value);
+  // Setter that doesn't need write barrier.
+  inline void set(int index, Smi value);
+  // Setter with explicit barrier mode.
+  inline void set(int index, Object value, WriteBarrierMode mode);
+  inline void CopyElements(Isolate* isolate, int dst_index, ScopeInfo src,
+                           int src_index, int len, WriteBarrierMode mode);
+  inline ObjectSlot RawFieldOfElementAt(int index);
 
   // Return the type of this scope.
   ScopeType scope_type() const;
@@ -241,76 +256,24 @@ class ScopeInfo : public FixedArray {
   // Serializes empty scope info.
   V8_EXPORT_PRIVATE static ScopeInfo Empty(Isolate* isolate);
 
-// The layout of the static part of a ScopeInfo is as follows. Each entry is
-// numeric and occupies one array slot.
-// 1. A set of properties of the scope.
-// 2. The number of parameters. For non-function scopes this is 0.
-// 3. The number of non-parameter and parameter variables allocated in the
-//    context.
-#define FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(V) \
-  V(Flags)                                   \
-  V(ParameterCount)                          \
-  V(ContextLocalCount)
-
-#define FIELD_ACCESSORS(name)       \
-  inline void Set##name(int value); \
-  inline int name() const;
-  FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
-#undef FIELD_ACCESSORS
-
-  enum Fields {
-#define DECL_INDEX(name) k##name,
-    FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(DECL_INDEX)
-#undef DECL_INDEX
-        kVariablePartIndex
-  };
-
-  static const int kFlagsOffset = OffsetOfElementAt(Fields::kFlags);
+  static constexpr int kVariablePartIndex = 3;
+  STATIC_ASSERT(FixedArray::OffsetOfElementAt(kVariablePartIndex) ==
+                kHeaderSize);
 
   STATIC_ASSERT(LanguageModeSize == 1 << LanguageModeBit::kSize);
   STATIC_ASSERT(kLastFunctionKind <= FunctionKindBits::kMax);
 
   bool IsEmpty() const;
 
+  // Restyling of some Torque-generated accessors:
+  inline int Flags() const;
+  inline void SetFlags(int value);
+  inline int ParameterCount() const;
+  inline void SetParameterCount(int value);
+  inline int ContextLocalCount() const;
+  inline void SetContextLocalCount(int value);
+
  private:
-  // The layout of the variable part of a ScopeInfo is as follows:
-  // 1. ContextLocalNames:
-  //    Contains the names of local variables and parameters that are allocated
-  //    in the context. They are stored in increasing order of the context slot
-  //    index starting with Context::MIN_CONTEXT_SLOTS. One slot is used per
-  //    context local, so in total this part occupies ContextLocalCount() slots
-  //    in the array.
-  // 2. ContextLocalInfos:
-  //    Contains the variable modes and initialization flags corresponding to
-  //    the context locals in ContextLocalNames. One slot is used per
-  //    context local, so in total this part occupies ContextLocalCount()
-  //    slots in the array.
-  // 3. SavedClassVariableInfo:
-  //    If the scope is a class scope and it has static private methods that
-  //    may be accessed directly or through eval, one slot is reserved to hold
-  //    the context slot index for the class variable.
-  // 4. ReceiverInfo:
-  //    If the scope binds a "this" value, one slot is reserved to hold the
-  //    context or stack slot index for the variable.
-  // 5. FunctionNameInfo:
-  //    If the scope belongs to a named function expression this part contains
-  //    information about the function variable. It always occupies two array
-  //    slots:  a. The name of the function variable.
-  //            b. The context or stack slot index for the variable.
-  // 6. InferredFunctionName:
-  //    Contains the function's inferred name.
-  // 7. SourcePosition:
-  //    Contains two slots with a) the startPosition and b) the endPosition if
-  //    the scope belongs to a function or script.
-  // 8. OuterScopeInfoIndex:
-  //    The outer scope's ScopeInfo or the hole if there's none.
-  // 9. LocalsBlockList: List of stack allocated local variables. Used by
-  //    debug evaluate to properly abort variable lookup when a name clashes
-  //    with a stack allocated local that can't be materialized.
-  // 10. SourceTextModuleInfo, ModuleVariableCount, and ModuleVariables:
-  //     For a module scope, this part contains the SourceTextModuleInfo, the
-  //     number of MODULE-allocated variables, and the metadata of those
-  //     variables.  For non-module scopes it is empty.
   int ContextLocalNamesIndex() const;
   int ContextLocalInfosIndex() const;
   int SavedClassVariableInfoIndex() const;
@@ -345,10 +308,6 @@ class ScopeInfo : public FixedArray {
   static const int kFunctionNameEntries = 2;
   static const int kPositionInfoEntries = 2;
 
-  // Hide an inherited member function to ensure that callers have been updated
-  // to use IsEmpty instead.
-  using FixedArray::length;
-
   // Properties of variables.
   using VariableModeField = base::BitField<VariableMode, 0, 4>;
   using InitFlagField = VariableModeField::Next<InitializationFlag, 1>;
@@ -359,7 +318,7 @@ class ScopeInfo : public FixedArray {
   friend class ScopeIterator;
   friend std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var);
 
-  OBJECT_CONSTRUCTORS(ScopeInfo, FixedArray);
+  TQ_OBJECT_CONSTRUCTORS(ScopeInfo)
   FRIEND_TEST(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks);
 };
 
