@@ -57,6 +57,17 @@ int V8_EXPORT_PRIVATE RegisterHandlerData(
 /// kInvalidIndex.
 void V8_EXPORT_PRIVATE ReleaseHandlerData(int index);
 
+/// Adds the backing store to the place where the trap handler will find it.
+///
+/// This returns a number that can be used to identify the backing store to
+/// ReleaseBackingStore, or -1 on failure.
+int V8_EXPORT_PRIVATE RegisterBackingStore(void* base);
+
+/// Removes the data from the master list.
+/// TODO(mtrofin): We can switch to using size_t for index and not need
+/// kInvalidIndex.
+void V8_EXPORT_PRIVATE ReleaseBackingStore(int index);
+
 #if V8_OS_WIN
 #define THREAD_LOCAL __declspec(thread)
 #elif V8_OS_ANDROID

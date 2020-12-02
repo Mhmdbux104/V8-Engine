@@ -86,6 +86,21 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
 
   const EXCEPTION_RECORD* record = exception->ExceptionRecord;
 
+  // For EXCEPTION_ACCESS_VIOLATION, the second entry in ExceptionInformation is
+  // the virtual address of the faulting data.
+
+  if (exception->ExceptionRecord->NumberParameters < 2) {
+    return false;
+  }
+
+  uintptr_t access_addr =
+      reinterpret_cast<uintptr_t>(record->ExceptionInformation[1]);
+
+  // Ensure that the faulting access was to wasm memory backing store.
+  if (!TryFindBackingStore(access_addr)) {
+    return false;
+  }
+
   uintptr_t fault_addr = reinterpret_cast<uintptr_t>(record->ExceptionAddress);
   uintptr_t landing_pad = 0;
 

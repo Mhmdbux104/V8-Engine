@@ -32,6 +32,7 @@
 
 namespace {
 size_t gNextCodeObject = 0;
+size_t gNextBackingStoreObject = 0;
 
 #ifdef ENABLE_SLOW_DCHECKS
 constexpr bool kEnableSlowChecks = true;
@@ -46,6 +47,9 @@ namespace trap_handler {
 
 constexpr size_t kInitialCodeObjectSize = 1024;
 constexpr size_t kCodeObjectGrowthFactor = 2;
+
+constexpr size_t kInitialBackingStoreObjectSize = 1024;
+constexpr size_t kBackingStoreObjectGrowthFactor = 2;
 
 constexpr size_t HandlerDataSize(size_t num_protected_instructions) {
   return offsetof(CodeProtectionInfo, instructions) +
@@ -102,6 +106,50 @@ void ValidateCodeObjects() {
   size_t free_count2 = 0;
   for (size_t i = 0; i < gNumCodeObjects; ++i) {
     if (gCodeObjects[i].code_info == nullptr) {
+      ++free_count2;
+    }
+  }
+  DCHECK_EQ(free_count, free_count2);
+}
+
+#ifdef DEBUG
+bool AreDisjointBackingStores(void* base, void* other_base) {
+  uintptr_t a = reinterpret_cast<uintptr_t>(base);
+  uintptr_t b = reinterpret_cast<uintptr_t>(other_base);
+  if (a == 0 || b == 0) {
+    return true;
+  }
+  return a >= b + kBackingStoreSize || b >= a + kBackingStoreSize;
+}
+#endif
+
+// Verify that the buffer range does not overlap any that have already been
+// registered.
+void VerifyBackingStoreIsDisjoint(void* base) {
+  for (size_t i = 0; i < gNumBackingStoreObjects; ++i) {
+    auto* other_base = gBackingStoreObjects[i].base;
+
+    if (other_base == nullptr) continue;
+
+    DCHECK(AreDisjointBackingStores(base, other_base));
+  }
+}
+
+void ValidateBackingStoreObjects() {
+  // Check the validity of the free list.
+  size_t free_count = 0;
+  for (size_t i = gNextBackingStoreObject; i != gNumBackingStoreObjects;
+       i = gBackingStoreObjects[i].next_free) {
+    DCHECK_LT(i, gNumBackingStoreObjects);
+    ++free_count;
+    // This check will fail if we encounter a cycle.
+    DCHECK_LE(free_count, gNumBackingStoreObjects);
+  }
+
+  // Check that all free entries are reachable via the free list.
+  size_t free_count2 = 0;
+  for (size_t i = 0; i < gNumBackingStoreObjects; ++i) {
+    if (gBackingStoreObjects[i].base == 0) {
       ++free_count2;
     }
   }
@@ -232,6 +280,94 @@ void ReleaseHandlerData(int index) {
   // the list.
   DCHECK_NOT_NULL(data);  // make sure we're releasing legitimate handler data.
   free(data);
+}
+
+int RegisterBackingStore(void* base) {
+  MetadataLock lock;
+
+  if (kEnableSlowChecks) {
+    VerifyBackingStoreIsDisjoint(base);
+  }
+
+  size_t i = gNextBackingStoreObject;
+
+  // Explicitly convert std::numeric_limits<int>::max() to unsigned to avoid
+  // compiler warnings about signed/unsigned comparisons. We aren't worried
+  // about sign extension because we know std::numeric_limits<int>::max() is
+  // positive.
+  const size_t int_max = std::numeric_limits<int>::max();
+
+  // We didn't find an opening in the available space, so grow.
+  if (i == gNumBackingStoreObjects) {
+    size_t new_size =
+        gNumBackingStoreObjects > 0
+            ? gNumBackingStoreObjects * kBackingStoreObjectGrowthFactor
+            : kInitialBackingStoreObjectSize;
+
+    // Because we must return an int, there is no point in allocating space for
+    // more objects than can fit in an int.
+    if (new_size > int_max) {
+      new_size = int_max;
+    }
+    if (new_size == gNumBackingStoreObjects) {
+      return kInvalidIndex;
+    }
+
+    // Now that we know our new size is valid, we can go ahead and realloc the
+    // array.
+    gBackingStoreObjects = static_cast<BackingStoreInfoListEntry*>(realloc(
+        gBackingStoreObjects, sizeof(*gBackingStoreObjects) * new_size));
+
+    if (gBackingStoreObjects == nullptr) {
+      abort();
+    }
+
+    memset(
+        gBackingStoreObjects + gNumBackingStoreObjects, 0,
+        sizeof(*gBackingStoreObjects) * (new_size - gNumBackingStoreObjects));
+    for (size_t j = gNumBackingStoreObjects; j < new_size; ++j) {
+      gBackingStoreObjects[j].next_free = j + 1;
+    }
+    gNumBackingStoreObjects = new_size;
+  }
+
+  DCHECK_EQ(gBackingStoreObjects[i].base, 0);
+
+  // Find out where the next entry should go.
+  gNextBackingStoreObject = gBackingStoreObjects[i].next_free;
+
+  if (i <= int_max) {
+    gBackingStoreObjects[i].base = base;
+
+    if (kEnableSlowChecks) {
+      ValidateBackingStoreObjects();
+    }
+
+    return static_cast<int>(i);
+  } else {
+    return kInvalidIndex;
+  }
+}
+
+void ReleaseBackingStore(int index) {
+  if (index == kInvalidIndex) {
+    return;
+  }
+  DCHECK_GE(index, 0);
+
+  // Remove the data from the global list if it's there.
+  {
+    MetadataLock lock;
+
+    gBackingStoreObjects[index].base = 0;
+
+    gBackingStoreObjects[index].next_free = gNextBackingStoreObject;
+    gNextBackingStoreObject = index;
+
+    if (kEnableSlowChecks) {
+      ValidateBackingStoreObjects();
+    }
+  }
 }
 
 int* GetThreadInWasmThreadLocalAddress() { return &g_thread_in_wasm_code; }

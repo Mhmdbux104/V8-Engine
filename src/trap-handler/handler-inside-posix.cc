@@ -117,6 +117,13 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
 #else
 #error Unsupported platform
 #endif
+
+    uintptr_t access_addr = reinterpret_cast<uintptr_t>(info->si_addr);
+    // Ensure that the faulting access was to wasm memory backing store.
+    if (!TryFindBackingStore(access_addr)) {
+      return false;
+    }
+
     uintptr_t fault_addr = *context_rip;
     uintptr_t landing_pad = 0;
     if (TryFindLandingPad(fault_addr, &landing_pad)) {
