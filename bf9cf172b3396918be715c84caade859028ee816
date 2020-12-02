@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c018c0f_b91c8d84",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-02T12:21:39Z",
+      "side": 1,
+      "message": "I spoke to Dominik about this, and it sounds like this is the expected way to pass individual ownership of handles through to elsewhere. A scope makes sense.",
+      "parentUuid": "6c15bedc_4d161802",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c7eb8a6_d491facb",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -105,6 +123,24 @@
       "writtenOn": "2020-12-02T12:00:26Z",
       "side": 1,
       "message": "Where do we set the job to kRunning? Could we add a job-\u003eRun() function that sets the state to kRunning, runs the task, then sets it to kReadyToFinalize if it succeeded?",
+      "revId": "bf9cf172b3396918be715c84caade859028ee816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b242f8_f751ff77",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-02T12:21:39Z",
+      "side": 1,
+      "message": "Aaaaaaah -- good catch! I\u0027m a bit surprised this wasn\u0027t caught by the DCHECKs, something is going wrong here.",
+      "parentUuid": "63aa66e0_776bb854",
       "revId": "bf9cf172b3396918be715c84caade859028ee816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

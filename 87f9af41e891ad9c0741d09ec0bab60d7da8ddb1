@@ -16,6 +16,24 @@
       "message": "Is there a reason you moved this out of a separate function? I kind of prefer the compartmentalization and less deep scoping of the previous approach.",
       "revId": "87f9af41e891ad9c0741d09ec0bab60d7da8ddb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a2349c_65024706",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-02T12:21:39Z",
+      "side": 0,
+      "message": "Initially mostly because of the messiness around whether or not to create a top-level SFI, though that messiness got reduced as the implementation moved forward, so I can move back into the separate method if you like.",
+      "parentUuid": "4e1ba614_ce6e8a3e",
+      "revId": "87f9af41e891ad9c0741d09ec0bab60d7da8ddb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
