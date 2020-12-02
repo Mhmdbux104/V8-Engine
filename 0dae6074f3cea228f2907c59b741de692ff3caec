@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0f3a7e_fbcf1d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-02T09:53:43Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e578ca8_71fa90d4",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-02T09:53:43Z",
+      "side": 1,
+      "message": "I would generally have expected all constructors first, then then the destructor. That\u0027s also the order recommended in the style guide: https://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n(also applies to more occurrences below)",
+      "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba75403_1a4a32a9",
+        "filename": "src/codegen/label.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-02T09:53:43Z",
+      "side": 1,
+      "message": "mini-nit: Here I would have expected the copy constructor (even if deleted) right after the default constructor (i.e. before the move constructor). For the assignment operators it\u0027s less clear where they belong, but grouped with the respective constructor seems fine.",
+      "revId": "0dae6074f3cea228f2907c59b741de692ff3caec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
