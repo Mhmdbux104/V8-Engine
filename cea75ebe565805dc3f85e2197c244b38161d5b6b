@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34df9d21_a72f4def",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-02T12:18:01Z",
+      "side": 1,
+      "message": "Sorry, I meant \"kTaggedSigned loads/stores\" in the second bullet point. Although I see that you chose AnyTagged.",
+      "parentUuid": "d13f1d83_86c4cff1",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22
