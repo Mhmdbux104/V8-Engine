@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8267b30d_bb438122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "I have a few minor comments, but would suggest another reviewer since I\u0027m not familiar with this part of the code. \n\nGeorg could you ptal or suggest someone?",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5185fc3_e68c9543",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35571421_75b3d3e5",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "nit: The method name could be clarified a bit; \u0027NumSlots\u0027 could easily be read to mean the number of slots allocated by this allocator.\n\nAlso, is this ever called with unaligned params? If not, we could DCHECK alignment instead of the \u0027+kSlotSize-1\u0027.",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238a696e_7c66b9ac",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "IMO \u0027size\u0027 is very ambiguous, also in other methods below. What about slot_count or slot_group_size or so?",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041ffda8_2d152479",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "How is this intended to be used? I thought NextSlot/Allocate/Reserve methods already ensure alignment?",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15e3221_cb0a55fe",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "super-nit: IsValid",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fa70a1_afba31fa",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-02T07:34:47Z",
+      "side": 1,
+      "message": "nit: Wasn\u0027t there just a cleanup effort to remove these macros?",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
