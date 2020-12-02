@@ -1,0 +1,470 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17027a87_1a2e768d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f266cdd_84ed5c3d",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "In all these API cases V8 is mostly interested in just PropertyKind and PropertyAttributes values. So the value of PropertyConstness doesn\u0027t matter and kMutable is fine.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a1e16a_41ee5e5f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "You should use\n  BranchIfSameValue(current_value, value, \u0026done, miss,\n                    SameValueMode::kNumbersOnly);\ninstead. Otherwise it will not work properly for heap numbers. That\u0027s what we currently use for fast mode constness tracking.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62954a20_77fe90b0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "OUCH! Nice catch!",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4344d77b_7432f51c",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Yes, we could but we might also need to trigger deopts of dependent code if we are updating prototype object. Let\u0027s keep it simple and handle this case in runtime.\n\nSpeaking of deopts... Once you add TF support you should review all calls to InvalidateValidityCellIfPrototype() for dictionary-mode prototype objects - we might need to trigger deopts too.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9cc947_6100e31d",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here: BranchIfSameValue",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e582168_4d825f43",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "It would be nicer if you branch just the constness value computation as you did in other places.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77471f56_279dc7b1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "This is not necessary. We are creating new fast map which other objects will not follow, so we are free to restart constant field tracking (modulo is_transitionable_elements_kind).\n\nSide note: on the other hand, given that we\u0027ll be not so interested in constness tracking for fast mode objects once we fully switch to dictionary mode prototypes we can always set constness of fast-mode objects to kMutable.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae4e844_bbf9a3a3",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Here and below, please use TODO(v8:XXX) form.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b55ae12_e48bb278",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Here and below: this part is not necessary, please keep it short.",
+      "range": {
+        "startLine": 173,
+        "startChar": 27,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53578a07_60b8933b",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "I think it should always be like this, PropertyCellType::kMutable makes sense only for global dictionaries.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40735f8_ffb20470",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Please also add\n  DCHECK(!holder_-\u003eIsJSProxy());\nWe don\u0027t need to support constant field tracking there.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad7f04f_6f09fe45",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Please copy the comment here.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b557f3_6d82cafc",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "It might be more clear to move this to the first part:\n  V8_DICT_PROPERTY_CONST_TRACKING_BOOL \u0026\u0026 ...",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acbee864_d1d01551",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "We don\u0027t need constant tracking for private symbols in JSProxies. Please DCHECK here that the constess is kMutable...",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fadb2d_18b6d823",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3544,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "... and set it to kMutable here explicitly.",
+      "range": {
+        "startLine": 3544,
+        "startChar": 24,
+        "endLine": 3544,
+        "endChar": 70
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606675a5_bfe9c19e",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "properties.",
+      "range": {
+        "startLine": 227,
+        "startChar": 44,
+        "endLine": 227,
+        "endChar": 63
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b5d7d1_613e3804",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Please add a comment above this line, something like this:\n  // We track PropertyCell constness via PropertyCellTypeField, \n  // so we set ConstnessField to kMutable to simplify DCHECKs related to\n  // non-global property constness tracking.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac3432b_36da0851",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "The exception sentinel must be used only when the runtime function actually throws exception.\nHere and below, please use undefined_value() instead.",
+      "range": {
+        "startLine": 369,
+        "startChar": 23,
+        "endLine": 369,
+        "endChar": 57
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c043c1_6cb8507d",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Please rename it to IsXxxEnabled.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df38be82_d9b07850",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Please add space between if and (.\nI think you can put these two checks inside then part and in the else part check that the prototype is stays in dictionary mode.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84543c3d_281f9c07",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6df0d4e_bf8bae3c",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa9e50b_a7ffb8f2",
+        "filename": "test/mjsunit/fast-prototype.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here and below, and please move the comment above inside then part.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2662ab_d2cea09a",
+        "filename": "test/mjsunit/regress/regress-5902.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here. \nBTW, why does this test fail? How did we manage to construct a builtin object with dictionary properties?",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b4f8d0_739c98a8",
+        "filename": "test/mjsunit/regress/regress-666046.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-12-02T18:39:11Z",
+      "side": 1,
+      "message": "Same here and in all the tests below.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
