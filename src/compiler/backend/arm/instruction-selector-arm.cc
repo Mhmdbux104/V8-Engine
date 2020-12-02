@@ -85,7 +85,8 @@ void VisitRR(InstructionSelector* selector, ArchOpcode opcode, Node* node) {
                  g.UseRegister(node->InputAt(0)));
 }
 
-void VisitRRR(InstructionSelector* selector, ArchOpcode opcode, Node* node) {
+void VisitRRR(InstructionSelector* selector, InstructionCode opcode,
+              Node* node) {
   ArmOperandGenerator g(selector);
   selector->Emit(opcode, g.DefineAsRegister(node),
                  g.UseRegister(node->InputAt(0)),
@@ -3023,6 +3024,54 @@ void InstructionSelector::VisitF64x2Pmin(Node* node) {
 
 void InstructionSelector::VisitF64x2Pmax(Node* node) {
   VisitF64x2PminOrPMax(this, kArmF64x2Pmax, node);
+}
+
+void InstructionSelector::VisitI16x8ExtMulLowI8x16S(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonS8), node);
+}
+
+void InstructionSelector::VisitI16x8ExtMulHighI8x16S(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonS8), node);
+}
+
+void InstructionSelector::VisitI16x8ExtMulLowI8x16U(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonU8), node);
+}
+
+void InstructionSelector::VisitI16x8ExtMulHighI8x16U(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonU8), node);
+}
+
+void InstructionSelector::VisitI32x4ExtMulLowI16x8S(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonS16), node);
+}
+
+void InstructionSelector::VisitI32x4ExtMulHighI16x8S(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonS16), node);
+}
+
+void InstructionSelector::VisitI32x4ExtMulLowI16x8U(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonU16), node);
+}
+
+void InstructionSelector::VisitI32x4ExtMulHighI16x8U(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonU16), node);
+}
+
+void InstructionSelector::VisitI64x2ExtMulLowI32x4S(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonS32), node);
+}
+
+void InstructionSelector::VisitI64x2ExtMulHighI32x4S(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonS32), node);
+}
+
+void InstructionSelector::VisitI64x2ExtMulLowI32x4U(Node* node) {
+  VisitRRR(this, kArmVmullLow | MiscField::encode(NeonU32), node);
+}
+
+void InstructionSelector::VisitI64x2ExtMulHighI32x4U(Node* node) {
+  VisitRRR(this, kArmVmullHigh | MiscField::encode(NeonU32), node);
 }
 
 void InstructionSelector::VisitTruncateFloat32ToInt32(Node* node) {
