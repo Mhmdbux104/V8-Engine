@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a12b2b6_2bc0c4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-02T08:52:22Z",
+      "side": 1,
+      "message": "Hi Georg,\n\nThanks for the feedback. Here is my answers to some if your questions. I\u0027ll fix the others soon.\n\nRegards\nWenyu",
+      "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2483f70_74b76707",
@@ -14,6 +31,24 @@
       "writtenOn": "2020-12-02T08:39:31Z",
       "side": 1,
       "message": "Why did you have to change this?",
+      "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc03e11a_9e9b87c6",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-02T08:52:22Z",
+      "side": 1,
+      "message": "Because at code-stub-assembler.cc line 10497, TNode\u003cMap\u003e memento_map \u003d LoadMap(memento_object);\n\nLoadMap calls LoadObjectField, and then CAST says the loaded object is not a map... But the map seems to be correctly unpacked. I\u0027m not sure how can this happen...",
+      "parentUuid": "b2483f70_74b76707",
       "revId": "30b50cb73eefc0a001e28eb33a016be1ed659f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

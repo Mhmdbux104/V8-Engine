@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbedb264_7bc7943e",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-02T08:52:22Z",
+      "side": 1,
+      "message": "Because my current design is the mapword machine type cannot exist after memory-lowering. \n\nmemory-lowering needs to catch and reduce all mapword machine type here (and apply pack/unpack operations if the flag is enabled).",
+      "parentUuid": "272af39c_dba3094a",
+      "revId": "cea75ebe565805dc3f85e2197c244b38161d5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d30bad8_7c81e66f",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 22
