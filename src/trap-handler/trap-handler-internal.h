@@ -53,8 +53,24 @@ struct CodeProtectionInfoListEntry {
   size_t next_free;
 };
 
+// Similar to CodeProtectionInfoListEntry, but we avoid the indirection since
+// backing store information is fixed-size.
+//
+// This describes a wasm memory region that the trap handler will be able to
+// handle faults to. {base} points to the beginning of the buffer, and the
+// region is assumed to be fixed-size.
+struct BackingStoreInfoListEntry {
+  void* base;
+  size_t next_free;
+};
+
+constexpr uint64_t kBackingStoreSize = uint64_t{10} * GB;
+
 extern size_t gNumCodeObjects;
 extern CodeProtectionInfoListEntry* gCodeObjects;
+
+extern size_t gNumBackingStoreObjects;
+extern BackingStoreInfoListEntry* gBackingStoreObjects;
 
 extern std::atomic_size_t gRecoveredTrapCount;
 
@@ -63,6 +79,10 @@ extern std::atomic_size_t gRecoveredTrapCount;
 // can recover from this fault. Otherwise, returns false and leaves offset
 // unchanged.
 bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad);
+
+// Searches the backing store table for an entry matching access_addr. If found,
+// returns true, otherwise returns false.
+bool TryFindBackingStore(uintptr_t access_addr);
 
 }  // namespace trap_handler
 }  // namespace internal

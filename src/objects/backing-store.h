@@ -145,7 +145,8 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
 
   BackingStore(void* buffer_start, size_t byte_length, size_t byte_capacity,
                SharedFlag shared, bool is_wasm_memory, bool free_on_destruct,
-               bool has_guard_regions, bool custom_deleter, bool empty_deleter)
+               bool has_guard_regions, bool custom_deleter, bool empty_deleter,
+               int trap_handler_index)
       : buffer_start_(buffer_start),
         byte_length_(byte_length),
         byte_capacity_(byte_capacity),
@@ -156,7 +157,8 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
         has_guard_regions_(has_guard_regions),
         globally_registered_(false),
         custom_deleter_(custom_deleter),
-        empty_deleter_(empty_deleter) {}
+        empty_deleter_(empty_deleter),
+        trap_handler_index_(trap_handler_index) {}
   BackingStore(const BackingStore&) = delete;
   BackingStore& operator=(const BackingStore&) = delete;
   void SetAllocatorFromIsolate(Isolate* isolate);
@@ -202,6 +204,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   bool globally_registered_ : 1;
   bool custom_deleter_ : 1;
   bool empty_deleter_ : 1;
+
+  // Index into the trap handler table for wasm backing stores.
+  int trap_handler_index_ = 0;
 
   // Accessors for type-specific data.
   v8::ArrayBuffer::Allocator* get_v8_api_array_buffer_allocator();

@@ -72,6 +72,30 @@ bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
   }
   return false;
 }
+
+bool TryFindBackingStore(uintptr_t access_addr) {
+  // Taking locks in the trap handler is risky because a fault in the trap
+  // handler itself could lead to a deadlock when attempting to acquire the
+  // lock again. We guard against this case with g_thread_in_wasm_code. The
+  // lock may only be taken when not executing Wasm code (an assert in
+  // MetadataLock's constructor ensures this). The trap handler will bail
+  // out before trying to take the lock if g_thread_in_wasm_code is not set.
+  MetadataLock lock_holder;
+
+  for (size_t i = 0; i < gNumBackingStoreObjects; ++i) {
+    const uintptr_t base =
+        reinterpret_cast<uintptr_t>(gBackingStoreObjects[i].base);
+    if (base == 0) {
+      continue;
+    }
+
+    if (access_addr >= base && access_addr < base + kBackingStoreSize) {
+      // Hurray, we found the buffer object.
+      return true;
+    }
+  }
+  return false;
+}
 #endif  // V8_TRAP_HANDLER_SUPPORTED
 
 }  // namespace trap_handler

@@ -150,6 +150,9 @@ void BackingStore::Clear() {
         .std::shared_ptr<v8::ArrayBuffer::Allocator>::~shared_ptr();
     holds_shared_ptr_to_allocator_ = false;
   }
+  if (is_wasm_memory_ && trap_handler_index_ != trap_handler::kInvalidIndex) {
+    trap_handler::ReleaseBackingStore(trap_handler_index_);
+  }
   type_specific_data_.v8_api_array_buffer_allocator = nullptr;
 }
 
@@ -260,7 +263,8 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
                                  true,          // free_on_destruct
                                  false,         // has_guard_regions
                                  false,         // custom_deleter
-                                 false);        // empty_deleter
+                                 false,         // empty_deleter
+                                 trap_handler::kInvalidIndex);
 
   TRACE_BS("BS:alloc  bs=%p mem=%p (length=%zu)\n", result,
            result->buffer_start(), byte_length);
@@ -364,6 +368,18 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
     return {};
   }
 
+  int trap_handler_index = trap_handler::kInvalidIndex;
+  if (guards) {
+    trap_handler_index = trap_handler::RegisterBackingStore(allocation_base);
+    if (trap_handler_index == trap_handler::kInvalidIndex) {
+      // Couldn't register buffer with trap handler
+      BackingStore::ReleaseReservation(reservation_size);
+      RecordStatus(isolate, AllocationStatus::kOtherFailure);
+      TRACE_BS("BSw:try   failed to register allocation with trap handler\n");
+      return {};
+    }
+  }
+
   // Get a pointer to the start of the buffer, skipping negative guard region
   // if necessary.
   byte* buffer_start = reinterpret_cast<byte*>(allocation_base) +
@@ -398,7 +414,8 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
                                  true,           // free_on_destruct
                                  guards,         // has_guard_regions
                                  false,          // custom_deleter
-                                 false);         // empty_deleter
+                                 false,          // empty_deleter
+                                 trap_handler_index);
 
   TRACE_BS(
       "BSw:alloc bs=%p mem=%p (length=%zu, capacity=%zu, reservation=%zu)\n",
@@ -580,7 +597,8 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
                                  free_on_destruct,   // free_on_destruct
                                  false,              // has_guard_regions
                                  false,              // custom_deleter
-                                 false);             // empty_deleter
+                                 false,              // empty_deleter
+                                 trap_handler::kInvalidIndex);
   result->SetAllocatorFromIsolate(isolate);
   TRACE_BS("BS:wrap   bs=%p mem=%p (length=%zu)\n", result,
            result->buffer_start(), result->byte_length());
@@ -600,7 +618,8 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
                                  true,               // free_on_destruct
                                  false,              // has_guard_regions
                                  true,               // custom_deleter
-                                 is_empty_deleter);  // empty_deleter
+                                 is_empty_deleter,   // empty_deleter
+                                 trap_handler::kInvalidIndex);
   result->type_specific_data_.deleter = {deleter, deleter_data};
   TRACE_BS("BS:wrap   bs=%p mem=%p (length=%zu)\n", result,
            result->buffer_start(), result->byte_length());
@@ -617,7 +636,8 @@ std::unique_ptr<BackingStore> BackingStore::EmptyBackingStore(
                                  true,     // free_on_destruct
                                  false,    // has_guard_regions
                                  false,    // custom_deleter
-                                 false);   // empty_deleter
+                                 false,    // empty_deleter
+                                 trap_handler::kInvalidIndex);
 
   return std::unique_ptr<BackingStore>(result);
 }
