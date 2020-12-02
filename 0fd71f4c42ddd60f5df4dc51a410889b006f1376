@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33841ee8_eb84d758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-12-02T15:09:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ffa16c_ff0577c4",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-12-02T15:09:27Z",
+      "side": 1,
+      "message": "Nit: wouldn\u0027t just the second test (`trap_handler_index_ !\u003d trap_handler::kInvalidIndex`) be enough here? Maybe followed by a DCHECK(is_wasm_memory_)",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b92874b_7ff0db6c",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-12-02T15:09:27Z",
+      "side": 1,
+      "message": "Nit: maybe that\u0027s a bit large for the initial size? IIUC, that would cover 10 TB of memory for the WASM buffers?",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab19c316_c37b1f28",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-12-02T15:09:27Z",
+      "side": 1,
+      "message": "Nit: if I understand the code correctly, then this case can never happen (in the case i \u003d\u003d gNumBackingStoreObjects \u003d\u003d int_max, the code will bail out in line 313, otherwise i \u003c gNumBackingStoreObjects \u003c\u003d int_max). So maybe it could be replaced with a (D)CHECK. Also, if i \u003e int_max was ever the case here, then I think line 337 would anyway cause trouble.",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
