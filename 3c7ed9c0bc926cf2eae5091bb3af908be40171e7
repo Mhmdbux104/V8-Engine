@@ -16,6 +16,23 @@
       "message": "marja PTAL",
       "revId": "3c7ed9c0bc926cf2eae5091bb3af908be40171e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbac6f4d_d394ad3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-02T12:25:10Z",
+      "side": 1,
+      "message": "rubberstamp lgtm as patrick has reviewed",
+      "revId": "3c7ed9c0bc926cf2eae5091bb3af908be40171e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
