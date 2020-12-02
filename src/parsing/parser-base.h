@@ -781,6 +781,12 @@ class ParserBase {
     return zone()->template New<ClassScope>(zone(), parent, is_anonymous);
   }
 
+  Scope* NewBlockScopeForObjectLiteral() {
+    Scope* scope = NewScope(BLOCK_SCOPE);
+    scope->set_is_block_scope_for_object_literal();
+    return scope;
+  }
+
   Scope* NewScope(ScopeType scope_type) const {
     return NewScopeWithParent(scope(), scope_type);
   }
@@ -2554,6 +2560,14 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(ParsePropertyInfo* prop_info,
           Scanner::Location(next_loc.beg_pos, end_position()),
           MessageTemplate::kInvalidDestructuringTarget);
 
+      std::unique_ptr<BlockState> block_state;
+      Scope* scope_for_object_literal_methods =
+          scope()->scope_for_object_literal_methods();
+      if (scope_for_object_literal_methods != nullptr) {
+        DCHECK_EQ(scope_for_object_literal_methods->outer_scope(), scope_);
+        block_state.reset(
+            new BlockState(&scope_, scope_for_object_literal_methods));
+      }
       FunctionKind kind = MethodKindFor(function_flags);
 
       ExpressionT value = impl()->ParseFunctionLiteral(
@@ -2629,6 +2643,13 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseObjectLiteral() {
   Consume(Token::LBRACE);
   AccumulationScope accumulation_scope(expression_scope());
 
+  // If methods appear inside the object literal, we'll enter this scope.
+  Scope* block_scope = NewBlockScopeForObjectLiteral();
+  block_scope->set_start_position(pos);
+  Scope* old_scope_for_object_literal_methods =
+      scope()->scope_for_object_literal_methods();
+  scope()->set_scope_for_object_literal_methods(block_scope);
+
   while (!Check(Token::RBRACE)) {
     FuncNameInferrerState fni_state(&fni_);
 
@@ -2660,6 +2681,23 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseObjectLiteral() {
 
     fni_.Infer();
   }
+
+  block_scope->set_end_position(end_position());
+
+  bool should_save_home_object_variable_index =
+      block_scope->should_save_home_object_variable_index();
+  if (should_save_home_object_variable_index) {
+    impl()->DeclareHomeObjectVariable(block_scope);
+    block_scope->home_object_variable()->set_is_used();
+    block_scope->home_object_variable()->ForceContextAllocation();
+  } else {
+    Scope* finalized = block_scope->FinalizeBlockScope();
+    DCHECK_NULL(finalized);
+    USE(finalized);
+  }
+
+  scope()->set_scope_for_object_literal_methods(
+      old_scope_for_object_literal_methods);
 
   // In pattern rewriter, we rewrite rest property to call out to a
   // runtime function passing all the other properties as arguments to
@@ -3573,6 +3611,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
   int pos = position();
 
   DeclarationScope* scope = GetReceiverScope();
+
   FunctionKind kind = scope->function_kind();
   if (IsConciseMethod(kind) || IsAccessorFunction(kind) ||
       IsClassConstructor(kind)) {
@@ -3589,7 +3628,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseSuperExpression(
         impl()->ReportMessage(MessageTemplate::kOptionalChainingNoSuper);
         return impl()->FailureExpression();
       }
-      scope->RecordSuperPropertyUsage();
+      Scope* home_object_scope = scope->GetHomeObjectScope();
+      home_object_scope->set_has_explicit_super_access();
       UseThis();
       return impl()->NewSuperPropertyReference(pos);
     }
@@ -4593,6 +4633,14 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
       class_scope->class_variable()->set_is_used();
       class_scope->class_variable()->ForceContextAllocation();
     }
+  }
+
+  bool should_save_home_object_variable_index =
+      class_scope->should_save_home_object_variable_index();
+  if (should_save_home_object_variable_index) {
+    impl()->DeclareHomeObjectVariable(class_scope);
+    class_scope->home_object_variable()->set_is_used();
+    class_scope->home_object_variable()->ForceContextAllocation();
   }
 
   return impl()->RewriteClassLiteral(class_scope, name, &class_info,

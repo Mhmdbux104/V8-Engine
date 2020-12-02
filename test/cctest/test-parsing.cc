@@ -1155,10 +1155,10 @@ TEST(ScopeUsesArgumentsSuperThis) {
       if (IsClassConstructor(scope->AsDeclarationScope()->function_kind())) {
         CHECK_EQ((source_data[i].expected & SUPER_PROPERTY) != 0 ||
                      (source_data[i].expected & EVAL) != 0,
-                 scope->AsDeclarationScope()->NeedsHomeObject());
+                 scope->should_save_home_object_variable_index());
       } else {
         CHECK_EQ((source_data[i].expected & SUPER_PROPERTY) != 0,
-                 scope->AsDeclarationScope()->NeedsHomeObject());
+                 scope->should_save_home_object_variable_index());
       }
       if ((source_data[i].expected & THIS) != 0) {
         // Currently the is_used() flag is conservative; all variables in a

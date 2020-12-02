@@ -30,6 +30,8 @@ using NeedsPrivateNameContextChainRecalcField =
     InnerScopeCallsEvalField::Next<bool, 1>;
 using ShouldSaveClassVariableIndexField =
     NeedsPrivateNameContextChainRecalcField::Next<bool, 1>;
+using ShouldSaveHomeObjectVariableIndexField =
+    ShouldSaveClassVariableIndexField::Next<bool, 1>;
 
 using VariableMaybeAssignedField = base::BitField8<bool, 0, 1>;
 using VariableContextAllocatedField = VariableMaybeAssignedField::Next<bool, 1>;
@@ -39,7 +41,6 @@ using LengthEqualsParametersField = HasDataField::Next<bool, 1>;
 using NumberOfParametersField = LengthEqualsParametersField::Next<uint16_t, 16>;
 
 using LanguageField = base::BitField8<LanguageMode, 0, 1>;
-using UsesSuperField = LanguageField::Next<bool, 1>;
 STATIC_ASSERT(LanguageModeSize <= LanguageField::kNumValues);
 
 }  // namespace
@@ -304,10 +305,8 @@ bool PreparseDataBuilder::SaveDataForSkippableFunction(
   }
   byte_data_.WriteVarint32(builder->num_inner_functions_);
 
-  uint8_t language_and_super =
-      LanguageField::encode(function_scope->language_mode()) |
-      UsesSuperField::encode(function_scope->NeedsHomeObject());
-  byte_data_.WriteQuarter(language_and_super);
+  uint8_t language = LanguageField::encode(function_scope->language_mode());
+  byte_data_.WriteQuarter(language);
   return has_data;
 }
 
@@ -373,6 +372,7 @@ void PreparseDataBuilder::SaveDataForScope(Scope* scope) {
       ShouldSaveClassVariableIndexField::encode(
           scope->is_class_scope() &&
           scope->AsClassScope()->should_save_class_variable_index());
+  // FIXME: do we have to add the ShouldSaveHomeObjectVariableIndex here?
   byte_data_.Reserve(kUint8Size);
   byte_data_.WriteUint8(eval_and_private_recalc);
 
@@ -578,7 +578,7 @@ template <class Data>
 ProducedPreparseData*
 BaseConsumedPreparseData<Data>::GetDataForSkippableFunction(
     Zone* zone, int start_position, int* end_position, int* num_parameters,
-    int* function_length, int* num_inner_functions, bool* uses_super_property,
+    int* function_length, int* num_inner_functions,
     LanguageMode* language_mode) {
   // The skippable function *must* be the next function in the data. Use the
   // start position as a sanity check.
@@ -603,9 +603,8 @@ BaseConsumedPreparseData<Data>::GetDataForSkippableFunction(
   }
   *num_inner_functions = scope_data_->ReadVarint32();
 
-  uint8_t language_and_super = scope_data_->ReadQuarter();
-  *language_mode = LanguageMode(LanguageField::decode(language_and_super));
-  *uses_super_property = UsesSuperField::decode(language_and_super);
+  uint8_t language = scope_data_->ReadQuarter();
+  *language_mode = LanguageMode(LanguageField::decode(language));
 
   if (!has_data) return nullptr;
 
@@ -686,6 +685,19 @@ void BaseConsumedPreparseData<Data>::RestoreDataForScope(
     var->set_is_used();
     var->ForceContextAllocation();
     scope->AsClassScope()->set_should_save_class_variable_index();
+  }
+  if (ShouldSaveHomeObjectVariableIndexField::decode(scope_data_flags)) {
+    // FIXME: create or not? (see above)
+    Variable* var =
+        scope->AsClassScope()->DeclareHomeObjectVariable(ast_value_factory);
+    AstNodeFactory factory(ast_value_factory, zone);
+    Declaration* declaration =
+        factory.NewVariableDeclaration(kNoSourcePosition);
+    scope->declarations()->Add(declaration);
+    declaration->set_var(var);
+    var->set_is_used();
+    var->ForceContextAllocation();
+    scope->set_should_save_home_object_variable_index();
   }
 
   if (scope->is_function_scope()) {

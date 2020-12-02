@@ -200,8 +200,6 @@ class AstConsString final : public ZoneObject {
   Segment segment_;
 };
 
-enum class AstSymbol : uint8_t { kHomeObjectSymbol };
-
 class AstBigInt {
  public:
   // |bigint| must be a NUL-terminated string of ASCII characters
@@ -248,6 +246,7 @@ using AstRawStringMap =
   F(dot_default, ".default")                    \
   F(dot_for, ".for")                            \
   F(dot_generator_object, ".generator_object")  \
+  F(dot_home_object, ".home_object")            \
   F(dot_result, ".result")                      \
   F(dot_repl_result, ".repl_result")            \
   F(dot_switch_tag, ".switch_tag")              \

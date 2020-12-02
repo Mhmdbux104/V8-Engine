@@ -1122,6 +1122,10 @@ static inline Handle<Object> MakeEntryPair(Isolate* isolate, Handle<Object> key,
 
 bool ScopeInfo::IsAsmModule() const { return IsAsmModuleBit::decode(Flags()); }
 
+bool ScopeInfo::IsBlockScopeForObjectLiteral() const {
+  return IsBlockScopeForObjectLiteralBit::decode(Flags());
+}
+
 bool ScopeInfo::HasSimpleParameters() const {
   return HasSimpleParametersBit::decode(Flags());
 }
