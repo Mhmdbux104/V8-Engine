@@ -98,12 +98,12 @@ Variable* VariableMap::Lookup(const AstRawString* name) {
 // Implementation of Scope
 
 Scope::Scope(Zone* zone)
-    : outer_scope_(nullptr), variables_(zone), scope_type_(SCRIPT_SCOPE) {
+    : outer_scope_(nullptr), scope_for_object_literal_methods_(nullptr), variables_(zone), scope_type_(SCRIPT_SCOPE) {
   SetDefaults();
 }
 
 Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
-    : outer_scope_(outer_scope), variables_(zone), scope_type_(scope_type) {
+    : outer_scope_(outer_scope), scope_for_object_literal_methods_(nullptr), variables_(zone), scope_type_(scope_type) {
   DCHECK_NE(SCRIPT_SCOPE, scope_type);
   SetDefaults();
   set_language_mode(outer_scope->language_mode());
@@ -111,6 +111,18 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
       outer_scope->is_class_scope() &&
       outer_scope->AsClassScope()->IsParsingHeritage();
   outer_scope_->AddInnerScope(this);
+}
+
+Variable* Scope::DeclareHomeObjectVariable(AstValueFactory* ast_value_factory) {
+  DCHECK_NULL(home_object_variable_);
+  bool was_added;
+  home_object_variable_ =
+      Declare(zone(), ast_value_factory->dot_home_object_string(),
+              VariableMode::kConst, NORMAL_VARIABLE,
+              InitializationFlag::kCreatedInitialized,
+              MaybeAssignedFlag::kNotAssigned, &was_added);
+  DCHECK(was_added);
+  return home_object_variable_;
 }
 
 DeclarationScope::DeclarationScope(Zone* zone,
@@ -163,7 +175,7 @@ ClassScope::ClassScope(Zone* zone, Scope* outer_scope, bool is_anonymous)
 ClassScope::ClassScope(Isolate* isolate, Zone* zone,
                        AstValueFactory* ast_value_factory,
                        Handle<ScopeInfo> scope_info)
-    : Scope(zone, CLASS_SCOPE, scope_info),
+    : Scope(zone, CLASS_SCOPE, ast_value_factory, scope_info),
       rare_data_and_is_parsing_heritage_(nullptr) {
   set_language_mode(LanguageMode::kStrict);
   if (scope_info->HasClassBrand()) {
@@ -193,8 +205,9 @@ ClassScope::ClassScope(Isolate* isolate, Zone* zone,
   }
 }
 
-Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
+Scope::Scope(Zone* zone, ScopeType scope_type, AstValueFactory* ast_value_factory, Handle<ScopeInfo> scope_info)
     : outer_scope_(nullptr),
+    scope_for_object_literal_methods_(nullptr),
       variables_(zone),
       scope_info_(scope_info),
       scope_type_(scope_type) {
@@ -210,11 +223,30 @@ Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
   // We don't really need to use the preparsed scope data; this is just to
   // shorten the recursion in SetMustUsePreparseData.
   must_use_preparsed_scope_data_ = true;
+
+  if (scope_info->HasSavedHomeObjectVariableIndex()) {
+    int index = scope_info->SavedHomeObjectVariableContextLocalIndex();
+    DCHECK_GE(index, 0);
+    DCHECK_LT(index, scope_info->ContextLocalCount());
+    DCHECK_EQ(scope_info->ContextLocalMode(index), VariableMode::kConst);
+    DCHECK_EQ(scope_info->ContextLocalInitFlag(index),
+              InitializationFlag::kCreatedInitialized);
+    DCHECK_EQ(scope_info->ContextLocalMaybeAssignedFlag(index),
+              MaybeAssignedFlag::kNotAssigned);
+    Variable* var =
+        DeclareHomeObjectVariable(ast_value_factory);
+    var->AllocateTo(VariableLocation::CONTEXT,
+                    Context::MIN_CONTEXT_SLOTS + index);
+
+    if (scope_type == BLOCK_SCOPE) {
+      is_block_scope_for_object_literal_ = true;
+    }
+  }
 }
 
 DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
                                    Handle<ScopeInfo> scope_info)
-    : Scope(zone, scope_type, scope_info),
+    : Scope(zone, scope_type, nullptr, scope_info),
       function_kind_(scope_info->function_kind()),
       params_(0, zone) {
   DCHECK_NE(scope_type, SCRIPT_SCOPE);
@@ -228,6 +260,7 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
 Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
              MaybeAssignedFlag maybe_assigned, Handle<ScopeInfo> scope_info)
     : outer_scope_(nullptr),
+    scope_for_object_literal_methods_(nullptr),
       variables_(zone),
       scope_info_(scope_info),
       scope_type_(CATCH_SCOPE) {
@@ -252,7 +285,6 @@ void DeclarationScope::SetDefaults() {
   is_asm_module_ = false;
   force_eager_compilation_ = false;
   has_arguments_parameter_ = false;
-  scope_uses_super_property_ = false;
   has_checked_syntax_ = false;
   has_this_reference_ = false;
   has_this_declaration_ =
@@ -285,6 +317,7 @@ void Scope::SetDefaults() {
 #endif
   inner_scope_ = nullptr;
   sibling_ = nullptr;
+  scope_for_object_literal_methods_ = nullptr;
   unresolved_list_.Clear();
 
   start_position_ = kNoSourcePosition;
@@ -307,6 +340,10 @@ void Scope::SetDefaults() {
   is_repl_mode_scope_ = false;
 
   deserialized_scope_uses_external_cache_ = false;
+
+  should_save_home_object_variable_index_ = false;
+  is_block_scope_for_object_literal_ = false;
+  has_explicit_super_access_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -363,7 +400,7 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
       } else {
         // For scope analysis, debug-evaluate is equivalent to a with scope.
         outer_scope =
-            zone->New<Scope>(zone, WITH_SCOPE, handle(scope_info, isolate));
+            zone->New<Scope>(zone, WITH_SCOPE, ast_value_factory, handle(scope_info, isolate));
       }
 
     } else if (scope_info.scope_type() == SCRIPT_SCOPE) {
@@ -390,11 +427,12 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
                                           handle(scope_info, isolate));
     } else if (scope_info.scope_type() == BLOCK_SCOPE) {
       if (scope_info.is_declaration_scope()) {
+        DCHECK(!scope_info.HasSavedHomeObjectVariableIndex());
         outer_scope = zone->New<DeclarationScope>(zone, BLOCK_SCOPE,
                                                   handle(scope_info, isolate));
       } else {
         outer_scope =
-            zone->New<Scope>(zone, BLOCK_SCOPE, handle(scope_info, isolate));
+            zone->New<Scope>(zone, BLOCK_SCOPE, ast_value_factory, handle(scope_info, isolate));
       }
     } else if (scope_info.scope_type() == MODULE_SCOPE) {
       outer_scope = zone->New<ModuleScope>(isolate, handle(scope_info, isolate),
@@ -1378,6 +1416,15 @@ DeclarationScope* Scope::GetReceiverScope() {
   return scope->AsDeclarationScope();
 }
 
+Scope* Scope::GetHomeObjectScope() {
+  Scope* scope = this;
+  while (!scope->is_home_object_scope()) {
+    scope = scope->outer_scope();
+    DCHECK_NOT_NULL(scope);
+  }
+  return scope;
+}
+
 DeclarationScope* Scope::GetScriptScope() {
   Scope* scope = this;
   while (!scope->is_script_scope()) {
@@ -1781,8 +1828,8 @@ void Scope::Print(int n) {
       AsDeclarationScope()->sloppy_eval_can_extend_vars()) {
     Indent(n1, "// scope calls sloppy 'eval'\n");
   }
-  if (is_declaration_scope() && AsDeclarationScope()->NeedsHomeObject()) {
-    Indent(n1, "// scope needs home object\n");
+  if (has_explicit_super_access_) {
+    Indent(n1, "// scope has explicit super access\n");
   }
   if (private_name_lookup_skips_outer_class()) {
     Indent(n1, "// scope skips outer class for #-names\n");
@@ -1850,6 +1897,17 @@ void Scope::Print(int n) {
       PrintVar(n1, class_scope->class_variable());
     }
   }
+
+  // FIXME: this is duplicate, is the class var also duplicated?
+  if (home_object_variable() != nullptr) {
+    Indent(n1, "// home object var");
+    PrintF("%s%s:\n",
+           home_object_variable()->is_used() ? ", used" : ", unused",
+           should_save_home_object_variable_index()
+               ? ", index saved"
+               : ", index not saved");
+    PrintVar(n1, home_object_variable());
+ }
 
   // Print inner scopes (disable by providing negative n).
   if (n >= 0) {
@@ -2434,7 +2492,13 @@ void Scope::AllocateVariablesRecursively() {
         (scope->is_function_scope() &&
          scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) ||
         (scope->is_block_scope() && scope->is_declaration_scope() &&
-         scope->AsDeclarationScope()->sloppy_eval_can_extend_vars());
+         scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) ||
+        scope->is_class_scope() || (scope->is_block_scope() && scope->is_block_scope_for_object_literal());
+
+    // FIXME: do we need to add sth here? block scope where we might need a home
+    // object because of sloppy eval? (Test: object literal w/ sloppy eval.)
+
+    // FIXME: don't unconditionally create a ctxt for a class scope.
 
     // If we didn't allocate any locals in the local context, then we only
     // need the minimal number of slots if we must have a context.
