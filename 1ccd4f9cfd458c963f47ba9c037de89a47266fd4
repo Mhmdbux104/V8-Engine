@@ -22,6 +22,30 @@
       },
       "revId": "1ccd4f9cfd458c963f47ba9c037de89a47266fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5a80ee_b3f91858",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T01:11:56Z",
+      "side": 1,
+      "message": "That will have a slightly different semantic. Having size \u003d\u003d 0 is an UNDEFINED instruction, if we include this in the \u0027if\u0027 condition, we will probably fallthrough to an UNIMPLEMENTED case below (which at this point I realize is missing, that\u0027s a bug and I will add it in a future patch). This will give a different error message.",
+      "parentUuid": "4eaacc6b_26c349a4",
+      "range": {
+        "startLine": 2272,
+        "startChar": 6,
+        "endLine": 2272,
+        "endChar": 15
+      },
+      "revId": "1ccd4f9cfd458c963f47ba9c037de89a47266fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
