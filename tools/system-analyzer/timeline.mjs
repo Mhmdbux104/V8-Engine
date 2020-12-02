@@ -142,8 +142,8 @@ class Timeline {
     const chunks = [];
     this.forEachChunkSize(count, (start, end, startTime, endTime) => {
       let items = this._values.slice(start, end);
-      if (predicate !== undefined) items = items.filter(predicate);
-      chunks.push(new Chunk(chunks.length, startTime, endTime, items));
+      if (predicate !== undefined) items = items.filter(predicate)
+        chunks.push(new Chunk(chunks.length, startTime, endTime, items));
     });
     return chunks;
   }

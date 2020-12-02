@@ -5,6 +5,9 @@
 import {SourcePosition} from '../profile.mjs';
 
 import {State} from './app-model.mjs';
+import {ApiLogEntry} from './log/api.mjs';
+import {DeoptLogEntry} from './log/code.mjs';
+import {CodeLogEntry} from './log/code.mjs';
 import {IcLogEntry} from './log/ic.mjs';
 import {MapLogEntry} from './log/map.mjs';
 import {Processor} from './processor.mjs';
@@ -16,23 +19,21 @@ class App {
   _view;
   _navigation;
   _startupPromise;
-  constructor(
-      fileReaderId, mapPanelId, mapStatsPanelId, timelinePanelId, icPanelId,
-      mapTrackId, icTrackId, deoptTrackId, codeTrackId, sourcePanelId,
-      toolTipId) {
+  constructor() {
     this._view = {
       __proto__: null,
-      logFileReader: $(fileReaderId),
-      icPanel: $(icPanelId),
-      mapPanel: $(mapPanelId),
-      mapStatsPanel: $(mapStatsPanelId),
-      timelinePanel: $(timelinePanelId),
-      mapTrack: $(mapTrackId),
-      icTrack: $(icTrackId),
-      deoptTrack: $(deoptTrackId),
-      codeTrack: $(codeTrackId),
-      sourcePanel: $(sourcePanelId),
-      toolTip: $(toolTipId),
+      logFileReader: $('#log-file-reader'),
+      icPanel: $('#ic-panel'),
+      mapPanel: $('#map-panel'),
+      mapStatsPanel: $('#map-stats-panel'),
+      timelinePanel: $('#timeline-panel'),
+      mapTrack: $('#map-track'),
+      icTrack: $('#ic-track'),
+      deoptTrack: $('#deopt-track'),
+      codeTrack: $('#code-track'),
+      apiTrack: $('#api-track'),
+      sourcePanel: $('#source-panel'),
+      toolTip: $('#tool-tip'),
     };
     this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
     this.toggleSwitch.addEventListener('change', (e) => this.switchTheme(e));
@@ -71,6 +72,8 @@ class App {
       this.showIcEntries(e.entries);
     } else if (entry instanceof SourcePosition) {
       this.showSourcePositionEntries(e.entries);
+    } else if (entry instanceof ApiLogEntry) {
+      this.showApiEntries(e.entries);
     } else {
       throw new Error('Unknown selection type!');
     }
@@ -89,13 +92,18 @@ class App {
   }
 
   showDeoptEntries(entries) {
-    // TODO: creat list panel.
+    // TODO: create list panel.
     this._state.selectedDeoptLogEntries = entries;
   }
 
   showCodeEntries(entries) {
-    // TODO: creat list panel
+    // TODO: create list panel
     this._state.selectedCodeLogEntries = entries;
+  }
+
+  showApiEntries(entries) {
+    // TODO: create list panel
+    this._state.selectedApiLogEntries = entries;
   }
 
   showSourcePositionEntries(entries) {
@@ -114,21 +122,22 @@ class App {
     this.showIcEntries(this._state.icTimeline.selection ?? []);
     this.showDeoptEntries(this._state.deoptTimeline.selection ?? []);
     this.showCodeEntries(this._state.codeTimeline.selection ?? []);
+    this.showApiEntries(this._state.apiTimeline.selection ?? []);
     this._view.timelinePanel.timeSelection = {start, end};
   }
 
   handleShowEntryDetail(e) {
-    const entry = e.entry;
-    if (entry instanceof MapLogEntry) {
-      this.selectMapLogEntry(e.entry);
-    } else if (entry instanceof IcLogEntry) {
-      this.selectICLogEntry(e.entry);
-    } else if (entry instanceof SourcePosition) {
-      this.selectSourcePosition(e.entry);
-    } else {
-      throw new Error('Unknown selection type!');
-    }
     e.stopPropagation();
+    const entry = e.entry;
+    const types = [
+      MapLogEntry, IcLogEntry, ApiLogEntry, CodeLogEntry, DeoptLogEntry,
+      SourcePosition
+    ] for (let entryType of types) {
+      if (entry instanceof entryType) {
+        return this[`select${entryType.name}`](e.entry);
+      }
+    }
+    throw new Error('Unknown selection type!');
   }
 
   selectMapLogEntry(entry) {
@@ -137,9 +146,22 @@ class App {
     this._view.mapPanel.map = entry;
   }
 
-  selectICLogEntry(entry) {
+  selectIcLogEntry(entry) {
     this._state.ic = entry;
     this._view.icPanel.selectedEntry = [entry];
+  }
+
+  selectCodeLogEntry(entry) {
+    // TODO
+  }
+
+  selectDeoptLogEntry(entry) {
+    // TODO
+  }
+
+  selectApiLogEntry(entry) {
+    this._state.apiLogEntry = entry;
+    this._view.apiTrack.selectedEntry = entry;
   }
 
   selectSourcePosition(sourcePositions) {
@@ -170,8 +192,9 @@ class App {
       const icTimeline = processor.icTimeline;
       const deoptTimeline = processor.deoptTimeline;
       const codeTimeline = processor.codeTimeline;
+      const apiTimeline = processor.apiTimeline;
       this._state.setTimelines(
-          mapTimeline, icTimeline, deoptTimeline, codeTimeline);
+          mapTimeline, icTimeline, deoptTimeline, codeTimeline, apiTimeline);
       // Transitions must be set before timeline for stats panel.
       this._view.mapPanel.timeline = mapTimeline;
       this._view.mapStatsPanel.transitions =
@@ -194,6 +217,7 @@ class App {
     this._view.icTrack.data = this._state.icTimeline;
     this._view.deoptTrack.data = this._state.deoptTimeline;
     this._view.codeTrack.data = this._state.codeTimeline;
+    this._view.apiTrack.data = this._state.apiTimeline;
   }
 
   switchTheme(event) {
