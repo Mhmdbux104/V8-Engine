@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473da1c1_701e7c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-02T13:08:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem related to the flaky test, the flakes were on a x64 cpu, this is arm codegen.",
+      "revId": "f10ef12aa3534757d7341b24fd1cd9ca9987f49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
