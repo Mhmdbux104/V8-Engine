@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38a0b0e_593b5b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-02T16:18:43Z",
+      "side": 1,
+      "message": "A reland without changes? A bit of context would be nice.\n\nAt any rate, simulator LGTM.",
+      "revId": "43b3e37522be87789a7530129f0c3e7eaff913e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
