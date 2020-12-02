@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60414336_5a1dae1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-02T11:51:44Z",
+      "side": 1,
+      "message": "Nice, this is much easier to read!\n\nLGTM\n\nThanks,\nPierre",
+      "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2b639d_d8e0e7df",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-02T11:51:44Z",
+      "side": 1,
+      "message": "This method doesn\u0027t apply outside of the NEON element/structure loads and stores. When reading it, I first wondered why `Rm` was ever allowed to be the PC register, or why we did something different if it\u0027s SP. Forgetting this is actually how the write-back is encoded for those instructions.\n\nSo I think it\u0027d be better to either keep the code inline, or rename the method something like `AdvancedSIMDElementsOrStructureWriteBack()`.",
+      "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f07d80d_fa42f244",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5687,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-02T11:51:44Z",
+      "side": 1,
+      "message": "nit: This can be moved out of the `if/else`.",
+      "revId": "a7800113d611e49497d09057d48ffe00e302b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
