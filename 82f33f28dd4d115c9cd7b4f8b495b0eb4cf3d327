@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0db666c_a3919529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-02T22:57:24Z",
+      "side": 1,
+      "message": "Simulator LGTM with a nit (which you may treat as an optional suggestion).",
+      "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b5dd92_687e741c",
@@ -48,6 +65,29 @@
       "writtenOn": "2020-12-02T14:59:40Z",
       "side": 1,
       "message": "Perhaps you could use a macro for these visitors?",
+      "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f4a8df_96126606",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4891,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-02T22:57:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d spell this out as `case Neon64` on general principle, because it\u0027s nice to get compiler warnings when a switch forgets to handle a case. Again below.",
+      "range": {
+        "startLine": 4891,
+        "startChar": 10,
+        "endLine": 4891,
+        "endChar": 17
+      },
       "revId": "82f33f28dd4d115c9cd7b4f8b495b0eb4cf3d327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
