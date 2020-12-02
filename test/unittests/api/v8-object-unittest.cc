@@ -207,5 +207,227 @@ TEST_F(LapContextTest, CurrentContextInLazyAccessorOnInterface) {
   EXPECT_EQ(8, call_count);
 }
 
+class PropertyNamesTest : public ObjectTest,
+                          public testing::WithParamInterface<bool> {
+ protected:
+  void SetUp() override {
+    ObjectTest::SetUp();
+    v8::Local<v8::Value> result = RunJS(R"js(
+       globalThis.result = {0: 0, 1: 1, a: 2, b: 3};
+       globalThis.result[2**32] = '4294967296';
+       globalThis.result[2**32-1] = '4294967295';
+       globalThis.result[2**32-2] = '4294967294';
+       globalThis.result[Symbol('symbol')] = true;
+       globalThis.result.__proto__ = {__proto__:null, 2: 4, 3: 5, c: 6, d: 7};
+       globalThis.result;)js");
+    object_ = result.As<v8::Object>();
+    if (GetParam()) {
+      // Warm up enum cache
+      v8::Local<v8::Value> count = RunJS(R"js(
+            let count = 0;
+            for (let i in globalThis.result) count++;
+            count;
+        )js");
+      EXPECT_EQ(count.As<v8::Int32>()->Value(), 11);
+    }
+  }
+
+  void CheckIsSymbolAt(v8::Local<v8::Array> properties, unsigned index,
+                       const char* name) {
+    v8::Local<v8::Context> context = isolate()->GetCurrentContext();
+    v8::Local<v8::Value> value =
+        properties->Get(context, v8::Integer::New(isolate(), index))
+            .ToLocalChecked();
+    EXPECT_TRUE(value->IsSymbol());
+    v8::String::Utf8Value symbol_name(
+        isolate(), Local<Symbol>::Cast(value)->Description());
+    if (strcmp(name, *symbol_name) != 0) {
+      FATAL("properties[%u] was Symbol('%s') instead of Symbol('%s').", index,
+            name, *symbol_name);
+    }
+  }
+
+  void CheckStringArray(v8::Local<v8::Array> properties, unsigned length,
+                        const char* names[]) {
+    v8::Local<v8::Context> context = isolate()->GetCurrentContext();
+    EXPECT_EQ(length, properties->Length());
+    for (unsigned i = 0; i < length; i++) {
+      v8::Local<v8::Value> value =
+          properties->Get(context, v8::Integer::New(isolate(), i))
+              .ToLocalChecked();
+      if (names[i] == nullptr) {
+        EXPECT_TRUE(value->IsSymbol());
+      } else {
+        v8::String::Utf8Value elm(isolate(), value);
+        if (strcmp(names[i], *elm) != 0) {
+          FATAL("properties[%u] was '%s' instead of '%s'.", i, *elm, names[i]);
+        }
+      }
+    }
+  }
+
+  v8::Local<Object> object_;
+  const v8::PropertyFilter default_filter =
+      static_cast<v8::PropertyFilter>(v8::ONLY_ENUMERABLE | v8::SKIP_SYMBOLS);
+  const v8::PropertyFilter include_symbols_filter = v8::ONLY_ENUMERABLE;
+  const v8::PropertyFilter only_symbols_filter =
+      static_cast<v8::PropertyFilter>(v8::ONLY_ENUMERABLE | v8::SKIP_STRINGS);
+};
+
+TEST_P(PropertyNamesTest, Test1) {
+  v8::Local<v8::Array> properties =
+      object_->GetPropertyNames(context()).ToLocalChecked();
+  const char* expected_properties[] = {"0", "1",          "4294967294", "a",
+                                       "b", "4294967296", "4294967295", "2",
+                                       "3", "c",          "d"};
+  CheckStringArray(properties, 11, expected_properties);
+  properties = object_
+                   ->GetPropertyNames(
+                       context(), v8::KeyCollectionMode::kIncludePrototypes,
+                       default_filter, v8::IndexFilter::kIncludeIndices)
+                   .ToLocalChecked();
+  CheckStringArray(properties, 11, expected_properties);
+}
+
+TEST_P(PropertyNamesTest, Test2) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(
+              context(), v8::KeyCollectionMode::kIncludePrototypes,
+              include_symbols_filter, v8::IndexFilter::kIncludeIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {"0", "1",          "4294967294", "a",
+                                       "b", "4294967296", "4294967295", nullptr,
+                                       "2", "3",          "c",          "d"};
+  CheckStringArray(properties, 12, expected_properties);
+  CheckIsSymbolAt(properties, 7, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test3) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(),
+                             v8::KeyCollectionMode::kIncludePrototypes,
+                             default_filter, v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties2[] = {"a",          "b", "4294967296",
+                                        "4294967295", "c", "d"};
+  CheckStringArray(properties, 6, expected_properties2);
+}
+
+TEST_P(PropertyNamesTest, Test4) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(
+              context(), v8::KeyCollectionMode::kIncludePrototypes,
+              include_symbols_filter, v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {"a",     "b", "4294967296", "4294967295",
+                                       nullptr, "c", "d"};
+  CheckStringArray(properties, 7, expected_properties);
+  CheckIsSymbolAt(properties, 4, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test5) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             default_filter, v8::IndexFilter::kIncludeIndices)
+          .ToLocalChecked();
+  const char* expected_properties3[] = {
+      "0", "1", "4294967294", "a", "b", "4294967296", "4294967295",
+  };
+  CheckStringArray(properties, 7, expected_properties3);
+}
+
+TEST_P(PropertyNamesTest, Test6) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             include_symbols_filter,
+                             v8::IndexFilter::kIncludeIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {
+      "0", "1", "4294967294", "a", "b", "4294967296", "4294967295", nullptr};
+  CheckStringArray(properties, 8, expected_properties);
+  CheckIsSymbolAt(properties, 7, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test7) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             default_filter, v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties4[] = {"a", "b", "4294967296", "4294967295"};
+  CheckStringArray(properties, 4, expected_properties4);
+}
+
+TEST_P(PropertyNamesTest, Test) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             include_symbols_filter,
+                             v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {"a", "b", "4294967296", "4294967295",
+                                       nullptr};
+  CheckStringArray(properties, 5, expected_properties);
+  CheckIsSymbolAt(properties, 4, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test8) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(),
+                             v8::KeyCollectionMode::kIncludePrototypes,
+                             only_symbols_filter, v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {nullptr};
+  CheckStringArray(properties, 1, expected_properties);
+  CheckIsSymbolAt(properties, 0, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test9) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             only_symbols_filter, v8::IndexFilter::kSkipIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {nullptr};
+  CheckStringArray(properties, 1, expected_properties);
+  CheckIsSymbolAt(properties, 0, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test10) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(
+              context(), v8::KeyCollectionMode::kIncludePrototypes,
+              only_symbols_filter, v8::IndexFilter::kIncludeIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {nullptr};
+  CheckStringArray(properties, 1, expected_properties);
+  CheckIsSymbolAt(properties, 0, "symbol");
+}
+
+TEST_P(PropertyNamesTest, Test11) {
+  v8::Local<v8::Array> properties =
+      object_
+          ->GetPropertyNames(context(), v8::KeyCollectionMode::kOwnOnly,
+                             only_symbols_filter,
+                             v8::IndexFilter::kIncludeIndices)
+          .ToLocalChecked();
+  const char* expected_properties[] = {nullptr};
+  CheckStringArray(properties, 1, expected_properties);
+  CheckIsSymbolAt(properties, 0, "symbol");
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    PropertyNamesTestGroup, PropertyNamesTest, testing::Bool(),
+    [](const testing::TestParamInfo<PropertyNamesTest::ParamType>& info) {
+      return info.param ? "enum_cache" : "no_enum_cache";
+    });
+
 }  // namespace
 }  // namespace v8

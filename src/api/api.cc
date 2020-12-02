@@ -77,8 +77,10 @@
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
+#include "src/objects/keys.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table-inl.h"
 #include "src/objects/property-descriptor.h"
@@ -4539,20 +4541,15 @@ MaybeLocal<Array> v8::Object::GetPropertyNames(
     KeyConversionMode key_conversion) {
   PREPARE_FOR_EXECUTION(context, Object, GetPropertyNames, Array);
   auto self = Utils::OpenHandle(this);
-  i::Handle<i::FixedArray> value;
-  i::KeyAccumulator accumulator(
-      isolate, static_cast<i::KeyCollectionMode>(mode),
-      static_cast<i::PropertyFilter>(property_filter));
-  accumulator.set_skip_indices(index_filter == IndexFilter::kSkipIndices);
-  has_pending_exception = accumulator.CollectKeys(self, self).IsNothing();
+  i::Handle<i::JSArray> result;
+  has_pending_exception =
+      !(i::KeyAccumulator::GetKeysAsJSArray(
+            self, static_cast<i::KeyCollectionMode>(mode),
+            static_cast<i::PropertyFilter>(property_filter),
+            static_cast<i::GetKeysConversion>(key_conversion), false,
+            index_filter == IndexFilter::kSkipIndices))
+           .ToHandle(&result);
   RETURN_ON_FAILED_EXECUTION(Array);
-  value =
-      accumulator.GetKeys(static_cast<i::GetKeysConversion>(key_conversion));
-  DCHECK(self->map().EnumLength() == i::kInvalidEnumCacheSentinel ||
-         self->map().EnumLength() == 0 ||
-         self->map().instance_descriptors(kRelaxedLoad).enum_cache().keys() !=
-             *value);
-  auto result = isolate->factory()->NewJSArrayWithElements(value);
   RETURN_ESCAPED(Utils::ToLocal(result));
 }
 

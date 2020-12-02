@@ -275,12 +275,13 @@ Object GetOwnPropertyKeys(Isolate* isolate, BuiltinArguments args,
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
                                      Object::ToObject(isolate, object));
-  Handle<FixedArray> keys;
+  Handle<JSArray> array;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, keys,
-      KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly, filter,
-                              GetKeysConversion::kConvertToString));
-  return *isolate->factory()->NewJSArrayWithElements(keys);
+      isolate, array,
+      KeyAccumulator::GetKeysAsJSArray(receiver, KeyCollectionMode::kOwnOnly,
+                                       filter,
+                                       GetKeysConversion::kConvertToString));
+  return *array;
 }
 
 }  // namespace

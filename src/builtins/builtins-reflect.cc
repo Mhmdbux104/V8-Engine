@@ -85,13 +85,13 @@ BUILTIN(ReflectOwnKeys) {
                                   "Reflect.ownKeys")));
   }
 
-  Handle<FixedArray> keys;
+  Handle<JSArray> array;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, keys,
-      KeyAccumulator::GetKeys(Handle<JSReceiver>::cast(target),
-                              KeyCollectionMode::kOwnOnly, ALL_PROPERTIES,
-                              GetKeysConversion::kConvertToString));
-  return *isolate->factory()->NewJSArrayWithElements(keys);
+      isolate, array,
+      KeyAccumulator::GetKeysAsJSArray(
+          Handle<JSReceiver>::cast(target), KeyCollectionMode::kOwnOnly,
+          ALL_PROPERTIES, GetKeysConversion::kConvertToString));
+  return *array;
 }
 
 // ES6 section 26.1.13 Reflect.set
