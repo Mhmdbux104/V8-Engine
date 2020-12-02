@@ -2927,6 +2927,36 @@ Handle<JSMap> GetNameTable(Isolate* isolate,
   return name_table;
 }
 
+// Look up a  JSMap with name->index mappings from an ordered list of names.
+Handle<JSMap> GetOrCreateNameTable(
+    Handle<WasmInstanceObject> instance, const char* table_name,
+    std::vector<Handle<String>> (*generate_names_callback)(
+        Handle<WasmInstanceObject>)) {
+  Isolate* isolate = instance->GetIsolate();
+  Handle<Object> tables;
+  Handle<Object> name_table;
+  Handle<String> table_name_string =
+      isolate->factory()->InternalizeUtf8String(table_name);
+  Handle<Name> symbol = isolate->factory()->wasm_api_name_tables();
+  bool has_tables =
+      Object::GetProperty(isolate, instance, symbol).ToHandle(&tables) &&
+      !tables->IsUndefined();
+  if (has_tables) {
+    if (Object::GetProperty(isolate, tables, table_name_string)
+            .ToHandle(&name_table)) {
+      DCHECK(name_table->IsUndefined() || name_table->IsJSMap());
+      if (!name_table->IsUndefined()) return Handle<JSMap>::cast(name_table);
+    }
+  } else {
+    tables = isolate->factory()->NewJSObjectWithNullProto();
+    Object::SetProperty(isolate, instance, symbol, tables).Check();
+  }
+
+  name_table = GetNameTable(isolate, generate_names_callback(instance));
+  Object::SetProperty(isolate, tables, table_name_string, name_table).Check();
+  return Handle<JSMap>::cast(name_table);
+}
+
 // Produce a JSProxy with a given name table and get and has trap handlers.
 Handle<JSProxy> GetJSProxy(
     WasmFrame* frame, Handle<JSMap> name_table,
@@ -3032,37 +3062,43 @@ Handle<JSProxy> WasmJs::GetJSDebugProxy(WasmFrame* frame) {
                  HasTrapCallback<HasLocalImpl>);
   JSObject::AddProperty(isolate, target, "locals", locals, READ_ONLY);
 
-  auto global_name_table = GetNameTable(isolate, GetGlobalNames(instance));
+  auto global_name_table =
+      GetOrCreateNameTable(instance, "globals", GetGlobalNames);
   auto globals =
       GetJSProxy(frame, global_name_table, GetTrapCallback<GetGlobalImpl>,
                  HasTrapCallback<HasGlobalImpl>);
   JSObject::AddProperty(isolate, target, "globals", globals, READ_ONLY);
 
-  auto function_name_table = GetNameTable(isolate, GetFunctionNames(instance));
+  auto function_name_table =
+      GetOrCreateNameTable(instance, "functions", GetFunctionNames);
   auto functions =
       GetJSProxy(frame, function_name_table, GetTrapCallback<GetFunctionImpl>,
                  HasTrapCallback<HasFunctionImpl>);
   JSObject::AddProperty(isolate, target, "functions", functions, READ_ONLY);
 
-  auto memory_name_table = GetNameTable(isolate, GetMemoryNames(instance));
+  auto memory_name_table =
+      GetOrCreateNameTable(instance, "memories", GetMemoryNames);
   auto memories =
       GetJSProxy(frame, memory_name_table, GetTrapCallback<GetMemoryImpl>,
                  HasTrapCallback<HasMemoryImpl>);
   JSObject::AddProperty(isolate, target, "memories", memories, READ_ONLY);
 
-  auto table_name_table = GetNameTable(isolate, GetTableNames(instance));
+  auto table_name_table =
+      GetOrCreateNameTable(instance, "tables", GetTableNames);
   auto tables =
       GetJSProxy(frame, table_name_table, GetTrapCallback<GetTableImpl>,
                  HasTrapCallback<HasTableImpl>);
   JSObject::AddProperty(isolate, target, "tables", tables, READ_ONLY);
 
-  auto import_name_table = GetNameTable(isolate, GetImportNames(instance));
+  auto import_name_table =
+      GetOrCreateNameTable(instance, "imports", GetImportNames);
   auto imports =
       GetJSProxy(frame, import_name_table, GetTrapCallback<GetImportImpl>,
                  HasTrapCallback<HasImportImpl>);
   JSObject::AddProperty(isolate, target, "imports", imports, READ_ONLY);
 
-  auto export_name_table = GetNameTable(isolate, GetExportNames(instance));
+  auto export_name_table =
+      GetOrCreateNameTable(instance, "exports", GetExportNames);
   auto exports =
       GetJSProxy(frame, export_name_table, GetTrapCallback<GetExportImpl>,
                  HasTrapCallback<HasExportImpl>);
