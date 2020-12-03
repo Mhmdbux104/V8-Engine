@@ -170,7 +170,7 @@ export class Profile {
         return this.CodeState.IGNITION;
       case '-':
         return this.CodeState.NATIVE_CONTEXT_INDEPENDENT;
-      case '=':
+      case '+':
         return this.CodeState.TURBOPROP;
       case '*':
         return this.CodeState.TURBOFAN;
