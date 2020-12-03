@@ -54,6 +54,9 @@ SourceTextModuleInfo SourceTextModule::info() const {
   return GetSharedFunctionInfo().scope_info().ModuleDescriptorInfo();
 }
 
+BOOL_ACCESSORS(ModuleRequest, flags, import_assertions_are_filtered,
+               ImportAssertionsAreFilteredBit::kShift)
+
 OBJECT_CONSTRUCTORS_IMPL(SourceTextModuleInfo, FixedArray)
 CAST_ACCESSOR(SourceTextModuleInfo)
 

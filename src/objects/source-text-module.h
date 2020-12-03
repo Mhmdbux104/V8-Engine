@@ -252,6 +252,19 @@ class ModuleRequest
                                    Handle<FixedArray> import_assertions,
                                    int position);
 
+  // Public getter is non-const since the first call replaces the original
+  // import assertions with a new list filtered by the result of
+  // HostGetSupportedImportAssertions.
+  FixedArray import_assertions();
+
+ private:
+  using TorqueGeneratedModuleRequest::import_assertions_internal;
+  using TorqueGeneratedModuleRequest::set_import_assertions_internal;
+  DECL_BOOLEAN_ACCESSORS(import_assertions_are_filtered)
+
+  // Bits for flags.
+  DEFINE_TORQUE_GENERATED_MODULE_REQUEST_FLAGS()
+ public:
   // The number of entries in the import_assertions FixedArray that are used for
   // a single assertion.
   static const size_t kAssertionEntrySize = 3;
