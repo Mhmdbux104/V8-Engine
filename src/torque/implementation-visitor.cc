@@ -1729,10 +1729,7 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
   o << " " << macro_prefix << name << "(";
 
   bool first = true;
-  if (output_type_ == OutputType::kCC) {
-    first = false;
-    o << "Isolate* isolate";
-  } else if (pass_code_assembler_state) {
+  if (output_type_ == OutputType::kCSA && pass_code_assembler_state) {
     first = false;
     o << "compiler::CodeAssemblerState* state_";
   }
@@ -3392,13 +3389,16 @@ class FieldOffsetsGenerator {
     }
 
     // We don't know statically how much space an indexed field takes, so report
-    // it as zero.
+    // it as zero. If the field's offset is not known, then don't output an
+    // incorrect offset value as it could only cause problems.
     std::string size_string = "0";
     if (!f.index.has_value()) {
       size_t field_size;
       std::tie(field_size, size_string) = f.GetFieldSizeInformation();
     }
-    WriteField(f, size_string);
+    if (f.offset.has_value()) {
+      WriteField(f, size_string);
+    }
   }
 
   void Finish() {
@@ -3682,6 +3682,8 @@ class CppClassGenerator {
 
   void GenerateClassCasts();
 
+  std::string GetFieldOffsetForAccessor(const Field& f);
+
   const ClassType* type_;
   const ClassType* super_;
   const std::string name_;
@@ -3919,11 +3921,18 @@ std::string GenerateRuntimeTypeCheck(const Type* type,
 void GenerateBoundsDCheck(std::ostream& os, const std::string& index,
                           const ClassType* type, const Field& f) {
   os << "  DCHECK_GE(" << index << ", 0);\n";
+  std::string length_expression;
   if (base::Optional<NameAndType> array_length =
           ExtractSimpleFieldArraySize(*type, *f.index)) {
-    os << "  DCHECK_LT(" << index << ", this->" << array_length->name
-       << "());\n";
+    length_expression = "this ->" + array_length->name + "()";
+  } else {
+    // The length is element 2 in the flattened field slice.
+    length_expression =
+        "static_cast<int>(std::get<2>(" +
+        Callable::PrefixNameForCCOutput(type->GetSliceMacroName(f)) +
+        "(*static_cast<const D*>(this))))";
   }
+  os << "  DCHECK_LT(" << index << ", " << length_expression << ");\n";
 }
 }  // namespace
 
@@ -3956,6 +3965,16 @@ void CppClassGenerator::GenerateFieldAccessor(const Field& f) {
       .Position(f.pos);
 }
 
+std::string CppClassGenerator::GetFieldOffsetForAccessor(const Field& f) {
+  if (f.offset.has_value()) {
+    return "k" + CamelifyString(f.name_and_type.name) + "Offset";
+  }
+  // The offset is element 1 in the flattened field slice.
+  return "static_cast<int>(std::get<1>(" +
+         Callable::PrefixNameForCCOutput(type_->GetSliceMacroName(f)) +
+         "(*static_cast<const D*>(this))))";
+}
+
 void CppClassGenerator::GenerateFieldAccessorForUntagged(const Field& f) {
   DCHECK(!f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType()));
   const Type* field_type = f.name_and_type.type;
@@ -3971,7 +3990,7 @@ void CppClassGenerator::GenerateFieldAccessorForUntagged(const Field& f) {
   }
   const std::string& name = f.name_and_type.name;
   const std::string type = constexpr_version->GetGeneratedTypeName();
-  std::string offset = "k" + CamelifyString(name) + "Offset";
+  std::string offset = GetFieldOffsetForAccessor(f);
 
   // Generate declarations in header.
   if (f.index) {
@@ -4028,7 +4047,7 @@ void CppClassGenerator::GenerateFieldAccessorForSmi(const Field& f) {
   // Follow the convention to create Smi accessors with type int.
   const std::string type = "int";
   const std::string& name = f.name_and_type.name;
-  const std::string offset = "k" + CamelifyString(name) + "Offset";
+  const std::string offset = GetFieldOffsetForAccessor(f);
 
   // Generate declarations in header.
   if (f.index) {
@@ -4049,7 +4068,7 @@ void CppClassGenerator::GenerateFieldAccessorForSmi(const Field& f) {
   if (f.index) {
     GenerateBoundsDCheck(inl_, "i", type_, f);
     inl_ << "  int offset = " << offset << " + i * kTaggedSize;\n";
-    inl_ << "  return this->template ReadField<Smi>(offset).value();\n";
+    inl_ << "  return TaggedField<Smi>::load(*this, offset).value();\n";
     inl_ << "}\n";
   } else {
     inl_ << "  return TaggedField<Smi, " << offset
@@ -4080,7 +4099,7 @@ void CppClassGenerator::GenerateFieldAccessorForTagged(const Field& f) {
   const Type* field_type = f.name_and_type.type;
   DCHECK(field_type->IsSubtypeOf(TypeOracle::GetTaggedType()));
   const std::string& name = f.name_and_type.name;
-  std::string offset = "k" + CamelifyString(name) + "Offset";
+  std::string offset = GetFieldOffsetForAccessor(f);
   bool strong_pointer = field_type->IsSubtypeOf(TypeOracle::GetObjectType());
 
   std::string type = field_type->UnhandlifiedCppTypeName();
@@ -4628,7 +4647,7 @@ void GenerateClassFieldVerifier(const std::string& class_name,
                 << length << ") = "
                 << Callable::PrefixNameForCCOutput(
                        class_type.GetSliceMacroName(f))
-                << "(isolate, o);\n";
+                << "(o);\n";
 
     // Slices use intptr, but TaggedField<T>.load() uses int, so verify that
     // such a cast is valid.

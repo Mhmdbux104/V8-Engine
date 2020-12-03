@@ -11,8 +11,10 @@
 #include "src/init/bootstrapper.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/scope-info-inl.h"
 #include "src/objects/string-set-inl.h"
 #include "src/roots/roots.h"
+#include "torque-generated/runtime-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -216,10 +218,10 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
         HasContextExtensionSlotBit::encode(scope->HasContextExtensionSlot()) |
         IsReplModeScopeBit::encode(scope->is_repl_mode_scope()) |
         HasLocalsBlockListBit::encode(false);
-    scope_info.SetFlags(flags);
+    scope_info.set_flags(flags);
 
-    scope_info.SetParameterCount(parameter_count);
-    scope_info.SetContextLocalCount(context_local_count);
+    scope_info.set_parameter_count(parameter_count);
+    scope_info.set_context_local_count(context_local_count);
 
     // Add context locals' names and info, module variables' names and info.
     // Context locals are added using their index.
@@ -416,10 +418,10 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
       PrivateNameLookupSkipsOuterClassBit::encode(false) |
       HasContextExtensionSlotBit::encode(true) |
       IsReplModeScopeBit::encode(false) | HasLocalsBlockListBit::encode(false);
-  scope_info->SetFlags(flags);
+  scope_info->set_flags(flags);
 
-  scope_info->SetParameterCount(0);
-  scope_info->SetContextLocalCount(0);
+  scope_info->set_parameter_count(0);
+  scope_info->set_context_local_count(0);
 
   int index = kVariablePartIndex;
   DCHECK_EQ(index, scope_info->ReceiverInfoIndex());
@@ -496,9 +498,9 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
       PrivateNameLookupSkipsOuterClassBit::encode(false) |
       HasContextExtensionSlotBit::encode(is_native_context) |
       IsReplModeScopeBit::encode(false) | HasLocalsBlockListBit::encode(false);
-  scope_info->SetFlags(flags);
-  scope_info->SetParameterCount(parameter_count);
-  scope_info->SetContextLocalCount(context_local_count);
+  scope_info->set_flags(flags);
+  scope_info->set_parameter_count(parameter_count);
+  scope_info->set_context_local_count(context_local_count);
 
   int index = kVariablePartIndex;
 
@@ -564,7 +566,7 @@ Handle<ScopeInfo> ScopeInfo::RecreateWithBlockList(
   // blocklist field, so {LocalsBlockListIndex} returns the correct value.
   scope_info->CopyElements(isolate, 0, *original, 0, kVariablePartIndex,
                            WriteBarrierMode::UPDATE_WRITE_BARRIER);
-  scope_info->SetFlags(
+  scope_info->set_flags(
       HasLocalsBlockListBit::update(scope_info->Flags(), true));
 
   // Copy the dynamic part including the provided blocklist:
@@ -575,7 +577,7 @@ Handle<ScopeInfo> ScopeInfo::RecreateWithBlockList(
       isolate, kVariablePartIndex, *original, kVariablePartIndex,
       scope_info->LocalsBlockListIndex() - kVariablePartIndex,
       WriteBarrierMode::UPDATE_WRITE_BARRIER);
-  scope_info->set(scope_info->LocalsBlockListIndex(), *blocklist);
+  scope_info->set_locals_block_list(0, *blocklist);
   scope_info->CopyElements(
       isolate, scope_info->LocalsBlockListIndex() + 1, *original,
       scope_info->LocalsBlockListIndex(),
@@ -700,7 +702,7 @@ void ScopeInfo::SetFunctionName(Object name) {
 
 void ScopeInfo::SetInferredFunctionName(String name) {
   DCHECK(HasInferredFunctionName());
-  set(InferredFunctionNameIndex(), name);
+  set_inferred_function_name(0, name);
 }
 
 bool ScopeInfo::HasOuterScopeInfo() const {
@@ -714,7 +716,7 @@ bool ScopeInfo::IsDebugEvaluateScope() const {
 void ScopeInfo::SetIsDebugEvaluateScope() {
   CHECK(!IsEmpty());
   DCHECK_EQ(scope_type(), WITH_SCOPE);
-  SetFlags(Flags() | IsDebugEvaluateScopeBit::encode(true));
+  set_flags(Flags() | IsDebugEvaluateScopeBit::encode(true));
 }
 
 bool ScopeInfo::PrivateNameLookupSkipsOuterClass() const {
@@ -731,7 +733,7 @@ bool ScopeInfo::HasLocalsBlockList() const {
 
 StringSet ScopeInfo::LocalsBlockList() const {
   DCHECK(HasLocalsBlockList());
-  return StringSet::cast(get(LocalsBlockListIndex()));
+  return StringSet::cast(locals_block_list(0));
 }
 
 bool ScopeInfo::HasContext() const { return ContextLength() > 0; }
@@ -743,7 +745,7 @@ Object ScopeInfo::FunctionName() const {
 
 Object ScopeInfo::InferredFunctionName() const {
   DCHECK(HasInferredFunctionName());
-  return get(InferredFunctionNameIndex());
+  return inferred_function_name(0);
 }
 
 String ScopeInfo::FunctionDebugName() const {
@@ -778,65 +780,46 @@ void ScopeInfo::SetPositionInfo(int start, int end) {
 
 ScopeInfo ScopeInfo::OuterScopeInfo() const {
   DCHECK(HasOuterScopeInfo());
-  return ScopeInfo::cast(get(OuterScopeInfoIndex()));
+  return ScopeInfo::cast(outer_scope_info(0));
 }
 
 SourceTextModuleInfo ScopeInfo::ModuleDescriptorInfo() const {
   DCHECK(scope_type() == MODULE_SCOPE);
-  return SourceTextModuleInfo::cast(get(ModuleInfoIndex()));
+  return SourceTextModuleInfo::cast(module_info(0));
 }
 
 String ScopeInfo::ContextLocalName(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalNamesIndex() + var;
-  return String::cast(get(info_index));
+  return context_local_names(var);
 }
 
 VariableMode ScopeInfo::ContextLocalMode(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return VariableModeField::decode(value);
 }
 
 IsStaticFlag ScopeInfo::ContextLocalIsStaticFlag(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return IsStaticFlagField::decode(value);
 }
 
 InitializationFlag ScopeInfo::ContextLocalInitFlag(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return InitFlagField::decode(value);
 }
 
 bool ScopeInfo::ContextLocalIsParameter(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return ParameterNumberField::decode(value) != ParameterNumberField::kMax;
 }
 
 uint32_t ScopeInfo::ContextLocalParameterNumber(int var) const {
   DCHECK(ContextLocalIsParameter(var));
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return ParameterNumberField::decode(value);
 }
 
 MaybeAssignedFlag ScopeInfo::ContextLocalMaybeAssignedFlag(int var) const {
-  DCHECK_LE(0, var);
-  DCHECK_LT(var, ContextLocalCount());
-  int info_index = ContextLocalInfosIndex() + var;
-  int value = Smi::ToInt(get(info_index));
+  int value = context_local_infos(var);
   return MaybeAssignedFlagField::decode(value);
 }
 
@@ -860,7 +843,7 @@ int ScopeInfo::ModuleIndex(String name, VariableMode* mode,
   DCHECK_NOT_NULL(init_flag);
   DCHECK_NOT_NULL(maybe_assigned_flag);
 
-  int module_vars_count = Smi::ToInt(get(ModuleVariableCountIndex()));
+  int module_vars_count = module_variable_count(0);
   int entry = ModuleVariablesIndex();
   for (int i = 0; i < module_vars_count; ++i) {
     String var_name = String::cast(get(entry + kModuleVariableNameOffset));
@@ -890,7 +873,7 @@ int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
   if (scope_info.IsEmpty()) return -1;
 
   int start = scope_info.ContextLocalNamesIndex();
-  int end = start + scope_info.ContextLocalCount();
+  int end = start + scope_info.context_local_count();
   for (int i = start; i < end; ++i) {
     if (name != scope_info.get(i)) continue;
     int var = i - start;
@@ -909,7 +892,7 @@ int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
 
 int ScopeInfo::SavedClassVariableContextLocalIndex() const {
   if (HasSavedClassVariableIndexBit::decode(Flags())) {
-    int index = Smi::ToInt(get(SavedClassVariableInfoIndex()));
+    int index = saved_class_variable_info(0);
     return index - Context::MIN_CONTEXT_SLOTS;
   }
   return -1;
@@ -918,7 +901,7 @@ int ScopeInfo::SavedClassVariableContextLocalIndex() const {
 int ScopeInfo::ReceiverContextSlotIndex() const {
   if (ReceiverVariableBits::decode(Flags()) ==
       VariableAllocationInfo::CONTEXT) {
-    return Smi::ToInt(get(ReceiverInfoIndex()));
+    return receiver_info(0);
   }
   return -1;
 }
@@ -992,7 +975,7 @@ void ScopeInfo::ModuleVariable(int i, String* name, int* index,
                                InitializationFlag* init_flag,
                                MaybeAssignedFlag* maybe_assigned_flag) {
   DCHECK_LE(0, i);
-  DCHECK_LT(i, Smi::ToInt(get(ModuleVariableCountIndex())));
+  DCHECK_LT(i, module_variable_count(0));
 
   int entry = ModuleVariablesIndex() + i * kModuleVariableEntryLength;
   int properties = Smi::ToInt(get(entry + kModuleVariablePropertiesOffset));
