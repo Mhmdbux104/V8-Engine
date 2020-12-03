@@ -19,6 +19,7 @@ using v8::Location;
 using v8::MaybeLocal;
 using v8::Module;
 using v8::ModuleRequest;
+using v8::PrimitiveArray;
 using v8::Promise;
 using v8::ScriptCompiler;
 using v8::ScriptOrigin;
@@ -172,6 +173,19 @@ MaybeLocal<Module> ResolveCallbackWithImportAssertions(
   }
 }
 
+Local<PrimitiveArray> GetSupportedImportAssertionsCallbackWithExtraAssertions(
+    Local<Context> context) {
+  Isolate* isolate = context->GetIsolate();
+
+  Local<PrimitiveArray> supported_import_assertions =
+      PrimitiveArray::New(isolate, 3);
+
+  supported_import_assertions->Set(isolate, 0, v8_str(isolate, "extra0"));
+  supported_import_assertions->Set(isolate, 1, v8_str(isolate, "a"));
+  supported_import_assertions->Set(isolate, 2, v8_str(isolate, "extra1"));
+  return supported_import_assertions;
+}
+
 TEST(ModuleInstantiationWithImportAssertions) {
   bool prev_top_level_await = i::FLAG_harmony_top_level_await;
   bool prev_import_assertions = i::FLAG_harmony_import_assertions;
@@ -179,6 +193,8 @@ TEST(ModuleInstantiationWithImportAssertions) {
   for (auto top_level_await : {true, false}) {
     i::FLAG_harmony_top_level_await = top_level_await;
     Isolate* isolate = CcTest::isolate();
+    isolate->SetHostGetSupportedImportAssertionsCallback(
+        GetSupportedImportAssertionsCallbackWithExtraAssertions);
     HandleScope scope(isolate);
     LocalContext env;
     v8::TryCatch try_catch(isolate);
@@ -187,7 +203,7 @@ TEST(ModuleInstantiationWithImportAssertions) {
     {
       Local<String> source_text = v8_str(
           "import './foo.js' assert { };\n"
-          "export {} from './bar.js' assert { a: 'b' };");
+          "export {} from './bar.js' assert { a: 'b', c: 'd' };");
       ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
       ScriptCompiler::Source source(source_text, origin);
       module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
@@ -268,6 +284,71 @@ TEST(ModuleInstantiationWithImportAssertions) {
     } else {
       CHECK(!result.IsEmpty());
       ExpectInt32("Object.expando", 42);
+    }
+    CHECK(!try_catch.HasCaught());
+  }
+  i::FLAG_harmony_top_level_await = prev_top_level_await;
+  i::FLAG_harmony_import_assertions = prev_import_assertions;
+}
+
+TEST(ModuleInstantiationWithImportAssertionsWithoutSupportedCallback) {
+  bool prev_top_level_await = i::FLAG_harmony_top_level_await;
+  bool prev_import_assertions = i::FLAG_harmony_import_assertions;
+  i::FLAG_harmony_import_assertions = true;
+  for (auto top_level_await : {true, false}) {
+    i::FLAG_harmony_top_level_await = top_level_await;
+    Isolate* isolate = CcTest::isolate();
+    HandleScope scope(isolate);
+    LocalContext env;
+    v8::TryCatch try_catch(isolate);
+
+    Local<Module> module;
+    {
+      Local<String> source_text =
+          v8_str("import './foo.js' assert { a: 'b' };");
+      ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+      ScriptCompiler::Source source(source_text, origin);
+      module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      Local<FixedArray> module_requests = module->GetModuleRequests();
+      CHECK_EQ(1, module_requests->Length());
+      Local<ModuleRequest> module_request_0 =
+          module_requests->Get(env.local(), 0).As<ModuleRequest>();
+      CHECK(v8_str("./foo.js")->StrictEquals(module_request_0->GetSpecifier()));
+      int offset = module_request_0->GetSourceOffset();
+      CHECK_EQ(7, offset);
+      Location loc = module->SourceOffsetToLocation(offset);
+      CHECK_EQ(0, loc.GetLineNumber());
+      CHECK_EQ(7, loc.GetColumnNumber());
+      // No HostGetSupportedImportAssertionsCallback was provided, so no import
+      // assertions should be visible on the API surface.
+      CHECK_EQ(0, module_request_0->GetImportAssertions()->Length());
+    }
+
+    // foo.js
+    {
+      Local<String> source_text = v8_str("Object.expando = 40");
+      ScriptOrigin origin = ModuleOrigin(v8_str("foo.js"), CcTest::isolate());
+      ScriptCompiler::Source source(source_text, origin);
+      fooModule =
+          ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+    }
+
+    CHECK(module
+              ->InstantiateModule(env.local(),
+                                  ResolveCallbackWithImportAssertions)
+              .FromJust());
+    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+
+    MaybeLocal<Value> result = module->Evaluate(env.local());
+    CHECK_EQ(Module::kEvaluated, module->GetStatus());
+    if (i::FLAG_harmony_top_level_await) {
+      Local<Promise> promise = Local<Promise>::Cast(result.ToLocalChecked());
+      CHECK_EQ(promise->State(), v8::Promise::kFulfilled);
+      CHECK(promise->Result()->IsUndefined());
+    } else {
+      CHECK(!result.IsEmpty());
+      ExpectInt32("Object.expando", 40);
     }
     CHECK(!try_catch.HasCaught());
   }

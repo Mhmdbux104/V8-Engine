@@ -4205,6 +4205,23 @@ MaybeHandle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
   return import_meta;
 }
 
+void Isolate::SetHostGetSupportedImportAssertionsCallback(
+    HostGetSupportedImportAssertionsCallback callback) {
+  host_get_supported_assertions_callback_ = callback;
+}
+
+Handle<FixedArray> Isolate::RunHostGetSupportedImportAssertionsCallback() {
+  if (host_get_supported_assertions_callback_ != nullptr) {
+    v8::Local<v8::Context> api_context =
+        v8::Utils::ToLocal(Handle<Context>(native_context()));
+    v8::Local<v8::PrimitiveArray> api_supported_assertions =
+        host_get_supported_assertions_callback_(api_context);
+    return Utils::OpenHandle(*api_supported_assertions);
+  } else {
+    return ReadOnlyRoots(this).empty_fixed_array_handle();
+  }
+}
+
 void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
   host_initialize_import_meta_object_callback_ = callback;

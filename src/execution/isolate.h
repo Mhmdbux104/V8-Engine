@@ -1528,6 +1528,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   MaybeHandle<JSObject> RunHostInitializeImportMetaObjectCallback(
       Handle<SourceTextModule> module);
 
+  void SetHostGetSupportedImportAssertionsCallback(
+      HostGetSupportedImportAssertionsCallback callback);
+  Handle<FixedArray> RunHostGetSupportedImportAssertionsCallback();
+
   void RegisterEmbeddedFileWriter(EmbeddedFileWriterInterface* writer) {
     embedded_file_writer_ = writer;
   }
@@ -1820,6 +1824,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   PromiseHook promise_hook_ = nullptr;
   HostImportModuleDynamicallyCallback host_import_module_dynamically_callback_ =
       nullptr;
+  HostGetSupportedImportAssertionsCallback
+      host_get_supported_assertions_callback_ = nullptr;
   HostInitializeImportMetaObjectCallback
       host_initialize_import_meta_object_callback_ = nullptr;
   base::Mutex rail_mutex_;

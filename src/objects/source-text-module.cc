@@ -1188,5 +1188,57 @@ void SourceTextModule::Reset(Isolate* isolate,
   module->set_dfs_ancestor_index(-1);
 }
 
+FixedArray ModuleRequest::import_assertions() {
+  if (!import_assertions_are_filtered()) {
+    set_import_assertions_are_filtered(true);
+
+    // The common case is that no import assertions are present, so only bother
+    // with HostGetSupportedImportAssertionsCallback if we have some to filter
+    // in the first place.
+    if (import_assertions_internal().length() > 0) {
+      Isolate* isolate = GetIsolate();
+      Handle<FixedArray> unfiltered_assertions(import_assertions_internal(),
+                                               isolate);
+      Handle<FixedArray> filtered_assertions =
+          isolate->factory()->NewFixedArray(unfiltered_assertions->length());
+      Handle<FixedArray> supported_assertions =
+          isolate->RunHostGetSupportedImportAssertionsCallback();
+      // This is O(m * n) where m is the number of import assertions in this
+      // request and n is the number of supported assertions.  Both m and n are
+      // expected to be quite small, with m being 0 in the common case and n
+      // currently expected to be at most 1 since "type" is the only import
+      // assertion in use at the time of this writing. So for now we go with
+      // this simple nested loop approach, which should not result in a larger
+      // than necessary performance cost unless more than a few additional
+      // import assertions are standardized.
+      int filtered_assertions_index = 0;
+      for (int i = 0; i < unfiltered_assertions->length();
+           i += kAssertionEntrySize) {
+        Handle<String> assertion_key(
+            String::cast(unfiltered_assertions->get(i)), isolate);
+        for (int j = 0; j < supported_assertions->length(); j++) {
+          Handle<String> supported_assertion(
+              String::cast(supported_assertions->get(j)), isolate);
+          if (assertion_key->Equals(*supported_assertion)) {
+            filtered_assertions->set(filtered_assertions_index,
+                                     unfiltered_assertions->get(i));
+            filtered_assertions->set(filtered_assertions_index + 1,
+                                     unfiltered_assertions->get(i + 1));
+            filtered_assertions->set(filtered_assertions_index + 2,
+                                     unfiltered_assertions->get(i + 2));
+            filtered_assertions_index += kAssertionEntrySize;
+            break;
+          }
+        }
+      }
+
+      set_import_assertions_internal(*FixedArray::ShrinkOrEmpty(
+          isolate, filtered_assertions, filtered_assertions_index));
+    }
+  }
+
+  return import_assertions_internal();
+}
+
 }  // namespace internal
 }  // namespace v8
