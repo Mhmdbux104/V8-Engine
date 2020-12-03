@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4510f865_5199d29b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-03T16:04:09Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\n\nFYI: I added two tsan bots explicitly to the CQ.",
+      "revId": "23e25a12a73d829353b86737f8003d87e6de1c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
