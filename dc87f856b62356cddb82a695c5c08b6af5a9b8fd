@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9565d6c_3c39f824",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T19:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d347d6fc_026d17ba",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37de5893_b29c4ea6",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-03T15:29:59Z",
       "side": 1,
       "message": "Please add a DCHECK(IsValid(next4_));",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeefae2_03fb6a29",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T19:26:39Z",
+      "side": 1,
+      "message": "Done (before the last \u0027if\u0027).",
+      "parentUuid": "37de5893_b29c4ea6",
       "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a965f47d_329f7ba1",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T19:26:39Z",
+      "side": 1,
+      "message": "Done (before updating end_).",
+      "parentUuid": "64cfb270_9a9bf32b",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a2c3623_c4815215",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2adee2_81725173",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T19:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2c3623_c4815215",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bde78ef_e024b46e",
@@ -99,6 +171,24 @@
       "writtenOn": "2020-12-03T15:29:59Z",
       "side": 1,
       "message": "How about other calls to AllocateSpillSlot, esp. the one in InstructionSelector::VisitStackSlot?",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04d8918_53bed179",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T19:26:39Z",
+      "side": 1,
+      "message": "Ah, I had interpreted InstructionSelector::VisitStackSlot to be for reserving larger areas. I see now that this is for a given rep, so should also be aligned. That requires changes to all instruction selectors, except MIPS which have this already.",
+      "parentUuid": "9bde78ef_e024b46e",
       "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
