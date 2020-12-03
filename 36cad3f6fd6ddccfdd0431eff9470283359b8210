@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2803948_2d72dbff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-03T14:29:44Z",
+      "side": 1,
+      "message": "Note: replaced by https://chromium-review.googlesource.com/c/v8/v8/+/2571341.",
+      "revId": "36cad3f6fd6ddccfdd0431eff9470283359b8210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
