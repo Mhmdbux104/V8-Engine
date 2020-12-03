@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfec6058_051f0713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T08:11:36Z",
+      "side": 1,
+      "message": "Thanks for fixing this so quickly. Please leave the compiler change out of the CL, I\u0027m still experimenting with that.",
+      "revId": "241c1a92fc444d6097923cf3ff03c68e4f45b4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
