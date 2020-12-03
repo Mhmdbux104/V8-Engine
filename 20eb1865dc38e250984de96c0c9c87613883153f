@@ -238,6 +238,24 @@
       "parentUuid": "14b2a517_b80a9dd1",
       "revId": "20eb1865dc38e250984de96c0c9c87613883153f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2ddc86_2a258860",
+        "filename": "test/mjsunit/regress/wasm/regress-11206.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-03T09:57:50Z",
+      "side": 1,
+      "message": "+1, we have them in other wasm tests as well.\nAs long as no one runs clang-format on the file, it should not matter though...",
+      "parentUuid": "c4f82f85_08ba2041",
+      "revId": "20eb1865dc38e250984de96c0c9c87613883153f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

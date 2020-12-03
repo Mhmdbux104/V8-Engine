@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aa2fd6_4f563252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-03T09:57:50Z",
+      "side": 1,
+      "message": "Thanks for taking over this bug, Andreas. It would have taken me ages to find this fix :) ",
+      "revId": "74a7b902ce49dc796051eb6debfac6bccca276b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce2f86b_a4bdbd0c",
+        "filename": "test/mjsunit/regress/wasm/regress-11206.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-03T09:57:50Z",
+      "side": 1,
+      "message": "nit: I think you mixed up odd and even here.",
+      "revId": "74a7b902ce49dc796051eb6debfac6bccca276b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
