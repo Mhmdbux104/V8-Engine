@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ca6769_8b03f0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-03T08:34:45Z",
+      "side": 1,
+      "message": "only did a cursory read-through (not really assessing the correctness like ishell@ did)",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f266cdd_84ed5c3d",
@@ -54,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af9155d5_727beca6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-03T08:34:45Z",
+      "side": 1,
+      "message": "Would it also be possible to add a test that would\u0027ve caught that? (Here and below)",
+      "parentUuid": "b0a1e16a_41ee5e5f",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62954a20_77fe90b0",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -65,6 +100,29 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "OUCH! Nice catch!",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41750ad0_dcd4a6e3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-03T08:34:45Z",
+      "side": 1,
+      "message": "This is unnecessary given the line above. (Did you mean to assert something more interesting?)",
+      "range": {
+        "startLine": 1810,
+        "startChar": 8,
+        "endLine": 1811,
+        "endChar": 75
+      },
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +180,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1486624a_6cf662e0",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-03T08:34:45Z",
+      "side": 1,
+      "message": "Style nit: more common to write details.constness() \u003d\u003d PropertyConstness::kMutable\n\n(Yea it is the \"wrong way around\" in the DCHECK_EQ, but that\u0027s another story :)",
+      "range": {
+        "startLine": 3585,
+        "startChar": 19,
+        "endLine": 3585,
+        "endChar": 69
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77471f56_279dc7b1",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 2
@@ -172,6 +253,29 @@
         "startChar": 27,
         "endLine": 173,
         "endChar": 45
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5bf174_f7414ce9",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-03T08:34:45Z",
+      "side": 1,
+      "message": "Style nit: extra space",
+      "range": {
+        "startLine": 474,
+        "startChar": 7,
+        "endLine": 474,
+        "endChar": 9
       },
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
