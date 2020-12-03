@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ea724d_c9e492eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-03T00:08:26Z",
+      "side": 1,
+      "message": "This change allows hosts to ask the new API for module requests on synthetic modules, which was allowed on the corresponding DEPRECATE_SOON API.  Thanks!",
+      "revId": "4169d94973f1e2f691a9fc1b6c4a5f5bf6aa7105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
