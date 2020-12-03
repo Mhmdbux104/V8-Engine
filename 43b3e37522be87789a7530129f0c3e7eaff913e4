@@ -16,6 +16,24 @@
       "message": "A reland without changes? A bit of context would be nice.\n\nAt any rate, simulator LGTM.",
       "revId": "43b3e37522be87789a7530129f0c3e7eaff913e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7fc5f2_9e6745db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-03T02:43:33Z",
+      "side": 1,
+      "message": "My bad, updated the description.",
+      "parentUuid": "a38a0b0e_593b5b62",
+      "revId": "43b3e37522be87789a7530129f0c3e7eaff913e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
