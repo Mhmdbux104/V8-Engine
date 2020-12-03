@@ -4205,6 +4205,23 @@ MaybeHandle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
   return import_meta;
 }
 
+void Isolate::SetHostGetSupportedImportAssertionsCallback(
+    HostGetSupportedImportAssertionsCallback callback) {
+  host_get_supported_assertions_callback_ = callback;
+}
+
+const std::vector<std::string>&
+Isolate::RunHostGetSupportedImportAssertionsCallback() {
+  if (host_get_supported_assertions_callback_ != nullptr) {
+    supported_import_assertions_ = host_get_supported_assertions_callback_();
+
+    // The result of this callback must not change across invocations, so
+    // don't call it again. Keep using the cached value instead.
+    host_get_supported_assertions_callback_ = nullptr;
+  }
+  return supported_import_assertions_;
+}
+
 void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
   host_initialize_import_meta_object_callback_ = callback;

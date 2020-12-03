@@ -1038,8 +1038,9 @@ Handle<ModuleRequest> ModuleRequest::New(LocalIsolate* isolate,
   Handle<ModuleRequest> result = Handle<ModuleRequest>::cast(
       isolate->factory()->NewStruct(MODULE_REQUEST_TYPE, AllocationType::kOld));
   result->set_specifier(*specifier);
-  result->set_import_assertions(*import_assertions);
+  result->set_import_assertions_internal(*import_assertions);
   result->set_position(position);
+  result->set_flags(0);
   return result;
 }
 
