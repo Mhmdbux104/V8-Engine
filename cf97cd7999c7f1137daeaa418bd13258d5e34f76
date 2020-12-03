@@ -16,6 +16,125 @@
       "message": "PTAL. ",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d146f93_391b7b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "Thanks Sathya! lgtm with minor suggestions.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24102160_fc8bd38e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4597,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "I don\u0027t understand this fully to propose a good solution, but it\u0027s a bit odd we maintain smi_handler and data_handler when only one of them is valid. This is because of the IsSmi check right? How about we maintain a isSmi boolean here?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7845666a_70276352",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4690,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "Is this possible? more for my understanding. If it isn\u0027t I prefer a DCHECK there.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b96f9e_a6c46efb",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "Maybe holder instead of storage. Just to keep it in sync with feedback.holder().",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f87222_add671ea",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "As I mentioned at other place, maybe we could have just a handler and bool is_smi if that works.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26869cbd_28341e59",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "We could also return early if DataHandler is not of LoadField type. I am fine as is too. I don\u0027t think this should cause much performance / memory difference either way.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb4d9dc_77aa1ff0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-03T10:40:04Z",
+      "side": 1,
+      "message": "How about moving this check to IsMinimorphic too?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
