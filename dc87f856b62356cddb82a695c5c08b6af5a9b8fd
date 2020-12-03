@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1a606c_f59fa84a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-12-03T06:41:39Z",
+      "side": 1,
+      "message": "Thanks! Removing myself from reviewers (as I said, not familiar with these bits, plus my vacation starts today).",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
