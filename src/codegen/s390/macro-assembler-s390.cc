@@ -4628,7 +4628,11 @@ void TurboAssembler::CallForDeoptimization(Builtins::Name target, int,
                 ? Deoptimizer::kLazyDeoptExitSize
                 : Deoptimizer::kNonLazyDeoptExitSize);
   if (kind == DeoptimizeKind::kEagerWithResume) {
-    b(ret);
+    // Using brcl instead of the branch wrapper
+    // to assure brc is not selected. Instruction size
+    // needs to match kEagerWithResumeDeoptExitSize.
+    int offset_in_halfwords = branch_offset(ret) / 2;
+    brcl(Condition::al, Operand(offset_in_halfwords));
     DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
               Deoptimizer::kEagerWithResumeDeoptExitSize);
   }
