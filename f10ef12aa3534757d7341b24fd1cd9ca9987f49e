@@ -52,6 +52,24 @@
       "parentUuid": "fc890392_6e75b0f2",
       "revId": "f10ef12aa3534757d7341b24fd1cd9ca9987f49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8065618d_2ea617de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-03T08:10:50Z",
+      "side": 1,
+      "message": "I forgot about the bug even though I\u0027m the owner...\nThanks for pointing that out. This is not urgent to check it, and it\u0027s weird that we \"reliably\" trigger the flaky test with this change. So I\u0027ll hold off on relanding.",
+      "parentUuid": "ab93f17f_c7965c4f",
+      "revId": "f10ef12aa3534757d7341b24fd1cd9ca9987f49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
