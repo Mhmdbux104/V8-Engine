@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f387ca2b_90d74bf8",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "d5185fc3_e68c9543",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35571421_75b3d3e5",
         "filename": "src/codegen/aligned-slot-allocator.h",
         "patchSetId": 31
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-02T07:34:47Z",
       "side": 1,
       "message": "nit: The method name could be clarified a bit; \u0027NumSlots\u0027 could easily be read to mean the number of slots allocated by this allocator.\n\nAlso, is this ever called with unaligned params? If not, we could DCHECK alignment instead of the \u0027+kSlotSize-1\u0027.",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb1f7d7_8a8aeb8e",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "I changed the name to NumSlotsForWidth, where \u0027width\u0027 is understood to be byte width. I slightly prefer this to NumSlotsForBytes. WDYT?\n\nI\u0027d like to allow smaller powers of 2, and non-powers of 2 - that\u0027s why there\u0027s no DCHECK.",
+      "parentUuid": "35571421_75b3d3e5",
       "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5158f69b_c969b460",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "Changed \u0027size\u0027 parameters to \u0027slots\u0027.",
+      "parentUuid": "238a696e_7c66b9ac",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "041ffda8_2d152479",
         "filename": "src/codegen/aligned-slot-allocator.h",
         "patchSetId": 31
@@ -88,6 +148,24 @@
       "writtenOn": "2020-12-02T07:34:47Z",
       "side": 1,
       "message": "How is this intended to be used? I thought NextSlot/Allocate/Reserve methods already ensure alignment?",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02836207_3feb5bb0",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "It\u0027s a convenience method. It could be replaced by:\n\nReserve(Misalignment(End()));\n\nI tried to improve the comment.",
+      "parentUuid": "041ffda8_2d152479",
       "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24632131_7517d29a",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15e3221_cb0a55fe",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0fa70a1_afba31fa",
@@ -128,6 +230,24 @@
       "writtenOn": "2020-12-02T07:34:47Z",
       "side": 1,
       "message": "nit: Wasn\u0027t there just a cleanup effort to remove these macros?",
+      "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01180cd0_8467091b",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T01:10:42Z",
+      "side": 1,
+      "message": "For the copy-and-assign one I think. Looking at this macro, I don\u0027t see any better alternative:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/macros.h;drc\u003dba681fdb939007147cdb5ad339be9a5264daa2d3;l\u003d147",
+      "parentUuid": "e0fa70a1_afba31fa",
       "revId": "a876d9fcc86464592b6debc7dc8eca98aab3e207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
