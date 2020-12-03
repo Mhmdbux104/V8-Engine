@@ -90,6 +90,59 @@ macro NewPromiseRejectReactionJobTask(implicit context: Context)(
   };
 }
 
+@export
+transitioning macro RunContextPromiseHookInit(implicit context: Context)(
+    promise: JSPromise, parent: Object) {
+  const maybeHook = *NativeContextSlot(
+      ContextSlot::PROMISE_HOOK_INIT_FUNCTION_INDEX);
+  if (IsUndefined(maybeHook)) return;
+
+  const hook = Cast<JSFunction>(maybeHook) otherwise unreachable;
+  const parentObject = Is<JSPromise>(parent) ? Cast<JSPromise>(parent)
+      otherwise unreachable: Undefined;
+
+  try {
+    Call(context, hook, Undefined, promise, parentObject);
+  } catch (_err) {
+  }
+}
+
+@export
+transitioning macro RunContextPromiseHookResolve(implicit context: Context)(
+    maybePromise: Object) {
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_RESOLVE_FUNCTION_INDEX, maybePromise);
+}
+
+@export
+transitioning macro RunContextPromiseHookBefore(implicit context: Context)(
+    maybePromise: Object) {
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_BEFORE_FUNCTION_INDEX, maybePromise);
+}
+
+@export
+transitioning macro RunContextPromiseHookAfter(implicit context: Context)(
+    maybePromise: Object) {
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_AFTER_FUNCTION_INDEX, maybePromise);
+}
+
+transitioning macro RunContextPromiseHook(implicit context: Context)(
+    slot: Slot<NativeContext, Undefined|JSFunction>, maybePromise: Object) {
+  const maybeHook = *NativeContextSlot(slot);
+  if (IsUndefined(maybeHook)) return;
+  if (!Is<JSPromise>(maybePromise)) return;
+
+  const hook = Cast<JSFunction>(maybeHook) otherwise unreachable;
+  const promise = Cast<JSPromise>(maybePromise) otherwise unreachable;
+
+  try {
+    Call(context, hook, Undefined, promise);
+  } catch (_err) {
+  }
+}
+
 // These allocate and initialize a promise with pending state and
 // undefined fields.
 //
@@ -100,6 +153,7 @@ transitioning macro NewJSPromise(implicit context: Context)(parent: Object):
     JSPromise {
   const instance = InnerNewJSPromise();
   PromiseInit(instance);
+  RunContextPromiseHookInit(instance, parent);
   if (IsPromiseHookEnabledOrHasAsyncEventDelegate()) {
     runtime::PromiseHookInit(instance, parent);
   }
@@ -124,7 +178,7 @@ transitioning macro NewJSPromise(implicit context: Context)(
   instance.reactions_or_result = result;
   instance.SetStatus(status);
   promise_internal::ZeroOutEmbedderOffsets(instance);
-
+  RunContextPromiseHookInit(instance, Undefined);
   if (IsPromiseHookEnabledOrHasAsyncEventDelegate()) {
     runtime::PromiseHookInit(instance, Undefined);
   }

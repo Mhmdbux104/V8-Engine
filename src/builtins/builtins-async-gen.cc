@@ -99,16 +99,29 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
 
   TVARIABLE(HeapObject, var_throwaway, UndefinedConstant());
 
+  RunContextPromiseHookInit(context, promise, outer_promise);
+
   // Deal with PromiseHooks and debug support in the runtime. This
   // also allocates the throwaway promise, which is only needed in
   // case of PromiseHooks or debugging.
-  Label if_debugging(this, Label::kDeferred), do_resolve_promise(this);
+  Label if_debugging(this, Label::kDeferred),
+        if_promise_hook(this, Label::kDeferred),
+        not_debugging(this),
+        do_resolve_promise(this);
   Branch(IsPromiseHookEnabledOrDebugIsActiveOrHasAsyncEventDelegate(),
-         &if_debugging, &do_resolve_promise);
+         &if_debugging, &not_debugging);
   BIND(&if_debugging);
   var_throwaway =
       CAST(CallRuntime(Runtime::kAwaitPromisesInitOld, context, value, promise,
                        outer_promise, on_reject, is_predicted_as_caught));
+  Goto(&do_resolve_promise);
+  BIND(&not_debugging);
+
+  const TNode<Object> promise_hook_obj = LoadContextElement(
+      native_context, Context::PROMISE_HOOK_INIT_FUNCTION_INDEX);
+  Branch(IsUndefined(promise_hook_obj), &do_resolve_promise, &if_promise_hook);
+  BIND(&if_promise_hook);
+  var_throwaway = NewJSPromise(context, promise);
   Goto(&do_resolve_promise);
   BIND(&do_resolve_promise);
 
@@ -173,13 +186,25 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
   // Deal with PromiseHooks and debug support in the runtime. This
   // also allocates the throwaway promise, which is only needed in
   // case of PromiseHooks or debugging.
-  Label if_debugging(this, Label::kDeferred), do_perform_promise_then(this);
+  Label if_debugging(this, Label::kDeferred),
+      if_promise_hook(this, Label::kDeferred),
+      not_debugging(this),
+      do_perform_promise_then(this);
   Branch(IsPromiseHookEnabledOrDebugIsActiveOrHasAsyncEventDelegate(),
-         &if_debugging, &do_perform_promise_then);
+         &if_debugging, &not_debugging);
   BIND(&if_debugging);
   var_throwaway =
       CAST(CallRuntime(Runtime::kAwaitPromisesInit, context, promise, promise,
                        outer_promise, on_reject, is_predicted_as_caught));
+  Goto(&do_perform_promise_then);
+  BIND(&not_debugging);
+
+  const TNode<Object> promise_hook_obj = LoadContextElement(
+      native_context, Context::PROMISE_HOOK_INIT_FUNCTION_INDEX);
+  Branch(IsUndefined(promise_hook_obj), &do_perform_promise_then,
+         &if_promise_hook);
+  BIND(&if_promise_hook);
+  var_throwaway = NewJSPromise(context, promise);
   Goto(&do_perform_promise_then);
   BIND(&do_perform_promise_then);
 
