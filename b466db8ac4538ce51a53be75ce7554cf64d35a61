@@ -317,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646fa25f_91be425e",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-03T15:27:58Z",
+      "side": 1,
+      "message": "Sorry to be bikeshedding on the name, but I find it somewhat hard to parse the OneStackParameterDescriptor name. How about something like SingleParameterOnStackDescriptor?",
+      "parentUuid": "efb10fe7_25eb2922",
+      "revId": "b466db8ac4538ce51a53be75ce7554cf64d35a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dbfdf7a_f25c5ae5",
