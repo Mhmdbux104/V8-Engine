@@ -34,6 +34,24 @@
       "parentUuid": "473da1c1_701e7c84",
       "revId": "f10ef12aa3534757d7341b24fd1cd9ca9987f49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab93f17f_c7965c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-03T07:58:13Z",
+      "side": 1,
+      "message": "Looks like this test has been flaky lately: https://bugs.chromium.org/p/v8/issues/detail?id\u003d11090#c12",
+      "parentUuid": "fc890392_6e75b0f2",
+      "revId": "f10ef12aa3534757d7341b24fd1cd9ca9987f49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
