@@ -5,6 +5,7 @@
 import {LogReader, parseString, parseVarArgs} from '../logreader.mjs';
 import {Profile} from '../profile.mjs';
 
+import {ApiLogEntry} from './log/api.mjs';
 import {CodeLogEntry, DeoptLogEntry} from './log/code.mjs';
 import {IcLogEntry} from './log/ic.mjs';
 import {Edge, MapLogEntry} from './log/map.mjs';
@@ -18,7 +19,9 @@ export class Processor extends LogReader {
   _icTimeline = new Timeline();
   _deoptTimeline = new Timeline();
   _codeTimeline = new Timeline();
+  _apiTimeline = new Timeline();
   _formatPCRegexp = /(.*):[0-9]+:[0-9]+$/;
+  _lastTimestamp = 0;
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor(logString) {
@@ -115,6 +118,10 @@ export class Processor extends LogReader {
         parsers: propertyICParser,
         processor: this.processPropertyIC.bind(this, 'StoreInArrayLiteralIC')
       },
+      'api': {
+        parsers: [parseString, parseVarArgs],
+        processor: this.processApiEvent
+      },
     };
     if (logString) this.processString(logString);
   }
@@ -183,6 +190,7 @@ export class Processor extends LogReader {
   }
 
   processCodeCreation(type, kind, timestamp, start, size, name, maybe_func) {
+    this._lastTimestamp = timestamp;
     let entry;
     let stateName = '';
     if (maybe_func.length) {
@@ -201,6 +209,7 @@ export class Processor extends LogReader {
   processCodeDeopt(
       timestamp, codeSize, instructionStart, inliningId, scriptOffset,
       deoptKind, deoptLocation, deoptReason) {
+    this._lastTimestamp = timestamp;
     this._deoptTimeline.push(new DeoptLogEntry(
         deoptKind, timestamp, deoptReason, deoptLocation, scriptOffset,
         instructionStart, codeSize, inliningId));
@@ -247,6 +256,7 @@ export class Processor extends LogReader {
   processPropertyIC(
       type, pc, time, line, column, old_state, new_state, map, key, modifier,
       slow_reason) {
+    this._lastTimestamp = time;
     let profileEntry = this._profile.findEntry(pc);
     let fnName = this.formatProfileEntry(profileEntry);
     let script = this.getProfileEntryScript(profileEntry);
@@ -284,6 +294,7 @@ export class Processor extends LogReader {
   }
 
   processMap(type, time, from, to, pc, line, column, reason, name) {
+    this._lastTimestamp = time;
     const time_ = parseInt(time);
     if (type === 'Deprecate') return this.deprecateMap(type, time_, from);
     // Skip normalized maps that were cached so we don't introduce multiple
@@ -318,12 +329,14 @@ export class Processor extends LogReader {
   }
 
   deprecateMap(type, time, id) {
+    this._lastTimestamp = time;
     this.getMapEntry(id, time).deprecate();
   }
 
   processMapCreate(time, id) {
     // map-create events might override existing maps if the addresses get
     // recycled. Hence we do not check for existing maps.
+    this._lastTimestamp = time;
     this.createMapEntry(id, time);
   }
 
@@ -334,6 +347,7 @@ export class Processor extends LogReader {
   }
 
   createMapEntry(id, time) {
+    this._lastTimestamp = time;
     const map = new MapLogEntry(id, time);
     this._mapTimeline.push(map);
     return map;
@@ -357,6 +371,15 @@ export class Processor extends LogReader {
     return script;
   }
 
+  processApiEvent(name, varArgs) {
+    if (varArgs.length == 0) {
+      varArgs = [name];
+      name = name.split(':')[0];
+    }
+    this._apiTimeline.push(
+        new ApiLogEntry(name, this._lastTimestamp, ...varArgs));
+  }
+
   get icTimeline() {
     return this._icTimeline;
   }
@@ -371,6 +394,10 @@ export class Processor extends LogReader {
 
   get codeTimeline() {
     return this._codeTimeline;
+  }
+
+  get apiTimeline() {
+    return this._apiTimeline;
   }
 
   get scripts() {
