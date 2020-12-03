@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e733bc3d_ded31141",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "That\u0027s redundant with the Smi::cast below. Maybe make it a CHECK instead?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24102160_fc8bd38e",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 23
@@ -65,6 +82,23 @@
       "writtenOn": "2020-12-03T10:40:04Z",
       "side": 1,
       "message": "Is this possible? more for my understanding. If it isn\u0027t I prefer a DCHECK there.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ceb6e52_04fdc99c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4721,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "Please use a DisallowGarbageCollection scope.",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5c1e53b_2a3bfb13",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "I expect the following to work:\n- carry Handle\u003cObject\u003e handler here (or even ObjectRef), and\n- carry Handle\u003cObject\u003e handler in DynamicCheckMapsParameters, and\n- use it via ObjectRef(broker(), p.handler()) in EffectControlLinearizer, and\n- \"serialize\" it via ObjectRef(broker(), p.handler()) in JSHeapCopyReducer when seeing a DynamicCheckMaps node (for the default configuration), and\n- \"serialize\" it via ObjectRef(broker(), feedback.handler()) in SerializerForBackgroundCompilation::ProcessMinimorphicPropertyAccess (for concurrent inlining). This step is superfluous if in the first step you chose ObjectRef.",
+      "parentUuid": "70f87222_add671ea",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26869cbd_28341e59",
         "filename": "src/ic/ic.cc",
         "patchSetId": 23
@@ -122,6 +174,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95551e1d_61e3a5ef",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "You could avoid the extra variable if you reset minimorphic_handler here:\n    minimorphic_handler \u003d MaybeObjectHandle();\nAnd then test minimorphic_handler.is_null() just like above.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcb4d9dc_77aa1ff0",
         "filename": "src/ic/ic.cc",
         "patchSetId": 23
@@ -133,6 +202,46 @@
       "writtenOn": "2020-12-03T10:40:04Z",
       "side": 1,
       "message": "How about moving this check to IsMinimorphic too?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5df346d_0a93f89f",
+        "filename": "src/objects/data-handler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "It doesn\u0027t quite do that. For example, x.DeepEquals(x) returns false if  smi_handler is not a Smi.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ba2843_657e83f2",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:58:35Z",
+      "side": 1,
+      "message": "Nit: Just inline this.",
+      "range": {
+        "startLine": 756,
+        "startChar": 9,
+        "endLine": 756,
+        "endChar": 22
+      },
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
