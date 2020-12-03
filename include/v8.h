@@ -7420,6 +7420,19 @@ typedef MaybeLocal<Promise> (*HostImportModuleDynamicallyCallback)(
     Local<String> specifier);
 
 /**
+ * HostGetSupportedImportAssertionsCallback is called the first time we prepare
+ * to pass a given ModuleRequest to the embedder.  Only import assertions whose
+ * keys are present in the PrimitiveArray returned from
+ * HostGetSupportedImportAssertionsCallback will be included in the import
+ * assertions list of ModuleRequests passed to the embedder.
+ *
+ * The contents of the PrimitiveArray returned by
+ * HostGetSupportedImportAssertionsCallback must not change across subsequent
+ * invocations.
+ */
+typedef std::vector<std::string> (*HostGetSupportedImportAssertionsCallback)();
+
+/**
  * HostInitializeImportMetaObjectCallback is called the first time import.meta
  * is accessed for a module. Subsequent access will reuse the same value.
  *
@@ -8740,6 +8753,13 @@ class V8_EXPORT Isolate {
    */
   void SetHostImportModuleDynamicallyCallback(
       HostImportModuleDynamicallyCallback callback);
+
+  /**
+   * This specifies the callback called by the import assertions feature
+   * to determine which import assertions the embedder wants to handle.
+   */
+  void SetHostGetSupportedImportAssertionsCallback(
+      HostGetSupportedImportAssertionsCallback callback);
 
   /**
    * This specifies the callback called by the upcoming import.meta
