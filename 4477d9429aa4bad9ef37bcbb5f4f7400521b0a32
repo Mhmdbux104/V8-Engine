@@ -16,6 +16,29 @@
       "message": "LGTM!",
       "revId": "4477d9429aa4bad9ef37bcbb5f4f7400521b0a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf0f5ab_5f014750",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T00:10:44Z",
+      "side": 1,
+      "message": "Nice.",
+      "range": {
+        "startLine": 2418,
+        "startChar": 0,
+        "endLine": 2422,
+        "endChar": 0
+      },
+      "revId": "4477d9429aa4bad9ef37bcbb5f4f7400521b0a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
