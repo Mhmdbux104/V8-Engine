@@ -94,6 +94,15 @@ MaybeHandle<Object> Runtime::HasProperty(Isolate* isolate,
 
 namespace {
 
+inline void WriteMapWord(JSObject object, FieldIndex index, MapWord value) {
+  if (index.is_inobject()) {
+    int offset = index.offset();
+    TaggedField<MapWord>::Release_Store(object, offset, value);
+  } else {
+    object.property_array().set(index.outobject_array_index(), value);
+  }
+}
+
 bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
                               Handle<Object> raw_key) {
   // This implements a special case for fast property deletion: when the
@@ -163,8 +172,8 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
       // Clear out the properties backing store.
       receiver->SetProperties(ReadOnlyRoots(isolate).empty_fixed_array());
     } else {
-      Object filler = ReadOnlyRoots(isolate).one_pointer_filler_map();
-      JSObject::cast(*receiver).RawFastPropertyAtPut(index, filler);
+      MapWord filler = ReadOnlyRoots(isolate).one_pointer_filler_map_word();
+      WriteMapWord(JSObject::cast(*receiver), index, filler);
       // We must clear any recorded slot for the deleted property, because
       // subsequent object modifications might put a raw double there.
       // Slot clearing is the reason why this entire function cannot currently
