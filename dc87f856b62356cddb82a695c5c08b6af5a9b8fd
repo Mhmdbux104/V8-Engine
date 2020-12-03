@@ -16,6 +16,91 @@
       "message": "Thanks! Removing myself from reviewers (as I said, not familiar with these bits, plus my vacation starts today).",
       "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d347d6fc_026d17ba",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:29:59Z",
+      "side": 1,
+      "message": "Please add a DCHECK_GT(slots, 0);",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37de5893_b29c4ea6",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:29:59Z",
+      "side": 1,
+      "message": "Please add a DCHECK(IsValid(next4_));",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cfb270_9a9bf32b",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:29:59Z",
+      "side": 1,
+      "message": "Please add a DCHECK(IsValid(result)) before the return.",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2c3623_c4815215",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:29:59Z",
+      "side": 1,
+      "message": "Please add a DCHECK_GE(slots, 0);",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bde78ef_e024b46e",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-03T15:29:59Z",
+      "side": 1,
+      "message": "How about other calls to AllocateSpillSlot, esp. the one in InstructionSelector::VisitStackSlot?",
+      "revId": "dc87f856b62356cddb82a695c5c08b6af5a9b8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
