@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3576aada_14a866fd",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-03T21:18:01Z",
+      "side": 1,
+      "message": "Georg, the change to AlignedSlotAllocator::Allocate (not calling Reserve) makes this messier, but it did reveal a bug, where we didn\u0027t align larger allocations.\n\nI am going to rework the allocator class to be more like Frame; take an alignment parameter as well as the # of slots. I think this will move the complexity into that class rather than here.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "0fb1f51f7a3641da55ec9fe794e836ee57e978e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
