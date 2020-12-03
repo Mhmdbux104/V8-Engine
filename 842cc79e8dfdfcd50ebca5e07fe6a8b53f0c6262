@@ -16,6 +16,23 @@
       "message": "PTAL, I am trying to tackle the test failures on the \"TSAN - stress-incremental-marking\" bot.",
       "revId": "842cc79e8dfdfcd50ebca5e07fe6a8b53f0c6262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1d3acc_927a8908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-03T15:29:10Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "842cc79e8dfdfcd50ebca5e07fe6a8b53f0c6262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
