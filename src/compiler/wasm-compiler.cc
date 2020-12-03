@@ -8012,7 +8012,8 @@ CallDescriptor* GetWasmCallDescriptor(
                                 wasm::kFpReturnRegisters);
 
   int parameter_slots = params.NumStackSlots();
-  if (ShouldPadArguments(parameter_slots)) parameter_slots++;
+  // if (ShouldPadArguments(parameter_slots)) parameter_slots++;
+  if (parameter_slots % 2 != 0) parameter_slots++;
 
   rets.SetStackOffset(parameter_slots);
 

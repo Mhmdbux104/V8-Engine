@@ -681,8 +681,16 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
 
 void CodeGenerator::AssembleDeconstructFrame() {
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
-  __ movq(rsp, rbp);
-  __ popq(rbp);
+  auto call_descriptor = linkage()->GetIncomingDescriptor();
+  if (call_descriptor->IsWasmFunctionCall()) {
+    // printf("AssembleDeconstructFrame\n");
+    __ movq(rsp, rbp);
+    // __ popq(rsp);  // Restore unaligned SP
+    __ popq(rbp);
+  } else {
+    __ movq(rsp, rbp);
+    __ popq(rbp);
+  }
 }
 
 void CodeGenerator::AssemblePrepareTailCall() {
@@ -4318,6 +4326,9 @@ static const int kQuadWordSize = 16;
 
 void CodeGenerator::FinishFrame(Frame* frame) {
   CallDescriptor* call_descriptor = linkage()->GetIncomingDescriptor();
+  if (call_descriptor->IsWasmFunctionCall()) {
+    frame->AlignFrame(16);
+  }
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {
@@ -4356,11 +4367,26 @@ void CodeGenerator::AssembleConstructFrame() {
     } else if (call_descriptor->IsJSFunctionCall()) {
       __ Prologue();
     } else {
-      __ StubPrologue(info()->GetOutputStackFrameType());
+      StackFrame::Type stack_frame_type = info()->GetOutputStackFrameType();
       if (call_descriptor->IsWasmFunctionCall()) {
+        // printf("AssembleConstructFrame\n");
+        // Align Wasm frames to 16 bytes if necessary.
+        __ pushq(rbp);
+        __ movq(rbp, rsp);
+        // __ pushq(rbp);                                     // save SP
+        // __ pushq(rbp);                                     // save SP again
+        // __ subq(rbp, Immediate(kSystemPointerSize));       // rbp -> sp #0
+        // __ andq(rbp, Immediate(-2 * kSystemPointerSize));  // rbp -> aligned
+        // sp
+        // __ movq(rsp, rbp);
+
+        __ AssertSpAligned();
+
+        __ Push(Immediate(StackFrame::TypeToMarker(stack_frame_type)));
         __ pushq(kWasmInstanceRegister);
       } else if (call_descriptor->IsWasmImportWrapper() ||
                  call_descriptor->IsWasmCapiFunction()) {
+        __ StubPrologue(stack_frame_type);
         // Wasm import wrappers are passed a tuple in the place of the instance.
         // Unpack the tuple into the instance and the target callable.
         // This must be done here in the codegen because it cannot be expressed
@@ -4376,6 +4402,8 @@ void CodeGenerator::AssembleConstructFrame() {
           // Reserve space for saving the PC later.
           __ AllocateStackSpace(kSystemPointerSize);
         }
+      } else {
+        __ StubPrologue(stack_frame_type);
       }
     }
 
