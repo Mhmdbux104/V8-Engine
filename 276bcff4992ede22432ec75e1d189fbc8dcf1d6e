@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9689c0_7caa1394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-04T00:28:59Z",
+      "side": 1,
+      "message": "Here\u0027s the HostGetImportAssertions change.  There are two differences from what I had in the doc https://docs.google.com/document/d/1yuXgNHSbTAPubT1Mg0JXp5uTrfirkvO1g5cHHCe-LmY/edit#heading\u003dh.qyytlppgmh05:\n\n- The callback name is different, since it was changed in https://github.com/tc39/proposal-import-assertions/pull/105\n- The callback uses std:: types.  See last paragraph of change description for the reasoning.\n\nThanks!",
+      "revId": "276bcff4992ede22432ec75e1d189fbc8dcf1d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
