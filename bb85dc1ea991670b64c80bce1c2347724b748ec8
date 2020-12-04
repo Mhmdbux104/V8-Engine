@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c964239c_d5cf4a36",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "Since NextSlot is supposed to be a dry-run Allocate, it\u0027s a bit odd that this allows slots \u003d\u003d 3. How about a DCHECK at least?\n\nif (slots \u003d\u003d 1 \u0026\u0026 IsValid(next1_)) return next1_;\nif (slots \u003d\u003d 2 \u0026\u0026 IsValid(next2_)) return next2_;\nDCHECK(slots \u003d\u003d 4 \u0026\u0026 IsValid(next4_)); return next4_;",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e725c7a9_60c8cd98",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "Nice code, I dig it!\n\nI think the key to understanding it lies in understanding the meaning of the kInvalidSlot sentinel. Could you add an explanation of that? I think it\u0027s something along the lines of:\n\nnext1_ being kInvalidSlot indicates that there is no gap of exactly size 1 left (but there might be one of size 2). Similarly for next2_. next4_ is never kInvalidSlot.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5340d029_e3c9acf8",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "I find the terminology confusing. If, as the description above suggests, a slot has a size of 1, 2, or 4, then the meaning of the \"slots\" parameter is not the number of slots but the size of the slot. Can we call it (slot_)size or similar instead?\n\nOn the other hand, above we also say that each slot is kSystemPointerSize, and the notion of slot in frame.h also assumes this fixed size. If you want to go with that, please change the main comment above and perhaps rename NextSlot.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c343c5_f0ed82a7",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "I think it\u0027s worth being precise here by stating the post-condition of Allocate:\n\nAllocate(N) % N \u003d\u003d 0\n\nPlease also mention here that N must be 1, 2, 4.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f84de4b_806cf937",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "Please mention that this area is not guaranteed to be aligned. Would the name AllocateUnaligned make more sense (now I understand why it was part of Allocate before)? Then we could say \"Allocates a slot of the given size without enforcing alignment.\", in contrast to Allocate.\n\nPleas also mention the invalidation of the existing fragments.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3515d607_3fd7bcb8",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "The return value is not used at the moment. How about returning the padding size instead? Then AlignSavedCalleeRegisterSlots in frame.h will be simpler.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00171734_c929179b",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "How about: Returns the current size of the slot area.\nI find that a bit clearer. Maybe call it Size too?",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4155deff_933d03db",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T09:58:24Z",
+      "side": 1,
+      "message": "You can make this function return void.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
