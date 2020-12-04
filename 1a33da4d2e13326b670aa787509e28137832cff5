@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46d1372a_77bed40e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-04T22:20:03Z",
+      "side": 1,
+      "message": "I actually tried that one. Problem was that the method required a safepoint, however I wanted to move sweeping out of the safepoint. I also wanted to avoid an additional safepoint in CompleteSweepingFull() just for invoking this method even if only required in DEBUG builds.",
+      "parentUuid": "6ede11aa_ea3a6798",
+      "range": {
+        "startLine": 1752,
+        "startChar": 2,
+        "endLine": 1752,
+        "endChar": 29
+      },
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f492f48_88c5159b",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
