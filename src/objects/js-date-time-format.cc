@@ -168,8 +168,22 @@ static std::vector<PatternItem> BuildPatternItems() {
                               k2DigitNumeric));
   items.push_back(PatternItem("second", {{"ss", "2-digit"}, {"s", "numeric"}},
                               k2DigitNumeric));
-  items.push_back(PatternItem("timeZoneName",
-                              {{"zzzz", "long"}, {"z", "short"}}, kLongShort));
+
+  if (FLAG_harmony_intl_more_timezone) {
+    const std::vector<const char*> kTimezone = {
+        "long", "short", "longGMT", "shortGMT", "longWall", "shortWall"};
+    items.push_back(PatternItem("timeZoneName",
+                                {{"zzzz", "long"},
+                                 {"z", "short"},
+                                 {"OOOO", "longGMT"},
+                                 {"O", "shortGMT"},
+                                 {"vvvv", "longWall"},
+                                 {"v", "shortWall"}},
+                                kTimezone));
+  } else {
+    items.push_back(PatternItem(
+        "timeZoneName", {{"zzzz", "long"}, {"z", "short"}}, kLongShort));
+  }
   return items;
 }
 
