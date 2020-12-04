@@ -39,6 +39,30 @@
       },
       "revId": "1110acb8d943b7f65a9b8021b0a82914945ed90c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a41472_a2fb7bcb",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-12-04T17:25:32Z",
+      "side": 1,
+      "message": "No, I didn\u0027t think of that. Good idea, thanks!",
+      "parentUuid": "64a5d2a8_948098da",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 72
+      },
+      "revId": "1110acb8d943b7f65a9b8021b0a82914945ed90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
