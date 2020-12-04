@@ -25,7 +25,8 @@ namespace v8 {
 namespace internal {
 
 namespace {
-#if V8_TARGET_ARCH_MIPS64
+#if V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_RISCV64
+// FIXME(RISCV): Check this value
 // MIPS64 has a user space of 2^40 bytes on most processors,
 // address space limits needs to be smaller.
 constexpr size_t kAddressSpaceLimit = 0x8000000000L;  // 512 GiB
@@ -33,6 +34,10 @@ constexpr size_t kAddressSpaceLimit = 0x8000000000L;  // 512 GiB
 constexpr size_t kAddressSpaceLimit = 0x10100000000L;  // 1 TiB + 4 GiB
 #else
 constexpr size_t kAddressSpaceLimit = 0xC0000000;  // 3 GiB
+#endif
+
+#if V8_TARGET_ARCH_RISCV
+#error RISCV(32) architecture not supported
 #endif
 
 constexpr uint64_t kNegativeGuardSize = uint64_t{2} * GB;
