@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nDon\u0027t worry about the merge conflict, that\u0027s because a CL just got reverted...",
       "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db1d108_b64efc44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-12-04T11:25:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f492f48_88c5159b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-12-04T11:25:58Z",
+      "side": 1,
+      "message": "nit: Expected value as lhs",
+      "range": {
+        "startLine": 2006,
+        "startChar": 14,
+        "endLine": 2006,
+        "endChar": 23
+      },
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
