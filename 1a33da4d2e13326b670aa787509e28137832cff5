@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cdcd0c_37ede6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-04T11:16:26Z",
+      "side": 1,
+      "message": "PTAL.\n\nDon\u0027t worry about the merge conflict, that\u0027s because a CL just got reverted...",
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
