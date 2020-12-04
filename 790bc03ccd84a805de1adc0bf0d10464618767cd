@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510f24d2_21be99e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-04T16:35:46Z",
+      "side": 1,
+      "message": "Thanks for your contribution! What is the motivation for the CL?",
+      "revId": "790bc03ccd84a805de1adc0bf0d10464618767cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
