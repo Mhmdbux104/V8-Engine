@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b634fb_01ead30f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1b16f8_6dbe9758",
+      "range": {
+        "startLine": 3364,
+        "startChar": 4,
+        "endLine": 3364,
+        "endChar": 42
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7953ee2_faef51ba",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19422eeb_99fd8330",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7953ee2_faef51ba",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17fe43f0_f8c9d88b",
@@ -71,6 +113,24 @@
       "writtenOn": "2020-12-04T16:24:43Z",
       "side": 1,
       "message": "Please delete this function and do it in CreateFrameStateFunctionInfo instead. That is, add a nullptr-defaulting signature argument to CreateFrameStateFunctionInfo and make the function inspect {type} (instead of in CreateBuiltinContinuationFrameStateCommon). Also add:\n  DCHECK_EQ(type \u003d\u003d kJSToWasmBuiltinContinuation, signature !\u003d nullptr)",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acb43a1_b857f6c7",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17fe43f0_f8c9d88b",
       "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e33b97_66398c7a",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7eca90_c4850c63",
+      "range": {
+        "startLine": 69,
+        "startChar": 51,
+        "endLine": 69,
+        "endChar": 68
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376604ea_36b6e0fd",
@@ -111,6 +195,24 @@
       "writtenOn": "2020-12-04T16:24:43Z",
       "side": 1,
       "message": "Please add a DCHECK_NOT_NULL(signature).",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f12ca2c_8c5e9a3b",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376604ea_36b6e0fd",
       "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69613ae3_724ac1d4",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a87cd3_f8eefd83",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc30ef8_74527454",
@@ -151,6 +277,24 @@
       "writtenOn": "2020-12-04T16:24:43Z",
       "side": 1,
       "message": "Please move Signature up to the others.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745887d1_e0625efa",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc30ef8_74527454",
       "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe6ca4f_6278ecad",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc856a6_b51b3ca8",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610b469d_c5649c89",
@@ -185,6 +347,24 @@
       "writtenOn": "2020-12-04T16:24:43Z",
       "side": 1,
       "message": "Experience taught me that TODOs in this file stay for all eternity, so let\u0027s just not add this one.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887162f0_42409bfc",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610b469d_c5649c89",
       "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee425ec4_4dba2591",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10728c3e_26113c1e",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1dc5046_3cf1a6e2",
@@ -219,6 +417,24 @@
       "writtenOn": "2020-12-04T16:24:43Z",
       "side": 1,
       "message": "default:\n  UNREACHABLE();",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb5b3ee_f84ccbab",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-04T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1dc5046_3cf1a6e2",
       "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
