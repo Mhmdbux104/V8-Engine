@@ -16506,7 +16506,6 @@ TEST(PromiseHook) {
   isolate->SetPromiseHook(nullptr);
 }
 
-
 TEST(EvalWithSourceURLInMessageScriptResourceNameOrSourceURL) {
   LocalContext context;
   v8::HandleScope scope(context->GetIsolate());
