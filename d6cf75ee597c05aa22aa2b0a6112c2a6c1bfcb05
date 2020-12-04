@@ -91,6 +91,30 @@
       },
       "revId": "d6cf75ee597c05aa22aa2b0a6112c2a6c1bfcb05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c78efe_984087d3",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-04T15:49:59Z",
+      "side": 1,
+      "message": "it\u0027ll get one from the output_queue reader, which checks for `if returncode !\u003d 0:`",
+      "parentUuid": "dba69309_72692e2f",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "d6cf75ee597c05aa22aa2b0a6112c2a6c1bfcb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
