@@ -50,6 +50,7 @@ function printIfFailure(message) {
 
 async function getScopeValues(name, value) {
   if (value.type == 'object') {
+    if (value.className === 'Memory') return value.description;
     if (value.subtype == 'typedarray') return value.description;
     if (name == 'instance') return dumpInstanceProperties(value);
 
