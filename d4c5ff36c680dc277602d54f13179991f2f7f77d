@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59a1b81_e9b6621e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T10:48:47Z",
+      "side": 1,
+      "message": "Are you sure there can\u0027t be a Smi at that location?",
+      "range": {
+        "startLine": 2768,
+        "startChar": 24,
+        "endLine": 2768,
+        "endChar": 34
+      },
+      "revId": "d4c5ff36c680dc277602d54f13179991f2f7f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6aff36_0ed7cf6b",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T10:48:47Z",
+      "side": 1,
+      "message": "The whole point of not using LoadMap was that the value might not be a Map, so asserting IsMap(map) here doesn\u0027t make sense.\n\nAnyway, I realized that what I suggested doesn\u0027t quite make sense. If we really don\u0027t know that a map is stored there, then we can\u0027t load using LoadObjectField\u003cObject\u003e(object, HeapObject::kMapOffset) because that will assume there is a mapword and unpack it, producing garbage. Instead, we have to load using LoadObjectField\u003cWordT\u003e(object, HeapObject::kMapOffset) to get the raw value. And then compare that against LoadRootMapWord(RootIndex::kAllocationMementoMap).",
+      "revId": "d4c5ff36c680dc277602d54f13179991f2f7f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
