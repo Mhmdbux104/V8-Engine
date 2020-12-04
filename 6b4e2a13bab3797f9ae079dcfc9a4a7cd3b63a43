@@ -1,0 +1,226 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38100d5c_addf2085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Some minor comments below. I will look at the tricky parts again next week.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1b16f8_6dbe9758",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Nit: that\u0027s a good opportunity for auto.",
+      "range": {
+        "startLine": 3364,
+        "startChar": 4,
+        "endLine": 3364,
+        "endChar": 42
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7953ee2_faef51ba",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Nit: remove empty line and inline wasm_signature.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fe43f0_f8c9d88b",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Please delete this function and do it in CreateFrameStateFunctionInfo instead. That is, add a nullptr-defaulting signature argument to CreateFrameStateFunctionInfo and make the function inspect {type} (instead of in CreateBuiltinContinuationFrameStateCommon). Also add:\n  DCHECK_EQ(type \u003d\u003d kJSToWasmBuiltinContinuation, signature !\u003d nullptr)",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7eca90_c4850c63",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "lazy deopt continuation",
+      "range": {
+        "startLine": 69,
+        "startChar": 51,
+        "endLine": 69,
+        "endChar": 68
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376604ea_36b6e0fd",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Please add a DCHECK_NOT_NULL(signature).",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a87cd3_f8eefd83",
+        "filename": "src/compiler/frame-states.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "This can be const.",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc30ef8_74527454",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Please move Signature up to the others.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc856a6_b51b3ca8",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Please add a comment such as // Will be lowered in SimplifiedLowering.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610b469d_c5649c89",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Experience taught me that TODOs in this file stay for all eternity, so let\u0027s just not add this one.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10728c3e_26113c1e",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "Please add a comment saying what this input is.",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dc5046_3cf1a6e2",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-04T16:24:43Z",
+      "side": 1,
+      "message": "default:\n  UNREACHABLE();",
+      "revId": "6b4e2a13bab3797f9ae079dcfc9a4a7cd3b63a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
