@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "518f49f9_dba87355",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "Good catch. This needs to be a cascade so next2_ can be used to allocate a single slot for example.\n\nI reworked this to catch inputs that aren\u0027t 1, 2, or 4.",
+      "parentUuid": "c964239c_d5cf4a36",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e725c7a9_60c8cd98",
         "filename": "src/codegen/aligned-slot-allocator.cc",
         "patchSetId": 41
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-04T09:58:24Z",
       "side": 1,
       "message": "Nice code, I dig it!\n\nI think the key to understanding it lies in understanding the meaning of the kInvalidSlot sentinel. Could you add an explanation of that? I think it\u0027s something along the lines of:\n\nnext1_ being kInvalidSlot indicates that there is no gap of exactly size 1 left (but there might be one of size 2). Similarly for next2_. next4_ is never kInvalidSlot.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d7a9cc_acc3cb55",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "Added some commentary describing the idea as you suggested.",
+      "parentUuid": "e725c7a9_60c8cd98",
       "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b08098f8_1c16381e",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "I reworked the comments, and changed the parameter names from \u0027slots\u0027 to \u0027n\u0027 which I think avoids some confusion.",
+      "parentUuid": "5340d029_e3c9acf8",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70c343c5_f0ed82a7",
         "filename": "src/codegen/aligned-slot-allocator.h",
         "patchSetId": 41
@@ -65,6 +119,24 @@
       "writtenOn": "2020-12-04T09:58:24Z",
       "side": 1,
       "message": "I think it\u0027s worth being precise here by stating the post-condition of Allocate:\n\nAllocate(N) % N \u003d\u003d 0\n\nPlease also mention here that N must be 1, 2, 4.",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cee183_e10990b1",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c343c5_f0ed82a7",
       "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff9e811_24286d52",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "Added comments, and changed the method name to AllocateUnaligned. I wonder if I should rename this class to just \u0027SlotAllocator\u0027.",
+      "parentUuid": "0f84de4b_806cf937",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3515d607_3fd7bcb8",
         "filename": "src/codegen/aligned-slot-allocator.h",
         "patchSetId": 41
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c230e4f3_40102ddd",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "I agree that\u0027s a more useful return value. Done!",
+      "parentUuid": "3515d607_3fd7bcb8",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00171734_c929179b",
         "filename": "src/codegen/aligned-slot-allocator.h",
         "patchSetId": 41
@@ -116,6 +224,24 @@
       "writtenOn": "2020-12-04T09:58:24Z",
       "side": 1,
       "message": "How about: Returns the current size of the slot area.\nI find that a bit clearer. Maybe call it Size too?",
+      "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3df9ea_2d912abc",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-04T18:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00171734_c929179b",
       "revId": "bb85dc1ea991670b64c80bce1c2347724b748ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
