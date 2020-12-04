@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ede11aa_ea3a6798",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-12-04T16:56:03Z",
+      "side": 1,
+      "message": "Nit: Can we move this one to CompleteSweepingFull()?",
+      "range": {
+        "startLine": 1752,
+        "startChar": 2,
+        "endLine": 1752,
+        "endChar": 29
+      },
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f492f48_88c5159b",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
