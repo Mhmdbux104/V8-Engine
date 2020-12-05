@@ -2621,6 +2621,56 @@ void TurboAssembler::Round_s_s(FPURegister dst, FPURegister src) {
              });
 }
 
+void TurboAssembler::LoadLane(MSASize sz, MSARegister dst, MemOperand src) {
+  switch (sz) {
+    case MSAB:
+      xor_v(dst, dst, dst);
+      Lbu(kScratchReg, src);
+      insert_b(dst, 0, kScratchReg);
+      break;
+    case MSAH:
+      xor_v(dst, dst, dst);
+      Lhu(kScratchReg, src);
+      insert_h(dst, 0, kScratchReg);
+      break;
+    case MSAW:
+      xor_v(dst, dst, dst);
+      Lwu(kScratchReg, src);
+      insert_w(dst, 0, kScratchReg);
+      break;
+    case MSAD:
+      xor_v(dst, dst, dst);
+      Ld(kScratchReg, src);
+      insert_d(dst, 0, kScratchReg);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
+void TurboAssembler::StoreLane(MSASize sz, MSARegister src, MemOperand dst) {
+  switch (sz) {
+    case MSAB:
+      copy_u_b(kScratchReg, src, 0);
+      Sb(kScratchReg, dst);
+      break;
+    case MSAH:
+      copy_u_h(kScratchReg, src, 0);
+      Sh(kScratchReg, dst);
+      break;
+    case MSAW:
+      copy_u_w(kScratchReg, src, 0);
+      Sw(kScratchReg, dst);
+      break;
+    case MSAD:
+      copy_s_d(kScratchReg, src, 0);
+      Sd(kScratchReg, dst);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
 void TurboAssembler::MSARoundW(MSARegister dst, MSARegister src,
                                FPURoundingMode mode) {
   BlockTrampolinePoolScope block_trampoline_pool(this);
