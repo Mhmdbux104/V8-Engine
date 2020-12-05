@@ -4,6 +4,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/platform/wrappers.h"
+#include "src/codegen/machine-type.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
@@ -361,6 +362,28 @@ void InstructionSelector::VisitAbortCSAAssert(Node* node) {
   Emit(kArchAbortCSAAssert, g.NoOutput(), g.UseFixed(node->InputAt(0), a0));
 }
 
+void EmitStore(InstructionSelector* selector, Node* node,
+               InstructionCode opcode) {
+  Mips64OperandGenerator g(selector);
+  Node* base = node->InputAt(0);
+  Node* index = node->InputAt(1);
+  Node* value = node->InputAt(2);
+
+  if (g.CanBeImmediate(index, opcode)) {
+    selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                   g.NoOutput(), g.UseRegister(base), g.UseImmediate(index),
+                   g.UseRegisterOrImmediateZero(value));
+  } else {
+    InstructionOperand addr_reg = g.TempRegister();
+    selector->Emit(kMips64Dadd | AddressingModeField::encode(kMode_None),
+                   addr_reg, g.UseRegister(index), g.UseRegister(base));
+    // Emit desired store opcode, using temp addr_reg.
+    selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
+                   g.NoOutput(), addr_reg, g.TempImmediate(0),
+                   g.UseRegisterOrImmediateZero(value));
+  }
+}
+
 void EmitLoad(InstructionSelector* selector, Node* node, InstructionCode opcode,
               Node* output = nullptr) {
   Mips64OperandGenerator g(selector);
@@ -380,6 +403,38 @@ void EmitLoad(InstructionSelector* selector, Node* node, InstructionCode opcode,
                    g.DefineAsRegister(output == nullptr ? node : output),
                    addr_reg, g.TempImmediate(0));
   }
+}
+
+MSASize GetMSASize(MachineRepresentation rep) {
+  switch (rep) {
+    case MachineRepresentation::kWord8:
+      return MSAB;
+    case MachineRepresentation::kWord16:
+      return MSAH;
+    case MachineRepresentation::kWord32:
+      return MSAW;
+    case MachineRepresentation::kWord64:
+      return MSAD;
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
+void InstructionSelector::VisitStoreLane(Node* node) {
+  StoreLaneParameters params = StoreLaneParametersOf(node->op());
+  InstructionCode opcode = kMips64S128StoreLane;
+  opcode |= MiscField::encode(GetMSASize(params.rep));
+  Mips64OperandGenerator g(this);
+  EmitStore(this, node, opcode);
+}
+
+void InstructionSelector::VisitLoadLane(Node* node) {
+  LoadLaneParameters params = LoadLaneParametersOf(node->op());
+  InstructionCode opcode = kMips64S128LoadLane;
+  opcode |= MiscField::encode(GetMSASize(params.rep.representation()));
+  Mips64OperandGenerator g(this);
+  EmitLoad(this, node, opcode);
 }
 
 void InstructionSelector::VisitLoadTransform(Node* node) {
