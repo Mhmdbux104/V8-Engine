@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24cdf2d2_31b65ea4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T09:39:21Z",
+      "side": 1,
+      "message": "I\u0027d prefer ..._riscv64_... here if possible.",
+      "range": {
+        "startLine": 242,
+        "startChar": 18,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43519d2a_a95e32d3",
         "filename": "infra/mb/mb_config.pyl",
         "patchSetId": 1
@@ -59,6 +82,29 @@
         "startChar": 0,
         "endLine": 793,
         "endChar": 6
+      },
+      "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc52d69_6796ec38",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T09:39:21Z",
+      "side": 1,
+      "message": "riscv(64)",
+      "range": {
+        "startLine": 553,
+        "startChar": 14,
+        "endLine": 553,
+        "endChar": 20
       },
       "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
