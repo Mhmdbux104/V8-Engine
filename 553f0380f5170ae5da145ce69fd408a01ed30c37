@@ -224,6 +224,103 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf7e179_88e708fa",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "It seems unnecessary to make this a parameter.",
+      "range": {
+        "startLine": 1917,
+        "startChar": 39,
+        "endLine": 1917,
+        "endChar": 72
+      },
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f78bc5b_e52277cf",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "Please call this LowerJSWasmCall.",
+      "range": {
+        "startLine": 1917,
+        "startChar": 6,
+        "endLine": 1917,
+        "endChar": 22
+      },
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3ac9ba_cf28ca4c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "Please use JSWasmCallNode.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5db4a7f_a04b600f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "Please leave these uninitialized. That makes it clear that they will get set below.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ed42bc_0ae70f49",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4114,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "Please inline below.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903ff264_88f60ac0",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 13
@@ -235,6 +332,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "DCHECK_NOT_NULL(start);\nDCHECK_NOT_NULL(end);",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3337e5f_06dc1eda",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T12:20:23Z",
+      "side": 1,
+      "message": "But I\u0027d move these into InlineWasmCall.",
+      "parentUuid": "903ff264_88f60ac0",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
