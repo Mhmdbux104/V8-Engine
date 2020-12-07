@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d239d284_cdd18f9d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-12-07T23:36:44Z",
+      "side": 0,
+      "message": "Let\u0027s keep the V8_INTL_SUPPORT ifdef, even if this current change makes both branches identical, rather than risk not re-creating it later when we need both branches again.",
+      "revId": "d64759c3a82d1ef3f87e13a652a868aab46170b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
