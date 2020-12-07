@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90991509_64644db8",
+        "filename": "src/codegen/aligned-slot-allocator.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T09:36:08Z",
+      "side": 1,
+      "message": "If you move that to the top you can remove the DCHECK_GT(n, 0).",
+      "revId": "5144d87b5fba89830d325e673688f10a87ab426e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
