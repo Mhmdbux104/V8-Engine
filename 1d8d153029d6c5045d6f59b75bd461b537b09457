@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c394392_7b35ebf4",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-07T06:54:18Z",
+      "side": 1,
+      "message": "any explanation for this constant?",
+      "range": {
+        "startLine": 1917,
+        "startChar": 67,
+        "endLine": 1917,
+        "endChar": 76
+      },
+      "revId": "1d8d153029d6c5045d6f59b75bd461b537b09457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
