@@ -70,6 +70,30 @@
       },
       "revId": "1d8d153029d6c5045d6f59b75bd461b537b09457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba0363e_10247993",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-07T07:36:09Z",
+      "side": 1,
+      "message": "We have that as an internal constant. Shall we mirror that in v8.h?",
+      "parentUuid": "c17f5877_c926a16f",
+      "range": {
+        "startLine": 1917,
+        "startChar": 67,
+        "endLine": 1917,
+        "endChar": 76
+      },
+      "revId": "1d8d153029d6c5045d6f59b75bd461b537b09457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
