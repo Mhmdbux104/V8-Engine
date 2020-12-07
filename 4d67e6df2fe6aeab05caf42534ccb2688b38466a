@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1879bc9_d506516f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-07T14:17:56Z",
+      "side": 1,
+      "message": "I\u0027ve got a few comments, LGTM otherwise.",
+      "revId": "4d67e6df2fe6aeab05caf42534ccb2688b38466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350573b2_f0fe2ac8",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-07T14:17:56Z",
+      "side": 1,
+      "message": "I think `vabs.f` here should be `vabs.s`.",
+      "revId": "4d67e6df2fe6aeab05caf42534ccb2688b38466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ee85eb_bfedb639",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-07T14:17:56Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "4d67e6df2fe6aeab05caf42534ccb2688b38466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abce2093_26d3c85a",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-12-07T14:17:56Z",
+      "side": 1,
+      "message": "Could you add a check that u \u003d\u003d 1 here? (Alternatively, support u \u003d\u003d 0 as well).",
+      "revId": "4d67e6df2fe6aeab05caf42534ccb2688b38466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
