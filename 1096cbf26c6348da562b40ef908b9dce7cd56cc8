@@ -70,6 +70,24 @@
       "parentUuid": "e664e1c3_35cec5f5",
       "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4807183_0c9509fa",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T20:35:11Z",
+      "side": 0,
+      "message": "Thanks! The current patchset (3) in CL 2575062 fixes the generic-wrapper.js/testCallFromOptimizedFunction test. (With Turbolizer, I see that the Load node effect output is now consumed by an EffectPhi node).",
+      "parentUuid": "a3efea8a_ada623f7",
+      "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
