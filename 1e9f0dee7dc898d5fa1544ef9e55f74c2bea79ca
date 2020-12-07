@@ -33,6 +33,24 @@
       "message": "Same comment as on the other (merged) CL - won\u0027t this accidentally match custom `class Memory {}` in userland too?",
       "revId": "1e9f0dee7dc898d5fa1544ef9e55f74c2bea79ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7096ae26_4b552b2b",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-07T06:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a90983b_9e012b2e",
+      "revId": "1e9f0dee7dc898d5fa1544ef9e55f74c2bea79ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
