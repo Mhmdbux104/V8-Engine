@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d95f718_0c6835e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Please update this.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e06273b9_1995fa7c",
@@ -14,6 +31,210 @@
       "writtenOn": "2020-12-04T18:34:34Z",
       "side": 1,
       "message": "Thanks for the reviews!",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11bf7f2_156dd778",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "#ifdef V8_TARGET_ARCH_32_BIT",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa28bba_5ccd1137",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Please add braces.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80ccf86_1768aba0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Please check that at at the top.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a126be_eff8da59",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "These function should take the module component into account as well.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdd11ad_457629c4",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Please name this TypeForWasmReturnType, analogous to MachineTypeForWasmReturnType.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852a9cb4_e897c8c3",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Nit:\nDCHECK_NOT_NULL(module);\nDCHECK_NOT_NULL(signature);",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3e9267_de2c6b5c",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "These two can be const.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b63dbf_38498951",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "|feedback| seems unnecessary.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d52903f_b9756d91",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "In typical code,\n1) How likely is it that the value is a Number or Oddball?\n2) How likely is it that we know that statically (i.e. we end up in the first branch here)?\n\nIf the answer to (1) is \"very likely\" but to (2) \"unsure\" or \"not so likely\", then I think it makes sense to always use UseInfo::CheckedNumberOrOddballAsWord32, which will deopt when the input is not a Number or Oddball. Similarly for F64 and CheckedNumberOrOddballAsFloat64.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d7ed25_d525f85c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Nit: remove break.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fa63f0_7040ce28",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "Please DCHECK that that UseInfo is AnyTagged (i.e. truncation is Any and typecheckkind is None).",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903ff264_88f60ac0",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T11:48:12Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(start);\nDCHECK_NOT_NULL(end);",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
