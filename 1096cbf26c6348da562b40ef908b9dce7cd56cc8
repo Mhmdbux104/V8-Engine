@@ -34,6 +34,24 @@
       "parentUuid": "f4f7135f_b89f125b",
       "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e664e1c3_35cec5f5",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T14:00:57Z",
+      "side": 0,
+      "message": "I see such a test failure with the current patchset. For some reason, the graph that we inline returns a the result of a load operation that is not properly part of the effect chain. I don\u0027t know why it looks like that but we probably don\u0027t want to allow that. Unfortunately I don\u0027t have time now to look deeper into that. Perhaps later this week.",
+      "parentUuid": "c3061555_f28d1c2c",
+      "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
