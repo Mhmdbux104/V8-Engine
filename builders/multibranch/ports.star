@@ -224,3 +224,17 @@ in_category(
         close_tree = False,
     ),
 )
+
+in_category(
+    "RISK-V",
+    multibranch_builder(
+        name = "V8 Linux - riskv64 - sim",
+        triggered_by_gitiles = True,
+        dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        execution_timeout = 19800,
+        properties = {"builder_group": "client.v8.ports"},
+        use_goma = GOMA.DEFAULT,
+        close_tree = False,
+        first_branch_version = "8.9",
+    ),
+)
