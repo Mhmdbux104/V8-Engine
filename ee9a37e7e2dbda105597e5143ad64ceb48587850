@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ee9a37e7e2dbda105597e5143ad64ceb48587850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc8ccc5_746a5853",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T09:23:31Z",
+      "side": 1,
+      "message": "Here and elsewhere: RISC/risc, not RISK/risk",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 9
+      },
+      "revId": "ee9a37e7e2dbda105597e5143ad64ceb48587850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
