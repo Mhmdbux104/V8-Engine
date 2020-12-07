@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f0e33a_e7837148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-07T09:36:43Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc2ca12_33ebd8c3",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-07T09:36:43Z",
+      "side": 1,
+      "message": "I\u0027ll turn this into separate builders/testers as planned for all new builders. Will change the other CL as well.",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 41
+      },
+      "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43519d2a_a95e32d3",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-07T09:36:43Z",
+      "side": 1,
+      "message": "This will need to be rebased into the RISC-V CL, but then the trybot can directly run there...",
+      "range": {
+        "startLine": 790,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 6
+      },
+      "revId": "30d219a4a690f3e260b453e17070cdbab673c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
