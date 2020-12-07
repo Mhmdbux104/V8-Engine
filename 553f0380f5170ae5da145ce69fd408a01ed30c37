@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c171fd84_3d85eb6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d95f718_0c6835e7",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e06273b9_1995fa7c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7902bc7e_76b0b4ab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11bf7f2_156dd778",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa28bba_5ccd1137",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "Please add braces.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb84c0f9_e2a9b0af",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa28bba_5ccd1137",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ccbdcf_5251a375",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80ccf86_1768aba0",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0a126be_eff8da59",
@@ -99,6 +171,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "These function should take the module component into account as well.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9ce470_e694ca6e",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Oops... good catch!",
+      "parentUuid": "a0a126be_eff8da59",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcfbb00_905acbcb",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bdd11ad_457629c4",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "852a9cb4_e897c8c3",
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1dac0b_f8493885",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852a9cb4_e897c8c3",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3e9267_de2c6b5c",
@@ -150,6 +276,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "These two can be const.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67e71ad_55f41de7",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3e9267_de2c6b5c",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "939c9ef4_48e094d5",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "However it becomes useful if we use CheckedNumberOrOddballAsWord32 and CheckedNumberOrOddballAsFloat64.",
+      "parentUuid": "f7b63dbf_38498951",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d52903f_b9756d91",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 13
@@ -184,6 +346,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "In typical code,\n1) How likely is it that the value is a Number or Oddball?\n2) How likely is it that we know that statically (i.e. we end up in the first branch here)?\n\nIf the answer to (1) is \"very likely\" but to (2) \"unsure\" or \"not so likely\", then I think it makes sense to always use UseInfo::CheckedNumberOrOddballAsWord32, which will deopt when the input is not a Number or Oddball. Similarly for F64 and CheckedNumberOrOddballAsFloat64.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d6515c_d65a9f9d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "I think that the value is very likely to be a Number or Oddball, but I am unsure that we can know that statically there.\nBut aren\u0027t we risking to cause more deoptimizations and cause regressions now?\n\nAlso, in VisitJSWasmCall() we are looking at the UseInfo returned to set a flag that tells WasmWrapperGraphBuilder to call FromJS(input, ...) to unbox the argument only if the returned UseInfo is AnyTagged, but now FromJS() would never be called for i32, f64?\n\nIs there a way to do something analogous for Float32?",
+      "parentUuid": "1d52903f_b9756d91",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "933ac6f2_1b55fc13",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d7ed25_d525f85c",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8fa63f0_7040ce28",
@@ -218,6 +416,24 @@
       "writtenOn": "2020-12-07T11:48:12Z",
       "side": 1,
       "message": "Please DCHECK that that UseInfo is AnyTagged (i.e. truncation is Any and typecheckkind is None).",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d1d898_9c204085",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fa63f0_7040ce28",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -268,6 +484,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "996f67d8_8bcb4fed",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf7e179_88e708fa",
+      "range": {
+        "startLine": 1917,
+        "startChar": 39,
+        "endLine": 1917,
+        "endChar": 72
+      },
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e102ae_429be712",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f78bc5b_e52277cf",
+      "range": {
+        "startLine": 1917,
+        "startChar": 6,
+        "endLine": 1917,
+        "endChar": 22
+      },
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e3ac9ba_cf28ca4c",
@@ -281,6 +545,24 @@
       "writtenOn": "2020-12-07T12:20:23Z",
       "side": 1,
       "message": "Please use JSWasmCallNode.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deac4f35_dddfdc97",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3ac9ba_cf28ca4c",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +584,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3f367e_4aeb8287",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4109,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5db4a7f_a04b600f",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ed42bc_0ae70f49",
@@ -315,6 +615,24 @@
       "writtenOn": "2020-12-07T12:20:23Z",
       "side": 1,
       "message": "Please inline below.",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699eead5_7536504d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4114,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ed42bc_0ae70f49",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -350,6 +668,24 @@
       "side": 1,
       "message": "But I\u0027d move these into InlineWasmCall.",
       "parentUuid": "903ff264_88f60ac0",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd8c88c_e93fcfa7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4124,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-07T14:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3337e5f_06dc1eda",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
