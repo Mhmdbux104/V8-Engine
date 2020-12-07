@@ -130,6 +130,7 @@ class RecordingVisitor : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     for (FullObjectSlot current = start; current != end; ++current) {
+      DCHECK(!MapWord::IsPacked(current.Relaxed_Load().ptr()));
       visited_.push_back(*current);
     }
   }
