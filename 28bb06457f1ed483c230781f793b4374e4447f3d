@@ -16,6 +16,108 @@
       "message": "Clemens, PTAL\nHeejin, you might want to look at the tests to ensure that they are correct. Also please note that I used the first available opcode for the instruction encoding, this has not been decided yet AFAIK but this can easily be changed later.",
       "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676bc573_15cb50ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "Thanks, looking good generally, just some comments. Thanks for including a bunch of tests!",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c3ac35_3cb2d193",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "Do we really have to search from here, or shouldn\u0027t the block specified in the immediate be a try block?",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ad6275_a26c0b45",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "This will be overwritten in PopControl. Why do we need to set it here?",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54b4235_0f5c6e6d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "I am surprised that \"EndControl\" is needed before \"PopControl\". Do bad things happen if we omit this?",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13ef5d1_60b90731",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "Can we either extend this test, or add another test, that checks whether exception merging works correctly, i.e. both functions can throw and their exceptions get caught correctly. This would probably mean making the throws conditional, such that we can trigger an exception in either call. Ideally, each function could even throw two different exceptions, and only one of them would be called. Then we could test five cases in total:\n1) f1 throws caught exception,\n2) f1 throws uncaught exception,\n3) f1 returns and f2 throws caught exception,\n4) f1 returns and f2 throws uncaught exception,\n5) f1 returns and f2 returns.",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8dde60_b25a0347",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T15:47:31Z",
+      "side": 1,
+      "message": "You can pass an expected error message to ExpectFailure, which will ensure that the error you get is the one you intended to get.",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
