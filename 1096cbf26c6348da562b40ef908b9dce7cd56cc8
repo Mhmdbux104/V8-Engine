@@ -52,6 +52,24 @@
       "parentUuid": "c3061555_f28d1c2c",
       "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3efea8a_ada623f7",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-07T18:09:50Z",
+      "side": 0,
+      "message": "I try to solve this issue here: https://chromium-review.googlesource.com/c/v8/v8/+/2575062",
+      "parentUuid": "e664e1c3_35cec5f5",
+      "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
