@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145a85fa_5adc73f3",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-07T14:32:29Z",
+      "side": 0,
+      "message": "Can you instead change the condition to !FLAG_turbo_direct_heap_access? That\u0027s how it\u0027s done in other files.",
+      "revId": "cddaf66c371c2433c391434776f31b8771c5ab45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
