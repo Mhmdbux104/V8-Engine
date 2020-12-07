@@ -10,6 +10,7 @@
 #include "src/execution/isolate.h"
 #include "src/execution/thread-id.h"
 #include "src/handles/maybe-handles.h"
+#include "src/heap/local-heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/roots/roots-inl.h"
 #include "src/utils/address-map.h"
@@ -64,7 +65,15 @@ bool HandleBase::IsDereferenceAllowed() const {
   // LocalHeap.
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
   if (FLAG_local_heaps) {
-    DCHECK_NOT_NULL(isolate->main_thread_local_heap());
+    LocalHeap* local_heap = isolate->main_thread_local_heap();
+    DCHECK_NOT_NULL(local_heap);
+
+    // Local heap can't access handles when parked
+    if (!local_heap->IsHandleDereferenceAllowed()) {
+      StdoutStream{} << "Cannot dereference handle owned by "
+                     << "non-running local heap\n";
+      return false;
+    }
   }
 
   // TODO(leszeks): Check if the main thread owns this handle.
