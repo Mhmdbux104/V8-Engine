@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9981d737_76e9af27",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T17:35:54Z",
+      "side": 1,
+      "message": "Maybe Heejin can comment on that, but this is what has been agreed upon AFAIK, e.g. in this thread: https://github.com/WebAssembly/exception-handling/issues/133.",
+      "parentUuid": "59c3ac35_3cb2d193",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ad6275_a26c0b45",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-07T15:47:31Z",
       "side": 1,
       "message": "This will be overwritten in PopControl. Why do we need to set it here?",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc70c25_15d45a6e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T17:35:54Z",
+      "side": 1,
+      "message": "It is used by EndControl, more specifically in the CALL_INTERFACE_IF_REACHABLE(EndControl, current) call.",
+      "parentUuid": "06ad6275_a26c0b45",
       "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42599ea4_5ce3d880",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T17:35:54Z",
+      "side": 1,
+      "message": "EndControl seems necessary, it pops the wasm values from the stack, and kills the SSA env in the graph builder. We also call both when ending a regular try/catch block.",
+      "parentUuid": "d54b4235_0f5c6e6d",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13ef5d1_60b90731",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "937b2fe9_c56bf908",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T17:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13ef5d1_60b90731",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8dde60_b25a0347",
@@ -116,6 +188,24 @@
       "writtenOn": "2020-12-07T15:47:31Z",
       "side": 1,
       "message": "You can pass an expected error message to ExpectFailure, which will ensure that the error you get is the one you intended to get.",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b567e5_d9fb8836",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T17:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a8dde60_b25a0347",
       "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
