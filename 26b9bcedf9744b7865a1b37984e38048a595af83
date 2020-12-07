@@ -16,6 +16,46 @@
       "message": "Thanks for reviewing! What do you think of this version?",
       "revId": "26b9bcedf9744b7865a1b37984e38048a595af83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5d4362_014ae7aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-07T14:22:18Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "26b9bcedf9744b7865a1b37984e38048a595af83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ace05c_5b2a7430",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-07T14:22:18Z",
+      "side": 1,
+      "message": "How about adding namespace qualification, something like V8_INTERNAL, to avoid the possibility of collisions?",
+      "range": {
+        "startLine": 323,
+        "startChar": 29,
+        "endLine": 323,
+        "endChar": 37
+      },
+      "revId": "26b9bcedf9744b7865a1b37984e38048a595af83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
