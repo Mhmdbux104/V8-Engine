@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8da8356b_f1c1b9a4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-07T18:52:17Z",
+      "side": 1,
+      "message": "... and if we have the information on the isolate at creation time, we can feed the information to the LocalIsolate (either copy, or make the access guarded by a mutex).\n\nThis means we can filter the assertions directly in SourceTextModuleDescriptor::AstModuleRequest::Serialize.",
+      "parentUuid": "28326201_dbb5bba8",
+      "range": {
+        "startLine": 4213,
+        "startChar": 0,
+        "endLine": 4224,
+        "endChar": 0
+      },
+      "revId": "276bcff4992ede22432ec75e1d189fbc8dcf1d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d58db1e_bd3edc75",
         "filename": "src/objects/source-text-module.h",
         "patchSetId": 7
