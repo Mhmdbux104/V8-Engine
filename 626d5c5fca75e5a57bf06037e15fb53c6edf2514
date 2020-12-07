@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e43f47fb_2931c59b",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3995,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-07T13:08:00Z",
+      "side": 1,
+      "message": "+1\n\nAnother issue with making this a unary op as opposed to a binary op with an explicit 0 integer operand would be that it could look ambiguous. If we later add support for the register variant of VCLT (https://developer.arm.com/documentation/100069/0602/Advanced-SIMD-Instructions--32-bit-/VCLT--register-), the assembly syntax is:\n\n```\nVCLT{cond}.datatype {Qd}, Qn, Qm\n```\n\nWith the destination register being optional. So when we write:\n\n```\nvclt(Neon8, q0, q1);\n```\n\nSomebody familiar with the NEON assembly syntax might think this is an alias for:\n\n```\nvclt(Neon8, q0, q0, q1);\n```",
+      "parentUuid": "fea0a0e1_aa5d0efd",
+      "range": {
+        "startLine": 3995,
+        "startChar": 0,
+        "endLine": 3995,
+        "endChar": 6
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e7aa1b_fd181d2a",
         "filename": "src/codegen/arm/assembler-arm.cc",
         "patchSetId": 3
