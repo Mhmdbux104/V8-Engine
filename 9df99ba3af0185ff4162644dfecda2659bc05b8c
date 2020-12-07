@@ -33,6 +33,24 @@
       "message": "PTAL",
       "revId": "9df99ba3af0185ff4162644dfecda2659bc05b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd96b0ef_95f81870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-07T12:17:16Z",
+      "side": 1,
+      "message": "Eh, taking a look once is actually enough ;)",
+      "parentUuid": "45ff58af_da770011",
+      "revId": "9df99ba3af0185ff4162644dfecda2659bc05b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
