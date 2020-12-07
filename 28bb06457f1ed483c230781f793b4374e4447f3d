@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffa7c4a_09153afd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-07T15:03:55Z",
+      "side": 1,
+      "message": "Clemens, PTAL\nHeejin, you might want to look at the tests to ensure that they are correct. Also please note that I used the first available opcode for the instruction encoding, this has not been decided yet AFAIK but this can easily be changed later.",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
