@@ -3991,7 +3991,8 @@ enum UnaryOp {
   VREV64,
   VTRN,
   VRECPE,
-  VRSQRTE
+  VRSQRTE,
+  VCLT
 };
 
 // Encoding helper for "Advanced SIMD two registers misc" decode group. See ARM
@@ -4060,8 +4061,10 @@ static Instr EncodeNeonUnaryOp(UnaryOp op, NeonRegType reg_type, NeonSize size,
       // Only support floating point.
       op_encoding = 0x3 * B16 | 0xB * B7;
       break;
-    default:
-      UNREACHABLE();
+    case VCLT:
+      // Only support signed integers.
+      op_encoding = 0x1 * B16 | 0x4 * B7;
+      break;
   }
   int vd, d;
   NeonSplitCode(reg_type, dst_code, &vd, &d, &op_encoding);
@@ -4909,6 +4912,13 @@ void Assembler::vtrn(NeonSize size, QwNeonRegister src1, QwNeonRegister src2) {
   // vtrn.<size>(Qn, Qm) SIMD element transpose.
   // Instruction details available in ARM DDI 0406C.b, A8-1096.
   emit(EncodeNeonUnaryOp(VTRN, NEON_Q, size, src1.code(), src2.code()));
+}
+
+void Assembler::vclt(NeonSize size, QwNeonRegister dst, QwNeonRegister src) {
+  DCHECK(IsEnabled(NEON));
+  // vclt.<size>(Qn, Qm) SIMD Vector Compare Less Than Zero.
+  // Instruction details available in ARM DDI 0487F.b, F6-5072.
+  emit(EncodeNeonUnaryOp(VCLT, NEON_Q, size, dst.code(), src.code()));
 }
 
 // Encode NEON vtbl / vtbx instruction.
