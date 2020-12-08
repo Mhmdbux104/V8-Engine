@@ -33,6 +33,23 @@
       "message": "LGTM with the one open question. Heejin, can you advise?",
       "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa2c31d_7e601418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-08T16:36:39Z",
+      "side": 1,
+      "message": "Pinging with Heejin\u0027s @google.com address, just in case.\n\nTL;DR: please help us clarify the two following points:\n- Did anyone suggest an encoding for the \"delegate\" instruction? I used the first available opcode in the meantime (0x16),\n- What is the expected behavior when the target is not a try block? The current CL starts at n+1 and searches for the next try block down the control stack.\n\nAlso please let me know if you have any concerns or suggestion about the tests in test/mjsunit/wasm/exceptions.js",
+      "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
