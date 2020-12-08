@@ -61,12 +61,12 @@ function checkError(message) {
 
 let found_good_profile = false;
 let found_wasm_script_id;
+let wasm_url;
 let finished_profiles = 0;
 Protocol.Profiler.onConsoleProfileFinished(e => {
   ++finished_profiles;
-  let function_names =
-      e.params.profile.nodes.map(n => n.callFrame.functionName);
-  let script_ids = e.params.profile.nodes.map(n => n.callFrame.scriptId);
+  let nodes = e.params.profile.nodes;
+  let function_names = nodes.map(n => n.callFrame.functionName);
   // Enable this line for debugging:
   // InspectorTest.log(function_names.join(', '));
   // Check for at least one full cycle of
@@ -80,7 +80,8 @@ Protocol.Profiler.onConsoleProfileFinished(e => {
   for (let i = 0; i <= function_names.length - expected.length; ++i) {
     if (expected.every((val, idx) => val.includes(function_names[i + idx]))) {
       found_good_profile = true;
-      found_wasm_script_id = script_ids[i] != 0;
+      found_wasm_script_id = nodes[i].callFrame.scriptId != 0;
+      wasm_url = nodes[i].callFrame.url;
     }
   }
 });
@@ -106,6 +107,7 @@ async function runFibUntilProfileFound() {
   InspectorTest.log('Found expected functions in profile.');
   InspectorTest.log(
       'Wasm script id is ' + (found_wasm_script_id ? 'set.' : 'NOT SET.'));
+  InspectorTest.log('Wasm source URL: ' + wasm_url);
 }
 
 async function compileWasm() {
