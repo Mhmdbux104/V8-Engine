@@ -16,6 +16,46 @@
       "message": "PTAL (Thibaud for wasm, Peter for profiling)",
       "revId": "244f1bae13073e591562c0757eb0d04b60e062e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c30f2b_25f8ae52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-12-08T09:07:10Z",
+      "side": 1,
+      "message": "Profiler parts LGTM with a Q",
+      "revId": "244f1bae13073e591562c0757eb0d04b60e062e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faa6f58_d0c7ac7e",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-12-08T09:07:10Z",
+      "side": 1,
+      "message": "Are we also going to need position information at some point? JS code sets position, script id and bailout reason from the SFI.",
+      "range": {
+        "startLine": 196,
+        "startChar": 60,
+        "endLine": 196,
+        "endChar": 74
+      },
+      "revId": "244f1bae13073e591562c0757eb0d04b60e062e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
