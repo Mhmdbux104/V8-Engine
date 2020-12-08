@@ -33,6 +33,24 @@
       "message": "Oh, I missed this originally, the `vclt` instruction doesn\u0027t support `S64` as a lane size :-(. That must be the reason for the red bot.\n\nLet me try and think about an alternative code sequence that would work, I was originally thinking we\u0027d have to generate scalar code, but 32-bit NEON does not support 64-bit integer comparisons on D registers, only floating point.",
       "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453ca2cd_3c814072",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-08T19:18:19Z",
+      "side": 1,
+      "message": "Right, I think the following sequence should work, assuming qM is the sign vector, while q1 and q2 what we should select from:\n\n```\n;; Use a i32x4 operation instead of i64x2:\nvclt.32 qresult, qM, #0\n;; Now we should have the sign bits we care about on lane 1 and 3:\n;; | SSSSSSSS | xxxxxxxx | SSSSSSSS | xxxxxxxx |\n;; Then using a shift right we can propagate the signed-ness across all lanes\nvshr.s64 qresult, qresult, #32\nvbsl qresult, q1, q2\n```\n\nThat\u0027s only one extra instruction, shouldn\u0027t be too bad!\n\nWDYT?",
+      "parentUuid": "01bbf88a_c548b06e",
+      "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
