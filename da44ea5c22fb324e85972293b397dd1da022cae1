@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdeb1247_044271c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-08T17:37:09Z",
+      "side": 1,
+      "message": "BTW, this is my last week for this year and I may not get a chance to look at your CL again until next year. I think from the compiler side the CL is looking quite good by now.",
+      "revId": "da44ea5c22fb324e85972293b397dd1da022cae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729bef25_36f62f64",
