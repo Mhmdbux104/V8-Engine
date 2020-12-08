@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f8770a_74b40908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-08T13:33:21Z",
+      "side": 1,
+      "message": "Sorry for the revert, I don\u0027t see any relation to the failure, but it failed four times in a row now, starting with this CL. Let\u0027s see if the bot recovers after the revert, otherwise feel free to reland.",
+      "revId": "c9c3ec4c14868e7cd1554b1a273f5aebb6bc4052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
