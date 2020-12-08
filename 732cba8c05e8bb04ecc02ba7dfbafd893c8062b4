@@ -16,6 +16,23 @@
       "message": "Maya, PTAL.\nI fixed it as discussed, i.e. duplicated the test instead of loading it.\n\nMichael, let us know if there is a better method, like adding a data dependency for the single test only.",
       "revId": "732cba8c05e8bb04ecc02ba7dfbafd893c8062b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21ac8e6_8effc29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-08T16:57:50Z",
+      "side": 1,
+      "message": "LGTM, thanks and sorry for the delay.",
+      "revId": "732cba8c05e8bb04ecc02ba7dfbafd893c8062b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
