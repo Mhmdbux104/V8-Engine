@@ -16,6 +16,40 @@
       "message": "Mythri, PTAL (sorry thought I\u0027d sent you this yesterday...). Cheers.",
       "revId": "b94237114458b58ed0fff1091e86a46f56fe9a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0617a8_dd0cb014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-08T12:02:36Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "b94237114458b58ed0fff1091e86a46f56fe9a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0d426c_1879669d",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps3.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-12-08T12:02:36Z",
+      "side": 1,
+      "message": "Just curious, why do we need b(o.a) here? Does it optimize away as dead code otherwise?",
+      "revId": "b94237114458b58ed0fff1091e86a46f56fe9a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
