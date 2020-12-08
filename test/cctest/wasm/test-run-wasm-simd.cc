@@ -3977,7 +3977,7 @@ WASM_SIMD_TEST(S128Load64Zero) {
 }
 
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_ARM64 || \
-    V8_TARGET_ARCH_ARM
+    V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_MIPS64
 // TODO(v8:10975): Prototyping load lane and store lane.
 template <typename T>
 void RunLoadLaneTest(TestExecutionTier execution_tier, LowerSimd lower_simd,
@@ -4114,7 +4114,6 @@ void RunStoreLaneTest(TestExecutionTier execution_tier, LowerSimd lower_simd,
     for (int i = 0; i < lanes; i++) {
       CHECK_EQ(0, r.builder().ReadMemory(&memory[i]));
     }
-
     CHECK_EQ(splat_value, r.builder().ReadMemory(&memory[lanes]));
 
     for (int i = lanes + 1; i < lanes * 2; i++) {
@@ -4183,8 +4182,7 @@ WASM_SIMD_TEST_NO_LOWERING(S128Store64Lane) {
 }
 
 #endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_ARM64 ||
-        // V8_TARGET_ARCH_ARM
-
+        // V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_MIPS64
 #define WASM_SIMD_ANYTRUE_TEST(format, lanes, max, param_type)                \
   WASM_SIMD_TEST(S##format##AnyTrue) {                                        \
     FLAG_SCOPE(wasm_simd_post_mvp);                                           \
