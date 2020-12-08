@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0fb8cc1_ae7c045d",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3995,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-08T13:15:56Z",
+      "side": 1,
+      "message": "\u003e The reason being for consistency with other compare instructions, including the register variant of vclt, and so that one can more easily find documentation for the instruction, rather than try and find a vclt0 instruction.\n\nI see your point, and agree with you, thanks for the explanation, and the pointer to what Arm64 does. Changed!",
+      "parentUuid": "2b620ec9_8aa487a5",
+      "range": {
+        "startLine": 3995,
+        "startChar": 0,
+        "endLine": 3995,
+        "endChar": 6
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e7aa1b_fd181d2a",
         "filename": "src/codegen/arm/assembler-arm.cc",
         "patchSetId": 3
