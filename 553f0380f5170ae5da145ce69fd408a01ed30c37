@@ -335,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad9cde93_7737adf6",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-08T10:25:03Z",
+      "side": 1,
+      "message": "Right. If we deopt then we need to take care not to create a deopt loop, i.e. we need to make sure we don\u0027t generate the same code again next time.\n\nSince the call feedback won\u0027t necessarily change when executing the call in the interpreter (we don\u0027t learn anything new), we have to force-disable the call optimization when we deopt. We do this by\n1) attaching the |feedback| to the UseInfo in order to make the deopt disable the speculation mode, and\n2) by only performing the reduction in JSCallReducer when speculation is enabled, along the lines of:\n\n    const CallParameters\u0026 p \u003d CallParametersOf(node-\u003eop());\n    if (p.speculation_mode() \u003d\u003d SpeculationMode::kDisallowSpeculation) {\n      return;\n    }\n\nStep (2) is still missing in this patchset.",
+      "parentUuid": "939c9ef4_48e094d5",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d52903f_b9756d91",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 13
@@ -364,6 +382,24 @@
       "side": 1,
       "message": "I think that the value is very likely to be a Number or Oddball, but I am unsure that we can know that statically there.\nBut aren\u0027t we risking to cause more deoptimizations and cause regressions now?\n\nAlso, in VisitJSWasmCall() we are looking at the UseInfo returned to set a flag that tells WasmWrapperGraphBuilder to call FromJS(input, ...) to unbox the argument only if the returned UseInfo is AnyTagged, but now FromJS() would never be called for i32, f64?\n\nIs there a way to do something analogous for Float32?",
       "parentUuid": "1d52903f_b9756d91",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298c31e2_918bc7f2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-08T10:25:03Z",
+      "side": 1,
+      "message": "For F32, you could use the same as for F64 and then manually insert a TruncateFloat64ToFloat32 operation.\n\nDeopts are bad, yes. On the other hand we generate less and potentially better code because we may avoid boxing of arguments and we can benefit from truncation information. So it\u0027s a tradeoff. Perhaps you could run some benchmark experiment on typical code.",
+      "parentUuid": "f1d6515c_d65a9f9d",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
