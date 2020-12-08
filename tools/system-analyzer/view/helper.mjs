@@ -206,8 +206,8 @@ class Chunked {
     this._limit = limit;
   }
 
-  * next() {
-    for (let i = 0; i < this._limit; i++) {
+  * next(limit = undefined) {
+    for (let i = 0; i < (limit ?? this._limit); i++) {
       const {value, done} = this._iterator.next();
       if (done) {
         this._iterator = undefined;
@@ -234,25 +234,29 @@ class LazyTable {
     }
     if (!table.tFoot) {
       const td = table.appendChild(DOM.element('tfoot'))
-                     .appendChild(DOM.tr('clickable'))
-                     .appendChild(DOM.td(`Show more...`));
+                     .appendChild(DOM.tr())
+                     .appendChild(DOM.td());
+      for (let count of [10, 100]) {
+        const button = DOM.element('button');
+        button.innerText = `+${count}`;
+        button.onclick = (e) => this._addMoreRows(count);
+        td.appendChild(button);
+      }
       td.setAttribute('colspan', 100);
     }
-    this._clickHandler = this._addMoreRows.bind(this);
     table.tFoot.addEventListener('click', this._clickHandler);
     this._addMoreRows();
   }
 
-  _addMoreRows() {
+  _addMoreRows(count = undefined) {
     const fragment = new DocumentFragment();
-    for (let row of this._chunkedRowData.next()) {
+    for (let row of this._chunkedRowData.next(count)) {
       const tr = this._rowElementCreator(row);
       fragment.appendChild(tr);
     }
     this._table.tBodies[0].appendChild(fragment);
     if (!this._chunkedRowData.hasMore) {
-      this._table.tFoot.removeEventListener('click', this._clickHandler);
-      this._table.tFoot.style.display = 'none';
+      DOM.removeAllChildren(this._table.tFoot);
     }
   }
 }

@@ -334,7 +334,7 @@ export class Processor extends LogReader {
     // TODO: use SourcePosition directly.
     let edge = new Edge(type, name, reason, time, from_, to_);
     const profileEntry = this._profile.findEntry(pc)
-    to_.filePosition = this.formatProfileEntry(profileEntry, line, column);
+    to_.entry = profileEntry;
     let script = this.getProfileEntryScript(profileEntry);
     if (script) {
       to_.sourcePosition = script.addSourcePosition(line, column, to_)
