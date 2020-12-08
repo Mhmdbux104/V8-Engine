@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b620ec9_8aa487a5",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3995,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-08T10:24:30Z",
+      "side": 1,
+      "message": "Internally in the assembler, I agree encoding it as unary op is the right thing to do as that\u0027s what the encoding does, with a VCLT0 opcode. However, I think it would be much better to try and model the assembly syntax rather than introduce a new instruction here. The reason being for consistency with other compare instructions, including the register variant of vclt, and so that one can more easily find documentation for the instruction, rather than try and find a vclt0 instruction.\n\n\u003e I\u0027m not sure what we will do if passed a 0 integer operand, we won\u0027t be doing anything with it - 0 is the only valid value, so maybe only a DCHECK?\n\nYeah, a DCHECK is absolutely fine I think, this is actually what we already do for Arm64, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d3033;drc\u003d058299a8817e60abf9ee37c769b00cda37d5bdfd",
+      "parentUuid": "f9ab5fef_3fdcc876",
+      "range": {
+        "startLine": 3995,
+        "startChar": 0,
+        "endLine": 3995,
+        "endChar": 6
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e7aa1b_fd181d2a",
         "filename": "src/codegen/arm/assembler-arm.cc",
         "patchSetId": 3
