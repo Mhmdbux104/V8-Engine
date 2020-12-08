@@ -22,6 +22,30 @@
       },
       "revId": "e8de03954dd7922569c3c22bc21a6c3420daae0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e0fcdf_921c4cb5",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-08T17:35:09Z",
+      "side": 1,
+      "message": "I think macro assembler implementation is always preferable, as long as it can be done without overly complex code. It looks like your macros do some symbol pasting, so not sure how you would do these as macro assembler instructions, but if you can do it there that would be awesome!",
+      "parentUuid": "768e6646_d51bc5b8",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 17
+      },
+      "revId": "e8de03954dd7922569c3c22bc21a6c3420daae0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
