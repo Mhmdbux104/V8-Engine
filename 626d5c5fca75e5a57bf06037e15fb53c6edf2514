@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9ab5fef_3fdcc876",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3995,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-08T02:01:00Z",
+      "side": 1,
+      "message": "VCLT here is VCLT with immediate#0, so it is a unary op. In the Instruction Set Encoding, vclt #0 is decoded with the rest of the unary ops under \"Advanced SIMD two registers misc\", see ARM DDI 0487F.b F4-4229. I think the confusion here is caused by the poor name for vclt, perhaps I should rename this to be \"vclt0\"? That will also address Pierre\u0027s concern about potential confusion.\n\nI\u0027m not sure what we will do if passed a 0 integer operand, we won\u0027t be doing anything with it - 0 is the only valid value, so maybe only a DCHECK?\n\nI think renaming this to \"vclt0\", will help reduce some confusion. Let me do that first, and then ptal to see if that clears things up.",
+      "parentUuid": "e43f47fb_2931c59b",
+      "range": {
+        "startLine": 3995,
+        "startChar": 0,
+        "endLine": 3995,
+        "endChar": 6
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e7aa1b_fd181d2a",
         "filename": "src/codegen/arm/assembler-arm.cc",
         "patchSetId": 3
@@ -78,6 +102,30 @@
       "writtenOn": "2020-12-07T12:46:13Z",
       "side": 1,
       "message": "Should this be grouped with the other integer relational ops?",
+      "range": {
+        "startLine": 4922,
+        "startChar": 0,
+        "endLine": 4922,
+        "endChar": 1
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecefbf48_e3cd83ae",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4922,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-08T02:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e7aa1b_fd181d2a",
       "range": {
         "startLine": 4922,
         "startChar": 0,
@@ -101,6 +149,30 @@
       "writtenOn": "2020-12-07T12:46:13Z",
       "side": 1,
       "message": "Do we really need this? Can\u0027t we use vcgt and flip the arguments?",
+      "range": {
+        "startLine": 954,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 67
+      },
+      "revId": "626d5c5fca75e5a57bf06037e15fb53c6edf2514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883f965c_e7dc44eb",
+        "filename": "src/codegen/arm/assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-08T02:01:00Z",
+      "side": 1,
+      "message": "Yes, the current vcgt compares registers, this new vclt compares to an immediate 0. If we had vcgt #0 then we can reuse it. I renamed vclt to vclt0 for less confusion. Ptal at the other comment thread.",
+      "parentUuid": "c1c96537_bd907fb1",
       "range": {
         "startLine": 954,
         "startChar": 0,
