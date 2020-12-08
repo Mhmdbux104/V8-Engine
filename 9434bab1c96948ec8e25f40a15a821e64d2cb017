@@ -56,6 +56,24 @@
       "message": "I\u0027m wondering if we can make LocalHeap::Current return man_thread_local_heap in the main-thread case, and collapse the two blocks of code.",
       "revId": "9434bab1c96948ec8e25f40a15a821e64d2cb017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b41d4c_5abd2513",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-08T13:39:10Z",
+      "side": 1,
+      "message": "We tried to make LocalHeap::Current return the main thread local heap on the main thread. That proved to be difficult because the \"main thread\" could be moved to another thread with v8::Locker and the IsolateScope.\n\nWhat do you think about adding a new method Isolate::CurrentLocalIsolate() that uses LocalHeap::Current() internally but ensures the non-null return value?",
+      "parentUuid": "9ee2d71e_7e3d7626",
+      "revId": "9434bab1c96948ec8e25f40a15a821e64d2cb017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
