@@ -4708,7 +4708,7 @@ void TurboAssembler::CallForDeoptimization(Builtins::Name target, int,
                 : Deoptimizer::kNonLazyDeoptExitSize);
   if (kind == DeoptimizeKind::kEagerWithResume) {
     b(ret);
-    DCHECK_LE(SizeOfCodeGeneratedSince(exit),
+    DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
               Deoptimizer::kEagerWithResumeDeoptExitSize);
   }
 }
