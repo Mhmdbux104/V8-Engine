@@ -33,6 +33,24 @@
       "message": "+mlippautz@ for default-job.cc approval, since ulan@ is OOO",
       "revId": "23e25a12a73d829353b86737f8003d87e6de1c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb989da_911b812e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-08T12:47:44Z",
+      "side": 1,
+      "message": "Michael is also OOO :/ \nSince libplatform code is unmodified since the last reland, I would say it\u0027s ok to TBR.",
+      "parentUuid": "77dd4071_afbfb049",
+      "revId": "23e25a12a73d829353b86737f8003d87e6de1c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
