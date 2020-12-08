@@ -50,6 +50,24 @@
       "message": "Just curious, why do we need b(o.a) here? Does it optimize away as dead code otherwise?",
       "revId": "b94237114458b58ed0fff1091e86a46f56fe9a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68276520_34fb38b6",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps3.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-08T13:16:19Z",
+      "side": 1,
+      "message": "It\u0027s mostly to ensure that TurboProp doesn\u0027t re-order the o.a to be after the did_bailout check.",
+      "parentUuid": "3b0d426c_1879669d",
+      "revId": "b94237114458b58ed0fff1091e86a46f56fe9a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
