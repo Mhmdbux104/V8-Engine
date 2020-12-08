@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeb8ded_38d9afa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-12-08T04:31:33Z",
+      "side": 1,
+      "message": "Hey Peter, PTAL -- ran into this issue when implementing CodeEntry refcounting.\n\nThanks!",
+      "revId": "cb44a5a68486998d0f97cf9ca428a8d1929831b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
