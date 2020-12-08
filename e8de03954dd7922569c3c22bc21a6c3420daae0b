@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768e6646_d51bc5b8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-08T04:18:32Z",
+      "side": 1,
+      "message": "Bill, I wonder if we can stuff this inside a macro-assembler function, maybe it will be more readable than having it behind a macro?",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 17
+      },
+      "revId": "e8de03954dd7922569c3c22bc21a6c3420daae0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
