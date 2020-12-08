@@ -351,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c78be1_2a37b34f",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-08T19:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9cde93_7737adf6",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d52903f_b9756d91",
@@ -400,6 +418,24 @@
       "side": 1,
       "message": "For F32, you could use the same as for F64 and then manually insert a TruncateFloat64ToFloat32 operation.\n\nDeopts are bad, yes. On the other hand we generate less and potentially better code because we may avoid boxing of arguments and we can benefit from truncation information. So it\u0027s a tradeoff. Perhaps you could run some benchmark experiment on typical code.",
       "parentUuid": "f1d6515c_d65a9f9d",
+      "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc98bb64_5b8726c9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-08T19:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298c31e2_918bc7f2",
       "revId": "553f0380f5170ae5da145ce69fd408a01ed30c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
