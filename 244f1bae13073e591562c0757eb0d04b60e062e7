@@ -56,6 +56,30 @@
       },
       "revId": "244f1bae13073e591562c0757eb0d04b60e062e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be740ce6_892bf298",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-08T11:38:28Z",
+      "side": 1,
+      "message": "Good question. I just learned that DevTools does not use the script ID to link to the source, but instead relies on the URL. So I will have to also include the URL. While doing so, I could also just include the code offset (i.e. position) additionally. It certainly does not hurt. Will do that in a follow-up CL.",
+      "parentUuid": "6faa6f58_d0c7ac7e",
+      "range": {
+        "startLine": 196,
+        "startChar": 60,
+        "endLine": 196,
+        "endChar": 74
+      },
+      "revId": "244f1bae13073e591562c0757eb0d04b60e062e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
