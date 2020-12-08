@@ -362,6 +362,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kMips64S128Load32x2U:
     case kMips64S128Load32Zero:
     case kMips64S128Load64Zero:
+    case kMips64S128LoadLane:
     case kMips64Word64AtomicLoadUint8:
     case kMips64Word64AtomicLoadUint16:
     case kMips64Word64AtomicLoadUint32:
@@ -418,6 +419,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kMips64Word64AtomicCompareExchangeUint16:
     case kMips64Word64AtomicCompareExchangeUint32:
     case kMips64Word64AtomicCompareExchangeUint64:
+    case kMips64S128StoreLane:
       return kHasSideEffect;
 
 #define CASE(Name) case k##Name:

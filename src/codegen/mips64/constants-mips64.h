@@ -240,6 +240,8 @@ class MSARegisters {
   static const RegisterAlias aliases_[];
 };
 
+enum MSASize { MSAB = 0x0, MSAH = 0x1, MSAW = 0x2, MSAD = 0x3 };
+
 // -----------------------------------------------------------------------------
 // Instructions encoding constants.
 
