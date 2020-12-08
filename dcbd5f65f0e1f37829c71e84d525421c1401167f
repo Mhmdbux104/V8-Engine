@@ -16,6 +16,24 @@
       "message": "We have them here already.",
       "revId": "dcbd5f65f0e1f37829c71e84d525421c1401167f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1c1d29_47506140",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1396747
+      },
+      "writtenOn": "2020-12-08T12:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e0abeb_c49adea5",
+      "revId": "dcbd5f65f0e1f37829c71e84d525421c1401167f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
