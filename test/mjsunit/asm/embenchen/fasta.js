@@ -8131,10 +8131,10 @@ function _memcpy(i3, i2, i1) {
  i3 = i3 | 0;
  i2 = i2 | 0;
  i1 = i1 | 0;
+ //if ((i1 | 0) >= 4096) return _emscripten_memcpy_big(i3 | 0, i2 | 0, i1 | 0) | 0;
  var i4 = 0;
- if ((i1 | 0) >= 4096) return _emscripten_memcpy_big(i3 | 0, i2 | 0, i1 | 0) | 0;
  i4 = i3 | 0;
- if ((i3 & 3) == (i2 & 3)) {
+ /*if ((i3 & 3) == (i2 & 3)) {
   while (i3 & 3) {
    if ((i1 | 0) == 0) return i4 | 0;
    HEAP8[i3] = HEAP8[i2] | 0;
@@ -8148,11 +8148,11 @@ function _memcpy(i3, i2, i1) {
    i2 = i2 + 4 | 0;
    i1 = i1 - 4 | 0;
   }
- }
+ }*/
  while ((i1 | 0) > 0) {
-  HEAP8[i3] = HEAP8[i2] | 0;
+  HEAP8[i3] = 0 //HEAP8[i2] | 0;
   i3 = i3 + 1 | 0;
-  i2 = i2 + 1 | 0;
+  //i2 = i2 + 1 | 0;
   i1 = i1 - 1 | 0;
  }
  return i4 | 0;

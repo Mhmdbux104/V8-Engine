@@ -991,7 +991,6 @@ struct ControlBase : public PcForErrors<validate> {
   F(RefFunc, uint32_t function_index, Value* result)                           \
   F(RefAsNonNull, const Value& arg, Value* result)                             \
   F(Drop, const Value& value)                                                  \
-  F(DoReturn, Vector<Value> values)                                            \
   F(LocalGet, Value* result, const LocalIndexImmediate<validate>& imm)         \
   F(LocalSet, const Value& value, const LocalIndexImmediate<validate>& imm)    \
   F(LocalTee, const Value& value, Value* result,                               \
@@ -1206,12 +1205,8 @@ class WasmDecoder : public Decoder {
     wasm::DecodeError<validate>(this, std::forward<Args>(args)...);
   }
 
-  // Returns a BitVector of length {locals_count + 1} representing the set of
-  // variables that are assigned in the loop starting at {pc}. The additional
-  // position at the end of the vector represents possible assignments to
-  // the instance cache.
-  static BitVector* AnalyzeLoopAssignment(WasmDecoder* decoder, const byte* pc,
-                                          uint32_t locals_count, Zone* zone) {
+  static BitVector* AnalyzeLoopAssignments(WasmDecoder* decoder, const byte* pc,
+                                           uint32_t locals_count, Zone* zone) {
     if (pc >= decoder->end()) return nullptr;
     if (*pc != kExprLoop) return nullptr;
     // The number of locals_count is augmented by 1 so that the 'locals_count'
@@ -1241,10 +1236,7 @@ class WasmDecoder : public Decoder {
         case kExprMemoryGrow:
         case kExprCallFunction:
         case kExprCallIndirect:
-        case kExprReturnCall:
-        case kExprReturnCallIndirect:
         case kExprCallRef:
-        case kExprReturnCallRef:
           // Add instance cache to the assigned set.
           assigned->Add(locals_count);
           break;
@@ -3145,10 +3137,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   DECODE(UnknownOrAsmJs) {
     // Deal with special asmjs opcodes.
-    if (!VALIDATE(is_asmjs_module(this->module_))) {
+    /*if (!VALIDATE(is_asmjs_module(this->module_))) {
       this->DecodeError("Invalid opcode 0x%x", opcode);
       return 0;
-    }
+    }*/
     const FunctionSig* sig = WasmOpcodes::AsmjsSignature(opcode);
     DCHECK_NOT_NULL(sig);
     return BuildSimpleOperator(opcode, sig);
@@ -3301,6 +3293,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
   }
 
+  // Initializes start- and end-merges of {c} with values according to the
+  // in- and out-types of {c} respectively.
   void SetBlockType(Control* c, BlockTypeImmediate<validate>& imm,
                     Value* args) {
     const byte* pc = this->pc_;
@@ -4273,12 +4267,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   void DoReturn() {
-    size_t return_count = this->sig_->return_count();
-    DCHECK_GE(stack_size(), return_count);
-    Vector<Value> return_values =
-        Vector<Value>{stack_end_ - return_count, return_count};
-
-    CALL_INTERFACE_IF_REACHABLE(DoReturn, return_values);
+    DCHECK_GE(stack_size(), this->sig_->return_count());
+    CALL_INTERFACE_IF_REACHABLE(BrOrRet, this->control_depth() - 1);
   }
 
   V8_INLINE void EnsureStackSpace(int slots_needed) {
@@ -4399,10 +4389,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   void FallThruTo(Control* c) {
     DCHECK_EQ(c, &control_.back());
+    // This is only used with try-catch blocks, and may not work for other
+    // blocks (definitely not loops if --wasm-loop-unrolling is set).
+    DCHECK_EQ(c->kind, kControlTryCatch);
     if (!TypeCheckFallThru()) return;
     if (!c->reachable()) return;
 
-    if (!c->is_loop()) CALL_INTERFACE(FallThruTo, c);
+    CALL_INTERFACE(FallThruTo, c);
     c->end_merge.reached = true;
   }
 

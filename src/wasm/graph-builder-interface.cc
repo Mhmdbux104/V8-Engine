@@ -102,7 +102,8 @@ class WasmGraphBuildingInterface {
     SsaEnv* false_env = nullptr;  // false environment (only for if).
     TryInfo* try_info = nullptr;  // information about try statements.
     int32_t previous_catch = -1;  // previous Control with a catch.
-
+    BitVector* loop_assignments = nullptr;  // locals assigned in this loop.
+    TFNode* loop_node = nullptr;            // loop header of this loop.
     MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Control);
 
     template <typename... Args>
@@ -171,7 +172,38 @@ class WasmGraphBuildingInterface {
     block->end_env = finish_try_env;
     SetEnv(finish_try_env);
     // The continue environment is the inner environment.
-    PrepareForLoop(decoder);
+
+    ssa_env_->state = SsaEnv::kMerged;
+
+    TFNode* loop_node = builder_->Loop(control());
+    builder_->SetControl(loop_node);
+    decoder->control_at(0)->loop_node = loop_node;
+
+    TFNode* effect_inputs[] = {effect(), control()};
+    builder_->SetEffect(builder_->EffectPhi(1, effect_inputs));
+    builder_->TerminateLoop(effect(), control());
+    BitVector* assigned = WasmDecoder<validate>::AnalyzeLoopAssignments(
+        decoder, decoder->pc(), decoder->num_locals(), decoder->zone());
+    if (decoder->failed()) return;
+    DCHECK_NOT_NULL(assigned);
+    decoder->control_at(0)->loop_assignments = assigned;
+
+    // Only introduce phis for variables assigned in this loop.
+    int instance_cache_index = decoder->num_locals();
+    for (int i = decoder->num_locals() - 1; i >= 0; i--) {
+      if (!assigned->Contains(i)) continue;
+      TFNode* inputs[] = {ssa_env_->locals[i], control()};
+      ssa_env_->locals[i] = builder_->Phi(decoder->local_type(i), 1, inputs);
+    }
+    // Introduce phis for instance cache pointers if necessary.
+    if (assigned->Contains(instance_cache_index)) {
+      builder_->PrepareInstanceCacheForLoop(&ssa_env_->instance_cache,
+                                            control());
+    }
+
+    SetEnv(Split(decoder->zone(), ssa_env_));
+    builder_->StackCheck(decoder->position());
+
     ssa_env_->SetNotMerged();
     if (!decoder->ok()) return;
     // Wrap input merge into phis.
@@ -213,12 +245,28 @@ class WasmGraphBuildingInterface {
 
   void FallThruTo(FullDecoder* decoder, Control* c) {
     DCHECK(!c->is_loop());
-    MergeValuesInto(decoder, c, &c->end_merge);
+    MergeValuesInto(decoder, c, &c->end_merge, false);
   }
 
   void PopControl(FullDecoder* decoder, Control* block) {
     // A loop just continues with the end environment. There is no merge.
-    if (block->is_loop()) return;
+    // However, if loop unrolling is enabled, we must create a loop exit and
+    // wrap the fallthru values on the stack.
+    if (block->is_loop()) {
+      if (FLAG_wasm_loop_unrolling && block->reachable()) {
+        BuildLoopExits(decoder, ssa_env_, block);
+        WrapLocalsAtLoopExit(decoder, ssa_env_, block);
+        uint32_t arity = block->end_merge.arity;
+        if (arity > 0) {
+          for (uint32_t i = 0; i < arity; i++) {
+            Value* val = decoder->stack_value(arity) + i;
+            val->node = builder_->LoopExitValue(
+                val->node, val->type.machine_representation());
+          }
+        }
+      }
+      return;
+    }
     // Any other block falls through to the parent block.
     if (block->reachable()) FallThruTo(decoder, block);
     if (block->is_onearmed_if()) {
@@ -227,7 +275,7 @@ class WasmGraphBuildingInterface {
       DCHECK_EQ(block->start_merge.arity, block->end_merge.arity);
       Value* values =
           block->start_merge.arity > 0 ? &block->start_merge[0] : nullptr;
-      MergeValuesInto(decoder, block, &block->end_merge, values);
+      MergeValuesInto(decoder, block, &block->end_merge, values, false);
     }
     // Now continue with the merged environment.
     SetEnv(block->end_env);
@@ -282,15 +330,6 @@ class WasmGraphBuildingInterface {
 
   void Drop(FullDecoder* decoder, const Value& value) {}
 
-  void DoReturn(FullDecoder* decoder, Vector<Value> values) {
-    base::SmallVector<TFNode*, 8> nodes(values.size());
-    GetNodes(nodes.begin(), values);
-    if (FLAG_trace_wasm) {
-      BUILD(TraceFunctionExit, VectorOf(nodes), decoder->position());
-    }
-    BUILD(Return, VectorOf(nodes));
-  }
-
   void LocalGet(FullDecoder* decoder, Value* result,
                 const LocalIndexImmediate<validate>& imm) {
     result->node = ssa_env_->locals[imm.index];
@@ -340,7 +379,53 @@ class WasmGraphBuildingInterface {
     BUILD(TableSet, imm.index, index.node, value.node, decoder->position());
   }
 
+  void BuildLoopExits(FullDecoder* decoder, SsaEnv* env, Control* loop) {
+    BUILD(LoopExit, loop->loop_node);
+    env->control = control();
+    env->effect = effect();
+  }
+
+  void WrapLocalsAtLoopExit(FullDecoder* decoder, SsaEnv* env, Control* loop) {
+    for (uint32_t index = 0; index < decoder->num_locals(); index++) {
+      if (loop->loop_assignments->Contains(static_cast<int>(index))) {
+        env->locals[index] = builder_->LoopExitValue(
+            env->locals[index],
+            decoder->local_type(index).machine_representation());
+      }
+    }
+    if (loop->loop_assignments->Contains(decoder->num_locals())) {
+#define WRAP_CACHE_FIELD(field)                                           \
+  if (env->instance_cache.field != nullptr) {                             \
+    env->instance_cache.field = builder_->LoopExitValue(                  \
+        env->instance_cache.field, MachineType::PointerRepresentation()); \
+  }
+
+      WRAP_CACHE_FIELD(mem_start);
+      WRAP_CACHE_FIELD(mem_size);
+      WRAP_CACHE_FIELD(mem_mask);
+#undef WRAP_CACHE_FIELD
+    }
+  }
+
+  Control* FindInnermostLoop(FullDecoder* decoder, uint32_t depth_limit) {
+    Control* innermost_loop = nullptr;
+    if (FLAG_wasm_loop_unrolling) {
+      for (uint32_t i = 0; i < depth_limit; i++) {
+        if (decoder->control_at(i)->is_loop()) {
+          innermost_loop = decoder->control_at(i);
+          break;
+        }
+      }
+    }
+    return innermost_loop;
+  }
+
   void Unreachable(FullDecoder* decoder) {
+    Control* innermost_loop =
+        FindInnermostLoop(decoder, decoder->control_depth() - 1);
+    if (innermost_loop != nullptr) {
+      BuildLoopExits(decoder, ssa_env_, innermost_loop);
+    }
     BUILD(Trap, wasm::TrapReason::kTrapUnreachable, decoder->position());
   }
 
@@ -356,11 +441,28 @@ class WasmGraphBuildingInterface {
   }
 
   void BrOrRet(FullDecoder* decoder, uint32_t depth) {
+    Control* innermost_loop = FindInnermostLoop(decoder, depth);
+    bool create_loop_exits = innermost_loop != nullptr;
+
+    SsaEnv* internal_env = ssa_env_;
+    if (create_loop_exits) {
+      SsaEnv* exit_env = Split(decoder->zone(), ssa_env_);
+      BuildLoopExits(decoder, exit_env, innermost_loop);
+      WrapLocalsAtLoopExit(decoder, exit_env, innermost_loop);
+      SetEnv(exit_env);
+    }
     if (depth == decoder->control_depth() - 1) {
       uint32_t ret_count = static_cast<uint32_t>(decoder->sig_->return_count());
       base::SmallVector<TFNode*, 8> values(ret_count);
       if (ret_count > 0) {
-        GetNodes(values.begin(), decoder->stack_value(ret_count), ret_count);
+        for (uint32_t i = 0; i < ret_count; i++) {
+          Value* stack_value = decoder->stack_value(ret_count) + i;
+          values[i] = create_loop_exits
+                          ? builder_->LoopExitValue(
+                                stack_value->node,
+                                stack_value->type.machine_representation())
+                          : stack_value->node;
+        }
       }
       if (FLAG_trace_wasm) {
         BUILD(TraceFunctionExit, VectorOf(values), decoder->position());
@@ -368,7 +470,10 @@ class WasmGraphBuildingInterface {
       BUILD(Return, VectorOf(values));
     } else {
       Control* target = decoder->control_at(depth);
-      MergeValuesInto(decoder, target, target->br_merge());
+      MergeValuesInto(decoder, target, target->br_merge(), create_loop_exits);
+    }
+    if (create_loop_exits) {
+      SetEnv(internal_env);
     }
   }
 
@@ -414,7 +519,7 @@ class WasmGraphBuildingInterface {
   void Else(FullDecoder* decoder, Control* if_block) {
     if (if_block->reachable()) {
       // Merge the if branch into the end merge.
-      MergeValuesInto(decoder, if_block, &if_block->end_merge);
+      MergeValuesInto(decoder, if_block, &if_block->end_merge, false);
     }
     SetEnv(if_block->false_env);
   }
@@ -983,7 +1088,7 @@ class WasmGraphBuildingInterface {
   }
 
   void MergeValuesInto(FullDecoder* decoder, Control* c, Merge<Value>* merge,
-                       Value* values) {
+                       Value* values, bool create_loop_exits) {
     DCHECK(merge == &c->start_merge || merge == &c->end_merge);
 
     SsaEnv* target = c->end_env;
@@ -998,14 +1103,19 @@ class WasmGraphBuildingInterface {
       DCHECK_NOT_NULL(val.node);
       DCHECK(val.type == kWasmBottom || val.type.machine_representation() ==
                                             old.type.machine_representation());
-      old.node = first ? val.node
+      TFNode* value = create_loop_exits
+                          ? builder_->LoopExitValue(
+                                val.node, val.type.machine_representation())
+                          : val.node;
+      old.node = first ? value
                        : builder_->CreateOrMergeIntoPhi(
                              old.type.machine_representation(), target->control,
-                             old.node, val.node);
+                             old.node, value);
     }
   }
 
-  void MergeValuesInto(FullDecoder* decoder, Control* c, Merge<Value>* merge) {
+  void MergeValuesInto(FullDecoder* decoder, Control* c, Merge<Value>* merge,
+                       bool create_loop_exits) {
 #ifdef DEBUG
     uint32_t avail =
         decoder->stack_size() - decoder->control_at(0)->stack_depth;
@@ -1013,7 +1123,7 @@ class WasmGraphBuildingInterface {
 #endif
     Value* stack_values =
         merge->arity > 0 ? decoder->stack_value(merge->arity) : nullptr;
-    MergeValuesInto(decoder, c, merge, stack_values);
+    MergeValuesInto(decoder, c, merge, stack_values, create_loop_exits);
   }
 
   void Goto(FullDecoder* decoder, SsaEnv* to) {
@@ -1075,35 +1185,6 @@ class WasmGraphBuildingInterface {
         UNREACHABLE();
     }
     return ssa_env_->Kill();
-  }
-
-  void PrepareForLoop(FullDecoder* decoder) {
-    ssa_env_->state = SsaEnv::kMerged;
-
-    builder_->SetControl(builder_->Loop(control()));
-    TFNode* effect_inputs[] = {effect(), control()};
-    builder_->SetEffect(builder_->EffectPhi(1, effect_inputs));
-    builder_->TerminateLoop(effect(), control());
-    BitVector* assigned = WasmDecoder<validate>::AnalyzeLoopAssignment(
-        decoder, decoder->pc(), decoder->num_locals(), decoder->zone());
-    if (decoder->failed()) return;
-    DCHECK_NOT_NULL(assigned);
-
-    // Only introduce phis for variables assigned in this loop.
-    int instance_cache_index = decoder->num_locals();
-    for (int i = decoder->num_locals() - 1; i >= 0; i--) {
-      if (!assigned->Contains(i)) continue;
-      TFNode* inputs[] = {ssa_env_->locals[i], control()};
-      ssa_env_->locals[i] = builder_->Phi(decoder->local_type(i), 1, inputs);
-    }
-    // Introduce phis for instance cache pointers if necessary.
-    if (assigned->Contains(instance_cache_index)) {
-      builder_->PrepareInstanceCacheForLoop(&ssa_env_->instance_cache,
-                                            control());
-    }
-
-    SetEnv(Split(decoder->zone(), ssa_env_));
-    builder_->StackCheck(decoder->position());
   }
 
   // Create a complete copy of {from}.

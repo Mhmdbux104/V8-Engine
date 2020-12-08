@@ -14,11 +14,10 @@ function assertValidAsm(func) {
 function assertWasm(expected, func, ffi) {
   print("Testing " + func.name + "...");
   assertEquals(
-      expected, func(stdlib, ffi, new ArrayBuffer(kMinHeapSize)).caller());
+    expected, func(stdlib, ffi, new ArrayBuffer(kMinHeapSize)).caller());
   assertValidAsm(func);
 }
-
-
+/*
 function TestInt32HeapAccess(stdlib, foreign, buffer) {
   "use asm";
 
@@ -36,7 +35,24 @@ function TestInt32HeapAccess(stdlib, foreign, buffer) {
 }
 
 assertWasm(7, TestInt32HeapAccess);
+*/
+function TestMemoryInLoop(stdlib, foreign, buffer) {
+  "use asm";
 
+  var m = new stdlib.Int32Array(buffer);
+  function caller() {
+    var i = 0;
+    do {
+      m[0] = 0;
+      i = (i+1) | 0;
+    } while ( (i|0) < 3);
+    return m[3] | 0;
+  }
+
+  return {caller: caller};
+}
+
+assertWasm(4, TestMemoryInLoop);
 
 function TestInt32HeapAccessExternal() {
   var memory = new ArrayBuffer(kMinHeapSize);
