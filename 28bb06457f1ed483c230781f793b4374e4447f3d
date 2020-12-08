@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9329c6c0_1c9d3584",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-08T11:24:19Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a little unclear from that discussion. There is definitely agreement that all control blocks are counted, not just trys. But I am not sure if that means that we can actually target any block, or whether targetting anything but a try block would be a validation failure.",
+      "parentUuid": "9981d737_76e9af27",
+      "revId": "28bb06457f1ed483c230781f793b4374e4447f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ad6275_a26c0b45",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
