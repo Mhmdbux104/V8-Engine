@@ -16,6 +16,23 @@
       "message": "LGTM!",
       "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01bbf88a_c548b06e",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-08T16:59:38Z",
+      "side": 1,
+      "message": "Oh, I missed this originally, the `vclt` instruction doesn\u0027t support `S64` as a lane size :-(. That must be the reason for the red bot.\n\nLet me try and think about an alternative code sequence that would work, I was originally thinking we\u0027d have to generate scalar code, but 32-bit NEON does not support 64-bit integer comparisons on D registers, only floating point.",
+      "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
