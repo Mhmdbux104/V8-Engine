@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e622ade0_b55bc457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-08T14:50:51Z",
+      "side": 1,
+      "message": "Removed a std::move, which invalidated a shared_ptr that was used a few lines later for another call.\n\nLanding with TBR since it\u0027s a trivial fix.",
+      "revId": "cb4b3c96512b066537afa870d0a97586124d0c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
