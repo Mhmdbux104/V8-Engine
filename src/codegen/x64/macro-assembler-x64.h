@@ -563,6 +563,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void StubPrologue(StackFrame::Type type);
   void Prologue();
 
+  void AlignSp(int alignment);
+  void RestoreAlignedSp(int alignment);
+  void AssertOperandAligned(const Operand& operand, int alignment);
+  void AssertSpAligned(int alignment);
+
   // Calls Abort(msg) if the condition cc is not satisfied.
   // Use --debug_code to enable.
   void Assert(Condition cc, AbortReason reason);

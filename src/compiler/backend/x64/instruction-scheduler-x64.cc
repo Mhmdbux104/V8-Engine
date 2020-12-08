@@ -125,6 +125,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Lea32:
     case kX64Lea:
     case kX64Dec32:
+
+    case kX64AlignSp:
+    case kX64RestoreAlignedSp:
+
     case kX64Inc32:
     case kX64Pinsrb:
     case kX64Pinsrw:

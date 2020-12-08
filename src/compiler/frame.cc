@@ -14,6 +14,7 @@ Frame::Frame(int fixed_frame_size_in_slots)
     : fixed_slot_count_(fixed_frame_size_in_slots),
       spill_slot_count_(0),
       return_slot_count_(0),
+      maximal_alignment_(kSystemPointerSize),
       allocated_registers_(nullptr),
       allocated_double_registers_(nullptr) {
   slot_allocator_.AllocateUnaligned(fixed_frame_size_in_slots);

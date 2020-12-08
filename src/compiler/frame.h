@@ -98,6 +98,8 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   inline int GetSpillSlotCount() const { return spill_slot_count_; }
   inline int GetReturnSlotCount() const { return return_slot_count_; }
 
+  inline int GetMaximalAlignment() const { return maximal_alignment_; }
+
   void SetAllocatedRegisters(BitVector* regs) {
     DCHECK_NULL(allocated_registers_);
     allocated_registers_ = regs;
@@ -138,6 +140,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     }
     int end = slot_allocator_.Size();
 
+    maximal_alignment_ = std::max(maximal_alignment_, alignment);
     spill_slot_count_ += end - old_end;
     return slot + slots - return_slot_count_ - 1;
   }
@@ -163,6 +166,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   int fixed_slot_count_;
   int spill_slot_count_;
   int return_slot_count_;
+  int maximal_alignment_;
   AlignedSlotAllocator slot_allocator_;
   BitVector* allocated_registers_;
   BitVector* allocated_double_registers_;

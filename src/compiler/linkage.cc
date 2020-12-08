@@ -92,6 +92,13 @@ int CallDescriptor::GetFirstUnusedStackSlot() const {
   return slots_above_sp;
 }
 
+// int PadArguments(int offset, CallDescriptor* call_desc) {
+//   if (ShouldPadArguments(offset)) return offset++;
+//   if (offset % 2 == 0) return offset;
+//   if (ShouldPadArguments(offset) || call_desc->IsWasmFunctionCall())
+
+// }
+
 int CallDescriptor::GetStackParameterDelta(
     CallDescriptor const* tail_caller) const {
   // In the IsTailCallForTierUp case, the callee has
@@ -121,7 +128,10 @@ int CallDescriptor::GetStackParameterDelta(
 
 int CallDescriptor::GetOffsetToReturns() const {
   int offset = static_cast<int>(StackParameterCount());
-  if (ShouldPadArguments(offset)) offset++;
+  if (ShouldPadArguments(offset) ||
+      (IsWasmFunctionCall() && (offset % 2 != 0))) {
+    offset++;
+  }
   return offset;
 }
 

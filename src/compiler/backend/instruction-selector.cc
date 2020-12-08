@@ -2973,6 +2973,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   CallBuffer buffer(zone(), call_descriptor, frame_state_descriptor);
   CallDescriptor::Flags flags = call_descriptor->flags();
 
+  EmitAlignSp(call_descriptor);
   // Compute InstructionOperands for inputs and outputs.
   // TODO(turbofan): on some architectures it's probably better to use
   // the code object in a register if there are multiple uses of it.
@@ -3033,6 +3034,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   call_instr->MarkAsCall();
 
   EmitPrepareResults(&(buffer.output_nodes), call_descriptor, node);
+  EmitRestoreAlignedSp(call_descriptor);
 
   if (call_descriptor->NeedsCallerSavedRegisters()) {
     SaveFPRegsMode mode = call_descriptor->NeedsCallerSavedFPRegisters()

@@ -2284,6 +2284,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64Inc32:
       __ incl(i.OutputRegister());
       break;
+    case kX64AlignSp:
+      __ AlignSp(2 * kSystemPointerSize);
+      break;
+    case kX64RestoreAlignedSp:
+      __ RestoreAlignedSp(2 * kSystemPointerSize);
+      break;
     case kX64Push:
       if (HasAddressingMode(instr)) {
         size_t index = 0;
@@ -2538,17 +2544,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Abs: {
+      printf("Abs!\n");
       XMMRegister dst = i.OutputSimd128Register();
-      XMMRegister src = i.InputSimd128Register(0);
-      if (dst == src) {
-        __ Pcmpeqd(kScratchDoubleReg, kScratchDoubleReg);
-        __ Psrld(kScratchDoubleReg, byte{1});
-        __ Andps(i.OutputSimd128Register(), kScratchDoubleReg);
-      } else {
-        __ Pcmpeqd(dst, dst);
-        __ Psrld(dst, byte{1});
-        __ Andps(dst, i.InputSimd128Register(0));
+      Operand src = i.InputOperand(0);
+      if (!instr->InputAt(0)->IsRegister()) {
+        printf("assert\n");
+        instr->InputAt(0)->Print();
+        __ AssertOperandAligned(src, 2 * kSystemPointerSize);
       }
+      __ pcmpeqd(kScratchDoubleReg, kScratchDoubleReg);
+      __ psrld(kScratchDoubleReg, 1);
+      __ andps(kScratchDoubleReg, src);
+      __ movaps(dst, kScratchDoubleReg);
       break;
     }
     case kX64F32x4Neg: {
@@ -4319,6 +4326,9 @@ static const int kQuadWordSize = 16;
 
 void CodeGenerator::FinishFrame(Frame* frame) {
   CallDescriptor* call_descriptor = linkage()->GetIncomingDescriptor();
+  if (call_descriptor->IsWasmFunctionCall()) {
+    frame->AlignFrame(16);
+  }
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {

@@ -2194,6 +2194,50 @@ void TurboAssembler::AssertZeroExtended(Register int32_register) {
   }
 }
 
+void TurboAssembler::AlignSp(int alignment) {
+  DCHECK(base::bits::IsPowerOfTwo(alignment));
+  if (alignment > kSystemPointerSize) {
+    movq(kScratchRegister, rsp);
+    pushq(kScratchRegister);
+    pushq(kScratchRegister);
+    subq(kScratchRegister, Immediate(alignment / 2));
+    andq(kScratchRegister, Immediate(-alignment));
+    movq(rsp, kScratchRegister);
+  }
+}
+
+void TurboAssembler::RestoreAlignedSp(int alignment) {
+  DCHECK(base::bits::IsPowerOfTwo(alignment));
+  if (alignment > kSystemPointerSize) {
+    popq(rsp);
+  }
+}
+
+void TurboAssembler::AssertOperandAligned(const Operand& operand,
+                                          int alignment) {
+  DCHECK(base::bits::IsPowerOfTwo(alignment));
+  leaq(kScratchRegister, operand);
+  Label alignment_as_expected;
+  testq(kScratchRegister, Immediate(alignment - 1));
+  j(zero, &alignment_as_expected, Label::kNear);
+  // Abort if operand is not aligned.
+  int3();
+  bind(&alignment_as_expected);
+}
+
+void TurboAssembler::AssertSpAligned(int alignment) {
+  DCHECK(base::bits::IsPowerOfTwo(alignment));
+  DCHECK_GT(alignment, kSystemPointerSize);
+  if (emit_debug_code() && alignment > kSystemPointerSize) {
+    Label alignment_as_expected;
+    testq(rsp, Immediate(alignment - 1));
+    j(zero, &alignment_as_expected, Label::kNear);
+    // Abort if stack is not aligned.
+    int3();
+    bind(&alignment_as_expected);
+  }
+}
+
 void MacroAssembler::AssertConstructor(Register object) {
   if (emit_debug_code()) {
     testb(object, Immediate(kSmiTagMask));

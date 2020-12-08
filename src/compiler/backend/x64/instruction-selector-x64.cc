@@ -1769,6 +1769,25 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
       ->MarkAsCall();
 }
 
+void InstructionSelector::EmitAlignSp(const CallDescriptor* call_descriptor) {
+  if (call_descriptor->IsWasmFunctionCall()) {
+    X64OperandGenerator g(this);
+    Emit(kX64AlignSp, g.NoOutput(), g.UseImmediate(0));
+    // if (slots % 2 != 0) {
+    //   printf("Push!\n");
+    //   Emit(kX64Push, g.NoOutput(), g.UseImmediate(0));
+    // }
+  }
+}
+
+void InstructionSelector::EmitRestoreAlignedSp(
+    const CallDescriptor* call_descriptor) {
+  if (call_descriptor->IsWasmFunctionCall()) {
+    X64OperandGenerator g(this);
+    Emit(kX64RestoreAlignedSp, g.NoOutput(), g.UseImmediate(0));
+  }
+}
+
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -1797,7 +1816,10 @@ void InstructionSelector::EmitPrepareArguments(
     for (PushParameter input : base::Reversed(*arguments)) {
       // Skip any alignment holes in pushed nodes. We may have one in case of a
       // Simd128 stack argument.
-      if (input.node == nullptr) continue;
+      if (input.node == nullptr) {
+        printf("Null!\n");
+        continue;
+      }
       if (g.CanBeImmediate(input.node)) {
         Emit(kX64Push, g.NoOutput(), g.UseImmediate(input.node));
       } else if (IsSupported(ATOM) ||
@@ -2887,10 +2909,11 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I8x16Ne)                        \
   V(I8x16GtU)
 
+#define SIMD_UNOP_LIST_MEM(V) V(F32x4Abs)
+
 #define SIMD_UNOP_LIST(V)   \
   V(F64x2Sqrt)              \
   V(F32x4SConvertI32x4)     \
-  V(F32x4Abs)               \
   V(F32x4Neg)               \
   V(F32x4Sqrt)              \
   V(F32x4RecipApprox)       \
@@ -3077,6 +3100,15 @@ SIMD_SHIFT_OPCODES(VISIT_SIMD_SHIFT)
 SIMD_NARROW_SHIFT_OPCODES(VISIT_SIMD_NARROW_SHIFT)
 #undef VISIT_SIMD_NARROW_SHIFT
 #undef SIMD_NARROW_SHIFT_OPCODES
+
+#define VISIT_SIMD_UNOP_MEM(Opcode)                     \
+  void InstructionSelector::Visit##Opcode(Node* node) { \
+    X64OperandGenerator g(this);                        \
+    Emit(kX64##Opcode, g.DefineAsRegister(node),        \
+         g.UseUniqueSlot(node->InputAt(0)));            \
+  }
+SIMD_UNOP_LIST_MEM(VISIT_SIMD_UNOP_MEM)
+#undef VISIT_SIMD_UNOP_MEM
 
 #define VISIT_SIMD_UNOP(Opcode)                         \
   void InstructionSelector::Visit##Opcode(Node* node) { \

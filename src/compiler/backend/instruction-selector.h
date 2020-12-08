@@ -642,6 +642,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
 
   void EmitWordPoisonOnSpeculation(Node* node);
 
+  void EmitAlignSp(const CallDescriptor* call_descriptor);
+  void EmitRestoreAlignedSp(const CallDescriptor* call_descriptor);
   void EmitPrepareArguments(ZoneVector<compiler::PushParameter>* arguments,
                             const CallDescriptor* call_descriptor, Node* node);
   void EmitPrepareResults(ZoneVector<compiler::PushParameter>* results,
