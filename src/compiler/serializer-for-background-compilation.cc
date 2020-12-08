@@ -109,7 +109,8 @@ namespace compiler {
 #define UNREACHABLE_BYTECODE_LIST(V) \
   V(ExtraWide)                       \
   V(Illegal)                         \
-  V(Wide)
+  V(Wide)                            \
+  V(Merge)
 
 #define BINARY_OP_LIST(V) \
   V(Add)                  \

@@ -102,7 +102,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayWriter final {
 
   void UpdateExitSeenInBlock(Bytecode bytecode);
 
-  void MaybeElideLastBytecode(Bytecode next_bytecode, bool has_source_info);
+  void MaybeElideLastBytecode(Bytecode next_bytecode, bool has_source_info,
+                              OperandScale scale);
   void InvalidateLastBytecode();
 
   void StartBasicBlock();
@@ -124,6 +125,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayWriter final {
   size_t last_bytecode_offset_;
   bool last_bytecode_had_source_info_;
   bool elide_noneffectful_bytecodes_;
+  OperandScale last_bytecode_operand_scale_;
 
   bool exit_seen_in_block_;
 

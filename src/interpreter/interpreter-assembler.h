@@ -120,6 +120,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   std::pair<TNode<Object>, TNode<Object>> LoadRegisterPairAtOperandIndex(
       int operand_index);
   void StoreRegister(TNode<Object> value, Register reg);
+  void StoreRegister(TNode<Object> value, TNode<IntPtrT> reg_index);
   void StoreRegisterAtOperandIndex(TNode<Object> value, int operand_index);
   void StoreRegisterPairAtOperandIndex(TNode<Object> value1,
                                        TNode<Object> value2, int operand_index);
@@ -148,6 +149,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Load the FeedbackVector for the current function. The retuned node could be
   // undefined.
   TNode<HeapObject> LoadFeedbackVector();
+
+  TNode<IntPtrT> LoadSignedInNextBytecode(int offset);
+  TNode<IntPtrT> LoadUnsignedInNextBytecode(int offset);
 
   // Call JSFunction or Callable |function| with |args| arguments, possibly
   // including the receiver depending on |receiver_mode|. After the call returns
@@ -223,6 +227,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Dispatch to the bytecode.
   void Dispatch();
 
+  // Dispatch to the bytecode.
+  void Dispatch(int delta);
+
   // Dispatch bytecode as wide operand variant.
   void DispatchWide(OperandScale operand_scale);
 
@@ -245,6 +252,13 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   // Returns the offset from the BytecodeArrayPointer of the current bytecode.
   TNode<IntPtrT> BytecodeOffset();
+
+  // Returns the word-size sign-extended register index for bytecode operand
+  // |operand_index| in the current bytecode. Value is not poisoned on
+  // speculation since the value loaded from the register is poisoned instead.
+  TNode<IntPtrT> BytecodeOperandReg(
+      int operand_index,
+      LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
 
  protected:
   Bytecode bytecode() const { return bytecode_; }
@@ -273,7 +287,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   TNode<IntPtrT> RegisterLocation(TNode<IntPtrT> reg_index);
   TNode<IntPtrT> NextRegister(TNode<IntPtrT> reg_index);
   TNode<Object> LoadRegister(TNode<IntPtrT> reg_index);
-  void StoreRegister(TNode<Object> value, TNode<IntPtrT> reg_index);
+  //   void StoreRegister(TNode<Object> value, TNode<IntPtrT> reg_index);
 
   // Saves and restores interpreter bytecode offset to the interpreter stack
   // frame when performing a call.
@@ -335,12 +349,13 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
       int operand_index, OperandSize operand_size,
       LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
 
-  // Returns the word-size sign-extended register index for bytecode operand
-  // |operand_index| in the current bytecode. Value is not poisoned on
-  // speculation since the value loaded from the register is poisoned instead.
-  TNode<IntPtrT> BytecodeOperandReg(
-      int operand_index,
-      LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
+  //   // Returns the word-size sign-extended register index for bytecode
+  //   operand
+  //   // |operand_index| in the current bytecode. Value is not poisoned on
+  //   // speculation since the value loaded from the register is poisoned
+  //   instead. TNode<IntPtrT> BytecodeOperandReg(
+  //       int operand_index,
+  //       LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
 
   // Returns the word zero-extended index immediate for bytecode operand
   // |operand_index| in the current bytecode for use when loading a .

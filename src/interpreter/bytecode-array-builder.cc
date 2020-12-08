@@ -695,6 +695,8 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadAccumulatorWithRegister(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreAccumulatorInRegister(
     Register reg) {
+  // printf("call BytecodeArrayBuilder::StoreAccumulatorInRegister,
+  // register_optimizer_=%d\n", register_optimizer_ ? 1 : 0);
   if (register_optimizer_) {
     // Defer source info so that if we elide the bytecode transfer, we attach
     // the source info to a subsequent bytecode if it exists.

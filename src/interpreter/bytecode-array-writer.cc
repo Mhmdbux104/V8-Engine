@@ -33,6 +33,7 @@ BytecodeArrayWriter::BytecodeArrayWriter(
       last_bytecode_offset_(0),
       last_bytecode_had_source_info_(false),
       elide_noneffectful_bytecodes_(FLAG_ignition_elide_noneffectful_bytecodes),
+      last_bytecode_operand_scale_(OperandScale::kSingle),
       exit_seen_in_block_(false) {
   bytecodes_.reserve(512);  // Derived via experimentation.
 }
@@ -111,7 +112,8 @@ void BytecodeArrayWriter::Write(BytecodeNode* node) {
 
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
-  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid(),
+                         node->operand_scale());
 
   UpdateSourcePositionTable(node);
   EmitBytecode(node);
@@ -122,7 +124,8 @@ void BytecodeArrayWriter::WriteJump(BytecodeNode* node, BytecodeLabel* label) {
 
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
-  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid(),
+                         node->operand_scale());
 
   UpdateSourcePositionTable(node);
   EmitJump(node, label);
@@ -134,7 +137,8 @@ void BytecodeArrayWriter::WriteJumpLoop(BytecodeNode* node,
 
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
-  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid(),
+                         node->operand_scale());
 
   UpdateSourcePositionTable(node);
   EmitJumpLoop(node, loop_header);
@@ -146,7 +150,8 @@ void BytecodeArrayWriter::WriteSwitch(BytecodeNode* node,
 
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
-  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid(),
+                         node->operand_scale());
 
   UpdateSourcePositionTable(node);
   EmitSwitch(node, jump_table);
@@ -246,7 +251,8 @@ void BytecodeArrayWriter::UpdateExitSeenInBlock(Bytecode bytecode) {
 }
 
 void BytecodeArrayWriter::MaybeElideLastBytecode(Bytecode next_bytecode,
-                                                 bool has_source_info) {
+                                                 bool has_source_info,
+                                                 OperandScale scale) {
   if (!elide_noneffectful_bytecodes_) return;
 
   // If the last bytecode loaded the accumulator without any external effect,
@@ -260,10 +266,18 @@ void BytecodeArrayWriter::MaybeElideLastBytecode(Bytecode next_bytecode,
     // If the last bytecode had source info we will transfer the source info
     // to this bytecode.
     has_source_info |= last_bytecode_had_source_info_;
+  } else if (last_bytecode_ == Bytecode::kLdaImmutableCurrentContextSlot &&
+             next_bytecode == Bytecode::kStar &&
+             last_bytecode_operand_scale_ == OperandScale::kSingle &&
+             scale == OperandScale::kSingle) {
+    // printf("--------hit merge pattern--------------\n");
+    bytecodes()->insert(bytecodes()->begin() + last_bytecode_offset_,
+                        Bytecodes::ToByte(Bytecode::kMerge));
   }
   last_bytecode_ = next_bytecode;
   last_bytecode_had_source_info_ = has_source_info;
   last_bytecode_offset_ = bytecodes()->size();
+  last_bytecode_operand_scale_ = scale;
 }
 
 void BytecodeArrayWriter::InvalidateLastBytecode() {

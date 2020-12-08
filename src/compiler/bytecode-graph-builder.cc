@@ -3909,6 +3909,8 @@ void BytecodeGraphBuilder::VisitExtraWide() {
   UNREACHABLE();
 }
 
+void BytecodeGraphBuilder::VisitMerge() { return; }
+
 void BytecodeGraphBuilder::VisitIllegal() {
   // Not emitted in valid bytecode.
   UNREACHABLE();

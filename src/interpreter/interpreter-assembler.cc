@@ -729,6 +729,22 @@ void InterpreterAssembler::CallPrologue() {
 void InterpreterAssembler::CallEpilogue() {
 }
 
+TNode<IntPtrT> InterpreterAssembler::LoadSignedInNextBytecode(int offset) {
+  // return Signed(
+  //         ChangeUint32ToWord(
+  //         Load<Uint8T>(BytecodeArrayTaggedPointer(),
+  //         IntPtrAdd(BytecodeOffset(), IntPtrConstant(offset)))));
+  return ChangeInt32ToIntPtr(
+      Load<Int8T>(BytecodeArrayTaggedPointer(),
+                  IntPtrAdd(BytecodeOffset(), IntPtrConstant(offset))));
+}
+
+TNode<IntPtrT> InterpreterAssembler::LoadUnsignedInNextBytecode(int offset) {
+  return Signed(ChangeUint32ToWord(
+      Load<Uint8T>(BytecodeArrayTaggedPointer(),
+                   IntPtrAdd(BytecodeOffset(), IntPtrConstant(offset)))));
+}
+
 void InterpreterAssembler::CallJSAndDispatch(
     TNode<Object> function, TNode<Context> context, const RegListNodePair& args,
     ConvertReceiverMode receiver_mode) {
@@ -1181,6 +1197,18 @@ void InterpreterAssembler::Dispatch() {
   Comment("========= Dispatch");
   DCHECK_IMPLIES(Bytecodes::MakesCallAlongCriticalPath(bytecode_), made_call_);
   TNode<IntPtrT> target_offset = Advance();
+  TNode<WordT> target_bytecode = LoadBytecode(target_offset);
+
+  if (Bytecodes::IsStarLookahead(bytecode_, operand_scale_)) {
+    target_bytecode = StarDispatchLookahead(target_bytecode);
+  }
+  DispatchToBytecode(target_bytecode, BytecodeOffset());
+}
+
+void InterpreterAssembler::Dispatch(int delta) {
+  Comment("========= Dispatch");
+  DCHECK_IMPLIES(Bytecodes::MakesCallAlongCriticalPath(bytecode_), made_call_);
+  TNode<IntPtrT> target_offset = Advance(delta);
   TNode<WordT> target_bytecode = LoadBytecode(target_offset);
 
   if (Bytecodes::IsStarLookahead(bytecode_, operand_scale_)) {

@@ -2447,7 +2447,7 @@ void BytecodeGenerator::VisitInitializeClassMembersStatement(
   RegisterList args = register_allocator()->NewRegisterList(3);
   Register constructor = args[0], key = args[1], value = args[2];
   builder()->MoveRegister(builder()->Receiver(), constructor);
-
+  // printf("call BytecodeGenerator::VisitInitializeClassMembersStatement\n");
   for (int i = 0; i < stmt->fields()->length(); i++) {
     ClassLiteral::Property* property = stmt->fields()->at(i);
     // Private methods are not initialized in the
@@ -3082,6 +3082,7 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
 }
 
 void BytecodeGenerator::VisitVariableProxy(VariableProxy* proxy) {
+  // printf("call BytecodeGenerator::VisitVariableProxy\n");
   builder()->SetExpressionPosition(proxy);
   BuildVariableLoad(proxy->var(), proxy->hole_check_mode());
 }
@@ -3089,6 +3090,7 @@ void BytecodeGenerator::VisitVariableProxy(VariableProxy* proxy) {
 void BytecodeGenerator::BuildVariableLoad(Variable* variable,
                                           HoleCheckMode hole_check_mode,
                                           TypeofMode typeof_mode) {
+  // printf("call BytecodeGenerator::BuildVariableLoad\n");
   switch (variable->location()) {
     case VariableLocation::LOCAL: {
       Register source(builder()->Local(variable->index()));
@@ -3277,6 +3279,7 @@ void BytecodeGenerator::BuildHoleCheckForVariableAssignment(Variable* variable,
 void BytecodeGenerator::BuildVariableAssignment(
     Variable* variable, Token::Value op, HoleCheckMode hole_check_mode,
     LookupHoistingMode lookup_hoisting_mode) {
+  // printf("call BytecodeGenerator::BuildVariableAssignment\n");
   VariableMode mode = variable->mode();
   RegisterAllocationScope assignment_register_scope(this);
   BytecodeLabel end_label;
@@ -3296,6 +3299,7 @@ void BytecodeGenerator::BuildVariableAssignment(
 
       if (hole_check_mode == HoleCheckMode::kRequired) {
         // Load destination to check for hole.
+        // printf("hole_check_mode == HoleCheckMode::kRequired\n");
         Register value_temp = register_allocator()->NewRegister();
         builder()
             ->StoreAccumulatorInRegister(value_temp)
@@ -3304,7 +3308,7 @@ void BytecodeGenerator::BuildVariableAssignment(
         BuildHoleCheckForVariableAssignment(variable, op);
         builder()->LoadAccumulatorWithRegister(value_temp);
       }
-
+      // printf("pos1\n");
       if (mode != VariableMode::kConst || op == Token::INIT) {
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
@@ -4015,6 +4019,7 @@ void BytecodeGenerator::BuildAssignment(
     const AssignmentLhsData& lhs_data, Token::Value op,
     LookupHoistingMode lookup_hoisting_mode) {
   // Assign the value to the LHS.
+  // printf("call BytecodeGenerator::BuildAssignment\n");
   switch (lhs_data.assign_type()) {
     case NON_PROPERTY: {
       if (ObjectLiteral* pattern = lhs_data.expr()->AsObjectLiteral()) {
@@ -4092,6 +4097,7 @@ void BytecodeGenerator::BuildAssignment(
 }
 
 void BytecodeGenerator::VisitAssignment(Assignment* expr) {
+  // printf("BytecodeGenerator::VisitAssignment\n");
   AssignmentLhsData lhs_data = PrepareAssignmentLhs(expr->target());
 
   VisitForAccumulatorValue(expr->value());
@@ -4824,6 +4830,7 @@ void BytecodeGenerator::VisitArguments(const ZonePtrList<Expression>* args,
 }
 
 void BytecodeGenerator::VisitCall(Call* expr) {
+  // printf("call BytecodeGenerator::VisitCall\n");
   Expression* callee_expr = expr->expression();
   Call::CallType call_type = expr->GetCallType();
 
@@ -4850,6 +4857,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   // Prepare the callee and the receiver to the function call. This depends on
   // the semantics of the underlying call type.
+  // printf("\t call_type=%d\n", call_type);
   switch (call_type) {
     case Call::NAMED_PROPERTY_CALL:
     case Call::KEYED_PROPERTY_CALL:
@@ -4941,6 +4949,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     builder()->LoadAccumulatorWithRegister(callee).JumpIfUndefinedOrNull(
         optional_chaining_null_labels_->New());
   }
+  // printf("\tBytecodeGenerator::VisitCall before visit arguments\n");
 
   // Evaluate all arguments to the function call and store in sequential args
   // registers.
@@ -6429,6 +6438,7 @@ Register BytecodeGenerator::VisitForRegisterValue(Expression* expr) {
 // |destination|.
 void BytecodeGenerator::VisitForRegisterValue(Expression* expr,
                                               Register destination) {
+  // printf("call BytecodeGenerator::VisitForRegisterValue\n");
   ValueResultScope register_scope(this);
   Visit(expr);
   builder()->StoreAccumulatorInRegister(destination);

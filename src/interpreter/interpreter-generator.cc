@@ -2964,6 +2964,16 @@ IGNITION_HANDLER(ExtraWide, InterpreterAssembler) {
   DispatchWide(OperandScale::kQuadruple);
 }
 
+IGNITION_HANDLER(Merge, InterpreterAssembler) {
+  TNode<IntPtrT> lda_slot_index = LoadUnsignedInNextBytecode(2);
+  TNode<Context> slot_context = GetContext();
+  TNode<Object> result = LoadContextElement(slot_context, lda_slot_index);
+  SetAccumulator(result);
+  TNode<IntPtrT> register_index = LoadSignedInNextBytecode(4);
+  StoreRegister(result, register_index);
+  Dispatch(5);
+}
+
 // Illegal
 //
 // An invalid bytecode aborting execution if dispatched.

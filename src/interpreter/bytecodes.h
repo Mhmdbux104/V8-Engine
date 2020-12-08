@@ -44,6 +44,7 @@ namespace interpreter {
     OperandType::kReg, OperandType::kReg)                                      \
   V(DebugBreak6, AccumulatorUse::kReadWrite, OperandType::kRuntimeId,          \
     OperandType::kReg, OperandType::kReg, OperandType::kReg)                   \
+  V(Merge, AccumulatorUse::kWrite)                                             \
                                                                                \
   /* Loading the accumulator */                                                \
   V(LdaZero, AccumulatorUse::kWrite)                                           \
