@@ -81,6 +81,24 @@
       "parentUuid": "1d6aff36_0ed7cf6b",
       "revId": "d4c5ff36c680dc277602d54f13179991f2f7f77d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57107938_52503560",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-08T17:34:50Z",
+      "side": 1,
+      "message": "Ah, I had forgotten about these assertions. Also, it\u0027s perhaps a bit surprising if LoadObjectField does different things depending on whether you want to read the value tagged or untagged.\n\nI think we should actually go back to the original code, which was doing the load with offset kMementoMapOffset.\n\n  // Memento map check.\n  BIND(\u0026map_check);\n  {\n    TNode\u003cWordT\u003e maybe_mapword \u003d\n        LoadObjectField\u003cIntPtrT\u003e(object, kMementoMapOffset);\n    TNode\u003cWordT\u003e memento_mapword \u003d ReinterpretCast\u003cWordT\u003e(\n        LoadRootMapWord(RootIndex::kAllocationMementoMap));\n    Branch(TaggedEqual(maybe_mapword, memento_mapword),\n           memento_found, \u0026no_memento_found);\n\nThis avoids the need for your LoadObjectFieldNoUnpack and it avoids the confusion of different behaviour in LoadObjectField.  What do you think?  Sorry for the back and forth!",
+      "parentUuid": "aa721439_6c6f7b30",
+      "revId": "d4c5ff36c680dc277602d54f13179991f2f7f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
