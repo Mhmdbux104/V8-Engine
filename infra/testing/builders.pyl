@@ -400,6 +400,7 @@
       {'name': 'v8testing', 'variant': 'extra'},
       {'name': 'v8testing', 'variant': 'no_lfa'},
       {'name': 'v8testing', 'variant': 'stress_instruction_scheduling'},
+      {'name': 'v8testing', 'variant': 'minor_mc'},
     ],
   },
   'v8_linux64_perfetto_dbg_ng_triggered': {
