@@ -948,12 +948,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   // Conditional Branch Instruction - Generates either BRC / BRCL
-  void branchOnCond(Condition c, int branch_offset, bool is_bound = false);
+  void branchOnCond(Condition c, int branch_offset, bool is_bound = false,
+                    bool force_long_branch = false);
 
   // Helpers for conditional branch to Label
   void b(Condition cond, Label* l, Label::Distance dist = Label::kFar) {
     branchOnCond(cond, branch_offset(l),
-                 l->is_bound() || (dist == Label::kNear));
+                 l->is_bound() || (dist == Label::kNear), dist == Label::kFar);
   }
 
   void bc_short(Condition cond, Label* l, Label::Distance dist = Label::kFar) {
