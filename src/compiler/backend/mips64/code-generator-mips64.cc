@@ -914,6 +914,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ BranchShort(&done, eq, kScratchReg, Operand(zero_reg));
         __ Daddu(i.OutputRegister(), i.OutputRegister(), kSystemPointerSize);
         __ bind(&done);
+        __ nop();
       } else if (alignment > 2 * kSystemPointerSize) {
         Label done;
         __ Daddu(kScratchReg, base_reg, Operand(offset.offset()));
