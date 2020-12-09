@@ -16,6 +16,69 @@
       "message": "lgtm. I didn\u0027t look closely at deoptimizer and wasm-compiler and the tests.\n\nTobias, please take a look at least at deoptimizer and simplified-lowering.",
       "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f711625d_9de814b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-09T16:13:13Z",
+      "side": 1,
+      "message": "I had another look at the deoptimizer and the graph construction. LGTM modulo comments.",
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8707ca63_d9fe4fd2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-09T16:13:13Z",
+      "side": 1,
+      "message": "Can it happen that the call catches exceptions? I fear this would be wrong if there are IfSuccess/IfException projections.",
+      "range": {
+        "startLine": 4089,
+        "startChar": 2,
+        "endLine": 4089,
+        "endChar": 26
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723eb299_77ff404a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4102,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-09T16:13:13Z",
+      "side": 1,
+      "message": "It\u0027s actually the frame state already attached to the call, as it should be.",
+      "range": {
+        "startLine": 4101,
+        "startChar": 52,
+        "endLine": 4102,
+        "endChar": 16
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
