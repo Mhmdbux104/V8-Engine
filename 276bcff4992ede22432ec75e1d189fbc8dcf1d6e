@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "febebc66_e6824762",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-09T03:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29283b2_007ff257",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "276bcff4992ede22432ec75e1d189fbc8dcf1d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa9689c0_7caa1394",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7f267cd_08a5627a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-09T03:00:21Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve updated it to pass the supported assertions with Isolate::CreateParams, eliminating the callback altogether, and moved the filtering to SourceTextModuleDescriptor::AstModuleRequest::Serialize.\n\nI chose to pass the supported assertions to LocalIsolate as a separate constructor parameter based on the comment https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/local-isolate.h;l\u003d92?q\u003dlocalisolate\u0026ss\u003dchromium , which suggests to me  that we want to avoid adding implicit dependencies on Isolate in LocalIsolate.  But this does add some fanout to the change so I\u0027m open to doing this another way, like copying the supported_assertions() from the Isolate inside the LocalIsolate constructor.\n\nOne complication that passing the supported assertions in Isolate::CreateParams creates for Blink is that we\u0027ll need to plumb them through Gin: https://source.chromium.org/chromium/chromium/src/+/master:gin/public/isolate_holder.h .  Apparently Blink uses this to create an Isolate instead of creating one directly.",
+      "parentUuid": "8da8356b_f1c1b9a4",
+      "range": {
+        "startLine": 4213,
+        "startChar": 0,
+        "endLine": 4224,
+        "endChar": 0
+      },
+      "revId": "276bcff4992ede22432ec75e1d189fbc8dcf1d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d58db1e_bd3edc75",
         "filename": "src/objects/source-text-module.h",
         "patchSetId": 7
@@ -101,6 +149,30 @@
       "writtenOn": "2020-12-07T17:55:55Z",
       "side": 1,
       "message": "I think I would prefer an uppercase name here, since we tend to use lower-case for simple accessors and I would not expect it to allocate.",
+      "range": {
+        "startLine": 258,
+        "startChar": 13,
+        "endLine": 258,
+        "endChar": 30
+      },
+      "revId": "276bcff4992ede22432ec75e1d189fbc8dcf1d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33297e28_c531070b",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-09T03:00:21Z",
+      "side": 1,
+      "message": "Reverted this part of the change since this is now done in SourceTextModuleDescriptor::AstModuleRequest::Serialize.",
+      "parentUuid": "7d58db1e_bd3edc75",
       "range": {
         "startLine": 258,
         "startChar": 13,
