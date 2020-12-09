@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180a8f5c_50daec30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-09T17:02:31Z",
+      "side": 1,
+      "message": "Etienne and Thibaud, please both take a look. Did I overlook a reason to (additionally) keep the token in CompilationStateImpl?",
+      "revId": "52ff2f3b83936d82a1655ccecdfa0e73615c7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
