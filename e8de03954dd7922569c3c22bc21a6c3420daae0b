@@ -46,6 +46,30 @@
       },
       "revId": "e8de03954dd7922569c3c22bc21a6c3420daae0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1afd79a_fe7c14fd",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-09T02:17:11Z",
+      "side": 1,
+      "message": "Yea, the macro-assembler implementation will duplicate a lot of this code. Readability wise it will probably be easier to follow, but there\u0027s more duplication. I think I\u0027ll leave this as it is.",
+      "parentUuid": "89e0fcdf_921c4cb5",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 17
+      },
+      "revId": "e8de03954dd7922569c3c22bc21a6c3420daae0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
