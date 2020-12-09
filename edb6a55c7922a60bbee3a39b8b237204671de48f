@@ -16,6 +16,24 @@
       "message": "You removed this line.",
       "revId": "edb6a55c7922a60bbee3a39b8b237204671de48f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c09f479_895ef40f",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-09T18:55:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dc2fd433_caaec4a2",
+      "revId": "edb6a55c7922a60bbee3a39b8b237204671de48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

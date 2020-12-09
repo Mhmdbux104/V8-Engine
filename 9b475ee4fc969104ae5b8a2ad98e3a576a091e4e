@@ -105,6 +105,24 @@
       "parentUuid": "9955621d_67a8b9e3",
       "revId": "9b475ee4fc969104ae5b8a2ad98e3a576a091e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4773989d_d5166a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-09T18:55:13Z",
+      "side": 1,
+      "message": "My last patch fixed the issues with cctest.status and rebased on top of the latest tip.",
+      "parentUuid": "8b0d24fb_cd59f30e",
+      "revId": "9b475ee4fc969104ae5b8a2ad98e3a576a091e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
