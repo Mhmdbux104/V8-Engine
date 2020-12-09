@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f22c6d_a905bca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-09T22:12:46Z",
+      "side": 1,
+      "message": "sorry for the late replies, we had some intensive team sessions todays.\nWill have a look again tomorrow.",
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
