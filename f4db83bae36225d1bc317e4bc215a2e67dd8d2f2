@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3e1d7a_82e6b810",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-09T18:42:07Z",
+      "side": 1,
+      "message": "Also pmuldq?",
+      "range": {
+        "startLine": 2047,
+        "startChar": 0,
+        "endLine": 2047,
+        "endChar": 28
+      },
+      "revId": "f4db83bae36225d1bc317e4bc215a2e67dd8d2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
