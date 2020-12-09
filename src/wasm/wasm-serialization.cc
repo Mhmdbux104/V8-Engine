@@ -843,7 +843,9 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
   isolate->debug()->OnAfterCompile(script);
 
   // Log the code within the generated module for profiling.
-  shared_native_module->LogWasmCodes(isolate, script->id());
+  shared_native_module->LogWasmCodes(
+      isolate, String::cast(script->source_url()).ToCString().get(),
+      script->id());
 
   return module_object;
 }
