@@ -50,6 +50,24 @@
       "message": "Pinging with Heejin\u0027s @google.com address, just in case.\n\nTL;DR: please help us clarify the two following points:\n- Did anyone suggest an encoding for the \"delegate\" instruction? I used the first available opcode in the meantime (0x16),\n- What is the expected behavior when the target is not a try block? The current CL starts at n+1 and searches for the next try block down the control stack.\n\nAlso please let me know if you have any concerns or suggestion about the tests in test/mjsunit/wasm/exceptions.js",
       "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f56268_cc20f06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1253836
+      },
+      "writtenOn": "2020-12-09T11:08:37Z",
+      "side": 1,
+      "message": "- No we haven\u0027t decided on which to use. If 0x16 is available I think we can use it and I can update the explainer with that.\n\n- What does \"starts at n+1\" mean? So what I thought is\ntry\n  try\n  delegate 0  ;; This should go to the \u0027catch\u0027 below\ncatch\nend\nIs that what you mean by \"starts at n+1\"?\n\nAlso I\u0027m not sure how we count labels. For example, as I said in https://github.com/WebAssembly/exception-handling/pull/143#discussion_r539201281, in this example,\ntry \ncatch\n  try\n  delegate 0\nend\nHere \u0027delegate\u0027s enclosing scope is the outer try-catch, but we shouldn\u0027t go to the \u0027catch\u0027 here because that \u0027catch\u0027 occurs before the \u0027delegate\u0027. How do you interpret this example?",
+      "parentUuid": "5aa2c31d_7e601418",
+      "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
