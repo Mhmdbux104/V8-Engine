@@ -62,7 +62,8 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
  private:
   // v8::Task overrides.
   void RunInternal() override {
-    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground,
+                               isolate_->supported_import_assertions());
     DCHECK(local_isolate.heap()->IsParked());
 
     {

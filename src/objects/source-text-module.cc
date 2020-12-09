@@ -4,6 +4,9 @@
 
 #include "src/objects/source-text-module.h"
 
+#include <string>
+#include <vector>
+
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
 #include "src/builtins/accessors.h"

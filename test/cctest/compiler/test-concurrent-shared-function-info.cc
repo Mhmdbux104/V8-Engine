@@ -69,7 +69,8 @@ class BackgroundCompilationThread final : public v8::base::Thread {
 
   void Run() override {
     RuntimeCallStats stats(RuntimeCallStats::kWorkerThread);
-    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground,
+                               isolate_->supported_import_assertions());
     sema_execute_start_->Wait();
     const CompilationJob::Status status =
         job_->ExecuteJob(&stats, &local_isolate);

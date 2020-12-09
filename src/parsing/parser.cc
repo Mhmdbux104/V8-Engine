@@ -1304,7 +1304,7 @@ void Parser::ParseImportDeclaration() {
   if (tok == Token::STRING) {
     Scanner::Location specifier_loc = scanner()->peek_location();
     const AstRawString* module_specifier = ParseModuleSpecifier();
-    const ImportAssertions* import_assertions = ParseImportAssertClause();
+    ImportAssertions* import_assertions = ParseImportAssertClause();
     ExpectSemicolon();
     module()->AddEmptyImport(module_specifier, import_assertions, specifier_loc,
                              zone());
@@ -1350,7 +1350,7 @@ void Parser::ParseImportDeclaration() {
   ExpectContextualKeyword(ast_value_factory()->from_string());
   Scanner::Location specifier_loc = scanner()->peek_location();
   const AstRawString* module_specifier = ParseModuleSpecifier();
-  const ImportAssertions* import_assertions = ParseImportAssertClause();
+  ImportAssertions* import_assertions = ParseImportAssertClause();
   ExpectSemicolon();
 
   // Now that we have all the information, we can make the appropriate
@@ -1471,7 +1471,7 @@ void Parser::ParseExportStar() {
     ExpectContextualKeyword(ast_value_factory()->from_string());
     Scanner::Location specifier_loc = scanner()->peek_location();
     const AstRawString* module_specifier = ParseModuleSpecifier();
-    const ImportAssertions* import_assertions = ParseImportAssertClause();
+    ImportAssertions* import_assertions = ParseImportAssertClause();
     ExpectSemicolon();
     module()->AddStarExport(module_specifier, import_assertions, loc,
                             specifier_loc, zone());
@@ -1501,7 +1501,7 @@ void Parser::ParseExportStar() {
   ExpectContextualKeyword(ast_value_factory()->from_string());
   Scanner::Location specifier_loc = scanner()->peek_location();
   const AstRawString* module_specifier = ParseModuleSpecifier();
-  const ImportAssertions* import_assertions = ParseImportAssertClause();
+  ImportAssertions* import_assertions = ParseImportAssertClause();
   ExpectSemicolon();
 
   module()->AddStarImport(local_name, module_specifier, import_assertions,
@@ -1562,7 +1562,7 @@ Statement* Parser::ParseExportDeclaration() {
       if (CheckContextualKeyword(ast_value_factory()->from_string())) {
         Scanner::Location specifier_loc = scanner()->peek_location();
         const AstRawString* module_specifier = ParseModuleSpecifier();
-        const ImportAssertions* import_assertions = ParseImportAssertClause();
+        ImportAssertions* import_assertions = ParseImportAssertClause();
         ExpectSemicolon();
 
         if (export_data->is_empty()) {
