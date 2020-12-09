@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fafde0_6eb9c8ba",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-09T13:40:04Z",
+      "side": 1,
+      "message": "I think it would be better to avoid the no_gc scopes here and let gc-mole find issues with raw object misuse -- otherwise, gc-mole sees the no_gc scope and assumes that all is well even if there is a runtime GC-ing path.",
+      "range": {
+        "startLine": 2060,
+        "startChar": 2,
+        "endLine": 2060,
+        "endChar": 37
+      },
+      "revId": "8b68b4caadde03812e41662429131c6940025c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
