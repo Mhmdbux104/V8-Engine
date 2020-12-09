@@ -1418,7 +1418,7 @@ void FunctionTemplate::Inherit(v8::Local<FunctionTemplate> value) {
 
 static Local<FunctionTemplate> FunctionTemplateNew(
     i::Isolate* isolate, FunctionCallback callback, v8::Local<Value> data,
-    v8::Local<Signature> signature, int length, bool do_not_cache,
+    v8::Local<Signature> signature, int length, ConstructorBehavior behavior, bool do_not_cache,
     v8::Local<Private> cached_property_name = v8::Local<Private>(),
     SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
     const CFunction* c_function = nullptr) {
@@ -1452,6 +1452,7 @@ static Local<FunctionTemplate> FunctionTemplateNew(
       cached_property_name.IsEmpty()
           ? i::ReadOnlyRoots(isolate).the_hole_value()
           : *Utils::OpenHandle(*cached_property_name));
+  if (behavior == ConstructorBehavior::kThrow) ->RemovePrototype();
   return Utils::ToLocal(obj);
 }
 
@@ -1465,9 +1466,9 @@ Local<FunctionTemplate> FunctionTemplate::New(
   LOG_API(i_isolate, FunctionTemplate, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   auto templ =
-      FunctionTemplateNew(i_isolate, callback, data, signature, length, false,
-                          Local<Private>(), side_effect_type, c_function);
-  if (behavior == ConstructorBehavior::kThrow) templ->RemovePrototype();
+      FunctionTemplateNew(i_isolate, callback, data, signature, length, behavior, false,
+                          Local<Private>(), side_effect_type, c_function,
+                          );
   return templ;
 }
 
