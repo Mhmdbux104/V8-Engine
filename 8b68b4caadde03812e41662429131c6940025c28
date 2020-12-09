@@ -22,6 +22,30 @@
       },
       "revId": "8b68b4caadde03812e41662429131c6940025c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1458a2bc_238d6482",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-09T22:11:35Z",
+      "side": 1,
+      "message": "Ok, this totally breaks my assumptions about DisallowGarbageCollection scopes 😋.\n\nI\u0027ve always been using them (case things never change, ya know) to document where not to expect a GC.\n  https://source.chromium.org/chromium/chromium/src/+/master:v8/src/common/assert-scope.h;l\u003d190;drc\u003db35da1f38c91cbc8a3ec0f934b747360fa9a0f73",
+      "parentUuid": "00fafde0_6eb9c8ba",
+      "range": {
+        "startLine": 2060,
+        "startChar": 2,
+        "endLine": 2060,
+        "endChar": 37
+      },
+      "revId": "8b68b4caadde03812e41662429131c6940025c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
