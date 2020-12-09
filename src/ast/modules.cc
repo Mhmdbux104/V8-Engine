@@ -52,9 +52,9 @@ bool SourceTextModuleDescriptor::ModuleRequestComparer::operator()(
 
 void SourceTextModuleDescriptor::AddImport(
     const AstRawString* import_name, const AstRawString* local_name,
-    const AstRawString* module_request,
-    const ImportAssertions* import_assertions, const Scanner::Location loc,
-    const Scanner::Location specifier_loc, Zone* zone) {
+    const AstRawString* module_request, ImportAssertions* import_assertions,
+    const Scanner::Location loc, const Scanner::Location specifier_loc,
+    Zone* zone) {
   Entry* entry = zone->New<Entry>(loc);
   entry->local_name = local_name;
   entry->import_name = import_name;
@@ -65,7 +65,7 @@ void SourceTextModuleDescriptor::AddImport(
 
 void SourceTextModuleDescriptor::AddStarImport(
     const AstRawString* local_name, const AstRawString* module_request,
-    const ImportAssertions* import_assertions, const Scanner::Location loc,
+    ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
   Entry* entry = zone->New<Entry>(loc);
   entry->local_name = local_name;
@@ -75,8 +75,7 @@ void SourceTextModuleDescriptor::AddStarImport(
 }
 
 void SourceTextModuleDescriptor::AddEmptyImport(
-    const AstRawString* module_request,
-    const ImportAssertions* import_assertions,
+    const AstRawString* module_request, ImportAssertions* import_assertions,
     const Scanner::Location specifier_loc, Zone* zone) {
   AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
 }
@@ -92,9 +91,9 @@ void SourceTextModuleDescriptor::AddExport(const AstRawString* local_name,
 
 void SourceTextModuleDescriptor::AddExport(
     const AstRawString* import_name, const AstRawString* export_name,
-    const AstRawString* module_request,
-    const ImportAssertions* import_assertions, const Scanner::Location loc,
-    const Scanner::Location specifier_loc, Zone* zone) {
+    const AstRawString* module_request, ImportAssertions* import_assertions,
+    const Scanner::Location loc, const Scanner::Location specifier_loc,
+    Zone* zone) {
   DCHECK_NOT_NULL(import_name);
   DCHECK_NOT_NULL(export_name);
   Entry* entry = zone->New<Entry>(loc);
@@ -106,9 +105,9 @@ void SourceTextModuleDescriptor::AddExport(
 }
 
 void SourceTextModuleDescriptor::AddStarExport(
-    const AstRawString* module_request,
-    const ImportAssertions* import_assertions, const Scanner::Location loc,
-    const Scanner::Location specifier_loc, Zone* zone) {
+    const AstRawString* module_request, ImportAssertions* import_assertions,
+    const Scanner::Location loc, const Scanner::Location specifier_loc,
+    Zone* zone) {
   Entry* entry = zone->New<Entry>(loc);
   entry->module_request =
       AddModuleRequest(module_request, import_assertions, specifier_loc, zone);
@@ -127,12 +126,46 @@ Handle<PrimitiveHeapObject> ToStringOrUndefined(LocalIsolate* isolate,
 template <typename LocalIsolate>
 Handle<ModuleRequest> SourceTextModuleDescriptor::AstModuleRequest::Serialize(
     LocalIsolate* isolate) const {
-  // The import assertions will be stored in this array in the form:
-  // [key1, value1, location1, key2, value2, location2, ...]
+  // Filter out the import assertions that are not supported by the embedder.
+  //
+  // This is O(m * n) where m is the number of import assertions in this
+  // request and n is the number of supported assertions.  Both m and n are
+  // expected to be quite small, with m being 0 in the common case and n
+  // currently expected to be at most 1 since "type" is the only import
+  // assertion in use at the time of this writing. So for now we go with
+  // this simple nested loop approach, which should not result in a larger
+  // than necessary performance cost unless more than a few additional
+  // import assertions are standardized.
+  const std::vector<std::string>& supported_assertions =
+      isolate->supported_import_assertions();
+  for (auto iter = import_assertions()->begin();
+       iter != import_assertions()->end();) {
+    Handle<String> assertion_key = iter->first->string();
+    bool key_is_supported = false;
+
+    for (const std::string& supported_assertion : supported_assertions) {
+      if (assertion_key->IsEqualTo(Vector<const char>(
+              supported_assertion.c_str(), supported_assertion.length()))) {
+        key_is_supported = true;
+        break;
+      }
+    }
+
+    if (!key_is_supported) {
+      iter = import_assertions()->erase(iter);
+    } else {
+      ++iter;
+    }
+  }
+
+  // Now that we know the number of assertions that we'll keep,
+  // allocate the FixedArray that will be used by the
+  // v8::internal::ModuleRequest and populate it.  The import assertions will be
+  // stored in this array in the form: [key1, value1, location1, key2, value2,
+  // location2, ...]
   Handle<FixedArray> import_assertions_array =
       isolate->factory()->NewFixedArray(static_cast<int>(
           import_assertions()->size() * ModuleRequest::kAssertionEntrySize));
-
   int i = 0;
   for (auto iter = import_assertions()->cbegin();
        iter != import_assertions()->cend();
@@ -142,6 +175,7 @@ Handle<ModuleRequest> SourceTextModuleDescriptor::AstModuleRequest::Serialize(
     import_assertions_array->set(i + 2,
                                  Smi::FromInt(iter->second.second.beg_pos));
   }
+
   return v8::internal::ModuleRequest::New(isolate, specifier()->string(),
                                           import_assertions_array, position());
 }

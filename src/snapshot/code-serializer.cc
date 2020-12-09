@@ -272,7 +272,8 @@ class StressOffThreadDeserializeThread final : public base::Thread {
   MaybeHandle<SharedFunctionInfo> maybe_result() const { return maybe_result_; }
 
   void Run() final {
-    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground,
+                               isolate_->supported_import_assertions());
     MaybeHandle<SharedFunctionInfo> local_maybe_result =
         ObjectDeserializer::DeserializeSharedFunctionInfoOffThread(
             &local_isolate, scd_, local_isolate.factory()->empty_string());

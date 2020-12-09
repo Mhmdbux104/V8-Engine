@@ -3547,7 +3547,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   heap_.SetUpSpaces();
 
   // Create LocalIsolate/LocalHeap for the main thread and set state to Running.
-  main_thread_local_isolate_.reset(new LocalIsolate(this, ThreadKind::kMain));
+  main_thread_local_isolate_.reset(
+      new LocalIsolate(this, ThreadKind::kMain, supported_import_assertions()));
   main_thread_local_heap()->Unpark();
 
   isolate_data_.external_reference_table()->Init(this);

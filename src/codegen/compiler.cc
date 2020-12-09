@@ -1587,7 +1587,9 @@ void BackgroundCompileTask::Run() {
   } else {
     DCHECK(info_->flags().is_toplevel());
 
-    LocalIsolate isolate(isolate_for_local_isolate_, ThreadKind::kBackground);
+    LocalIsolate isolate(
+        isolate_for_local_isolate_, ThreadKind::kBackground,
+        isolate_for_local_isolate_->supported_import_assertions());
     UnparkedScope unparked_scope(isolate.heap());
     LocalHandleScope handle_scope(&isolate);
 
