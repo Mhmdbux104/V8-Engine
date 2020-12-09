@@ -932,10 +932,12 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       Handle<Map> map, Handle<FixedArrayBase> elements,
       Handle<JSArrayBuffer> buffer, size_t byte_offset, size_t byte_length);
 
+  Symbol NewSymbolInternal(AllocationType allocation = AllocationType::kOld);
+
   // Allocates new context with given map, sets length and initializes the
   // after-header part with uninitialized values and leaves the context header
   // uninitialized.
-  Handle<Context> NewContext(Handle<Map> map, int size,
+  Context NewContextInternal(Handle<Map> map, int size,
                              int variadic_part_length,
                              AllocationType allocation);
 

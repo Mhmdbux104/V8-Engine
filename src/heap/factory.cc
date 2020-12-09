@@ -15,6 +15,7 @@
 #include "src/builtins/constants-table-builder.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/diagnostics/basic-block-profiler.h"
 #include "src/execution/isolate-inl.h"
@@ -55,6 +56,7 @@
 #include "src/objects/module-inl.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/property-descriptor-object-inl.h"
+#include "src/objects/prototype-info.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/objects/string-set-inl.h"
@@ -306,10 +308,12 @@ Handle<HeapObject> Factory::NewFillerObject(int size, bool double_align,
 Handle<PrototypeInfo> Factory::NewPrototypeInfo() {
   Handle<PrototypeInfo> result = Handle<PrototypeInfo>::cast(
       NewStruct(PROTOTYPE_INFO_TYPE, AllocationType::kOld));
-  result->set_prototype_users(Smi::zero());
-  result->set_registry_slot(PrototypeInfo::UNREGISTERED);
-  result->set_bit_field(0);
-  result->set_module_namespace(*undefined_value());
+  DisallowGarbageCollection no_gc;
+  PrototypeInfo raw = *result;
+  raw.set_prototype_users(Smi::zero());
+  raw.set_registry_slot(PrototypeInfo::UNREGISTERED);
+  raw.set_bit_field(0);
+  raw.set_module_namespace(*undefined_value());
   return result;
 }
 
@@ -357,11 +361,12 @@ Handle<PropertyArray> Factory::NewPropertyArray(int length) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_property_array();
   HeapObject result = AllocateRawFixedArray(length, AllocationType::kYoung);
+  DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(*property_array_map(), SKIP_WRITE_BARRIER);
-  Handle<PropertyArray> array(PropertyArray::cast(result), isolate());
-  array->initialize_length(length);
-  MemsetTagged(array->data_start(), *undefined_value(), length);
-  return array;
+  PropertyArray array = PropertyArray::cast(result);
+  array.initialize_length(length);
+  MemsetTagged(array.data_start(), read_only_roots().undefined_value(), length);
+  return handle(array, isolate());
 }
 
 MaybeHandle<FixedArray> Factory::TryNewFixedArray(
@@ -379,12 +384,12 @@ MaybeHandle<FixedArray> Factory::TryNewFixedArray(
     BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(result);
     chunk->SetFlag<AccessMode::ATOMIC>(MemoryChunk::HAS_PROGRESS_BAR);
   }
+  DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(*fixed_array_map(), SKIP_WRITE_BARRIER);
-  Handle<FixedArray> array(FixedArray::cast(result), isolate());
-  array->set_length(length);
-  MemsetTagged(array->data_start(), ReadOnlyRoots(heap).undefined_value(),
-               length);
-  return array;
+  FixedArray array = FixedArray::cast(result);
+  array.set_length(length);
+  MemsetTagged(array.data_start(), *undefined_value(), length);
+  return handle(array, isolate());
 }
 
 Handle<FixedArray> Factory::NewUninitializedFixedArray(int length) {
@@ -420,43 +425,41 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   DCHECK_LE(0, length);
   int size = FeedbackVector::SizeFor(length);
 
-  HeapObject result = AllocateRawWithImmortalMap(size, AllocationType::kOld,
-                                                 *feedback_vector_map());
-  Handle<FeedbackVector> vector(FeedbackVector::cast(result), isolate());
-  vector->set_shared_function_info(*shared);
-  vector->set_maybe_optimized_code(
-      HeapObjectReference::ClearedValue(isolate()));
-  vector->set_length(length);
-  vector->set_invocation_count(0);
-  vector->set_profiler_ticks(0);
-  vector->InitializeOptimizationState();
-  vector->set_closure_feedback_cell_array(*closure_feedback_cell_array);
+  FeedbackVector vector = FeedbackVector::cast(AllocateRawWithImmortalMap(
+      size, AllocationType::kOld, *feedback_vector_map()));
+  DisallowGarbageCollection no_gc;
+  vector.set_shared_function_info(*shared);
+  vector.set_maybe_optimized_code(HeapObjectReference::ClearedValue(isolate()));
+  vector.set_length(length);
+  vector.set_invocation_count(0);
+  vector.set_profiler_ticks(0);
+  vector.InitializeOptimizationState();
+  vector.set_closure_feedback_cell_array(*closure_feedback_cell_array);
 
   // TODO(leszeks): Initialize based on the feedback metadata.
-  MemsetTagged(ObjectSlot(vector->slots_start()), *undefined_value(), length);
-  return vector;
+  MemsetTagged(ObjectSlot(vector.slots_start()), *undefined_value(), length);
+  return handle(vector, isolate());
 }
 
 Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
   DCHECK_LE(0, length);
   int size = EmbedderDataArray::SizeFor(length);
-
-  HeapObject result = AllocateRawWithImmortalMap(size, AllocationType::kYoung,
-                                                 *embedder_data_array_map());
-  Handle<EmbedderDataArray> array(EmbedderDataArray::cast(result), isolate());
-  array->set_length(length);
+  EmbedderDataArray array = EmbedderDataArray::cast(AllocateRawWithImmortalMap(
+      size, AllocationType::kYoung, *embedder_data_array_map()));
+  DisallowGarbageCollection no_gc;
+  array.set_length(length);
 
   if (length > 0) {
-    ObjectSlot start(array->slots_start());
-    ObjectSlot end(array->slots_end());
+    ObjectSlot start(array.slots_start());
+    ObjectSlot end(array.slots_end());
     size_t slot_count = end - start;
     MemsetTagged(start, *undefined_value(), slot_count);
     for (int i = 0; i < length; i++) {
       // TODO(v8:10391, saelo): Handle external pointers in EmbedderDataSlot
-      EmbedderDataSlot(*array, i).AllocateExternalPointerEntry(isolate());
+      EmbedderDataSlot(array, i).AllocateExternalPointerEntry(isolate());
     }
   }
-  return array;
+  return handle(array, isolate());
 }
 
 Handle<FixedArrayBase> Factory::NewFixedDoubleArrayWithHoles(int length) {
@@ -723,10 +726,6 @@ MaybeHandle<String> Factory::NewStringFromTwoByte(
 
 namespace {
 
-bool inline IsOneByte(Handle<String> str) {
-  return str->IsOneByteRepresentation();
-}
-
 inline void WriteOneByteData(Handle<String> s, uint8_t* chars, int len) {
   DCHECK(s->length() == len);
   String::WriteToFlat(*s, chars, 0, len);
@@ -756,30 +755,29 @@ Handle<String> Factory::AllocateInternalizedStringImpl(T t, int chars,
     size = SeqTwoByteString::SizeFor(chars);
   }
 
-  HeapObject result =
+  String result = String::cast(
       AllocateRawWithImmortalMap(size,
                                  isolate()->heap()->CanAllocateInReadOnlySpace()
                                      ? AllocationType::kReadOnly
                                      : AllocationType::kOld,
-                                 map);
-  Handle<String> answer(String::cast(result), isolate());
-  answer->set_length(chars);
-  answer->set_raw_hash_field(hash_field);
-  DCHECK_EQ(size, answer->Size());
+                                 map));
   DisallowGarbageCollection no_gc;
+  result.set_length(chars);
+  result.set_raw_hash_field(hash_field);
+  DCHECK_EQ(size, result.Size());
 
   if (is_one_byte) {
-    WriteOneByteData(t, SeqOneByteString::cast(*answer).GetChars(no_gc), chars);
+    WriteOneByteData(t, SeqOneByteString::cast(result).GetChars(no_gc), chars);
   } else {
-    WriteTwoByteData(t, SeqTwoByteString::cast(*answer).GetChars(no_gc), chars);
+    WriteTwoByteData(t, SeqTwoByteString::cast(result).GetChars(no_gc), chars);
   }
-  return answer;
+  return handle(result, isolate());
 }
 
 Handle<String> Factory::NewInternalizedStringImpl(Handle<String> string,
                                                   int chars,
                                                   uint32_t hash_field) {
-  if (IsOneByte(string)) {
+  if (string->IsOneByteRepresentation()) {
     return AllocateInternalizedStringImpl<true>(string, chars, hash_field);
   }
   return AllocateInternalizedStringImpl<false>(string, chars, hash_field);
@@ -813,22 +811,22 @@ MaybeHandle<Map> Factory::InternalizedStringMapForString(
   // If the string is in the young generation, it cannot be used as
   // internalized.
   if (Heap::InYoungGeneration(*string)) return MaybeHandle<Map>();
-
   return GetInternalizedStringMap(this, string);
 }
 
 template <class StringClass>
 Handle<StringClass> Factory::InternalizeExternalString(Handle<String> string) {
-  Handle<StringClass> cast_string = Handle<StringClass>::cast(string);
   Handle<Map> map = GetInternalizedStringMap(this, string).ToHandleChecked();
-  Handle<StringClass> external_string(
-      StringClass::cast(New(map, AllocationType::kOld)), isolate());
-  external_string->AllocateExternalPointerEntries(isolate());
-  external_string->set_length(cast_string->length());
-  external_string->set_raw_hash_field(cast_string->raw_hash_field());
-  external_string->SetResource(isolate(), nullptr);
-  isolate()->heap()->RegisterExternalString(*external_string);
-  return external_string;
+  StringClass external_string =
+      StringClass::cast(New(map, AllocationType::kOld));
+  DisallowGarbageCollection no_gc;
+  external_string.AllocateExternalPointerEntries(isolate());
+  StringClass cast_string = StringClass::cast(*string);
+  external_string.set_length(cast_string.length());
+  external_string.set_raw_hash_field(cast_string.raw_hash_field());
+  external_string.SetResource(isolate(), nullptr);
+  isolate()->heap()->RegisterExternalString(external_string);
+  return handle(external_string, isolate());
 }
 
 template Handle<ExternalOneByteString>
@@ -926,14 +924,13 @@ Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
   Handle<Map> map = str->IsOneByteRepresentation()
                         ? sliced_one_byte_string_map()
                         : sliced_string_map();
-  Handle<SlicedString> slice(
-      SlicedString::cast(New(map, AllocationType::kYoung)), isolate());
-
-  slice->set_raw_hash_field(String::kEmptyHashField);
-  slice->set_length(length);
-  slice->set_parent(*str);
-  slice->set_offset(offset);
-  return slice;
+  SlicedString slice = SlicedString::cast(New(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  slice.set_raw_hash_field(String::kEmptyHashField);
+  slice.set_length(length);
+  slice.set_parent(*str);
+  slice.set_offset(offset);
+  return handle(slice, isolate());
 }
 
 MaybeHandle<String> Factory::NewExternalStringFromOneByte(
@@ -947,15 +944,16 @@ MaybeHandle<String> Factory::NewExternalStringFromOneByte(
   Handle<Map> map = resource->IsCacheable()
                         ? external_one_byte_string_map()
                         : uncached_external_one_byte_string_map();
-  Handle<ExternalOneByteString> external_string(
-      ExternalOneByteString::cast(New(map, AllocationType::kOld)), isolate());
-  external_string->AllocateExternalPointerEntries(isolate());
-  external_string->set_length(static_cast<int>(length));
-  external_string->set_raw_hash_field(String::kEmptyHashField);
-  external_string->SetResource(isolate(), resource);
-  isolate()->heap()->RegisterExternalString(*external_string);
+  ExternalOneByteString external_string =
+      ExternalOneByteString::cast(New(map, AllocationType::kOld));
+  DisallowGarbageCollection no_gc;
+  external_string.AllocateExternalPointerEntries(isolate());
+  external_string.set_length(static_cast<int>(length));
+  external_string.set_raw_hash_field(String::kEmptyHashField);
+  external_string.SetResource(isolate(), resource);
+  isolate()->heap()->RegisterExternalString(external_string);
 
-  return external_string;
+  return Handle<String>(external_string, isolate());
 }
 
 MaybeHandle<String> Factory::NewExternalStringFromTwoByte(
@@ -968,15 +966,15 @@ MaybeHandle<String> Factory::NewExternalStringFromTwoByte(
 
   Handle<Map> map = resource->IsCacheable() ? external_string_map()
                                             : uncached_external_string_map();
-  Handle<ExternalTwoByteString> external_string(
-      ExternalTwoByteString::cast(New(map, AllocationType::kOld)), isolate());
-  external_string->AllocateExternalPointerEntries(isolate());
-  external_string->set_length(static_cast<int>(length));
-  external_string->set_raw_hash_field(String::kEmptyHashField);
-  external_string->SetResource(isolate(), resource);
-  isolate()->heap()->RegisterExternalString(*external_string);
-
-  return external_string;
+  ExternalTwoByteString string =
+      ExternalTwoByteString::cast(New(map, AllocationType::kOld));
+  DisallowGarbageCollection no_gc;
+  string.AllocateExternalPointerEntries(isolate());
+  string.set_length(static_cast<int>(length));
+  string.set_raw_hash_field(String::kEmptyHashField);
+  string.SetResource(isolate(), resource);
+  isolate()->heap()->RegisterExternalString(string);
+  return Handle<ExternalTwoByteString>(string, isolate());
 }
 
 Handle<JSStringIterator> Factory::NewJSStringIterator(Handle<String> string) {
@@ -985,47 +983,54 @@ Handle<JSStringIterator> Factory::NewJSStringIterator(Handle<String> string) {
   Handle<String> flat_string = String::Flatten(isolate(), string);
   Handle<JSStringIterator> iterator =
       Handle<JSStringIterator>::cast(NewJSObjectFromMap(map));
-  iterator->set_string(*flat_string);
-  iterator->set_index(0);
 
+  DisallowGarbageCollection no_gc;
+  {
+    JSStringIterator raw = *iterator;
+    raw.set_string(*flat_string);
+    raw.set_index(0);
+  }
   return iterator;
 }
 
-Handle<Symbol> Factory::NewSymbol(AllocationType allocation) {
+Symbol Factory::NewSymbolInternal(AllocationType allocation) {
   DCHECK(allocation != AllocationType::kYoung);
   // Statically ensure that it is safe to allocate symbols in paged spaces.
   STATIC_ASSERT(Symbol::kSize <= kMaxRegularHeapObjectSize);
 
-  HeapObject result =
-      AllocateRawWithImmortalMap(Symbol::kSize, allocation, *symbol_map());
-
+  Symbol symbol = Symbol::cast(AllocateRawWithImmortalMap(
+      Symbol::kSize, allocation, read_only_roots().symbol_map()));
   // Generate a random hash value.
   int hash = isolate()->GenerateIdentityHash(Name::kHashBitMask);
-
-  Handle<Symbol> symbol(Symbol::cast(result), isolate());
-  symbol->set_raw_hash_field(Name::kIsNotIntegerIndexMask |
-                             (hash << Name::kHashShift));
-  symbol->set_description(*undefined_value());
-  symbol->set_flags(0);
-  DCHECK(!symbol->is_private());
+  symbol.set_raw_hash_field(Name::kIsNotIntegerIndexMask |
+                            (hash << Name::kHashShift));
+  symbol.set_description(read_only_roots().undefined_value());
+  symbol.set_flags(0);
+  DCHECK(!symbol.is_private());
   return symbol;
+}
+
+Handle<Symbol> Factory::NewSymbol(AllocationType allocation) {
+  return handle(NewSymbolInternal(allocation), isolate());
 }
 
 Handle<Symbol> Factory::NewPrivateSymbol(AllocationType allocation) {
   DCHECK(allocation != AllocationType::kYoung);
-  Handle<Symbol> symbol = NewSymbol(allocation);
-  symbol->set_is_private(true);
-  return symbol;
+  Symbol symbol = NewSymbolInternal(allocation);
+  DisallowGarbageCollection no_gc;
+  symbol.set_is_private(true);
+  return handle(symbol, isolate());
 }
 
 Handle<Symbol> Factory::NewPrivateNameSymbol(Handle<String> name) {
-  Handle<Symbol> symbol = NewSymbol();
-  symbol->set_is_private_name();
-  symbol->set_description(*name);
-  return symbol;
+  Symbol symbol = NewSymbolInternal();
+  DisallowGarbageCollection no_gc;
+  symbol.set_is_private_name();
+  symbol.set_description(*name);
+  return handle(symbol, isolate());
 }
 
-Handle<Context> Factory::NewContext(Handle<Map> map, int size,
+Context Factory::NewContextInternal(Handle<Map> map, int size,
                                     int variadic_part_length,
                                     AllocationType allocation) {
   DCHECK_LE(Context::kTodoHeaderSize, size);
@@ -1036,50 +1041,54 @@ Handle<Context> Factory::NewContext(Handle<Map> map, int size,
   HeapObject result =
       isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(size, allocation);
   result.set_map_after_allocation(*map);
-  Handle<Context> context(Context::cast(result), isolate());
-  context->set_length(variadic_part_length);
-  DCHECK_EQ(context->SizeFromMap(*map), size);
+  DisallowGarbageCollection no_gc;
+  Context context = Context::cast(result);
+  context.set_length(variadic_part_length);
+  DCHECK_EQ(context.SizeFromMap(*map), size);
   if (size > Context::kTodoHeaderSize) {
-    ObjectSlot start = context->RawField(Context::kTodoHeaderSize);
-    ObjectSlot end = context->RawField(size);
+    ObjectSlot start = context.RawField(Context::kTodoHeaderSize);
+    ObjectSlot end = context.RawField(size);
     size_t slot_count = end - start;
-    MemsetTagged(start, *undefined_value(), slot_count);
+    MemsetTagged(start, read_only_roots().undefined_value(), slot_count);
   }
   return context;
 }
 
 Handle<NativeContext> Factory::NewNativeContext() {
   Handle<Map> map = NewMap(NATIVE_CONTEXT_TYPE, kVariableSizeSentinel);
-  Handle<NativeContext> context = Handle<NativeContext>::cast(
-      NewContext(map, NativeContext::kSize, NativeContext::NATIVE_CONTEXT_SLOTS,
-                 AllocationType::kOld));
-  context->set_native_context_map(*map);
-  map->set_native_context(*context);
-  context->AllocateExternalPointerEntries(isolate());
-  context->set_scope_info(ReadOnlyRoots(isolate()).native_scope_info());
-  context->set_previous(Context::unchecked_cast(Smi::zero()));
-  context->set_extension(*undefined_value());
-  context->set_errors_thrown(Smi::zero());
-  context->set_math_random_index(Smi::zero());
-  context->set_serialized_objects(*empty_fixed_array());
-  context->set_microtask_queue(isolate(), nullptr);
-  context->set_osr_code_cache(*empty_weak_fixed_array());
-  context->set_retained_maps(*empty_weak_array_list());
-  return context;
+  NativeContext context = NativeContext::cast(NewContextInternal(
+      map, NativeContext::kSize, NativeContext::NATIVE_CONTEXT_SLOTS,
+      AllocationType::kOld));
+  DisallowGarbageCollection no_gc;
+  context.set_native_context_map(*map);
+  map->set_native_context(context);
+  // The ExternalPointerTable is a C++ object.
+  context.AllocateExternalPointerEntries(isolate());
+  context.set_scope_info(read_only_roots().native_scope_info());
+  context.set_previous(Context::unchecked_cast(Smi::zero()));
+  context.set_extension(read_only_roots().undefined_value());
+  context.set_errors_thrown(Smi::zero());
+  context.set_math_random_index(Smi::zero());
+  context.set_serialized_objects(read_only_roots().empty_fixed_array());
+  context.set_microtask_queue(isolate(), nullptr);
+  context.set_osr_code_cache(read_only_roots().empty_weak_fixed_array());
+  context.set_retained_maps(read_only_roots().empty_weak_array_list());
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), SCRIPT_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context =
-      NewContext(handle(outer->script_context_map(), isolate()),
-                 Context::SizeFor(variadic_part_length), variadic_part_length,
-                 AllocationType::kOld);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*outer);
-  DCHECK(context->IsScriptContext());
-  return context;
+  Context context =
+      NewContextInternal(handle(outer->script_context_map(), isolate()),
+                         Context::SizeFor(variadic_part_length),
+                         variadic_part_length, AllocationType::kOld);
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*outer);
+  DCHECK(context.IsScriptContext());
+  return handle(context, isolate());
 }
 
 Handle<ScriptContextTable> Factory::NewScriptContextTable() {
@@ -1095,14 +1104,15 @@ Handle<Context> Factory::NewModuleContext(Handle<SourceTextModule> module,
                                           Handle<ScopeInfo> scope_info) {
   DCHECK_EQ(scope_info->scope_type(), MODULE_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context = NewContext(
+  Context context = NewContextInternal(
       isolate()->module_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kOld);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*outer);
-  context->set_extension(*module);
-  DCHECK(context->IsModuleContext());
-  return context;
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*outer);
+  context.set_extension(*module);
+  DCHECK(context.IsModuleContext());
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
@@ -1119,12 +1129,13 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
       UNREACHABLE();
   }
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context =
-      NewContext(map, Context::SizeFor(variadic_part_length),
-                 variadic_part_length, AllocationType::kYoung);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*outer);
-  return context;
+  Context context =
+      NewContextInternal(map, Context::SizeFor(variadic_part_length),
+                         variadic_part_length, AllocationType::kYoung);
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*outer);
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
@@ -1134,13 +1145,14 @@ Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
   STATIC_ASSERT(Context::MIN_CONTEXT_SLOTS == Context::THROWN_OBJECT_INDEX);
   // TODO(ishell): Take the details from CatchContext class.
   int variadic_part_length = Context::MIN_CONTEXT_SLOTS + 1;
-  Handle<Context> context = NewContext(
+  Context context = NewContextInternal(
       isolate()->catch_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*previous);
-  context->set(Context::THROWN_OBJECT_INDEX, *thrown_object);
-  return context;
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*previous);
+  context.set(Context::THROWN_OBJECT_INDEX, *thrown_object);
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
@@ -1156,15 +1168,17 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
                                : Handle<HeapObject>::cast(extension);
   // TODO(ishell): Take the details from DebugEvaluateContextContext class.
   int variadic_part_length = Context::MIN_CONTEXT_EXTENDED_SLOTS + 2;
-  Handle<Context> c = NewContext(isolate()->debug_evaluate_context_map(),
-                                 Context::SizeFor(variadic_part_length),
-                                 variadic_part_length, AllocationType::kYoung);
-  c->set_scope_info(*scope_info);
-  c->set_previous(*previous);
-  c->set_extension(*ext);
-  if (!wrapped.is_null()) c->set(Context::WRAPPED_CONTEXT_INDEX, *wrapped);
-  if (!blocklist.is_null()) c->set(Context::BLOCK_LIST_INDEX, *blocklist);
-  return c;
+  Context context =
+      NewContextInternal(isolate()->debug_evaluate_context_map(),
+                         Context::SizeFor(variadic_part_length),
+                         variadic_part_length, AllocationType::kYoung);
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*previous);
+  context.set_extension(*ext);
+  if (!wrapped.is_null()) context.set(Context::WRAPPED_CONTEXT_INDEX, *wrapped);
+  if (!blocklist.is_null()) context.set(Context::BLOCK_LIST_INDEX, *blocklist);
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewWithContext(Handle<Context> previous,
@@ -1173,13 +1187,14 @@ Handle<Context> Factory::NewWithContext(Handle<Context> previous,
   DCHECK_EQ(scope_info->scope_type(), WITH_SCOPE);
   // TODO(ishell): Take the details from WithContext class.
   int variadic_part_length = Context::MIN_CONTEXT_EXTENDED_SLOTS;
-  Handle<Context> context = NewContext(
+  Context context = NewContextInternal(
       isolate()->with_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*previous);
-  context->set_extension(*extension);
-  return context;
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*previous);
+  context.set_extension(*extension);
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
@@ -1187,23 +1202,25 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
   DCHECK_IMPLIES(scope_info->scope_type() != BLOCK_SCOPE,
                  scope_info->scope_type() == CLASS_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Handle<Context> context = NewContext(
+  Context context = NewContextInternal(
       isolate()->block_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
-  context->set_scope_info(*scope_info);
-  context->set_previous(*previous);
-  return context;
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(*scope_info);
+  context.set_previous(*previous);
+  return handle(context, isolate());
 }
 
 Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
                                            int variadic_part_length) {
   DCHECK_LE(Context::MIN_CONTEXT_SLOTS, variadic_part_length);
-  Handle<Context> context = NewContext(
+  Context context = NewContextInternal(
       isolate()->function_context_map(), Context::SizeFor(variadic_part_length),
       variadic_part_length, AllocationType::kYoung);
-  context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
-  context->set_previous(*native_context);
-  return context;
+  DisallowGarbageCollection no_gc;
+  context.set_scope_info(read_only_roots().empty_scope_info());
+  context.set_previous(*native_context);
+  return handle(context, isolate());
 }
 
 Handle<AliasedArgumentsEntry> Factory::NewAliasedArgumentsEntry(
@@ -1218,16 +1235,18 @@ Handle<AccessorInfo> Factory::NewAccessorInfo() {
   Handle<AccessorInfo> info = Handle<AccessorInfo>::cast(
       NewStruct(ACCESSOR_INFO_TYPE, AllocationType::kOld));
   DisallowGarbageCollection no_gc;
-  info->set_name(*empty_string());
-  info->set_flags(0);  // Must clear the flags, it was initialized as undefined.
-  info->set_is_sloppy(true);
-  info->set_initial_property_attributes(NONE);
+  {
+    AccessorInfo raw = *info;
+    raw.set_name(*empty_string());
+    raw.set_flags(0);  // Must clear the flags, it was initialized as undefined.
+    raw.set_is_sloppy(true);
+    raw.set_initial_property_attributes(NONE);
 
-  // Clear some other fields that should not be undefined.
-  info->set_getter(Smi::zero());
-  info->set_setter(Smi::zero());
-  info->set_js_getter(Smi::zero());
-
+    // Clear some other fields that should not be undefined.
+    raw.set_getter(Smi::zero());
+    raw.set_setter(Smi::zero());
+    raw.set_js_getter(Smi::zero());
+  }
   return info;
 }
 
@@ -1627,7 +1646,7 @@ Handle<T> Factory::CopyArrayAndGrow(Handle<T> src, int grow_by,
   WriteBarrierMode mode = obj.GetWriteBarrierMode(no_gc);
   result->CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(result->data_start() + old_len),
-               ReadOnlyRoots(isolate()).undefined_value(), grow_by);
+               read_only_roots().undefined_value(), grow_by);
   return result;
 }
 
@@ -1660,7 +1679,7 @@ Handle<WeakArrayList> Factory::NewWeakArrayList(int capacity,
   Handle<WeakArrayList> result =
       NewUninitializedWeakArrayList(capacity, allocation);
   MemsetTagged(ObjectSlot(result->data_start()),
-               ReadOnlyRoots(isolate()).undefined_value(), capacity);
+               read_only_roots().undefined_value(), capacity);
   return result;
 }
 
@@ -1685,8 +1704,7 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
   WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
   result->CopyElements(isolate(), 0, *src, 0, old_len, mode);
   MemsetTagged(ObjectSlot(result->data_start() + old_len),
-               ReadOnlyRoots(isolate()).undefined_value(),
-               new_capacity - old_len);
+               read_only_roots().undefined_value(), new_capacity - old_len);
   return result;
 }
 
@@ -1708,8 +1726,7 @@ Handle<WeakArrayList> Factory::CompactWeakArrayList(Handle<WeakArrayList> src,
   result->set_length(copy_to);
 
   MemsetTagged(ObjectSlot(result->data_start() + copy_to),
-               ReadOnlyRoots(isolate()).undefined_value(),
-               new_capacity - copy_to);
+               read_only_roots().undefined_value(), new_capacity - copy_to);
   return result;
 }
 
@@ -1922,8 +1939,8 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
     // single builtin.
     ByteArray canonical_reloc_info =
         generate_jump_to_instruction_stream
-            ? ReadOnlyRoots(isolate()).off_heap_trampoline_relocation_info()
-            : ReadOnlyRoots(isolate()).empty_byte_array();
+            ? read_only_roots().off_heap_trampoline_relocation_info()
+            : read_only_roots().empty_byte_array();
 #ifdef DEBUG
     // Verify that the contents are the same.
     ByteArray reloc_info = result->relocation_info();
@@ -2179,7 +2196,7 @@ Handle<JSObject> Factory::NewSlowJSObjectWithPropertiesAndElements(
   Handle<JSObject> object =
       NewJSObjectFromMap(object_map, AllocationType::kYoung);
   object->set_raw_properties_or_hash(*properties);
-  if (*elements != ReadOnlyRoots(isolate()).empty_fixed_array()) {
+  if (*elements != read_only_roots().empty_fixed_array()) {
     DCHECK(elements->IsNumberDictionary());
     object_map =
         JSObject::GetElementsTransitionMap(object, DICTIONARY_ELEMENTS);
@@ -2294,8 +2311,7 @@ Handle<JSModuleNamespace> Factory::NewJSModuleNamespace() {
       Handle<JSModuleNamespace>::cast(NewJSObjectFromMap(map)));
   FieldIndex index = FieldIndex::ForDescriptor(
       *map, InternalIndex(JSModuleNamespace::kToStringTagFieldIndex));
-  module_namespace->FastPropertyAtPut(index,
-                                      ReadOnlyRoots(isolate()).Module_string());
+  module_namespace->FastPropertyAtPut(index, read_only_roots().Module_string());
   return module_namespace;
 }
 
@@ -3466,7 +3482,7 @@ Handle<CallHandlerInfo> Factory::NewCallHandlerInfo(bool has_no_side_effect) {
                         : side_effect_call_handler_info_map();
   Handle<CallHandlerInfo> info(
       CallHandlerInfo::cast(New(map, AllocationType::kOld)), isolate());
-  Object undefined_value = ReadOnlyRoots(isolate()).undefined_value();
+  Object undefined_value = read_only_roots().undefined_value();
   info->set_callback(undefined_value);
   info->set_js_callback(undefined_value);
   info->set_data(undefined_value);
