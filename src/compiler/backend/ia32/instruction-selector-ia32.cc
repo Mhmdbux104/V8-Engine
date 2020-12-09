@@ -5,6 +5,7 @@
 #include "src/base/iterator.h"
 #include "src/base/platform/wrappers.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
+#include "src/compiler/backend/instruction.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 
@@ -3029,6 +3030,33 @@ void InstructionSelector::VisitI32x4SignSelect(Node* node) {
 
 void InstructionSelector::VisitI64x2SignSelect(Node* node) {
   VisitSignSelect(this, node, kIA32I64x2SignSelect);
+}
+
+void InstructionSelector::VisitI32x4ExtAddPairwiseI16x8S(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand dst = this->IsSupported(AVX) ? g.DefineAsRegister(node)
+                                                  : g.DefineSameAsFirst(node);
+  Emit(kIA32I32x4ExtAddPairwiseI16x8S, dst, g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitI32x4ExtAddPairwiseI16x8U(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand dst = this->IsSupported(AVX) ? g.DefineAsRegister(node)
+                                                  : g.DefineSameAsFirst(node);
+  Emit(kIA32I32x4ExtAddPairwiseI16x8U, dst, g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitI16x8ExtAddPairwiseI8x16S(Node* node) {
+  IA32OperandGenerator g(this);
+  Emit(kIA32I16x8ExtAddPairwiseI8x16S, g.DefineAsRegister(node),
+       g.UseUniqueRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitI16x8ExtAddPairwiseI8x16U(Node* node) {
+  IA32OperandGenerator g(this);
+  InstructionOperand dst = this->IsSupported(AVX) ? g.DefineAsRegister(node)
+                                                  : g.DefineSameAsFirst(node);
+  Emit(kIA32I16x8ExtAddPairwiseI8x16U, dst, g.UseRegister(node->InputAt(0)));
 }
 
 // static
