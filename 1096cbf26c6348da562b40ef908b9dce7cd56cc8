@@ -88,6 +88,42 @@
       "parentUuid": "a3efea8a_ada623f7",
       "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bad863_0db67db4",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-09T10:37:43Z",
+      "side": 0,
+      "message": "This is fixed now, after https://chromium-review.googlesource.com/c/v8/v8/+/2575062 was merged.",
+      "parentUuid": "b4807183_0c9509fa",
+      "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8339a39_c18dc849",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-09T10:37:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b4807183_0c9509fa",
+      "revId": "1096cbf26c6348da562b40ef908b9dce7cd56cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
