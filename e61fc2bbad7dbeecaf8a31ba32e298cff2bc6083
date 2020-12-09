@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf33ecc6_acd38983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2020-12-09T19:56:04Z",
+      "side": 1,
+      "message": "yay!",
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb4bed6_5d1c3ed4",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2020-12-09T19:56:04Z",
+      "side": 1,
+      "message": "drive-by nit: maybe explain that these are ordered by increasing performance but also with increasing caveats to the mutator.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12893aef_7390f0e9",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2020-12-09T19:56:04Z",
+      "side": 1,
+      "message": "drive-by nit: So when we come here, the idea of max \u003d\u003d best possible usable makes more sense.",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 42
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9ca3f0_4b32a961",
