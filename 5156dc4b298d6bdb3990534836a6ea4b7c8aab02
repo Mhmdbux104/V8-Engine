@@ -68,6 +68,24 @@
       "parentUuid": "5aa2c31d_7e601418",
       "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e1cd2f_a9826a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-09T12:41:44Z",
+      "side": 1,
+      "message": "Thanks Heejin,\n\nYes, in your first example this would be handled by the catch below the delegate because \"0\" refers to the 1st outer scope and not the current try-delegate scope, and in general we ignore the first n+1 scopes.\n\nFor your second example, I did not realize the relative position of catch blocks had any significance, and the current implementation would delegate to the previous catch if the tag matches. To clarify, in the following case:\n\n  try\n  catch t1\n    try\n      throw t\n    delegate 0\n  catch t2\n  end\n\nThe result should be an uncaught exception if t \u003d t1, and a caught exception if t \u003d t2?\nThe implementation would be a bit more complex, but not too much I think. We would need to create new merge points inside the outer try\u0027s handler when we encounter a delegate that targets it and merge there instead of at the beginning.",
+      "parentUuid": "04f56268_cc20f06c",
+      "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
