@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0485392_dd6dac41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-09T17:48:00Z",
+      "side": 1,
+      "message": "ptal. I tested it on pdfium and it fixed the crash mentioned in the issue.",
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9ca3f0_4b32a961",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-09T17:48:00Z",
+      "side": 1,
+      "message": "If we have a field for marking, I think it makes sense to have one for sweeping as well.",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e7f9a9_39a92f22",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-09T17:48:00Z",
+      "side": 1,
+      "message": "Drive-by: This check is necessary for the nullptr task runner case.\n(e.g. returning a nullptr task runner in pdfium would work after this fix, but is no longer needed.)",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
