@@ -16,6 +16,23 @@
       "message": "Etienne and Thibaud, please both take a look. Did I overlook a reason to (additionally) keep the token in CompilationStateImpl?",
       "revId": "52ff2f3b83936d82a1655ccecdfa0e73615c7af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9fa524_984676e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-09T17:23:48Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nPreviously, engine_scope_ (as part of CompilationState) would be destroyed before WasmModule.\nIf there\u0027s any other member in NativeModule that might access WasmEngine in their destructor, I think engine_scope_ could alternatively go directly in NativeModule, as the first member, so that it gets destroyed last.",
+      "revId": "52ff2f3b83936d82a1655ccecdfa0e73615c7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
