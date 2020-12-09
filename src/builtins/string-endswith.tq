@@ -23,27 +23,19 @@ macro IsSubstringAt<A: type, B: type>(
   VerifiedUnreachable();
 }
 
+struct IsSubstringAtFunctor {
+  start: intptr;
+}
+// Ideally, this would be a method of IsSubstringAtFunctor, but currently
+// methods don't support templates.
+macro Call<A: type, B: type>(
+    self: IsSubstringAtFunctor, string: ConstSlice<A>,
+    searchStr: ConstSlice<B>): bool {
+  return StringCompareSequence(string, searchStr, self.start);
+}
+
 macro IsSubstringAt(string: String, searchStr: String, start: intptr): bool {
-  // TODO(tebbi): Avoid repeating this verbose pattern.
-  try {
-    GetStringData(string) otherwise FirstOneByte, FirstTwoByte;
-  } label FirstOneByte(string: ConstSlice<char8>) {
-    try {
-      GetStringData(searchStr) otherwise SecondOneByte, SecondTwoByte;
-    } label SecondOneByte(searchStr: ConstSlice<char8>) {
-      return IsSubstringAt(string, searchStr, start);
-    } label SecondTwoByte(searchStr: ConstSlice<char16>) {
-      return IsSubstringAt(string, searchStr, start);
-    }
-  } label FirstTwoByte(string: ConstSlice<char16>) {
-    try {
-      GetStringData(searchStr) otherwise SecondOneByte, SecondTwoByte;
-    } label SecondOneByte(searchStr: ConstSlice<char8>) {
-      return IsSubstringAt(string, searchStr, start);
-    } label SecondTwoByte(searchStr: ConstSlice<char16>) {
-      return IsSubstringAt(string, searchStr, start);
-    }
-  }
+  return GetStringData2(string, searchStr, IsSubstringAtFunctor{start: start});
 }
 
 // https://tc39.github.io/ecma262/#sec-string.prototype.endswith
