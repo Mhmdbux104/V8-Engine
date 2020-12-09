@@ -86,6 +86,24 @@
       "parentUuid": "04f56268_cc20f06c",
       "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52b7549_3138edeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-09T15:20:13Z",
+      "side": 1,
+      "message": "My bad, I realized that the current implementation actually already works as you described. By the time we hit the delegate instruction, the catch environment of the target \"try\" block is already set to the next catch, so this is where we will merge and handle the exception.\nI added a test case based on your example.",
+      "parentUuid": "44e1cd2f_a9826a27",
+      "revId": "5156dc4b298d6bdb3990534836a6ea4b7c8aab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
