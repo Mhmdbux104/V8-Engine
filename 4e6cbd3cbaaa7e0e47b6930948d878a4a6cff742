@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7039aab9_82536c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-09T11:22:02Z",
+      "side": 1,
+      "message": "Deferring the review to Michael since I am on vacation.",
+      "revId": "4e6cbd3cbaaa7e0e47b6930948d878a4a6cff742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
