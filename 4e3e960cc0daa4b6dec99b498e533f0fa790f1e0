@@ -51,6 +51,24 @@
       "parentUuid": "01bbf88a_c548b06e",
       "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3522669_44111894",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-09T02:26:35Z",
+      "side": 1,
+      "message": "Good catch, thanks! Marat improved your codegen to a 2-instruction sequence in https://github.com/WebAssembly/simd/pull/124#issuecomment-741199549, I changed the codegen to use that.\nI also updated the simulator, assembler, disasm to remove Neon64 from vclt, and added appropriate DCHECKS.",
+      "parentUuid": "453ca2cd_3c814072",
+      "revId": "4e3e960cc0daa4b6dec99b498e533f0fa790f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
