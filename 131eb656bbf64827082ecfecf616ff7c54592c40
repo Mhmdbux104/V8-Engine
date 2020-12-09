@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c450e789_eb80d7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-09T16:34:44Z",
+      "side": 1,
+      "message": "Thanks for the quick review, Peter!",
+      "revId": "131eb656bbf64827082ecfecf616ff7c54592c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b4a2a1_8379be0f",
@@ -60,6 +77,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "588b71f6_1c9dfa2f",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-09T16:34:44Z",
+      "side": 1,
+      "message": "Thinking about this, the URL should actually always be set. I added a DCHECK instead now.",
+      "parentUuid": "d1b4a2a1_8379be0f",
+      "range": {
+        "startLine": 203,
+        "startChar": 75,
+        "endLine": 203,
+        "endChar": 77
+      },
+      "revId": "131eb656bbf64827082ecfecf616ff7c54592c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6d95841a_55a75956",
         "filename": "test/inspector/cpu-profiler/console-profile-wasm-expected.txt",
         "patchSetId": 3
@@ -71,6 +112,30 @@
       "writtenOn": "2020-12-09T16:26:44Z",
       "side": 1,
       "message": "I\u0027m assuming this is enough info to link to the wasm code in devtools, I don\u0027t know enough about how that works",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "131eb656bbf64827082ecfecf616ff7c54592c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f73af3_8449b78c",
+        "filename": "test/inspector/cpu-profiler/console-profile-wasm-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-09T16:34:44Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the URL that we also report for the script, so DevTools can make the connection. For modules loaded via the streaming API (i.e. from a Response object), we do report the actual URL that the module was fetched from, but this cannot be tested in v8 since Response objects only exist in blink.",
+      "parentUuid": "6d95841a_55a75956",
       "range": {
         "startLine": 8,
         "startChar": 15,
