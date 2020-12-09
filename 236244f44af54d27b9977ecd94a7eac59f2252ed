@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efacc33a_7f363398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-09T18:51:12Z",
+      "side": 1,
+      "message": "Really great to see this. I\u0027ll have a close look Friday.",
+      "revId": "236244f44af54d27b9977ecd94a7eac59f2252ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
