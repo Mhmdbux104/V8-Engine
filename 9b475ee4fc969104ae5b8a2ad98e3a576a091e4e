@@ -87,6 +87,24 @@
       "parentUuid": "cef70c48_4e6a5baf",
       "revId": "9b475ee4fc969104ae5b8a2ad98e3a576a091e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0d24fb_cd59f30e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-09T08:25:59Z",
+      "side": 1,
+      "message": "I don\u0027t know what you mean by \"on other review\". In any case, I see that you removed a line in cctest.status, which explains these test failures.",
+      "parentUuid": "9955621d_67a8b9e3",
+      "revId": "9b475ee4fc969104ae5b8a2ad98e3a576a091e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
