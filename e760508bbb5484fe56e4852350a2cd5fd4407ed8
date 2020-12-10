@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4990914c_cddcfdb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-10T09:04:05Z",
+      "side": 1,
+      "message": "BTW: I kicked off a run of the new v8_linux64_riscv64_rel_ng bot.",
+      "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9726e7_cdedcee6",
