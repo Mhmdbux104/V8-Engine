@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10721ce4_a2138883",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-10T12:00:37Z",
+      "side": 1,
+      "message": "I didn\u0027t consider it necessary, since there is no operation between this line and the last use three lines below. But it also doesn\u0027t hurt, so added one to be on the safe side.",
+      "parentUuid": "da442952_d0908d87",
+      "revId": "7dfa20677722062c278cf711565476ec7b055d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c8a300_bf056ad3",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd3fdfb_b081b348",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-10T12:00:37Z",
+      "side": 1,
+      "message": "Oh, right. I think even the DCHECK is not needed. We already access the functions_ vector with index_ for wasm-to-js wrappers a few lines above.",
+      "parentUuid": "a6c8a300_bf056ad3",
+      "revId": "7dfa20677722062c278cf711565476ec7b055d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e53e81c_1d04a249",
@@ -82,6 +118,24 @@
       "writtenOn": "2020-12-10T11:39:06Z",
       "side": 1,
       "message": "Same question here, do we need DisallowGarbageCollection?",
+      "revId": "7dfa20677722062c278cf711565476ec7b055d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1501bda3_13113d89",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-10T12:00:37Z",
+      "side": 1,
+      "message": "We never *need* it, it\u0027s just an additional security net. I avoid this tricky situation by just never storing the raw Object in a local variable.",
+      "parentUuid": "9e53e81c_1d04a249",
       "revId": "7dfa20677722062c278cf711565476ec7b055d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
