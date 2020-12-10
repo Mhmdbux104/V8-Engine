@@ -16,6 +16,23 @@
       "message": "https://chromium-review.googlesource.com/c/v8/v8/+/2583189 fix the icu breakage",
       "revId": "4305a8d610ebb30322819ce01af496a772fd6a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78403d57_24da4971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-12-10T16:29:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4305a8d610ebb30322819ce01af496a772fd6a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
