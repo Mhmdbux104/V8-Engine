@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95703e1_0ab1e444",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2020-12-10T15:35:48Z",
+      "side": 1,
+      "message": "Sure, Wasm functions should also be able to throw JS exceptions by calling back into JS. But what I mean is: if the JS function we inline into contains a try-catch around the call, we end up with a JSCall that has IfSuccess/IfException projections. If we still inline in this case, we\u0027ll have to handle this case here too.",
+      "parentUuid": "69f9deaa_a98e7e63",
+      "range": {
+        "startLine": 4089,
+        "startChar": 2,
+        "endLine": 4089,
+        "endChar": 26
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "723eb299_77ff404a",
