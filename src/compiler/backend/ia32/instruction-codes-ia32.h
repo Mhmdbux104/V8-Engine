@@ -235,6 +235,8 @@ namespace compiler {
   V(IA32I32x4BitMask)              \
   V(IA32I32x4DotI16x8S)            \
   V(IA32I32x4SignSelect)           \
+  V(IA32I32x4ExtAddPairwiseI16x8S) \
+  V(IA32I32x4ExtAddPairwiseI16x8U) \
   V(IA32I16x8Splat)                \
   V(IA32I16x8ExtractLaneS)         \
   V(IA32I16x8SConvertI8x16Low)     \
@@ -289,6 +291,8 @@ namespace compiler {
   V(IA32I16x8Abs)                  \
   V(IA32I16x8BitMask)              \
   V(IA32I16x8SignSelect)           \
+  V(IA32I16x8ExtAddPairwiseI8x16S) \
+  V(IA32I16x8ExtAddPairwiseI8x16U) \
   V(IA32I8x16Splat)                \
   V(IA32I8x16ExtractLaneS)         \
   V(IA32Pinsrb)                    \
