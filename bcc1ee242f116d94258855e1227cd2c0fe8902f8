@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5c6206_0a941f88",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6827,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-10T12:10:02Z",
+      "side": 1,
+      "message": "Right, I missed that.",
+      "parentUuid": "b3f09c0f_5e3cb281",
+      "range": {
+        "startLine": 6827,
+        "startChar": 27,
+        "endLine": 6827,
+        "endChar": 32
+      },
+      "revId": "bcc1ee242f116d94258855e1227cd2c0fe8902f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec5eb7d_3071c98a",
