@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfea445_a7e8f42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-10T11:41:44Z",
+      "side": 1,
+      "message": "Brice, I added you to the project-v8-tryjob-access group, and so now you should be able to kick off tryjobs. There is also the command line:\n\ngit cl try\n\nWhich kicks off a default selection of bots. It may take a few hours for the group membership to propagate, but try it out this afternoon. \nThanks,\n--Michael",
+      "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9726e7_cdedcee6",
