@@ -88,15 +88,15 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '68a15805c20f0fb72f77b7d4c61f93fff99a78a3',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '603673306a4c141aeeb27baa6f03b76d41bc13fc',
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '99b0e4a5f4c0b7223e0c6383e3e6d433ffe4e89e',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'd79114a2ed63efaef78e2e2b5e8c7d200836e89b',
   'third_party/icu':
-    Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '6a33b647c0647c3eb97eae5432153ef2dfca7baa',
+    Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '5c3a0b95802abf409c686ed3534dd46296c1dfb5',
   'third_party/instrumented_libraries':
     Var('chromium_url') + '/chromium/src/third_party/instrumented_libraries.git' + '@' + '4d3867052d35b2171f2edbb3466fa8f7e2d11319',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '86a7f72ab16ed4796fb73d1575bc2e329be58ae8',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'ea9f1f737564cdf5e51b63103de081f5772a6339',
   'buildtools/clang_format/script':
     Var('chromium_url') + '/chromium/llvm-project/cfe/tools/clang-format.git' + '@' + '96636aa0e9f047f17447f2d45a094d0b59ed7917',
   'buildtools/linux64': {
@@ -184,7 +184,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '4565794f5eda08cefef9bf842e16249fc8aeb5bc',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'd5e21940e048558fb675d0f14b49d638430c8279',
     'condition': 'checkout_android',
   },
   'third_party/colorama/src': {
@@ -239,7 +239,7 @@ deps = {
       'packages': [
           {
               'package': 'fuchsia/third_party/aemu/linux-amd64',
-              'version': 'FZmiNfUmb6lJR28DxZkS03xoY4oJh4177LjCbVwbpCMC'
+              'version': 'w2tmEpHxQbVXMuQIrFN5FkGhC4pfYGtlSmR55s_lo9cC'
           },
       ],
       'condition': 'host_os == "linux" and checkout_fuchsia',
