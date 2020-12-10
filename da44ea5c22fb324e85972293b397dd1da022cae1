@@ -33,6 +33,24 @@
       "message": "Let\u0027s make this TNode\u003cWordT\u003e.",
       "revId": "da44ea5c22fb324e85972293b397dd1da022cae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac51023c_1ce5e361",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-12-10T12:27:07Z",
+      "side": 1,
+      "message": "Done. But changed to TNode\u003cAnyTaggedT\u003e.",
+      "parentUuid": "729bef25_36f62f64",
+      "revId": "da44ea5c22fb324e85972293b397dd1da022cae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
