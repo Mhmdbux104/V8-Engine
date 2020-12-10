@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5aa1c48_f1c6aecf",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "I would rather avoid it because, for the standalone library, I\u0027m concerned users will see \"increasing performance\" and try to use the best without understanding what it means or what are the costs.",
+      "parentUuid": "aeb4bed6_5d1c3ed4",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12893aef_7390f0e9",
@@ -112,6 +136,30 @@
       "side": 1,
       "message": "I would just name it \"marking_support\" and have it in line with \"stack_support\" above.\n\nThe \"max, or best behavior\" observation applies applies for almost all config options (we don\u0027t always compact, or scan the stack either), so I don\u0027t think this is needed.",
       "parentUuid": "12893aef_7390f0e9",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 42
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e008996e_7a4c9099",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24485931_6c2e3d0a",
       "range": {
         "startLine": 139,
         "startChar": 16,
@@ -192,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e3d1f7_b52e3870",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Generally it\u0027s HeapGrowing that set the GC config , so I think it makes sense to have HeapGrowing also choose the right sweeping type. The only exception is atomic gc in a non-nestable task, but we can propagate the sweeping type provided by HeapGrowing to the task.",
+      "parentUuid": "44ad8d89_2526bc9e",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e7f9a9_39a92f22",
@@ -262,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a328a5fa_70f3f4f8",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a13c14b_e1392817",
+      "range": {
+        "startLine": 95,
+        "startChar": 31,
+        "endLine": 95,
+        "endChar": 64
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213f648c_af957286",
@@ -275,6 +371,30 @@
       "writtenOn": "2020-12-10T08:28:36Z",
       "side": 1,
       "message": "I think this should be a CHECK in case MarkingType (and SweepingType) is not Atomic.\n\nIf we do not have a foreground runner but want more than Atomic, we have a misconfiguration that should not just run but fail early",
+      "range": {
+        "startLine": 104,
+        "startChar": 45,
+        "endLine": 104,
+        "endChar": 68
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1477e2eb_0327559b",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213f648c_af957286",
       "range": {
         "startLine": 104,
         "startChar": 45,
@@ -308,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "884bf93a_45594ea6",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ddb20a_3d88ef5e",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 23
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b58835d_a37fc640",
@@ -321,6 +465,30 @@
       "writtenOn": "2020-12-10T08:28:36Z",
       "side": 1,
       "message": "This should be a CHECK. Schedulers should be aware of our maximum supported types and not try to schedule incremental GCs.",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "e61fc2bbad7dbeecaf8a31ba32e298cff2bc6083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f77d29b_65a4151c",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b58835d_a37fc640",
       "range": {
         "startLine": 137,
         "startChar": 6,

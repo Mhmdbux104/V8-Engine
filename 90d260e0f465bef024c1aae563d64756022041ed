@@ -22,6 +22,30 @@
       },
       "revId": "90d260e0f465bef024c1aae563d64756022041ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25fd18b_c5232042",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:04:27Z",
+      "side": 0,
+      "message": "Resolving",
+      "parentUuid": "58edb900_5704d67f",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "90d260e0f465bef024c1aae563d64756022041ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
