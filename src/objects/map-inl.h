@@ -753,7 +753,10 @@ ACCESSORS_CHECKED(Map, wasm_type_info, WasmTypeInfo,
                   IsWasmStructMap() || IsWasmArrayMap())
 
 bool Map::IsPrototypeValidityCellValid() const {
-  Object validity_cell = prototype_validity_cell();
+  return IsPrototypeValidityCellValid(prototype_validity_cell());
+}
+
+bool Map::IsPrototypeValidityCellValid(Object validity_cell) {
   Object value = validity_cell.IsSmi() ? Smi::cast(validity_cell)
                                        : Cell::cast(validity_cell).value();
   return value == Smi::FromInt(Map::kPrototypeChainValid);
