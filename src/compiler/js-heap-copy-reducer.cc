@@ -211,6 +211,15 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kDynamicCheckMaps: {
+      DynamicCheckMapsParameters const& p =
+          DynamicCheckMapsParametersOf(node->op());
+      ObjectRef(broker(), p.handler());
+      for (Handle<Map> map : p.maps()) {
+        MapRef(broker(), map);
+      }
+      break;
+    }
     case IrOpcode::kCompareMaps: {
       ZoneHandleSet<Map> const& maps = CompareMapsParametersOf(node->op());
       for (Handle<Map> map : maps) {
