@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42d2b4c_63b6777e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-12-10T06:34:01Z",
+      "side": 1,
+      "message": "LGTM for the mips files, and add Zhi An Ng to review other files, thanks!",
+      "revId": "123c047803964a6f1f324268263a36c125f81e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
