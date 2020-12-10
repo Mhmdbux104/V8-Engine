@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f9deaa_a98e7e63",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-10T10:38:45Z",
+      "side": 1,
+      "message": "The call itself was a call to a JSToWasm wrapper, which might throw exceptions if we pass invalid types; there are tests for this in test/cctest/test-js-to-wasm.cc and I\u0027ve also added a test for calling a Wasm function that causes a trap.\nHowever the JSToWasm wrapper does not catches, the exceptions are caught by the caller JS function.",
+      "parentUuid": "8707ca63_d9fe4fd2",
+      "range": {
+        "startLine": 4089,
+        "startChar": 2,
+        "endLine": 4089,
+        "endChar": 26
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "723eb299_77ff404a",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-12-09T16:13:13Z",
       "side": 1,
       "message": "It\u0027s actually the frame state already attached to the call, as it should be.",
+      "range": {
+        "startLine": 4101,
+        "startChar": 52,
+        "endLine": 4102,
+        "endChar": 16
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd33741_c314d7e2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4102,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-10T10:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "723eb299_77ff404a",
       "range": {
         "startLine": 4101,
         "startChar": 52,
