@@ -33,6 +33,24 @@
       "message": "lgtm from my side.",
       "revId": "535d1bb0bed379aa34682b8c861d7bd5defa1bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195c0814_29deaaf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-12-10T11:29:10Z",
+      "side": 1,
+      "message": "Nice fix! :)",
+      "parentUuid": "eaf04902_35d2ff0e",
+      "revId": "535d1bb0bed379aa34682b8c861d7bd5defa1bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
