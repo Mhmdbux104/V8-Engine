@@ -22,6 +22,30 @@
       },
       "revId": "f4db83bae36225d1bc317e4bc215a2e67dd8d2f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb559979_b0174393",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-10T01:44:58Z",
+      "side": 1,
+      "message": "pmuldq is in the list SSE4_INSTRUCTION_LIST, and is disassembled further up https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-disasm-x64.cc;l\u003d605;drc\u003db0d7912042966b6c778d8d8342e899bd48e5cc7e",
+      "parentUuid": "0f3e1d7a_82e6b810",
+      "range": {
+        "startLine": 2047,
+        "startChar": 0,
+        "endLine": 2047,
+        "endChar": 28
+      },
+      "revId": "f4db83bae36225d1bc317e4bc215a2e67dd8d2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
