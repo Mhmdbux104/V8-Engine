@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872c048b_3b53a3ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-10T15:06:26Z",
+      "side": 1,
+      "message": "Because I think we\u0027re in agreement about the api part of this CL, I\u0027m landing as is to unblock pdfium.\nWe can adjust the internals as needed later.",
+      "revId": "3e20efc4a6739368c1fdfd1d1b9a9094def2fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
