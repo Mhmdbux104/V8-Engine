@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34986bc5_54484906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-10T11:47:26Z",
+      "side": 1,
+      "message": "For just choosing the risc-v bot you can either choose v8_linux64_riscv64_rel_ng from the \"CHOOSE TRYBOTS\" button on this CL, or on command line:\ngit cl try -B luci.v8.try -b v8_linux64_riscv64_rel_ng\n\nBtw: would a debug bot help with debugging this? We could also add one.",
+      "parentUuid": "6dfea445_a7e8f42f",
+      "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9726e7_cdedcee6",
