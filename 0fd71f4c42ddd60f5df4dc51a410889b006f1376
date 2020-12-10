@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb2d8ce_888e1b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T08:59:24Z",
+      "side": 1,
+      "message": "Thank you for working on this, and sorry for the delay.\n\nI add mark@ because he is our contact for Chrome security on the WebAssembly trap handler.",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ffa16c_ff0577c4",
@@ -31,6 +48,29 @@
       "writtenOn": "2020-12-02T15:09:27Z",
       "side": 1,
       "message": "Nit: wouldn\u0027t just the second test (`trap_handler_index_ !\u003d trap_handler::kInvalidIndex`) be enough here? Maybe followed by a DCHECK(is_wasm_memory_)",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5306bd_dfe1fc49",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T08:59:24Z",
+      "side": 1,
+      "message": "Isn\u0027t the trap_handler_index_ parameter here just an optimization? I wonder if this optimization is worth adding an additional field to the BackingStore. We could just pass the base pointer to {ReleaseBackingStore}, and then search for the correct entry and remove it.",
+      "range": {
+        "startLine": 154,
+        "startChar": 38,
+        "endLine": 154,
+        "endChar": 57
+      },
       "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +94,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fccc7b72_46eed0e9",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T08:59:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this whole loop be in an #ifdef DEBUG block? Is seems that all it does is calling a DCHECK. Alternatively the whole function could be in an #ifdef DEBUG block and return a boolean, and then the function is called in a DCHECK.",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511b54c9_064b0fce",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T08:59:24Z",
+      "side": 1,
+      "message": "I guess you picked the arraylist implementation here because a similar implementation is done for protected instructions. However, I wonder if for backing stores a simple linked list implementation would not totally sufficient. This would allow to avoid a lot of complexity here. Insertion into the list would be fast, which is good for startup time. Removal may be slower, but that does not matter so much, and the number of backing stores is anyways quite limited. If it turns out to be a problem, we could also easily optimize it later.",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab19c316_c37b1f28",
         "filename": "src/trap-handler/handler-outside.cc",
         "patchSetId": 3
@@ -65,6 +139,29 @@
       "writtenOn": "2020-12-02T15:09:27Z",
       "side": 1,
       "message": "Nit: if I understand the code correctly, then this case can never happen (in the case i \u003d\u003d gNumBackingStoreObjects \u003d\u003d int_max, the code will bail out in line 313, otherwise i \u003c gNumBackingStoreObjects \u003c\u003d int_max). So maybe it could be replaced with a (D)CHECK. Also, if i \u003e int_max was ever the case here, then I think line 337 would anyway cause trouble.",
+      "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c187eeba_e0207ab4",
+        "filename": "src/trap-handler/trap-handler-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T08:59:24Z",
+      "side": 1,
+      "message": "Would it be possible to add a static_assert that kBackingStoreSize is really the same as the memory reserved in the backing store?",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 37
+      },
       "revId": "0fd71f4c42ddd60f5df4dc51a410889b006f1376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
