@@ -46,6 +46,30 @@
       },
       "revId": "8b68b4caadde03812e41662429131c6940025c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e58638_b44a8342",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-10T08:55:31Z",
+      "side": 1,
+      "message": "I guess it\u0027s more \"document where we don\u0027t expect a GC, but can\u0027t statically prove it\" -- perhaps GCmole should additionally notify on unnecessary DisallowGarbageCollection scopes...",
+      "parentUuid": "1458a2bc_238d6482",
+      "range": {
+        "startLine": 2060,
+        "startChar": 2,
+        "endLine": 2060,
+        "endChar": 37
+      },
+      "revId": "8b68b4caadde03812e41662429131c6940025c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
