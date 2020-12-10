@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a115a5_c80d4a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-10T11:02:50Z",
+      "side": 1,
+      "message": "Ping @Thibaud.\nIt\u0027s CDS, and it would be great to get this fix landed ASAP.",
+      "revId": "7dfa20677722062c278cf711565476ec7b055d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
