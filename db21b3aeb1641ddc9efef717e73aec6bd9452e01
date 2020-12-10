@@ -16,6 +16,23 @@
       "message": "Was that the last thing to fix? :-)\n\n",
       "revId": "db21b3aeb1641ddc9efef717e73aec6bd9452e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d30918a_423bd8b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-10T14:44:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "db21b3aeb1641ddc9efef717e73aec6bd9452e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
