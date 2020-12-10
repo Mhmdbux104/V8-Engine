@@ -33,6 +33,24 @@
       "message": "nit: VCLT0 was a good name I think. I\u0027m thinking when we add support for the vclt register variant, then there might be a name clash.",
       "revId": "8fc66b7f8036aa1b93b6a62fe654f2c259ddea89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350198b8_9be108bf",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-10T00:52:04Z",
+      "side": 1,
+      "message": "Good point, changed!",
+      "parentUuid": "c0be41a5_aaef82a4",
+      "revId": "8fc66b7f8036aa1b93b6a62fe654f2c259ddea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
