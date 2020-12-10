@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc548953_5a2d8157",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6827,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-10T14:37:54Z",
+      "side": 1,
+      "message": "Was that the last thing to fix? :-)",
+      "parentUuid": "9a5c6206_0a941f88",
+      "range": {
+        "startLine": 6827,
+        "startChar": 27,
+        "endLine": 6827,
+        "endChar": 32
+      },
+      "revId": "bcc1ee242f116d94258855e1227cd2c0fe8902f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec5eb7d_3071c98a",
