@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8169916_5da0992f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-10T11:33:23Z",
+      "side": 1,
+      "message": "LGTM. Sorry for jumping in instead of the others, but I\u0027m sheriffing this week and want to unblock the DEPS roll.",
+      "revId": "7d686c43565984abb7145038f5a4aef92a8e4df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
