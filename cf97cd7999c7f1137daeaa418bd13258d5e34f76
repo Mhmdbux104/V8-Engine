@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57fdaf4_b6e5bf1a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e733bc3d_ded31141",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24102160_fc8bd38e",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-03T10:40:04Z",
       "side": 1,
       "message": "I don\u0027t understand this fully to propose a good solution, but it\u0027s a bit odd we maintain smi_handler and data_handler when only one of them is valid. This is because of the IsSmi check right? How about we maintain a isSmi boolean here?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbacd9c1_f027cd1f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4597,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24102160_fc8bd38e",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb9a6b2_b225e875",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure. Can it be a code object? I don\u0027t see the harm in doing the branch here.",
+      "parentUuid": "7845666a_70276352",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ceb6e52_04fdc99c",
@@ -99,6 +153,24 @@
       "writtenOn": "2020-12-03T15:58:35Z",
       "side": 1,
       "message": "Please use a DisallowGarbageCollection scope.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5490bb_b03a1d6d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4721,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ceb6e52_04fdc99c",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c84190b_5771053c",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c1e53b_2a3bfb13",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26869cbd_28341e59",
@@ -168,6 +258,24 @@
       "writtenOn": "2020-12-03T10:40:04Z",
       "side": 1,
       "message": "We could also return early if DataHandler is not of LoadField type. I am fine as is too. I don\u0027t think this should cause much performance / memory difference either way.",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ff0e05_44154bc2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26869cbd_28341e59",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c773f74_5b2b31a1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "If i reset it here then the next iteration of the loop will overwrite it, by going into the above if condition, right? That doesn\u0027t seem right.",
+      "parentUuid": "95551e1d_61e3a5ef",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb4d9dc_77aa1ff0",
@@ -202,6 +328,24 @@
       "writtenOn": "2020-12-03T10:40:04Z",
       "side": 1,
       "message": "How about moving this check to IsMinimorphic too?",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157528d9_e3c8c52f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb4d9dc_77aa1ff0",
       "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +367,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df4d066_a05cdbcf",
+        "filename": "src/objects/data-handler.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Renamed it to be clearer.",
+      "parentUuid": "c5df346d_0a93f89f",
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ba2843_657e83f2",
@@ -236,6 +398,30 @@
       "writtenOn": "2020-12-03T15:58:35Z",
       "side": 1,
       "message": "Nit: Just inline this.",
+      "range": {
+        "startLine": 756,
+        "startChar": 9,
+        "endLine": 756,
+        "endChar": 22
+      },
+      "revId": "cf97cd7999c7f1137daeaa418bd13258d5e34f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f474db72_cc69fe20",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-10T16:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ba2843_657e83f2",
       "range": {
         "startLine": 756,
         "startChar": 9,
