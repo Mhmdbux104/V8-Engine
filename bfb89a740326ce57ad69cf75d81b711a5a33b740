@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0a07dc_5c6e1ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-10T14:39:44Z",
+      "side": 1,
+      "message": "In LoopPeeling, can you please add a DCHECK that the representation is kTagged to the places where we replace or remove the LoopExitValue?",
+      "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc42593_111c8826",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-10T14:39:44Z",
+      "side": 1,
+      "message": "Please use a switch.",
+      "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
