@@ -16,6 +16,23 @@
       "message": "PTAL\nNot sure how I can test this ...",
       "revId": "78faaf5f2e6964f48373d12dee37decd3eb15419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae8d07d_31e00905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T16:33:59Z",
+      "side": 1,
+      "message": "PTAL\nThanks!",
+      "revId": "78faaf5f2e6964f48373d12dee37decd3eb15419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
