@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1650dd7d_b9990141",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4518,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:46:14Z",
+      "side": 1,
+      "message": "The first two are immediately implied by the subsequent DCHECK. So let\u0027s make this simply\n  DCHECK(feedback_cell.value()-\u003eAsFeedbackVector().serialized());\nand move it to line 4521, or even move that into JSHeapBroker::IsSerializedForCompilation.",
+      "revId": "6295b4894ac2001b3290b0a0e939b80cb92430c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de736c49_cde1ebf4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:46:14Z",
+      "side": 1,
+      "message": "Please add a DCHECK(!FLAG_turbo_direct_heap_access) here like we do for other never-serialized data constructors.",
+      "revId": "6295b4894ac2001b3290b0a0e939b80cb92430c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6e5c02_a5d93bdc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:46:14Z",
+      "side": 1,
+      "message": "Like I said when we discussed this, I think we can make GetOrCreateData and GetData share most of the code. Would you like to try?",
+      "revId": "6295b4894ac2001b3290b0a0e939b80cb92430c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ec0277_4a79c04c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 10
@@ -48,6 +99,23 @@
       "writtenOn": "2020-12-11T08:56:45Z",
       "side": 1,
       "message": "We don\u0027t want to insert object.address() if it isn\u0027t already there.",
+      "revId": "6295b4894ac2001b3290b0a0e939b80cb92430c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fa628f_3fc54a2b",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:46:14Z",
+      "side": 1,
+      "message": "We only get here when in JSInliningHeuristic we already determined that CanConsiderForInlining is true, meaning we saw a feedback vector in the cell that was sufficiently serialized. Can that have changed by the time we get here? I.e., can the feedback vector in the cell get swapped for a different one?",
       "revId": "6295b4894ac2001b3290b0a0e939b80cb92430c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
