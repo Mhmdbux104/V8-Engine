@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "bf4aae5e_14c50efc",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hi Santiago, Georg,\nI rebased this on master as it doesn\u0027t depend on the feedback vector CL.\nAny comments left are welcome. I think it was the right idea to expand the CheckClosure node to hold a feedback vector handle, but if there are arguments against let me know.\nAll the best,\n--Michael",
       "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3fd8f5dc_b1ce5355",
         "filename": "src/compiler/js-heap-broker.cc",
@@ -37,10 +38,34 @@
         "endChar": 24
       },
       "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0eefcd_dbc526d7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "Although the method is called during serialization, due to bytecode flushing, the value in the cell may change unpredictably, therefore the predicates A and B can not be satisfied.",
+      "parentUuid": "3fd8f5dc_b1ce5355",
+      "range": {
+        "startLine": 3548,
+        "startChar": 11,
+        "endLine": 3548,
+        "endChar": 24
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "676d43a9_88ad2237",
         "filename": "src/compiler/js-inlining.cc",
@@ -60,10 +85,34 @@
         "endChar": 68
       },
       "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d980f9_8b715121",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "Right, good point.\n\nBytecode flushing affects the cell. If we decide to flush it, then the marking thread will replace the feedback vector with the closure array from the (now being discarded) feedback vector.\n\nTherefore, as long as we live in a world with serialization I can\u0027t risk re-reading the value. We need to return the value that we first saw during bytecode serialization or bytecode graph building.\n\nSince value() is the only field in FeedbackCell, then I guess it\u0027s not worth it to try this work at this point.",
+      "parentUuid": "676d43a9_88ad2237",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 68
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "a4ac18af_2ac660bb",
         "filename": "src/compiler/simplified-operator.h",
@@ -83,8 +132,31 @@
         "endChar": 28
       },
       "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4a3775_e816063e",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ac18af_2ac660bb",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 316,
+        "endChar": 28
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ed8c26_47a9e943",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4514,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "Also check that the feedback vector is serialized.",
+      "revId": "08ec62d8b1a527bace8bd6c70a768d75126b0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2027760_17a25000",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "This logic was moved inside broker()-\u003eGetData()",
+      "revId": "08ec62d8b1a527bace8bd6c70a768d75126b0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4735e38_535dbc0e",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-11T08:26:43Z",
+      "side": 1,
+      "message": "This must become an if (...)",
+      "revId": "08ec62d8b1a527bace8bd6c70a768d75126b0013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
