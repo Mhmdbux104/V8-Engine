@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e403925f_78876965",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-11T13:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a2b296_5b5ef486",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "8c2e6532d5c8be8a3bf574cb995a16502b7af5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c09463_2af380c7",
