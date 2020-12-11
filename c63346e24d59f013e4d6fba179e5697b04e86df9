@@ -56,6 +56,29 @@
       },
       "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8fd6c9_865195b4",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-11T08:46:21Z",
+      "side": 1,
+      "message": "can this be read off the Isolate rather than passing as a separate constructor argument?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
