@@ -3091,6 +3091,17 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 void SerializerForBackgroundCompilation::ProcessMinimorphicPropertyAccess(
     MinimorphicLoadPropertyAccessFeedback const& feedback,
     FeedbackSource const& source) {
+  ObjectRef(broker(), feedback.handler());
+  if (feedback.holder().has_value()) {
+    for (auto map_handle : feedback.maps()) {
+      MapRef map(broker(), map_handle);
+      while (map.IsJSObjectMap()) {
+        if (feedback.holder()->map().equals(map)) break;
+        map.SerializePrototype();
+        map = map.prototype().map();
+      }
+    }
+  }
   broker()->GetPropertyAccessInfo(feedback, source,
                                   SerializationPolicy::kSerializeIfNeeded);
 }

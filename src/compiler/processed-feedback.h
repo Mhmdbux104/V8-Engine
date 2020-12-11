@@ -178,18 +178,23 @@ class MinimorphicLoadPropertyAccessFeedback : public ProcessedFeedback {
   MinimorphicLoadPropertyAccessFeedback(NameRef const& name,
                                         FeedbackSlotKind slot_kind,
                                         Handle<Object> handler,
+                                        base::Optional<JSObjectRef> holder,
                                         ZoneVector<Handle<Map>> const& maps,
                                         bool has_migration_target_maps);
 
   NameRef const& name() const { return name_; }
   bool is_monomorphic() const { return maps_.size() == 1; }
   Handle<Object> handler() const { return handler_; }
+
+  // This is the common prototype at which the property was found in each map's
+  // prototype chain, if such a prototype exists.
+  base::Optional<JSObjectRef> holder() const { return holder_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }
   bool has_migration_target_maps() const { return has_migration_target_maps_; }
-
  private:
   NameRef const name_;
   Handle<Object> const handler_;
+  base::Optional<JSObjectRef> const holder_;
   ZoneVector<Handle<Map>> const maps_;
   bool const has_migration_target_maps_;
 };

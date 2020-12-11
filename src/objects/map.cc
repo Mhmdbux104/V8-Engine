@@ -2697,6 +2697,18 @@ Handle<Map> Map::TransitionToPrototype(Isolate* isolate, Handle<Map> map,
   return new_map;
 }
 
+bool Map::CanInlinePropertyAccess() const {
+  // We can inline property access to prototypes of all primitives, except
+  // the special Oddball ones that have no wrapper counterparts (i.e. Null,
+  // Undefined and TheHole).
+  STATIC_ASSERT(ODDBALL_TYPE == LAST_PRIMITIVE_HEAP_OBJECT_TYPE);
+  if (IsBooleanMap()) return true;
+  if (instance_type() < LAST_PRIMITIVE_HEAP_OBJECT_TYPE) return true;
+  return IsJSObjectMap() && !is_dictionary_map() && !has_named_interceptor() &&
+         // TODO(verwaest): Allowlist contexts to which we have access.
+         !is_access_check_needed();
+}
+
 Handle<NormalizedMapCache> NormalizedMapCache::New(Isolate* isolate) {
   Handle<WeakFixedArray> array(
       isolate->factory()->NewWeakFixedArray(kEntries, AllocationType::kOld));

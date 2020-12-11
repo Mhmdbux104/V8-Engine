@@ -1107,6 +1107,13 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
     flags |= CheckMapsFlag::kTryMigrateInstance;
   }
 
+  Node* storage = lookup_start_object;
+  if (feedback.holder().has_value()) {
+    storage = jsgraph()->Constant(feedback.holder().value());
+    dependencies()->DependOnStablePrototypeChains(
+        feedback.maps(), kStartAtPrototype, feedback.holder().value());
+  }
+
   ZoneHandleSet<Map> maps;
   for (Handle<Map> map : feedback.maps()) {
     maps.insert(map, graph()->zone());
@@ -1116,7 +1123,7 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
       simplified()->DynamicCheckMaps(flags, feedback.handler(), maps, source),
       lookup_start_object, effect, control);
   value = access_builder.BuildMinimorphicLoadDataField(
-      feedback.name(), access_info, lookup_start_object, &effect, &control);
+      feedback.name(), access_info, storage, &effect, &control);
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);

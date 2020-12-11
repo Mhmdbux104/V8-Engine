@@ -307,7 +307,7 @@ size_t hash_value(DynamicCheckMapsParameters const& p) {
 
 std::ostream& operator<<(std::ostream& os,
                          DynamicCheckMapsParameters const& p) {
-  return os << p.handler() << ", " << p.feedback() << "," << p.state() << ","
+  return os << p.handler() << "," << p.feedback() << "," << p.state() << ","
             << p.flags() << "," << p.maps();
 }
 
