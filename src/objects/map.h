@@ -632,6 +632,7 @@ class Map : public HeapObject {
   // Returns true if prototype validity cell value represents "valid" prototype
   // chain state.
   inline bool IsPrototypeValidityCellValid() const;
+  static inline bool IsPrototypeValidityCellValid(Object validity_cell);
 
   inline PropertyDetails GetLastDescriptorDetails(Isolate* isolate) const;
 
@@ -881,6 +882,8 @@ class Map : public HeapObject {
   static inline bool CanHaveFastTransitionableElementsKind(
       InstanceType instance_type);
   inline bool CanHaveFastTransitionableElementsKind() const;
+
+  static bool CanInlinePropertyAccess(Map map);
 
  private:
   // This byte encodes either the instance size without the in-object slack or
