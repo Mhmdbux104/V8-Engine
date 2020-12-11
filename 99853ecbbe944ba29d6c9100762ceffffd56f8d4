@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0406da65_35f6cd46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-11T15:51:04Z",
+      "side": 1,
+      "message": "Clemens: PTAL. Am I holding this right?\n\nManos: FYI.\n\nMore to follow; this just makes the first test work with the new --liftoff-only flag.",
+      "revId": "99853ecbbe944ba29d6c9100762ceffffd56f8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
