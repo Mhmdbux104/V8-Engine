@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b24a1f0_8c55a6f5",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "\u003e Nit: Smi smi_handler \u003d Smi::cast(data_handler-\u003esmi_handler());\nto make it clear that we don\u0027t have raw heap objects flying around.\nI\u0027d also add a comment saying that the processed feedback guarantees this to be a Smi (since normally it can also be something else).\n\nDone.\n\n\u003e But actually, why not make this \u0027int handler\u0027 part of the MinimorphicLoadPropertyAccessFeedback? Then you can compute it as part of ReadFeedbackForPropertyAccess, where you already inspect the handler anyways.\n\n\nPrefer not to have a `Handle\u003cObject\u003e handler` and a `int handle` in MinimorphicLoadPropertyAccessFeedback. Seems wasteful and a bit confusing.",
+      "parentUuid": "b969d1db_1372b122",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50d1123a_5d11d81f",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "Nit: not needed, that\u0027s what the default constructor does.",
+      "range": {
+        "startLine": 4572,
+        "startChar": 36,
+        "endLine": 4572,
+        "endChar": 52
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ddeaa2_66bf8c02",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4572,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d1123a_5d11d81f",
       "range": {
         "startLine": 4572,
         "startChar": 36,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba72afc8_7e6e6299",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "We don\u0027t. We add the dependency to make sure we deopt if the prototype map changes similar to how existing prototype loads happen:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-native-context-specialization.cc;l\u003d2330-2334;drc\u003da6f465d4d5308ffa13f5e123e1f0323cff2d9c59",
+      "parentUuid": "dc00a54d_70fb2b02",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ac187c4_9d088219",
         "filename": "src/compiler/processed-feedback.h",
         "patchSetId": 26
@@ -88,6 +148,24 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "How about adding a comment on what this is (e.g. \"This is the common prototype at which the property was found in each map\u0027s prototype chain, if  such a prototype exists.\")",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128b9132_0882a8d5",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Hmm ok added",
+      "parentUuid": "3ac187c4_9d088219",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9af8482_3cd6fa77",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5588e4b3_c8a1a564",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95cb93bd_f1d258f9",
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b1b04c_b88caf03",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95cb93bd_f1d258f9",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463c446d_152946da",
@@ -139,6 +253,24 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "That would be sufficient.",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb11e73_ca41c497",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t think there\u0027s a way to do that. I can\u0027t load the map from the ObjectRef to do the comparison.",
+      "parentUuid": "463c446d_152946da",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57ba7e8_a7eefdc2",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be2d316_77803981",
+      "range": {
+        "startLine": 296,
+        "startChar": 35,
+        "endLine": 296,
+        "endChar": 50
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c6779d_1e4be049",
@@ -179,6 +335,24 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "Please add DisallowGarbageCollection if you have raw objects.",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42e3ac0_bb0dc38a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c6779d_1e4be049",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe82ef5_4dfd757a",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Renamed it to be more clear.",
+      "parentUuid": "d52b98f4_fba90724",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19877e7_6c289846",
@@ -217,6 +409,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce946720_34b6cb36",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "I moved the prototype checks out of this function. I don\u0027t think it makes sense here as this function is only about comparing ICs.",
+      "parentUuid": "f19877e7_6c289846",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a231bdf7_9084bec7",
@@ -230,6 +440,24 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "What\u0027s the purpose of b?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f043d12_6a0e9257",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "I think there was a problem with using GetOptimizationStatus from the frame that bailed out to the runtime -- i\u0027m not too sure. I mostly copied this from our other tests. Maybe Mythri knows.",
+      "parentUuid": "a231bdf7_9084bec7",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +485,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43f7325_da7250db",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20217309_cb1e6e24",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f598217_9f5c36fe",
@@ -270,6 +522,24 @@
       "writtenOn": "2020-12-11T10:04:33Z",
       "side": 1,
       "message": "Can you remind me (maybe everyone, in the form of a comment) why there\u0027s a real deopt now?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf25006_791c1024",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T11:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f598217_9f5c36fe",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
