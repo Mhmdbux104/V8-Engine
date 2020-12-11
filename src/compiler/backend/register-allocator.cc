@@ -2600,7 +2600,10 @@ void BundleBuilder::BuildBundles() {
         LiveRangeBundle* input_bundle = input_range->get_bundle();
         if (input_bundle != nullptr) {
           TRACE("Merge\n");
-          if (out->TryMerge(input_bundle, data()->is_trace_alloc())) {
+          LiveRangeBundle* merged =
+              out->TryMerge(input_bundle, data()->is_trace_alloc());
+          if (merged != nullptr) {
+            out_range->set_bundle(merged);
             TRACE("Merged %d and %d to %d\n", phi->virtual_register(), input,
                   out->id());
           } else if (input_range->Start() > out_range->Start()) {
@@ -2641,8 +2644,10 @@ bool LiveRangeBundle::TryAddRange(LiveRange* range) {
   InsertUses(range->first_interval());
   return true;
 }
-bool LiveRangeBundle::TryMerge(LiveRangeBundle* other, bool trace_alloc) {
-  if (other == this) return true;
+
+LiveRangeBundle* LiveRangeBundle::TryMerge(LiveRangeBundle* other,
+                                           bool trace_alloc) {
+  if (other == this) return nullptr;
 
   auto iter1 = uses_.begin();
   auto iter2 = other->uses_.begin();
@@ -2655,18 +2660,22 @@ bool LiveRangeBundle::TryMerge(LiveRangeBundle* other, bool trace_alloc) {
     } else {
       TRACE_COND(trace_alloc, "No merge %d:%d %d:%d\n", iter1->start,
                  iter1->end, iter2->start, iter2->end);
-      return false;
+      return nullptr;
     }
   }
   // Uses are disjoint, merging is possible.
+  LiveRangeBundle* result = this;
+  if (uses_.size() < other->uses_.size()) {
+    // Merge the smallest bundle into the biggest.
+    std::swap(result, other);
+  }
   for (auto it = other->ranges_.begin(); it != other->ranges_.end(); ++it) {
     (*it)->set_bundle(this);
-    InsertUses((*it)->first_interval());
+    result->InsertUses((*it)->first_interval());
   }
-  ranges_.insert(other->ranges_.begin(), other->ranges_.end());
+  result->ranges_.insert(other->ranges_.begin(), other->ranges_.end());
   other->ranges_.clear();
-
-  return true;
+  return result;
 }
 
 void LiveRangeBundle::MergeSpillRanges() {
