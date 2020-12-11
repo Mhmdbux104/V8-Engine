@@ -16,6 +16,23 @@
       "message": "Etienne, PTAL.",
       "revId": "f340a2d074eb03511f55935f322a7e8cb265fe4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e976aee1_b37bed38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-11T12:58:34Z",
+      "side": 1,
+      "message": "Just a minor cleanup, PTAL.",
+      "revId": "f340a2d074eb03511f55935f322a7e8cb265fe4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
