@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720b3bee_05fc3ee1",
+        "filename": "builders/image_checkers.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:45:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5784724_ffd0b431",
+      "range": {
+        "startLine": 8,
+        "startChar": 89,
+        "endLine": 8,
+        "endChar": 102
+      },
+      "revId": "ff41921ca03a97ad6a95c3a70cc0a8c94b9e37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b7afc2_b4c755bc",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-11T12:41:25Z",
       "side": 1,
       "message": "Let\u0027s also use the -dev version here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ff41921ca03a97ad6a95c3a70cc0a8c94b9e37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6b3b14_b287dcc8",
+        "filename": "builders/image_checkers.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:45:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b7afc2_b4c755bc",
       "range": {
         "startLine": 17,
         "startChar": 31,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeef77cb_4b6f049e",
+        "filename": "builders/image_checkers.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:45:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dbfca00_a0868347",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "ff41921ca03a97ad6a95c3a70cc0a8c94b9e37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "817e9d6e_6aba00ff",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e4a230_3b084272",
+        "filename": "builders/image_checkers.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:45:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "817e9d6e_6aba00ff",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "ff41921ca03a97ad6a95c3a70cc0a8c94b9e37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "701dc539_1cce089b",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-12-11T12:41:25Z",
       "side": 1,
       "message": "Note, we need a cr-buildbuckst-dev.cfg",
+      "range": {
+        "startLine": 5803,
+        "startChar": 0,
+        "endLine": 5803,
+        "endChar": 7
+      },
+      "revId": "ff41921ca03a97ad6a95c3a70cc0a8c94b9e37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47695d31_0919aa2f",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 5803,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:45:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701dc539_1cce089b",
       "range": {
         "startLine": 5803,
         "startChar": 0,
