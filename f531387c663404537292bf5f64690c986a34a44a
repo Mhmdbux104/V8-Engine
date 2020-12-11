@@ -16,6 +16,63 @@
       "message": "Hello, I\u0027d appreciate your feedback on this change.",
       "revId": "f531387c663404537292bf5f64690c986a34a44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0337b1_72cc9a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-11T20:16:28Z",
+      "side": 1,
+      "message": "Thank you! This is impressive!",
+      "revId": "f531387c663404537292bf5f64690c986a34a44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed44f162_8980473f",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-11T20:16:28Z",
+      "side": 1,
+      "message": "Why not make these enums?",
+      "revId": "f531387c663404537292bf5f64690c986a34a44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c1d3f4_8efb8d59",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-11T20:16:28Z",
+      "side": 1,
+      "message": "just a remark: If we added equality operator overloads for enum types, this wouldn\u0027t be necessary. Plus, we couldn\u0027t accidentally compare values of different enum types.",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "f531387c663404537292bf5f64690c986a34a44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
