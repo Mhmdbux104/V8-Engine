@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca9d2c7_1b5f2c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-11T21:53:11Z",
+      "side": 1,
+      "message": "Ok, I think we have resolved the remaining issues. I pushed the changes and kicked off the trybots. Thanks Michael and Michael for the help. Regarding the debug bot comment, I think we should have it resolved, but I am curious what does the debug bot do?\n\nBy the way, I am not understanding how to use the \"Resolved\" checkbox on these comments. Would someone mind explaining that? My apologies if I\u0027m doing it wrong.",
+      "revId": "b40340f00e02d6763bc8b61824d2c6138b1e971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
