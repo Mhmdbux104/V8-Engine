@@ -588,6 +588,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e6e80d_5519de71",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T15:06:51Z",
+      "side": 1,
+      "message": "Someone looking into this test when it fails in the future, or for other reasons, may try to understand what test is doing and inevitably wonder what role this function plays. Figuring out that it plays no role takes longer than it takes you to remove it. So please remove it.",
+      "parentUuid": "c52bd6ff_85d97cb9",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20217309_cb1e6e24",
