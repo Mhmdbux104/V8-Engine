@@ -16,3 +16,5 @@ exec("/others.star")
 
 exec("/try_ng.star")
 exec("/try.star")
+
+exec("/image_checkers.star")

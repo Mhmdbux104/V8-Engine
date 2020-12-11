@@ -4,7 +4,7 @@
 
 load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "in_console", "v8_builder")
 
-def clusterfuzz_builder(close_tree=True, **kwargs):
+def clusterfuzz_builder(close_tree = True, **kwargs):
     kwargs["close_tree"] = close_tree
     return v8_builder(**kwargs)
 

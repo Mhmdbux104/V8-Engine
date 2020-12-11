@@ -3,14 +3,14 @@
 # found in the LICENSE file.
 
 versions = {
-    "beta" : "8.8",
-    "stable" : "8.7",
+    "beta": "8.8",
+    "stable": "8.7",
 }
 
 branch_names = [
-    "ci",               # master
-    "ci.br.stable",     # stable
-    "ci.br.beta",       # beta
+    "ci",  # master
+    "ci.br.stable",  # stable
+    "ci.br.beta",  # beta
 ]
 
 beta_re = versions["beta"].replace(".", "\\.")
