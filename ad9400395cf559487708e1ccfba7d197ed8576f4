@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e0503e_6ae4852c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T15:21:59Z",
+      "side": 1,
+      "message": "Did you check the primitive case I mentioned earlier?\n\nE.g. if the receiver is a HeapNumber, then the feedback map will be the HeapNumber map I believe, so you wouldn\u0027t be checking anything and you wouldn\u0027t be serializing anything. However, the property could be found on the Number prototype or above.",
+      "revId": "ad9400395cf559487708e1ccfba7d197ed8576f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164e7c00_2fd1f9b4",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T15:21:59Z",
+      "side": 1,
+      "message": "As I mentioned earlier, functions working on raw pointers should declare a DisallowGarbageCollection scope.\n\nYou can also make this a real method (rather than a static function).\n\nHowever, this function is somewhat compiler-specific, so I\u0027m not sure it should be in Map.",
+      "revId": "ad9400395cf559487708e1ccfba7d197ed8576f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
