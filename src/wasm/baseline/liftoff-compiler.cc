@@ -777,19 +777,9 @@ class LiftoffCompiler {
       // {-kSystemPointerSize}). Therefore we have to add another '+ 1' to the
       // index of the first spill slot.
       int index = (total_frame_size / kSystemPointerSize) + 2;
-      // The size of the stack frame in addition to {total_frame_size} that may
-      // contain references.
-      int spill_space_size = 0;
-      while (!gp_regs.is_empty()) {
-        LiftoffRegister reg = gp_regs.GetFirstRegSet();
-        if (ool->safepoint_info->spills.has(reg)) {
-          safepoint.DefinePointerSlot(index);
-        }
-        gp_regs.clear(reg);
-        ++index;
-        spill_space_size += kSystemPointerSize;
-      }
-      __ RecordOolSpillSpaceSize(spill_space_size);
+
+      __ RecordSpillsInSafepoint(safepoint, gp_regs,
+                                 ool->safepoint_info->spills, index);
     }
 
     DCHECK_EQ(!debug_sidetable_builder_, !ool->debug_sidetable_entry_builder);
@@ -813,6 +803,7 @@ class LiftoffCompiler {
 
   void FinishFunction(FullDecoder* decoder) {
     if (DidAssemblerBailout(decoder)) return;
+    __ AlignFrameSize();
     for (OutOfLineCode& ool : out_of_line_code_) {
       GenerateOutOfLineCode(&ool);
     }
