@@ -2607,7 +2607,12 @@ Node* EffectControlLinearizer::BuildCheckedFloat64ToInt32(
 Node* EffectControlLinearizer::BuildCheckedFloat64ToIndex(
     const FeedbackSource& feedback, Node* value, Node* frame_state) {
   if (machine()->Is64()) {
-    Node* value64 = __ TruncateFloat64ToInt64(value);
+    Node* value64 =
+        __ TruncateFloat64ToInt64(value, TruncateKind::kArchitectureDefault);
+    // The TruncateKind above means there will be a precision loss in case
+    // INT64_MAX input is passed, but that precision loss would not be
+    // detected and would not lead to a deoptimization from the first check.
+    // But in this case, we'll deopt anyway because of the following checks.
     Node* check_same = __ Float64Equal(value, __ ChangeInt64ToFloat64(value64));
     __ DeoptimizeIfNot(DeoptimizeReason::kLostPrecisionOrNaN, feedback,
                        check_same, frame_state);
@@ -2641,7 +2646,8 @@ Node* EffectControlLinearizer::LowerCheckedFloat64ToInt32(Node* node,
 Node* EffectControlLinearizer::BuildCheckedFloat64ToInt64(
     CheckForMinusZeroMode mode, const FeedbackSource& feedback, Node* value,
     Node* frame_state) {
-  Node* value64 = __ TruncateFloat64ToInt64(value);
+  Node* value64 =
+      __ TruncateFloat64ToInt64(value, TruncateKind::kSetOverflowToMin);
   Node* check_same = __ Float64Equal(value, __ ChangeInt64ToFloat64(value64));
   __ DeoptimizeIfNot(DeoptimizeReason::kLostPrecisionOrNaN, feedback,
                      check_same, frame_state);
@@ -3669,9 +3675,12 @@ Node* EffectControlLinearizer::LowerToBoolean(Node* node) {
 
 Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
-  return ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), __ LoadFramePointer(),
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  Node* len =
+      __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                    MachineType::Pointer(), __ LoadFramePointer(),
+                    __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                __ SmiConstant(kArgcAdditionForReceiver));
+  return len;
 #else
   auto done = __ MakeLabel(MachineRepresentation::kTaggedSigned);
   Node* frame = __ LoadFramePointer();
@@ -3706,9 +3715,11 @@ Node* EffectControlLinearizer::LowerRestLength(Node* node) {
   Node* frame = __ LoadFramePointer();
 
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
-  Node* arguments_length = ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), frame,
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  Node* arguments_length =
+      __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                    MachineType::Pointer(), frame,
+                    __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                __ SmiConstant(kArgcAdditionForReceiver));
 #else
   Node* arguments_frame = NodeProperties::GetValueInput(node, 0);
 

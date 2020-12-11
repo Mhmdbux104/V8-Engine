@@ -91,14 +91,7 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     FrameScope scope(masm, StackFrame::CONSTRUCT);
 
     // Preserve the incoming parameters (without the receiver) on the stack.
-    // TODO(pthier): Once all builtins expect argc including the receiver on the
-    // stack, remove the following statement.
-    Register argc_without_receiver = rax;
-    if (kArgcAdditionForReceiver != 0) {
-      __ leaq(kScratchRegister, Operand(rax, -kArgcAdditionForReceiver));
-      argc_without_receiver = kScratchRegister;
-    }
-    __ SmiTag(rcx, argc_without_receiver);
+    __ SmiTag(rcx, rax);
     __ Push(rsi);
     __ Push(rcx);
 
@@ -111,7 +104,8 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
                                   kSystemPointerSize));
     // Copy arguments to the expression stack.
-    __ PushArray(rbx, argc_without_receiver, rcx);
+    __ leaq(kScratchRegister, Operand(rax, -kArgcAdditionForReceiver));
+    __ PushArray(rbx, kScratchRegister, rcx);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -130,7 +124,8 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   __ PopReturnAddressTo(rcx);
   SmiIndex index = masm->SmiToIndex(rbx, rbx, kSystemPointerSizeLog2);
-  __ leaq(rsp, Operand(rsp, index.reg, index.scale, 1 * kSystemPointerSize));
+  __ leaq(rsp, Operand(rsp, index.reg, index.scale,
+                       (1 - kArgcAdditionForReceiver) * kSystemPointerSize));
   __ PushReturnAddressFrom(rcx);
 
   __ ret(0);
@@ -162,14 +157,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   Label post_instantiation_deopt_entry, not_create_implicit_receiver;
 
   // Preserve the incoming parameters (without the receiver) on the stack.
-  // TODO(pthier): Once all builtins expect argc including the receiver on the
-  // stack, remove the following statement.
-  Register argc_without_receiver = rax;
-  if (kArgcAdditionForReceiver != 0) {
-    __ leaq(kScratchRegister, Operand(rax, -kArgcAdditionForReceiver));
-    argc_without_receiver = kScratchRegister;
-  }
-  __ SmiTag(rcx, argc_without_receiver);
+  __ SmiTag(rcx, rax);
   __ Push(rsi);
   __ Push(rcx);
   __ Push(rdi);
@@ -244,18 +232,13 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // correct position (including any undefined), instead of delaying this to
   // InvokeFunction.
 
-  // Copy arguments to the expression stack.
-  __ PushArray(rbx, rax, rcx);
+  // Copy arguments to the expression stack (without the receiver).
+  __ leaq(kScratchRegister, Operand(rax, -kArgcAdditionForReceiver));
+  __ PushArray(rbx, kScratchRegister, rcx);
 
   // Push implicit receiver.
   __ Push(r8);
 
-  // TODO(pthier): InvokeFunction expects the receiver to be included in rax.
-  // Remove the following statement once argc on the stack includes the
-  // receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    __ addq(rax, Immediate(kArgcAdditionForReceiver));
-  }
   // Call the function.
   __ InvokeFunction(rdi, rdx, rax, CALL_FUNCTION);
 
@@ -296,7 +279,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   __ PopReturnAddressTo(rcx);
   SmiIndex index = masm->SmiToIndex(rbx, rbx, kSystemPointerSizeLog2);
-  __ leaq(rsp, Operand(rsp, index.reg, index.scale, 1 * kSystemPointerSize));
+  __ leaq(rsp, Operand(rsp, index.reg, index.scale,
+                       (1 - kArgcAdditionForReceiver) * kSystemPointerSize));
   __ PushReturnAddressFrom(rcx);
   __ ret(0);
 
@@ -856,7 +840,7 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
           Operand(rbp, StandardFrameConstants::kArgCOffset));
   __ leaq(actual_params_size,
           Operand(actual_params_size, times_system_pointer_size,
-                  kSystemPointerSize));
+                  (1 - kArgcAdditionForReceiver) * kSystemPointerSize));
 
   // If actual is bigger than formal, then we should use it to free up the stack
   // arguments.
@@ -1049,7 +1033,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // stack left to right.
 //
 // The live registers are:
-//   o rax: actual argument count (not including the receiver)
+//   o rax: actual argument count (including the receiver)
 //   o rdi: the JS function object being called
 //   o rdx: the incoming new target or generator object
 //   o rsi: our context
@@ -1357,12 +1341,6 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   __ PushReturnAddressFrom(kScratchRegister);  // Re-push return address.
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
-    // TODO(pthier): CallWithSpread still expects argument count without
-    // receiver. Remove the following statement once it does expect argc
-    // including the reciever.
-    if (kArgcAdditionForReceiver != 0) {
-      __ subq(rax, Immediate(kArgcAdditionForReceiver));
-    }
     __ Jump(BUILTIN_CODE(masm->isolate(), CallWithSpread),
             RelocInfo::CODE_TARGET);
   } else {
@@ -1393,13 +1371,6 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   //           they are to be pushed onto the stack.
   // -----------------------------------
   __ AssertReceiverInArgc();
-  if (kArgcAdditionForReceiver != 0) {
-    // Subtract receiver from argument count on entry until all builtins handle
-    // it correctly.
-    // TODO(pthier): Remove the following line once ArrayConstructorImpl and
-    // Construct with spread expect argc including the receiver.
-    __ subq(rax, Immediate(kArgcAdditionForReceiver));
-  }
 
   Label stack_overflow;
 
@@ -1414,8 +1385,14 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     __ decl(rax);
   }
 
+  // Don't push the receiver
+  Register argc_without_receiver = rax;
+  if (kArgcAdditionForReceiver != 0) {
+    __ leaq(r11, Operand(rax, -kArgcAdditionForReceiver));
+    argc_without_receiver = r11;
+  }
   // rcx and r8 will be modified.
-  Generate_InterpreterPushArgs(masm, rax, rcx, r8);
+  Generate_InterpreterPushArgs(masm, argc_without_receiver, rcx, r8);
 
   // Push slot for the receiver to be constructed.
   __ Push(Immediate(0));
@@ -1434,24 +1411,15 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     // Tail call to the array construct stub (still in the caller
     // context at this point).
     __ AssertFunction(rdi);
-    // TODO(pthier): ArrayConstructorImpl still expects rax without receiver.
     // Jump to the constructor function (rax, rbx, rdx passed on).
     Handle<Code> code = BUILTIN_CODE(masm->isolate(), ArrayConstructorImpl);
     __ Jump(code, RelocInfo::CODE_TARGET);
   } else if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
-    // TODO(pthier): ConstructWithSpread still expects rax without receiver.
     // Call the constructor (rax, rdx, rdi passed on).
     __ Jump(BUILTIN_CODE(masm->isolate(), ConstructWithSpread),
             RelocInfo::CODE_TARGET);
   } else {
     DCHECK_EQ(InterpreterPushArgsMode::kOther, mode);
-    // Construct expects the argument count including the receiver.
-    // TODO(pthier): Remove the following line once ArrayConstructorImpl and
-    // ConstructWithSpread expect argc including the receiver and therefore
-    // don't need to sub 1 on entry.
-    if (kArgcAdditionForReceiver != 0) {
-      __ addq(rax, Immediate(kArgcAdditionForReceiver));
-    }
     // Call the constructor (rax, rdx, rdi passed on).
     __ Jump(BUILTIN_CODE(masm->isolate(), Construct), RelocInfo::CODE_TARGET);
   }
@@ -1683,16 +1651,17 @@ void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
 // static
 void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- rax     : argc (not including the receiver)
+  //  -- rax     : argc (including the receiver)
   //  -- rsp[0]  : return address
   //  -- rsp[1]  : receiver
   //  -- rsp[2]  : thisArg
   //  -- rsp[3]  : argArray
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
-  // TODO(pthier): FunctionPrototypeApply should expect argc to include the
-  // receiver.
-
+  // TODO(pthier): change calculation below instead of subbing and then adding
+  // the receiver again.
+  __ subq(rax, Immediate(kArgcAdditionForReceiver));
   // 1. Load receiver into rdi, argArray into rbx (if present), remove all
   // arguments from the stack (including the receiver), and push thisArg (if
   // present) instead.
@@ -1719,6 +1688,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     __ PushReturnAddressFrom(rcx);
   }
 
+  __ addq(rax, Immediate(kArgcAdditionForReceiver));
   // ----------- S t a t e -------------
   //  -- rbx     : argArray
   //  -- rdi     : receiver
@@ -1760,9 +1730,9 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // rsp[8 * (n + 1)] : Argument n
   // rax contains the number of arguments, n, not counting the receiver.
 
-  // TODO(pthier): FunctionPrototypeCall should expect argc to include the
+  // TODO(pthier): Change logic below instead of subbing and re-adding the
   // receiver.
-
+  __ subq(rax, Immediate(kArgcAdditionForReceiver));
   // 1. Get the callable to call (passed as receiver) from the stack.
   {
     StackArgumentsAccessor args(rax);
@@ -1786,14 +1756,12 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 4. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
   __ PushReturnAddressFrom(rbx);
-  // TODO(pthier): The following statement will be dead code once the receiver
-  // is always included in argc.
-  if (kArgcAdditionForReceiver == 0)
-    __ decq(rax);  // One fewer argument (first argument is new receiver).
+  __ decq(rax);  // One fewer argument (first argument is new receiver).
 
   // 5. Call the callable.
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
+  __ addq(rax, Immediate(kArgcAdditionForReceiver));
   __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
 }
 
@@ -1806,8 +1774,10 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
   //  -- rsp[24] : thisArgument   (if argc >= 2)
   //  -- rsp[32] : argumentsList  (if argc == 3)
   // -----------------------------------
-
-  // TODO(pthier): Generate_ReflectApply should expect argc including receiver.
+  __ AssertReceiverInArgc();
+  // TODO(pthier): Change logic involving rax below instead of subbing and
+  // re-adding the receiver.
+  __ subq(rax, Immediate(kArgcAdditionForReceiver));
 
   // 1. Load target into rdi (if present), argumentsList into rbx (if present),
   // remove all arguments from the stack (including the receiver), and push
@@ -1846,6 +1816,8 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
   // will do.
 
   // 3. Apply the target to the given argumentsList.
+  // TODO(pthier): CallWithArrayLike doesn't care about rax?
+  __ addq(rax, Immediate(kArgcAdditionForReceiver));
   __ Jump(BUILTIN_CODE(masm->isolate(), CallWithArrayLike),
           RelocInfo::CODE_TARGET);
 }
@@ -1859,9 +1831,10 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
   //  -- rsp[24] : argumentsList
   //  -- rsp[32] : new.target (optional)
   // -----------------------------------
-
-  // TODO(pthier): Generate_ReflectConstruct should expect argc including
-  // receiver.
+  __ AssertReceiverInArgc();
+  // TODO(pthier): Change logic involving rax instead of subbing the receiver
+  // and adding it again later.
+  __ subq(rax, Immediate(kArgcAdditionForReceiver));
 
   // 1. Load target into rdi (if present), argumentsList into rbx (if present),
   // new.target into rdx (if present, otherwise use target), remove all
@@ -1907,6 +1880,8 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
   // builtins will do.
 
   // 4. Construct the target with the given new.target and argumentsList.
+  // TODO(pthier): ConstructWithArrayLike ignores rax?
+  __ addq(rax, Immediate(kArgcAdditionForReceiver));
   __ Jump(BUILTIN_CODE(masm->isolate(), ConstructWithArrayLike),
           RelocInfo::CODE_TARGET);
 }
@@ -2057,16 +2032,13 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
   // ----------- S t a t e -------------
   //  -- rdi    : target
-  //  -- rax    : number of parameters on the stack (not including the receiver)
+  //  -- rax    : number of parameters on the stack (including the receiver)
   //  -- rbx    : arguments list (a FixedArray)
   //  -- rcx    : len (number of elements to push from args)
   //  -- rdx    : new.target (for [[Construct]])
   //  -- rsp[0] : return address
   // -----------------------------------
-
-  // TODO(pthier): CallOrConstructVarargs should expect argc to include the
-  // receiver.
-
+  __ AssertReceiverInArgc();
   Register scratch = r11;
 
   if (masm->emit_debug_code()) {
@@ -2100,8 +2072,11 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ movq(src, rsp);
     __ leaq(kScratchRegister, Operand(rcx, times_system_pointer_size, 0));
     __ AllocateStackSpace(kScratchRegister);
-    __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                    // +2 for receiver and return address.
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+    __ leaq(
+        num,
+        Operand(rax,  // Number of words to copy.
+                1 + (1 - kArgcAdditionForReceiver)));  // +1 for return address.
     __ Set(current, 0);
     __ jmp(&check);
     __ bind(&copy);
@@ -2139,12 +2114,6 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ addq(rax, current);
   }
 
-  // TODO(pthier): Call and Construct builtins expect the receiver to be
-  // included in the argument count. Remove the following statement once
-  // CallOrConstructVarargs handles argc including the receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    __ addq(rax, Immediate(kArgcAdditionForReceiver));
-  }
   // Tail-call to the actual Call or Construct builtin.
   __ Jump(code, RelocInfo::CODE_TARGET);
 
@@ -2157,16 +2126,13 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                       CallOrConstructMode mode,
                                                       Handle<Code> code) {
   // ----------- S t a t e -------------
-  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rax : the number of arguments (including the receiver)
   //  -- rdx : the new target (for [[Construct]] calls)
   //  -- rdi : the target to call (can be any Object)
   //  -- rcx : start index (to support rest parameters)
   // -----------------------------------
-
-  // TODO(pthier): CallOrConstructForwardVarargs should expect argc to include
-  // the receiver.
-
   __ AssertReceiverInArgc();
+
   // Check if new.target has a [[Construct]] internal method.
   if (mode == CallOrConstructMode::kConstruct) {
     Label new_target_constructor, new_target_not_constructor;
@@ -2190,6 +2156,7 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   // code is erased.
   __ movq(rbx, rbp);
   __ movq(r8, Operand(rbp, StandardFrameConstants::kArgCOffset));
+  __ subq(r8, Immediate(kArgcAdditionForReceiver));
 #else
   // Check if we have an arguments adaptor frame below the function frame.
   Label arguments_adaptor, arguments_done;
@@ -2219,7 +2186,7 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   __ j(less_equal, &stack_done);
   {
     // ----------- S t a t e -------------
-    //  -- rax : the number of arguments already in the stack (not including the
+    //  -- rax : the number of arguments already in the stack (including the
     //  receiver)
     //  -- rbx : point to the caller stack frame
     //  -- rcx : start index (to support rest parameters)
@@ -2240,8 +2207,12 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
       __ movq(src, rsp);
       __ leaq(kScratchRegister, Operand(r8, times_system_pointer_size, 0));
       __ AllocateStackSpace(kScratchRegister);
-      __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                      // +2 for receiver and return address.
+      DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+      __ leaq(
+          num,
+          Operand(
+              rax,                                   // Number of words to copy.
+              1 + (1 - kArgcAdditionForReceiver)));  // +1 for return address.
       __ Set(current, 0);
       __ jmp(&check);
       __ bind(&copy);
@@ -2536,12 +2507,6 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   Label not_proxy;
   __ CmpInstanceType(rcx, JS_PROXY_TYPE);
   __ j(not_equal, &not_proxy, Label::kNear);
-  // TODO(pthier): CallProxy expects argument count without receiver.
-  // Remove the following statement once CallProxy expects argc including the
-  // receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    __ subq(rax, Immediate(kArgcAdditionForReceiver));
-  }
   __ Jump(BUILTIN_CODE(masm->isolate(), CallProxy), RelocInfo::CODE_TARGET);
   __ bind(&not_proxy);
 
@@ -2657,12 +2622,6 @@ void Builtins::Generate_Construct(MacroAssembler* masm) {
   Label not_proxy;
   __ CmpInstanceType(rcx, JS_PROXY_TYPE);
   __ j(not_equal, &not_proxy, Label::kNear);
-  // TODO(pthier): ConstructProxy expects argument count without receiver.
-  // Remove the following statement once ConstructProxy expects argc including
-  // the receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    __ subq(rax, Immediate(kArgcAdditionForReceiver));
-  }
   __ Jump(BUILTIN_CODE(masm->isolate(), ConstructProxy),
           RelocInfo::CODE_TARGET);
   __ bind(&not_proxy);
@@ -3107,7 +3066,11 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   constexpr int kFrameMarkerOffset = -kSystemPointerSize;
   constexpr int kGCScanSlotCountOffset =
       kFrameMarkerOffset - kSystemPointerSize;
-  constexpr int kParamCountOffset = kGCScanSlotCountOffset - kSystemPointerSize;
+  // The number of parameters passed to this function.
+  constexpr int kInParamCountOffset =
+      kGCScanSlotCountOffset - kSystemPointerSize;
+  // The number of parameters according to the signature.
+  constexpr int kParamCountOffset = kInParamCountOffset - kSystemPointerSize;
   constexpr int kReturnCountOffset = kParamCountOffset - kSystemPointerSize;
   constexpr int kValueTypesArrayStartOffset =
       kReturnCountOffset - kSystemPointerSize;
@@ -3116,8 +3079,15 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   constexpr int kFunctionDataOffset =
       kValueTypesArrayStartOffset - kSystemPointerSize;
   constexpr int kLastSpillOffset = kFunctionDataOffset;
-  constexpr int kNumSpillSlots = 5;
+  constexpr int kNumSpillSlots = 6;
   __ subq(rsp, Immediate(kNumSpillSlots * kSystemPointerSize));
+  // Put the in_parameter count on the stack, we only  need it at the very end
+  // when we pop the parameters off the stack.
+  Register in_param_count = rax;
+  // Subtract receiver from the argument count.
+  __ subq(in_param_count, Immediate(kArgcAdditionForReceiver));
+  __ movq(MemOperand(rbp, kInParamCountOffset), in_param_count);
+  in_param_count = no_reg;
 
   // -------------------------------------------
   // Load the Wasm exported function data and the Wasm instance.
@@ -3270,20 +3240,19 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // We will loop through the params starting with the 1st param.
   // The order of processing the params is important. We have to evaluate them
   // in an increasing order.
-  //      Not reversed                Reversed
-  //   +-----------------+------+-----------------+---------------
-  //   |    receiver     |      |     param n     |
-  //   |- - - - - - - - -|      |- - - - - - - - -|
-  //   |      param 1    |      |    param n-1    |   Caller
-  //   |       ...       |      |       ...       | frame slots
-  //   |    param n-1    |      |     param 1     |
-  //   |- - - - - - - - -|      |- - - - - - - - -|
-  //   |     param n     |      |    receiver     |
-  //  -+-----------------+------+-----------------+---------------
-  //   |  return addr    |      |  return addr    |
-  //   |- - - - - - - - -|<-FP->|- - - - - - - - -|
-  //   |      rbp        |      |      rbp        |   Spill slots
-  //   |- - - - - - - - -|      |- - - - - - - - -|
+  //       +-----------------+---------------
+  //       |     param n     |
+  //       |- - - - - - - - -|
+  //       |    param n-1    |   Caller
+  //       |       ...       | frame slots
+  //       |     param 1     |
+  //       |- - - - - - - - -|
+  //       |    receiver     |
+  //       +-----------------+---------------
+  //       |  return addr    |
+  //   FP->|- - - - - - - - -|
+  //       |      rbp        |   Spill slots
+  //       |- - - - - - - - -|
   //
   // [rbp + current_param] gives us the parameter we are processing.
   // We iterate through half-open interval <1st param, [rbp + param_limit]).
@@ -3568,6 +3537,13 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ bind(&return_done);
   __ movq(param_count, MemOperand(rbp, kParamCountOffset));
 
+  // Calculate the number of parameters we have to pop off the stack. This
+  // number is max(in_param_count, param_count).
+  in_param_count = rdx;
+  __ movq(in_param_count, MemOperand(rbp, kInParamCountOffset));
+  __ cmpq(param_count, in_param_count);
+  __ cmovq(less, param_count, in_param_count);
+
   // -------------------------------------------
   // Deconstrunct the stack frame.
   // -------------------------------------------
@@ -3583,6 +3559,9 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   Register return_addr = rbx;
   __ popq(return_addr);
   Register caller_frame_slots_count = param_count;
+  // Add one to also pop the receiver. The receiver is passed to a JSFunction
+  // over the stack but is neither included in the number of parameters passed
+  // to this function nor in the number of parameters expected in this function.
   __ addq(caller_frame_slots_count, Immediate(1));
   __ shlq(caller_frame_slots_count, Immediate(kSystemPointerSizeLog2));
   __ addq(rsp, caller_frame_slots_count);

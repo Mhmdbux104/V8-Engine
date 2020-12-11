@@ -2489,7 +2489,8 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Label* done, InvokeFlag flag) {
   AssertReceiverInArgc();
   // Subtract the receiver from argument count.
-  // TODO(pthier): Remove once all builtins expect argc including the receiver.
+  // TODO(pthier): Rewrite checks for actual_parameter_count instead of subbing
+  // the receiver and adding it again later.
   if (kArgcAdditionForReceiver != 0) {
     subq(actual_parameter_count, Immediate(kArgcAdditionForReceiver));
   }
@@ -2570,7 +2571,13 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 #endif
 
     bind(&regular_invoke);
+    if (kArgcAdditionForReceiver != 0) {
+      addq(actual_parameter_count, Immediate(kArgcAdditionForReceiver));
+    }
   } else {
+    if (kArgcAdditionForReceiver != 0) {
+      addq(actual_parameter_count, Immediate(kArgcAdditionForReceiver));
+    }
     Move(rax, actual_parameter_count);
   }
 }

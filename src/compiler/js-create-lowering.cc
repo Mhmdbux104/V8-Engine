@@ -265,6 +265,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
   // Use inline allocation for all mapped arguments objects within inlined
   // (i.e. non-outermost) frames, independent of the object size.
   DCHECK_EQ(outer_state->opcode(), IrOpcode::kFrameState);
+
   switch (type) {
     case CreateArgumentsType::kMappedArguments: {
       Node* const callee = NodeProperties::GetValueInput(node, 0);

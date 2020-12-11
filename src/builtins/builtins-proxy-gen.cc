@@ -7,6 +7,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
+#include "src/common/globals.h"
 #include "src/logging/counters.h"
 #include "src/objects/js-proxy.h"
 #include "src/objects/objects-inl.h"
@@ -51,8 +52,10 @@ TNode<JSProxy> ProxiesCodeStubAssembler::AllocateProxy(
   BIND(&create_proxy);
   TNode<HeapObject> proxy = Allocate(JSProxy::kSize);
   StoreMapNoWriteBarrier(proxy, map.value());
-  StoreObjectFieldRoot(proxy, JSProxy::kPropertiesOrHashOffset,
-                       RootIndex::kEmptyPropertyDictionary);
+  RootIndex empty_dict = V8_DICT_MODE_PROTOTYPES_BOOL
+                             ? RootIndex::kEmptyOrderedPropertyDictionary
+                             : RootIndex::kEmptyPropertyDictionary;
+  StoreObjectFieldRoot(proxy, JSProxy::kPropertiesOrHashOffset, empty_dict);
   StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kTargetOffset, target);
   StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kHandlerOffset, handler);
 
@@ -83,7 +86,6 @@ TNode<JSFunction> ProxiesCodeStubAssembler::AllocateProxyRevokeFunction(
 }
 
 TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
-  // TODO(pthier): CallProxy should expect argc including the receiver.
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
   auto proxy = Parameter<JSProxy>(Descriptor::kFunction);
@@ -122,7 +124,7 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   TNode<JSArray> array =
       EmitFastNewAllArguments(UncheckedCast<Context>(context),
                               UncheckedCast<RawPtrT>(LoadFramePointer()),
-                              UncheckedCast<IntPtrT>(argc_ptr));
+                              UncheckedCast<IntPtrT>(args.GetLength()));
 
   // 8. Return Call(trap, handler, «target, thisArgument, argArray»).
   TNode<Object> result = Call(context, trap, handler, target, receiver, array);
@@ -131,10 +133,12 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   BIND(&trap_undefined);
   {
     // 6.a. Return Call(target, thisArgument, argumentsList).
-    // Add the receiver to the argument count. TODO(pthier): Remove once
-    // CallProxy expects argc including the receiver.
-    argc = Int32Add(argc, Int32Constant(kArgcAdditionForReceiver));
-    TailCallStub(CodeFactory::Call(isolate()), context, target, argc);
+    // TODO(pthier): Replace with GetLengthWithReceiver() once the receiver is
+    // always expected in argc.
+    TNode<IntPtrT> argc_maybe_with_receiver =
+        IntPtrAdd(args.GetLength(), IntPtrConstant(kArgcAdditionForReceiver));
+    TailCallStub(CodeFactory::Call(isolate()), context, target,
+                 TruncateIntPtrToInt32(argc_maybe_with_receiver));
   }
 
   BIND(&throw_proxy_handler_revoked);
@@ -142,7 +146,6 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
 }
 
 TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
-  // TODO(pthier): ConstructProxy should expect argc including the receiver.
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
   auto proxy = Parameter<JSProxy>(Descriptor::kTarget);
@@ -179,7 +182,7 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   TNode<JSArray> array =
       EmitFastNewAllArguments(UncheckedCast<Context>(context),
                               UncheckedCast<RawPtrT>(LoadFramePointer()),
-                              UncheckedCast<IntPtrT>(argc_ptr));
+                              UncheckedCast<IntPtrT>(args.GetLength()));
 
   // 8. Let newObj be ? Call(trap, handler, « target, argArray, newTarget »).
   TNode<Object> new_obj =
@@ -202,12 +205,13 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
     // 6.a. Assert: target has a [[Construct]] internal method.
     CSA_ASSERT(this, IsConstructor(CAST(target)));
 
-    // Add the receiver to the argument count. TODO(pthier): Remove once
-    // ConstructProxy expects argc including the receiver.
-    argc = Int32Add(argc, Int32Constant(kArgcAdditionForReceiver));
     // 6.b. Return ? Construct(target, argumentsList, newTarget).
+    // TODO(pthier): Replace argc_maybe_with_receiver with
+    // GetLengthWithReceiver() once the receiver is always expected in argc.
+    TNode<IntPtrT> argc_maybe_with_receiver =
+        IntPtrAdd(args.GetLength(), IntPtrConstant(kArgcAdditionForReceiver));
     TailCallStub(CodeFactory::Construct(isolate()), context, target, new_target,
-                 argc);
+                 TruncateIntPtrToInt32(argc_maybe_with_receiver));
   }
 
   BIND(&throw_proxy_handler_revoked);

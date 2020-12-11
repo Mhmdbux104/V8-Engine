@@ -100,7 +100,17 @@ class DOM {
     }
     return node;
   }
-
+  static span(classes) {
+    const node = document.createElement('span');
+    if (classes !== undefined) {
+      if (typeof classes === 'string') {
+        node.className = classes;
+      } else {
+        classes.forEach(cls => node.classList.add(cls));
+      }
+    }
+    return node;
+  }
   static table(className) {
     const node = document.createElement('table');
     if (className) node.className = className;
@@ -168,11 +178,17 @@ class V8CustomElement extends HTMLElement {
     return this.shadowRoot.querySelectorAll(query);
   }
 
-  update() {
-    // Use timeout tasks to asynchronously update the UI without blocking.
-    clearTimeout(this._updateTimeoutId);
-    const kDelayMs = 5;
-    this._updateTimeoutId = setTimeout(this._updateCallback, kDelayMs);
+  update(useAnimation = false) {
+    if (useAnimation) {
+      window.cancelAnimationFrame(this._updateTimeoutId);
+      this._updateTimeoutId =
+          window.requestAnimationFrame(this._updateCallback);
+    } else {
+      // Use timeout tasks to asynchronously update the UI without blocking.
+      clearTimeout(this._updateTimeoutId);
+      const kDelayMs = 5;
+      this._updateTimeoutId = setTimeout(this._updateCallback, kDelayMs);
+    }
   }
 
   _update() {

@@ -2109,15 +2109,19 @@ TEST(PopAndReturnConstant) {
   using Descriptor = JSTrampolineDescriptor;
   CodeAssemblerTester asm_tester(isolate, Descriptor());
 
-  const int kNumParams = 4;  // Not including receiver
+  const int kNumParams = 4 + kArgcAdditionForReceiver;
   {
     CodeStubAssembler m(asm_tester.state());
     TNode<Int32T> argc =
         m.UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
     CSA_CHECK(&m, m.Word32Equal(argc, m.Int32Constant(kNumParams)));
 
-    m.PopAndReturn(m.IntPtrConstant(kNumParams + 1),  // Include receiver.
-                   m.SmiConstant(1234));
+    // TODO(pthier): Simplify once the receiver is always included in argc.
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+    m.PopAndReturn(
+        m.IntPtrConstant(kNumParams +
+                         (1 - kArgcAdditionForReceiver)),  // Include receiver.
+        m.SmiConstant(1234));
   }
 
   FunctionTester ft(asm_tester.GenerateCode(), 0);
@@ -2143,14 +2147,18 @@ TEST(PopAndReturnVariable) {
   using Descriptor = JSTrampolineDescriptor;
   CodeAssemblerTester asm_tester(isolate, Descriptor());
 
-  const int kNumParams = 4;  // Not including receiver
+  const int kNumParams = 4 + kArgcAdditionForReceiver;
   {
     CodeStubAssembler m(asm_tester.state());
     TNode<Int32T> argc =
         m.UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
     CSA_CHECK(&m, m.Word32Equal(argc, m.Int32Constant(kNumParams)));
 
-    TNode<Int32T> argc_with_receiver = m.Int32Add(argc, m.Int32Constant(1));
+    // TODO(pthier): Once the receiver is always included in argc, get rid of
+    // argc_with_receiver.
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+    TNode<Int32T> argc_with_receiver =
+        m.Int32Add(argc, m.Int32Constant(1 - kArgcAdditionForReceiver));
     m.PopAndReturn(m.ChangeInt32ToIntPtr(argc_with_receiver),
                    m.SmiConstant(1234));
   }
@@ -2191,7 +2199,7 @@ TEST(OneToTwoByteStringCopy) {
                                .ToHandleChecked();
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
            Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[0]);
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
@@ -2224,7 +2232,7 @@ TEST(OneToOneByteStringCopy) {
                                .ToHandleChecked();
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
            Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[0]);
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
@@ -2257,7 +2265,7 @@ TEST(OneToOneByteStringCopyNonZeroStart) {
                                .ToHandleChecked();
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
            Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[3]);
   CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
@@ -2290,7 +2298,7 @@ TEST(TwoToTwoByteStringCopy) {
                                .ToHandleChecked();
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
-  DisallowHeapAllocation no_gc;
+  DisallowGarbageCollection no_gc;
   CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[0],
            Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[0]);
   CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[1],
@@ -2461,7 +2469,8 @@ class AppendJSArrayCodeStubAssembler : public CodeStubAssembler {
     Object::SetElement(isolate, array, 1, Handle<Smi>(Smi::FromInt(2), isolate),
                        kDontThrow)
         .Check();
-    CodeStubArguments args(this, IntPtrConstant(kNumParams));
+    CodeStubArguments args(
+        this, IntPtrConstant(kNumParams + kArgcAdditionForReceiver));
     TVariable<IntPtrT> arg_index(this);
     Label bailout(this);
     arg_index = IntPtrConstant(0);

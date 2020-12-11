@@ -296,7 +296,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kPPC_S128And:
     case kPPC_S128Or:
     case kPPC_S128Xor:
+    case kPPC_S128Const:
     case kPPC_S128Zero:
+    case kPPC_S128AllOnes:
     case kPPC_S128Not:
     case kPPC_S128Select:
     case kPPC_S128AndNot:
@@ -320,6 +322,18 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kPPC_LoadDecompressTaggedSigned:
     case kPPC_LoadDecompressTaggedPointer:
     case kPPC_LoadDecompressAnyTagged:
+    case kPPC_S128Load8Splat:
+    case kPPC_S128Load16Splat:
+    case kPPC_S128Load32Splat:
+    case kPPC_S128Load64Splat:
+    case kPPC_S128Load8x8S:
+    case kPPC_S128Load8x8U:
+    case kPPC_S128Load16x4S:
+    case kPPC_S128Load16x4U:
+    case kPPC_S128Load32x2S:
+    case kPPC_S128Load32x2U:
+    case kPPC_S128Load32Zero:
+    case kPPC_S128Load64Zero:
       return kIsLoadOperation;
 
     case kPPC_StoreWord8:
