@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94648883_ace8e271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-11T11:34:52Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "8c2e6532d5c8be8a3bf574cb995a16502b7af5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c09463_2af380c7",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-12-11T11:34:52Z",
+      "side": 1,
+      "message": "This is currently not used but I\u0027m living it here because I think we should reuse it for UMA.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "8c2e6532d5c8be8a3bf574cb995a16502b7af5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
