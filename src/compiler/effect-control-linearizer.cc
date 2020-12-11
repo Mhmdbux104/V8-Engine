@@ -1914,14 +1914,11 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
 
   FeedbackSource const& feedback = p.feedback();
   Node* slot_index = __ IntPtrConstant(feedback.index());
+
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  Node* actual_handler =
-      p.handler()->IsSmi()
-          ? __ SmiConstant(Smi::ToInt(*p.handler()))
-          : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
+  Node* actual_handler = __ Constant(ObjectRef(broker(), p.handler()));
 
   auto done = __ MakeLabel();
-
   ZoneHandleSet<Map> maps = p.maps();
   size_t const map_count = maps.size();
   for (size_t i = 0; i < map_count; ++i) {
