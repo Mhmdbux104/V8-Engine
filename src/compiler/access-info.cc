@@ -27,19 +27,6 @@ namespace compiler {
 
 namespace {
 
-bool CanInlinePropertyAccess(Handle<Map> map) {
-  // We can inline property access to prototypes of all primitives, except
-  // the special Oddball ones that have no wrapper counterparts (i.e. Null,
-  // Undefined and TheHole).
-  STATIC_ASSERT(ODDBALL_TYPE == LAST_PRIMITIVE_HEAP_OBJECT_TYPE);
-  if (map->IsBooleanMap()) return true;
-  if (map->instance_type() < LAST_PRIMITIVE_HEAP_OBJECT_TYPE) return true;
-  return map->IsJSObjectMap() && !map->is_dictionary_map() &&
-         !map->has_named_interceptor() &&
-         // TODO(verwaest): Allowlist contexts to which we have access.
-         !map->is_access_check_needed();
-}
-
 #ifdef DEBUG
 bool HasFieldRepresentationDependenciesOnMap(
     ZoneVector<CompilationDependency const*>& dependencies,
@@ -526,8 +513,19 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
 
 MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     MinimorphicLoadPropertyAccessFeedback const& feedback) const {
-  DCHECK(feedback.handler()->IsSmi());
-  int handler = Smi::cast(*feedback.handler()).value();
+  int handler;
+  if (feedback.handler()->IsSmi()) {
+    handler = Handle<Smi>::cast(feedback.handler())->value();
+  } else {
+    Handle<DataHandler> data_handler =
+        Handle<DataHandler>::cast(feedback.handler());
+    // Processed feedback guarantees this to be a Smi.
+    Smi smi_handler = Smi::cast(data_handler->smi_handler());
+    handler = smi_handler.value();
+    DCHECK_EQ(LoadHandler::GetHandlerKind(smi_handler),
+              LoadHandler::Kind::kField);
+  }
+
   bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
   bool is_double = LoadHandler::IsDoubleBits::decode(handler);
   int offset = LoadHandler::FieldIndexBits::decode(handler) * kTaggedSize;
@@ -547,7 +545,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   }
 
   // Check if it is safe to inline property access for the {map}.
-  if (!CanInlinePropertyAccess(map)) {
+  if (!Map::CanInlinePropertyAccess(*map)) {
     return PropertyAccessInfo::Invalid(zone());
   }
 
@@ -656,7 +654,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     map = map_prototype_map;
     CHECK(!map->is_deprecated());
 
-    if (!CanInlinePropertyAccess(map)) {
+    if (!Map::CanInlinePropertyAccess(*map)) {
       return PropertyAccessInfo::Invalid(zone());
     }
 
