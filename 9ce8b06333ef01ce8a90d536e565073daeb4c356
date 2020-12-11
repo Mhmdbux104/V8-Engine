@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7794669d_18892a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-11T15:45:27Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027ll use this flag in an upcoming CL.\n\nWe may want to organize a Cleanup Friday project to use it as widely as possible in existing tests.",
+      "revId": "9ce8b06333ef01ce8a90d536e565073daeb4c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
