@@ -1331,7 +1331,9 @@ class FeedbackCellData : public HeapObjectData {
 FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<FeedbackCell> object)
     : HeapObjectData(broker, storage, object),
-      value_(broker->GetOrCreateData(object->value())) {}
+      value_(object->value().IsFeedbackVector()
+                 ? broker->GetOrCreateData(object->value())
+                 : nullptr) {}
 
 class FeedbackVectorData : public HeapObjectData {
  public:
@@ -2725,6 +2727,54 @@ ObjectData* JSHeapBroker::GetOrCreateData(Object object) {
   return GetOrCreateData(CanonicalPersistentHandle(object));
 }
 
+// clang-format off
+ObjectData* JSHeapBroker::GetData(Handle<Object> object) {
+  RefsMap::Entry* entry = refs_->LookupOrInsert(object.address());
+  ObjectData* object_data = entry->value;
+
+  if (object_data == nullptr) {
+    ObjectData** data_storage = &(entry->value);
+    // TODO(neis): Remove these Allow* once we serialize everything upfront.
+    AllowHandleDereference handle_dereference;
+    if (object->IsSmi()) {
+      object_data = zone()->New<ObjectData>(this, data_storage, object, kSmi);
+    } else if (IsReadOnlyHeapObject(*object)) {
+      object_data = zone()->New<ObjectData>(this, data_storage, object,
+                                            kUnserializedReadOnlyHeapObject);
+// TODO(solanes, v8:10866): Remove the if/else in this macro once we remove the
+// FLAG_turbo_direct_heap_access.
+#define CREATE_DATA_FOR_DIRECT_READ(name)                                  \
+    } else if (object->Is##name()) {                                       \
+      if (FLAG_turbo_direct_heap_access) {                                 \
+        object_data = zone()->New<ObjectData>(                             \
+          this, data_storage, object, kNeverSerializedHeapObject);         \
+      }
+    HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(CREATE_DATA_FOR_DIRECT_READ)
+#undef CREATE_DATA_FOR_DIRECT_READ
+#define CREATE_DATA_FOR_SERIALIZATION(name)                      \
+    } else if (object->Is##name()) {                             \
+      if (mode() == JSHeapBroker::kDisabled) {                   \
+        object_data = zone()->New<ObjectData>(                   \
+          this, data_storage, object, kUnserializedHeapObject);  \
+      } else {                                                   \
+        CHECK_EQ(mode(), kSerializing);                          \
+        AllowHandleAllocation handle_allocation;                  \
+        object_data = zone()->New<name##Data>(this, data_storage,           \
+                                              Handle<name>::cast(object));  \
+      }
+    HEAP_BROKER_SERIALIZED_OBJECT_LIST(CREATE_DATA_FOR_SERIALIZATION)
+#undef CREATE_DATA_FOR_SERIALIZATION
+    } else {
+      UNREACHABLE();
+    }
+    // At this point the entry pointer is not guaranteed to be valid as
+    // the refs_ hash hable could be resized by one of the constructors above.
+    DCHECK_EQ(object_data, refs_->Lookup(object.address())->value);
+  }
+  return object_data;
+}
+// clang-format on
+
 #define DEFINE_IS_AND_AS(Name)                                    \
   bool ObjectRef::Is##Name() const { return data()->Is##Name(); } \
   Name##Ref ObjectRef::As##Name() const {                         \
@@ -3424,7 +3474,18 @@ BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 BIMODAL_ACCESSOR_C(SharedFunctionInfo, SharedFunctionInfo::Inlineability,
                    GetInlineability)
 
-BIMODAL_ACCESSOR(FeedbackCell, HeapObject, value)
+base::Optional<FeedbackVectorRef> FeedbackCellRef::value() const {
+  if (data_->should_access_heap()) {
+    // Note that we use the synchronized accessor.
+    Object value = object()->synchronized_value(kAcquireLoad);
+    if (!value.IsFeedbackVector()) return base::nullopt;
+    auto vector_handle = broker()->CanonicalPersistentHandle(value);
+    return FeedbackVectorRef(broker(), broker()->GetData(vector_handle));
+  }
+  ObjectData* vector =
+      ObjectRef::data()->AsFeedbackCell()->value()->AsFeedbackVector();
+  return FeedbackVectorRef(broker(), vector);
+}
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
     InternalIndex descriptor_index) const {
@@ -3849,10 +3910,10 @@ Float64 FixedDoubleArrayData::Get(int i) const {
 
 base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
     const {
-  if (value().IsFeedbackVector()) {
-    FeedbackVectorRef vector = value().AsFeedbackVector();
+  if (value()->IsFeedbackVector()) {
+    FeedbackVectorRef vector = value()->AsFeedbackVector();
     if (vector.serialized()) {
-      return value().AsFeedbackVector().shared_function_info();
+      return value()->AsFeedbackVector().shared_function_info();
     }
   }
   return base::nullopt;
