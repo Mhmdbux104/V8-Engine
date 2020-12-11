@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf067dc4_c7f9db05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T15:42:04Z",
+      "side": 1,
+      "message": "\u003e E.g. if the receiver is a HeapNumber, then the feedback map will be the HeapNumber map I believe, so you wouldn\u0027t be checking anything and you wouldn\u0027t be serializing anything. However, the property could be found on the Number prototype or above.\n\nInteresting. At this point, I think this whole CL is an ugly hack and we should just use the existing TF machinery to lookup the correct holder and then check that against the holder present in the IC -- rather than just using the holder directly from the IC bypassing all these checks.\n\nI don\u0027t want to land this CL as is. I\u0027m worried that I may have missed one of these implicit checks that could cause problems later on. Another worry is that duplicating these checks sounds like a bug waiting to happen when a refactoring happens in the future.",
+      "parentUuid": "32e0503e_6ae4852c",
+      "revId": "ad9400395cf559487708e1ccfba7d197ed8576f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "164e7c00_2fd1f9b4",
         "filename": "src/objects/map.cc",
         "patchSetId": 29
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-11T15:21:59Z",
       "side": 1,
       "message": "As I mentioned earlier, functions working on raw pointers should declare a DisallowGarbageCollection scope.\n\nYou can also make this a real method (rather than a static function).\n\nHowever, this function is somewhat compiler-specific, so I\u0027m not sure it should be in Map.",
+      "revId": "ad9400395cf559487708e1ccfba7d197ed8576f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf02011_e488868c",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T15:42:04Z",
+      "side": 1,
+      "message": "\u003e As I mentioned earlier, functions working on raw pointers should declare a DisallowGarbageCollection scope.\n\nThis isn\u0027t actually true. See the discussion here: https://chromium-review.googlesource.com/c/v8/v8/+/2575065/5..7/src/api/api.cc#b2060\n\n\u003e You can also make this a real method (rather than a static function).\n\nDone.\n\n\u003e However, this function is somewhat compiler-specific, so I\u0027m not sure it should be in Map.\n\nI find this location adequate. Happy to change it if you can provide a better alternative.",
+      "parentUuid": "164e7c00_2fd1f9b4",
       "revId": "ad9400395cf559487708e1ccfba7d197ed8576f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
