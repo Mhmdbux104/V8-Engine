@@ -33,6 +33,29 @@
       "message": "LGTM\nleszeks@ for LocalIsolate changes",
       "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65060e26_2dc8cdef",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-11T07:54:24Z",
+      "side": 1,
+      "message": "Is there a reason why it has to be done this way, erasing from import_assertions()?\n\nIMO it\u0027s confusing that import_assertions changes; a less surprising design would be to keep everything in import_assertions() (that way it could be const) and filter when we construct the array to be passed to the embedder.",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
