@@ -50,6 +50,24 @@
       "message": "Maybe call it:\nV8 Win64 - dev image",
       "revId": "79b99515f2c389b639457eba9a68a52f7a906c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47ecb47_e5ef07de",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-11T13:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cb6cfe_ec210ecf",
+      "revId": "79b99515f2c389b639457eba9a68a52f7a906c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
