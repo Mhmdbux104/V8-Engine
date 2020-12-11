@@ -57,6 +57,8 @@ master_console_view("clusterfuzz", "ClusterFuzz")
 master_console_view("perf", "Perf")
 master_console_view("chromium", "Chromium", "https://chromium.googlesource.com/chromium/src")
 
+master_console_view("image_checkers", "Image Checkers")
+
 console_view(
     name = "official",
     title = "Official",
