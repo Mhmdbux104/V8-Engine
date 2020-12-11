@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55311fe5_793316eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-11T15:23:01Z",
+      "side": 1,
+      "message": "Thibaud, PTAL.\n\nEtienne, FYI, and thanks for making me aware that we can actually do this :) ",
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
