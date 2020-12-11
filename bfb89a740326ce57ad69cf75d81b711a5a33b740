@@ -70,6 +70,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb4a0d7_31e56be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T08:53:59Z",
+      "side": 1,
+      "message": "Today is my last day for the year and I have a few loose ends to tie up. Tobias, could you please take over the review of this? Thank you.",
+      "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2410a2_254ad663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T08:53:59Z",
+      "side": 1,
+      "message": "I think loop peeling simply assumes that all these values are tagged, which makes sense because only the bytecode graph builder introduces LoopExitValue and because representation changes will happen later in the pipeline.",
+      "parentUuid": "35067d38_2a1a1557",
+      "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc42593_111c8826",
