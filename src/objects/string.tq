@@ -282,3 +282,27 @@ macro GetStringData(string: String): never labels OneByte(ConstSlice<char8>),
   }
   VerifiedUnreachable();
 }
+
+// Dispatch on the slice type of two different strings.
+macro GetStringData2<Result: type, Functor: type>(
+    s1: String, s2: String, f: Functor): Result {
+  try {
+    GetStringData(s1) otherwise FirstOneByte, FirstTwoByte;
+  } label FirstOneByte(s1Slice: ConstSlice<char8>) {
+    try {
+      GetStringData(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
+      return Call(f, s1Slice, s2Slice);
+    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
+      return Call(f, s1Slice, s2Slice);
+    }
+  } label FirstTwoByte(s1Slice: ConstSlice<char16>) {
+    try {
+      GetStringData(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
+      return Call(f, s1Slice, s2Slice);
+    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
+      return Call(f, s1Slice, s2Slice);
+    }
+  }
+}
