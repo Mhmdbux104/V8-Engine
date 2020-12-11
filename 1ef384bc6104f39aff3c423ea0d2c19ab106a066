@@ -171,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e43efd2_fbe12e67",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T14:06:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00229da1_96b6c58d",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac187c4_9d088219",
@@ -325,6 +343,24 @@
       "side": 1,
       "message": "if foo is ObjectRef and you know it\u0027s a HeapObject, then you can do foo.AsHeapObject().map(). Or you work directly with the handle.",
       "parentUuid": "2fb11e73_ca41c497",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7dc247_f3d19cf7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T14:06:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6527be_6f6386ea",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -530,6 +566,24 @@
       "side": 1,
       "message": "I\u0027d think that you can remove b.",
       "parentUuid": "8f043d12_6a0e9257",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52bd6ff_85d97cb9",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-11T14:06:29Z",
+      "side": 1,
+      "message": "Prefer to leave it in for now as it\u0027s just a test and would like to land this CL before you leave.",
+      "parentUuid": "c709bc9f_b60a2ba6",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
