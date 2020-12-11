@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00229da1_96b6c58d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T12:48:33Z",
+      "side": 1,
+      "message": "Ah, prototypes can\u0027t be primitives so make my question about the receiver only.",
+      "parentUuid": "03b36512_3fe6aa39",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ac187c4_9d088219",
         "filename": "src/compiler/processed-feedback.h",
         "patchSetId": 26
