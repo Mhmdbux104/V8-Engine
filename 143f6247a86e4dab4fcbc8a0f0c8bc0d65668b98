@@ -16,6 +16,46 @@
       "message": "Thibaud, PTAL.\n\nEtienne, FYI, and thanks for making me aware that we can actually do this :) ",
       "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8851640_35b69714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-11T15:43:07Z",
+      "side": 1,
+      "message": "Thanks for doing this!\nLooks pretty good % potential race on js_to_wasm_wrapper_units_.",
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402914b0_7aa74c98",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-11T15:43:07Z",
+      "side": 1,
+      "message": "I\u0027m worried this might be racy.\nAfter InitCompileJob(), any worker thread may call NumOutstandingCompilations() at any moment, thus racing on js_to_wasm_wrapper_units_.size().\nThis is because the (current) implementation in base will unconditionally enqueue the job upon PostJob, such that GetMaxConcurrency() may be called from any worker thread. Come to think of it, it might make sense to check GetMaxConcurrency first on the thread that does PostJob.\nAlternatively, we could use atomic\u003csize_t\u003e |js_to_wasm_wrapper_size_| set here and read in NumOutstandingCompilations(), instead of reading js_to_wasm_wrapper_units_.size() directly (or simply an atomic\u003cbool\u003e to prevent js_to_wasm_wrapper_units_.size() before it is initialized).",
+      "range": {
+        "startLine": 2966,
+        "startChar": 4,
+        "endLine": 2966,
+        "endChar": 47
+      },
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
