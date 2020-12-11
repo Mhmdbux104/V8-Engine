@@ -67,6 +67,23 @@
       "message": "LGTM",
       "revId": "2e2e9f357107ae4be9dde19a572a33afea46789c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72d5f27_0c833a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-11T14:49:52Z",
+      "side": 1,
+      "message": "Yang, this still needs your LGTM for inspector.",
+      "revId": "2e2e9f357107ae4be9dde19a572a33afea46789c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
