@@ -16,6 +16,262 @@
       "message": "Thanks Sathya! still lgtm.",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b969d1db_1372b122",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Nit: Smi smi_handler \u003d Smi::cast(data_handler-\u003esmi_handler());\nto make it clear that we don\u0027t have raw heap objects flying around.\nI\u0027d also add a comment saying that the processed feedback guarantees this to be a Smi (since normally it can also be something else).\n\nBut actually, why not make this \u0027int handler\u0027 part of the MinimorphicLoadPropertyAccessFeedback? Then you can compute it as part of ReadFeedbackForPropertyAccess, where you already inspect the handler anyways.",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d1123a_5d11d81f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4572,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Nit: not needed, that\u0027s what the default constructor does.",
+      "range": {
+        "startLine": 4572,
+        "startChar": 36,
+        "endLine": 4572,
+        "endChar": 52
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc00a54d_70fb2b02",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "How do we know that each of the prototypes has a stable map?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac187c4_9d088219",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "How about adding a comment on what this is (e.g. \"This is the common prototype at which the property was found in each map\u0027s prototype chain, if  such a prototype exists.\")",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5588e4b3_c8a1a564",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Can\u0027t these be const too?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cb93bd_f1d258f9",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Why can\u0027t this be const anymore?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463c446d_152946da",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "That would be sufficient.",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be2d316_77803981",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Please use equals here (which is equivalent to the old code). is_identical_to can dereference the handle, which we don\u0027t want.",
+      "range": {
+        "startLine": 296,
+        "startChar": 35,
+        "endLine": 296,
+        "endChar": 50
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c6779d_1e4be049",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Please add DisallowGarbageCollection if you have raw objects.",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52b98f4_fba90724",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "It\u0027s not clear what the arguments a andb b are and what this does function does, pleasee add a comment. (I think of \"being minimorphic\" as a property of a property access or its feedback.)",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19877e7_6c289846",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Why pass the first two as raw objects but the last two as handles?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a231bdf7_9084bec7",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of b?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20217309_cb1e6e24",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "I think you can use %IsBeingInterpreted() instead.",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f598217_9f5c36fe",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T10:04:33Z",
+      "side": 1,
+      "message": "Can you remind me (maybe everyone, in the form of a comment) why there\u0027s a real deopt now?",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
