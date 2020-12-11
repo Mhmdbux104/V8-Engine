@@ -16,6 +16,40 @@
       "message": "PTAL\nThanks!",
       "revId": "79b99515f2c389b639457eba9a68a52f7a906c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0c70fb_5c6666b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-11T12:16:00Z",
+      "side": 1,
+      "message": "Fine with this name, but do we need this actually? We could just reuse the name of an existing builder, e.g. the Win32 builder and copy it like we do for branches in a different bucket.\n\nBut this is probably cleaner, as we might later have one builder for each image...",
+      "revId": "79b99515f2c389b639457eba9a68a52f7a906c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cb6cfe_ec210ecf",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-11T12:16:00Z",
+      "side": 1,
+      "message": "Maybe call it:\nV8 Win64 - dev image",
+      "revId": "79b99515f2c389b639457eba9a68a52f7a906c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
