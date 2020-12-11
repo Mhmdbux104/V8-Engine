@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f963c83_fc3c6568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-12-11T13:10:21Z",
+      "side": 1,
+      "message": "Regarding the initial comment: I am planning to use LoopExitElimination in Wasm, which does not guarantee that loop exits are tagged. So I would prefer to skip the proposed DCHECK.",
+      "parentUuid": "9c2410a2_254ad663",
+      "revId": "bfb89a740326ce57ad69cf75d81b711a5a33b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fc42593_111c8826",
         "filename": "src/compiler/common-operator.cc",
         "patchSetId": 2
