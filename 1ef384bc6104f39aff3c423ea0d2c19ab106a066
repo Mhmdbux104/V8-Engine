@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03b36512_3fe6aa39",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T12:46:26Z",
+      "side": 1,
+      "message": "Sure but DependOnStablePrototypeChains assumes that the maps are all stable. Perhaps the IC system makes sure that prototype maps are stable by default? Please add a CHECK(map.is_stable()) at the top of the loop in ProcessMinimorphicPropertyAccess (not a DCHECK).\n\nSimilarly, please add CHECK(CanInlinePropertyAccess(map)). I\u0027m not sure if the IC system guarantees this. If it does not, then without the CHECK we might have a security issue.\n\nAnother question: does this feedback get produced even for loads where receiver or a prototype is a primitive? If yes, then you probably need to extend your serialization loop to account for that (similar to ComputePropertyAccessInfo).",
+      "parentUuid": "ba72afc8_7e6e6299",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ac187c4_9d088219",
         "filename": "src/compiler/processed-feedback.h",
         "patchSetId": 26
@@ -271,6 +289,24 @@
       "side": 1,
       "message": "Actually, I don\u0027t think there\u0027s a way to do that. I can\u0027t load the map from the ObjectRef to do the comparison.",
       "parentUuid": "463c446d_152946da",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6527be_6f6386ea",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T12:46:26Z",
+      "side": 1,
+      "message": "if foo is ObjectRef and you know it\u0027s a HeapObject, then you can do foo.AsHeapObject().map(). Or you work directly with the handle.",
+      "parentUuid": "2fb11e73_ca41c497",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -458,6 +494,24 @@
       "side": 1,
       "message": "I think there was a problem with using GetOptimizationStatus from the frame that bailed out to the runtime -- i\u0027m not too sure. I mostly copied this from our other tests. Maybe Mythri knows.",
       "parentUuid": "a231bdf7_9084bec7",
+      "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c709bc9f_b60a2ba6",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-proto-field-access-diff-obj.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-12-11T12:46:26Z",
+      "side": 1,
+      "message": "I\u0027d think that you can remove b.",
+      "parentUuid": "8f043d12_6a0e9257",
       "revId": "1ef384bc6104f39aff3c423ea0d2c19ab106a066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
