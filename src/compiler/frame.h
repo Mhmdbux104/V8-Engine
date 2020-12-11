@@ -133,7 +133,7 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     if (slots == alignment_slots) {
       slot = slot_allocator_.Allocate(slots);
     } else {
-      slot_allocator_.Align(alignment_slots);
+      slot_allocator_.AllocateUnaligned(0);  // Clear any fragments.
       slot = slot_allocator_.AllocateUnaligned(slots);
     }
     int end = slot_allocator_.Size();
