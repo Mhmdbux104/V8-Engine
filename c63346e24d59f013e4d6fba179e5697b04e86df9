@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33c99fba_98d8d68b",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-14T21:41:53Z",
+      "side": 1,
+      "message": "I was originally pushed towards this approach when I found that FixedArray::ShrinkOrEmpty isn\u0027t supported on LocalIsolate/LocalHeap, so I went with erasing from import_assertions() since it determines the size that will be needed before allocating the FixedArray.  But yes, it is a little strange.\n\nIn the latest patchset, I\u0027ve changed it to filter as items are copied into the FixedArray.  Then at the end, if we\u0027ve filtered out any assertions, just copy everything to a new, shortened FixedArray.  Normally the additional allocation/copy shouldn\u0027t actually happen since it would be odd for developers to use assertions that aren\u0027t supported.",
+      "parentUuid": "65060e26_2dc8cdef",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc8fd6c9_865195b4",
         "filename": "src/execution/local-isolate.h",
         "patchSetId": 12
@@ -71,6 +95,30 @@
       "writtenOn": "2020-12-11T08:46:21Z",
       "side": 1,
       "message": "can this be read off the Isolate rather than passing as a separate constructor argument?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b0ff05_ea41ea31",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-14T21:41:53Z",
+      "side": 1,
+      "message": "Yes.  Made this change in the latest patchset.",
+      "parentUuid": "fc8fd6c9_865195b4",
       "range": {
         "startLine": 41,
         "startChar": 6,
