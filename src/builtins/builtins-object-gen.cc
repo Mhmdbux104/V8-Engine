@@ -1107,7 +1107,8 @@ TF_BUILTIN(ObjectCreate, ObjectBuiltinsAssembler) {
     BIND(&instantiate_map);
     {
       TNode<JSObject> instance =
-          AllocateJSObjectFromMap(map.value(), properties.value());
+          AllocateJSObjectFromMap(map.value(), properties.value(),
+                                  base::nullopt, kNone, kWithSlackTracking);
       args.PopAndReturn(instance);
     }
   }

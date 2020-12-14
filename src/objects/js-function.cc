@@ -10,6 +10,7 @@
 #include "src/ic/ic.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/feedback-cell-inl.h"
+#include "src/objects/js-objects.h"
 #include "src/strings/string-builder-inl.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -473,6 +474,36 @@ void JSFunction::EnsureHasInitialMap(Handle<JSFunction> function) {
     instance_type = JS_OBJECT_TYPE;
   }
 
+  bool use_object_create_cache = instance_type == JS_OBJECT_TYPE &&
+                                 !IsClassConstructor(function->shared().kind());
+
+  // Fetch or allocate prototype.
+  Handle<HeapObject> prototype;
+  if (function->has_instance_prototype()) {
+    prototype = handle(function->instance_prototype(), isolate);
+
+    // Don't use cache for non-JS_OBJECT_TYPE prototypes and for prototypes
+    // created somewhere else (in this case they don't necessarily "belong"
+    // to this function).
+    use_object_create_cache =
+        use_object_create_cache &&
+        prototype->map().instance_type() == JS_OBJECT_TYPE;
+
+    if (use_object_create_cache && prototype->map().is_prototype_map()) {
+      Handle<Map> map = Map::GetObjectCreateMap(isolate, prototype);
+      DCHECK(map->has_fast_object_elements());
+      DCHECK_EQ(map->elements_kind(), TERMINAL_FAST_ELEMENTS_KIND);
+      // We are not calling JSFunction::SetInitialMap() here because it also
+      // sets map's constructor field, which we don't want to do for the cached
+      // initial map.
+      function->set_prototype_or_initial_map(*map);
+      return;
+    }
+  } else {
+    prototype = isolate->factory()->NewFunctionPrototype(function);
+    DCHECK(!prototype->map().is_prototype_map());
+  }
+
   int instance_size;
   int inobject_properties;
   CalculateInstanceSizeHelper(instance_type, false, 0, expected_nof_properties,
@@ -481,20 +512,20 @@ void JSFunction::EnsureHasInitialMap(Handle<JSFunction> function) {
   Handle<Map> map = isolate->factory()->NewMap(instance_type, instance_size,
                                                TERMINAL_FAST_ELEMENTS_KIND,
                                                inobject_properties);
-
-  // Fetch or allocate prototype.
-  Handle<HeapObject> prototype;
-  if (function->has_instance_prototype()) {
-    prototype = handle(function->instance_prototype(), isolate);
-  } else {
-    prototype = isolate->factory()->NewFunctionPrototype(function);
-  }
   DCHECK(map->has_fast_object_elements());
 
   // Finally link initial map and constructor function.
   DCHECK(prototype->IsJSReceiver());
   JSFunction::SetInitialMap(function, map, prototype);
   map->StartInobjectSlackTracking();
+
+  if (use_object_create_cache) {
+    DCHECK_EQ(prototype->map().instance_type(), JS_OBJECT_TYPE);
+    // Put this initial map into prototype's Object.create() cache.
+    Handle<PrototypeInfo> info = Map::GetOrCreatePrototypeInfo(
+        Handle<JSObject>::cast(prototype), isolate);
+    PrototypeInfo::SetObjectCreateMap(info, map);
+  }
 }
 
 namespace {
