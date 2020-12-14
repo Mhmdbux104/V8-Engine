@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7b09f8_f6af5a25",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-14T13:57:24Z",
+      "side": 1,
+      "message": "Test movlps variant too? And vmovlps below.",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 29
+      },
+      "revId": "da2be4cd09f6155db8fb9ca3fbb44ab4e02ac6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
