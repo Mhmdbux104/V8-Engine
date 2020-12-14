@@ -80,6 +80,30 @@
       },
       "revId": "f340a2d074eb03511f55935f322a7e8cb265fe4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b35d49_860f55a4",
+        "filename": "src/tasks/operations-barrier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T13:35:04Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "08b4f605_b791fb65",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "f340a2d074eb03511f55935f322a7e8cb265fe4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
