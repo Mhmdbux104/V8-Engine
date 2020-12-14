@@ -332,6 +332,12 @@ void JSFunction::InitializeFeedbackCell(Handle<JSFunction> function,
   if (needs_feedback_vector) {
     EnsureFeedbackVector(function, is_compiled_scope);
   } else {
+    // Initialize the interrupt budget for feedback allocation based on bytecode
+    // size.
+    // TODO(mythria): This is for a quick prototype. Clean it up for actual
+    // implementation.
+    int budget = function->shared().GetBytecodeArray().length() * 2;
+    function->raw_feedback_cell().set_interrupt_budget(budget);
     EnsureClosureFeedbackCellArray(function);
   }
 }
