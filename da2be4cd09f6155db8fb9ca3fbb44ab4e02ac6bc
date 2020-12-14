@@ -22,6 +22,30 @@
       },
       "revId": "da2be4cd09f6155db8fb9ca3fbb44ab4e02ac6bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2ee2a2_01b5b2aa",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-14T23:12:54Z",
+      "side": 1,
+      "message": "movlps is tested somewhere else in this file, line 404, and vmovlps is tested on line 663. The ordering is a bit wonky here.\nI reordered these new calls a bit to make it clearer.",
+      "parentUuid": "fb7b09f8_f6af5a25",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 29
+      },
+      "revId": "da2be4cd09f6155db8fb9ca3fbb44ab4e02ac6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
