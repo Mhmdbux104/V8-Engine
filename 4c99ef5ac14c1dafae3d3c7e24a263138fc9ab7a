@@ -16,6 +16,46 @@
       "message": "Clemens for liftoff overall\nDeepti for arm64 codegen\nPtal, thanks!",
       "revId": "4c99ef5ac14c1dafae3d3c7e24a263138fc9ab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e9d7ac_2547d8c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T09:58:07Z",
+      "side": 1,
+      "message": "LGTM, with a minor nit.",
+      "revId": "4c99ef5ac14c1dafae3d3c7e24a263138fc9ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8b3ec9_a0f7723a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T09:58:07Z",
+      "side": 1,
+      "message": "nit: I think the \"unsupported\" part can be dropped from the message.",
+      "range": {
+        "startLine": 3507,
+        "startChar": 43,
+        "endLine": 3507,
+        "endChar": 54
+      },
+      "revId": "4c99ef5ac14c1dafae3d3c7e24a263138fc9ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
