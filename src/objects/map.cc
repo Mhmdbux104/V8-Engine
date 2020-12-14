@@ -16,6 +16,7 @@
 #include "src/objects/descriptor-array.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/field-type.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/layout-descriptor.h"
 #include "src/objects/map-updater.h"
@@ -1136,6 +1137,36 @@ void Map::EnsureDescriptorSlack(Isolate* isolate, Handle<Map> map, int slack) {
                          map->NumberOfOwnDescriptors());
 }
 
+namespace {
+
+// Tries to get to prototype["constructor"].initial_map() in a side-effect-free
+// manner and returns it if
+// 1) the map has JS_OBJECT_TYPE instance type,
+// 2) map's prototype is equal to given prototype.
+// Otherwise returns emtpy handle.
+inline MaybeHandle<Map> TryGetInitialMapFromConstructor(
+    Isolate* isolate, Handle<HeapObject> prototype) {
+  LookupIterator it(isolate, prototype,
+                    isolate->factory()->constructor_string(), prototype,
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+  Handle<Object> maybe_constructor =
+      JSReceiver::GetDataProperty(&it, AllocationPolicy::kAllocationDisallowed);
+  if (!maybe_constructor->IsJSFunction()) return MaybeHandle<Map>();
+
+  Handle<JSFunction> constructor = Handle<JSFunction>::cast(maybe_constructor);
+  if (constructor->has_prototype_slot(isolate) &&
+      constructor->has_initial_map(isolate)) {
+    Handle<Map> initial_map(constructor->initial_map(), isolate);
+    if (initial_map->instance_type() == JS_OBJECT_TYPE &&
+        initial_map->prototype(isolate) == *prototype) {
+      return initial_map;
+    }
+  }
+  return MaybeHandle<Map>();
+}
+
+}  // namespace
+
 // static
 Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
                                     Handle<HeapObject> prototype) {
@@ -1156,6 +1187,16 @@ Handle<Map> Map::GetObjectCreateMap(Isolate* isolate,
     if (info->HasObjectCreateMap()) {
       map = handle(info->ObjectCreateMap(), isolate);
     } else {
+      // Instead of creating a new map with given prototype, try to reuse
+      // constructor's initial map and if it exists and matches for this use
+      // case, cache it for further usages.
+      Handle<Map> initial_map;
+      if (TryGetInitialMapFromConstructor(isolate, prototype)
+              .ToHandle(&initial_map)) {
+        PrototypeInfo::SetObjectCreateMap(info, initial_map);
+        return initial_map;
+      }
+
       map = Map::CopyInitialMap(isolate, map);
       Map::SetPrototype(isolate, map, prototype);
       PrototypeInfo::SetObjectCreateMap(info, map);
@@ -1577,26 +1618,6 @@ Handle<Map> Map::TransitionToImmutableProto(Isolate* isolate, Handle<Map> map) {
 
 namespace {
 void EnsureInitialMap(Isolate* isolate, Handle<Map> map) {
-#ifdef DEBUG
-  Object maybe_constructor = map->GetConstructor();
-  DCHECK((maybe_constructor.IsJSFunction() &&
-          *map == JSFunction::cast(maybe_constructor).initial_map()) ||
-         // Below are the exceptions to the check above.
-         // Strict function maps have Function as a constructor but the
-         // Function's initial map is a sloppy function map.
-         *map == *isolate->strict_function_map() ||
-         *map == *isolate->strict_function_with_name_map() ||
-         // Same holds for GeneratorFunction and its initial map.
-         *map == *isolate->generator_function_map() ||
-         *map == *isolate->generator_function_with_name_map() ||
-         *map == *isolate->generator_function_with_home_object_map() ||
-         *map == *isolate->generator_function_with_name_and_home_object_map() ||
-         // AsyncFunction has Null as a constructor.
-         *map == *isolate->async_function_map() ||
-         *map == *isolate->async_function_with_name_map() ||
-         *map == *isolate->async_function_with_home_object_map() ||
-         *map == *isolate->async_function_with_name_and_home_object_map());
-#endif
   // Initial maps must not contain descriptors in the descriptors array
   // that do not belong to the map.
   DCHECK_EQ(map->NumberOfOwnDescriptors(),
