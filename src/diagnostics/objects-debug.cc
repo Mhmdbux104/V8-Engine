@@ -30,6 +30,7 @@
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-prototype-object-inl.h"
 #include "src/objects/layout-descriptor.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"

@@ -129,6 +129,7 @@ class ZoneForwardList;
   V(JSArrayBuffer)                             \
   V(JSArrayBufferView)                         \
   V(JSArrayIterator)                           \
+  V(JSArrayPrototypeObject)                    \
   V(JSAsyncFromSyncIterator)                   \
   V(JSAsyncFunctionObject)                     \
   V(JSAsyncGeneratorObject)                    \
@@ -152,11 +153,13 @@ class ZoneForwardList;
   V(JSModuleNamespace)                         \
   V(JSObject)                                  \
   V(JSPrimitiveWrapper)                        \
+  V(JSPrototypeObject)                         \
   V(JSPromise)                                 \
   V(JSProxy)                                   \
   V(JSReceiver)                                \
   V(JSRegExp)                                  \
   V(JSRegExpStringIterator)                    \
+  V(JSRegExpPrototypeObject)                   \
   V(JSSet)                                     \
   V(JSSetIterator)                             \
   V(JSSpecialObject)                           \

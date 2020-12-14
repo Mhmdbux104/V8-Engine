@@ -14,6 +14,7 @@
 #include 'src/objects/js-function.h'
 #include 'src/objects/js-generator.h'
 #include 'src/objects/js-promise.h'
+#include 'src/objects/js-prototype-object.h'
 #include 'src/objects/js-regexp-string-iterator.h'
 #include 'src/objects/js-weak-refs.h'
 #include 'src/objects/objects.h'

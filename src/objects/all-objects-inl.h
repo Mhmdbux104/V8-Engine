@@ -44,6 +44,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/js-promise-inl.h"
+#include "src/objects/js-prototype-object-inl.h"
 #include "src/objects/js-proxy-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/js-regexp-string-iterator-inl.h"
