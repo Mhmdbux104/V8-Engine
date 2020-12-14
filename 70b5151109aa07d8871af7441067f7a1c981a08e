@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ecc7a9_54ce783a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-14T16:38:29Z",
+      "side": 1,
+      "message": "Tobias, are you able to do a review of the compiler/ parts of this CL this in your last few days? If not now worries, I\u0027ll find someone else.\n\nSathya PTAL at the builtin changes.\n",
+      "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c818d0_67de84e2",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-14T16:38:29Z",
+      "side": 1,
+      "message": "Sathya: We will need to add support for HeapObject constants for your prototype loads CL, I can do this after landing this CL to ensure you aren\u0027t blocked.",
+      "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
