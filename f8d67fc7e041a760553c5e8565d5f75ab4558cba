@@ -39,6 +39,30 @@
       },
       "revId": "f8d67fc7e041a760553c5e8565d5f75ab4558cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cb00ac_92e87913",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-12-14T14:29:41Z",
+      "side": 1,
+      "message": "Side-note: I think TryMerge cannot fail here since the LiveRangeBundle should contain disjoint ranges by construction, but this should not affect the correctness of this change.\n\nIt should be ok to clear any field of the LiveRangeBundle because they are not used after AssignSpillSlots. Does this answer both questions? I will add this to the comment.\n\nTo clarify the intent of this change, please take a look at the call site:\n\n  for (auto range : data()-\u003elive_ranges()) {\n    ...\n    if (range !\u003d nullptr \u0026\u0026 range-\u003eget_bundle() !\u003d nullptr) {\n      range-\u003eget_bundle()-\u003eMergeSpillRanges();\n    }\n  }\n\nThere is no point in calling \"MergeSpillRanges\" more than once on the same bundle AFAICT, so clearing the ranges prevents iterating over them again only to realize that they are already merged.",
+      "parentUuid": "a0073095_5c54f5b0",
+      "range": {
+        "startLine": 2696,
+        "startChar": 1,
+        "endLine": 2698,
+        "endChar": 16
+      },
+      "revId": "f8d67fc7e041a760553c5e8565d5f75ab4558cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
