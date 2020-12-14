@@ -16,6 +16,24 @@
       "message": "wondering if it might be good to explain with a msg that these are missing so that the user starts logging them as well?",
       "revId": "95ee9976980204b5def8eeb1cb23385dedb64e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e77f945_2fd3e77d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-14T15:06:28Z",
+      "side": 1,
+      "message": "Good idea! Maybe I should only fold the timeline track and display the message on there.",
+      "parentUuid": "f4551220_4a945023",
+      "revId": "95ee9976980204b5def8eeb1cb23385dedb64e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
