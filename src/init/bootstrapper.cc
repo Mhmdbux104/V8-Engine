@@ -2869,7 +2869,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtins::kConsoleTimeStamp, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "context",
                           Builtins::kConsoleContext, 1, true, NONE);
-    InstallToStringTag(isolate_, console, "Object");
+    InstallToStringTag(isolate_, console, name);
   }
 
 #ifdef V8_INTL_SUPPORT
