@@ -329,6 +329,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                             ClassInfo* class_info, int class_token_pos);
   void DeclareClassBrandVariable(ClassScope* scope, ClassInfo* class_info,
                                  int class_token_pos);
+  void DeclareHomeObjectVariable(Scope* scope);
   void DeclarePrivateClassMember(ClassScope* scope,
                                  const AstRawString* property_name,
                                  ClassLiteralProperty* property,
