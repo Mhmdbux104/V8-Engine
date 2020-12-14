@@ -52,9 +52,6 @@ class ScopeInfo : public FixedArray {
   // True if this scope is a (var) declaration scope.
   bool is_declaration_scope() const;
 
-  // True if this scope is a class scope.
-  bool is_class_scope() const;
-
   // Does this scope make a sloppy eval call?
   bool SloppyEvalCanExtendVars() const;
 
@@ -80,9 +77,13 @@ class ScopeInfo : public FixedArray {
   // Does this scope has class brand (for private methods)?
   bool HasClassBrand() const;
 
-  // Does this scope contains a saved class variable context local slot index
+  // Does this scope contain a saved class variable context local slot index
   // for checking receivers of static private methods?
   bool HasSavedClassVariableIndex() const;
+
+  // Does this scope contain a saved home object variable context local slot
+  // index?
+  bool HasSavedHomeObjectVariableIndex() const;
 
   // Does this scope declare a "new.target" binding?
   bool HasNewTarget() const;
@@ -182,6 +183,17 @@ class ScopeInfo : public FixedArray {
   // and it contains static private methods that may be accessed.
   // Otherwise returns a value < 0.
   int SavedClassVariableContextLocalIndex() const;
+
+  // Returns the index of the saved home object variable in context local slots
+  // if scope contains methods which need the home object. Otherwise returns a
+  // value < 0.
+  int SavedHomeObjectVariableContextLocalIndex() const;
+
+  // Returns the index of the saved home object variable for static functions in
+  // context local slots if scope contains methods which need the home object.
+  // Otherwise returns a value < 0.
+  int SavedStaticHomeObjectVariableContextLocalIndex() const;
+  // FIXME: are these 2 above needed? ^^
 
   FunctionKind function_kind() const;
 
@@ -289,31 +301,37 @@ class ScopeInfo : public FixedArray {
   //    If the scope is a class scope and it has static private methods that
   //    may be accessed directly or through eval, one slot is reserved to hold
   //    the context slot index for the class variable.
-  // 4. ReceiverInfo:
+  // 4. SavedHomeObjectVariableInfo and SavedStaticHomeObjectVariableInfo
+  //    If the scope is a class scope or a block scope and needs a home object,
+  //    two slots are reserved to hold the context slot indices for the home
+  //    object variable and the home object variable for static methods.
+  // 5. ReceiverInfo:
   //    If the scope binds a "this" value, one slot is reserved to hold the
   //    context or stack slot index for the variable.
-  // 5. FunctionNameInfo:
+  // 6. FunctionNameInfo:
   //    If the scope belongs to a named function expression this part contains
   //    information about the function variable. It always occupies two array
   //    slots:  a. The name of the function variable.
   //            b. The context or stack slot index for the variable.
-  // 6. InferredFunctionName:
+  // 7. InferredFunctionName:
   //    Contains the function's inferred name.
-  // 7. SourcePosition:
+  // 8. SourcePosition:
   //    Contains two slots with a) the startPosition and b) the endPosition if
   //    the scope belongs to a function or script.
-  // 8. OuterScopeInfoIndex:
-  //    The outer scope's ScopeInfo or the hole if there's none.
-  // 9. LocalsBlockList: List of stack allocated local variables. Used by
-  //    debug evaluate to properly abort variable lookup when a name clashes
-  //    with a stack allocated local that can't be materialized.
-  // 10. SourceTextModuleInfo, ModuleVariableCount, and ModuleVariables:
+  // 10. OuterScopeInfoIndex:
+  //     The outer scope's ScopeInfo or the hole if there's none.
+  // 11. LocalsBlockList: List of stack allocated local variables. Used by
+  //     debug evaluate to properly abort variable lookup when a name clashes
+  //     with a stack allocated local that can't be materialized.
+  // 12. SourceTextModuleInfo, ModuleVariableCount, and ModuleVariables:
   //     For a module scope, this part contains the SourceTextModuleInfo, the
   //     number of MODULE-allocated variables, and the metadata of those
   //     variables.  For non-module scopes it is empty.
   int ContextLocalNamesIndex() const;
   int ContextLocalInfosIndex() const;
   int SavedClassVariableInfoIndex() const;
+  int SavedHomeObjectVariableInfoIndex() const;
+  int SavedStaticHomeObjectVariableInfoIndex() const;
   int ReceiverInfoIndex() const;
   int FunctionNameInfoIndex() const;
   int InferredFunctionNameIndex() const;

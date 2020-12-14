@@ -1034,8 +1034,12 @@ enum ScopeType : uint8_t {
   SCRIPT_SCOPE,    // The top-level scope for a script or a top-level eval.
   CATCH_SCOPE,     // The scope introduced by catch.
   BLOCK_SCOPE,     // The scope introduced by a new block.
-  WITH_SCOPE       // The scope introduced by with.
+  WITH_SCOPE,      // The scope introduced by with.
+  LAST_SCOPE_TYPE = WITH_SCOPE
 };
+// ScopeFlags relies on this:
+constexpr int kScopeTypeBitSize = 3;
+STATIC_ASSERT(LAST_SCOPE_TYPE < (1 << kScopeTypeBitSize));
 
 inline std::ostream& operator<<(std::ostream& os, ScopeType type) {
   switch (type) {
