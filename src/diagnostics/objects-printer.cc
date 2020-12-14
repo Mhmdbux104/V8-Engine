@@ -657,6 +657,18 @@ void JSPromise::JSPromisePrint(std::ostream& os) {  // NOLINT
   JSObjectPrintBody(os, *this);
 }
 
+void JSRegExpPrototypeObject::JSRegExpPrototypeObjectPrint(
+    std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSRegExpPrototypeObject");
+  JSObjectPrintBody(os, *this);
+}
+
+void JSArrayPrototypeObject::JSArrayPrototypeObjectPrint(
+    std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSArrayPrototypeObject");
+  JSObjectPrintBody(os, *this);
+}
+
 void JSRegExp::JSRegExpPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, *this, "JSRegExp");
   os << "\n - data: " << Brief(data());
