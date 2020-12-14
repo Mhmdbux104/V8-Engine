@@ -814,6 +814,14 @@ class LiftoffAssembler : public TurboAssembler {
                                 DoubleRegister lhs, DoubleRegister rhs);
   inline void emit_f64_set_cond(LiftoffCondition condition, Register dst,
                                 DoubleRegister lhs, DoubleRegister rhs);
+  inline void emit_ptr_equal(Register dst, LiftoffRegister lhs,
+                             LiftoffRegister rhs) {
+    if (kSystemPointerSize == 8) {
+      emit_i64_set_cond(LiftoffCondition::kEqual, dst, lhs, rhs);
+    } else {
+      emit_i32_set_cond(LiftoffCondition::kEqual, dst, lhs.gp(), rhs.gp());
+    }
+  }
 
   // Optional select support: Returns false if generic code (via branches)
   // should be emitted instead.
