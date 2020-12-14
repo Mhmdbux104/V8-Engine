@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec82ed3_72c9b34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-14T19:42:19Z",
+      "side": 1,
+      "message": "Next round. This adds a first example of type checks; more to follow (ref.test and ref.cast).\n\nPTAL.",
+      "revId": "e810b186f43e63383c21aba4368fc2f6d7832dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a98b44_02356e45",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-14T19:42:19Z",
+      "side": 1,
+      "message": "This section is copied from BrIf -- presumably if it\u0027s a good idea there, then it\u0027s a good idea here too?",
+      "range": {
+        "startLine": 2598,
+        "startChar": 4,
+        "endLine": 2598,
+        "endChar": 51
+      },
+      "revId": "e810b186f43e63383c21aba4368fc2f6d7832dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
