@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfcf6a0_0718c0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T13:07:05Z",
+      "side": 1,
+      "message": "Nice, LGTM with two nits.",
+      "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e86ce4_6fae939f",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T13:07:05Z",
+      "side": 1,
+      "message": "Other such methods are named \"emit_ptrsize_\u003cop\u003e\". In this case, it would be \"emit_ptrsize_set_cond\". You can also move it down to the other ptrsize methods.",
+      "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96c0054_cdf3ab4a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T13:07:05Z",
+      "side": 1,
+      "message": "nit: why braces here?",
+      "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
