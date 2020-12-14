@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f8d67fc7e041a760553c5e8565d5f75ab4558cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0073095_5c54f5b0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-14T13:36:23Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is correct, maybe you can help me understand.\n - Why are the ranges not relevant anymore? (What if TryMerge doesn\u0027t merge?)\n - Why can we clear the uses here?",
+      "range": {
+        "startLine": 2696,
+        "startChar": 1,
+        "endLine": 2698,
+        "endChar": 16
+      },
+      "revId": "f8d67fc7e041a760553c5e8565d5f75ab4558cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
