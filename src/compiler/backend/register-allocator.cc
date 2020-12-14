@@ -2693,6 +2693,9 @@ void LiveRangeBundle::MergeSpillRanges() {
       }
     }
   }
+  // Don't process this bundle again.
+  ranges_.clear();
+  uses_.clear();
 }
 
 RegisterAllocator::RegisterAllocator(TopTierRegisterAllocationData* data,
