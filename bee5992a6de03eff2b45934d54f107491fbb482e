@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67098e3f_b4930d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-12-14T21:30:21Z",
+      "side": 1,
+      "message": "Hi Jakob, we are getting the following test failures on PPC and S390x as liftoff is not yet enabled on them:\n\n#\n# Fatal error in , line 0\n# --liftoff-only: treating bailout as fatal error. Cause: PrepareStackFrame\n\nShould the tests be skipped?",
+      "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
