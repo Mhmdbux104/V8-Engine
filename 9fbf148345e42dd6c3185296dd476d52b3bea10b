@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d47551_963cfe70",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-14T18:25:52Z",
+      "side": 1,
+      "message": "This DCHECK implies that this method should only be called if shuffle is a concat. Perhaps the name should be changed then, to TryMatch32x4ConcatToRotate? Or alternately, remove the assertion since the method does correctly determine if it\u0027s a rotate, and on another architecture might not be used in the same way as on Intel.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 78
+      },
+      "revId": "9fbf148345e42dd6c3185296dd476d52b3bea10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f82669_5c0d901f",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-14T18:25:52Z",
+      "side": 1,
+      "message": "nit: suffices",
+      "range": {
+        "startLine": 67,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "9fbf148345e42dd6c3185296dd476d52b3bea10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
