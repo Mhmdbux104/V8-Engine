@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7decb413_a674d437",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T11:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e37061_1ca11e66",
+      "range": {
+        "startLine": 603,
+        "startChar": 32,
+        "endLine": 603,
+        "endChar": 40
+      },
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402914b0_7aa74c98",
@@ -88,6 +112,30 @@
       "writtenOn": "2020-12-11T15:43:07Z",
       "side": 1,
       "message": "I\u0027m worried this might be racy.\nAfter InitCompileJob(), any worker thread may call NumOutstandingCompilations() at any moment, thus racing on js_to_wasm_wrapper_units_.size().\nThis is because the (current) implementation in base will unconditionally enqueue the job upon PostJob, such that GetMaxConcurrency() may be called from any worker thread. Come to think of it, it might make sense to check GetMaxConcurrency first on the thread that does PostJob.\nAlternatively, we could use atomic\u003csize_t\u003e |js_to_wasm_wrapper_size_| set here and read in NumOutstandingCompilations(), instead of reading js_to_wasm_wrapper_units_.size() directly (or simply an atomic\u003cbool\u003e to prevent js_to_wasm_wrapper_units_.size() before it is initialized).",
+      "range": {
+        "startLine": 2966,
+        "startChar": 4,
+        "endLine": 2966,
+        "endChar": 47
+      },
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a5ef9a_1a3e0de8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T11:39:05Z",
+      "side": 1,
+      "message": "Thanks for bringing this up. I only checked the DefaultJobHandle implementation, and there we don\u0027t spawn any tasks if GetMaxConcurrency returns 0.\nI tried to understand the gin platform implementation, but it\u0027s pretty involved so I didn\u0027t fully understand the relevant parts. But as you say, it seems to to spawn a task unconditionally, so this would be racy.\n\nI changed the implementation now to use the existing atomic counter for getting the size of the queue. This should be data-race free, even if tasks are spawned before the first unit is scheduled.",
+      "parentUuid": "402914b0_7aa74c98",
       "range": {
         "startLine": 2966,
         "startChar": 4,
