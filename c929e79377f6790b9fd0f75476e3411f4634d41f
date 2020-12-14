@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c26aa6_11890d8d",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-14T19:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e86ce4_6fae939f",
+      "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96c0054_cdf3ab4a",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-14T13:07:05Z",
       "side": 1,
       "message": "nit: why braces here?",
+      "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe437982_9776c287",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-14T19:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96c0054_cdf3ab4a",
       "revId": "c929e79377f6790b9fd0f75476e3411f4634d41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
