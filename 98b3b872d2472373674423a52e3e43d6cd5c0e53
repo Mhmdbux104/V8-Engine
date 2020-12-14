@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047aa80f_433a63a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-14T03:33:45Z",
+      "side": 1,
+      "message": "Hi Clemens, Deepti, this adds AVX2 detection to base/cpu and ia32 + x64 assembler.\nAVX2 depends on AVX support.\nThe CPU check is pretty similar to chromium, see https://source.chromium.org/chromium/chromium/src/+/master:base/cpu.cc;l\u003d244;drc\u003d8cb7ba0bc0f88658adaf93b305c26de536f63865.\nNo instruction use AVX2 right now, but later will be used by Wasm SIMD.",
+      "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
