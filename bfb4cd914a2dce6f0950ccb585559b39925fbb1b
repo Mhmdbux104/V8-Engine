@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00f3c67_8a1482f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-14T08:47:43Z",
+      "side": 1,
+      "message": "PTAL, \nI guess this is again a place where DisallowGC hinders a bit gcmole.",
+      "revId": "bfb4cd914a2dce6f0950ccb585559b39925fbb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
