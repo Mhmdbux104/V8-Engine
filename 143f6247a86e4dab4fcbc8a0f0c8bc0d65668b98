@@ -144,6 +144,30 @@
       },
       "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0843da24_6de19fba",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-14T16:08:19Z",
+      "side": 1,
+      "message": "Nice, thanks!\nNote that worker threads might peek GetMaxConcurrency() when attempting to do work stealing, but Run() itself won\u0027t be spuriously called.",
+      "parentUuid": "40a5ef9a_1a3e0de8",
+      "range": {
+        "startLine": 2966,
+        "startChar": 4,
+        "endLine": 2966,
+        "endChar": 47
+      },
+      "revId": "143f6247a86e4dab4fcbc8a0f0c8bc0d65668b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

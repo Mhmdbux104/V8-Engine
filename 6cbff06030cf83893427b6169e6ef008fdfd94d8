@@ -16,6 +16,92 @@
       "message": "Thibaud, can you take another look at PS3 please? It fixes the data race brought up by Etienne.",
       "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e374d41_e3ba9007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-14T16:08:19Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369954f9_db8ffc84",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-14T16:08:19Z",
+      "side": 1,
+      "message": "Nit: I just realized that since tests were updated and we no longer call Join(), compile_job_-\u003eIsValid() should always be true.",
+      "range": {
+        "startLine": 534,
+        "startChar": 4,
+        "endLine": 534,
+        "endChar": 32
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09978eb_0451843b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-14T16:08:19Z",
+      "side": 1,
+      "message": "Nit: relaxed would be ok, since NotifyConcurrencyIncrease() counts as a memory barrier (at least for Job worker threads, I don\u0027t think there are any other threads involved?)",
+      "range": {
+        "startLine": 2973,
+        "startChar": 43,
+        "endLine": 2973,
+        "endChar": 68
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8055bd7_c6da13cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-12-14T16:08:19Z",
+      "side": 1,
+      "message": "Somewhat related suggestion (feel free to ignore or defer to future CL):\nI like how CompileJSToWasmWrapperJob is implemented, where outstanding_units_ includes units in progress, and is fetch_sub\u0027ed for each completed unit. I think this can be applied here, but it would be much easier if JSToWasmWrapper has a separate Job and its own GetMaxConcurrency().",
+      "range": {
+        "startLine": 2998,
+        "startChar": 2,
+        "endLine": 3003,
+        "endChar": 3
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
