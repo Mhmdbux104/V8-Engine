@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7b44ec_4fe8a99f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T16:52:20Z",
+      "side": 1,
+      "message": "Ack, no one should ever call Join or Cancel. Changed to a DCHECK.",
+      "parentUuid": "369954f9_db8ffc84",
+      "range": {
+        "startLine": 534,
+        "startChar": 4,
+        "endLine": 534,
+        "endChar": 32
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09978eb_0451843b",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12919855_0ea95fee",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T16:52:20Z",
+      "side": 1,
+      "message": "I think I would rather not depend on internals of NotifyConcurrencyIncrease here. This is not performance critical, so a single atomic store per module with too strict memory ordering is not a problem.",
+      "parentUuid": "f09978eb_0451843b",
+      "range": {
+        "startLine": 2973,
+        "startChar": 43,
+        "endLine": 2973,
+        "endChar": 68
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8055bd7_c6da13cb",
@@ -111,6 +159,30 @@
       "writtenOn": "2020-12-14T16:08:19Z",
       "side": 1,
       "message": "Somewhat related suggestion (feel free to ignore or defer to future CL):\nI like how CompileJSToWasmWrapperJob is implemented, where outstanding_units_ includes units in progress, and is fetch_sub\u0027ed for each completed unit. I think this can be applied here, but it would be much easier if JSToWasmWrapper has a separate Job and its own GetMaxConcurrency().",
+      "range": {
+        "startLine": 2998,
+        "startChar": 2,
+        "endLine": 3003,
+        "endChar": 3
+      },
+      "revId": "6cbff06030cf83893427b6169e6ef008fdfd94d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4f13a5_5af47ef4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-14T16:52:20Z",
+      "side": 1,
+      "message": "Ack, this is something we should try to address in a follow-up CL. Ideally we would have three jobs for\n1) js-to-wasm wrappers,\n2) baseline compilation, and\n3) top-tier compilation (tier-up).\n\nThe first two would have user blocking priority, the third would be user visible. That would be cleaner and would assign the right priority to each compilation without needing to change the priority of the whole compile job. Currently, tier-up units which happen to be executed in the baseline compilation phase (because we run out of Liftoff units) will execute with user blocking priority, which is not ideal.\n\nBut as I said, this is definitely something for a separate CL :)",
+      "parentUuid": "f8055bd7_c6da13cb",
       "range": {
         "startLine": 2998,
         "startChar": 2,
