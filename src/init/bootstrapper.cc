@@ -2819,6 +2819,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         Factory::JSFunctionBuilder{isolate(), info, context}.Build();
     Handle<JSObject> empty = factory->NewJSObject(isolate_->object_function());
     JSFunction::SetPrototype(cons, empty);
+    // Create initial map and set its constructor. This ensures that the object
+    // name detection heuristic via initial map's constructor field will work
+    // for the console object and therefore the users will see console.xxx()
+    // methods in a stack trace instead of Object.xxx().
+    JSFunction::EnsureHasInitialMap(cons);
+    cons->initial_map().SetConstructor(*cons);
 
     Handle<JSObject> console = factory->NewJSObject(cons, AllocationType::kOld);
     DCHECK(console->IsJSObject());
@@ -2869,7 +2875,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtins::kConsoleTimeStamp, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "context",
                           Builtins::kConsoleContext, 1, true, NONE);
-    InstallToStringTag(isolate_, console, "Object");
+    InstallToStringTag(isolate_, console, isolate_->factory()->Object_string());
   }
 
 #ifdef V8_INTL_SUPPORT
