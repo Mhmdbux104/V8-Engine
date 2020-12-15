@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aee7de3_86e653d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-15T06:32:18Z",
+      "side": 1,
+      "message": "Got some more feedback on http://b/175363584 about how to improve optimization, so this patch implements some suggestions. I decided to do both ia32 and x64 at one go, it\u0027s easier to check that the optimizations are synchronized.",
+      "revId": "139524a83325086ff6d2a557dc6650e615f1fd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
