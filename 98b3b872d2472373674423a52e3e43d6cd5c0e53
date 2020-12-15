@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23238c58_446a4431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-15T11:02:32Z",
+      "side": 1,
+      "message": "Thanks, I totally missed the IsSupported(AVX) check.\nLGTM.",
+      "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041d77a7_3ec36c9c",
@@ -101,6 +118,24 @@
       "side": 1,
       "message": "For AVX2, I call `IsSupported(AVX)`, which checks supported_. So it relies on being run after this check. It reduces a bit of the duplication for checking osxsave, OSHasAVXSupport, etc.",
       "parentUuid": "aaa124f2_4dd53931",
+      "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c43dc86_e911232c",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-15T11:02:32Z",
+      "side": 1,
+      "message": "Oh, sorry, I missed that. LGTM then.",
+      "parentUuid": "e2868531_b840f7a2",
       "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
