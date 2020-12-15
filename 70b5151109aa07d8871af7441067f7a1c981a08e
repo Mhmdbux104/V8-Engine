@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd63fd39_3684f5b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-15T16:18:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8c818d0_67de84e2",
@@ -66,6 +83,29 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "d8c818d0_67de84e2",
+      "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39300f43_9b72e211",
+        "filename": "src/deoptimizer/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-15T16:18:28Z",
+      "side": 1,
+      "message": "Can we check somewhere that we really emit 5 bytes of instructions when assembling code?",
+      "range": {
+        "startLine": 18,
+        "startChar": 60,
+        "endLine": 18,
+        "endChar": 61
+      },
       "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
