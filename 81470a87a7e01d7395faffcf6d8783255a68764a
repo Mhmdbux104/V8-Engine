@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655bdb78_2cc036bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-12-15T13:42:54Z",
+      "side": 1,
+      "message": "Hi there,\n\nI noticed today that interleaving JS source along with the disassembly in `perf report` on linux wasn\u0027t working anymore. It turns out it was accidentally disabled when converting this code to using Handles (https://chromium-review.googlesource.com/c/v8/v8/+/1985995/5/src/diagnostics/perf-jit.cc).\n\nThanks!\nPierre",
+      "revId": "81470a87a7e01d7395faffcf6d8783255a68764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
