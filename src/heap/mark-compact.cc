@@ -3115,8 +3115,8 @@ class PageEvacuationJob : public v8::JobTask {
       TRACE_GC(tracer_, evacuator->GetTracingScope());
       ProcessItems(delegate, evacuator);
     } else {
-      TRACE_GC1(tracer_, evacuator->GetBackgroundTracingScope(),
-                ThreadKind::kBackground);
+      TRACE_GC_EPOCH(tracer_, evacuator->GetBackgroundTracingScope(),
+                     ThreadKind::kBackground);
       ProcessItems(delegate, evacuator);
     }
   }
@@ -3489,7 +3489,7 @@ class PointersUpdatingJob : public v8::JobTask {
       TRACE_GC(tracer_, scope_);
       UpdatePointers(delegate);
     } else {
-      TRACE_GC1(tracer_, background_scope_, ThreadKind::kBackground);
+      TRACE_GC_EPOCH(tracer_, background_scope_, ThreadKind::kBackground);
       UpdatePointers(delegate);
     }
   }
@@ -3518,12 +3518,15 @@ class PointersUpdatingJob : public v8::JobTask {
     size_t wanted_tasks = items;
     // Limit the number of update tasks as task creation often dominates the
     // actual work that is being done.
-    if (slots_ >= 0) {
+    if (slots_ > 0) {
       // Round up to ensure enough workers for all items.
       wanted_tasks =
           std::min<size_t>(items, (slots_ + kSlotsPerTask - 1) / kSlotsPerTask);
     }
-    return std::min<size_t>(kMaxPointerUpdateTasks, wanted_tasks);
+    size_t max_concurrency =
+        std::min<size_t>(kMaxPointerUpdateTasks, wanted_tasks);
+    DCHECK_IMPLIES(items > 0, max_concurrency > 0);
+    return max_concurrency;
   }
 
  private:
@@ -4862,9 +4865,9 @@ class YoungGenerationMarkingJob : public v8::JobTask {
                GCTracer::Scope::MINOR_MC_MARK_PARALLEL);
       ProcessItems(delegate);
     } else {
-      TRACE_GC1(collector_->heap()->tracer(),
-                GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
-                ThreadKind::kBackground);
+      TRACE_GC_EPOCH(collector_->heap()->tracer(),
+                     GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
+                     ThreadKind::kBackground);
       ProcessItems(delegate);
     }
   }
