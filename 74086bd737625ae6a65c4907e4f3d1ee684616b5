@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08de3d13_f6188cd9",
+        "filename": "builders/official.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-12-15T15:39:03Z",
+      "side": 1,
+      "message": "nit: What a nice opportunity to create a release-debug builder pair construct! Later we can find all such existing pairs.",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 14
+      },
+      "revId": "74086bd737625ae6a65c4907e4f3d1ee684616b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
