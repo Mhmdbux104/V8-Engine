@@ -1130,7 +1130,7 @@ class ParserBase {
   ExpressionT ParseRegExpLiteral();
 
   ExpressionT ParseBindingPattern();
-  ExpressionT ParsePrimaryExpression();
+  ExpressionT ParsePrimaryExpression(bool is_new = false);
 
   // Use when parsing an expression that is known to not be a pattern or part of
   // a pattern.
@@ -1191,7 +1191,7 @@ class ParserBase {
   ExpressionT ParseLeftHandSideContinuation(ExpressionT expression);
   ExpressionT ParseMemberWithPresentNewPrefixesExpression();
   ExpressionT ParseFunctionExpression();
-  V8_INLINE ExpressionT ParseMemberExpression();
+  V8_INLINE ExpressionT ParseMemberExpression(bool is_new = false);
   V8_INLINE ExpressionT
   ParseMemberExpressionContinuation(ExpressionT expression) {
     if (!Token::IsMember(peek())) return expression;
@@ -1770,8 +1770,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseBindingPattern() {
 }
 
 template <typename Impl>
-typename ParserBase<Impl>::ExpressionT
-ParserBase<Impl>::ParsePrimaryExpression() {
+typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePrimaryExpression(
+    bool is_new) {
   CheckStackOverflow();
 
   // PrimaryExpression ::
@@ -1849,7 +1849,6 @@ ParserBase<Impl>::ParsePrimaryExpression() {
       return ParseFunctionExpression();
 
     case Token::SUPER: {
-      const bool is_new = false;
       return ParseSuperExpression(is_new);
     }
     case Token::IMPORT:
@@ -3431,16 +3430,14 @@ ParserBase<Impl>::ParseMemberWithPresentNewPrefixesExpression() {
   // new new foo means new (new foo)
   // new new foo() means new (new foo())
   // new new foo().bar().baz means (new (new foo()).bar()).baz
+  // new super.x means new (super.x)
   Consume(Token::NEW);
   int new_pos = position();
   ExpressionT result;
 
   CheckStackOverflow();
 
-  if (peek() == Token::SUPER) {
-    const bool is_new = true;
-    result = ParseSuperExpression(is_new);
-  } else if (peek() == Token::IMPORT && PeekAhead() == Token::LPAREN) {
+  if (peek() == Token::IMPORT && PeekAhead() == Token::LPAREN) {
     impl()->ReportMessageAt(scanner()->peek_location(),
                             MessageTemplate::kImportCallNotNewExpression);
     return impl()->FailureExpression();
@@ -3448,7 +3445,8 @@ ParserBase<Impl>::ParseMemberWithPresentNewPrefixesExpression() {
     result = ParseNewTargetExpression();
     return ParseMemberExpressionContinuation(result);
   } else {
-    result = ParseMemberExpression();
+    const bool is_new = true;
+    result = ParseMemberExpression(is_new);
   }
   if (peek() == Token::LPAREN) {
     // NewExpression with arguments.
@@ -3516,8 +3514,8 @@ ParserBase<Impl>::ParseFunctionExpression() {
 }
 
 template <typename Impl>
-typename ParserBase<Impl>::ExpressionT
-ParserBase<Impl>::ParseMemberExpression() {
+typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseMemberExpression(
+    bool is_new) {
   // MemberExpression ::
   //   (PrimaryExpression | FunctionLiteral | ClassLiteral)
   //     ('[' Expression ']' | '.' Identifier | Arguments | TemplateLiteral)*
@@ -3531,7 +3529,7 @@ ParserBase<Impl>::ParseMemberExpression() {
   // into ParsePrimaryExpression.
 
   // Parse the initial primary or function expression.
-  ExpressionT result = ParsePrimaryExpression();
+  ExpressionT result = ParsePrimaryExpression(is_new);
   return ParseMemberExpressionContinuation(result);
 }
 
