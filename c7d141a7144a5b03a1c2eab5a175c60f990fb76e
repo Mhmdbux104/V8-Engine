@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nI recommend to set the --liftoff-only flag to a fixed value of `false` instead of skipping tests, but if you prefer this approach, I\u0027m fine with that too.\n(See https://chromium-review.googlesource.com/c/v8/v8/+/2584951/6#message-df6a9a9990ee60cb85c8835e93268a3bb074b1b2)",
       "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bcaee2_d767a11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-12-15T18:03:45Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nI tried to set `liftoff_only` to a const false value however it causes a compilation error on this line:\nhttps://github.com/v8/v8/blob/master/test/cctest/wasm/test-gc.cc#L43\n\nAs the false value is not assignable anymore. Using a `const_cast` also generates a segfault. How would you recommended initializing this member?",
+      "parentUuid": "d4f4cb2f_af0602f7",
+      "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
