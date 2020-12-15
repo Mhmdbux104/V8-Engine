@@ -22,13 +22,14 @@ constexpr 'VariableAllocationInfo';
 
 // Properties of scopes.
 bitfield struct ScopeFlags extends uint31 {
-  scope_type: ScopeType: 4 bit;
+  scope_type: ScopeType: 3 bit;
   sloppy_eval_can_extend_vars: bool: 1 bit;
   language_mode: LanguageMode: 1 bit;
   declaration_scope: bool: 1 bit;
   receiver_variable: VariableAllocationInfo: 2 bit;
   has_class_brand: bool: 1 bit;
   has_saved_class_variable_index: bool: 1 bit;
+  has_saved_home_object_variable_index: bool: 1 bit;
   has_new_target: bool: 1 bit;
   // TODO(cbruni): Combine with function variable field when only storing the
   // function name.

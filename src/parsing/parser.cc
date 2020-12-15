@@ -281,14 +281,7 @@ Expression* Parser::NewThrowError(Runtime::FunctionId id,
 }
 
 Expression* Parser::NewSuperPropertyReference(int pos) {
-  // this_function[home_object_symbol]
-  VariableProxy* this_function_proxy =
-      NewUnresolved(ast_value_factory()->this_function_string(), pos);
-  Expression* home_object_symbol_literal = factory()->NewSymbolLiteral(
-      AstSymbol::kHomeObjectSymbol, kNoSourcePosition);
-  Expression* home_object = factory()->NewProperty(
-      this_function_proxy, home_object_symbol_literal, pos);
-  return factory()->NewSuperPropertyReference(home_object, pos);
+  return factory()->NewSuperPropertyReference(pos);
 }
 
 Expression* Parser::NewSuperCallReference(int pos) {
@@ -2718,8 +2711,8 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     *produced_preparse_data =
         consumed_preparse_data_->GetDataForSkippableFunction(
             main_zone(), function_scope->start_position(), &end_position,
-            num_parameters, function_length, &num_inner_functions,
-            &uses_super_property, &language_mode);
+            num_parameters, function_length, &num_inner_functions, &uses_super_property,
+            &language_mode);
 
     function_scope->outer_scope()->SetMustUsePreparseData();
     function_scope->set_is_skipped_function(true);
@@ -2728,7 +2721,7 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     Expect(Token::RBRACE);
     SetLanguageMode(function_scope, language_mode);
     if (uses_super_property) {
-      function_scope->RecordSuperPropertyUsage();
+      function_scope->GetHomeObjectScope()->set_should_save_home_object_variable_index();
     }
     SkipFunctionLiterals(num_inner_functions);
     function_scope->ResetAfterPreparsing(ast_value_factory_, false);
@@ -2990,6 +2983,26 @@ void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
   Declaration* declaration = factory()->NewVariableDeclaration(class_token_pos);
   scope->declarations()->Add(declaration);
   declaration->set_var(class_variable);
+}
+
+void Parser::DeclareHomeObjectVariable(Scope* scope) {
+  Variable* home_object_variable =
+      scope->DeclareHomeObjectVariable(ast_value_factory());
+  // FIXME: is it important that we add it to the declarations()?
+  Declaration* declaration =
+      factory()->NewVariableDeclaration(kNoSourcePosition);
+  scope->declarations()->Add(declaration);
+  declaration->set_var(home_object_variable);
+}
+
+void Parser::DeclareStaticHomeObjectVariable(Scope* scope) {
+  Variable* static_home_object_variable =
+      scope->DeclareStaticHomeObjectVariable(ast_value_factory());
+  // FIXME: is it important that we add it to the declarations()?
+  Declaration* declaration =
+      factory()->NewVariableDeclaration(kNoSourcePosition);
+  scope->declarations()->Add(declaration);
+  declaration->set_var(static_home_object_variable);
 }
 
 // TODO(gsathya): Ideally, this should just bypass scope analysis and
