@@ -34,6 +34,24 @@
       "parentUuid": "67098e3f_b4930d29",
       "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52ef153_d762e4e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-12-15T14:29:59Z",
+      "side": 1,
+      "message": "Thanks for your help. Doesn\u0027t disabling interpreted_frames_native_stack come with other side effects? (i.e it disables profiling), if so I might disable the test case on both platforms.",
+      "parentUuid": "9e4d3423_d121e5f4",
+      "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
