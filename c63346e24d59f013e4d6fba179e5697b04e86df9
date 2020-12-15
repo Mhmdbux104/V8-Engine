@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c583d90_58b62812",
+        "filename": "src/ast/modules.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-12-15T09:45:29Z",
+      "side": 1,
+      "message": "Ah, I see. Ok, I don\u0027t have strong opinions how to do this, I\u0027m fine with both equally ugly options 😊",
+      "parentUuid": "33c99fba_98d8d68b",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "revId": "c63346e24d59f013e4d6fba179e5697b04e86df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc8fd6c9_865195b4",
         "filename": "src/execution/local-isolate.h",
         "patchSetId": 12
