@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25115084_83770d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-15T12:05:29Z",
+      "side": 1,
+      "message": "Michael, as discussed during the meeting this morning. PTAL thanks.",
+      "revId": "50194efb2dfaf3bb9993749d58de49d88139350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
