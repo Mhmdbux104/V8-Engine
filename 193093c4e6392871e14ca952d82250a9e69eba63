@@ -22,6 +22,30 @@
       },
       "revId": "193093c4e6392871e14ca952d82250a9e69eba63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75d4245_c8456219",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-12-15T16:02:05Z",
+      "side": 1,
+      "message": "Done, changed to \"Mac-10.15\" to make it consistent with other Mac CI builders.",
+      "parentUuid": "d044de15_b6e0da49",
+      "range": {
+        "startLine": 1347,
+        "startChar": 13,
+        "endLine": 1347,
+        "endChar": 22
+      },
+      "revId": "193093c4e6392871e14ca952d82250a9e69eba63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
