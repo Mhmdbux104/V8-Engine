@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "66d08047c34b4616005552dae2b14776c9b36d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73a1a46_a44bd798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-12-15T10:25:17Z",
+      "side": 1,
+      "message": "What\u0027s the parsing of `new foo.bar`, should it be the same as for super?",
+      "revId": "66d08047c34b4616005552dae2b14776c9b36d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
