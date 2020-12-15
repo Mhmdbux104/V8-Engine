@@ -1719,7 +1719,7 @@ class LiftoffCompiler {
     unsupported(decoder, kRefTypes, "ref.as_non_null");
   }
 
-  void Drop(FullDecoder* decoder, const Value& value) {
+  void Drop(FullDecoder* decoder) {
     auto& slot = __ cache_state()->stack_state.back();
     // If the dropped slot contains a register, decrement it's use count.
     if (slot.is_reg()) __ cache_state()->dec_used(slot.reg());
