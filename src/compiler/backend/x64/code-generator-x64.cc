@@ -2572,7 +2572,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Splat: {
-      __ Shufps(i.OutputSimd128Register(), i.InputDoubleRegister(0), 0);
+      __ Shufps(i.OutputSimd128Register(), i.InputDoubleRegister(0),
+                i.InputDoubleRegister(0), 0);
       break;
     }
     case kX64F32x4ExtractLane: {
