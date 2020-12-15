@@ -2352,14 +2352,24 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         break;
       }
 
-      uint8_t zmask = 0xE;  // Zero top 3 lanes.
-      if (CpuFeatures::IsSupported(AVX)) {
-        CpuFeatureScope avx_scope(tasm(), AVX);
-        // Use src for both operands to avoid false-dependency on dst.
-        __ vinsertps(dst, src, src, zmask | (lane << 6));
+      // These instructions are shorter than insertps, but will leave junk in
+      // the top lanes of dst.
+      if (lane == 1) {
+        __ Movshdup(dst, src);
+      } else if (lane == 2) {
+        if (CpuFeatures::IsSupported(AVX)) {
+          CpuFeatureScope avx_scope(tasm(), AVX);
+          // Pass src as arguments to avoid false dependency.
+          __ vmovhlps(dst, src, src);
+        } else {
+          __ movhlps(dst, src);
+        }
+      }
+
+      if (dst == src) {
+        __ Shufps(dst, src, src, lane);
       } else {
-        CpuFeatureScope sse_scope(tasm(), SSE4_1);
-        __ insertps(dst, src, zmask | (lane << 6));
+        __ Pshufd(dst, src, lane);
       }
       break;
     }
