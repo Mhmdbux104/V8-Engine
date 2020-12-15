@@ -902,6 +902,7 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
   // Create iterator-related meta-objects.
   Handle<JSObject> iterator_prototype = factory()->NewJSObject(
       isolate()->object_function(), AllocationType::kOld);
+  iterator_prototype->map().set_instance_type(JS_ITERATOR_PROTOTYPE_TYPE);
 
   InstallFunctionAtSymbol(isolate(), iterator_prototype,
                           factory()->iterator_symbol(), "[Symbol.iterator]",
@@ -1854,6 +1855,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     Handle<JSObject> array_iterator_prototype =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
+    array_iterator_prototype->map().set_instance_type(
+        JS_ARRAY_ITERATOR_PROTOTYPE_TYPE);
     JSObject::ForceSetPrototype(array_iterator_prototype, iterator_prototype);
 
     InstallToStringTag(isolate_, array_iterator_prototype,
@@ -2416,6 +2419,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Setup %PromisePrototype%.
     Handle<JSObject> prototype(
         JSObject::cast(promise_fun->instance_prototype()), isolate());
+    prototype->map().set_instance_type(JS_PROMISE_PROTOTYPE_TYPE);
     native_context()->set_promise_prototype(*prototype);
 
     InstallToStringTag(isolate_, prototype, factory->Promise_string());
@@ -2459,6 +2463,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       Handle<JSObject> prototype(
           JSObject::cast(regexp_fun->instance_prototype()), isolate());
       native_context()->set_regexp_prototype(*prototype);
+      prototype->map().set_instance_type(JS_REG_EXP_PROTOTYPE_TYPE);
 
       {
         Handle<JSFunction> fun =
@@ -3341,6 +3346,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSObject> prototype(
         JSObject::cast(typed_array_fun->instance_prototype()), isolate());
     native_context()->set_typed_array_prototype(*prototype);
+    prototype->map().set_instance_type(JS_TYPED_ARRAY_PROTOTYPE_TYPE);
 
     // Install the "buffer", "byteOffset", "byteLength", "length"
     // and @@toStringTag getters on the {prototype}.
@@ -3610,6 +3616,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Setup %SetPrototype%.
     Handle<JSObject> prototype(JSObject::cast(js_set_fun->instance_prototype()),
                                isolate());
+    prototype->map().set_instance_type(JS_SET_PROTOTYPE_TYPE);
 
     InstallToStringTag(isolate_, prototype, factory->Set_string());
 
@@ -4158,6 +4165,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Setup %SetIteratorPrototype%.
     Handle<JSObject> prototype =
         factory->NewJSObject(isolate->object_function(), AllocationType::kOld);
+    prototype->map().set_instance_type(JS_SET_ITERATOR_PROTOTYPE_TYPE);
     JSObject::ForceSetPrototype(prototype, iterator_prototype);
 
     InstallToStringTag(isolate, prototype, factory->SetIterator_string());
@@ -4188,6 +4196,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Setup %MapIteratorPrototype%.
     Handle<JSObject> prototype =
         factory->NewJSObject(isolate->object_function(), AllocationType::kOld);
+    prototype->map().set_instance_type(JS_MAP_ITERATOR_PROTOTYPE_TYPE);
     JSObject::ForceSetPrototype(prototype, iterator_prototype);
 
     InstallToStringTag(isolate, prototype, factory->MapIterator_string());
@@ -4458,6 +4467,7 @@ void Genesis::InitializeGlobal_harmony_string_replaceall() {
   Handle<JSFunction> string_fun(native_context()->string_function(), isolate());
   Handle<JSObject> string_prototype(
       JSObject::cast(string_fun->instance_prototype()), isolate());
+  string_prototype->map().set_instance_type(JS_STRING_PROTOTYPE_TYPE);
 
   SimpleInstallFunction(isolate(), string_prototype, "replaceAll",
                         Builtins::kStringPrototypeReplaceAll, 2, true);
