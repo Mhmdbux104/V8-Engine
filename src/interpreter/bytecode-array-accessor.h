@@ -157,6 +157,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
   void UpdateOperandScale();
 
   std::unique_ptr<AbstractBytecodeArray> bytecode_array_;
+  const int bytecode_length_;
   int bytecode_offset_;
   OperandScale operand_scale_;
   int prefix_offset_;
