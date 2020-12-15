@@ -3523,7 +3523,10 @@ class PointersUpdatingJob : public v8::JobTask {
       wanted_tasks =
           std::min<size_t>(items, (slots_ + kSlotsPerTask - 1) / kSlotsPerTask);
     }
-    return std::min<size_t>(kMaxPointerUpdateTasks, wanted_tasks);
+    size_t max_concurrency =
+        std::min<size_t>(kMaxPointerUpdateTasks, wanted_tasks);
+    CHECK_IMPLIES(items > 0, max_concurrency > 0);
+    return max_concurrency;
   }
 
  private:
