@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15c4e4e_0c406853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-15T16:24:26Z",
+      "side": 1,
+      "message": "PTAL. Saw this during the review of your CL. This will conflict, but will be trivial to merge. Let me know if I should hold this back until your CL landed.",
+      "revId": "8ffd0e7d296aa701f8d226daa4a358bfa487fd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
