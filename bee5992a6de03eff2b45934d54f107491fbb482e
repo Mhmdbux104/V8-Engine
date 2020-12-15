@@ -16,6 +16,24 @@
       "message": "Hi Jakob, we are getting the following test failures on PPC and S390x as liftoff is not yet enabled on them:\n\n#\n# Fatal error in , line 0\n# --liftoff-only: treating bailout as fatal error. Cause: PrepareStackFrame\n\nShould the tests be skipped?",
       "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4d3423_d121e5f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-15T12:09:02Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nyes, you can skip the tests. There\u0027ll be more of them soon, so rather than listing them individually, you can use a wildcard: \u0027test-gc/RunWasmLiftoff*\u0027: [SKIP]\n\nAlternatively, you can make the flag be always false on your platforms. See interpreted_frames_native_stack in flag-definitions.h for an existing example.",
+      "parentUuid": "67098e3f_b4930d29",
+      "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
