@@ -52,6 +52,24 @@
       "parentUuid": "9e4d3423_d121e5f4",
       "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66caa12_95cf69b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-15T14:55:34Z",
+      "side": 1,
+      "message": "I didn\u0027t mean that you should disable that flag; I meant that it is an example of a flag that\u0027s forced to a specific value (and as such effectively disabled) on some platforms. You can model ppc/s390 disabling of \"liftoff_only\" by following that pattern, which would be less work for you going forward as we use --liftoff-only in more and more places.\n\n  #ifdef V8_TARGET_ARCH_PPC\n    DEFINE_BOOL_READONLY(liftoff_only, false, ...)\n  #else\n    DEFINE_BOOL(liftoff_only, false, ...)\n  #endif",
+      "parentUuid": "f52ef153_d762e4e8",
+      "revId": "bee5992a6de03eff2b45934d54f107491fbb482e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
