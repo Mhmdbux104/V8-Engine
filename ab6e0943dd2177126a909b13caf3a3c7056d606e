@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0e44e4_36123630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-15T09:40:24Z",
+      "side": 1,
+      "message": "Hi Michael, PTAL at this quick mitigation that disables the flag.",
+      "revId": "ab6e0943dd2177126a909b13caf3a3c7056d606e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
