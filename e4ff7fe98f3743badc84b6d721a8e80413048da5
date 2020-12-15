@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04959887_2ab5d359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-12-15T21:41:50Z",
+      "side": 1,
+      "message": "Adding adamk@ as OWNER for ./src/execution/isolate.h\n\nThanks!",
+      "revId": "e4ff7fe98f3743badc84b6d721a8e80413048da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
