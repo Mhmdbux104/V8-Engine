@@ -16,6 +16,24 @@
       "message": "Just confirming before lgtm as IIRC we were waiting between OT renewals to enable new opcodes to avoid potential breakage between different chromium versions, is that no longer the case? ",
       "revId": "3086980476695e082293b2bcd4b076b3b65ab62e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e525b50_f306a715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-15T05:58:51Z",
+      "side": 1,
+      "message": "As discussed, this will be fine, since users will have to actively use intrinsics, and control tooling version used to generate Wasm, whether these instructions are in post-mvp or not.",
+      "parentUuid": "7b739e80_50c40687",
+      "revId": "3086980476695e082293b2bcd4b076b3b65ab62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
