@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b3ebbc_a7f458fe",
+        "filename": "src/interpreter/bytecode-array-accessor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-15T16:00:32Z",
+      "side": 1,
+      "message": "\u003e This is fine, but it seems we only call this (outside of DCHECKs) in UpdateOperandScale. I wonder, if this is a performance bottleneck, whether we couldn\u0027t acceptably read out-of-bounds in UpdateOperandScale instead.\n\nYes it was UpdateOperandScale that was the bottleneck. I initially tried making a DCHECK(OffsetInBounds()) but that fails so I guess the accessor calls UpdateOperandScale() when out-of-bounds, and I don\u0027t think we want to actually read off the end of a bytecode, so I\u0027ll keep it like this for now.\n\n\u003e Also, BytecodeArrayIterator checks `bytecode_array_-\u003elength()` in `done()`, possibly that should also use this cached value.\n\nGood idea, done.",
+      "parentUuid": "53bc4ca3_c15571bb",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "101687d894dbd7cdad9e047d24bcdd482f389c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3123e6f_5857b55c",
