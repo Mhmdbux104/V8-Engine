@@ -16,6 +16,41 @@
       "message": "Any idea what the chromium failure is about? It seems unrelated to the CL.",
       "revId": "2816a388d740272cd9171e6f19e1dbdaad3f5fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e760afea_f5b7ce4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-15T09:50:34Z",
+      "side": 1,
+      "message": "Make sure to check the beta tree after landing: https://ci.chromium.org/p/v8/g/br.beta/console",
+      "revId": "2816a388d740272cd9171e6f19e1dbdaad3f5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a81567_f6775f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-15T09:50:34Z",
+      "side": 1,
+      "message": "The CQ just does not work on branches. That\u0027s why we put the \"No-Try: true\" in the footer. This should be able to land now.",
+      "parentUuid": "fd6daebd_f7331e68",
+      "revId": "2816a388d740272cd9171e6f19e1dbdaad3f5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
