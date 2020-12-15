@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6431137b_b14760b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Hi folks, a round of comments. Looking good!",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2e0e26_95132fec",
+        "filename": "src/base/macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "It seems strange to put the FLAG_debug_riscv here.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d318da3b_63129c9d",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Took me a while to see what was different -- thx!",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dc6969_795f26c7",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Is this a bug you noticed in MIPS64?",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f3b414_5b804364",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Looks like this file has only whitespace changes, can it be unstaged?",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213c8168_1e9adca4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "If you\u0027d make a tracking bug for this issue that would be good. You can reference the bug in the fixme comment, like // BUG(\u003cbug #\u003e): ...\n\nAlso, include riscv in the name of the flag to prevent confusion (folks might wonder why the flag isn\u0027t being checked in other sections of code dealing with the constant pool).",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddec6594_80c88274",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4207,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Another one to unstage I think.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba93912_7fc2b318",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Can this FIXME be addressed? I\u0027m cautious about such items that have to do with pointers, out-of-bounds access, etc.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15cc3f0_c292cfc0",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Make this error line read as I\u0027ve seen elsewhere in the CL:\n\n#error RISCV(32) architecture not supported",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44ee816_e6539997",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "#error RISCV(32) architecture not supported\n\n(the \"yet\" doesn\u0027t add much)",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ce8c9e_04fea6d8",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "TODO: This might be better for mips folks to review.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb115b3_8969a1dc",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Unstage this change (only whitespace).",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d6794b_a0590377",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Eliminate this comment line.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0796d35c_e9b79f46",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Remove extra space between \"riscv\" and \"or\"",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eee4324_d7a1633c",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "Should be 2 spaces before the comment on this line.\n(I see that line 79 above violates that, it could be fixed too).",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30277162_ae6a45aa",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-12-15T16:58:46Z",
+      "side": 1,
+      "message": "These commented out lines are confusing. Can this be addressed (the FIXME)?",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
