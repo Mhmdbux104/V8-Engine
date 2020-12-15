@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e26712_4f554229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-15T12:25:07Z",
+      "side": 1,
+      "message": "I couldn\u0027t reproduce the TSan failure locally; but from the reported stack trace, patch set 2 should fix it: by assigning to the flag directly (instead of using a FlagScope, which has no benefit for cctests anyway), we avoid the \"race\" when the scope would reset the flag\u0027s value on shutdown.",
+      "revId": "0b5303533a27a89297903fd59d2f2d5a801d0c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
