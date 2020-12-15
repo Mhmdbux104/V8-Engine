@@ -12,7 +12,10 @@ javascript builtin FastConsoleAssert(
   if (ToBoolean(arguments[0])) {
     return Undefined;
   } else {
-    tail ConsoleAssert(target, newTarget, Convert<int32>(arguments.length));
+    // CSA builtins expect the receiver to be included in argc.
+    tail ConsoleAssert(
+        target, newTarget,
+        Convert<int32>(arguments.length + kArgcAdditionForReceiver));
   }
 }
 }
