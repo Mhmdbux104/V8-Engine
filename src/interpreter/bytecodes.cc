@@ -295,6 +295,8 @@ bool Bytecodes::IsStarLookahead(Bytecode bytecode, OperandScale operand_scale) {
       case Bytecode::kCallUndefinedReceiver2:
       case Bytecode::kConstruct:
       case Bytecode::kConstructWithSpread:
+      case Bytecode::kLdaImmutableCurrentContextSlot:
+      case Bytecode::kLdaImmutableContextSlot:
         return true;
       default:
         return false;
