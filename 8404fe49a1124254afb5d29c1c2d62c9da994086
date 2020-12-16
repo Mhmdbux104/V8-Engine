@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1e843ab_c2c37813",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-16T18:00:17Z",
+      "side": 1,
+      "message": "This is different in that it identifies the context, not the context group. That said, for our current purposes, we could as well ditch this one and use a combination of contextId + contextGroupId in the Runtime.evaluate. Does anyone have preferences here?",
+      "parentUuid": "eb555f9f_b775d666",
+      "range": {
+        "startLine": 1229,
+        "startChar": 8,
+        "endLine": 1229,
+        "endChar": 53
+      },
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29e83fc9_9a7098bf",
         "filename": "include/js_protocol.pdl",
         "patchSetId": 2
