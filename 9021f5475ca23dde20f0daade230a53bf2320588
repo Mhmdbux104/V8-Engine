@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d420eb26_0adb2d5a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T15:33:29Z",
+      "side": 1,
+      "message": "Done. (As discussed, passing an optional scratch register to `SubtypeCheck` satisfies all constraints: avoid unnecessary spilling, don\u0027t exceed four simultaneously active registers.)",
+      "parentUuid": "b908e668_47295539",
+      "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91987efe_3c3c5f56",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-16T15:01:10Z",
       "side": 1,
       "message": "Should we place a TODO to emit near jumps on platforms where it makes a difference? That might reduce code size a little bit.",
+      "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96062f4_74f55573",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T15:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91987efe_3c3c5f56",
       "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
