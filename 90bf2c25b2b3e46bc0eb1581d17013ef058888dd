@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b84998_617dc3a2",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-12-16T14:43:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be CHECK_EQ still? Its either iopt_function or its parent. Also we are accesing the [0] element in the next line, so equal to 0 would also cause problems.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 2,
+        "endLine": 2424,
+        "endChar": 10
+      },
+      "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
