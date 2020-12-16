@@ -108,6 +108,30 @@
       },
       "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5c0ff5_2595f819",
+        "filename": "src/deoptimizer/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-12-16T13:59:54Z",
+      "side": 1,
+      "message": "Good idea, added a DCHECK in CodeGenerator::AssembleDeoptImmediateArgs.",
+      "parentUuid": "39300f43_9b72e211",
+      "range": {
+        "startLine": 18,
+        "startChar": 60,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "70b5151109aa07d8871af7441067f7a1c981a08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
