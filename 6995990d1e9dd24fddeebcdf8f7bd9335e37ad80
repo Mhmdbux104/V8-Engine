@@ -16,6 +16,24 @@
       "message": "Then I can finally merge this? :)\nI can open a bug to track the case of inlining JSWasmCall inside try/catch.",
       "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cd3643_3c336cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-16T13:54:33Z",
+      "side": 1,
+      "message": "+1 from my side :)",
+      "parentUuid": "6c79121d_7bf13754",
+      "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
