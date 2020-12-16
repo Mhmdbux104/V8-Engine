@@ -87,6 +87,24 @@
       "parentUuid": "963a90aa_c0435467",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc42acd_76d5d431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-16T10:30:28Z",
+      "side": 1,
+      "message": "Good point. In case of workers though you probably also want to take the isolate\u0027s address as well.",
+      "parentUuid": "77f0d1e1_9af1d122",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
