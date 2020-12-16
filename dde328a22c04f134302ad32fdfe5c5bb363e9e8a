@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161561a6_88ae0958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-12-16T09:39:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dde328a22c04f134302ad32fdfe5c5bb363e9e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f7aec4_c7a7fb9a",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-12-16T09:39:43Z",
+      "side": 1,
+      "message": "nit: Can we find a better name for that?",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 20
+      },
+      "revId": "dde328a22c04f134302ad32fdfe5c5bb363e9e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
