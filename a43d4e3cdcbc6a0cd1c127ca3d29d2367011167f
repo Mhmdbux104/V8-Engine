@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fa21af_6cce34eb",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T14:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51c15b8_f33b4f7d",
+      "revId": "a43d4e3cdcbc6a0cd1c127ca3d29d2367011167f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5724a626_4fb1b57e",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278ea90e_bdb32b4c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T14:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5724a626_4fb1b57e",
+      "range": {
+        "startLine": 1667,
+        "startChar": 8,
+        "endLine": 1672,
+        "endChar": 39
+      },
+      "revId": "a43d4e3cdcbc6a0cd1c127ca3d29d2367011167f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c2d7971_2bd4782f",
@@ -88,6 +130,24 @@
       "writtenOn": "2020-12-16T12:53:07Z",
       "side": 1,
       "message": "Shouldn\u0027t we have bailed out if SIMD is not supported here? Or is the bailout missing, in which case we would generate wrong (or incomplete) code here?",
+      "revId": "a43d4e3cdcbc6a0cd1c127ca3d29d2367011167f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64de43b0_5cd552f4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4517,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T14:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2d7971_2bd4782f",
       "revId": "a43d4e3cdcbc6a0cd1c127ca3d29d2367011167f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
