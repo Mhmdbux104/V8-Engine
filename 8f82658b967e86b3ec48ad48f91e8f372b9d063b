@@ -105,6 +105,24 @@
       "parentUuid": "77f0d1e1_9af1d122",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df719d1_07b895a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-16T10:50:53Z",
+      "side": 1,
+      "message": "Let\u0027s not expose such implementation details, not even in ids. And to make it clear: I did not suggest exposing such details.\n\nI was asking whether the token (UUID) generation in chrome was subject to certain reproducibility criteria.",
+      "parentUuid": "9fc42acd_76d5d431",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
