@@ -16,6 +16,23 @@
       "message": "Thanks for the review! I\u0027ve addressed the comments (and also rebased to fix test failures, sorry for the slightly polluted diff). Waiting for dependency to land.",
       "revId": "3b34e0bc0d6f6fa6e7420ae802f776314760a060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2736d00_3318b354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-16T15:40:04Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "3b34e0bc0d6f6fa6e7420ae802f776314760a060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
