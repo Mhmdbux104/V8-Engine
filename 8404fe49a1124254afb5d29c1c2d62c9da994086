@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d777cb09_248728aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-16T08:10:15Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the 3rd identifier is really needed. In any case, we need a documentation paragraph in the js_protocol explaining the ids. IIUC, then this new identifier is basically a UUID for a context id, is that correct? While the unique debugger id is a UUID for a context group id? I think this needs to be spelled out in the comments.",
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb555f9f_b775d666",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-16T08:10:15Z",
+      "side": 1,
+      "message": "Is this guaranteed to be identical to the uniqueDebuggerId? In either case, please state what is the case.",
+      "range": {
+        "startLine": 1229,
+        "startChar": 8,
+        "endLine": 1229,
+        "endChar": 53
+      },
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e83fc9_9a7098bf",
@@ -31,6 +71,29 @@
       "writtenOn": "2020-12-16T07:25:29Z",
       "side": 1,
       "message": "Can you also add the note \"This is mutually exclusive with `uniqueContextId`\" here?",
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0db2e9_d7a6e616",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-16T08:10:15Z",
+      "side": 1,
+      "message": "What do we use this for, anyway? Should we deprecate this in the mid- to long-term future?",
+      "range": {
+        "startLine": 1394,
+        "startChar": 15,
+        "endLine": 1394,
+        "endChar": 34
+      },
       "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
