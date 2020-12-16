@@ -63,6 +63,30 @@
       },
       "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01364a58_ac8c90a6",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-12-16T14:46:41Z",
+      "side": 1,
+      "message": "Ah, thanks for the clarification.",
+      "parentUuid": "4380cfb2_e96843d4",
+      "range": {
+        "startLine": 2424,
+        "startChar": 2,
+        "endLine": 2424,
+        "endChar": 10
+      },
+      "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
