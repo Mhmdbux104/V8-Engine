@@ -16,6 +16,57 @@
       "message": "PTAL.",
       "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8044a9c_5ab612ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-16T15:01:10Z",
+      "side": 1,
+      "message": "Nice, LGTM with comments.",
+      "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b908e668_47295539",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-16T15:01:10Z",
+      "side": 1,
+      "message": "I think this line needs to move up, before the jump in SubtypeCheck. Otherwise the spill will only conditionally be executed, but the stack state will unconditionally be modified.",
+      "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91987efe_3c3c5f56",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-12-16T15:01:10Z",
+      "side": 1,
+      "message": "Should we place a TODO to emit near jumps on platforms where it makes a difference? That might reduce code size a little bit.",
+      "revId": "9021f5475ca23dde20f0daade230a53bf2320588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
