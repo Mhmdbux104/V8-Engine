@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a35f46f_7459f824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-16T08:19:40Z",
+      "side": 1,
+      "message": "That\u0027s a good point.\n\nWould it be possible to just change the contextId to be globally unique? Does anything depend on the current contextId flavor?",
+      "parentUuid": "d777cb09_248728aa",
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb555f9f_b775d666",
