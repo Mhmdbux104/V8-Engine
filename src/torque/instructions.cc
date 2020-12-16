@@ -558,12 +558,16 @@ void GotoExternalInstruction::RecomputeDefinitionLocations(
 
 void ReturnInstruction::TypeInstruction(Stack<const Type*>* stack,
                                         ControlFlowGraph* cfg) const {
-  cfg->SetReturnType(stack->Pop());
+  for (size_t i = 0; i < count; ++i) {
+    stack->Pop();
+  }
 }
 
 void ReturnInstruction::RecomputeDefinitionLocations(
     Stack<DefinitionLocation>* locations, Worklist<Block*>* worklist) const {
-  locations->Pop();
+  for (size_t i = 0; i < count; ++i) {
+    locations->Pop();
+  }
 }
 
 void PrintConstantStringInstruction::TypeInstruction(

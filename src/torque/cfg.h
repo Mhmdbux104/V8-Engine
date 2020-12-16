@@ -116,15 +116,6 @@ class ControlFlowGraph {
   Block* start() const { return start_; }
   base::Optional<Block*> end() const { return end_; }
   void set_end(Block* end) { end_ = end; }
-  void SetReturnType(const Type* t) {
-    if (!return_type_) {
-      return_type_ = t;
-      return;
-    }
-    if (t != *return_type_) {
-      ReportError("expected return type ", **return_type_, " instead of ", *t);
-    }
-  }
   const std::vector<Block*>& blocks() const { return placed_blocks_; }
   size_t NumberOfBlockIds() const { return next_block_id_; }
   std::size_t ParameterCount() const {
@@ -136,7 +127,6 @@ class ControlFlowGraph {
   Block* start_;
   std::vector<Block*> placed_blocks_;
   base::Optional<Block*> end_;
-  base::Optional<const Type*> return_type_;
   size_t next_block_id_ = 0;
 };
 

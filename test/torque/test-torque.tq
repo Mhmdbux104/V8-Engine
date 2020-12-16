@@ -1353,4 +1353,20 @@ macro TestOffHeapSlice(ptr: RawPtr<char8>, length: intptr) {
     check(*onHeapSlice.AtIndex(i) == *offHeapSlice.AtIndex(i));
   }
 }
+
+struct TwoSmis {
+  a: Smi;
+  b: Smi;
+}
+
+builtin ReturnTwoValues(implicit context: Context)(value: Smi): TwoSmis {
+  return TwoSmis{a: value + 1, b: value + 2};
+}
+
+@export
+macro TestCallMultiReturnBuiltin(implicit context: Context)() {
+  const result = ReturnTwoValues(444);
+  check(result.a == 445);
+  check(result.b == 446);
+}
 }
