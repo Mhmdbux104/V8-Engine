@@ -63,6 +63,30 @@
       },
       "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f194eebf_6f3f0512",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-16T13:09:01Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message to hopefully clarify this a bit. My intention was to skip the test with stress_concurrent_allocation. This variant performs additional allocations which might cause those \"ineffective mark-compact\" failures, This is probably unavoidable but at least not worth the effort to fix. So I would rather not add the TODO for now,",
+      "parentUuid": "c5f1ae24_ce4bba04",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 4
+      },
+      "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
