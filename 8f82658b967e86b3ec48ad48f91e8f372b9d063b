@@ -159,6 +159,24 @@
       "parentUuid": "e8e3632d_f86eb107",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e748d0_79eee74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-16T11:45:10Z",
+      "side": 1,
+      "message": "Ultimately it should be an implementation of V8 itself to provide an UUID for the context. How about we provide the necessary API for that in V8 so that the inspector no longer has to worry about this? We can then use the PRNG implementation for now and later move to e.g. what Benedikt suggests?",
+      "parentUuid": "310df743_f6225803",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
