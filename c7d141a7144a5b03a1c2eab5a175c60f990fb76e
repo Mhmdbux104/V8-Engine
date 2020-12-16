@@ -52,6 +52,24 @@
       "parentUuid": "81bcaee2_d767a11a",
       "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727cdf70_2690f30b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-12-16T13:32:23Z",
+      "side": 1,
+      "message": "That makes sense, thanks a lot for your help.\n\nI\u0027ll land this CL as is to skip the tests for now.",
+      "parentUuid": "3c7dd61a_47654d57",
+      "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
