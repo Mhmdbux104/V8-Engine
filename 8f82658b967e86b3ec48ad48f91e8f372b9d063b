@@ -195,6 +195,24 @@
       "parentUuid": "e1e748d0_79eee74e",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ff8302_4609f777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-16T15:59:47Z",
+      "side": 1,
+      "message": "My original plan was indeed to make the embedder to supply the unique id, as we already supply a bunch of context information (V8ContextInfo) anyway and we do have a reasonably good source of entropy on the blink side which is already used for similar purposes (i.e. base::UnguessableToken -- I think this should answer Sigurd\u0027s question on UUID policy in chrome, you can see it boils down to sys_getrandom() without any provisions to override it for tests).\n\nThen I noticed the existence of V8DebuggerId and realized the intent there was apparently to provide a base::UnguessableToken counterpart in V8, and that it generally should work for what it\u0027s used modulo --random-seed, so I thought to fix that.\n\nWRT relying on OS::GetCurrentProcessID() -- I don\u0027t think this would work in chrome due to sandboxing (IIRC regular getpid() returns 1 in renderer). I\u0027ve had a quick glance at the existing usages seem to be around debugging code, so they\u0027re probably fine.\n\nSo I think overall we have 3 options:\na) use better entropy source (current approach)\nb) let embedder supply a good id\nc) keep existing context id and randomize it\n\nSince (b) implies the API change, I think it would be nice to provide a fall-back, so current change would still probably be useful. I can follow-up with adding an embedder-supplied unique id for execution contexts (or, perhaps, just for isolates, and then generate context ids from isolate ids?). This should take care of stable id for tests.\n\nAs for the (c), I was hesitant to go with this option, as a single int has a much higher probability of collisions than we typically consider secure (i.e. our usual tokens are typically 128 bit). This is still probably fine for the intended application, where an attacker won\u0027t be able to iterate over possible values for the token, but I didn\u0027t want to make the call on what the acceptable probability of success of a single-shot attack is :-)\n\nI\u0027ll throw together a design doc so we can discuss further options.",
+      "parentUuid": "85c890f8_a59be2c9",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
