@@ -3216,6 +3216,9 @@ Isolate::~Isolate() {
   delete fuzzer_rng_;
   fuzzer_rng_ = nullptr;
 
+  delete true_random_number_generator_;
+  true_random_number_generator_ = nullptr;
+
   delete debug_;
   debug_ = nullptr;
 
@@ -4010,6 +4013,10 @@ base::RandomNumberGenerator* Isolate::fuzzer_rng() {
   }
 
   return fuzzer_rng_;
+}
+
+base::RandomNumberGenerator* Isolate::true_random_number_generator() {
+  return ensure_rng_exists(&true_random_number_generator_, 0);
 }
 
 int Isolate::GenerateIdentityHash(uint32_t mask) {
