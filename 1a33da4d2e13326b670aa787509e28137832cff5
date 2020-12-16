@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102fa50b_7fd32b94",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-16T12:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d1372a_77bed40e",
+      "range": {
+        "startLine": 1752,
+        "startChar": 2,
+        "endLine": 1752,
+        "endChar": 29
+      },
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f492f48_88c5159b",
@@ -95,6 +119,30 @@
       "writtenOn": "2020-12-04T11:25:58Z",
       "side": 1,
       "message": "nit: Expected value as lhs",
+      "range": {
+        "startLine": 2006,
+        "startChar": 14,
+        "endLine": 2006,
+        "endChar": 23
+      },
+      "revId": "1a33da4d2e13326b670aa787509e28137832cff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86be2628_89dd4c4c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-12-16T12:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f492f48_88c5159b",
       "range": {
         "startLine": 2006,
         "startChar": 14,
