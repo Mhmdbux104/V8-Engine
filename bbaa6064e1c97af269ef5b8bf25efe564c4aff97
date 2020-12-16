@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5b1eb3_9cdcac91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-16T16:46:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this has any effect as no generated file was changed. I assume that there\u0027s some logic somewhere that doen\u0027t emit tree closing for official builders since also all the others don\u0027t have this entry.",
+      "revId": "bbaa6064e1c97af269ef5b8bf25efe564c4aff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
