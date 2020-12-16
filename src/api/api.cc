@@ -10450,7 +10450,7 @@ void debug::SetReturnValue(v8::Isolate* v8_isolate,
 
 int64_t debug::GetNextRandomInt64(v8::Isolate* v8_isolate) {
   return reinterpret_cast<i::Isolate*>(v8_isolate)
-      ->random_number_generator()
+      ->true_random_number_generator()
       ->NextInt64();
 }
 

@@ -4012,6 +4012,10 @@ base::RandomNumberGenerator* Isolate::fuzzer_rng() {
   return fuzzer_rng_;
 }
 
+base::RandomNumberGenerator* Isolate::true_random_number_generator() {
+  return ensure_rng_exists(&true_random_number_generator_, 0);
+}
+
 int Isolate::GenerateIdentityHash(uint32_t mask) {
   int hash;
   int attempts = 0;
