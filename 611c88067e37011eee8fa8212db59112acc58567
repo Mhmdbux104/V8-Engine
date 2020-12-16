@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d831fce_75e2e09d",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-16T13:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d789cf_b57f32f9",
+      "revId": "611c88067e37011eee8fa8212db59112acc58567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f28296_4e5b8f34",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-16T09:55:52Z",
       "side": 1,
       "message": "Should we bailout to avoid failing silently? Same for other unsupported archs.",
+      "revId": "611c88067e37011eee8fa8212db59112acc58567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b53ab3f_ff1d36a8",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-16T13:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f28296_4e5b8f34",
       "revId": "611c88067e37011eee8fa8212db59112acc58567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

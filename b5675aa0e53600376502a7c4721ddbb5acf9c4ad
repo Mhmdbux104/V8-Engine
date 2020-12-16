@@ -22,6 +22,30 @@
       },
       "revId": "b5675aa0e53600376502a7c4721ddbb5acf9c4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3e3b13_aa21f9d7",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-16T13:16:05Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "857c9572_2e57b1a2",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "b5675aa0e53600376502a7c4721ddbb5acf9c4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
