@@ -788,7 +788,14 @@ static inline bool ShouldConvertToSlowElements(uint32_t used_elements,
   uint32_t size_threshold = NumberDictionary::kPreferFastElementsSizeFactor *
                             NumberDictionary::ComputeCapacity(used_elements) *
                             NumberDictionary::kEntrySize;
-  return size_threshold <= new_capacity;
+  const bool result = size_threshold <= new_capacity;
+  if (FLAG_trace_elements_conversion && result) {
+    PrintF(
+        "Elements fast->slow size_threshold=%u (used_elements=%u) "
+        "new_capacity=%u.\n",
+        size_threshold, used_elements, new_capacity);
+  }
+  return result;
 }
 
 static inline bool ShouldConvertToSlowElements(JSObject object,
@@ -801,7 +808,14 @@ static inline bool ShouldConvertToSlowElements(JSObject object,
     *new_capacity = capacity;
     return false;
   }
-  if (index - capacity >= JSObject::kMaxGap) return true;
+  if (index - capacity >= JSObject::kMaxGap) {
+    if (FLAG_trace_elements_conversion) {
+      PrintF("Elements fast->slow of %p (map=%p) gap too big.\n",
+             reinterpret_cast<void*>(object.ptr()),
+             reinterpret_cast<void*>(object.map().ptr()));
+    }
+    return true;
+  }
   *new_capacity = JSObject::NewElementsCapacity(index + 1);
   DCHECK_LT(index, *new_capacity);
   // TODO(ulan): Check if it works with young large objects.
@@ -810,8 +824,14 @@ static inline bool ShouldConvertToSlowElements(JSObject object,
        ObjectInYoungGeneration(object))) {
     return false;
   }
-  return ShouldConvertToSlowElements(object.GetFastElementsUsage(),
-                                     *new_capacity);
+  const bool should_convert =
+      ShouldConvertToSlowElements(object.GetFastElementsUsage(), *new_capacity);
+  if (FLAG_trace_elements_conversion && should_convert) {
+    PrintF("Elements fast->slow of %p (map=%p).\n",
+           reinterpret_cast<void*>(object.ptr()),
+           reinterpret_cast<void*>(object.map().ptr()));
+  }
+  return should_convert;
 }
 
 }  // namespace internal

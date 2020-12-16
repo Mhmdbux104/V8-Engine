@@ -4802,7 +4802,14 @@ static bool ShouldConvertToFastElements(JSObject object,
                              NumberDictionary::kEntrySize;
 
   // Turn fast if the dictionary only saves 50% space.
-  return 2 * dictionary_size >= *new_capacity;
+  const bool should_convert = 2 * dictionary_size >= *new_capacity;
+  if (FLAG_trace_elements_conversion && should_convert) {
+    PrintF("Elements slow->fast of %p (map=%p) dictsize=%u newcapacity=%u.\n",
+           reinterpret_cast<void*>(object.ptr()),
+           reinterpret_cast<void*>(object.map().ptr()), dictionary_size,
+           *new_capacity);
+  }
+  return should_convert;
 }
 
 static ElementsKind BestFittingFastElementsKind(JSObject object) {

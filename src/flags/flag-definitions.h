@@ -1379,6 +1379,7 @@ DEFINE_BOOL(trace_prototype_users, false,
 DEFINE_BOOL(trace_for_in_enumerate, false, "Trace for-in enumerate slow-paths")
 DEFINE_BOOL(trace_maps, false, "trace map creation")
 DEFINE_BOOL(trace_maps_details, true, "also log map details")
+DEFINE_BOOL(trace_elements_conversion, false, "trace elements conversion")
 DEFINE_IMPLICATION(trace_maps, log_code)
 
 // parser.cc
