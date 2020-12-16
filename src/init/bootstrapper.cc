@@ -3429,6 +3429,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           false);
     JSObject::AddProperty(isolate_, prototype, factory->toString_string(),
                           array_prototype_to_string_fun, DONT_ENUM);
+    CHECK_NE(prototype->map().ptr(),
+             isolate_->initial_object_prototype()->map().ptr());
+    prototype->map().set_instance_type(JS_TYPED_ARRAY_PROTOTYPE_TYPE);
   }
 
   {// -- T y p e d A r r a y s
