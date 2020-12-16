@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454cf99e_1d6ce31b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-16T12:44:34Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f57cba_0123c45b",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-16T12:44:34Z",
+      "side": 1,
+      "message": "nit: you can put \"# TODO(v8:11272) Skip...\" as the comment.",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 4
+      },
+      "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
