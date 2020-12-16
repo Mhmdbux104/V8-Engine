@@ -33,6 +33,24 @@
       "message": "Does everyone with a chromium address have a watch@chromium.org address?  I don\u0027t recall setting one up.  If so, then this is fine.  If not, change it to rtoy@chromium.org.",
       "revId": "8e0f25702e25428809eec4d405dc37922b341aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c70ca5_1081aa0b",
+        "filename": "WATCHLISTS",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1315263
+      },
+      "writtenOn": "2020-12-16T16:47:10Z",
+      "side": 1,
+      "message": "Mail sent to rtoy+anyTextHere@chromium.org on Gmail will deliver to rtoy@chromium.org [0]. The RFCs specify that + is an allowed character in emails, but I\u0027m not sure if this Gmail behavior is standardized or not -- it wasn\u0027t clear from a quick glance at the RFCs. Gmail also ignores periods, so r.to.y@chromium.org delivers to rtoy@chromium.org.\n\nNOTE: While this pattern is supported in Gmail and Gerrit and widely used in WATCHLISTS files (see line 136 above, for example -- it uses v8tracing instead of watch), I have encountered some non-Chromium websites that have trouble with this syntax, especially on sites that use an email address as a username or database primary key -- some believe that rtoy+foo@chromium.org and rtoy@chromium.org are different, for instance.\n\nIn light of the above, let me know if you\u0027d like to make any changes to the address, since this definition is for you.\n\n[0] https://www.cs.rutgers.edu/~watrous/plus-signs-in-email-addresses.html",
+      "parentUuid": "ee8d0c13_d6cdeb8f",
+      "revId": "8e0f25702e25428809eec4d405dc37922b341aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
