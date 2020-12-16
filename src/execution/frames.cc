@@ -1108,7 +1108,8 @@ int OptimizedFrame::ComputeParametersCount() const {
   Code code = LookupCode();
   if (code.kind() == CodeKind::BUILTIN) {
     return static_cast<int>(
-        Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset));
+               Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset)) -
+           kArgcAdditionForReceiver;
   } else {
     return JavaScriptFrame::ComputeParametersCount();
   }
@@ -1286,7 +1287,8 @@ int CommonFrameWithJSLinkage::ComputeParametersCount() const {
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
 int JavaScriptFrame::GetActualArgumentCount() const {
   return static_cast<int>(
-      Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset));
+             Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset)) -
+         kArgcAdditionForReceiver;
 }
 #endif
 
@@ -1785,7 +1787,8 @@ void InterpretedFrame::Summarize(std::vector<FrameSummary>* functions) const {
 
 int ArgumentsAdaptorFrame::ComputeParametersCount() const {
   const int offset = ArgumentsAdaptorFrameConstants::kLengthOffset;
-  return Smi::ToInt(Object(base::Memory<Address>(fp() + offset)));
+  return Smi::ToInt(Object(base::Memory<Address>(fp() + offset))) -
+         kArgcAdditionForReceiver;
 }
 
 Code ArgumentsAdaptorFrame::unchecked_code() const {
