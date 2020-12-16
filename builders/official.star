@@ -227,6 +227,7 @@ in_category(
             ),
         ],
         use_goma = GOMA.DEFAULT,
+        close_tree = False,
     ),
     v8_builder(
         name = "V8 Official Mac ARM64 Debug",
@@ -246,5 +247,6 @@ in_category(
             ),
         ],
         use_goma = GOMA.DEFAULT,
+        close_tree = False,
     ),
 )
