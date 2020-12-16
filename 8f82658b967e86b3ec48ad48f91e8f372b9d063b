@@ -141,6 +141,24 @@
       "parentUuid": "6df719d1_07b895a7",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310df743_f6225803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-16T11:22:13Z",
+      "side": 1,
+      "message": "I was thinking of a simple scheme: The execution contextId is made up of\n\n(1) the process ID (to identify the renderer),\n(2) the isolate ID (simple counter, global to the process, incremented whenever a new Isolate is created), and\n(3) the context ID (again simple counter, within the Isolate).\n\nThis doesn\u0027t expose any interesting information, but makes the contextID globally unique.\n\nWDYT?",
+      "parentUuid": "e8e3632d_f86eb107",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
