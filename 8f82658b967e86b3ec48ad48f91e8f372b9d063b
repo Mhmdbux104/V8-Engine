@@ -34,6 +34,23 @@
       "parentUuid": "b1e37230_8c0bf342",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e787da_ce6b0151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-12-16T08:12:36Z",
+      "side": 1,
+      "message": "Does this mean that the UUID will not be reproducible between runs? What is the policy for UUIDs in chrome?",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
