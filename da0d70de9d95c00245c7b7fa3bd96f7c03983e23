@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afee7522_6df58345",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-12-16T13:29:21Z",
+      "side": 1,
+      "message": "Yes, this makes sense. Thanks!",
+      "parentUuid": "1810167b_3836c2b3",
+      "range": {
+        "startLine": 4089,
+        "startChar": 2,
+        "endLine": 4089,
+        "endChar": 26
+      },
+      "revId": "da0d70de9d95c00245c7b7fa3bd96f7c03983e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "723eb299_77ff404a",
