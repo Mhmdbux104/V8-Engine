@@ -39,6 +39,30 @@
       },
       "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f1ae24_ce4bba04",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-12-16T12:55:21Z",
+      "side": 1,
+      "message": "Depends on if there is anything to do. I didn\u0027t fully understand that from commit message. If the plan is to fix something and the bug stays open to track this, we usually add this TODO(bug number). If this should stay permanently then let\u0027s not refer to the bug and close it if there\u0027s nothing else to do.\n\nI.e. I want to keep the invariant:\nbug referenced in TODO \u003d\u003e bug is open",
+      "parentUuid": "d6f57cba_0123c45b",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 4
+      },
+      "revId": "a5e07b5cc7a35962aa0fbc2cba9a9fd26f7c0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
