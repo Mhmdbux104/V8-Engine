@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19806eea_10020250",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Nit: please add a comment that if this assertion fires one should use LoadMap",
+      "range": {
+        "startLine": 1490,
+        "startChar": 2,
+        "endLine": 1490,
+        "endChar": 44
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76b34b2_16857ab3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1503,
+        "startChar": 2,
+        "endLine": 1503,
+        "endChar": 44
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9ffbfc_ca8d463f",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Please add a comment to make this and other similar assertions actionable. I.e. what should one do if this fires.",
+      "range": {
+        "startLine": 684,
+        "startChar": 1,
+        "endLine": 684,
+        "endChar": 64
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17a80c8_4d3fb743",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "It is okay to put such assertions into GC code, but other visitors (that are outside src/heap) should be concerned with map packing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f609d034_f9ed22a7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb135891_04610676",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 811,
+        "startChar": 2,
+        "endLine": 811,
+        "endChar": 41
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50048f05_6278607c",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 55
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427e1a72_5ce47eb3",
+        "filename": "test/unittests/execution/microtask-queue-unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "Let\u0027s remove this because visitors outside heap do not know about map packing.",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 63
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b6e9ee_a684ff60",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-12-16T08:40:23Z",
+      "side": 1,
+      "message": "We should probably change the GetMapValue generator to either assert that there is no map packing or to unpack the map after running the accessor [2].\n\nThat would allow us to remove these assertions.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/torque/class-debug-reader-generator.cc;l\u003d257;drc\u003d21b585165f441c461a203f838faf0787b873202f\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:out/Debug/gen/v8/torque-generated/class-debug-readers.cc;l\u003d80;drc\u003d2565475c8d30c7fc57e307fa2cf1357c2db5a905",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 58
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
