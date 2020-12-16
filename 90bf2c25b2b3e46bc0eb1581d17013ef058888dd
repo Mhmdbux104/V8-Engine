@@ -39,6 +39,30 @@
       },
       "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4380cfb2_e96843d4",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-12-16T14:45:28Z",
+      "side": 1,
+      "message": "If it\u0027s not on the child, there will be 2 on the parent.\nAlso it\u0027s silly backward V8 asserts, this is actually size \u003e\u003d 1 so accessing 0 is safe",
+      "parentUuid": "08b84998_617dc3a2",
+      "range": {
+        "startLine": 2424,
+        "startChar": 2,
+        "endLine": 2424,
+        "endChar": 10
+      },
+      "revId": "90bf2c25b2b3e46bc0eb1581d17013ef058888dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
