@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "700dfcb0_74063a02",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-16T05:16:58Z",
+      "side": 1,
+      "message": "Done. Also changed a similar call below on #2036.",
+      "parentUuid": "80f86268_a0a368ca",
+      "range": {
+        "startLine": 1996,
+        "startChar": 6,
+        "endLine": 1996,
+        "endChar": 16
+      },
+      "revId": "5dfa2bcdd7d6fb69bff182822844c9df4458a33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444e8db9_dfa6bbac",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-15T23:07:23Z",
       "side": 1,
       "message": "When src !\u003d dst, you may use the dst register to avoid cloberring a scratch register",
+      "range": {
+        "startLine": 2012,
+        "startChar": 4,
+        "endLine": 2012,
+        "endChar": 67
+      },
+      "revId": "5dfa2bcdd7d6fb69bff182822844c9df4458a33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa80ae6e_7765dd7c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-16T05:16:58Z",
+      "side": 1,
+      "message": "Good idea. Fixed.",
+      "parentUuid": "444e8db9_dfa6bbac",
       "range": {
         "startLine": 2012,
         "startChar": 4,
