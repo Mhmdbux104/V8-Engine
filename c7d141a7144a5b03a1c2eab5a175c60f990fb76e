@@ -34,6 +34,24 @@
       "parentUuid": "d4f4cb2f_af0602f7",
       "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7dd61a_47654d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-12-16T12:32:24Z",
+      "side": 1,
+      "message": "Oh, sorry, I hadn\u0027t realized we\u0027d run into that kind of trouble. Go with the test skipping approach then, I guess.\n\nLonger term, maybe those tests should use `SetFlagsFromString` rather than `FlagScope` member variables. That should gracefully ignore readonly flags (I hope?), and would also have the benefit that defined flag implications take effect (which isn\u0027t the case currently, I noticed). I\u0027ll look into that when I have time.",
+      "parentUuid": "81bcaee2_d767a11a",
+      "revId": "c7d141a7144a5b03a1c2eab5a175c60f990fb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
