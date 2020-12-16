@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this has any effect as no generated file was changed. I assume that there\u0027s some logic somewhere that doen\u0027t emit tree closing for official builders since also all the others don\u0027t have this entry.",
       "revId": "bbaa6064e1c97af269ef5b8bf25efe564c4aff97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d34ade_11be3b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-12-16T23:15:31Z",
+      "side": 1,
+      "message": "I used this parameter because I found it on other builders and ran `lucicfg generate main.star` but it did not produce anything so I assumed there is some logic that takes care of it. Liviu can you weigh in on this?",
+      "parentUuid": "de5b1eb3_9cdcac91",
+      "revId": "bbaa6064e1c97af269ef5b8bf25efe564c4aff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
