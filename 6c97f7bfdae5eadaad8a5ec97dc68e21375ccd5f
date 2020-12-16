@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c0ab6d_c05c7052",
+        "filename": "test/mjsunit/protector-cell/iterator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-16T16:49:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d443149_a034fc7e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "6c97f7bfdae5eadaad8a5ec97dc68e21375ccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c0df34_3a0c038a",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-16T11:56:38Z",
       "side": 1,
       "message": "Here and others: 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6c97f7bfdae5eadaad8a5ec97dc68e21375ccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e56cc3_b65cb22b",
+        "filename": "test/mjsunit/protector-cell/typedarray-prototype-constructor-1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-16T16:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c0df34_3a0c038a",
       "range": {
         "startLine": 1,
         "startChar": 13,
