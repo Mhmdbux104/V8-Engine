@@ -123,6 +123,24 @@
       "parentUuid": "9fc42acd_76d5d431",
       "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e3632d_f86eb107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-16T11:18:55Z",
+      "side": 1,
+      "message": "Exposing them directly is probably not a good idea, indeed. And since we don\u0027t assign the process id, it also doesn\u0027t help with creating a stable UUID.",
+      "parentUuid": "6df719d1_07b895a7",
+      "revId": "8f82658b967e86b3ec48ad48f91e8f372b9d063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
