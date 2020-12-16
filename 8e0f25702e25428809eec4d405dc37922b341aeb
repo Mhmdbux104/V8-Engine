@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a214d85_c58bd7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116024
+      },
+      "writtenOn": "2020-12-16T16:00:40Z",
+      "side": 1,
+      "message": "LGTM for my parts\n\nBut not sure about the email address",
+      "revId": "8e0f25702e25428809eec4d405dc37922b341aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8d0c13_d6cdeb8f",
+        "filename": "WATCHLISTS",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1116024
+      },
+      "writtenOn": "2020-12-16T16:00:40Z",
+      "side": 1,
+      "message": "Does everyone with a chromium address have a watch@chromium.org address?  I don\u0027t recall setting one up.  If so, then this is fine.  If not, change it to rtoy@chromium.org.",
+      "revId": "8e0f25702e25428809eec4d405dc37922b341aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
