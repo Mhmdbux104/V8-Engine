@@ -3029,19 +3029,12 @@ Handle<JSProxy> GetJSProxy(
 }
 
 Handle<JSObject> GetStackObject(WasmFrame* frame) {
-  Isolate* isolate = frame->isolate();
-  Handle<JSObject> object = isolate->factory()->NewJSObjectWithNullProto();
   wasm::DebugInfo* debug_info =
       frame->wasm_instance().module_object().native_module()->GetDebugInfo();
-  int num_values = debug_info->GetStackDepth(frame->pc());
-  for (int i = 0; i < num_values; ++i) {
-    wasm::WasmValue value = debug_info->GetStackValue(
-        i, frame->pc(), frame->fp(), frame->callee_fp());
-    JSObject::AddDataElement(object, i, WasmValueToObject(isolate, value),
-                             NONE);
-  }
-  return object;
+  return debug_info->GetStackScopeObject(frame->isolate(), frame->pc(),
+                                         frame->fp(), frame->callee_fp());
 }
+
 }  // namespace
 
 // This function generates the JS debug proxy for a given Wasm frame. The debug
