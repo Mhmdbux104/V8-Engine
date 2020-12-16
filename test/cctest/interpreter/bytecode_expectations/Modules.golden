@@ -328,9 +328,9 @@ handlers: [
 snippet: "
   export default (class {});
 "
-frame size: 6
+frame size: 7
 parameter count: 1
-bytecode array length: 89
+bytecode array length: 95
 bytecodes: [
                 B(SwitchOnGeneratorState), R(0), U8(0), U8(1),
                 B(Mov), R(closure), R(2),
@@ -352,16 +352,19 @@ bytecodes: [
                 B(Ldar), R(2),
   /*   27 S> */ B(Return),
                 B(Mov), R(2), R(1),
+                B(CreateBlockContext), U8(4),
+                B(PushContext), R(2),
                 B(LdaTheHole),
-                B(Star), R(5),
-                B(CreateClosure), U8(5), U8(0), U8(0),
-                B(Star), R(2),
-                B(LdaConstant), U8(4),
+                B(Star), R(6),
+                B(CreateClosure), U8(6), U8(0), U8(0),
                 B(Star), R(3),
-                B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
-                B(Star), R(3),
-                B(Ldar), R(4),
+                B(LdaConstant), U8(5),
+                B(Star), R(4),
+                B(Mov), R(3), R(5),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
+                B(Star), R(4),
+                B(PopContext), R(2),
+                B(Ldar), R(5),
                 B(StaModuleVariable), I8(1), U8(0),
                 B(Ldar), R(1),
   /*   27 S> */ B(Return),
@@ -371,6 +374,7 @@ constant pool: [
   FIXED_ARRAY_TYPE,
   Smi [10],
   Smi [7],
+  SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]

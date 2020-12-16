@@ -30,6 +30,8 @@ using NeedsPrivateNameContextChainRecalcField =
     InnerScopeCallsEvalField::Next<bool, 1>;
 using ShouldSaveClassVariableIndexField =
     NeedsPrivateNameContextChainRecalcField::Next<bool, 1>;
+using ShouldSaveHomeObjectVariableIndexField =
+    ShouldSaveClassVariableIndexField::Next<bool, 1>;
 
 using VariableMaybeAssignedField = base::BitField8<bool, 0, 1>;
 using VariableContextAllocatedField = VariableMaybeAssignedField::Next<bool, 1>;
@@ -304,9 +306,13 @@ bool PreparseDataBuilder::SaveDataForSkippableFunction(
   }
   byte_data_.WriteVarint32(builder->num_inner_functions_);
 
+  Scope* home_object_scope = function_scope->GetHomeObjectScope();
+  bool uses_super = home_object_scope != nullptr &&
+                    home_object_scope->should_save_home_object_variable_index();
+
   uint8_t language_and_super =
       LanguageField::encode(function_scope->language_mode()) |
-      UsesSuperField::encode(function_scope->NeedsHomeObject());
+      UsesSuperField::encode(uses_super);
   byte_data_.WriteQuarter(language_and_super);
   return has_data;
 }
@@ -361,7 +367,7 @@ void PreparseDataBuilder::SaveDataForScope(Scope* scope) {
   byte_data_.WriteUint8(scope->scope_type());
 #endif
 
-  uint8_t eval_and_private_recalc =
+  uint8_t scope_data_flags =
       ScopeSloppyEvalCanExtendVarsBit::encode(
           scope->is_declaration_scope() &&
           scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) |
@@ -372,9 +378,12 @@ void PreparseDataBuilder::SaveDataForScope(Scope* scope) {
               ->needs_private_name_context_chain_recalc()) |
       ShouldSaveClassVariableIndexField::encode(
           scope->is_class_scope() &&
-          scope->AsClassScope()->should_save_class_variable_index());
+          scope->AsClassScope()->should_save_class_variable_index()) |
+      ShouldSaveHomeObjectVariableIndexField::encode(
+          scope->should_save_home_object_variable_index());
+
   byte_data_.Reserve(kUint8Size);
-  byte_data_.WriteUint8(eval_and_private_recalc);
+  byte_data_.WriteUint8(scope_data_flags);
 
   if (scope->is_function_scope()) {
     Variable* function = scope->AsDeclarationScope()->function_var();
@@ -686,6 +695,10 @@ void BaseConsumedPreparseData<Data>::RestoreDataForScope(
     var->set_is_used();
     var->ForceContextAllocation();
     scope->AsClassScope()->set_should_save_class_variable_index();
+  }
+  if (ShouldSaveHomeObjectVariableIndexField::decode(scope_data_flags)) {
+    // FIXME: this is prob unnecessary
+    scope->set_should_save_home_object_variable_index();
   }
 
   if (scope->is_function_scope()) {
