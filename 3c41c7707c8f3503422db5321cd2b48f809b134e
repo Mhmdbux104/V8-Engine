@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f59210_8e808443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-16T05:50:30Z",
+      "side": 1,
+      "message": "Hey Clemens,\n\nHere\u0027s a little cleanup for the stack object.\nPlease take a look.\n\ncheers,\nBenedikt",
+      "revId": "3c41c7707c8f3503422db5321cd2b48f809b134e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
