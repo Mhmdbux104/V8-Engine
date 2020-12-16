@@ -16,6 +16,23 @@
       "message": "Tobias: Are you happy with the final pending comment?",
       "revId": "cc548ba5a6b5bb67ee8aaaeb6b30d04334d4ccac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9eeeb34_4502a58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-12-16T10:39:51Z",
+      "side": 1,
+      "message": "Thanks for the reviews. Unless there is a further comment, I will land this CL today.",
+      "revId": "cc548ba5a6b5bb67ee8aaaeb6b30d04334d4ccac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
