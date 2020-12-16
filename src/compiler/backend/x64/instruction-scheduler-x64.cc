@@ -404,6 +404,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Peek:
       return kIsLoadOperation;
 
+    case kX64Pad:
     case kX64Push:
     case kX64Poke:
       return kHasSideEffect;

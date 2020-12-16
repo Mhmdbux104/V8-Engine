@@ -151,6 +151,7 @@ namespace compiler {
   V(X64Lea)                               \
   V(X64Dec32)                             \
   V(X64Inc32)                             \
+  V(X64Pad)                               \
   V(X64Push)                              \
   V(X64Poke)                              \
   V(X64Peek)                              \
