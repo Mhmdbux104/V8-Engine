@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5194572e_11204266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Thanks for the comments. All have been addressed in changeset 9.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2e0e26_95132fec",
@@ -31,6 +48,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "It seems strange to put the FLAG_debug_riscv here.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91629215_765a07aa",
+        "filename": "src/base/macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Resolved in changeset 9.",
+      "parentUuid": "6f2e0e26_95132fec",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af11e9e_3ecc0fc5",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "I reverted this, along with the other formatting changes to unrelated files in changeset 9.",
+      "parentUuid": "d318da3b_63129c9d",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3dc6969_795f26c7",
@@ -65,6 +118,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "Is this a bug you noticed in MIPS64?",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb348ea_e2e89597",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "I confirmed with my colleague that this was a mistake. It is fixed in changeset 9.",
+      "parentUuid": "f3dc6969_795f26c7",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6925c59d_e1e451df",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Yes. It looks like this change was made when I ran `git cl format`. I had assumed it only formatted changed files. This is fixed in changeset 9.",
+      "parentUuid": "f5f3b414_5b804364",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213c8168_1e9adca4",
@@ -99,6 +188,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "If you\u0027d make a tracking bug for this issue that would be good. You can reference the bug in the fixme comment, like // BUG(\u003cbug #\u003e): ...\n\nAlso, include riscv in the name of the flag to prevent confusion (folks might wonder why the flag isn\u0027t being checked in other sections of code dealing with the constant pool).",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07c816d_4ec843e3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Resolved in changeset 9.",
+      "parentUuid": "213c8168_1e9adca4",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8755039e_0ac2a67e",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4207,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Same as above. This is fixed in changeset 9.",
+      "parentUuid": "ddec6594_80c88274",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba93912_7fc2b318",
@@ -133,6 +258,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "Can this FIXME be addressed? I\u0027m cautious about such items that have to do with pointers, out-of-bounds access, etc.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68313954_b8a41953",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Yes, we have resolved this in changeset 9.",
+      "parentUuid": "fba93912_7fc2b318",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6dc5fd5_98ac7c8d",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Good point. This is fixed in changeset 9.",
+      "parentUuid": "e15cc3f0_c292cfc0",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d44ee816_e6539997",
@@ -167,6 +328,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "#error RISCV(32) architecture not supported\n\n(the \"yet\" doesn\u0027t add much)",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe081c2c_aa3b8b11",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "This is fixed in changeset 9.",
+      "parentUuid": "d44ee816_e6539997",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +384,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f86806_9dc8f91c",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "Same problem as above. This is fixed in changeset 9.",
+      "parentUuid": "efb115b3_8969a1dc",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d6794b_a0590377",
@@ -218,6 +415,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "Eliminate this comment line.",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ff61ac_40af524a",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "This is fixed in changeset 9.",
+      "parentUuid": "69d6794b_a0590377",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +454,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0d495b_c5c20205",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "This is fixed in changeset 9.",
+      "parentUuid": "0796d35c_e9b79f46",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eee4324_d7a1633c",
@@ -256,6 +489,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2afd93_0c1a2dbb",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "This is fixed in changeset 9.",
+      "parentUuid": "9eee4324_d7a1633c",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30277162_ae6a45aa",
@@ -269,6 +520,24 @@
       "writtenOn": "2020-12-15T16:58:46Z",
       "side": 1,
       "message": "These commented out lines are confusing. Can this be addressed (the FIXME)?",
+      "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdc1179_17390f8a",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-16T20:08:50Z",
+      "side": 1,
+      "message": "This change should be a part of the larger effort to support the vector extension. I have made a note of this in our issue tracking architecture flags (https://github.com/v8-riscv/v8/issues/98). These comments are removed in changeset 9.",
+      "parentUuid": "30277162_ae6a45aa",
       "revId": "c7c27721b61d03e3eb6a42207a56efbef9c271cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
