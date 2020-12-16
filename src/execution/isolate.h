@@ -1349,6 +1349,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   base::RandomNumberGenerator* fuzzer_rng();
 
+  // A RNG that remains random even when FLAG_random_seed is specified.
+  // This is still NOT a crypto-strong random-number generator, but is
+  // going to provide different random sequences in different processes,
+  // which may be required by some clients.
+  base::RandomNumberGenerator* true_random_number_generator();
+
   // Generates a random number that is non-zero when masked
   // with the provided mask.
   int GenerateIdentityHash(uint32_t mask);
@@ -1817,6 +1823,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   DateCache* date_cache_ = nullptr;
   base::RandomNumberGenerator* random_number_generator_ = nullptr;
   base::RandomNumberGenerator* fuzzer_rng_ = nullptr;
+  base::RandomNumberGenerator* true_random_number_generator_ = nullptr;
   std::atomic<RAILMode> rail_mode_;
   v8::Isolate::AtomicsWaitCallback atomics_wait_callback_ = nullptr;
   void* atomics_wait_callback_data_ = nullptr;
