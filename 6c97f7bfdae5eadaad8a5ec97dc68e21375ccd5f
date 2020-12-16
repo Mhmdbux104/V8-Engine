@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de974d62_3cae35da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-16T11:56:38Z",
+      "side": 1,
+      "message": "LGMT with nits",
+      "revId": "6c97f7bfdae5eadaad8a5ec97dc68e21375ccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d443149_a034fc7e",
+        "filename": "test/mjsunit/protector-cell/iterator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-16T11:56:38Z",
+      "side": 1,
+      "message": "follow-up CL: these two should probably be invalidated as well since\n\n  string_i.__proto__.__proto__ \u003d\u003d\u003d map_i.__proto__.__proto__\n\nis true",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "6c97f7bfdae5eadaad8a5ec97dc68e21375ccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c0df34_3a0c038a",
+        "filename": "test/mjsunit/protector-cell/typedarray-prototype-constructor-1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-16T11:56:38Z",
+      "side": 1,
+      "message": "Here and others: 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6c97f7bfdae5eadaad8a5ec97dc68e21375ccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
