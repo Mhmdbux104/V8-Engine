@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65b81eb_91e5183f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2020-12-17T03:06:04Z",
+      "side": 1,
+      "message": "Reverted the MIPS change in patch set 10.",
+      "revId": "7bb9c1bd91e60d7e99757c8ed5279713caebcb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
