@@ -52,6 +52,24 @@
       "parentUuid": "20d34ade_11be3b38",
       "revId": "bbaa6064e1c97af269ef5b8bf25efe564c4aff97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f72aa39_330ac12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-12-17T11:39:57Z",
+      "side": 1,
+      "message": "Alright, I will abandon this CL since the builders do not close the tree by default",
+      "parentUuid": "0131eab1_1c8584a0",
+      "revId": "bbaa6064e1c97af269ef5b8bf25efe564c4aff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
