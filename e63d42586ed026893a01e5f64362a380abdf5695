@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3522ca3_c70856b6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-17T12:44:26Z",
+      "side": 1,
+      "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4ba12f_f3690a66",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-17T12:44:26Z",
+      "side": 1,
+      "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24f771c_2e2a1237",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-17T12:44:26Z",
+      "side": 1,
+      "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff3a814_87120d8a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-17T12:44:26Z",
+      "side": 1,
+      "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267f2e7f_e5f351ab",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2020-12-17T12:44:26Z",
+      "side": 1,
+      "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
