@@ -61,43 +61,43 @@ struct ExportedFunction {
 DECLARE_EXPORTED_FUNCTION(nop, sigs.v_v(), WASM_CODE({WASM_NOP}))
 
 DECLARE_EXPORTED_FUNCTION(i32_square, sigs.i_i(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(0),
                                      kExprI32Mul}))
 
 DECLARE_EXPORTED_FUNCTION(i64_square, sigs.l_l(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(0),
                                      kExprI64Mul}))
 
 DECLARE_EXPORTED_FUNCTION(f32_square, sigs.f_f(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(0),
                                      kExprF32Mul}))
 
 DECLARE_EXPORTED_FUNCTION(f64_square, sigs.d_d(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(0),
                                      kExprF64Mul}))
 
 DECLARE_EXPORTED_FUNCTION(void_square, sigs.v_i(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(0),
                                      kExprI32Mul, kExprDrop}))
 
 DECLARE_EXPORTED_FUNCTION(add, sigs.i_ii(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(1),
                                      kExprI32Add}))
 
 DECLARE_EXPORTED_FUNCTION(i64_add, sigs.l_ll(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(1),
                                      kExprI64Add}))
 
 DECLARE_EXPORTED_FUNCTION(sum3, sigs.i_iii(),
-                          WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
-                                     WASM_GET_LOCAL(2), kExprI32Add,
+                          WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(1),
+                                     WASM_LOCAL_GET(2), kExprI32Add,
                                      kExprI32Add}))
 
 DECLARE_EXPORTED_FUNCTION(no_args, sigs.i_v(), WASM_CODE({WASM_I32V(42)}))
 
 DECLARE_EXPORTED_FUNCTION(load, sigs.i_i(),
                           WASM_CODE({WASM_LOAD_MEM(MachineType::Int32(),
-                                                   WASM_GET_LOCAL(0))}))
+                                                   WASM_LOCAL_GET(0))}))
 
 // int32_t test(int32_t v0, int32_t v1, int32_t v2, int32_t v3, int32_t v4,
 //              int32_t v5, int32_t v6, int32_t v7, int32_t v8, int32_t v9) {
@@ -109,10 +109,10 @@ static const ValueType kIntTypes11[11] = {
 static FunctionSig i_iiiiiiiiii(1, 10, kIntTypes11);
 DECLARE_EXPORTED_FUNCTION(
     sum10, &i_iiiiiiiiii,
-    WASM_CODE({WASM_GET_LOCAL(0), WASM_GET_LOCAL(1), WASM_GET_LOCAL(2),
-               WASM_GET_LOCAL(3), WASM_GET_LOCAL(4), WASM_GET_LOCAL(5),
-               WASM_GET_LOCAL(6), WASM_GET_LOCAL(7), WASM_GET_LOCAL(8),
-               WASM_GET_LOCAL(9), kExprI32Add, kExprI32Add, kExprI32Add,
+    WASM_CODE({WASM_LOCAL_GET(0), WASM_LOCAL_GET(1), WASM_LOCAL_GET(2),
+               WASM_LOCAL_GET(3), WASM_LOCAL_GET(4), WASM_LOCAL_GET(5),
+               WASM_LOCAL_GET(6), WASM_LOCAL_GET(7), WASM_LOCAL_GET(8),
+               WASM_LOCAL_GET(9), kExprI32Add, kExprI32Add, kExprI32Add,
                kExprI32Add, kExprI32Add, kExprI32Add, kExprI32Add, kExprI32Add,
                kExprI32Add}))
 
@@ -124,9 +124,9 @@ static const ValueType kMixedTypes5[5] = {kWasmF64, kWasmI32, kWasmI64,
 static FunctionSig d_ilfd(1, 4, kMixedTypes5);
 DECLARE_EXPORTED_FUNCTION(
     sum_mixed, &d_ilfd,
-    WASM_CODE({WASM_GET_LOCAL(2), kExprF64ConvertF32, WASM_GET_LOCAL(3),
-               kExprF64Add, WASM_GET_LOCAL(0), kExprF64UConvertI32, kExprF64Add,
-               WASM_GET_LOCAL(1), kExprF64UConvertI64, kExprF64Add}))
+    WASM_CODE({WASM_LOCAL_GET(2), kExprF64ConvertF32, WASM_LOCAL_GET(3),
+               kExprF64Add, WASM_LOCAL_GET(0), kExprF64UConvertI32, kExprF64Add,
+               WASM_LOCAL_GET(1), kExprF64UConvertI64, kExprF64Add}))
 
 // float f32_square_deopt(float f32) {
 //   static int count = 0;
@@ -140,14 +140,14 @@ DECLARE_EXPORTED_FUNCTION_WITH_LOCALS(
     WASM_CODE(
         {WASM_STORE_MEM(
              MachineType::Int32(), WASM_I32V(1024),
-             WASM_TEE_LOCAL(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
+             WASM_LOCAL_TEE(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
                                                           WASM_I32V(1024)),
                                             WASM_ONE))),
          WASM_BLOCK(
-             WASM_BR_IF(0, WASM_I32_NE(WASM_GET_LOCAL(1),
+             WASM_BR_IF(0, WASM_I32_NE(WASM_LOCAL_GET(1),
                                        WASM_I32V(kDeoptLoopCount))),
-             WASM_CALL_FUNCTION(0, WASM_F64_CONVERT_F32(WASM_GET_LOCAL(0)))),
-         WASM_F32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0))}))
+             WASM_CALL_FUNCTION(0, WASM_F64_CONVERT_F32(WASM_LOCAL_GET(0)))),
+         WASM_F32_MUL(WASM_LOCAL_GET(0), WASM_LOCAL_GET(0))}))
 
 // double f64_square_deopt(double f64) {
 //   static int count = 0;
@@ -161,13 +161,13 @@ DECLARE_EXPORTED_FUNCTION_WITH_LOCALS(
     WASM_CODE(
         {WASM_STORE_MEM(
              MachineType::Int32(), WASM_I32V(1028),
-             WASM_TEE_LOCAL(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
+             WASM_LOCAL_TEE(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
                                                           WASM_I32V(1028)),
                                             WASM_ONE))),
-         WASM_BLOCK(WASM_BR_IF(0, WASM_I32_NE(WASM_GET_LOCAL(1),
+         WASM_BLOCK(WASM_BR_IF(0, WASM_I32_NE(WASM_LOCAL_GET(1),
                                               WASM_I32V(kDeoptLoopCount))),
-                    WASM_CALL_FUNCTION(0, WASM_GET_LOCAL(0))),
-         WASM_F64_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0))}))
+                    WASM_CALL_FUNCTION(0, WASM_LOCAL_GET(0))),
+         WASM_F64_MUL(WASM_LOCAL_GET(0), WASM_LOCAL_GET(0))}))
 
 // int32_t i32_square_deopt(int32_t i32) {
 //   static int count = 0;
@@ -181,14 +181,14 @@ DECLARE_EXPORTED_FUNCTION_WITH_LOCALS(
     WASM_CODE(
         {WASM_STORE_MEM(
              MachineType::Int32(), WASM_I32V(1032),
-             WASM_TEE_LOCAL(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
+             WASM_LOCAL_TEE(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
                                                           WASM_I32V(1032)),
                                             WASM_ONE))),
          WASM_BLOCK(
-             WASM_BR_IF(0, WASM_I32_NE(WASM_GET_LOCAL(1),
+             WASM_BR_IF(0, WASM_I32_NE(WASM_LOCAL_GET(1),
                                        WASM_I32V(kDeoptLoopCount))),
-             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I32(WASM_GET_LOCAL(0)))),
-         WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0))}))
+             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I32(WASM_LOCAL_GET(0)))),
+         WASM_I32_MUL(WASM_LOCAL_GET(0), WASM_LOCAL_GET(0))}))
 
 // int64_t i64_square_deopt(int64_t i64) {
 //   static int count = 0;
@@ -202,14 +202,14 @@ DECLARE_EXPORTED_FUNCTION_WITH_LOCALS(
     WASM_CODE(
         {WASM_STORE_MEM(
              MachineType::Int32(), WASM_I32V(1036),
-             WASM_TEE_LOCAL(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
+             WASM_LOCAL_TEE(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
                                                           WASM_I32V(1036)),
                                             WASM_ONE))),
          WASM_BLOCK(
-             WASM_BR_IF(0, WASM_I32_NE(WASM_GET_LOCAL(1),
+             WASM_BR_IF(0, WASM_I32_NE(WASM_LOCAL_GET(1),
                                        WASM_I32V(kDeoptLoopCount))),
-             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I64(WASM_GET_LOCAL(0)))),
-         WASM_I64_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0))}))
+             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I64(WASM_LOCAL_GET(0)))),
+         WASM_I64_MUL(WASM_LOCAL_GET(0), WASM_LOCAL_GET(0))}))
 
 // void void_square_deopt(int32_t i32) {
 //   static int count = 0;
@@ -222,13 +222,13 @@ DECLARE_EXPORTED_FUNCTION_WITH_LOCALS(
     WASM_CODE(
         {WASM_STORE_MEM(
              MachineType::Int32(), WASM_I32V(1040),
-             WASM_TEE_LOCAL(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
+             WASM_LOCAL_TEE(1, WASM_I32_ADD(WASM_LOAD_MEM(MachineType::Int32(),
                                                           WASM_I32V(1040)),
                                             WASM_ONE))),
          WASM_BLOCK(
-             WASM_BR_IF(0, WASM_I32_NE(WASM_GET_LOCAL(1),
+             WASM_BR_IF(0, WASM_I32_NE(WASM_LOCAL_GET(1),
                                        WASM_I32V(kDeoptLoopCount))),
-             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I32(WASM_GET_LOCAL(0))))}))
+             WASM_CALL_FUNCTION(0, WASM_F64_SCONVERT_I32(WASM_LOCAL_GET(0))))}))
 
 class FastJSWasmCallTester {
  public:
