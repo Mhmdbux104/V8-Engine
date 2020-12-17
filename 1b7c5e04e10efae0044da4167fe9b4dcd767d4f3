@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fa56f4_6e19f29a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-17T15:29:29Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nI guess you\u0027ll need the full set of owners to LGTM though.",
+      "revId": "1b7c5e04e10efae0044da4167fe9b4dcd767d4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
