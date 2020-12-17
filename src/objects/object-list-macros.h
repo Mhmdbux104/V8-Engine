@@ -280,7 +280,6 @@ class ZoneForwardList;
   V(JSRegExpPrototype)                       \
   V(JSPromisePrototype)                      \
   V(JSSetPrototype)                          \
-  V(JSIteratorPrototype)                     \
   V(JSArrayIteratorPrototype)                \
   V(JSMapIteratorPrototype)                  \
   V(JSTypedArrayPrototype)                   \

@@ -155,9 +155,6 @@ extern class JSTypedArrayPrototype extends JSPrototype
 extern class JSSetPrototype extends JSPrototype
     generates 'TNode<JSObject>';
 @doNotGenerateCast
-extern class JSIteratorPrototype extends JSPrototype
-    generates 'TNode<JSObject>';
-@doNotGenerateCast
 extern class JSArrayIteratorPrototype extends JSPrototype
     generates 'TNode<JSObject>';
 @doNotGenerateCast

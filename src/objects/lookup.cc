@@ -317,13 +317,6 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
       if (Protectors::IsMapIteratorLookupChainIntact(isolate)) {
         Protectors::InvalidateMapIteratorLookupChain(isolate);
       }
-    } else if (receiver->IsJSIteratorPrototype()) {
-      if (Protectors::IsMapIteratorLookupChainIntact(isolate)) {
-        Protectors::InvalidateMapIteratorLookupChain(isolate);
-      }
-      if (Protectors::IsSetIteratorLookupChainIntact(isolate)) {
-        Protectors::InvalidateSetIteratorLookupChain(isolate);
-      }
     } else if (isolate->IsInAnyContext(
                    *receiver, Context::INITIAL_STRING_PROTOTYPE_INDEX)) {
       // Setting the Symbol.iterator property of String.prototype invalidates

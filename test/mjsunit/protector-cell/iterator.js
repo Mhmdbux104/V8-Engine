@@ -10,7 +10,7 @@ assertTrue(%StringIteratorProtector());
 assertTrue(%ArrayIteratorProtector());
 const iteratorPrototype = Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()))
 Object.defineProperty(iteratorPrototype, Symbol.iterator, { value: {} });
-assertFalse(%SetIteratorProtector());
-assertFalse(%MapIteratorProtector());
+assertTrue(%SetIteratorProtector());
+assertTrue(%MapIteratorProtector());
 assertTrue(%StringIteratorProtector());
 assertTrue(%ArrayIteratorProtector());
