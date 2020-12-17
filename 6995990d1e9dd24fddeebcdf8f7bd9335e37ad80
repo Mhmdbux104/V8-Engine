@@ -120,6 +120,24 @@
       "message": "execution/ lgtm",
       "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7154eeb_bec55bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-17T11:05:45Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "904e17bd_80fad0fb",
+      "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
