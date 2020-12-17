@@ -34,6 +34,23 @@
       "parentUuid": "6c79121d_7bf13754",
       "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08814eb_1621ca1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-17T09:08:57Z",
+      "side": 1,
+      "message": "I would also need a +1 by a owner of src/compiler.",
+      "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
