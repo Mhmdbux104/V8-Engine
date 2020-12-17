@@ -2372,19 +2372,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                                                          kSystemPointerSize);
       } else if (instr->InputAt(0)->IsFloatRegister() ||
                  instr->InputAt(0)->IsDoubleRegister()) {
-        // TODO(titzer): use another machine instruction?
         __ AllocateStackSpace(kDoubleSize);
-        frame_access_state()->IncreaseSPDelta(kDoubleSize / kSystemPointerSize);
+        frame_access_state()->IncreaseSPDelta(1);
         unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
                                                          kDoubleSize);
         __ Movsd(Operand(rsp, 0), i.InputDoubleRegister(0));
       } else if (instr->InputAt(0)->IsSimd128Register()) {
-        // TODO(titzer): use another machine instruction?
         __ AllocateStackSpace(kSimd128Size);
-        frame_access_state()->IncreaseSPDelta(kSimd128Size /
-                                              kSystemPointerSize);
+        frame_access_state()->IncreaseSPDelta(2);
         unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
                                                          kSimd128Size);
+        // TODO(bbudge) Use Movaps when slots are aligned.
         __ Movups(Operand(rsp, 0), i.InputSimd128Register(0));
       } else if (instr->InputAt(0)->IsStackSlot() ||
                  instr->InputAt(0)->IsFloatStackSlot() ||
@@ -2395,8 +2393,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                                                          kSystemPointerSize);
       } else {
         DCHECK(instr->InputAt(0)->IsSimd128StackSlot());
+        // TODO(bbudge) Use Movaps when slots are aligned.
         __ Movups(kScratchDoubleReg, i.InputOperand(0));
-        // TODO(titzer): use another machine instruction?
         __ AllocateStackSpace(kSimd128Size);
         frame_access_state()->IncreaseSPDelta(kSimd128Size /
                                               kSystemPointerSize);

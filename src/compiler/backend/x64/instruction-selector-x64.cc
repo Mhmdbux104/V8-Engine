@@ -1793,12 +1793,18 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
-    // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
-    for (PushParameter input : base::Reversed(*arguments)) {
-      // Skip any alignment holes in pushed nodes. We may have one in case of a
-      // Simd128 stack argument.
-      if (input.node == nullptr) continue;
+    // Push stack arguments by traversing the arguments in reverse order. Null
+    // nodes indicate alignment padding, in which case, adjust SP.
+    int slot = static_cast<int>(arguments->size()) - 1;
+    while (slot >= 0) {
+      const PushParameter& input = (*arguments)[slot];
+      if (input.node == nullptr) {
+        // Push 0 for alignment padding.
+        Emit(kX64Push, g.NoOutput(), g.UseImmediate(0));
+        slot--;
+        continue;
+      }
       if (g.CanBeImmediate(input.node)) {
         Emit(kX64Push, g.NoOutput(), g.UseImmediate(input.node));
       } else if (IsSupported(ATOM) ||
@@ -1811,14 +1817,14 @@ void InstructionSelector::EmitPrepareArguments(
         InstructionOperand outputs[1];
         InstructionOperand inputs[4];
         size_t input_count = 0;
-        InstructionCode opcode = kX64Push;
         AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
             input.node, inputs, &input_count);
-        opcode |= AddressingModeField::encode(mode);
-        Emit(opcode, 0, outputs, input_count, inputs);
+        Emit(kX64Push | AddressingModeField::encode(mode), 0, outputs,
+             input_count, inputs);
       } else {
         Emit(kX64Push, g.NoOutput(), g.UseAny(input.node));
       }
+      slot -= input.location.GetSizeInPointers();
     }
   }
 }

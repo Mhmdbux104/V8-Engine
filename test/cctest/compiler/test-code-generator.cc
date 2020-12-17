@@ -526,8 +526,13 @@ class TestEnvironment : public HandleAndZoneScope {
       if (entry->second > 0) {
         // Keep a map of (MachineRepresentation . std::vector<int>) with
         // allocated slots to pick from for each representation.
+        int num_slots = GetSlotSizeInBytes(rep) / kSystemPointerSize;
+        int mask = num_slots - 1;
+        int misalignment = slot_parameter_n & mask;
+        int padding = (num_slots - misalignment) & mask;
+        slot_parameter_n -= padding;
         int slot = slot_parameter_n;
-        slot_parameter_n -= (GetSlotSizeInBytes(rep) / kSystemPointerSize);
+        slot_parameter_n -= num_slots;
         AddStackSlot(&test_signature, rep, slot);
         entry->second--;
       }
