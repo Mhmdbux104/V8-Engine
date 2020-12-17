@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e3787e_ad5bf42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-17T05:01:26Z",
+      "side": 1,
+      "message": "I\u0027ve elaborated the docs a bit.",
+      "parentUuid": "2a8f8862_e7d72dc5",
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb555f9f_b775d666",
@@ -159,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0fc7b4_6bfc07ba",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-17T05:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e83fc9_9a7098bf",
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0db2e9_d7a6e616",
@@ -172,6 +208,30 @@
       "writtenOn": "2020-12-16T08:10:15Z",
       "side": 1,
       "message": "What do we use this for, anyway? Should we deprecate this in the mid- to long-term future?",
+      "range": {
+        "startLine": 1394,
+        "startChar": 15,
+        "endLine": 1394,
+        "endChar": 34
+      },
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6582809_f10c4d21",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-17T05:01:26Z",
+      "side": 1,
+      "message": "Most of Runtime.evaluate calls in the front-end are routed through ExecutionContext.evaluate which should set this -- so for the front-end it should be easy to migrate. This may be quite common in the wild though (to differentiate between frames and isolated worlds), so I think it rather puts it more to the long-term bucket.",
+      "parentUuid": "4a0db2e9_d7a6e616",
       "range": {
         "startLine": 1394,
         "startChar": 15,
