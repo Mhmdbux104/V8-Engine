@@ -16,6 +16,23 @@
       "message": "PTAL, Maya as an owner, Clemens for the CL in general.",
       "revId": "a06c39ca0741730a7ac74bfad8d334f4a30fc54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebdd407_4aa63ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-12-17T15:27:57Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "a06c39ca0741730a7ac74bfad8d334f4a30fc54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
