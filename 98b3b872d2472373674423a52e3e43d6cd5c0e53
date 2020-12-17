@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02972677_f7008876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-17T05:01:16Z",
+      "side": 1,
+      "message": "Resolving and submitting.",
+      "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041d77a7_3ec36c9c",
@@ -100,6 +117,24 @@
       "side": 1,
       "message": "Yea, you found the more detailed check in assembler, not sure why there is this difference.",
       "parentUuid": "041d77a7_3ec36c9c",
+      "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d03e786_3973e237",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-17T05:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3b565f_cecefb26",
       "revId": "98b3b872d2472373674423a52e3e43d6cd5c0e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
