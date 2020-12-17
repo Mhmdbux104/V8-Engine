@@ -86,6 +86,23 @@
       "message": "Adding Jakob to reviewers.\nNeed a +1 by a owner of src/execution for a small change to isolate.h.",
       "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9546041f_a71ea381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-17T09:14:12Z",
+      "side": 1,
+      "message": "Jakob is already on vacation.\n\nIgor, could you take a look at isolate.h?",
+      "revId": "6995990d1e9dd24fddeebcdf8f7bd9335e37ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
