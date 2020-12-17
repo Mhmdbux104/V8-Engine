@@ -16,6 +16,46 @@
       "message": "TBR\u0027ing since this is just updating the list of built-in tracing categories to unbreak the Perfetto bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20perfetto%20-%20builder/10485/overview",
       "revId": "d6823c7e7f84853bc74502742349a4d79b8c12d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176a7762_cff98ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-17T17:40:56Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "d6823c7e7f84853bc74502742349a4d79b8c12d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a71f918_7917a261",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-12-17T17:40:56Z",
+      "side": 1,
+      "message": "Should it replace v8.wasm.detailed here? I don\u0027t know what this perfetto::Category::Group here is, but I think the trace event that I changed is the reason why v8.wasm.detailed is here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 56,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "d6823c7e7f84853bc74502742349a4d79b8c12d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
