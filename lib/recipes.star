@@ -97,6 +97,6 @@ build_recipe(
     name = "recipe:v8/presubmit",
 )
 
-infra_recipe(
+build_recipe(
     name = "recipe:lkgr_finder",
 )
