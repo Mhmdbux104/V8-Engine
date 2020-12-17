@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "240059e6_639165e8",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-17T02:19:41Z",
+      "side": 1,
+      "message": "Ah, debuggerId in particular wouldn\u0027t be a good choice because it\u0027s only exposed through the Debugger domain, whereas we need it for Runtime. We could go with IsolateId instead, but it requires an explicit request on part of the client right now, so is also a bit cumbersome. I spelled it out in the design doc.",
+      "parentUuid": "e1e843ab_c2c37813",
+      "range": {
+        "startLine": 1229,
+        "startChar": 8,
+        "endLine": 1229,
+        "endChar": 53
+      },
+      "revId": "8404fe49a1124254afb5d29c1c2d62c9da994086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29e83fc9_9a7098bf",
         "filename": "include/js_protocol.pdl",
         "patchSetId": 2
