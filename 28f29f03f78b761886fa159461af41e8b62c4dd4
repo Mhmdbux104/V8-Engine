@@ -16,6 +16,23 @@
       "message": "Just missing a LGTM for src/deoptimizer/deoptimizer.cc;h \n",
       "revId": "28f29f03f78b761886fa159461af41e8b62c4dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dcb5a9_59221153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2020-12-18T10:45:53Z",
+      "side": 1,
+      "message": "Hi @Clemens, now with js-to-wasm wrapper inlining this test is brittle: test/inspector/cpu-profiler/console-profile-wasm.js.\nIn release builds it might happen that the profiler never see the expected \"js-to-wasm:i:i\" because the test function is compiled by TF before Liftoff has a chance to run, and the TF code does not have the \"js-to-wasm:i:i\" wrapper.\nHow should we modify this test? ",
+      "revId": "28f29f03f78b761886fa159461af41e8b62c4dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
