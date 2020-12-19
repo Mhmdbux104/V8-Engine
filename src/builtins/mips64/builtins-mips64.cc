@@ -3420,6 +3420,39 @@ void Builtins::Generate_DynamicCheckMapsTrampoline(MacroAssembler* masm) {
   // to save all CallerSaved registers too.
   if (FLAG_debug_code) registers |= kJSCallerSaved;
   __ SaveRegisters(registers);
+
+// Load the immediate arguments from the deopt exit to pass to the builtin.
+#if defined(V8_TARGET_BIG_ENDIAN)
+  constexpr int32_t kLowWordOffset = 4;
+  constexpr int32_t kHighWordOffset = 0;
+#elif defined(V8_TARGET_LITTLE_ENDIAN)
+  constexpr int32_t kLowWordOffset = 0;
+  constexpr int32_t kHighWordOffset = 4;
+#endif
+  Register slot_arg =
+      descriptor.GetRegisterParameter(DynamicCheckMapsDescriptor::kSlot);
+  Register handler_arg =
+      descriptor.GetRegisterParameter(DynamicCheckMapsDescriptor::kHandler);
+  __ Ld(handler_arg, MemOperand(fp, CommonFrameConstants::kCallerPCOffset));
+  __ Ulw(slot_arg, MemOperand(handler_arg,
+                              Deoptimizer::kEagerWithResumeImmedArgs1PcOffset +
+                                  kLowWordOffset));
+  __ Ulw(
+      kScratchReg,
+      MemOperand(handler_arg, Deoptimizer::kEagerWithResumeImmedArgs1PcOffset +
+                                  kHighWordOffset));
+  __ dsll32(kScratchReg, kScratchReg, 0);
+  __ or_(slot_arg, kScratchReg, slot_arg);
+  __ Ulw(
+      kScratchReg,
+      MemOperand(handler_arg, Deoptimizer::kEagerWithResumeImmedArgs2PcOffset +
+                                  kLowWordOffset));
+  __ Ulw(
+      handler_arg,
+      MemOperand(handler_arg, Deoptimizer::kEagerWithResumeImmedArgs2PcOffset +
+                                  kHighWordOffset));
+  __ dsll32(handler_arg, handler_arg, 0);
+  __ or_(handler_arg, kScratchReg, handler_arg);
   __ Call(BUILTIN_CODE(masm->isolate(), DynamicCheckMaps),
           RelocInfo::CODE_TARGET);
 
