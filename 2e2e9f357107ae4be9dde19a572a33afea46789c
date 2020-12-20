@@ -101,6 +101,23 @@
       "message": "Oops, Yang is not even CCed anymore.\nAdding back, please LGTM as an owner.",
       "revId": "2e2e9f357107ae4be9dde19a572a33afea46789c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57c92f5_654c2b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-20T19:26:24Z",
+      "side": 1,
+      "message": "Sorry for the long delay!",
+      "revId": "2e2e9f357107ae4be9dde19a572a33afea46789c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
