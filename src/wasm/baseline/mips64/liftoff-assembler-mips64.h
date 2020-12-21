@@ -98,8 +98,9 @@ inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, MemOperand src,
       assm->Lw(dst.gp(), src);
       break;
     case ValueType::kI64:
-    case ValueType::kRef:
     case ValueType::kOptRef:
+    case ValueType::kRef:
+    case ValueType::kRtt:
       assm->Ld(dst.gp(), src);
       break;
     case ValueType::kF32:
@@ -121,16 +122,19 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
   MemOperand dst(base, offset);
   switch (type.kind()) {
     case ValueType::kI32:
-      assm->Usw(src.gp(), dst);
+      assm->Sw(src.gp(), dst);
       break;
     case ValueType::kI64:
-      assm->Usd(src.gp(), dst);
+    case ValueType::kOptRef:
+    case ValueType::kRef:
+    case ValueType::kRtt:
+      assm->Sd(src.gp(), dst);
       break;
     case ValueType::kF32:
-      assm->Uswc1(src.fp(), dst, t8);
+      assm->Swc1(src.fp(), dst);
       break;
     case ValueType::kF64:
-      assm->Usdc1(src.fp(), dst, t8);
+      assm->Sdc1(src.fp(), dst);
       break;
     case ValueType::kS128:
       assm->st_b(src.fp().toW(), dst);
@@ -644,28 +648,7 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 
 void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
   RecordUsedSpillOffset(offset);
-  MemOperand dst = liftoff::GetStackSlot(offset);
-  switch (type.kind()) {
-    case ValueType::kI32:
-      Sw(reg.gp(), dst);
-      break;
-    case ValueType::kI64:
-    case ValueType::kRef:
-    case ValueType::kOptRef:
-      Sd(reg.gp(), dst);
-      break;
-    case ValueType::kF32:
-      Swc1(reg.fp(), dst);
-      break;
-    case ValueType::kF64:
-      TurboAssembler::Sdc1(reg.fp(), dst);
-      break;
-    case ValueType::kS128:
-      TurboAssembler::st_b(reg.fp().toW(), dst);
-      break;
-    default:
-      UNREACHABLE();
-  }
+  liftoff::Store(this, fp, -offset, reg, type);
 }
 
 void LiftoffAssembler::Spill(int offset, WasmValue value) {
@@ -673,49 +656,25 @@ void LiftoffAssembler::Spill(int offset, WasmValue value) {
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (value.type().kind()) {
     case ValueType::kI32: {
-      LiftoffRegister tmp = GetUnusedRegister(kGpReg, {});
-      TurboAssembler::li(tmp.gp(), Operand(value.to_i32()));
-      Sw(tmp.gp(), dst);
+      Register src = GetUnusedRegister(kGpReg, {}).gp();
+      li(src, Operand(value.to_i32()));
+      Sw(src, dst);
       break;
     }
-    case ValueType::kI64:
-    case ValueType::kRef:
-    case ValueType::kOptRef: {
-      LiftoffRegister tmp = GetUnusedRegister(kGpReg, {});
-      TurboAssembler::li(tmp.gp(), value.to_i64());
-      Sd(tmp.gp(), dst);
+    case ValueType::kI64: {
+      Register src = GetUnusedRegister(kGpReg, {}).gp();
+      li(src, value.to_i64());
+      Sd(src, dst);
       break;
     }
     default:
-      // kWasmF32 and kWasmF64 are unreachable, since those
-      // constants are not tracked.
+      // We do not track f32 and f64 constants, hence they are unreachable.
       UNREACHABLE();
   }
 }
 
 void LiftoffAssembler::Fill(LiftoffRegister reg, int offset, ValueType type) {
-  MemOperand src = liftoff::GetStackSlot(offset);
-  switch (type.kind()) {
-    case ValueType::kI32:
-      Lw(reg.gp(), src);
-      break;
-    case ValueType::kI64:
-    case ValueType::kRef:
-    case ValueType::kOptRef:
-      Ld(reg.gp(), src);
-      break;
-    case ValueType::kF32:
-      Lwc1(reg.fp(), src);
-      break;
-    case ValueType::kF64:
-      TurboAssembler::Ldc1(reg.fp(), src);
-      break;
-    case ValueType::kS128:
-      TurboAssembler::ld_b(reg.fp().toW(), src);
-      break;
-    default:
-      UNREACHABLE();
-  }
+  liftoff::Load(this, reg, liftoff::GetStackSlot(offset), type);
 }
 
 void LiftoffAssembler::FillI64Half(Register, int offset, RegPairHalf) {
@@ -1340,10 +1299,14 @@ void LiftoffAssembler::emit_cond_jump(LiftoffCondition liftoff_cond,
                                       Label* label, ValueType type,
                                       Register lhs, Register rhs) {
   Condition cond = liftoff::ToCondition(liftoff_cond);
-  if (rhs != no_reg) {
-    TurboAssembler::Branch(label, cond, lhs, Operand(rhs));
-  } else {
+  if (rhs == no_reg) {
+    DCHECK(type == kWasmI32 || type == kWasmI64);
     TurboAssembler::Branch(label, cond, lhs, Operand(zero_reg));
+  } else {
+    DCHECK((type == kWasmI32 || type == kWasmI64) ||
+           (type.is_reference_type() &&
+            (liftoff_cond == kEqual || liftoff_cond == kUnequal)));
+    TurboAssembler::Branch(label, cond, lhs, Operand(rhs));
   }
 }
 
@@ -2897,7 +2860,26 @@ void LiftoffAssembler::CallC(const wasm::FunctionSig* sig,
 
   int arg_bytes = 0;
   for (ValueType param_type : sig->parameters()) {
-    liftoff::Store(this, sp, arg_bytes, *args++, param_type);
+    switch (param_type.kind()) {
+      case ValueType::kI32:
+        Sw(args->gp(), MemOperand(sp, arg_bytes));
+        break;
+      case ValueType::kI64:
+        Sd(args->gp(), MemOperand(sp, arg_bytes));
+        break;
+      case ValueType::kF32:
+        Swc1(args->fp(), MemOperand(sp, arg_bytes));
+        break;
+      case ValueType::kF64:
+        Sdc1(args->fp(), MemOperand(sp, arg_bytes));
+        break;
+      case ValueType::kS128:
+        st_b(args->fp().toW(), MemOperand(sp, arg_bytes));
+        break;
+      default:
+        UNREACHABLE();
+    }
+    args++;
     arg_bytes += param_type.element_size_bytes();
   }
   DCHECK_LE(arg_bytes, stack_bytes);
@@ -2925,9 +2907,26 @@ void LiftoffAssembler::CallC(const wasm::FunctionSig* sig,
 
   // Load potential output value from the buffer on the stack.
   if (out_argument_type != kWasmStmt) {
-    liftoff::Load(this, *next_result_reg, MemOperand(sp, 0), out_argument_type);
+    switch (out_argument_type.kind()) {
+      case ValueType::kI32:
+        Lw(next_result_reg->gp(), MemOperand(sp));
+        break;
+      case ValueType::kI64:
+        Ld(next_result_reg->gp(), MemOperand(sp));
+        break;
+      case ValueType::kF32:
+        Lwc1(next_result_reg->fp(), MemOperand(sp));
+        break;
+      case ValueType::kF64:
+        Ldc1(next_result_reg->fp(), MemOperand(sp));
+        break;
+      case ValueType::kS128:
+        ld_b(next_result_reg->fp().toW(), MemOperand(sp));
+        break;
+      default:
+        UNREACHABLE();
+    }
   }
-
   Daddu(sp, sp, stack_bytes);
 }
 
