@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d81a7e_74edee16",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-21T15:04:12Z",
+      "side": 1,
+      "message": "Aren\u0027t these guaranteed to be \u003c 8? If so, maybe a DCHECK?",
+      "range": {
+        "startLine": 3453,
+        "startChar": 9,
+        "endLine": 3453,
+        "endChar": 27
+      },
+      "revId": "4b8b6bbcdd84855397ed3ce97127f15ce3541e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
