@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf2b848_37ab1ce0",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e6f6e1_caeb7808",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 64
+      },
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f99d0eb_e56c1da0",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-21T10:55:02Z",
       "side": 1,
       "message": "Here and in other macro-assemblers: Add \n\n  DCHECK_LT(lower_limit, higher_limit)",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0332e1b7_8f36cfb7",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f99d0eb_e56c1da0",
       "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "defa81e8_de5e5600",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2009283c_b43019dc",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6447a303_6d65720f",
@@ -71,6 +131,24 @@
       "writtenOn": "2020-12-21T10:55:02Z",
       "side": 1,
       "message": "Here and in other macro-assemblers: Add \n\n  DCHECK_LT(lower_limit, higher_limit)",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "890d8cb3_17e6c8df",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6447a303_6d65720f",
       "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "099bfb26_5b6a1758",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace13c99_40b4e931",
+      "range": {
+        "startLine": 2459,
+        "startChar": 36,
+        "endLine": 2459,
+        "endChar": 51
+      },
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e4f2acf_682970aa",
@@ -111,6 +213,30 @@
       "writtenOn": "2020-12-21T10:22:32Z",
       "side": 1,
       "message": "nit: weird formatting",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 103
+      },
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4ead82_8e851b96",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4f2acf_682970aa",
       "range": {
         "startLine": 63,
         "startChar": 19,
