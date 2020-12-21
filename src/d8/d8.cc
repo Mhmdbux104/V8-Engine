@@ -954,6 +954,7 @@ struct DynamicImportData {
                     Local<String> specifier_,
                     Local<Promise::Resolver> resolver_)
       : isolate(isolate_) {
+    printf("newwwww this=%p size=%lu\n", this, sizeof(DynamicImportData));
     referrer.Reset(isolate, referrer_);
     specifier.Reset(isolate, specifier_);
     resolver.Reset(isolate, resolver_);
@@ -982,9 +983,9 @@ struct ModuleResolutionData {
 
 void Shell::ModuleResolutionSuccessCallback(
     const FunctionCallbackInfo<Value>& info) {
-  std::unique_ptr<ModuleResolutionData> module_resolution_data(
+  ModuleResolutionData* module_resolution_data =
       static_cast<ModuleResolutionData*>(
-          info.Data().As<v8::External>()->Value()));
+          info.Data().As<v8::External>()->Value());
   Isolate* isolate(module_resolution_data->isolate);
   HandleScope handle_scope(isolate);
 
@@ -992,6 +993,7 @@ void Shell::ModuleResolutionSuccessCallback(
       module_resolution_data->resolver.Get(isolate));
   Local<Value> module_namespace(
       module_resolution_data->module_namespace.Get(isolate));
+  delete module_resolution_data;
 
   PerIsolateData* data = PerIsolateData::Get(isolate);
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
@@ -1002,14 +1004,15 @@ void Shell::ModuleResolutionSuccessCallback(
 
 void Shell::ModuleResolutionFailureCallback(
     const FunctionCallbackInfo<Value>& info) {
-  std::unique_ptr<ModuleResolutionData> module_resolution_data(
+  ModuleResolutionData* module_resolution_data =
       static_cast<ModuleResolutionData*>(
-          info.Data().As<v8::External>()->Value()));
+          info.Data().As<v8::External>()->Value());
   Isolate* isolate(module_resolution_data->isolate);
   HandleScope handle_scope(isolate);
 
   Local<Promise::Resolver> resolver(
       module_resolution_data->resolver.Get(isolate));
+  delete module_resolution_data;
 
   PerIsolateData* data = PerIsolateData::Get(isolate);
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
@@ -1056,14 +1059,15 @@ void Shell::HostInitializeImportMetaObject(Local<Context> context,
 }
 
 void Shell::DoHostImportModuleDynamically(void* import_data) {
-  std::unique_ptr<DynamicImportData> import_data_(
-      static_cast<DynamicImportData*>(import_data));
+  DynamicImportData* import_data_ =
+      static_cast<DynamicImportData*>(import_data);
   Isolate* isolate(import_data_->isolate);
   HandleScope handle_scope(isolate);
 
   Local<String> referrer(import_data_->referrer.Get(isolate));
   Local<String> specifier(import_data_->specifier.Get(isolate));
   Local<Promise::Resolver> resolver(import_data_->resolver.Get(isolate));
+  delete import_data_;
 
   PerIsolateData* data = PerIsolateData::Get(isolate);
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
@@ -2399,13 +2403,10 @@ void Shell::PromiseRejectCallback(v8::PromiseRejectMessage data) {
   }
   if (!exception->IsNativeError() &&
       (message.IsEmpty() || message->GetStackTrace().IsEmpty())) {
-    // If there is no real Error object, manually throw and catch a stack trace.
-    v8::TryCatch try_catch(isolate);
-    try_catch.SetVerbose(true);
-    isolate->ThrowException(v8::Exception::Error(
-        v8::String::NewFromUtf8Literal(isolate, "Unhandled Promise.")));
-    message = try_catch.Message();
-    exception = try_catch.Exception();
+    // If there is no real Error object, manually create a stack trace.
+    exception = v8::Exception::Error(
+        v8::String::NewFromUtf8Literal(isolate, "Unhandled Promise."));
+    message = Exception::CreateMessage(isolate, exception);
   }
   isolate->SetCaptureStackTraceForUncaughtExceptions(capture_exceptions);
 
