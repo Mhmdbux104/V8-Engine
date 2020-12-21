@@ -16,6 +16,24 @@
       "message": "This looks good, but it\u0027s strange to see these added to the macro assembler. Is there some advantage over just declaring them as macros in the code generator?",
       "revId": "473f554fec739f78d9197d40f02ffa9b01c27d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87fbbf4_28e9aa8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-21T01:23:58Z",
+      "side": 1,
+      "message": "Yup, so that Liftoff can reuse this codegen.",
+      "parentUuid": "2b07d323_3884d501",
+      "revId": "473f554fec739f78d9197d40f02ffa9b01c27d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
