@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce250d6_45effeb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T14:49:12Z",
+      "side": 1,
+      "message": "TBR-ing tebbi@ as there is no change in behavior in compiler/ and it\u0027s just a straightforward rewrite",
+      "revId": "51e1d563bc41cffba280cfe3d1ee2c82a1556553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
