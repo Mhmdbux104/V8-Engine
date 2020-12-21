@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bf85bc86196e58cc6325a1a2e05a42fc3dd5cf2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc5dc80_44e63d5a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-12-21T12:07:55Z",
+      "side": 1,
+      "message": "stray semicolon",
+      "revId": "bf85bc86196e58cc6325a1a2e05a42fc3dd5cf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
