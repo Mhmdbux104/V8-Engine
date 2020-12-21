@@ -56,6 +56,30 @@
       },
       "revId": "d6823c7e7f84853bc74502742349a4d79b8c12d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed13ce4_3c59a5db",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2020-12-21T13:26:56Z",
+      "side": 1,
+      "message": "Category groups are used when a single TRACE_EVENT macro belongs to multiple trace categories. Looks like src/compiler/pipeline-statistics.cc is still emitting events both in v8.turbofan and v8.wasm.detailed. Sounds like the latter should be v8.wasm.turbofan now? Let me make that change, but I\u0027ll leave it for you to confirm :)",
+      "parentUuid": "5a71f918_7917a261",
+      "range": {
+        "startLine": 58,
+        "startChar": 56,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "d6823c7e7f84853bc74502742349a4d79b8c12d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
