@@ -16,6 +16,23 @@
       "message": "Clemens for liftoff, Bill for everything else. Ptal, thanks!",
       "revId": "c6180136262bfb3008c9947240077c18ba6dbb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f5fa07_d69ce440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-21T15:06:31Z",
+      "side": 1,
+      "message": "For ia32, you could have an extra scratch register parameter to avoid hard-wiring xmm0.",
+      "revId": "c6180136262bfb3008c9947240077c18ba6dbb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
