@@ -26,6 +26,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f99d0eb_e56c1da0",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-21T10:55:02Z",
+      "side": 1,
+      "message": "Here and in other macro-assemblers: Add \n\n  DCHECK_LT(lower_limit, higher_limit)",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2009283c_b43019dc",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-21T10:55:02Z",
+      "side": 1,
+      "message": "Here and in other macro-assemblers: Add \n\n  DCHECK_LT(lower_limit, higher_limit)",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6447a303_6d65720f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-21T10:55:02Z",
+      "side": 1,
+      "message": "Here and in other macro-assemblers: Add \n\n  DCHECK_LT(lower_limit, higher_limit)",
+      "revId": "3573df4088628e62b61fd0b199df0e3aaa39158e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ace13c99_40b4e931",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 12
