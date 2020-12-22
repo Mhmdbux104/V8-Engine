@@ -16,6 +16,23 @@
       "message": "Review comments addressed, ptal!",
       "revId": "42d6025755106f916ecb3a4a0a6075627602f757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3d21f2_ec8acbb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-12-22T17:34:12Z",
+      "side": 1,
+      "message": "lgtm. Thanks!",
+      "revId": "42d6025755106f916ecb3a4a0a6075627602f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
