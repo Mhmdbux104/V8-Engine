@@ -33,6 +33,24 @@
       "message": "For ia32, you could have an extra scratch register parameter to avoid hard-wiring xmm0.",
       "revId": "c6180136262bfb3008c9947240077c18ba6dbb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc375e0_43fa8867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-22T02:36:55Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll do that in the next patch, thanks :)",
+      "parentUuid": "b5f5fa07_d69ce440",
+      "revId": "c6180136262bfb3008c9947240077c18ba6dbb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
