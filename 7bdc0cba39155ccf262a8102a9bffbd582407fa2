@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb319d2_2d554f86",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-22T07:20:38Z",
+      "side": 1,
+      "message": "Thought L234 does exactly that, but I can move this higher :-)",
+      "parentUuid": "9263df90_90e64c81",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed389244_85dcab7e",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-22T06:09:58Z",
       "side": 1,
       "message": "You don\u0027t need this check anymore, since generateUniqueId() doesn\u0027t return 0.",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992879a0_f7c1c2ad",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-22T07:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed389244_85dcab7e",
       "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dfb940_633047b3",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-22T07:20:38Z",
+      "side": 1,
+      "message": "This DCHECK() is more against something being totally wrong with the underlying implementation of GetNextRandomInt64() rather than it never returning 0. I thought with the probability of latter with reasonable underlying implementation being 1/2^64 is probably not worth of a release check, but we can have it set to 1 the way it was in V8DebuggerId (I don\u0027t want a loop there, because it\u0027s going to be a hang rather than a crash in the case I\u0027m concerned with).",
+      "parentUuid": "1131bf72_81a8f365",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaa6bb9b_41088775",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-12-22T06:09:58Z",
       "side": 1,
       "message": "Nit: Can we add `\u003d 0` to make this explicit?",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9749cca8_0f459fac",
+        "filename": "test/inspector/isolate-data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-22T07:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa6bb9b_41088775",
       "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
