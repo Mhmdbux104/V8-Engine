@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5850104a_e5c7593a",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-22T14:45:24Z",
+      "side": 1,
+      "message": "Also check that feature is AVX or AVX2?",
+      "range": {
+        "startLine": 3540,
+        "startChar": 0,
+        "endLine": 3540,
+        "endChar": 29
+      },
+      "revId": "6124760293050a11bca65bfa415291fd403a03f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
