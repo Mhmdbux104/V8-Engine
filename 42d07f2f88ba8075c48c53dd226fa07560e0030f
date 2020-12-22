@@ -16,6 +16,24 @@
       "message": "What if dst \u003d\u003d src1 or dst \u003d\u003d src2?",
       "revId": "42d07f2f88ba8075c48c53dd226fa07560e0030f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3404b94_cb296ea4",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-22T12:33:16Z",
+      "side": 1,
+      "message": "That cannot happen because liftoff-compiler pins src1 and src2 https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d2624;drc\u003d1215f2a83b6d8a02b29ea69960ea395776383502\nPerhaps I should add a DCHECK here.",
+      "parentUuid": "8fc3b67d_022ccdad",
+      "revId": "42d07f2f88ba8075c48c53dd226fa07560e0030f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
