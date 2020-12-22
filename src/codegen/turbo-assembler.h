@@ -17,6 +17,10 @@ namespace internal {
 
 // Common base class for platform-specific TurboAssemblers containing
 // platform-independent bits.
+// You will encounter two subclasses, TurboAssembler (derives from
+// TurboAssembler), and MacroAssembler (derives from TurboAssembler). The main
+// difference is that MacroAssembler is allowed to access the isolate,
+// TurboAssembler is not. Thus, TurboAssembler can be used on worker threads.
 class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
  public:
   // Constructors are declared public to inherit them in derived classes
