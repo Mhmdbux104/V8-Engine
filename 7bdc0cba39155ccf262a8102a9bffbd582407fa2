@@ -16,6 +16,74 @@
       "message": "PTAL -- this is a substitute for https://chromium-review.googlesource.com/c/v8/v8/+/2594534, along the lines we discussed in the doc.",
       "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9263df90_90e64c81",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-22T06:09:58Z",
+      "side": 1,
+      "message": "Can we document the fact that returning 0 here means that the debugger will internally generate a random number?",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed389244_85dcab7e",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-22T06:09:58Z",
+      "side": 1,
+      "message": "You don\u0027t need this check anymore, since generateUniqueId() doesn\u0027t return 0.",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1131bf72_81a8f365",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-22T06:09:58Z",
+      "side": 1,
+      "message": "Does this DCHECK really work? Do we need a loop here to run until there\u0027s a non-zero random number available?",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa6bb9b_41088775",
+        "filename": "test/inspector/isolate-data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-22T06:09:58Z",
+      "side": 1,
+      "message": "Nit: Can we add `\u003d 0` to make this explicit?",
+      "revId": "7bdc0cba39155ccf262a8102a9bffbd582407fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
