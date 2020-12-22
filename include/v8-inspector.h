@@ -229,6 +229,10 @@ class V8_EXPORT V8InspectorClient {
       const StringView& resourceName) {
     return nullptr;
   }
+
+  virtual int64_t generateUniqueId() {
+    return 0;  // The caller would fallback to internally generated id.
+  }
 };
 
 // These stack trace ids are intended to be passed between debuggers and be
