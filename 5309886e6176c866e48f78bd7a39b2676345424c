@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12900bc7_e549f69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T12:51:47Z",
+      "side": 1,
+      "message": "Nice cleanup.",
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da3072a_ef35a29c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T12:51:47Z",
+      "side": 1,
+      "message": "nit: processors",
+      "range": {
+        "startLine": 700,
+        "startChar": 16,
+        "endLine": 700,
+        "endChar": 23
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b799248a_9c25e59b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T12:51:47Z",
+      "side": 1,
+      "message": "nit: shorter than",
+      "range": {
+        "startLine": 704,
+        "startChar": 40,
+        "endLine": 704,
+        "endChar": 46
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad48051_c6767cb1",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T12:51:47Z",
+      "side": 1,
+      "message": "nit: don\u0027t have",
+      "range": {
+        "startLine": 705,
+        "startChar": 32,
+        "endLine": 705,
+        "endChar": 37
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9caaa4_737171df",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T12:51:47Z",
+      "side": 1,
+      "message": "nit: shorter than",
+      "range": {
+        "startLine": 716,
+        "startChar": 32,
+        "endLine": 716,
+        "endChar": 39
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
