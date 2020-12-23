@@ -1686,7 +1686,7 @@ void TurboAssembler::Pshufb(XMMRegister dst, XMMRegister src, Operand mask) {
     DCHECK(!mask.is_reg(dst));
     CpuFeatureScope sse_scope(this, SSSE3);
     if (dst != src) {
-      movapd(dst, src);
+      movdqu(dst, src);
     }
     pshufb(dst, mask);
     return;
