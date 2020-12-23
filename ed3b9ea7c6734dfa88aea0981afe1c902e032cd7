@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537bded0_c08adb59",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-23T13:22:40Z",
+      "side": 1,
+      "message": "It seems like this comment may eventually be repeated. Maybe move it before the whole section of SIMD functions?",
+      "range": {
+        "startLine": 575,
+        "startChar": 69,
+        "endLine": 576,
+        "endChar": 75
+      },
+      "revId": "ed3b9ea7c6734dfa88aea0981afe1c902e032cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
