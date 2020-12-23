@@ -39,6 +39,30 @@
       },
       "revId": "fdb0341f14aa3cca8bbaa703c615fb59be0c6ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed743ba8_57c789bc",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-12-23T03:55:08Z",
+      "side": 1,
+      "message": "Yup, thanks for spotting!",
+      "parentUuid": "419165a6_f7a7de0a",
+      "range": {
+        "startLine": 1428,
+        "startChar": 75,
+        "endLine": 1428,
+        "endChar": 82
+      },
+      "revId": "fdb0341f14aa3cca8bbaa703c615fb59be0c6ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
