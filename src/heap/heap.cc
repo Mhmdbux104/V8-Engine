@@ -3091,8 +3091,8 @@ void Heap::OnMoveEvent(HeapObject target, HeapObject source,
     tracker->MoveEvent(source.address(), target.address(), size_in_bytes);
   }
   if (target.IsSharedFunctionInfo()) {
-    LOG_CODE_EVENT(isolate_, SharedFunctionInfoMoveEvent(source.address(),
-                                                         target.address()));
+    LOG(isolate_,
+        SharedFunctionInfoMoveEvent(source.address(), target.address()));
   }
 
   if (FLAG_verify_predictable) {

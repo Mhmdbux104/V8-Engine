@@ -705,6 +705,7 @@ DEFINE_IMPLICATION(turbo_profiling_verbose, turbo_profiling)
 DEFINE_BOOL(turbo_profiling_log_builtins, false,
             "emit data about basic block usage in builtins to v8.log (requires "
             "that V8 was built with v8_enable_builtins_profiling=true)")
+DEFINE_IMPLICATION(turbo_profiling_log_builtins, log)
 DEFINE_BOOL(turbo_verify_allocation, DEBUG_BOOL,
             "verify register allocation in TurboFan")
 DEFINE_BOOL(turbo_move_optimization, true, "optimize gap moves in TurboFan")
@@ -1057,6 +1058,7 @@ DEFINE_BOOL(track_gc_object_stats, false,
 DEFINE_BOOL(trace_gc_object_stats, false,
             "trace object counts and memory usage")
 DEFINE_BOOL(trace_zone_stats, false, "trace zone memory usage")
+DEFINE_IMPLICATION(trace_zone_stats, log)
 DEFINE_GENERIC_IMPLICATION(
     trace_zone_stats,
     TracingFlags::zone_stats.store(
@@ -1285,6 +1287,8 @@ DEFINE_BOOL(trace_opt_verbose, false,
 DEFINE_IMPLICATION(trace_opt_verbose, trace_opt)
 DEFINE_BOOL(trace_opt_stats, false, "trace optimized compilation statistics")
 DEFINE_BOOL(trace_deopt, false, "trace deoptimization")
+DEFINE_BOOL(log_deopt, false, "Log deoptimization")
+DEFINE_IMPLICATION(log_deopt, trace_deopt)
 DEFINE_BOOL(trace_deopt_verbose, false, "extra verbose deoptimization tracing")
 DEFINE_IMPLICATION(trace_deopt_verbose, trace_deopt)
 DEFINE_BOOL(trace_file_names, false,
@@ -1358,9 +1362,11 @@ DEFINE_BOOL(sampling_heap_profiler_suppress_randomness, false,
 DEFINE_BOOL(use_idle_notification, true,
             "Use idle notification to reduce memory footprint.")
 // ic.cc
-DEFINE_BOOL(trace_ic, false,
-            "trace inline cache state transitions for tools/ic-processor")
-DEFINE_IMPLICATION(trace_ic, log_code)
+DEFINE_BOOL(log_ic, false,
+            "Log inline cache state transitions for tools/ic-processor")
+DEFINE_BOOL(trace_ic, false, "Enables ic tracing and -log_ic")
+DEFINE_IMPLICATION(trace_ic, log_ic)
+DEFINE_IMPLICATION(log_ic, log_code)
 DEFINE_GENERIC_IMPLICATION(
     trace_ic, TracingFlags::ic_stats.store(
                   v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
@@ -1379,9 +1385,9 @@ DEFINE_BOOL(thin_strings, true, "Enable ThinString support")
 DEFINE_BOOL(trace_prototype_users, false,
             "Trace updates to prototype user tracking")
 DEFINE_BOOL(trace_for_in_enumerate, false, "Trace for-in enumerate slow-paths")
-DEFINE_BOOL(trace_maps, false, "trace map creation")
-DEFINE_BOOL(trace_maps_details, true, "also log map details")
-DEFINE_IMPLICATION(trace_maps, log_code)
+DEFINE_BOOL(log_maps, false, "Log map creation")
+DEFINE_BOOL(log_maps_details, true, "Also log map details")
+DEFINE_IMPLICATION(log_maps, log_code)
 
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
@@ -1632,6 +1638,7 @@ DEFINE_IMPLICATION(gdbjit_full, gdbjit)
 DEFINE_IMPLICATION(gdbjit_dump, gdbjit)
 #endif
 DEFINE_NEG_IMPLICATION(gdbjit, compact_code_space)
+DEFINE_IMPLICATION(gdbjit, log)
 
 //
 // Debug only flags
@@ -1715,21 +1722,31 @@ DEFINE_BOOL(logfile_per_isolate, true, "Separate log files for each isolate.")
 DEFINE_BOOL(log, false,
             "Minimal logging (no API, code, GC, suspect, or handles samples).")
 DEFINE_BOOL(log_all, false, "Log all events to the log file.")
+DEFINE_IMPLICATION(log_all, log)
 DEFINE_BOOL(log_api, false, "Log API events to the log file.")
+DEFINE_IMPLICATION(log_api, log)
 DEFINE_BOOL(log_code, false,
             "Log code events to the log file without profiling.")
+DEFINE_IMPLICATION(log_code, log)
 DEFINE_BOOL(log_code_disassemble, false,
             "Log all disassembled code to the log file.")
 DEFINE_IMPLICATION(log_code_disassemble, log_code)
 DEFINE_BOOL(log_handles, false, "Log global handle events.")
+DEFINE_IMPLICATION(log_handles, log)
 DEFINE_BOOL(log_suspect, false, "Log suspect operations.")
+DEFINE_IMPLICATION(log_suspect, log)
 DEFINE_BOOL(log_source_code, false, "Log source code.")
+DEFINE_IMPLICATION(log_source_code, log)
 DEFINE_BOOL(log_function_events, false,
             "Log function events "
             "(parse, compile, execute) separately.")
+DEFINE_IMPLICATION(log_function_events, log)
 
 DEFINE_IMPLICATION(log_all, log_api)
 DEFINE_IMPLICATION(log_all, log_code)
+DEFINE_IMPLICATION(log_all, log_ic)
+DEFINE_IMPLICATION(log_all, log_maps)
+DEFINE_IMPLICATION(log_all, log_deopt)
 DEFINE_IMPLICATION(log_all, log_code_disassemble)
 DEFINE_IMPLICATION(log_all, log_suspect)
 DEFINE_IMPLICATION(log_all, log_handles)
@@ -1751,6 +1768,7 @@ DEFINE_INT(prof_sampling_interval, DEFAULT_PROF_SAMPLING_INTERVAL,
 #undef DEFAULT_PROF_SAMPLING_INTERVAL
 
 DEFINE_BOOL(prof_cpp, false, "Like --prof, but ignore generated code.")
+DEFINE_IMPLICATION(prof_cpp, log)
 DEFINE_BOOL(prof_browser_mode, true,
             "Used with --prof, turns on browser-compatible mode for profiling.")
 
@@ -1760,6 +1778,7 @@ DEFINE_IMPLICATION(prof, prof_cpp)
 DEFINE_IMPLICATION(prof, log_code)
 
 DEFINE_BOOL(ll_prof, false, "Enable low-level linux profiler.")
+DEFINE_IMPLICATION(ll_prof, log)
 
 #if V8_OS_LINUX
 #define DEFINE_PERF_PROF_BOOL(nam, cmt) DEFINE_BOOL(nam, false, cmt)
@@ -1771,6 +1790,7 @@ DEFINE_BOOL(ll_prof, false, "Enable low-level linux profiler.")
 
 DEFINE_PERF_PROF_BOOL(perf_basic_prof,
                       "Enable perf linux profiler (basic support).")
+DEFINE_IMPLICATION(perf_basic_prof, log)
 DEFINE_NEG_IMPLICATION(perf_basic_prof, compact_code_space)
 DEFINE_PERF_PROF_BOOL(
     perf_basic_prof_only_functions,
@@ -1785,6 +1805,7 @@ DEFINE_PERF_PROF_BOOL(
 DEFINE_PERF_PROF_BOOL(
     perf_prof_delete_file,
     "Remove the perf file right after creating it (for testing only).")
+DEFINE_IMPLICATION(perf_prof, log)
 DEFINE_NEG_IMPLICATION(perf_prof, compact_code_space)
 // TODO(v8:8462) Remove implication once perf supports remapping.
 DEFINE_NEG_IMPLICATION(perf_prof, write_protect_code_memory)
@@ -1811,6 +1832,7 @@ DEFINE_STRING(gc_fake_mmap, "/tmp/__v8_gc__",
               "Specify the name of the file for fake gc mmap used in ll_prof")
 DEFINE_BOOL(log_internal_timer_events, false, "Time internal events.")
 DEFINE_IMPLICATION(log_internal_timer_events, prof)
+DEFINE_IMPLICATION(log_internal_timer_events, log)
 
 DEFINE_BOOL(redirect_code_traces, false,
             "output deopt information and disassembly into file "

@@ -1168,10 +1168,9 @@ Handle<ByteArray> BytecodeGenerator::FinalizeSourcePositionTable(
   Handle<ByteArray> source_position_table =
       builder()->ToSourcePositionTable(isolate);
 
-  LOG_CODE_EVENT(isolate,
-                 CodeLinePosInfoRecordEvent(
-                     info_->bytecode_array()->GetFirstBytecodeAddress(),
-                     *source_position_table));
+  LOG(isolate, CodeLinePosInfoRecordEvent(
+                   info_->bytecode_array()->GetFirstBytecodeAddress(),
+                   *source_position_table));
 
   return source_position_table;
 }

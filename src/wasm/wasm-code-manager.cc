@@ -272,8 +272,8 @@ void WasmCode::LogCode(Isolate* isolate, const char* source_url,
                                    source_url, code_offset, script_id));
 
   if (!source_positions().empty()) {
-    LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(instruction_start(),
-                                                       source_positions()));
+    LOG(isolate,
+        CodeLinePosInfoRecordEvent(instruction_start(), source_positions()));
   }
 }
 

@@ -1026,9 +1026,8 @@ void TranslateSourcePositionTable(Isolate* isolate, Handle<BytecodeArray> code,
   Handle<ByteArray> new_source_position_table(
       builder.ToSourcePositionTable(isolate));
   code->set_source_position_table(*new_source_position_table, kReleaseStore);
-  LOG_CODE_EVENT(isolate,
-                 CodeLinePosInfoRecordEvent(code->GetFirstBytecodeAddress(),
-                                            *new_source_position_table));
+  LOG(isolate, CodeLinePosInfoRecordEvent(code->GetFirstBytecodeAddress(),
+                                          *new_source_position_table));
 }
 
 void UpdatePositions(Isolate* isolate, Handle<SharedFunctionInfo> sfi,
