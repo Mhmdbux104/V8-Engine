@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60971757_7bb78e30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-12-24T19:04:58Z",
+      "side": 1,
+      "message": "Hi Yang, \n\nThe test added in https://chromium-review.googlesource.com/c/v8/v8/+/2602948 is running slow on the PPC sim and times out. (ppc sim takes about 40 seconds to run, arm sim takes about 30 seconds).\nThis is not a problem on PPC native.",
+      "revId": "5606a10aace042252d5d5bbd2a1eefb79ce9b255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
