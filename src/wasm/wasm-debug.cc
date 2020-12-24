@@ -36,22 +36,6 @@ namespace wasm {
 
 namespace {
 
-template <bool internal, typename... Args>
-Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
-                                     Args... args) {
-  // Maximum length of a formatted value name ("arg#%d", "local#%d",
-  // "global#%d", i32 constants, i64 constants), including null character.
-  static constexpr int kMaxStrLen = 21;
-  EmbeddedVector<char, kMaxStrLen> value;
-  int len = SNPrintF(value, format, args...);
-  CHECK(len > 0 && len < value.length());
-  Vector<const uint8_t> name =
-      Vector<const uint8_t>::cast(value.SubVector(0, len));
-  return internal
-             ? isolate->factory()->InternalizeString(name)
-             : isolate->factory()->NewStringFromOneByte(name).ToHandleChecked();
-}
-
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   Handle<ByteArray> bytes;
   switch (value.type().kind()) {
@@ -101,19 +85,6 @@ Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   }
   return isolate->factory()->NewWasmValue(
       static_cast<int32_t>(value.type().kind()), bytes);
-}
-
-MaybeHandle<String> GetLocalNameString(Isolate* isolate,
-                                       NativeModule* native_module,
-                                       int func_index, int local_index) {
-  WireBytesRef name_ref =
-      native_module->GetDebugInfo()->GetLocalName(func_index, local_index);
-  ModuleWireBytes wire_bytes{native_module->wire_bytes()};
-  // Bounds were checked during decoding.
-  DCHECK(wire_bytes.BoundsCheck(name_ref));
-  WasmName name = wire_bytes.GetNameOrNull(name_ref);
-  if (name.size() == 0) return {};
-  return isolate->factory()->NewStringFromUtf8(name);
 }
 
 enum ReturnLocation { kAfterBreakpoint, kAfterWasmCall };
@@ -202,15 +173,10 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
                         NONE);
 
   if (instance->has_memory_object()) {
-    Handle<String> name;
     // TODO(duongn): extend the logic when multiple memories are supported.
     const uint32_t memory_index = 0;
-    if (!WasmInstanceObject::GetMemoryNameOrNull(isolate, instance,
-                                                 memory_index)
-             .ToHandle(&name)) {
-      const char* label = "memory%d";
-      name = PrintFToOneByteString<true>(isolate, label, memory_index);
-    }
+    Handle<String> name =
+        WasmInstanceObject::GetMemoryName(isolate, instance, memory_index);
     Handle<WasmMemoryObject> memory_object(instance->memory_object(), isolate);
     JSObject::AddProperty(isolate, module_scope_object, name, memory_object,
                           NONE);
@@ -226,12 +192,8 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
                           globals_obj, NONE);
 
     for (uint32_t i = 0; i < globals.size(); ++i) {
-      Handle<String> name;
-      if (!WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i)
-               .ToHandle(&name)) {
-        const char* label = "global%d";
-        name = PrintFToOneByteString<true>(isolate, label, i);
-      }
+      Handle<String> name =
+          WasmInstanceObject::GetGlobalName(isolate, instance, i);
       WasmValue value =
           WasmInstanceObject::GetGlobalValue(instance, globals[i]);
       Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
@@ -300,11 +262,7 @@ class DebugInfoImpl {
     int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
     DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
     for (int i = 0; i < num_locals; ++i) {
-      Handle<Name> name;
-      if (!GetLocalNameString(isolate, native_module_, function->func_index, i)
-               .ToHandle(&name)) {
-        name = PrintFToOneByteString<true>(isolate, "var%d", i);
-      }
+      Handle<Name> name = GetLocalName(isolate, function->func_index, i);
       WasmValue value =
           GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
       Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
@@ -347,13 +305,30 @@ class DebugInfoImpl {
     return stack_scope_obj;
   }
 
-  WireBytesRef GetLocalName(int func_index, int local_index) {
-    base::MutexGuard guard(&mutex_);
-    if (!local_names_) {
-      local_names_ = std::make_unique<LocalNames>(
-          DecodeLocalNames(native_module_->wire_bytes()));
+  Handle<String> GetLocalName(Isolate* isolate, uint32_t func_index,
+                              uint32_t local_index) {
+    ModuleWireBytes wire_bytes{native_module_->wire_bytes()};
+    WireBytesRef name_ref;
+    {
+      base::MutexGuard guard(&mutex_);
+      if (!local_names_) {
+        local_names_ = std::make_unique<LocalNames>(
+            DecodeLocalNames(wire_bytes.module_bytes()));
+      }
+      name_ref = local_names_->GetName(func_index, local_index);
     }
-    return local_names_->GetName(func_index, local_index);
+    // Bounds were checked during decoding.
+    DCHECK(wire_bytes.BoundsCheck(name_ref));
+    WasmName name_vec = wire_bytes.GetNameOrNull(name_ref);
+    if (!name_vec.empty()) {
+      ScopedVector<char> name(1 + name_vec.size());
+      name[0] = '$';
+      MemCopy(name.begin() + 1, name_vec.begin(), name_vec.size());
+      return isolate->factory()->InternalizeUtf8String(name);
+    }
+    EmbeddedVector<char, 32> name;
+    int len = SNPrintF(name, "$var%u", local_index);
+    return isolate->factory()->InternalizeString(name.SubVector(0, len));
   }
 
   // If the top frame is a Wasm frame and its position is not in the list of
@@ -859,8 +834,9 @@ Handle<JSObject> DebugInfo::GetStackScopeObject(Isolate* isolate, Address pc,
   return impl_->GetStackScopeObject(isolate, pc, fp, debug_break_fp);
 }
 
-WireBytesRef DebugInfo::GetLocalName(int func_index, int local_index) {
-  return impl_->GetLocalName(func_index, local_index);
+Handle<String> DebugInfo::GetLocalName(Isolate* isolate, uint32_t func_index,
+                                       uint32_t local_index) {
+  return impl_->GetLocalName(isolate, func_index, local_index);
 }
 
 void DebugInfo::SetBreakpoint(int func_index, int offset,

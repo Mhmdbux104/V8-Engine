@@ -166,7 +166,8 @@ class V8_EXPORT_PRIVATE DebugInfo {
   Handle<JSObject> GetStackScopeObject(Isolate*, Address pc, Address fp,
                                        Address debug_break_fp);
 
-  WireBytesRef GetLocalName(int func_index, int local_index);
+  Handle<String> GetLocalName(Isolate*, uint32_t func_index,
+                              uint32_t local_index);
 
   void SetBreakpoint(int func_index, int offset, Isolate* current_isolate);
 

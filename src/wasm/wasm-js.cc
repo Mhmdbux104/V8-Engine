@@ -2435,16 +2435,8 @@ std::vector<Handle<String>> GetLocalNames(Handle<WasmInstanceObject> instance,
 
   std::vector<Handle<String>> names;
   for (int i = 0; i < num_locals; ++i) {
-    wasm::WireBytesRef local_name_ref =
-        debug_info->GetLocalName(function.func_index, i);
-    DCHECK(module_wire_bytes.BoundsCheck(local_name_ref));
-    Vector<const char> name_vec =
-        module_wire_bytes.GetNameOrNull(local_name_ref);
-    names.emplace_back(GetNameOrDefault(
-        isolate,
-        name_vec.empty() ? MaybeHandle<String>()
-                         : isolate->factory()->NewStringFromUtf8(name_vec),
-        "$var", i));
+    names.emplace_back(
+        debug_info->GetLocalName(isolate, function.func_index, i));
   }
 
   return names;
@@ -2459,10 +2451,7 @@ Handle<JSMap> GetGlobalNames(Handle<WasmInstanceObject> instance) {
   for (uint32_t i = 0; i < globals.size(); ++i) {
     HandleScope scope(isolate);
     SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetGlobalNameOrNull(
-                                     isolate, instance, i),
-                                 "$global", i),
+                WasmInstanceObject::GetGlobalName(isolate, instance, i),
                 isolate->factory()->NewNumberFromUint(i));
   }
   return names;
@@ -2524,12 +2513,10 @@ Handle<JSMap> GetMemoryNames(Handle<WasmInstanceObject> instance) {
   Handle<JSMap> names = isolate->factory()->NewJSMap();
   uint32_t memory_count = instance->has_memory_object() ? 1 : 0;
   for (uint32_t memory_index = 0; memory_index < memory_count; ++memory_index) {
-    SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetMemoryNameOrNull(
-                                     isolate, instance, memory_index),
-                                 "$memory", memory_index),
-                isolate->factory()->NewNumberFromUint(memory_index));
+    SetMapValue(
+        isolate, names,
+        WasmInstanceObject::GetMemoryName(isolate, instance, memory_index),
+        isolate->factory()->NewNumberFromUint(memory_index));
   }
 
   return names;
@@ -2546,12 +2533,10 @@ Handle<JSMap> GetTableNames(Handle<WasmInstanceObject> instance) {
         handle(WasmTableObject::cast(tables->get(table_index)), isolate);
     if (!func_table->type().is_reference_to(wasm::HeapType::kFunc)) continue;
 
-    SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetTableNameOrNull(
-                                     isolate, instance, table_index),
-                                 "$table", table_index),
-                isolate->factory()->NewNumberFromInt(table_index));
+    SetMapValue(
+        isolate, names,
+        WasmInstanceObject::GetTableName(isolate, instance, table_index),
+        isolate->factory()->NewNumberFromInt(table_index));
   }
   return names;
 }

@@ -574,19 +574,16 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
                                         const wasm::WasmGlobal&);
 
   // Get the name of a global in the given instance by index.
-  static MaybeHandle<String> GetGlobalNameOrNull(Isolate*,
-                                                 Handle<WasmInstanceObject>,
-                                                 uint32_t global_index);
+  static Handle<String> GetGlobalName(Isolate*, Handle<WasmInstanceObject>,
+                                      uint32_t global_index);
 
   // Get the name of a memory in the given instance by index.
-  static MaybeHandle<String> GetMemoryNameOrNull(Isolate*,
-                                                 Handle<WasmInstanceObject>,
-                                                 uint32_t memory_index);
+  static Handle<String> GetMemoryName(Isolate*, Handle<WasmInstanceObject>,
+                                      uint32_t memory_index);
 
   // Get the name of a table in the given instance by index.
-  static MaybeHandle<String> GetTableNameOrNull(Isolate*,
-                                                Handle<WasmInstanceObject>,
-                                                uint32_t table_index);
+  static Handle<String> GetTableName(Isolate*, Handle<WasmInstanceObject>,
+                                     uint32_t table_index);
 
   OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
 

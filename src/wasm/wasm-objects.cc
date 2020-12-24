@@ -1571,31 +1571,73 @@ WasmInstanceObject::GetGlobalBufferAndIndex(Handle<WasmInstanceObject> instance,
   return {handle(instance->tagged_globals_buffer(), isolate), global.offset};
 }
 
+namespace {
+
+// Helper for unpacking a maybe name that makes a default with an index if
+// the name is empty. If the name is not empty, it's prefixed with a $.
+// TODO(bmeurer): Move this somewhere else.
+Handle<String> GetNameOrDefault(Isolate* isolate,
+                                MaybeHandle<String> maybe_name,
+                                const char* default_name_prefix,
+                                unsigned index) {
+  Handle<String> name;
+  if (maybe_name.ToHandle(&name)) {
+    return isolate->factory()
+        ->NewConsString(isolate->factory()->NewStringFromAsciiChecked("$"),
+                        name)
+        .ToHandleChecked();
+  }
+
+  // Maximum length of the default names: $memory-2147483648\0
+  static constexpr int kMaxStrLen = 19;
+  EmbeddedVector<char, kMaxStrLen> value;
+  DCHECK_LT(strlen(default_name_prefix) + /*strlen(kMinInt)*/ 11, kMaxStrLen);
+  int len = SNPrintF(value, "%s%u", default_name_prefix, index);
+  return isolate->factory()->InternalizeString(value.SubVector(0, len));
+}
+
+}  // namespace
+
 // static
-MaybeHandle<String> WasmInstanceObject::GetGlobalNameOrNull(
+Handle<String> WasmInstanceObject::GetGlobalName(
     Isolate* isolate, Handle<WasmInstanceObject> instance,
     uint32_t global_index) {
-  return WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
-      isolate, instance, wasm::ImportExportKindCode::kExternalGlobal,
-      global_index);
+  // TODO(bmeurer): This should probably be on the WasmModuleObject
+  // instead, nothing instance specific.
+  return GetNameOrDefault(
+      isolate,
+      WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
+          isolate, instance, wasm::ImportExportKindCode::kExternalGlobal,
+          global_index),
+      "$global", global_index);
 }
 
 // static
-MaybeHandle<String> WasmInstanceObject::GetMemoryNameOrNull(
+Handle<String> WasmInstanceObject::GetMemoryName(
     Isolate* isolate, Handle<WasmInstanceObject> instance,
     uint32_t memory_index) {
-  return WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
-      isolate, instance, wasm::ImportExportKindCode::kExternalMemory,
-      memory_index);
+  // TODO(bmeurer): This should probably be on the WasmModuleObject
+  // instead, nothing instance specific.
+  return GetNameOrDefault(
+      isolate,
+      WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
+          isolate, instance, wasm::ImportExportKindCode::kExternalMemory,
+          memory_index),
+      "$memory", memory_index);
 }
 
 // static
-MaybeHandle<String> WasmInstanceObject::GetTableNameOrNull(
+Handle<String> WasmInstanceObject::GetTableName(
     Isolate* isolate, Handle<WasmInstanceObject> instance,
     uint32_t table_index) {
-  return WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
-      isolate, instance, wasm::ImportExportKindCode::kExternalTable,
-      table_index);
+  // TODO(bmeurer): This should probably be on the WasmModuleObject
+  // instead, nothing instance specific.
+  return GetNameOrDefault(
+      isolate,
+      WasmInstanceObject::GetNameFromImportsAndExportsOrNull(
+          isolate, instance, wasm::ImportExportKindCode::kExternalTable,
+          table_index),
+      "$table", table_index);
 }
 
 // static
