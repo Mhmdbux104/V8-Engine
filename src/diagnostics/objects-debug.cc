@@ -590,7 +590,9 @@ void ScopeInfo::ScopeInfoVerify(Isolate* isolate) {
   // Code that treats ScopeInfo like a FixedArray expects all values to be
   // tagged.
   for (int i = 0; i < length(); ++i) {
-    Object::VerifyPointer(isolate, get(isolate, i));
+    Object::VerifyPointer(
+        isolate, TaggedField<Object>::load(isolate, *this,
+                                           FixedArray::OffsetOfElementAt(i)));
   }
 }
 

@@ -3819,9 +3819,9 @@ void CppClassGenerator::GenerateClass() {
     const Field& last_field = type_->LastField();
     std::string last_field_item_size =
         std::get<1>(*SizeOf(last_field.name_and_type.type));
-    hdr_ << "  inline int AllocatedSize();\n\n";
+    hdr_ << "  inline int AllocatedSize() const;\n\n";
     inl_ << "template <class D, class P>\n";
-    inl_ << "int " << gen_name_T_ << "::AllocatedSize() {\n";
+    inl_ << "int " << gen_name_T_ << "::AllocatedSize() const {\n";
     inl_ << "  auto slice = "
          << Callable::PrefixNameForCCOutput(
                 type_->GetSliceMacroName(last_field))
@@ -3861,7 +3861,7 @@ void CppClassGenerator::GenerateClass() {
     }
     hdr_ << "    return size;\n";
     hdr_ << "  }\n\n";
-    hdr_ << "  V8_INLINE int32_t AllocatedSize() {\n";
+    hdr_ << "  V8_INLINE int32_t AllocatedSize() const {\n";
     hdr_ << "    return SizeFor(";
     first = true;
     for (auto field : *index_fields) {
@@ -3979,6 +3979,37 @@ void GenerateBoundsDCheck(std::ostream& os, const std::string& index,
   }
   os << "  DCHECK_LT(" << index << ", " << length_expression << ");\n";
 }
+
+struct FunctionParameter {
+  std::string type;
+  std::string name;
+  std::string default_value;  // Can be empty.
+};
+
+void GenerateParameterListForDeclaration(
+    std::ostream& out, const std::vector<FunctionParameter>& params) {
+  PrintCommaSeparatedList(out, params, [](const FunctionParameter& p) {
+    std::string result = p.type + " " + p.name;
+    if (!p.default_value.empty()) {
+      result += " = " + p.default_value;
+    }
+    return result;
+  });
+}
+
+void GenerateParameterListForDefinition(
+    std::ostream& out, const std::vector<FunctionParameter>& params) {
+  PrintCommaSeparatedList(out, params, [](const FunctionParameter& p) {
+    return p.type + " " + p.name;
+  });
+}
+
+void GenerateParameterListForCall(
+    std::ostream& out, const std::vector<FunctionParameter>& params) {
+  PrintCommaSeparatedList(out, params,
+                          [](const FunctionParameter& p) { return p.name; });
+}
+
 }  // namespace
 
 // TODO(sigurds): Keep in sync with DECL_ACCESSORS and ACCESSORS macro.
@@ -4026,12 +4057,28 @@ void CppClassGenerator::GenerateFieldAccessor(const Field& f) {
     hdr_ << "  inline " << get_type << " " << name << "(IsolateRoot isolate"
          << (f.index ? ", int i" : "") << ") const;\n";
   }
-  hdr_ << "  inline void set_" << name << "(" << (f.index ? "int i, " : "")
-       << set_type << " value"
-       << (can_contain_heap_objects
-               ? ", WriteBarrierMode mode = UPDATE_WRITE_BARRIER"
-               : "")
-       << ");\n\n";
+  std::vector<FunctionParameter> set_params;
+  if (f.index) set_params.push_back({"int", "i", ""});
+  set_params.push_back({set_type, "value", ""});
+  if (can_contain_heap_objects) {
+    set_params.push_back({"WriteBarrierMode", "mode", "UPDATE_WRITE_BARRIER"});
+  }
+  hdr_ << "  inline void set_" << name << "(";
+  GenerateParameterListForDeclaration(hdr_, set_params);
+  hdr_ << ");\n";
+
+  // Sequences of alternating loads and stores can block C++ compiler
+  // optimizations because it's hard to prove that the loads and stores aren't
+  // to the same location. If the user wants to store lots of things in a row to
+  // a field whose base offset must be computed from other fields, then it can
+  // be beneficial to call this setter instead.
+  if (!f.offset.has_value()) {
+    hdr_ << "  inline void known_offset_set_" << name << "(int known_offset, ";
+    GenerateParameterListForDeclaration(hdr_, set_params);
+    hdr_ << ");\n";
+  }
+
+  hdr_ << "\n";
 
   // For tagged data, generate the extra getter that derives an IsolateRoot from
   // the current object's pointer.
@@ -4086,19 +4133,31 @@ void CppClassGenerator::GenerateFieldAccessor(const Field& f) {
   // Generate the setter implementation.
   inl_ << "template <class D, class P>\n";
   inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(";
-  if (f.index) {
-    inl_ << "int i, ";
-  }
-  inl_ << set_type << " value";
-  if (can_contain_heap_objects) {
-    inl_ << ", WriteBarrierMode mode";
-  }
+  GenerateParameterListForDefinition(inl_, set_params);
   inl_ << ") {\n";
+
+  if (!f.offset.has_value()) {
+    inl_ << "  known_offset_set_" << name << "(" << class_field_offset << ", ";
+    GenerateParameterListForCall(inl_, set_params);
+    inl_ << ");\n";
+    inl_ << "}\n";
+    inl_ << "template <class D, class P>\n";
+    inl_ << "void " << gen_name_ << "<D, P>::known_offset_set_" << name
+         << "(int known_offset, ";
+    GenerateParameterListForDefinition(inl_, set_params);
+    inl_ << ") {\n";
+    inl_ << "  DCHECK_EQ(known_offset, " << class_field_offset << ");\n";
+    class_field_offset = "known_offset";
+  }
+
+  class_field_plus_index_offset = class_field_offset;
   if (f.index) {
     GenerateBoundsDCheck(inl_, "i", type_, f);
     inl_ << "  int offset = " << class_field_offset << " + i * " << field_size
          << ";\n";
+    class_field_plus_index_offset = "offset";
   }
+
   if (const StructType* struct_type = StructType::DynamicCast(field_type)) {
     for (const Field& struct_field : struct_type->fields()) {
       const Type* struct_field_type = struct_field.name_and_type.type;
