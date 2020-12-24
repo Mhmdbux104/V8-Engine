@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de259e9_5d7f6535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-24T09:31:17Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s a little fix to make the Wasm scope chain consistent with the JavaScript way.\nPlease take a look.\n\ncheers,\nBenedikt",
+      "revId": "9d4177b2bfac922e5393991efada4267d5a30d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
