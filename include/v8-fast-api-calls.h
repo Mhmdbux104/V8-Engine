@@ -263,6 +263,11 @@ struct ApiObject {
   uintptr_t address;
 };
 
+struct FastApiCallbackOptions {
+  bool fallback;
+  ApiObject data;
+};
+
 namespace internal {
 
 template <typename T>
@@ -328,16 +333,31 @@ struct GetCType<T**> : public GetCTypePointerPointerImpl<T> {};
 template <typename T>
 struct GetCType<T*> : public GetCTypePointerImpl<T> {};
 
-template <typename R, bool RaisesException, typename... Args>
+// Helper to count the number of occurances of `T` in `List`
+template <typename T, typename... List>
+struct count : std::integral_constant<int, 0> {};
+template <typename T, typename Head, typename... Rest>
+struct count<T, Head, Rest...>
+    : std::conditional<
+          std::is_same<T, Head>::value,
+          std::integral_constant<int, 1 + count<T, Rest...>::value>,
+          count<T, Rest...>>::type {};
+template <typename T>
+struct count<T> : std::integral_constant<int, 0> {};
+
+template <typename R, typename... Args>
 class CFunctionInfoImpl : public CFunctionInfo {
  public:
-  static constexpr int kFallbackArgCount = (RaisesException ? 1 : 0);
+  static constexpr int kOptionsArgCount =
+      count<FastApiCallbackOptions&, Args...>();
   static constexpr int kReceiverCount = 1;
   CFunctionInfoImpl()
       : return_info_(internal::GetCType<R>::Get()),
-        arg_count_(sizeof...(Args) - kFallbackArgCount),
+        arg_count_(sizeof...(Args) - kOptionsArgCount),
         arg_info_{internal::GetCType<Args>::Get()...} {
-    static_assert(sizeof...(Args) >= kFallbackArgCount + kReceiverCount,
+    static_assert(kOptionsArgCount == 0 || kOptionsArgCount == 1,
+                  "Only one options parameter is supported.");
+    static_assert(sizeof...(Args) >= kOptionsArgCount + kReceiverCount,
                   "The receiver or the fallback argument is missing.");
     static_assert(
         internal::GetCType<R>::Get().GetType() == CTypeInfo::Type::kVoid,
@@ -382,8 +402,9 @@ class V8_EXPORT CFunction {
   }
 
   template <typename F>
+  V8_DEPRECATED("Use CFunction::Make instead.")
   static CFunction MakeWithFallbackSupport(F* func) {
-    return ArgUnwrap<F*>::MakeWithFallbackSupport(func);
+    return ArgUnwrap<F*>::Make(func);
   }
 
   template <typename F>
@@ -397,9 +418,9 @@ class V8_EXPORT CFunction {
 
   CFunction(const void* address, const CFunctionInfo* type_info);
 
-  template <typename R, bool RaisesException, typename... Args>
+  template <typename R, typename... Args>
   static CFunctionInfo* GetCFunctionInfo() {
-    static internal::CFunctionInfoImpl<R, RaisesException, Args...> instance;
+    static internal::CFunctionInfoImpl<R, Args...> instance;
     return &instance;
   }
 
@@ -414,17 +435,9 @@ class V8_EXPORT CFunction {
    public:
     static CFunction Make(R (*func)(Args...)) {
       return CFunction(reinterpret_cast<const void*>(func),
-                       GetCFunctionInfo<R, false, Args...>());
-    }
-    static CFunction MakeWithFallbackSupport(R (*func)(Args...)) {
-      return CFunction(reinterpret_cast<const void*>(func),
-                       GetCFunctionInfo<R, true, Args...>());
+                       GetCFunctionInfo<R, Args...>());
     }
   };
-};
-
-struct FastApiCallbackOptions {
-  bool fallback;
 };
 
 }  // namespace v8

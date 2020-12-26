@@ -5063,19 +5063,26 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
 
   if (fast_api_call_stack_slot_ == nullptr) {
     // Add the { fallback } output parameter.
-    int kAlign = 4;
+    int kAlign = alignof(v8::FastApiCallbackOptions);
     int kSize = sizeof(v8::FastApiCallbackOptions);
     // If this check fails, probably you've added new fields to
     // v8::FastApiCallbackOptions, which means you'll need to write code
     // that initializes and reads from them too (see the Store and Load to
     // fast_api_call_stack_slot_ below).
-    CHECK_EQ(kSize, 1);
+    CHECK_EQ(kSize, 16);
     fast_api_call_stack_slot_ = __ StackSlot(kSize, kAlign);
   }
 
-  // Generate the store to `fast_api_call_stack_slot_`.
+  // Generate the stores to `fast_api_call_stack_slot_`.
   __ Store(StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
-           fast_api_call_stack_slot_, 0, jsgraph()->ZeroConstant());
+           fast_api_call_stack_slot_,
+           offsetof(v8::FastApiCallbackOptions, fallback),
+           jsgraph()->ZeroConstant());
+  __ Store(StoreRepresentation(MachineRepresentation::kTaggedPointer,
+                               kNoWriteBarrier),
+           fast_api_call_stack_slot_,
+           offsetof(v8::FastApiCallbackOptions, data),
+           ??);
 
   MachineSignature::Builder builder(
       graph()->zone(), 1, c_arg_count + FastApiCallNode::kHasErrorInputCount);
@@ -5126,7 +5133,8 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
            target_address, 0, __ IntPtrConstant(0));
 
   // Generate the load from `fast_api_call_stack_slot_`.
-  Node* load = __ Load(MachineType::Int32(), fast_api_call_stack_slot_, 0);
+  Node* load = __ Load(MachineType::Int32(), fast_api_call_stack_slot_,
+                       offsetof(v8::FastApiCallbackOptions, fallback));
 
   TNode<Boolean> cond =
       TNode<Boolean>::UncheckedCast(__ Word32Equal(load, __ Int32Constant(0)));
