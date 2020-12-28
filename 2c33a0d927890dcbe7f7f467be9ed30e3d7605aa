@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73faea9d_9a4c5fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-12-28T16:32:25Z",
+      "side": 1,
+      "message": "lgtm with some small questions",
+      "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4b7147_51e957bf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-12-28T16:32:25Z",
+      "side": 1,
+      "message": "Why the change from unique_ptr? Is it to mirror the manual deletion in the dynamic import callbacks?",
+      "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f202bf2c_a53f7236",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-12-28T16:32:25Z",
+      "side": 1,
+      "message": "Does a regular forward declaration work here instead of a C-style typedef?",
+      "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
