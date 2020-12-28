@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4adc95f2_e68521d6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-28T19:03:04Z",
+      "side": 1,
+      "message": "It seemed weird to use a unique_ptr here:\n- we don\u0027t leak the data out.\n- the callback data is created with `new` directly, in the first place\n\nIn summary, mostly to \"clean up\" :P",
+      "parentUuid": "ea4b7147_51e957bf",
+      "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f202bf2c_a53f7236",
         "filename": "src/d8/d8.h",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-28T16:32:25Z",
       "side": 1,
       "message": "Does a regular forward declaration work here instead of a C-style typedef?",
+      "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ddea6f_f740dba2",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-12-28T19:03:04Z",
+      "side": 1,
+      "message": "I thought I tried and failed... but I\u0027m not sure anymore :P",
+      "parentUuid": "f202bf2c_a53f7236",
       "revId": "2c33a0d927890dcbe7f7f467be9ed30e3d7605aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
