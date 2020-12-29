@@ -781,6 +781,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // --debug-code.
   void AssertPositiveOrZero(Register value);
 
+  // Assert receiver is included in argument count, enabled via --debug-code.
+  void AssertReceiverInArgc(Register argc = x0);
+
 #define DECLARE_FUNCTION(FN, REGTYPE, REG, OP) \
   inline void FN(const REGTYPE REG, const MemOperand& addr);
   LS_MACRO_LIST(DECLARE_FUNCTION)

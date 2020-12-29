@@ -1614,6 +1614,12 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 
   // If overapplication or if the actual argument count is equal to the
   // formal parameter count, no need to push extra undefined values.
+  // TODO(pthier): Remove the following statement once the receiver is included
+  // in the formal parameter count.
+  if (kArgcAdditionForReceiver != 0) {
+    add(expected_parameter_count, expected_parameter_count,
+        Operand(kArgcAdditionForReceiver));
+  }
   sub(expected_parameter_count, expected_parameter_count,
       actual_parameter_count, SetCC);
   b(le, &regular_invoke);
@@ -1639,7 +1645,11 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     str(scratch, MemOperand(dest, kSystemPointerSize, PostIndex));
     sub(num, num, Operand(1), SetCC);
     bind(&check);
-    b(ge, &copy);
+    if (kArgcAdditionForReceiver == 0) {
+      b(ge, &copy);
+    } else {
+      b(gt, &copy);
+    }
   }
 
   // Fill remaining expected arguments with undefined values.
@@ -1663,7 +1673,15 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 #else
   // Check whether the expected and actual arguments count match. If not,
   // setup registers according to contract with ArgumentsAdaptorTrampoline.
-  cmp(expected_parameter_count, actual_parameter_count);
+  // TODO(pthier): Remove the following statement once the receiver is included
+  // in the formal parameter count.
+  Register argc_without_receiver = actual_parameter_count;
+  if (kArgcAdditionForReceiver != 0) {
+    argc_without_receiver = r4;
+    sub(argc_without_receiver, actual_parameter_count,
+        Operand(kArgcAdditionForReceiver));
+  }
+  cmp(expected_parameter_count, argc_without_receiver);
   b(eq, &regular_invoke);
 
   Handle<Code> adaptor = BUILTIN_CODE(isolate(), ArgumentsAdaptorTrampoline);
@@ -2210,6 +2228,13 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object,
     CompareInstanceType(scratch, scratch, ALLOCATION_SITE_TYPE);
     Assert(eq, AbortReason::kExpectedUndefinedOrCell);
     bind(&done_checking);
+  }
+}
+
+void MacroAssembler::AssertReceiverInArgc(Register argc) {
+  if (emit_debug_code()) {
+    cmp(argc, Operand(kArgcAdditionForReceiver));
+    Assert(ge, AbortReason::kExpectedUndefinedOrCell);
   }
 }
 
