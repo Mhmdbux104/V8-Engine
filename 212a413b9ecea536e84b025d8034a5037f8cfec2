@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef121e6f_1d9d07c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-29T19:52:26Z",
+      "side": 1,
+      "message": "Would it be better to handle the case of i32x4 src \u003d\u003d dst in the macro-assembler?",
+      "revId": "212a413b9ecea536e84b025d8034a5037f8cfec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
