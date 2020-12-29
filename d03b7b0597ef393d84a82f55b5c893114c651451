@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c28e9f_d74900b5",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T03:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9167c1a5_bdea2602",
+      "range": {
+        "startLine": 1689,
+        "startChar": 6,
+        "endLine": 1689,
+        "endChar": 12
+      },
+      "revId": "d03b7b0597ef393d84a82f55b5c893114c651451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "930ab134_710f6dec",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-23T08:26:03Z",
       "side": 1,
       "message": "note: should be SSSE3",
+      "range": {
+        "startLine": 1694,
+        "startChar": 19,
+        "endLine": 1694,
+        "endChar": 23
+      },
+      "revId": "d03b7b0597ef393d84a82f55b5c893114c651451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd60230_63df6be8",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T03:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930ab134_710f6dec",
       "range": {
         "startLine": 1694,
         "startChar": 19,
