@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3591168_2042077d",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-29T09:03:52Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "6cc951d9_0535ca7a",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "b00b6f96527081816237b44a5a7075595fbf2194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bbe728b_1b780a1c",
         "filename": "src/debug/debug-evaluate.h",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2020-12-29T07:33:10Z",
       "side": 1,
       "message": "nit: peek",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "b00b6f96527081816237b44a5a7075595fbf2194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca17dcee_76ef4570",
+        "filename": "src/debug/debug-evaluate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-12-29T09:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbe728b_1b780a1c",
       "range": {
         "startLine": 37,
         "startChar": 17,
