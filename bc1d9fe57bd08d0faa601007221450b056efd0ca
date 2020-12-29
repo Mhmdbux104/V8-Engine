@@ -22,6 +22,30 @@
       },
       "revId": "bc1d9fe57bd08d0faa601007221450b056efd0ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeaddd62_07c3e09d",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-29T19:56:47Z",
+      "side": 1,
+      "message": "Perhaps a CpuFeatureScope is needed.",
+      "parentUuid": "827aaf79_0fdf4704",
+      "range": {
+        "startLine": 1683,
+        "startChar": 0,
+        "endLine": 1683,
+        "endChar": 44
+      },
+      "revId": "bc1d9fe57bd08d0faa601007221450b056efd0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
