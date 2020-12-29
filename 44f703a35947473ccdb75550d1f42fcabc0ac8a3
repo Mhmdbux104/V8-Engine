@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585479b4_b8276cb2",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-12-29T19:42:54Z",
+      "side": 1,
+      "message": "Would it make sense to define operand0 and operand1 as well?",
+      "range": {
+        "startLine": 2479,
+        "startChar": 0,
+        "endLine": 2479,
+        "endChar": 64
+      },
+      "revId": "44f703a35947473ccdb75550d1f42fcabc0ac8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
