@@ -101,12 +101,10 @@ MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
     WasmFrame* frame = WasmFrame::cast(it.frame());
     Handle<SharedFunctionInfo> outer_info(
         isolate->native_context()->empty_function().shared(), isolate);
-    Handle<JSProxy> context_extension = WasmJs::GetJSDebugProxy(frame);
-    Handle<ScopeInfo> scope_info =
-        ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
-    Handle<Context> context = isolate->factory()->NewWithContext(
-        isolate->native_context(), scope_info, context_extension);
-    return Evaluate(isolate, outer_info, context, context_extension, source,
+    Handle<Context> context = WasmJs::EvaluationContext(frame);
+    Handle<JSReceiver> receiver(JSReceiver::cast(context->extension()),
+                                isolate);
+    return Evaluate(isolate, outer_info, context, receiver, source,
                     throw_on_side_effect);
   }
 }

@@ -9,7 +9,7 @@
 
 namespace v8 {
 namespace internal {
-class JSProxy;
+class Context;
 class WasmFrame;
 
 namespace wasm {
@@ -22,7 +22,7 @@ class WasmJs {
   V8_EXPORT_PRIVATE static void Install(Isolate* isolate,
                                         bool exposed_on_global_object);
 
-  V8_EXPORT_PRIVATE static Handle<JSProxy> GetJSDebugProxy(WasmFrame* frame);
+  V8_EXPORT_PRIVATE static Handle<Context> EvaluationContext(WasmFrame* frame);
 };
 
 }  // namespace internal
