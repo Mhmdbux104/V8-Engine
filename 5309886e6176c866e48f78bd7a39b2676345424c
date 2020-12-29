@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea93969f_6241c8e3",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T00:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da3072a_ef35a29c",
+      "range": {
+        "startLine": 700,
+        "startChar": 16,
+        "endLine": 700,
+        "endChar": 23
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b799248a_9c25e59b",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-23T12:51:47Z",
       "side": 1,
       "message": "nit: shorter than",
+      "range": {
+        "startLine": 704,
+        "startChar": 40,
+        "endLine": 704,
+        "endChar": 46
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e45522_f8426792",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T00:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b799248a_9c25e59b",
       "range": {
         "startLine": 704,
         "startChar": 40,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd54158_9ad41e2f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T00:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad48051_c6767cb1",
+      "range": {
+        "startLine": 705,
+        "startChar": 32,
+        "endLine": 705,
+        "endChar": 37
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9caaa4_737171df",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-12-23T12:51:47Z",
       "side": 1,
       "message": "nit: shorter than",
+      "range": {
+        "startLine": 716,
+        "startChar": 32,
+        "endLine": 716,
+        "endChar": 39
+      },
+      "revId": "5309886e6176c866e48f78bd7a39b2676345424c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79533a13_186e3810",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-12-29T00:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d9caaa4_737171df",
       "range": {
         "startLine": 716,
         "startChar": 32,
