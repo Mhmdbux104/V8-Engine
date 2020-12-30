@@ -14,8 +14,8 @@
 #if V8_OS_LINUX
 #include <linux/auxvec.h>  // AT_HWCAP
 #endif
-#if V8_GLIBC_PREREQ(2, 16)
-#include <sys/auxv.h>  // getauxval()
+#if V8_GLIBC_PREREQ(2, 16) || V8_OS_FREEBSD
+#include <sys/auxv.h>  // getauxval() / elf_aux_info
 #endif
 #if V8_OS_QNX
 #include <sys/syspage.h>  // cpuinfo
@@ -164,6 +164,11 @@ static uint32_t ReadELFHWCaps() {
   uint32_t result = 0;
 #if V8_GLIBC_PREREQ(2, 16)
   result = static_cast<uint32_t>(getauxval(AT_HWCAP));
+#elif V8_OS_FREEBSD
+  if (elf_aux_info(AT_HWCAP, reinterpret_cast<void*>(&result),
+                   static_cast<int>(sizeof(result))) != 0) {
+    return 0;
+  }
 #else
   // Read the ELF HWCAP flags by parsing /proc/self/auxv.
   FILE* fp = base::Fopen("/proc/self/auxv", "r");
