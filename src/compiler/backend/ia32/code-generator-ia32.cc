@@ -4902,9 +4902,11 @@ void CodeGenerator::AssembleConstructFrame() {
     } else {
       __ StubPrologue(info()->GetOutputStackFrameType());
       if (call_descriptor->IsWasmFunctionCall()) {
+        __ push(ebp);
         __ push(kWasmInstanceRegister);
       } else if (call_descriptor->IsWasmImportWrapper() ||
                  call_descriptor->IsWasmCapiFunction()) {
+        __ push(ebp);
         // Wasm import wrappers are passed a tuple in the place of the instance.
         // Unpack the tuple into the instance and the target callable.
         // This must be done here in the codegen because it cannot be expressed
@@ -4917,6 +4919,7 @@ void CodeGenerator::AssembleConstructFrame() {
                        Tuple2::kValue1Offset - kHeapObjectTag));
         __ push(kWasmInstanceRegister);
         if (call_descriptor->IsWasmCapiFunction()) {
+          __ push(ebp);
           // Reserve space for saving the PC later.
           __ AllocateStackSpace(kSystemPointerSize);
         }
