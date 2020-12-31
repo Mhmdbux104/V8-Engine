@@ -4475,12 +4475,10 @@ Handle<Object> AccessorPair::GetComponent(Isolate* isolate,
                                           AccessorComponent component) {
   Object accessor = accessor_pair->get(component);
   if (accessor.IsFunctionTemplateInfo()) {
-    Handle<JSFunction> accessor_function =
-        ApiNatives::InstantiateFunction(
-            isolate, native_context,
-            handle(FunctionTemplateInfo::cast(accessor), isolate))
-            .ToHandleChecked();
-    accessor_pair->set(component, *accessor_function);
+    return ApiNatives::InstantiateFunction(
+               isolate, native_context,
+               handle(FunctionTemplateInfo::cast(accessor), isolate))
+        .ToHandleChecked();
   }
   if (accessor.IsNull(isolate)) {
     return isolate->factory()->undefined_value();
