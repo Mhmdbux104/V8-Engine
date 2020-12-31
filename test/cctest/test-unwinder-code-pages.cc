@@ -81,27 +81,26 @@ void CheckCalleeSavedRegisters(const RegisterState& register_state) {
 
 #elif V8_TARGET_ARCH_ARM64
 // How much the JSEntry frame occupies in the stack.
-constexpr int kJSEntryFrameSpace = 22;
+constexpr int kJSEntryFrameSpace = 21;
 
 // Offset where the FP, PC and SP live from the beginning of the JSEntryFrame.
-constexpr int kFPOffset = 11;
-constexpr int kPCOffset = 12;
-constexpr int kSPOffset = 21;
+constexpr int kFPOffset = 0;
+constexpr int kPCOffset = 1;
+constexpr int kSPOffset = 20;
 
 // Builds the stack from {stack} as it is explained in frame-constants-arm64.h.
 void BuildJSEntryStack(uintptr_t* stack) {
-  stack[0] = -1;  // the bad frame pointer (0xF..F)
+  stack[0] = reinterpret_cast<uintptr_t>(stack + 11);  // saved FP.
+  stack[1] = 100;  // Return address into C++ code (i.e lr/pc)
   // Set x19 = 150, ..., x28 = 159.
   for (int i = 0; i < 10; ++i) {
-    stack[1 + i] = 150 + i;
+    stack[2 + i] = 150 + i;
   }
-  stack[11] = reinterpret_cast<uintptr_t>(stack + 11);  // saved FP.
-  stack[12] = 100;  // Return address into C++ code (i.e lr/pc)
   // Set d8 = 160, ..., d15 = 167.
   for (int i = 0; i < 8; ++i) {
-    stack[13 + i] = 160 + i;
+    stack[12 + i] = 160 + i;
   }
-  stack[21] = reinterpret_cast<uintptr_t>(stack + 21);  // saved SP.
+  stack[20] = reinterpret_cast<uintptr_t>(stack + 20);  // saved SP.
 }
 
 // Dummy method since we don't save callee saved registers in arm64.

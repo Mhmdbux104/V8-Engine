@@ -199,8 +199,20 @@ void Simulator::CheckPCSComplianceAndRun() {
   int64_t original_stack = sp();
   int64_t original_fp = fp();
 #endif
+
+  // At this point, fp() points to the uppermost frame on the simulated stack,
+  // not to the immediate caller frame, which is a C++ frame on the native
+  // stack. This leaves a slight possibility of incorrectly successful
+  // simulation in cases where we use fp but should instead use c_entry_fp from
+  // the Isolate. So we corrupt fp before continuing.
+  set_xreg(kFramePointerRegCode, ~fp());
+
   // Start the simulation!
   Run();
+
+  // Restore fp.
+  set_xreg(kFramePointerRegCode, ~fp());
+
 #ifdef DEBUG
   DCHECK_EQ(original_stack, sp());
   DCHECK_EQ(original_fp, fp());
