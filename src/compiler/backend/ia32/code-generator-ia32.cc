@@ -5028,10 +5028,14 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
 
   if (drop_jsargs) {
     // We must pop all arguments from the stack (including the receiver). This
-    // number of arguments is given by max(1 + argc_reg, parameter_count).
+    // number of arguments is given by
+    // max(1 + argc_reg - kArgcAdditionForReceiver, parameter_count).
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
     int parameter_count_without_receiver =
-        parameter_count - 1;  // Exclude the receiver to simplify the
-                              // computation. We'll account for it at the end.
+        parameter_count -
+        (1 - kArgcAdditionForReceiver);  // Exclude the receiver to simplify the
+                                         // computation. We'll account for it at
+                                         // the end.
     Label mismatch_return;
     Register scratch_reg = edx;
     DCHECK_NE(argc_reg, scratch_reg);
@@ -5040,8 +5044,15 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     __ Ret(parameter_count * kSystemPointerSize, scratch_reg);
     __ bind(&mismatch_return);
     __ PopReturnAddressTo(scratch_reg);
-    __ lea(esp, Operand(esp, argc_reg, times_system_pointer_size,
-                        kSystemPointerSize));  // Also pop the receiver.
+    __ lea(
+        esp,
+        Operand(
+            esp, argc_reg, times_system_pointer_size,
+            (1 - kArgcAdditionForReceiver) *
+                kSystemPointerSize));  // Also pop the receiver, if it's not
+                                       // included in argc already.
+                                       // TODO(pthier): Remove displacement once
+                                       // argc always includes the receiver.
     // We use a return instead of a jump for better return address prediction.
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();

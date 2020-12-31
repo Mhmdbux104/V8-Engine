@@ -3214,9 +3214,13 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
 
   if (drop_jsargs) {
     // We must pop all arguments from the stack (including the receiver). This
-    // number of arguments is given by max(1 + argc_reg, parameter_count).
+    // number of arguments is given by
+    // max(1 + argc_reg - kArgcAdditionForReceiver, parameter_count).
     Label argc_reg_has_final_count;
-    __ Add(argc_reg, argc_reg, 1);  // Consider the receiver.
+    // TODO(pthier): Remove once the receiver is always included in argc.
+    if (kArgcAdditionForReceiver == 0) {
+      __ Add(argc_reg, argc_reg, 1);  // Consider the receiver.
+    }
     if (parameter_count > 1) {
       __ Cmp(argc_reg, Operand(parameter_count));
       __ B(&argc_reg_has_final_count, ge);
