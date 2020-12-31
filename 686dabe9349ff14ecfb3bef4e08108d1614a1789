@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf583a24_64f95627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-12-31T17:44:12Z",
+      "side": 1,
+      "message": "Hello Jakob!\n\nHappy new year! I know you\u0027re currently OOO, and this doesn\u0027t require a quick response, but I\u0027m looking forward to your advice whenever you have a free moment. First and foremost, before any reviewing of code changes, I hoped you might know the answer to my question: what class of bugs do we hope to avoid by putting a \"bad frame pointer\" value of -1 on the stack during JSEntry? I\u0027m hoping we can skip that step (hence this CL), but I\u0027m not going to advocate for removing stuff before first understanding what it does 😊.",
+      "revId": "686dabe9349ff14ecfb3bef4e08108d1614a1789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
