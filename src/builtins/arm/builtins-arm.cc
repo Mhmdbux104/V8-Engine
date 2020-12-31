@@ -107,7 +107,12 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
         r4, fp,
         Operand(StandardFrameConstants::kCallerSPOffset + kSystemPointerSize));
     // Copy arguments and receiver to the expression stack.
-    __ PushArray(r4, r0, r5);
+    Register argc_without_receiver = r0;
+    if (kArgcAdditionForReceiver != 0) {
+      __ sub(scratch, r0, Operand(kArgcAdditionForReceiver));
+      argc_without_receiver = scratch;
+    }
+    __ PushArray(r4, argc_without_receiver, r5);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -127,7 +132,11 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   STATIC_ASSERT(kSmiTagSize == 1 && kSmiTag == 0);
   __ add(sp, sp, Operand(scratch, LSL, kPointerSizeLog2 - kSmiTagSize));
-  __ add(sp, sp, Operand(kPointerSize));
+  // TODO(pthier): Remove the following statement once the receiver is always
+  // included in argc.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(sp, sp, Operand(kPointerSize));
+  }
   __ Jump(lr);
 
   __ bind(&stack_overflow);
@@ -227,7 +236,12 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // InvokeFunction.
 
   // Copy arguments to the expression stack.
-  __ PushArray(r4, r0, r5);
+  Register argc_without_receiver = r0;
+  if (kArgcAdditionForReceiver != 0) {
+    __ sub(r7, r0, Operand(kArgcAdditionForReceiver));
+    argc_without_receiver = r7;
+  }
+  __ PushArray(r4, argc_without_receiver, r5);
 
   // Push implicit receiver.
   __ Push(r6);
@@ -274,7 +288,11 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   STATIC_ASSERT(kSmiTagSize == 1 && kSmiTag == 0);
   __ add(sp, sp, Operand(r1, LSL, kPointerSizeLog2 - kSmiTagSize));
-  __ add(sp, sp, Operand(kPointerSize));
+  // TODO(pthier): Remove the following statement once the receiver is always
+  // included in argc.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(sp, sp, Operand(kPointerSize));
+  }
   __ Jump(lr);
 
   __ bind(&check_receiver);
@@ -418,6 +436,11 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     // undefined because generator functions are non-constructable.
     __ Move(r3, r1);
     __ Move(r1, r4);
+    // TODO(pthier): Remove once the formal parameter count includes the
+    // receiver.
+    if (kArgcAdditionForReceiver != 0) {
+      __ add(r0, r0, Operand(kArgcAdditionForReceiver));
+    }
     static_assert(kJavaScriptCallCodeStartRegister == r2, "ABI mismatch");
     __ ldr(r2, FieldMemOperand(r1, JSFunction::kCodeOffset));
     __ JumpCodeObject(r2);
@@ -682,6 +705,8 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
   // r0: argc
   // r4: argv
 
+  __ AssertReceiverInArgc();
+
   // Enter an internal frame.
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
@@ -698,8 +723,14 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // Check if we have enough stack space to push all arguments + receiver.
     // Clobbers r5.
     Label enough_stack_space, stack_overflow;
-    __ add(r6, r0, Operand(1));  // Add one for receiver.
-    __ StackOverflowCheck(r6, r5, &stack_overflow);
+    Register argc_with_receiver = r0;
+    // TODO(pthier): Remove the following statement once the receiver is always
+    // included in argc.
+    if (kArgcAdditionForReceiver == 0) {
+      __ add(r6, r0, Operand(1));  // Add one for receiver.
+      argc_with_receiver = r6;
+    }
+    __ StackOverflowCheck(argc_with_receiver, r5, &stack_overflow);
     __ b(&enough_stack_space);
     __ bind(&stack_overflow);
     __ CallRuntime(Runtime::kThrowStackOverflow);
@@ -715,7 +746,12 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // r0: argc
     // r4: argv, i.e. points to first arg
     Label loop, entry;
-    __ add(r6, r4, Operand(r0, LSL, kSystemPointerSizeLog2));
+    Register argc_without_receiver = r0;
+    if (kArgcAdditionForReceiver != 0) {
+      __ sub(r5, r0, Operand(kArgcAdditionForReceiver));
+      argc_without_receiver = r5;
+    }
+    __ add(r6, r4, Operand(argc_without_receiver, LSL, kSystemPointerSizeLog2));
     // r6 points past last arg.
     __ b(&entry);
     __ bind(&loop);
@@ -806,7 +842,11 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
   __ ldr(actual_params_size,
          MemOperand(fp, StandardFrameConstants::kArgCOffset));
   __ lsl(actual_params_size, actual_params_size, Operand(kPointerSizeLog2));
-  __ add(actual_params_size, actual_params_size, Operand(kSystemPointerSize));
+  // TODO(pthier): Remove the following statement once the receiver is always
+  // included in argc.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(actual_params_size, actual_params_size, Operand(kSystemPointerSize));
+  }
 
   // If actual is bigger than formal, then we should use it to free up the stack
   // arguments.
@@ -992,7 +1032,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // stack left to right.
 //
 // The live registers are:
-//   o r0: actual argument count (not including the receiver)
+//   o r0: actual argument count (including the receiver)
 //   o r1: the JS function object being called.
 //   o r3: the incoming new target or generator object
 //   o cp: our context
@@ -1238,12 +1278,14 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     InterpreterPushArgsMode mode) {
   DCHECK(mode != InterpreterPushArgsMode::kArrayFunction);
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r2 : the address of the first argument to be pushed. Subsequent
   //          arguments should be consecutive above this, in the same order as
   //          they are to be pushed onto the stack.
   //  -- r1 : the target to call (can be any Object).
   // -----------------------------------
+  __ AssertReceiverInArgc();
+
   Label stack_overflow;
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
@@ -1251,13 +1293,21 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     __ sub(r0, r0, Operand(1));
   }
 
-  __ add(r3, r0, Operand(1));  // Add one for receiver.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(r3, r0, Operand(1));  // Add one for receiver.
+  } else {
+    __ Move(r3, r0);
+  }
 
   __ StackOverflowCheck(r3, r4, &stack_overflow);
 
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
-    // Don't copy receiver. Argument count is correct.
-    __ mov(r3, r0);
+    // Don't copy receiver. Argument count (without receiver) is correct.
+    if (kArgcAdditionForReceiver == 0) {
+      __ mov(r3, r0);
+    } else {
+      __ sub(r3, r0, Operand(kArgcAdditionForReceiver));
+    }
   }
 
   // Push the arguments. r2 and r4 will be modified.
@@ -1297,25 +1347,38 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
 void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     MacroAssembler* masm, InterpreterPushArgsMode mode) {
   // ----------- S t a t e -------------
-  // -- r0 : argument count (not including receiver)
+  // -- r0 : argument count (including receiver)
   // -- r3 : new target
   // -- r1 : constructor to call
   // -- r2 : allocation site feedback if available, undefined otherwise.
   // -- r4 : address of the first argument
   // -----------------------------------
+  __ AssertReceiverInArgc();
+
   Label stack_overflow;
 
-  __ add(r5, r0, Operand(1));  // Add one for receiver.
+  Register argc_with_receiver = r0;
+  // TODO(pthier): Remove the following statement once the receiver is always
+  // included in argc.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(r5, r0, Operand(1));  // Add one for receiver.
+    argc_with_receiver = r5;
+  }
 
-  __ StackOverflowCheck(r5, r6, &stack_overflow);
+  __ StackOverflowCheck(argc_with_receiver, r6, &stack_overflow);
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     // The spread argument should not be pushed.
     __ sub(r0, r0, Operand(1));
   }
 
-  // Push the arguments. r4 and r5 will be modified.
-  Generate_InterpreterPushArgs(masm, r0, r4, r5);
+  Register argc_without_receiver = r0;
+  if (kArgcAdditionForReceiver != 0) {
+    __ sub(r6, r0, Operand(kArgcAdditionForReceiver));
+    argc_without_receiver = r6;
+  }
+  // Push the arguments (without receiver). r4 and r5 will be modified.
+  Generate_InterpreterPushArgs(masm, argc_without_receiver, r4, r5);
 
   // Push a slot for the receiver to be constructed.
   __ mov(r5, Operand::Zero());
@@ -1611,6 +1674,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- sp[4] : thisArg
   //  -- sp[8] : argArray
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load receiver into r1, argArray into r2 (if present), remove all
   // arguments from the stack (including the receiver), and push thisArg (if
@@ -1619,12 +1683,17 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     __ LoadRoot(r5, RootIndex::kUndefinedValue);
     __ mov(r2, r5);
     __ ldr(r1, MemOperand(sp, 0));  // receiver
-    __ cmp(r0, Operand(1));
+    __ cmp(r0, Operand(1 + kArgcAdditionForReceiver));
     __ ldr(r5, MemOperand(sp, kSystemPointerSize), ge);  // thisArg
-    __ cmp(r0, Operand(2), ge);
+    __ cmp(r0, Operand(2 + kArgcAdditionForReceiver), ge);
     __ ldr(r2, MemOperand(sp, 2 * kSystemPointerSize), ge);  // argArray
     __ add(sp, sp, Operand(r0, LSL, kSystemPointerSizeLog2));
-    __ str(r5, MemOperand(sp, 0));
+    if (kArgcAdditionForReceiver == 0) {
+      __ str(r5, MemOperand(sp, 0));
+    } else {
+      // sp is 1 slot above the receiver.
+      __ str(r5, MemOperand(sp, kSystemPointerSize, NegPreIndex));
+    }
   }
 
   // ----------- S t a t e -------------
@@ -1650,7 +1719,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // arguments to the receiver.
   __ bind(&no_arguments);
   {
-    __ mov(r0, Operand(0));
+    __ mov(r0, Operand(kArgcAdditionForReceiver));
     __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
   }
 }
@@ -1664,7 +1733,11 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // r0: actual number of arguments
   {
     Label done;
-    __ cmp(r0, Operand::Zero());
+    if (kArgcAdditionForReceiver == 0) {
+      __ cmp(r0, Operand::Zero());
+    } else {
+      __ cmp(r0, Operand(kArgcAdditionForReceiver));
+    }
     __ b(ne, &done);
     __ PushRoot(RootIndex::kUndefinedValue);
     __ add(r0, r0, Operand(1));
@@ -1682,10 +1755,11 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- r0     : argc
   //  -- sp[0]  : receiver
-  //  -- sp[4]  : target         (if argc >= 1)
-  //  -- sp[8]  : thisArgument   (if argc >= 2)
-  //  -- sp[12] : argumentsList  (if argc == 3)
+  //  -- sp[4]  : target         (if argc >= 2)
+  //  -- sp[8]  : thisArgument   (if argc >= 3)
+  //  -- sp[12] : argumentsList  (if argc == 4)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load target into r1 (if present), argumentsList into r2 (if present),
   // remove all arguments from the stack (including the receiver), and push
@@ -1694,14 +1768,19 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
     __ LoadRoot(r1, RootIndex::kUndefinedValue);
     __ mov(r5, r1);
     __ mov(r2, r1);
-    __ cmp(r0, Operand(1));
+    __ cmp(r0, Operand(1 + kArgcAdditionForReceiver));
     __ ldr(r1, MemOperand(sp, kSystemPointerSize), ge);  // target
-    __ cmp(r0, Operand(2), ge);
+    __ cmp(r0, Operand(2 + kArgcAdditionForReceiver), ge);
     __ ldr(r5, MemOperand(sp, 2 * kSystemPointerSize), ge);  // thisArgument
-    __ cmp(r0, Operand(3), ge);
+    __ cmp(r0, Operand(3 + kArgcAdditionForReceiver), ge);
     __ ldr(r2, MemOperand(sp, 3 * kSystemPointerSize), ge);  // argumentsList
     __ add(sp, sp, Operand(r0, LSL, kSystemPointerSizeLog2));
-    __ str(r5, MemOperand(sp, 0));
+    if (kArgcAdditionForReceiver == 0) {
+      __ str(r5, MemOperand(sp, 0));
+    } else {
+      // sp is 1 slot above the receiver.
+      __ str(r5, MemOperand(sp, kSystemPointerSize, NegPreIndex));
+    }
   }
 
   // ----------- S t a t e -------------
@@ -1727,6 +1806,7 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
   //  -- sp[8]  : argumentsList
   //  -- sp[12] : new.target (optional)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load target into r1 (if present), argumentsList into r2 (if present),
   // new.target into r3 (if present, otherwise use target), remove all
@@ -1736,15 +1816,20 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
     __ LoadRoot(r1, RootIndex::kUndefinedValue);
     __ mov(r2, r1);
     __ mov(r4, r1);
-    __ cmp(r0, Operand(1));
+    __ cmp(r0, Operand(1 + kArgcAdditionForReceiver));
     __ ldr(r1, MemOperand(sp, kSystemPointerSize), ge);  // target
     __ mov(r3, r1);  // new.target defaults to target
-    __ cmp(r0, Operand(2), ge);
+    __ cmp(r0, Operand(2 + kArgcAdditionForReceiver), ge);
     __ ldr(r2, MemOperand(sp, 2 * kSystemPointerSize), ge);  // argumentsList
-    __ cmp(r0, Operand(3), ge);
+    __ cmp(r0, Operand(3 + kArgcAdditionForReceiver), ge);
     __ ldr(r3, MemOperand(sp, 3 * kSystemPointerSize), ge);  // new.target
     __ add(sp, sp, Operand(r0, LSL, kSystemPointerSizeLog2));
-    __ str(r4, MemOperand(sp, 0));  // set undefined to the receiver
+    if (kArgcAdditionForReceiver == 0) {
+      __ str(r4, MemOperand(sp, 0));
+    } else {
+      // sp is 1 slot above the receiver.
+      __ str(r4, MemOperand(sp, kSystemPointerSize, NegPreIndex));
+    }
   }
 
   // ----------- S t a t e -------------
@@ -1787,7 +1872,10 @@ static void LeaveArgumentsAdaptorFrame(MacroAssembler* masm) {
 
   __ LeaveFrame(StackFrame::ARGUMENTS_ADAPTOR);
   __ add(sp, sp, Operand::PointerOffsetFromSmiKey(r1));
-  __ add(sp, sp, Operand(kPointerSize));  // adjust for receiver
+  // TODO(pthier): Remove once the receiver is always included in argc.
+  if (kArgcAdditionForReceiver == 0) {
+    __ add(sp, sp, Operand(kPointerSize));  // adjust for receiver
+  }
 }
 
 // static
@@ -1795,11 +1883,13 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
   // ----------- S t a t e -------------
   //  -- r1 : target
-  //  -- r0 : number of parameters on the stack (not including the receiver)
+  //  -- r0 : number of parameters on the stack (including the receiver)
   //  -- r2 : arguments list (a FixedArray)
   //  -- r4 : len (number of elements to push from args)
   //  -- r3 : new.target (for [[Construct]])
   // -----------------------------------
+  __ AssertReceiverInArgc();
+
   Register scratch = r8;
 
   if (masm->emit_debug_code()) {
@@ -1834,7 +1924,11 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ lsl(scratch, r4, Operand(kSystemPointerSizeLog2));
     __ AllocateStackSpace(scratch);
     __ mov(dest, sp);
-    __ mov(num, r0);
+    if (kArgcAdditionForReceiver == 0) {
+      __ mov(num, r0);
+    } else {
+      __ sub(num, r0, Operand(kArgcAdditionForReceiver));
+    }
     __ b(&check);
     __ bind(&copy);
     __ ldr(scratch, MemOperand(src, kSystemPointerSize, PostIndex));
@@ -1876,11 +1970,12 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                       CallOrConstructMode mode,
                                                       Handle<Code> code) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r3 : the new.target (for [[Construct]] calls)
   //  -- r1 : the target to call (can be any Object)
   //  -- r2 : start index (to support rest parameters)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   Register scratch = r6;
 
@@ -1933,6 +2028,10 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   __ bind(&arguments_done);
 #endif
 
+  if (kArgcAdditionForReceiver != 0) {
+    __ sub(r5, r5, Operand(kArgcAdditionForReceiver));
+  }
+
   Label stack_done, stack_overflow;
   __ sub(r5, r5, r2, SetCC);
   __ b(le, &stack_done);
@@ -1968,7 +2067,11 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
       __ lsl(scratch, r5, Operand(kSystemPointerSizeLog2));
       __ AllocateStackSpace(scratch);
       __ mov(dest, sp);
-      __ mov(num, r0);
+      if (kArgcAdditionForReceiver == 0) {
+        __ mov(num, r0);
+      } else {
+        __ sub(num, r0, Operand(kArgcAdditionForReceiver));
+      }
       __ b(&check);
       __ bind(&copy);
       __ ldr(scratch, MemOperand(src, kSystemPointerSize, PostIndex));
@@ -2005,9 +2108,10 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
 void Builtins::Generate_CallFunction(MacroAssembler* masm,
                                      ConvertReceiverMode mode) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the function to call (checked to be a JSFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertFunction(r1);
 
   // See ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
@@ -2030,7 +2134,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   __ b(ne, &done_convert);
   {
     // ----------- S t a t e -------------
-    //  -- r0 : the number of arguments (not including the receiver)
+    //  -- r0 : the number of arguments (including the receiver)
     //  -- r1 : the function to call (checked to be a JSFunction)
     //  -- r2 : the shared function info.
     //  -- cp : the function context.
@@ -2082,7 +2186,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   __ bind(&done_convert);
 
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the function to call (checked to be a JSFunction)
   //  -- r2 : the shared function info.
   //  -- cp : the function context.
@@ -2105,10 +2209,11 @@ namespace {
 
 void Generate_PushBoundArguments(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : target (checked to be a JSBoundFunction)
   //  -- r3 : new.target (only in case of [[Construct]])
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // Load [[BoundArguments]] into r2 and length of that into r4.
   Label no_bound_arguments;
@@ -2119,7 +2224,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
   __ b(eq, &no_bound_arguments);
   {
     // ----------- S t a t e -------------
-    //  -- r0 : the number of arguments (not including the receiver)
+    //  -- r0 : the number of arguments (including the receiver)
     //  -- r1 : target (checked to be a JSBoundFunction)
     //  -- r2 : the [[BoundArguments]] (implemented as FixedArray)
     //  -- r3 : new.target (only in case of [[Construct]])
@@ -2183,9 +2288,10 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 // static
 void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the function to call (checked to be a JSBoundFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertBoundFunction(r1);
 
   // Patch the receiver to [[BoundThis]].
@@ -2204,9 +2310,10 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 // static
 void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the target to call (can be any Object).
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   Label non_callable, non_smi;
   __ JumpIfSmi(r1, &non_callable);
@@ -2249,10 +2356,11 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
 // static
 void Builtins::Generate_ConstructFunction(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the constructor to call (checked to be a JSFunction)
   //  -- r3 : the new target (checked to be a constructor)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertConstructor(r1);
   __ AssertFunction(r1);
 
@@ -2279,10 +2387,11 @@ void Builtins::Generate_ConstructFunction(MacroAssembler* masm) {
 // static
 void Builtins::Generate_ConstructBoundFunction(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the function to call (checked to be a JSBoundFunction)
   //  -- r3 : the new target (checked to be a constructor)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertConstructor(r1);
   __ AssertBoundFunction(r1);
 
@@ -2302,11 +2411,12 @@ void Builtins::Generate_ConstructBoundFunction(MacroAssembler* masm) {
 // static
 void Builtins::Generate_Construct(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- r0 : the number of arguments (not including the receiver)
+  //  -- r0 : the number of arguments (including the receiver)
   //  -- r1 : the constructor to call (can be any Object)
   //  -- r3 : the new target (either the same as the constructor or
   //          the JSFunction on which new was invoked initially)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // Check if target is a Smi.
   Label non_constructor, non_proxy;
@@ -2372,6 +2482,11 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
   // -------------------------------------------
   {
     Label under_application, over_application, invoke;
+    // TODO(pthier): Remove the following statement once the receiver is
+    // included in the formal parameter count.
+    if (kArgcAdditionForReceiver != 0) {
+      __ add(r2, r2, Operand(kArgcAdditionForReceiver));
+    }
     __ cmp(r0, r2);
     __ b(lt, &under_application);
 
@@ -2449,12 +2564,18 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
       Label copy;
       __ bind(&copy);
 
-      // Adjust load for return address and receiver.
-      __ ldr(r5, MemOperand(r0, 2 * kPointerSize));
+      // Adjust load for return address and receiver (if not included in argc).
+      DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+      __ ldr(r5, MemOperand(r0, (2 - kArgcAdditionForReceiver) * kPointerSize));
       __ push(r5);
 
-      __ cmp(r0, fp);  // Compare before moving to next argument.
-      __ sub(r0, r0, Operand(kPointerSize));
+      if (kArgcAdditionForReceiver == 0) {
+        __ cmp(r0, fp);  // Compare before moving to next argument.
+        __ sub(r0, r0, Operand(kPointerSize));
+      } else {
+        __ sub(r0, r0, Operand(kPointerSize));
+        __ cmp(r0, fp);  // Compare before moving to next argument.
+      }
       __ b(ne, &copy);
     }
 
