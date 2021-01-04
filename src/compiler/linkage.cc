@@ -577,7 +577,7 @@ LinkageLocation Linkage::GetParameterSecondaryLocation(int index) const {
   // TODO(titzer): these constants are necessary due to offset/slot# mismatch
   static const int kJSContextSlot = 2 + StandardFrameConstants::kCPSlotCount;
   static const int kJSFunctionSlot = 3 + StandardFrameConstants::kCPSlotCount;
-  static const int kWasmInstanceSlot = 3 + StandardFrameConstants::kCPSlotCount;
+  static const int kWasmInstanceSlot = 4 + StandardFrameConstants::kCPSlotCount;
 
   DCHECK(ParameterHasSecondaryLocation(index));
   LinkageLocation loc = GetParameterLocation(index);

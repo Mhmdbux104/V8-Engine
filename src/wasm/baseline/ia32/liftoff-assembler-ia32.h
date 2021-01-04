@@ -47,8 +47,8 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
   }
 }
 
-// ebp-4 holds the stack marker, ebp-8 is the instance parameter.
-constexpr int kInstanceOffset = 8;
+// ebp-4 holds the stack marker, ebp-12 is the instance parameter.
+constexpr int kInstanceOffset = 12;
 
 inline Operand GetStackSlot(int offset) { return Operand(ebp, -offset); }
 
