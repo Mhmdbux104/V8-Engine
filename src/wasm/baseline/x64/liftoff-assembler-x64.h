@@ -59,8 +59,8 @@ static_assert((kLiftoffAssemblerFpCacheRegs &
                   0,
               "scratch registers must not be used as cache registers");
 
-// rbp-8 holds the stack marker, rbp-16 is the instance parameter.
-constexpr int kInstanceOffset = 16;
+// rbp-8 holds the stack marker, rbp-24 is the instance parameter.
+constexpr int kInstanceOffset = 24;
 
 inline Operand GetStackSlot(int offset) { return Operand(rbp, -offset); }
 

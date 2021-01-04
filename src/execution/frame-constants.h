@@ -235,15 +235,16 @@ class CWasmEntryFrameConstants : public TypedFrameConstants {
 class WasmFrameConstants : public TypedFrameConstants {
  public:
   // FP-relative.
-  static constexpr int kWasmInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
-  DEFINE_TYPED_FRAME_SIZES(1);
+  static constexpr int kWasmSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+  static constexpr int kWasmInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  DEFINE_TYPED_FRAME_SIZES(2);
 };
 
 class WasmExitFrameConstants : public WasmFrameConstants {
  public:
   // FP-relative.
-  static const int kCallingPCOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
-  DEFINE_TYPED_FRAME_SIZES(2);
+  static const int kCallingPCOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  DEFINE_TYPED_FRAME_SIZES(3);
 };
 
 class BuiltinContinuationFrameConstants : public TypedFrameConstants {
