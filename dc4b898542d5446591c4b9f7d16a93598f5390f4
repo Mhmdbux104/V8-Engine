@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410b3eef_5856190c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-04T18:11:18Z",
+      "side": 1,
+      "message": "Notice that I have also refactored this work in a separated CL: https://chromium-review.googlesource.com/c/v8/v8/+/2604959. Could you take a look?\n\nThere, the inlining of the graph generated for the JS-to-Wasm wrapper happens in a new TF phase, named \"WasmInlining\", which runs after simplified-lowering, so reusing the existing inlining logic from JSInlining and the JSInliningHeuristic reducer, rather than trying to reimplement it in\nsimplified-lowering as it was done here.\n\nThe refactored code in CL2604959 also makes the inlining of JS-to-Wasm wrappers work inside try/catch.\nI think that the refactored code is much cleaner, but I am keeping it separated since this CL has already been reviewed by several people.\n",
+      "revId": "dc4b898542d5446591c4b9f7d16a93598f5390f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
