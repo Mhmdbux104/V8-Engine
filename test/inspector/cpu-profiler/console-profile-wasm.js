@@ -86,6 +86,23 @@ Protocol.Profiler.onConsoleProfileFinished(e => {
           wasm_frame.columnNumber}`;
     }
   }
+
+  // Check for at least one full cycle of
+  // fib -> wasm-to-js -> imp -> fib.
+  // The js-to-wasm-wrapper can be inlined if TurboFan compilation completes
+  // before the Liftoff-compiled code runs.
+  const expected_with_inlined_js_to_wasm_wrapper = [
+    'fib', 'wasm-to-js:i:i', 'imp', 'fib'
+  ];
+  for (let i = 0; i <= function_names.length - expected_with_inlined_js_to_wasm_wrapper.length; ++i) {
+    if (expected_with_inlined_js_to_wasm_wrapper.every((val, idx) => val === function_names[i + idx])) {
+      found_good_profile = true;
+      let wasm_frame = nodes[i].callFrame;
+      found_wasm_script_id = wasm_frame.scriptId != 0;
+      wasm_position = `${wasm_frame.url}@${wasm_frame.lineNumber}:${
+        wasm_frame.columnNumber}`;
+    }
+  }
 });
 
 async function runFibUntilProfileFound() {
