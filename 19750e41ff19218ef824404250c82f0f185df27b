@@ -16,6 +16,303 @@
       "message": "Hi Nico, could you help with review on this CL during the week?\nThanks much,\n--Michael\n",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c50be72_862c92e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "The cast is unnecessary (the comment too, I think).",
+      "range": {
+        "startLine": 4073,
+        "startChar": 28,
+        "endLine": 4073,
+        "endChar": 48
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a4606d_67e4c405",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "We might want to use TRACE_BROKER_MISSING here to print a warning.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbfe44b_f50096b3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 4159,
+        "startChar": 31,
+        "endLine": 4159,
+        "endChar": 51
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d217dd_d132bd2a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "CHECK_NOT_NULL",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f181a204_a5bc452a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Maybe defining this as a wrapper isn\u0027t such a good idea after all since it will make it hard to diagnose errors. When return_value unexpectedly is nullptr, we no longer see where we went wrong. How about deciding (in what is currently called TryGetOrCreateData) whether to crash or return nullptr based on a crash_on_error argument?\n\nE.g. line 2757 would become:\n\n  CHECK(!crash_on_error);\n  return nullptr;",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d882652_2aef901d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Please move this down to the Allow scope if that scope is still needed (might be obsolete by now).",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e12a50_a0677ec2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "You probably want to return nullptr if this is false rather than crash.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12ca3f0_4bff81a0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "You could now turn this switch into a CHECK_NE(broker-\u003emode(), kRetired).",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6742fff_24555862",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "value() might be nothing, you need to check that. And if it is something, then you don\u0027t need to cast.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac941151_a963d6a1",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 119,
+        "startChar": 52,
+        "endLine": 119,
+        "endChar": 72
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff9b8b2_198474ef",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 134,
+        "startChar": 52,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a12ecd_73ca5e4e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 2150,
+        "startChar": 14,
+        "endLine": 2150,
+        "endChar": 66
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2328f47d_c3277044",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 2152,
+        "startChar": 48,
+        "endLine": 2152,
+        "endChar": 68
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d087db_871684cd",
+        "filename": "src/objects/feedback-cell.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "You\u0027re mixing two styles here, the obsolete \"synchronized_\" prefix and the newer kAcquireLoad (etc.) argument tag implicit in the DECL_RELEASE_ACQUIRE_ACCESSORS macro. Please remove the \"synchronized_\" prefix, and if reasonable remove the original getter/setter as well.",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3231c53_bbc4b8db",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T13:13:19Z",
+      "side": 1,
+      "message": "See my previous comment.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
