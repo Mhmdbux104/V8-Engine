@@ -34,6 +34,24 @@
       "parentUuid": "cf1f3949_c90aca0f",
       "revId": "434d5125de31f4cdd637da134c0be17837bce617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60cfe62_c6161169",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-05T12:50:06Z",
+      "side": 0,
+      "message": "I think we should provide a reasonable configuration if embedders that just set the --single-threaded flag. Even though nothing breaks if tiering is enabled, it\u0027s a configuration which just does not make sense. Except for testing of course, but that\u0027s what we have the predictable flag for.\n\nSo I would propose to remove the implication from predictable to single_threaded, but keep those implications:\nsingle_threaded -\u003e wasm_num_compilation_tasks\u003d0 (already exists)\nsingle_threaded -\u003e !wasm_async_compilation (already exists)\nsingle_threaded -\u003e !wasm_tier_up (new)\n\nI think this matches the behaviour we discussed before christmas: --single-threaded is meant to be set by embedders, --predictable is for testing only. Maybe we should also document that better.",
+      "parentUuid": "0aac175e_efe0b176",
+      "revId": "434d5125de31f4cdd637da134c0be17837bce617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
