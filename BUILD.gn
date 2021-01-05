@@ -289,7 +289,7 @@ declare_args() {
 
   # If enabled then macro definitions that are used in externally visible
   # header files are placed in a separate header file v8-gn.h.
-  v8_generate_external_defines_header = false
+  v8_generate_external_defines_header = true
 }
 
 # Derived defaults.
@@ -2035,22 +2035,21 @@ v8_header_set("v8_headers") {
   deps = [ ":v8_version" ]
 
   if (v8_generate_external_defines_header) {
-    sources += [ "$target_gen_dir/v8-gn.h" ]
+    sources += [ "$target_gen_dir/include/v8-gn.h" ]
     deps += [ ":gen_v8_gn" ]
   }
 }
 
 if (v8_generate_external_defines_header) {
-  # can it be this? action("gen/v8-gn.h") {
   action("gen_v8_gn") {
     visibility = [ ":*" ]
 
     script = "tools/gen-v8-gn.py"
-    outputs = [ "$target_gen_dir/v8-gn.h" ]
+    outputs = [ "$target_gen_dir/include/v8-gn.h" ]
 
     args = [
       "-o",
-      rebase_path("$target_gen_dir/v8-gn.h", root_build_dir),
+      rebase_path("$target_gen_dir/include/v8-gn.h", root_build_dir),
     ]
     foreach(define, enabled_external_defines) {
       args += [
@@ -3918,7 +3917,7 @@ v8_source_set("v8_base_without_compiler") {
   ]
 
   if (v8_generate_external_defines_header) {
-    sources += [ "$target_gen_dir/v8-gn.h" ]
+    sources += [ "$target_gen_dir/include/v8-gn.h" ]
     deps += [ ":gen_v8_gn" ]
   }
 
