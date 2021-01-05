@@ -33,6 +33,23 @@
       "message": "Not sure why but I don\u0027t see +1 button on my end. LGTM",
       "revId": "cda8b514d37a9e791ceba3ec16776f34e2124d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a2a3e7_81d30057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116024
+      },
+      "writtenOn": "2021-01-05T18:06:27Z",
+      "side": 1,
+      "message": "lgtm\n\nI also don\u0027t see a +1 button.",
+      "revId": "cda8b514d37a9e791ceba3ec16776f34e2124d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
