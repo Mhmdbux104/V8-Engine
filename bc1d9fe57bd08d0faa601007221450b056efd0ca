@@ -46,6 +46,30 @@
       },
       "revId": "bc1d9fe57bd08d0faa601007221450b056efd0ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854dbf99_fcdf1cf1",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-05T13:33:52Z",
+      "side": 1,
+      "message": "This is safe since we only use Pshufb from Wasm, which assumes SSE4.1.\nThe scope is below, line 1686.",
+      "parentUuid": "aeaddd62_07c3e09d",
+      "range": {
+        "startLine": 1683,
+        "startChar": 0,
+        "endLine": 1683,
+        "endChar": 44
+      },
+      "revId": "bc1d9fe57bd08d0faa601007221450b056efd0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
