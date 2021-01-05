@@ -34,6 +34,24 @@
       "parentUuid": "8fc3b67d_022ccdad",
       "revId": "42d07f2f88ba8075c48c53dd226fa07560e0030f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1825643_633212ec",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-05T11:35:15Z",
+      "side": 1,
+      "message": "Ack, a DCHECK (and a little comment) would help to understand why the code is correct, and to prevent future misuse.",
+      "parentUuid": "e3404b94_cb296ea4",
+      "revId": "42d07f2f88ba8075c48c53dd226fa07560e0030f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
