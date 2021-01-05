@@ -19,7 +19,7 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
-#include "src/objects/js-collection-inl.h"
+#include "src/objects/property-descriptor.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/baseline/liftoff-register.h"
 #include "src/wasm/module-decoder.h"
@@ -1261,262 +1261,27 @@ MaybeHandle<FixedArray> WasmScript::CheckBreakPoints(Isolate* isolate,
 namespace wasm {
 namespace {
 
-void SetMapValue(Isolate* isolate, Handle<JSMap> map, Handle<Object> key,
-                 Handle<Object> value) {
-  DCHECK(!map.is_null() && !key.is_null() && !value.is_null());
-  Handle<Object> argv[] = {key, value};
-  Execution::CallBuiltin(isolate, isolate->map_set(), map, arraysize(argv),
-                         argv)
-      .Check();
-}
-
-Handle<Object> GetMapValue(Isolate* isolate, Handle<JSMap> map,
-                           Handle<Object> key) {
-  DCHECK(!map.is_null() && !key.is_null());
-  Handle<Object> argv[] = {key};
-  return Execution::CallBuiltin(isolate, isolate->map_get(), map,
-                                arraysize(argv), argv)
-      .ToHandleChecked();
-}
-
-Handle<WasmInstanceObject> GetInstance(Isolate* isolate,
-                                       Handle<JSObject> handler) {
-  Handle<Object> instance =
-      JSObject::GetProperty(isolate, handler, "instance").ToHandleChecked();
-  DCHECK(instance->IsWasmInstanceObject());
-  return Handle<WasmInstanceObject>::cast(instance);
-}
-
-// Populate a JSMap with name->index mappings from an ordered list of names.
-Handle<JSMap> GetNameTable(Isolate* isolate,
-                           const std::vector<Handle<String>>& names) {
-  Factory* factory = isolate->factory();
-  Handle<JSMap> name_table = factory->NewJSMap();
-
-  for (size_t i = 0; i < names.size(); ++i) {
-    SetMapValue(isolate, name_table, names[i], factory->NewNumberFromInt64(i));
-  }
-  return name_table;
-}
-
-// Look up a  JSMap with name->index mappings from an ordered list of names.
-Handle<JSMap> GetOrCreateNameTable(
-    Handle<WasmInstanceObject> instance, const char* table_name,
-    Handle<JSMap> (*generate_names_callback)(Handle<WasmInstanceObject>)) {
-  Isolate* isolate = instance->GetIsolate();
-  Handle<Object> tables;
-  Handle<Object> name_table;
-  Handle<String> table_name_string =
-      isolate->factory()->InternalizeUtf8String(table_name);
-  Handle<Name> symbol = isolate->factory()->wasm_debug_proxy_name_tables();
-  bool has_tables =
-      Object::GetProperty(isolate, instance, symbol).ToHandle(&tables) &&
-      !tables->IsUndefined();
-  if (has_tables) {
-    if (Object::GetProperty(isolate, tables, table_name_string)
-            .ToHandle(&name_table)) {
-      DCHECK(name_table->IsUndefined() || name_table->IsJSMap());
-      if (!name_table->IsUndefined()) return Handle<JSMap>::cast(name_table);
-    }
-  } else {
-    tables = isolate->factory()->NewJSObjectWithNullProto();
-    Object::SetProperty(isolate, instance, symbol, tables).Check();
-  }
-
-  name_table = generate_names_callback(instance);
-  Object::SetProperty(isolate, tables, table_name_string, name_table).Check();
-  return Handle<JSMap>::cast(name_table);
-}
-
-// Look up a name in a name table. Name tables are stored under the "names"
-// property of the handler and map names to index.
-base::Optional<int> ResolveValueSelector(
-    Isolate* isolate, Handle<Name> property, Handle<JSObject> handler,
-    bool enable_index_lookup, const char* table_name = nullptr,
-    Handle<JSMap> (*generate_names_callback)(Handle<WasmInstanceObject>) =
-        nullptr) {
-  size_t index = 0;
-  if (enable_index_lookup && property->AsIntegerIndex(&index)) {
-    if (index < kMaxInt) return static_cast<int>(index);
-    return {};
-  }
-
-  Handle<Object> name_table =
-      JSObject::GetProperty(isolate, handler, "names").ToHandleChecked();
-  if (name_table->IsUndefined(isolate)) {
-    name_table = GetOrCreateNameTable(GetInstance(isolate, handler), table_name,
-                                      generate_names_callback);
-    JSObject::AddProperty(isolate, handler, "names", name_table, DONT_ENUM);
-  }
-  DCHECK(name_table->IsJSMap());
-
-  Handle<Object> object =
-      GetMapValue(isolate, Handle<JSMap>::cast(name_table), property);
-  if (object->IsUndefined()) return {};
-  DCHECK(object->IsNumeric());
-  return NumberToInt32(*object);
-}
-
 // Helper for unpacking a maybe name that makes a default with an index if
 // the name is empty. If the name is not empty, it's prefixed with a $.
 Handle<String> GetNameOrDefault(Isolate* isolate,
                                 MaybeHandle<String> maybe_name,
-                                const char* default_name_prefix, int index) {
+                                const char* default_name_prefix,
+                                uint32_t index) {
   Handle<String> name;
   if (maybe_name.ToHandle(&name)) {
-    return isolate->factory()
-        ->NewConsString(isolate->factory()->NewStringFromAsciiChecked("$"),
-                        name)
-        .ToHandleChecked();
+    name = isolate->factory()
+               ->NewConsString(
+                   isolate->factory()->NewStringFromAsciiChecked("$"), name)
+               .ToHandleChecked();
+    return isolate->factory()->InternalizeString(name);
   }
-
-  // Maximum length of the default names: $memory-2147483648\0
-  static constexpr int kMaxStrLen = 19;
-  EmbeddedVector<char, kMaxStrLen> value;
-  DCHECK_LT(strlen(default_name_prefix) + /*strlen(kMinInt)*/ 11, kMaxStrLen);
-  int len = SNPrintF(value, "%s%d", default_name_prefix, index);
+  EmbeddedVector<char, 64> value;
+  int len = SNPrintF(value, "%s%u", default_name_prefix, index);
   return isolate->factory()->InternalizeString(value.SubVector(0, len));
 }
 
-// Generate names for the locals. Names either come from the name table,
-// otherwise the default $varX is used.
-std::vector<Handle<String>> GetLocalNames(Handle<WasmInstanceObject> instance,
-                                          Address pc) {
-  wasm::NativeModule* native_module = instance->module_object().native_module();
-  wasm::DebugInfo* debug_info = native_module->GetDebugInfo();
-  int num_locals = debug_info->GetNumLocals(pc);
-  auto* isolate = instance->GetIsolate();
-
-  wasm::ModuleWireBytes module_wire_bytes(
-      instance->module_object().native_module()->wire_bytes());
-  const wasm::WasmFunction& function = debug_info->GetFunctionAtAddress(pc);
-
-  std::vector<Handle<String>> names;
-  for (int i = 0; i < num_locals; ++i) {
-    wasm::WireBytesRef local_name_ref =
-        debug_info->GetLocalName(function.func_index, i);
-    DCHECK(module_wire_bytes.BoundsCheck(local_name_ref));
-    Vector<const char> name_vec =
-        module_wire_bytes.GetNameOrNull(local_name_ref);
-    names.emplace_back(GetNameOrDefault(
-        isolate,
-        name_vec.empty() ? MaybeHandle<String>()
-                         : isolate->factory()->NewStringFromUtf8(name_vec),
-        "$var", i));
-  }
-
-  return names;
-}
-
-// Generate names for the globals. Names either come from the name table,
-// otherwise the default $globalX is used.
-Handle<JSMap> GetGlobalNames(Handle<WasmInstanceObject> instance) {
-  Isolate* isolate = instance->GetIsolate();
-  auto& globals = instance->module()->globals;
-  Handle<JSMap> names = isolate->factory()->NewJSMap();
-  for (uint32_t i = 0; i < globals.size(); ++i) {
-    HandleScope scope(isolate);
-    SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetGlobalNameOrNull(
-                                     isolate, instance, i),
-                                 "$global", i),
-                isolate->factory()->NewNumberFromUint(i));
-  }
-  return names;
-}
-
-// Generate names for the functions.
-Handle<JSMap> GetFunctionNames(Handle<WasmInstanceObject> instance) {
-  Isolate* isolate = instance->GetIsolate();
-  auto* module = instance->module();
-
-  wasm::ModuleWireBytes wire_bytes(
-      instance->module_object().native_module()->wire_bytes());
-
-  Handle<JSMap> names = isolate->factory()->NewJSMap();
-  for (auto& function : module->functions) {
-    HandleScope scope(isolate);
-    wasm::WireBytesRef name_ref =
-        module->lazily_generated_names.LookupFunctionName(
-            wire_bytes, function.func_index, VectorOf(module->export_table));
-    DCHECK(wire_bytes.BoundsCheck(name_ref));
-    Vector<const char> name_vec = wire_bytes.GetNameOrNull(name_ref);
-    Handle<String> name = GetNameOrDefault(
-        isolate,
-        name_vec.empty() ? MaybeHandle<String>()
-                         : isolate->factory()->NewStringFromUtf8(name_vec),
-        "$func", function.func_index);
-    SetMapValue(isolate, names, name,
-                isolate->factory()->NewNumberFromUint(function.func_index));
-  }
-
-  return names;
-}
-
-// Generate names for the memories.
-Handle<JSMap> GetMemoryNames(Handle<WasmInstanceObject> instance) {
-  Isolate* isolate = instance->GetIsolate();
-
-  Handle<JSMap> names = isolate->factory()->NewJSMap();
-  uint32_t memory_count = instance->has_memory_object() ? 1 : 0;
-  for (uint32_t memory_index = 0; memory_index < memory_count; ++memory_index) {
-    SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetMemoryNameOrNull(
-                                     isolate, instance, memory_index),
-                                 "$memory", memory_index),
-                isolate->factory()->NewNumberFromUint(memory_index));
-  }
-
-  return names;
-}
-
-// Generate names for the tables.
-Handle<JSMap> GetTableNames(Handle<WasmInstanceObject> instance) {
-  Isolate* isolate = instance->GetIsolate();
-  auto tables = handle(instance->tables(), isolate);
-
-  Handle<JSMap> names = isolate->factory()->NewJSMap();
-  for (int table_index = 0; table_index < tables->length(); ++table_index) {
-    auto func_table =
-        handle(WasmTableObject::cast(tables->get(table_index)), isolate);
-    if (!func_table->type().is_reference_to(wasm::HeapType::kFunc)) continue;
-
-    SetMapValue(isolate, names,
-                GetNameOrDefault(isolate,
-                                 WasmInstanceObject::GetTableNameOrNull(
-                                     isolate, instance, table_index),
-                                 "$table", table_index),
-                isolate->factory()->NewNumberFromInt(table_index));
-  }
-  return names;
-}
-
-Address GetPC(Isolate* isolate, Handle<JSObject> handler) {
-  Handle<Object> pc =
-      JSObject::GetProperty(isolate, handler, "pc").ToHandleChecked();
-  DCHECK(pc->IsBigInt());
-  return Handle<BigInt>::cast(pc)->AsUint64();
-}
-
-Address GetFP(Isolate* isolate, Handle<JSObject> handler) {
-  Handle<Object> fp =
-      JSObject::GetProperty(isolate, handler, "fp").ToHandleChecked();
-  DCHECK(fp->IsBigInt());
-  return Handle<BigInt>::cast(fp)->AsUint64();
-}
-
-Address GetCalleeFP(Isolate* isolate, Handle<JSObject> handler) {
-  Handle<Object> callee_fp =
-      JSObject::GetProperty(isolate, handler, "callee_fp").ToHandleChecked();
-  DCHECK(callee_fp->IsBigInt());
-  return Handle<BigInt>::cast(callee_fp)->AsUint64();
-}
-
 // Convert a WasmValue to an appropriate JS representation.
-static Handle<Object> WasmValueToObject(Isolate* isolate,
-                                        wasm::WasmValue value) {
+Handle<Object> WasmValueToObject(Isolate* isolate, wasm::WasmValue value) {
   auto* factory = isolate->factory();
   switch (value.type().kind()) {
     case wasm::ValueType::kI32:
@@ -1530,18 +1295,17 @@ static Handle<Object> WasmValueToObject(Isolate* isolate,
     case wasm::ValueType::kS128: {
       wasm::Simd128 s128 = value.to_s128();
       Handle<JSArrayBuffer> buffer;
-      if (!isolate->factory()
+      if (!factory
                ->NewJSArrayBufferAndBackingStore(
                    kSimd128Size, InitializedFlag::kUninitialized)
                .ToHandle(&buffer)) {
         isolate->FatalProcessOutOfHeapMemory(
             "failed to allocate backing store");
       }
-
       base::Memcpy(buffer->allocation_base(), s128.bytes(),
                    buffer->byte_length());
-      return isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
-                                                 buffer->byte_length());
+      return factory->NewJSTypedArray(kExternalUint8Array, buffer, 0,
+                                      buffer->byte_length());
     }
     case wasm::ValueType::kRef:
       return value.to_externref();
@@ -1551,334 +1315,399 @@ static Handle<Object> WasmValueToObject(Isolate* isolate,
   return factory->undefined_value();
 }
 
-base::Optional<int> HasLocalImpl(Isolate* isolate, Handle<Name> property,
-                                 Handle<JSObject> handler,
-                                 bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
+enum DebugProxyId {
+  kFunctionsProxy,
+  kGlobalsProxy,
+  kMemoriesProxy,
+  kTablesProxy,
+  kLastInstanceProxyId = kTablesProxy,
 
-  base::Optional<int> index =
-      ResolveValueSelector(isolate, property, handler, enable_index_lookup);
-  if (!index) return index;
-  Address pc = GetPC(isolate, handler);
+  kContextProxy,
+  kLocalsProxy,
+  kLastProxyId = kLocalsProxy,
 
-  wasm::DebugInfo* debug_info =
-      instance->module_object().native_module()->GetDebugInfo();
-  int num_locals = debug_info->GetNumLocals(pc);
-  if (0 <= index && index < num_locals) return index;
-  return {};
-}
+  kNumProxies = kLastProxyId + 1,
+  kNumInstanceProxies = kLastInstanceProxyId + 1
+};
 
-Handle<Object> GetLocalImpl(Isolate* isolate, Handle<Name> property,
-                            Handle<JSObject> handler,
-                            bool enable_index_lookup) {
-  Factory* factory = isolate->factory();
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-
-  base::Optional<int> index =
-      HasLocalImpl(isolate, property, handler, enable_index_lookup);
-  if (!index) return factory->undefined_value();
-  Address pc = GetPC(isolate, handler);
-  Address fp = GetFP(isolate, handler);
-  Address callee_fp = GetCalleeFP(isolate, handler);
-
-  wasm::DebugInfo* debug_info =
-      instance->module_object().native_module()->GetDebugInfo();
-  wasm::WasmValue value = debug_info->GetLocalValue(*index, pc, fp, callee_fp);
-  return WasmValueToObject(isolate, value);
-}
-
-base::Optional<int> HasGlobalImpl(Isolate* isolate, Handle<Name> property,
-                                  Handle<JSObject> handler,
-                                  bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      ResolveValueSelector(isolate, property, handler, enable_index_lookup,
-                           "globals", GetGlobalNames);
-  if (!index) return index;
-
-  const std::vector<wasm::WasmGlobal>& globals = instance->module()->globals;
-  if (globals.size() <= kMaxInt && 0 <= *index &&
-      *index < static_cast<int>(globals.size())) {
-    return index;
+Handle<FixedArray> GetOrCreateDebugProxyCache(Isolate* isolate,
+                                              Handle<Object> object,
+                                              int length) {
+  Handle<Object> cache;
+  Handle<Symbol> symbol = isolate->factory()->wasm_debug_proxy_cache_symbol();
+  if (!Object::GetProperty(isolate, object, symbol).ToHandle(&cache) ||
+      cache->IsUndefined(isolate)) {
+    cache = isolate->factory()->NewFixedArray(length);
+    Object::SetProperty(isolate, object, symbol, cache).Check();
+  } else {
+    DCHECK_EQ(length, Handle<FixedArray>::cast(cache)->length());
   }
-  return {};
+  return Handle<FixedArray>::cast(cache);
 }
 
-Handle<Object> GetGlobalImpl(Isolate* isolate, Handle<Name> property,
-                             Handle<JSObject> handler,
-                             bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      HasGlobalImpl(isolate, property, handler, enable_index_lookup);
-  if (!index) return isolate->factory()->undefined_value();
-
-  const std::vector<wasm::WasmGlobal>& globals = instance->module()->globals;
-  return WasmValueToObject(
-      isolate, WasmInstanceObject::GetGlobalValue(instance, globals[*index]));
+Handle<Map> CreateDebugProxyMap(
+    Isolate* isolate,
+    v8::Local<v8::FunctionTemplate> (*create_template_fn)(v8::Isolate*)) {
+  auto tmp = (*create_template_fn)(reinterpret_cast<v8::Isolate*>(isolate));
+  auto fun = ApiNatives::InstantiateFunction(Utils::OpenHandle(*tmp))
+                 .ToHandleChecked();
+  auto map = JSFunction::GetDerivedMap(isolate, fun, fun).ToHandleChecked();
+  map->set_is_extensible(false);
+  Map::SetPrototype(isolate, map, isolate->factory()->null_value());
+  return map;
 }
 
-base::Optional<int> HasMemoryImpl(Isolate* isolate, Handle<Name> property,
-                                  Handle<JSObject> handler,
-                                  bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      ResolveValueSelector(isolate, property, handler, enable_index_lookup,
-                           "memories", GetMemoryNames);
-  if (index && *index == 0 && instance->has_memory_object()) return index;
-  return {};
-}
-
-Handle<Object> GetMemoryImpl(Isolate* isolate, Handle<Name> property,
-                             Handle<JSObject> handler,
-                             bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      HasMemoryImpl(isolate, property, handler, enable_index_lookup);
-  if (index) return handle(instance->memory_object(), isolate);
-  return isolate->factory()->undefined_value();
-}
-
-base::Optional<int> HasFunctionImpl(Isolate* isolate, Handle<Name> property,
-                                    Handle<JSObject> handler,
-                                    bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      ResolveValueSelector(isolate, property, handler, enable_index_lookup,
-                           "functions", GetFunctionNames);
-  if (!index) return index;
-  const std::vector<wasm::WasmFunction>& functions =
-      instance->module()->functions;
-  if (functions.size() <= kMaxInt && 0 <= *index &&
-      *index < static_cast<int>(functions.size())) {
-    return index;
+Handle<Map> GetOrCreateDebugProxyMap(
+    Isolate* isolate, DebugProxyId id,
+    v8::Local<v8::FunctionTemplate> (*create_template_fn)(v8::Isolate*)) {
+  Handle<FixedArray> maps = GetOrCreateDebugProxyCache(
+      isolate, isolate->global_object(), kNumProxies);
+  Handle<Object> map(maps->get(id), isolate);
+  if (map->IsUndefined()) {
+    map = CreateDebugProxyMap(isolate, create_template_fn);
+    maps->set(id, *map);
   }
-  return {};
+  return Handle<Map>::cast(map);
 }
 
-Handle<Object> GetFunctionImpl(Isolate* isolate, Handle<Name> property,
-                               Handle<JSObject> handler,
-                               bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      HasFunctionImpl(isolate, property, handler, enable_index_lookup);
-  if (!index) return isolate->factory()->undefined_value();
+template <typename P, DebugProxyId id>
+struct DebugProxyTrait {
+  typedef P Provider;
+  static const DebugProxyId kId = id;
+};
 
-  return WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate, instance,
-                                                             *index);
-}
+struct FunctionsTrait
+    : public DebugProxyTrait<WasmInstanceObject, kFunctionsProxy> {
+  static constexpr char const* kClassName = "Functions";
 
-base::Optional<int> HasTableImpl(Isolate* isolate, Handle<Name> property,
-                                 Handle<JSObject> handler,
-                                 bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index = ResolveValueSelector(
-      isolate, property, handler, enable_index_lookup, "tables", GetTableNames);
-  if (!index) return index;
-  Handle<FixedArray> tables(instance->tables(), isolate);
-  int num_tables = tables->length();
-  if (*index < 0 || *index >= num_tables) return {};
-
-  Handle<WasmTableObject> func_table(WasmTableObject::cast(tables->get(*index)),
-                                     isolate);
-  if (func_table->type().is_reference_to(wasm::HeapType::kFunc)) return index;
-  return {};
-}
-
-Handle<Object> GetTableImpl(Isolate* isolate, Handle<Name> property,
-                            Handle<JSObject> handler,
-                            bool enable_index_lookup) {
-  Handle<WasmInstanceObject> instance = GetInstance(isolate, handler);
-  base::Optional<int> index =
-      HasTableImpl(isolate, property, handler, enable_index_lookup);
-  if (!index) return isolate->factory()->undefined_value();
-
-  Handle<WasmTableObject> func_table(
-      WasmTableObject::cast(instance->tables().get(*index)), isolate);
-  return func_table;
-}
-
-// Generic has trap callback for the index space proxies.
-template <base::Optional<int> Impl(Isolate*, Handle<Name>, Handle<JSObject>,
-                                   bool)>
-void HasTrapCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  DCHECK_GE(args.Length(), 2);
-  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
-  DCHECK(args.This()->IsObject());
-  Handle<JSObject> handler =
-      Handle<JSObject>::cast(Utils::OpenHandle(*args.This()));
-
-  DCHECK(args[1]->IsName());
-  Handle<Name> property = Handle<Name>::cast(Utils::OpenHandle(*args[1]));
-  args.GetReturnValue().Set(Impl(isolate, property, handler, true).has_value());
-}
-
-// Generic get trap callback for the index space proxies.
-template <Handle<Object> Impl(Isolate*, Handle<Name>, Handle<JSObject>, bool)>
-void GetTrapCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  DCHECK_GE(args.Length(), 2);
-  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
-  DCHECK(args.This()->IsObject());
-  Handle<JSObject> handler =
-      Handle<JSObject>::cast(Utils::OpenHandle(*args.This()));
-
-  DCHECK(args[1]->IsName());
-  Handle<Name> property = Handle<Name>::cast(Utils::OpenHandle(*args[1]));
-  args.GetReturnValue().Set(
-      Utils::ToLocal(Impl(isolate, property, handler, true)));
-}
-
-template <typename ReturnT>
-ReturnT DelegateToplevelCall(Isolate* isolate, Handle<JSObject> target,
-                             Handle<Name> property, const char* index_space,
-                             ReturnT (*impl)(Isolate*, Handle<Name>,
-                                             Handle<JSObject>, bool)) {
-  Handle<Object> namespace_proxy =
-      JSObject::GetProperty(isolate, target, index_space).ToHandleChecked();
-  DCHECK(namespace_proxy->IsJSProxy());
-  Handle<JSObject> namespace_handler(
-      JSObject::cast(Handle<JSProxy>::cast(namespace_proxy)->handler()),
-      isolate);
-  return impl(isolate, property, namespace_handler, false);
-}
-
-template <typename ReturnT>
-using DelegateCallback = ReturnT (*)(Isolate*, Handle<Name>, Handle<JSObject>,
-                                     bool);
-
-// Has trap callback for the top-level proxy.
-void ToplevelHasTrapCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  DCHECK_GE(args.Length(), 2);
-  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
-  DCHECK(args[0]->IsObject());
-  Handle<JSObject> target = Handle<JSObject>::cast(Utils::OpenHandle(*args[0]));
-
-  DCHECK(args[1]->IsName());
-  Handle<Name> property = Handle<Name>::cast(Utils::OpenHandle(*args[1]));
-
-  // First check if the property exists on the target.
-  if (JSObject::HasProperty(target, property).FromMaybe(false)) {
-    args.GetReturnValue().Set(true);
-    return;
+  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+    return static_cast<uint32_t>(instance->module()->functions.size());
   }
 
-  // All the properties in the delegates below are starting with $.
-  if (!property->IsString()) {
-    args.GetReturnValue().Set(false);
-    return;
-  }
-  Handle<String> property_string = Handle<String>::cast(property);
-  if (property_string->length() < 2 || property_string->Get(0) != '$') {
-    args.GetReturnValue().Set(false);
-    return;
+  static Handle<Object> Get(Isolate* isolate,
+                            Handle<WasmInstanceObject> instance,
+                            uint32_t index) {
+    return WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate,
+                                                               instance, index);
   }
 
-  // Now check the index space proxies in order if they know the property.
-  constexpr std::pair<const char*, DelegateCallback<base::Optional<int>>>
-      kDelegates[] = {{"memories", HasMemoryImpl},
-                      {"locals", HasLocalImpl},
-                      {"tables", HasTableImpl},
-                      {"functions", HasFunctionImpl},
-                      {"globals", HasGlobalImpl}};
-  for (auto& delegate : kDelegates) {
-    if (DelegateToplevelCall(isolate, target, property, delegate.first,
-                             delegate.second)) {
-      args.GetReturnValue().Set(true);
-      return;
+  static Handle<String> GetName(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance, int tag,
+                                uint32_t index) {
+    wasm::ModuleWireBytes wire_bytes(
+        instance->module_object().native_module()->wire_bytes());
+    auto* module = instance->module();
+    wasm::WireBytesRef name_ref =
+        module->lazily_generated_names.LookupFunctionName(
+            wire_bytes, index, VectorOf(module->export_table));
+    Vector<const char> name_vec = wire_bytes.GetNameOrNull(name_ref);
+    return GetNameOrDefault(
+        isolate,
+        name_vec.empty() ? MaybeHandle<String>()
+                         : isolate->factory()->NewStringFromUtf8(name_vec),
+        "$func", index);
+  }
+};
+
+struct GlobalsTrait
+    : public DebugProxyTrait<WasmInstanceObject, kGlobalsProxy> {
+  static constexpr char const* kClassName = "Globals";
+
+  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+    return static_cast<uint32_t>(instance->module()->globals.size());
+  }
+
+  static Handle<Object> Get(Isolate* isolate,
+                            Handle<WasmInstanceObject> instance,
+                            uint32_t index) {
+    return WasmValueToObject(isolate,
+                             WasmInstanceObject::GetGlobalValue(
+                                 instance, instance->module()->globals[index]));
+  }
+
+  static Handle<String> GetName(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance, int tag,
+                                uint32_t index) {
+    return GetNameOrDefault(
+        isolate,
+        WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, index),
+        "$global", index);
+  }
+};
+
+struct MemoriesTrait
+    : public DebugProxyTrait<WasmInstanceObject, kMemoriesProxy> {
+  static constexpr char const* kClassName = "Memories";
+
+  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+    return instance->has_memory_object() ? 1 : 0;
+  }
+
+  static Handle<Object> Get(Isolate* isolate,
+                            Handle<WasmInstanceObject> instance,
+                            uint32_t index) {
+    return handle(instance->memory_object(), isolate);
+  }
+
+  static Handle<String> GetName(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance, int tag,
+                                uint32_t index) {
+    return GetNameOrDefault(
+        isolate,
+        WasmInstanceObject::GetMemoryNameOrNull(isolate, instance, index),
+        "$memory", index);
+  }
+};
+
+struct TablesTrait : public DebugProxyTrait<WasmInstanceObject, kTablesProxy> {
+  static constexpr char const* kClassName = "Tables";
+
+  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+    return instance->tables().length();
+  }
+
+  static Handle<Object> Get(Isolate* isolate,
+                            Handle<WasmInstanceObject> instance,
+                            uint32_t index) {
+    return handle(instance->tables().get(index), isolate);
+  }
+
+  static Handle<String> GetName(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance, int tag,
+                                uint32_t index) {
+    return GetNameOrDefault(
+        isolate,
+        WasmInstanceObject::GetTableNameOrNull(isolate, instance, index),
+        "$table", index);
+  }
+};
+
+template <typename Trait>
+class DebugProxy {
+ public:
+  using Provider = typename Trait::Provider;
+
+  static Handle<JSObject> Create(Isolate* isolate, Handle<Provider> provider,
+                                 Handle<WasmInstanceObject> instance,
+                                 int tag = 0) {
+    auto object_map =
+        GetOrCreateDebugProxyMap(isolate, Trait::kId, &CreateTemplate);
+    auto object = isolate->factory()->NewJSObjectFromMap(object_map);
+    object->SetEmbedderField(kProviderField, *provider);
+    object->SetEmbedderField(kInstanceField, *instance);
+    object->SetEmbedderField(kNameTagOrTableField, Smi::FromInt(tag));
+    return object;
+  }
+
+ private:
+  enum {
+    kProviderField,
+    kInstanceField,
+    kNameTagOrTableField,
+    kFieldCount,
+  };
+
+  static v8::Local<v8::FunctionTemplate> CreateTemplate(v8::Isolate* isolate) {
+    Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
+    templ->SetClassName(
+        v8::String::NewFromUtf8(isolate, Trait::kClassName).ToLocalChecked());
+    templ->InstanceTemplate()->SetInternalFieldCount(kFieldCount);
+    templ->InstanceTemplate()->SetHandler(
+        v8::IndexedPropertyHandlerConfiguration(
+            &IndexedGetter, {}, &IndexedQuery, {}, {}, {}, &IndexedDescriptor,
+            {}, v8::PropertyHandlerFlags::kHasNoSideEffect));
+    templ->InstanceTemplate()->SetHandler(v8::NamedPropertyHandlerConfiguration(
+        &NamedGetter, {}, &NamedQuery, {}, &NamedEnumerator, {},
+        &NamedDescriptor, {},
+        static_cast<v8::PropertyHandlerFlags>(
+            static_cast<unsigned>(
+                v8::PropertyHandlerFlags::kOnlyInterceptStrings) |
+            static_cast<unsigned>(
+                v8::PropertyHandlerFlags::kHasNoSideEffect))));
+    return templ;
+  }
+
+  template <typename T>
+  static Isolate* GetIsolate(const PropertyCallbackInfo<T>& info) {
+    return reinterpret_cast<Isolate*>(info.GetIsolate());
+  }
+
+  template <typename T>
+  static Handle<JSObject> GetHolder(const PropertyCallbackInfo<T>& info) {
+    return Handle<JSObject>::cast(Utils::OpenHandle(*info.Holder()));
+  }
+
+  static Handle<Provider> GetProvider(Handle<JSObject> holder,
+                                      Isolate* isolate) {
+    return handle(Provider::cast(holder->GetEmbedderField(kProviderField)),
+                  isolate);
+  }
+
+  template <typename T>
+  static Handle<Provider> GetProvider(const PropertyCallbackInfo<T>& info) {
+    return GetProvider(GetHolder(info), GetIsolate(info));
+  }
+
+  static Handle<NameDictionary> GetNameTable(Handle<JSObject> holder,
+                                             Isolate* isolate) {
+    Handle<Object> name_tag_or_table(
+        holder->GetEmbedderField(kNameTagOrTableField), isolate);
+    if (name_tag_or_table->IsNameDictionary()) {
+      return Handle<NameDictionary>::cast(name_tag_or_table);
     }
-    args.GetReturnValue().Set(false);
-  }
-}
-
-// Get trap callback for the top-level proxy.
-void ToplevelGetTrapCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  DCHECK_GE(args.Length(), 2);
-  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
-  DCHECK(args[0]->IsObject());
-  Handle<JSObject> target = Handle<JSObject>::cast(Utils::OpenHandle(*args[0]));
-
-  DCHECK(args[1]->IsName());
-  Handle<Name> property = Handle<Name>::cast(Utils::OpenHandle(*args[1]));
-
-  // First, check if the property is a proper property on the target. If so,
-  // return its value.
-  Handle<Object> value =
-      JSObject::GetProperty(isolate, target, property).ToHandleChecked();
-  if (!value->IsUndefined()) {
-    args.GetReturnValue().Set(Utils::ToLocal(value));
-    return;
+    Handle<WasmInstanceObject> instance(
+        WasmInstanceObject::cast(holder->GetEmbedderField(kInstanceField)),
+        isolate);
+    int tag = Smi::ToInt(Smi::cast(*name_tag_or_table));
+    uint32_t count = Trait::Count(isolate, GetProvider(holder, isolate));
+    Handle<NameDictionary> table = NameDictionary::New(isolate, count);
+    for (uint32_t index = 0; index < count; ++index) {
+      HandleScope scope(isolate);
+      auto key = Trait::GetName(isolate, instance, tag, index);
+      if (table->FindEntry(isolate, key).is_found()) continue;
+      auto value = isolate->factory()->NewNumberFromUint(index);
+      table = NameDictionary::Add(isolate, table, key, value,
+                                  PropertyDetails::Empty());
+    }
+    holder->SetEmbedderField(kNameTagOrTableField, *table);
+    return table;
   }
 
-  // All the properties in the delegates below are starting with $.
-  if (!property->IsString()) {
-    return;
-  }
-  Handle<String> property_string = Handle<String>::cast(property);
-  if (property_string->length() < 0 || property_string->Get(0) != '$') {
-    return;
+  template <typename T>
+  static base::Optional<uint32_t> ResolveName(
+      Local<v8::Name> name, const PropertyCallbackInfo<T>& info) {
+    auto key = Handle<String>::cast(Utils::OpenHandle(*name));
+    if (key->length() == 0 || key->Get(0) != '$') {
+      return {};
+    }
+    auto isolate = GetIsolate(info);
+    auto table = GetNameTable(GetHolder(info), isolate);
+    auto entry = table->FindEntry(isolate, key);
+    if (entry.is_found()) return Smi::ToInt(table->ValueAt(entry));
+    return {};
   }
 
-  // Try the index space proxies in the correct disambiguation order.
-  constexpr std::pair<const char*, DelegateCallback<Handle<Object>>>
-      kDelegates[] = {{"memories", GetMemoryImpl},
-                      {"locals", GetLocalImpl},
-                      {"tables", GetTableImpl},
-                      {"functions", GetFunctionImpl},
-                      {"globals", GetGlobalImpl}};
-  for (auto& delegate : kDelegates) {
-    value = DelegateToplevelCall(isolate, target, property, delegate.first,
-                                 delegate.second);
-    if (!value->IsUndefined()) {
-      args.GetReturnValue().Set(Utils::ToLocal(value));
-      return;
+  static void IndexedGetter(uint32_t index,
+                            const PropertyCallbackInfo<v8::Value>& info) {
+    auto isolate = GetIsolate(info);
+    auto provider = GetProvider(info);
+    if (index < Trait::Count(isolate, provider)) {
+      auto value = Trait::Get(isolate, provider, index);
+      info.GetReturnValue().Set(Utils::ToLocal(value));
     }
   }
-}
 
-Handle<JSFunction> InstallFunc(Isolate* isolate, Handle<JSObject> object,
-                               const char* str, FunctionCallback func,
-                               int length) {
-  auto name = isolate->factory()->NewStringFromAsciiChecked(str);
-  auto templ = v8::FunctionTemplate::New(
-      reinterpret_cast<v8::Isolate*>(isolate), func, {}, {}, 0,
-      ConstructorBehavior::kAllow, SideEffectType::kHasNoSideEffect);
-  templ->RemovePrototype();
-  auto function =
-      ApiNatives::InstantiateFunction(v8::Utils::OpenHandle(*templ), name)
-          .ToHandleChecked();
-  function->shared().set_length(length);
-  JSObject::AddProperty(isolate, object, name, function, NONE);
-  return function;
-}
+  static void IndexedDescriptor(uint32_t index,
+                                const PropertyCallbackInfo<v8::Value>& info) {
+    auto isolate = GetIsolate(info);
+    auto provider = GetProvider(info);
+    if (index < Trait::Count(isolate, provider)) {
+      PropertyDescriptor descriptor;
+      descriptor.set_configurable(false);
+      descriptor.set_enumerable(true);
+      descriptor.set_writable(false);
+      descriptor.set_value(Trait::Get(isolate, provider, index));
+      info.GetReturnValue().Set(Utils::ToLocal(descriptor.ToObject(isolate)));
+    }
+  }
 
-// Produce a JSProxy with a given name table and get and has trap handlers.
-Handle<JSProxy> GetJSProxy(
-    WasmFrame* frame, MaybeHandle<JSMap> maybe_name_table,
-    void (*get_callback)(const v8::FunctionCallbackInfo<v8::Value>&),
-    void (*has_callback)(const v8::FunctionCallbackInfo<v8::Value>&)) {
+  static void IndexedQuery(uint32_t index,
+                           const PropertyCallbackInfo<v8::Integer>& info) {
+    if (index < Trait::Count(GetIsolate(info), GetProvider(info))) {
+      info.GetReturnValue().Set(Integer::New(
+          info.GetIsolate(),
+          PropertyAttribute::DontDelete | PropertyAttribute::ReadOnly));
+    }
+  }
+
+  static void NamedGetter(Local<v8::Name> name,
+                          const PropertyCallbackInfo<v8::Value>& info) {
+    if (auto index = ResolveName(name, info)) {
+      return IndexedGetter(*index, info);
+    }
+  }
+
+  static void NamedQuery(Local<v8::Name> name,
+                         const PropertyCallbackInfo<v8::Integer>& info) {
+    if (auto index = ResolveName(name, info)) {
+      return IndexedQuery(*index, info);
+    }
+  }
+
+  static void NamedDescriptor(Local<v8::Name> name,
+                              const PropertyCallbackInfo<v8::Value>& info) {
+    if (auto index = ResolveName(name, info)) {
+      return IndexedDescriptor(*index, info);
+    }
+  }
+
+  static void NamedEnumerator(const PropertyCallbackInfo<v8::Array>& info) {
+    auto isolate = GetIsolate(info);
+    Handle<NameDictionary> table = GetNameTable(GetHolder(info), isolate);
+    Handle<FixedArray> names =
+        isolate->factory()->NewFixedArray(table->NumberOfElements());
+    int length = 0;
+    for (auto entry : table->IterateEntries()) {
+      DisallowGarbageCollection no_gc;
+      Object key;
+      if (table->ToKey(IsolateRoot(isolate), entry, &key)) {
+        names->set(length++, key);
+      }
+    }
+    info.GetReturnValue().Set(
+        Utils::ToLocal(isolate->factory()->NewJSArrayWithElements(
+            names, PACKED_ELEMENTS, length)));
+  }
+};
+
+struct LocalsTrait : public DebugProxyTrait<FixedArray, kLocalsProxy> {
+  static constexpr char const* kClassName = "Locals";
+
+  static uint32_t Count(Isolate* isolate, Handle<Provider> values) {
+    return values->length();
+  }
+
+  static Handle<Object> Get(Isolate* isolate, Handle<Provider> values,
+                            uint32_t index) {
+    return handle(values->get(index), isolate);
+  }
+
+  static Handle<String> GetName(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance,
+                                int function_index, uint32_t index) {
+    Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+    auto debug_info = module_object->native_module()->GetDebugInfo();
+    wasm::ModuleWireBytes module_wire_bytes(
+        module_object->native_module()->wire_bytes());
+    auto name_vec = module_wire_bytes.GetNameOrNull(
+        debug_info->GetLocalName(function_index, index));
+    return GetNameOrDefault(
+        isolate,
+        name_vec.empty() ? MaybeHandle<String>()
+                         : isolate->factory()->NewStringFromUtf8(name_vec),
+        "$var", index);
+  }
+};
+
+Handle<JSObject> GetLocalsObject(WasmFrame* frame) {
   Isolate* isolate = frame->isolate();
-  Factory* factory = isolate->factory();
-  Handle<JSObject> target = factory->NewJSObjectWithNullProto();
-  Handle<JSObject> handler = factory->NewJSObjectWithNullProto();
-
-  // Besides the name table, the get and has traps need access to the instance
-  // and frame information.
-  Handle<JSMap> name_table;
-  if (maybe_name_table.ToHandle(&name_table)) {
-    JSObject::AddProperty(isolate, handler, "names", name_table, DONT_ENUM);
+  Handle<WasmModuleObject> module_object(frame->wasm_instance().module_object(),
+                                         isolate);
+  auto debug_info = module_object->native_module()->GetDebugInfo();
+  // TODO(bmeurer): Check if pc is inspectable.
+  int num_locals = debug_info->GetNumLocals(frame->pc());
+  auto function = debug_info->GetFunctionAtAddress(frame->pc());
+  auto values = isolate->factory()->NewFixedArray(num_locals);
+  for (int i = 0; i < num_locals; ++i) {
+    auto value = WasmValueToObject(
+        isolate, debug_info->GetLocalValue(i, frame->pc(), frame->fp(),
+                                           frame->callee_fp()));
+    values->set(i, *value);
   }
-  Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
-  JSObject::AddProperty(isolate, handler, "instance", instance, DONT_ENUM);
-  Handle<BigInt> pc = BigInt::FromInt64(isolate, frame->pc());
-  JSObject::AddProperty(isolate, handler, "pc", pc, DONT_ENUM);
-  Handle<BigInt> fp = BigInt::FromInt64(isolate, frame->fp());
-  JSObject::AddProperty(isolate, handler, "fp", fp, DONT_ENUM);
-  Handle<BigInt> callee_fp = BigInt::FromInt64(isolate, frame->callee_fp());
-  JSObject::AddProperty(isolate, handler, "callee_fp", callee_fp, DONT_ENUM);
 
-  InstallFunc(isolate, handler, "get", get_callback, 3);
-  InstallFunc(isolate, handler, "has", has_callback, 2);
-
-  return factory->NewJSProxy(target, handler);
+  return DebugProxy<LocalsTrait>::Create(
+      isolate, values, handle(frame->wasm_instance(), isolate),
+      function.func_index);
 }
 
 Handle<JSObject> GetStackObject(WasmFrame* frame) {
@@ -1895,6 +1724,121 @@ Handle<JSObject> GetStackObject(WasmFrame* frame) {
   }
   return object;
 }
+
+template <typename Trait>
+Handle<JSObject> GetOrCreateInstanceProxy(Isolate* isolate,
+                                          Handle<WasmInstanceObject> instance) {
+  STATIC_ASSERT(Trait::kId < kNumInstanceProxies);
+  Handle<FixedArray> proxies =
+      GetOrCreateDebugProxyCache(isolate, instance, kNumInstanceProxies);
+  Handle<Object> proxy(proxies->get(Trait::kId), isolate);
+  if (proxy->IsUndefined()) {
+    proxy = DebugProxy<Trait>::Create(isolate, instance, instance);
+    proxies->set(Trait::kId, *proxy);
+  }
+  return Handle<JSObject>::cast(proxy);
+}
+
+class ContextProxy {
+ public:
+  static Handle<JSObject> Create(WasmFrame* frame) {
+    Isolate* isolate = frame->isolate();
+    auto object_map =
+        GetOrCreateDebugProxyMap(isolate, kContextProxy, &CreateTemplate);
+    auto object = isolate->factory()->NewJSObjectFromMap(object_map);
+    Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
+    object->SetEmbedderField(kInstanceField, *instance);
+    Handle<JSObject> locals = GetLocalsObject(frame);
+    object->SetEmbedderField(kLocalsField, *locals);
+    Handle<JSObject> stack = GetStackObject(frame);
+    object->SetEmbedderField(kStackField, *stack);
+    return object;
+  }
+
+ private:
+  enum {
+    kInstanceField,
+    kLocalsField,
+    kStackField,
+    kFieldCount,
+  };
+
+  static v8::Local<v8::FunctionTemplate> CreateTemplate(v8::Isolate* isolate) {
+    Local<v8::FunctionTemplate> templ = v8::FunctionTemplate::New(isolate);
+    templ->InstanceTemplate()->SetInternalFieldCount(kFieldCount);
+    templ->InstanceTemplate()->SetHandler(v8::NamedPropertyHandlerConfiguration(
+        &NamedGetter, {}, {}, {}, {}, {}, {}, {},
+        static_cast<v8::PropertyHandlerFlags>(
+            static_cast<unsigned>(
+                v8::PropertyHandlerFlags::kOnlyInterceptStrings) |
+            static_cast<unsigned>(
+                v8::PropertyHandlerFlags::kHasNoSideEffect))));
+    return templ;
+  }
+
+  static MaybeHandle<Object> GetNamedProperty(Isolate* isolate,
+                                              Handle<JSObject> holder,
+                                              Handle<String> name) {
+    if (name->length() == 0) return {};
+    Handle<WasmInstanceObject> instance(
+        WasmInstanceObject::cast(holder->GetEmbedderField(kInstanceField)),
+        isolate);
+    if (name->IsOneByteEqualTo(StaticCharVector("instance"))) {
+      return instance;
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("module"))) {
+      return handle(instance->module_object(), isolate);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("locals"))) {
+      return handle(holder->GetEmbedderField(kLocalsField), isolate);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("stack"))) {
+      return handle(holder->GetEmbedderField(kStackField), isolate);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("memories"))) {
+      return GetOrCreateInstanceProxy<MemoriesTrait>(isolate, instance);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("tables"))) {
+      return GetOrCreateInstanceProxy<TablesTrait>(isolate, instance);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("globals"))) {
+      return GetOrCreateInstanceProxy<GlobalsTrait>(isolate, instance);
+    }
+    if (name->IsOneByteEqualTo(StaticCharVector("functions"))) {
+      return GetOrCreateInstanceProxy<FunctionsTrait>(isolate, instance);
+    }
+    if (name->Get(0) == '$') {
+      const char* kDelegateNames[] = {"memories", "locals", "tables",
+                                      "functions", "globals"};
+      for (auto delegate_name : kDelegateNames) {
+        Handle<Object> delegate;
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, delegate,
+            JSObject::GetProperty(isolate, holder, delegate_name), Object);
+        if (!delegate->IsUndefined(isolate)) {
+          Handle<Object> value;
+          ASSIGN_RETURN_ON_EXCEPTION(
+              isolate, value, Object::GetProperty(isolate, delegate, name),
+              Object);
+          if (!value->IsUndefined(isolate)) return value;
+        }
+      }
+    }
+    return {};
+  }
+
+  static void NamedGetter(Local<v8::Name> name,
+                          const PropertyCallbackInfo<v8::Value>& info) {
+    auto name_string = Handle<String>::cast(Utils::OpenHandle(*name));
+    auto isolate = reinterpret_cast<Isolate*>(info.GetIsolate());
+    auto holder = Handle<JSObject>::cast(Utils::OpenHandle(*info.Holder()));
+    Handle<Object> value;
+    if (GetNamedProperty(isolate, holder, name_string).ToHandle(&value)) {
+      info.GetReturnValue().Set(Utils::ToLocal(value));
+    }
+  }
+};
+
 }  // namespace
 
 // This function generates the JS debug proxy for a given Wasm frame. The debug
@@ -1923,58 +1867,17 @@ Handle<JSObject> GetStackObject(WasmFrame* frame) {
 //   readonly functions : {[nameOrIndex:string | number] : WasmFunction};
 // }
 //
-// The wasm index spaces memories, tables, imports, exports, globals, locals
-// functions are JSProxies that lazily produce values either by index or by
-// name. A top level JSProxy is wrapped around those for top-level lookup of
-// names in the disambiguation order  memory, local, table, function, global.
+// The wasm index spaces memories, tables, imports, exports, globals, locals,
+// and functions are JSObjects with interceptors that lazily produce values
+// either by index or by name. Only the names are reported by APIs such as
+// Object.keys() and Object.getOwnPropertyNames(), since the indices are not
+// meant to be used interactively by developers (in Chrome DevTools), but
+// are provided for WebAssembly language extensions. Also note that these
+// JSObjects all have null prototypes, to not confuse context lookup and
+// to make their purpose as dictionaries clear.
 
-Handle<JSProxy> GetJSDebugProxy(WasmFrame* frame) {
-  Isolate* isolate = frame->isolate();
-  Factory* factory = isolate->factory();
-  Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
-  Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
-
-  // The top level proxy delegates lookups to the index space proxies.
-  Handle<JSObject> handler = factory->NewJSObjectWithNullProto();
-  InstallFunc(isolate, handler, "get", ToplevelGetTrapCallback, 3);
-  InstallFunc(isolate, handler, "has", ToplevelHasTrapCallback, 2);
-
-  Handle<JSObject> target = factory->NewJSObjectWithNullProto();
-
-  // Expose "instance" and "module" on the target.
-  JSObject::AddProperty(isolate, target, "instance", instance, READ_ONLY);
-  JSObject::AddProperty(isolate, target, "module", module_object, READ_ONLY);
-
-  // Generate JSMaps per index space for name->index lookup. Every index space
-  // proxy is associated with its table for local name lookup.
-
-  auto local_name_table =
-      GetNameTable(isolate, GetLocalNames(instance, frame->pc()));
-  auto locals =
-      GetJSProxy(frame, local_name_table, GetTrapCallback<GetLocalImpl>,
-                 HasTrapCallback<HasLocalImpl>);
-  JSObject::AddProperty(isolate, target, "locals", locals, READ_ONLY);
-
-  auto globals = GetJSProxy(frame, {}, GetTrapCallback<GetGlobalImpl>,
-                            HasTrapCallback<HasGlobalImpl>);
-  JSObject::AddProperty(isolate, target, "globals", globals, READ_ONLY);
-
-  auto functions = GetJSProxy(frame, {}, GetTrapCallback<GetFunctionImpl>,
-                              HasTrapCallback<HasFunctionImpl>);
-  JSObject::AddProperty(isolate, target, "functions", functions, READ_ONLY);
-
-  auto memories = GetJSProxy(frame, {}, GetTrapCallback<GetMemoryImpl>,
-                             HasTrapCallback<HasMemoryImpl>);
-  JSObject::AddProperty(isolate, target, "memories", memories, READ_ONLY);
-
-  auto tables = GetJSProxy(frame, {}, GetTrapCallback<GetTableImpl>,
-                           HasTrapCallback<HasTableImpl>);
-  JSObject::AddProperty(isolate, target, "tables", tables, READ_ONLY);
-
-  auto stack = GetStackObject(frame);
-  JSObject::AddProperty(isolate, target, "stack", stack, READ_ONLY);
-
-  return factory->NewJSProxy(target, handler);
+Handle<JSObject> GetJSDebugProxy(WasmFrame* frame) {
+  return ContextProxy::Create(frame);
 }
 
 }  // namespace wasm

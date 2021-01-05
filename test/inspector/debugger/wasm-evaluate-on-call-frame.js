@@ -127,7 +127,9 @@ InspectorTest.runAsyncTestSuite([
       objectId: instance.objectId
     });
     let callFrameId = await waitForDebuggerPaused();
+    await dumpOnCallFrame(callFrameId, `globals`);
     await dumpOnCallFrame(callFrameId, `typeof globals`);
+    await dumpOnCallFrame(callFrameId, `Object.keys(globals)`);
     await dumpKeysOnCallFrame(callFrameId, "globals", KEYS);
 
     InspectorTest.log(`Stepping twice in main.`)
@@ -183,7 +185,9 @@ InspectorTest.runAsyncTestSuite([
       objectId: instance.objectId
     });
     let callFrameId = await waitForDebuggerPaused();
+    await dumpOnCallFrame(callFrameId, `functions`);
     await dumpOnCallFrame(callFrameId, `typeof functions`);
+    await dumpOnCallFrame(callFrameId, `Object.keys(functions)`);
     await dumpKeysOnCallFrame(callFrameId, "functions", KEYS);
     await Protocol.Debugger.resume();
     await callMainPromise;
@@ -216,7 +220,9 @@ InspectorTest.runAsyncTestSuite([
       objectId: instance.objectId
     });
     let callFrameId = await waitForDebuggerPaused();
+    await dumpOnCallFrame(callFrameId, `locals`);
     await dumpOnCallFrame(callFrameId, `typeof locals`);
+    await dumpOnCallFrame(callFrameId, `Object.keys(locals)`);
     await dumpKeysOnCallFrame(callFrameId, "locals", KEYS);
 
     InspectorTest.log(`Stepping twice in main.`)
@@ -252,7 +258,9 @@ InspectorTest.runAsyncTestSuite([
       objectId: instance.objectId
     });
     let callFrameId = await waitForDebuggerPaused();
+    await dumpOnCallFrame(callFrameId, `memories`);
     await dumpOnCallFrame(callFrameId, `typeof memories`);
+    await dumpOnCallFrame(callFrameId, `Object.keys(memories)`);
     await dumpKeysOnCallFrame(callFrameId, "memories", KEYS);
     await Protocol.Debugger.resume();
     await callMainPromise;
@@ -282,7 +290,9 @@ InspectorTest.runAsyncTestSuite([
       objectId: instance.objectId
     });
     let callFrameId = await waitForDebuggerPaused();
+    await dumpOnCallFrame(callFrameId, `tables`);
     await dumpOnCallFrame(callFrameId, `typeof tables`);
+    await dumpOnCallFrame(callFrameId, `Object.keys(tables)`);
     await dumpKeysOnCallFrame(callFrameId, "tables", KEYS);
     await Protocol.Debugger.resume();
     await callMainPromise;
