@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b2967d_48b7267a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-05T20:52:16Z",
+      "side": 1,
+      "message": "The official bots are not using any of the config files on V8 master. Those configs are on the infra side and on V8 infra/config branch. E.g. variable definitions like:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipes/v8/archive.py;l\u003d40?q\u003darchive.py\nand usage like:\nhttps://chromium.googlesource.com/v8/v8/+/refs/heads/infra/config/builders/official.star#21\n\nYou need to check if on infra/config the variables are set correctly. I think they aren\u0027t here:\nhttps://chromium.googlesource.com/v8/v8/+/refs/heads/infra/config/builders/official.star#222\ne.g. target_arch isn\u0027t set.",
+      "parentUuid": "45c89d3e_22d02362",
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7234b8_0edabe31",
