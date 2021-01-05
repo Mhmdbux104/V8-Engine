@@ -16,6 +16,184 @@
       "message": "PTAL\n\nWill add Owner Reviewers after it looks good to you.",
       "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cf6f6e_a35fc52c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "Thank Patrick! You\u0027re almost there!",
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0880dca7_8e741539",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "I think we could simplify the CL if we force x64 to always have v8_include_receiver_in_argc set. You can have an assert to avoid v8_include_receiver_in_argc being set incorrectly.\n\nSomething like:\nassert(!v8_current_cpu \u003d\u003d \"x64\" || v8_include_receiver_in_argc);",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 55
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4934c5e_b5e57805",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "If we do the assert in BUILD.gn, we can remove this, since kArgcAdditionForReceiver is always \u003d\u003d 1. This is the same for the rest of the CL.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406c8fbd_8dd44038",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "This is nice, it can just be:\n__ leaq(rsp, Operand(rsp, index.reg, index.scale, 0))",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca27788_61ce6aea",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "Why are you changing the argument indices here? The receiver is still the argument 0 (no matter if \u0027n\u0027 includes the receiver or not).",
+      "range": {
+        "startLine": 1749,
+        "startChar": 1,
+        "endLine": 1750,
+        "endChar": 34
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3883c31f_870e9f45",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "FYI: I will remove this and any other ArgumentsAdaptor related function at the end of the month, if 88 is deployed with no issues.",
+      "range": {
+        "startLine": 1941,
+        "startChar": 15,
+        "endLine": 1941,
+        "endChar": 51
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bd7c16_723ef2df",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13074,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "I thought this was done in a different CL: https://crrev.com/c/2563879\nCan you rebase this CL to include that change?",
+      "range": {
+        "startLine": 13069,
+        "startChar": 0,
+        "endLine": 13074,
+        "endChar": 3
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398451c3_7bbf7a89",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "This file is also only used on x64. It can also be simplified.",
+      "range": {
+        "startLine": 2535,
+        "startChar": 4,
+        "endLine": 2539,
+        "endChar": 0
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

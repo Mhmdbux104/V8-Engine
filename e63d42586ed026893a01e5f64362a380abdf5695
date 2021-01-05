@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44315a2b_d3d1ee23",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "I think that\u0027s okay. It is just a simple add and this is not in a fast path.",
+      "parentUuid": "d3522ca3_c70856b6",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c4ba12f_f3690a66",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a89e6d_e0a3f2cd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "2c4ba12f_f3690a66",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24f771c_2e2a1237",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-12-17T12:44:26Z",
       "side": 1,
       "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026114c0_618af43b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "I think it is okay. I don\u0027t see another way either.",
+      "parentUuid": "c24f771c_2e2a1237",
       "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3db5ef74_81c1d973",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "This can be decremented before in the movq (line 2187).\n__ movq(r8, Operand(rbp, StandardFrameConstants::kArgCOffset, -kSystemPointerSize));\n\nThe other branch will be removed in the end of the month.",
+      "parentUuid": "1ff3a814_87120d8a",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267f2e7f_e5f351ab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -82,6 +154,24 @@
       "writtenOn": "2020-12-17T12:44:26Z",
       "side": 1,
       "message": "This additional instruction will be emitted when we activate this change. I don\u0027t see a way to get rid of it. Thoughts?",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3f73ec_e2145311",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-05T09:49:23Z",
+      "side": 1,
+      "message": "I think it is okay.",
+      "parentUuid": "267f2e7f_e5f351ab",
       "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
