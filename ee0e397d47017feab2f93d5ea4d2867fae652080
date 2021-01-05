@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15243a79_3d21e170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "Hi Paolo,\n\nI read through the CL, but I don\u0027t understand enough of JavaScript compilation to tell if the inlining should happen in the SimplifiedLowering or in a separate phase.\n\nI think a mistake we made in the previous CL was that too many changes were done in a single CL, so that this single CL got too big and complicated. I don\u0027t know exactly how we should have split it up, but a set of smaller CLs would have made the reviewing process better.\n\nIn my comments I mention some parts that can be extracted into separate CLs. You understand the CL better than me, maybe you can extract even more parts.\n\nThe guideline for extracting CL is that each CL should only add tested code. For a refactoring CL this is easy, because the new code should already get tested by existing tests.\n\nCheers, Andreas",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a8540c_d42e8c30",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "I wonder if it would be nicer to write here:\nif (node-\u003eopcode() \u003d\u003d IrOpcode::kJSWasmCall) return ReduceJSWasmCall(node);\nI was confused at first by the current exception here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13abd54_4aa111da",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "What about the call to ReduceJSCall below? Should that one be adjusted as well? Could you add a test that triggers the call to ReduceJSCall below?",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf22405_d4e3a158",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "Also a newline here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff7005e_9dac7158",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "There should be a newline between two declarations. I know we are not consistent with this rule, but I don\u0027t see a reason why should not stick to it here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4eb9b4f_c755215a",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "As far as I can tell, there is only a single caller of {InlineCall}. Maybe we should just change the signature of {InlineCall} and change the single call site to pass in the argument_count. What do you think?",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d3f3f6_e0c15160",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "Also a newline here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b65003c_77683615",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "This looks like a refactoring that can be done in a separate CL. Could you therefore extract this refactoring here into a separate CL? I would even propose another change:\n\n1) Move this class definition to wasm-compiler.cc;\n2) Add a {std::unique_ptr\u003cJSWasmCallData\u003e CreateJSWasmCallData(const wasm::FunctionSig* wasm_signature);} function declaration in wasm-compiler.h that is called from the outside.\n\nThe advantage is that we don\u0027t have unnecessary information in wasm-compiler.h. The internal information of JSWasmCallData is not interesting outside wasm-compiler.cc.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20da1d5_25573c8e",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T10:42:12Z",
+      "side": 1,
+      "message": "These additional tests don\u0027t target any functionality added in this CL. Please add these tests in a separate CL.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
