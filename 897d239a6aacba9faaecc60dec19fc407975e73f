@@ -33,6 +33,63 @@
       "message": "LGTM\n\n+neis to verify it after the Christmas holidays.",
       "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f948d8db_6304909d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T08:47:57Z",
+      "side": 1,
+      "message": "lgtm with comment. Thanks!",
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0db9a1c_cb485a43",
+        "filename": "src/codegen/turbo-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T08:47:57Z",
+      "side": 1,
+      "message": "TurboAssemblerBase",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b7b29e_6a6add2e",
+        "filename": "src/codegen/turbo-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-05T08:47:57Z",
+      "side": 1,
+      "message": "Maybe add: TurboAssembler contains all the functionality that is used\nby Turbofan.\n\nBTW: TurboAssembler does access the isolate but in a very limited way. My original commit message said:\n\nTurboAssembler has access to the isolate but, in contrast to MacroAssembler, does not expect to be running on the main thread.",
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
