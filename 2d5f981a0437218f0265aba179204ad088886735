@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfc9890_64784413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-05T15:25:58Z",
+      "side": 1,
+      "message": "Left a comment for the reland.",
+      "revId": "2d5f981a0437218f0265aba179204ad088886735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2a34c0_e243f7b8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-05T15:25:58Z",
+      "side": 1,
+      "message": "I think those DCHECKs should be in TurboAssembler::S128Select, where the code assumes that this precondition is met. Feel free to additionally leave them here (they don\u0027t hurt), but in this method it\u0027s unclear why we need them.",
+      "revId": "2d5f981a0437218f0265aba179204ad088886735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
