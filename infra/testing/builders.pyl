@@ -1331,7 +1331,7 @@
   },
   'V8 Official Mac ARM64': {
     'swarming_dimensions': {
-      'cpu': 'x86-64',
+      'cpu': 'arm64',
       'os': 'Mac-10.15',
     },
     'tests': [
@@ -1343,7 +1343,7 @@
   },
   'V8 Official Mac ARM64 Debug': {
     'swarming_dimensions': {
-      'cpu': 'x86-64',
+      'cpu': 'arm64',
       'os': 'Mac-10.15',
     },
     'tests': [
