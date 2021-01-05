@@ -33,6 +33,24 @@
       "message": "What\u0027s the reason for this change?",
       "revId": "79831f37bcbf1db66fbff0430c9fcb3e59096517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be40375_a3be606e",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T12:22:11Z",
+      "side": 1,
+      "message": "The code here means that any test which enables --predictable is expected to fail in the nooptimization variant. With this CL, these tests don\u0027t fail anymore. Actually, they are expected to pass.",
+      "parentUuid": "557756ed_dabf01a1",
+      "revId": "79831f37bcbf1db66fbff0430c9fcb3e59096517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

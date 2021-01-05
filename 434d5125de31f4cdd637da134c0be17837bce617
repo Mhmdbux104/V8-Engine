@@ -16,6 +16,24 @@
       "message": "Should we have a negative implication to wasm_tier_up instead then? Tiering up in the background does not make sense in single-threaded mode.",
       "revId": "434d5125de31f4cdd637da134c0be17837bce617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aac175e_efe0b176",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-05T12:22:11Z",
+      "side": 0,
+      "message": "I think it does not matter if it makes sense or not. I think the question is, does it break something if --single-threaded and --wasm-tier-up are enabled at the same time. And I don\u0027t think it breaks something. For us, when we use --single-threaded, it does not matter. For a user of --single-threaded, it also does not matter. In the worst case they use more memory than necessary. They can disable it themselves if they want to.",
+      "parentUuid": "cf1f3949_c90aca0f",
+      "revId": "434d5125de31f4cdd637da134c0be17837bce617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
