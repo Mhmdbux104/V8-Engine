@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bcf2fd3_83b725d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-05T14:21:40Z",
+      "side": 1,
+      "message": "Wait, why do we even have those in this file? The official builders don\u0027t run tests, they just call the archive recipe. So, this has no effect..",
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
