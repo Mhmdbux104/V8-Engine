@@ -16,6 +16,24 @@
       "message": "Wait, why do we even have those in this file? The official builders don\u0027t run tests, they just call the archive recipe. So, this has no effect..",
       "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c89d3e_22d02362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-05T14:59:14Z",
+      "side": 1,
+      "message": "The \"V8 Official Mac ARM64 Debug\" produce binary artifacts for x86-64 rather than ARM64 so I thought this was the reason. Is there another explanation for why this happens?",
+      "parentUuid": "5bcf2fd3_83b725d0",
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
