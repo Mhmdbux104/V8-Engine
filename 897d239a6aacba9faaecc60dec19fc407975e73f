@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "337b04c8_22164554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-05T09:12:40Z",
+      "side": 1,
+      "message": "Thanks for the review and corrections!",
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0db9a1c_cb485a43",
@@ -75,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5d4c72_d2405976",
+        "filename": "src/codegen/turbo-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-05T09:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0db9a1c_cb485a43",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b7b29e_6a6add2e",
@@ -88,6 +129,24 @@
       "writtenOn": "2021-01-05T08:47:57Z",
       "side": 1,
       "message": "Maybe add: TurboAssembler contains all the functionality that is used\nby Turbofan.\n\nBTW: TurboAssembler does access the isolate but in a very limited way. My original commit message said:\n\nTurboAssembler has access to the isolate but, in contrast to MacroAssembler, does not expect to be running on the main thread.",
+      "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c16352_9b504308",
+        "filename": "src/codegen/turbo-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-05T09:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b7b29e_6a6add2e",
       "revId": "897d239a6aacba9faaecc60dec19fc407975e73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
