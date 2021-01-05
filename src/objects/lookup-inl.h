@@ -5,12 +5,12 @@
 #ifndef V8_OBJECTS_LOOKUP_INL_H_
 #define V8_OBJECTS_LOOKUP_INL_H_
 
-#include "src/objects/lookup.h"
-
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory-inl.h"
+#include "src/logging/counters.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/internal-index.h"
+#include "src/objects/lookup.h"
 #include "src/objects/map-inl.h"
 #include "src/objects/name-inl.h"
 #include "src/objects/objects-inl.h"
@@ -205,6 +205,8 @@ bool LookupIterator::IsCacheableTransition() {
 // static
 void LookupIterator::UpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                      Handle<Name> name) {
+  RuntimeCallTimerScope scope(isolate, RuntimeCallCounterId::kUpdateProtector);
+
   // This list must be kept in sync with
   // CodeStubAssembler::CheckForAssociatedProtector!
   ReadOnlyRoots roots(isolate);
