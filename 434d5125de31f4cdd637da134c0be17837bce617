@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1f3949_c90aca0f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-05T11:56:37Z",
+      "side": 0,
+      "message": "Should we have a negative implication to wasm_tier_up instead then? Tiering up in the background does not make sense in single-threaded mode.",
+      "revId": "434d5125de31f4cdd637da134c0be17837bce617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
