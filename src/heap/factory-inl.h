@@ -32,6 +32,30 @@ ROOT_LIST(ROOT_ACCESSOR)
 
 Handle<String> Factory::InternalizeString(Handle<String> string) {
   if (string->IsInternalizedString()) return string;
+
+  // If it's external and uncached, copy the String and internalize that since
+  // internalizing it will make it not thread-safe.
+  if (string->IsExternalString()) {
+    auto external = Handle<ExternalString>::cast(string);
+    if (external->is_uncached()) {
+      if (external->IsOneByteRepresentation()) {
+        Handle<SeqOneByteString> new_string =
+            NewRawOneByteString(external->length()).ToHandleChecked();
+        DisallowGarbageCollection no_gc;
+        uint8_t* dst = new_string->GetChars(no_gc);
+        String::WriteToFlat(*external, dst, 0, external->length());
+        return isolate()->string_table()->LookupString(isolate(), new_string);
+      }
+
+      DCHECK(external->IsTwoByteRepresentation());
+      Handle<SeqTwoByteString> new_string =
+          NewRawTwoByteString(external->length()).ToHandleChecked();
+      DisallowGarbageCollection no_gc;
+      uc16* dst = new_string->GetChars(no_gc);
+      String::WriteToFlat(*external, dst, 0, external->length());
+      return isolate()->string_table()->LookupString(isolate(), new_string);
+    }
+  }
   return isolate()->string_table()->LookupString(isolate(), string);
 }
 
