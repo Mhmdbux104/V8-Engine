@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d20e3b1_d1f333a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-06T16:21:49Z",
+      "side": 1,
+      "message": "Georg, this is the CL I was mentioning in the meeting the other day. It depends on Nico\u0027s CL which was reverted but hopefully that can be relanded soon. Let me know if this looks reasonable.",
+      "revId": "4f135f32a54dca9bea1c2d13decd2db618a708fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30622c7c_bbb9414b",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-06T16:21:49Z",
+      "side": 1,
+      "message": "These maps are serialized on the main thread since we call SerializePrototype on them",
+      "range": {
+        "startLine": 451,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 49
+      },
+      "revId": "4f135f32a54dca9bea1c2d13decd2db618a708fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3d8578_a90e10fe",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-06T16:21:49Z",
+      "side": 1,
+      "message": "These maps are serialized on the main thread since we need to SerializeConstructor for them (due to the \"native_context.GetInitialJSArrayMap(kind).GetConstructor()\" call in js-call-reducer.cc).  We previously called SerializeConstructor on all the maps in this list, but that isn\u0027t required, only these maps need it done at native context serialization time.",
+      "range": {
+        "startLine": 453,
+        "startChar": 1,
+        "endLine": 458,
+        "endChar": 52
+      },
+      "revId": "4f135f32a54dca9bea1c2d13decd2db618a708fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
