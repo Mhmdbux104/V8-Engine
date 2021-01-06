@@ -33,6 +33,24 @@
       "message": "I think those DCHECKs should be in TurboAssembler::S128Select, where the code assumes that this precondition is met. Feel free to additionally leave them here (they don\u0027t hurt), but in this method it\u0027s unclear why we need them.",
       "revId": "2d5f981a0437218f0265aba179204ad088886735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92516cff_c87b8c04",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-06T01:24:52Z",
+      "side": 1,
+      "message": "TurboAssembler::S128Select doesn\u0027t require dst !\u003d src1 and dst !\u003d src2 (it works with scratch registers and ovewrites them. Once it ovewrites dst, it never touches src1 or src2 again).\nWe want this DCHECK here for the `movdqu` below, to ensure that we don\u0027t overwrite any inputs.",
+      "parentUuid": "9c2a34c0_e243f7b8",
+      "revId": "2d5f981a0437218f0265aba179204ad088886735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
