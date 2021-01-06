@@ -551,7 +551,10 @@ void CallPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
 
 void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   Print("ImportCall(");
-  Find(node->argument(), true);
+  Find(node->specifier_argument(), true);
+  if (node->import_assertions_argument()) {
+    Find(node->import_assertions_argument(), true);
+  }
   Print(")");
 }
 
@@ -1434,7 +1437,10 @@ void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
 
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   IndentedScope indent(this, "IMPORT-CALL", node->position());
-  Visit(node->argument());
+  Visit(node->specifier_argument());
+  if (node->import_assertions_argument()) {
+    Visit(node->import_assertions_argument());
+  }
 }
 
 void AstPrinter::VisitThisExpression(ThisExpression* node) {
