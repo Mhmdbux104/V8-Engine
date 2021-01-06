@@ -33,6 +33,24 @@
       "message": "lgtm\n\nThe implementation looks correct to me.\n\nI am missing the context though. What is the benefit of having immediate deopt args (i.e. why can\u0027t we use the existing embedded object reloc info)? I looked at the doc, but couldn\u0027t find this information.",
       "revId": "1bb177806f3a87773c593f5f188e1d7152723ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a56634f_803549be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-06T11:00:05Z",
+      "side": 1,
+      "message": "Sure, the immediate deopt args are emitted as part of the deopt exit in order to avoid having to have instructions to load registers with extra immediates in the fast-path of the dynamic map check, but being able to pass them on to the dynamic map check builtin that is called on \"deopt\". The deopt exit points need to be fixed size, so we insert these as raw data in the instruction stream, and the builtin loads the data based on the PC return address.\n\nIn regards to why the existing embedded object reloc info doesn\u0027t work for this - it works fine for x64/ia32, however on Arm/Arm64 the reloc info points to an instruction, which is decoded to find the constant value here [1]. Since we don\u0027t have an instruction in this case and are just emitting raw data into the instruction stream, we need a new reloc info for Arm/Arm64 to differentiate this case.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm/assembler-arm-inl.h;drc\u003dcb3ff30296f61e6f66de70fa33bd9f5169a1ff88;l\u003d237",
+      "parentUuid": "c25f4875_5f834e28",
+      "revId": "1bb177806f3a87773c593f5f188e1d7152723ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
