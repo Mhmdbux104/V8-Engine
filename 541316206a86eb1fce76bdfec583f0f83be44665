@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefeb2bb_302aabaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-06T21:18:43Z",
+      "side": 1,
+      "message": "This removes a bit of test redundancy I noticed while working on https://chromium-review.googlesource.com/c/v8/v8/+/2612038/.\n\nThanks!",
+      "revId": "541316206a86eb1fce76bdfec583f0f83be44665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
