@@ -100,19 +100,19 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerARM64
                                   const byte** input_end);
 
  private:
+  static const int kNumRegistersToRetain = 10;
   // Above the frame pointer - Stored registers and stack passed parameters.
   // Callee-saved registers x19-x29, where x29 is the old frame pointer.
-  static const int kCalleeSavedRegisters = 0;
   // Return address.
-  // It is placed above the 11 callee-saved registers.
-  static const int kReturnAddress =
-      kCalleeSavedRegisters + 11 * kSystemPointerSize;
+  static const int kReturnAddress = kSystemPointerSize;
   // Stack parameter placed by caller.
-  static const int kIsolate = kReturnAddress + kSystemPointerSize;
+  // It is placed above the LR and the callee-saved registers.
+  static const int kIsolate = kReturnAddress + kSystemPointerSize +
+                              kNumRegistersToRetain * kSystemPointerSize;
 
   // Below the frame pointer.
   // Register parameters stored by setup code.
-  static const int kDirectCall = kCalleeSavedRegisters - kSystemPointerSize;
+  static const int kDirectCall = -kSystemPointerSize;
   static const int kStackBase = kDirectCall - kSystemPointerSize;
   static const int kOutputSize = kStackBase - kSystemPointerSize;
   static const int kInput = kOutputSize - kSystemPointerSize;
