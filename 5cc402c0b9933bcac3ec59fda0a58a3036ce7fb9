@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad57d93_dd402e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T17:12:08Z",
+      "side": 1,
+      "message": "Thanks, this design looks way safer! Left two comments.",
+      "revId": "5cc402c0b9933bcac3ec59fda0a58a3036ce7fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaf2225_600d804c",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T17:12:08Z",
+      "side": 1,
+      "message": "I think this is not a strict requirement any more.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 34
+      },
+      "revId": "5cc402c0b9933bcac3ec59fda0a58a3036ce7fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1239f6bd_07434d37",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T17:12:08Z",
+      "side": 1,
+      "message": "This method can be used more generically now. Should we name it \"DropValues\", and use it from LiftoffCompiler::Drop also?",
+      "revId": "5cc402c0b9933bcac3ec59fda0a58a3036ce7fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
