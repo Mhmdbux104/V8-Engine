@@ -16,6 +16,40 @@
       "message": "Clemens for liftoff-compiler and liftoff-assembler\nBill for liftoff-assembler-x64 codege\nPtal, thanks!",
       "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4fbb93_ba668489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T16:02:59Z",
+      "side": 1,
+      "message": "LGTM with a minor suggestion.",
+      "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a633a1_c63044e9",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T16:02:59Z",
+      "side": 1,
+      "message": "WDYT about a \"switch (type.size_log_2()) {...}\" instead?",
+      "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
