@@ -74,6 +74,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1ce899b_265223c4",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-07T12:55:09Z",
+      "side": 1,
+      "message": "Could you delete these entries here entirely? They shouldn\u0027t be in this file as they have no effect on building...",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 25
+      },
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e7234b8_0edabe31",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 1
