@@ -16,6 +16,40 @@
       "message": "PTAL.\n\nI\u0027m still struggling with getting a test case. wasm-reduce already runs for two days and did not produce a result yet. The fuzzer also did not find the repro yet. I tried to extract the bad function with wasm-opt, but also there I ran into a problem.\n\nI would like to land this fix though before the cut for M89, as it is not clear if this CL qualifies for a merge - this is not a regression, it just never worked. I will upload a test as soon as I can get it.",
       "revId": "175e00570ca31a4630b21faea690366113dc4c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e097e91b_bc253672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T15:36:23Z",
+      "side": 1,
+      "message": "The logic in {PopPeekedValues} hints at consistency problems. Shouldn\u0027t we make sure that the use counter is always consistent with the stack state to avoid similar problems in the future?\nIf you explicitly want to \"free\" the stack slot, you could set it to a constant value, or just remove it from the stack.",
+      "revId": "175e00570ca31a4630b21faea690366113dc4c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c85701_0ef28a33",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T15:36:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this *increment* the use counter for {reg} now? Otherwise the use counters and the stack state would be inconsistent again. If this can be fixed, you might not need the special logic below any more.",
+      "revId": "175e00570ca31a4630b21faea690366113dc4c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
