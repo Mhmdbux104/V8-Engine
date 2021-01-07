@@ -360,10 +360,13 @@ class LiftoffAssembler : public TurboAssembler {
   // register is then assigned to the stack slot. The value stack height is not
   // modified. The top of the stack is index 0, i.e. {PopToRegister()} and
   // {PeekToRegister(0)} should result in the same register.
-  // {PeekToRegister} already decrements the used count of the register of the
-  // stack slot. Therefore the register must not be popped by {PopToRegister}
-  // but discarded with {stack_state.pop_back(count)}.
+  // The value retrieved by {PeekToRegister} should later be popped off the
+  // stack with {PopPeekedValues}.
   LiftoffRegister PeekToRegister(int index, LiftoffRegList pinned);
+
+  // Pops a value off the stack that was previously retrieved by
+  // {PeekToRegister}.
+  void PopPeekedValues(int count);
 
   // Ensure that the loop inputs are either in a register or spilled to the
   // stack, so that we can merge different values on the back-edge.
