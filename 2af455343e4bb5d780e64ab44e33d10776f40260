@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35369012_6a75cbaf",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-07T13:26:44Z",
+      "side": 1,
+      "message": "Done here https://crrev.com/c/2614426",
+      "parentUuid": "c1ce899b_265223c4",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 25
+      },
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7234b8_0edabe31",
@@ -142,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c930e37b_1f03d0d5",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-07T13:26:44Z",
+      "side": 1,
+      "message": "Ack, since the entry will be removed in https://crrev.com/c/2614426, we will not make this change",
+      "parentUuid": "091d8af1_24fbe4a5",
+      "range": {
+        "startLine": 1335,
+        "startChar": 13,
+        "endLine": 1335,
+        "endChar": 22
+      },
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1e4700_6db2b317",
@@ -155,6 +203,30 @@
       "writtenOn": "2021-01-05T20:18:38Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 1347,
+        "startChar": 13,
+        "endLine": 1347,
+        "endChar": 22
+      },
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d1869e_950d67f1",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-07T13:26:44Z",
+      "side": 1,
+      "message": "Ack, since the entry will be removed in https://crrev.com/c/2614426, we will not make this change",
+      "parentUuid": "db1e4700_6db2b317",
       "range": {
         "startLine": 1347,
         "startChar": 13,
