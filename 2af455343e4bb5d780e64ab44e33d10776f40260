@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37becead_15a3052f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-07T09:25:36Z",
+      "side": 1,
+      "message": "done in this CL https://crrev.com/c/2611253",
+      "parentUuid": "30b2967d_48b7267a",
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7234b8_0edabe31",
@@ -67,6 +85,30 @@
       "writtenOn": "2021-01-05T20:18:38Z",
       "side": 1,
       "message": "Shouldn\u0027t it be Mac-11? Big Sur is the only macOS version that supports arm64",
+      "range": {
+        "startLine": 1335,
+        "startChar": 13,
+        "endLine": 1335,
+        "endChar": 22
+      },
+      "revId": "2af455343e4bb5d780e64ab44e33d10776f40260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091d8af1_24fbe4a5",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-01-07T09:25:36Z",
+      "side": 1,
+      "message": "@machenbach can you weigh in on this?",
+      "parentUuid": "5e7234b8_0edabe31",
       "range": {
         "startLine": 1335,
         "startChar": 13,
