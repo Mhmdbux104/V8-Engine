@@ -16,6 +16,24 @@
       "message": "Do not forget the chromium follow-up on this :) ",
       "revId": "eafc0eee95138b516cd12761d45e548eaf6c5c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53732ea9_b0e50fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-07T17:16:56Z",
+      "side": 1,
+      "message": "Did this happen? Don\u0027t we need to update the list in base/trace_event/builtin_categories.h?",
+      "parentUuid": "52c1c529_f4721fda",
+      "revId": "eafc0eee95138b516cd12761d45e548eaf6c5c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
