@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cd2b45_84546f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-07T05:49:37Z",
+      "side": 1,
+      "message": "Hi Georg,\n\nThis CL did not go through before the holidays, so I kindly ask that you have another look and confirm the +1.",
+      "revId": "478144dfc59300eee0d103f202d2a806747df738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
