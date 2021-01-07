@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e08c13_cbd98c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-07T14:38:18Z",
+      "side": 1,
+      "message": "Hey Yang, Zhi,\n\nHere\u0027s the first CL to unify the way that WasmValue\u0027s are exposed to the inspector and JavaScript. This still uses Uint8Array (but with __proto__ set to null) for v128. I\u0027ll add the dedicated WasmSimd128 in a follow up CL.\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "f4e452b451a7bbe3a5b25c3dddda57e9138655b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
