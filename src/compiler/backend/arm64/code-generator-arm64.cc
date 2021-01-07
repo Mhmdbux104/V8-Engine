@@ -3086,6 +3086,7 @@ void CodeGenerator::AssembleConstructFrame() {
         __ Claim(required_slots - 1);
       } break;
       case CallDescriptor::kCallWasmFunction: {
+        __ Push(sp);
         UseScratchRegisterScope temps(tasm());
         Register scratch = temps.AcquireX();
         __ Mov(scratch,
@@ -3095,6 +3096,7 @@ void CodeGenerator::AssembleConstructFrame() {
       } break;
       case CallDescriptor::kCallWasmImportWrapper:
       case CallDescriptor::kCallWasmCapiFunction: {
+        __ Push(sp);
         UseScratchRegisterScope temps(tasm());
         __ LoadTaggedPointerField(
             kJSFunctionRegister,
