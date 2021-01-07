@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04da9cf5_4d5115ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-07T03:20:20Z",
+      "side": 1,
+      "message": "Clemens for liftoff-compiler and liftoff-assembler\nBill for liftoff-assembler-x64 codege\nPtal, thanks!",
+      "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
