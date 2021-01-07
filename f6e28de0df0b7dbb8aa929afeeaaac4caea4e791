@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f6e28de0df0b7dbb8aa929afeeaaac4caea4e791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a734c4cc_dea2bae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-07T15:11:09Z",
+      "side": 1,
+      "message": "lgtm.\n\nIs there an obvious reason why we have two enums?",
+      "revId": "f6e28de0df0b7dbb8aa929afeeaaac4caea4e791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
