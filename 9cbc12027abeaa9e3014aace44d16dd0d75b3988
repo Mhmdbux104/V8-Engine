@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "9cbc12027abeaa9e3014aace44d16dd0d75b3988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ccb903_570aa182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-07T20:45:05Z",
+      "side": 1,
+      "message": "Generally LGTM (and thanks for the fix!), but can you please expand on the reasoning why we can\u0027t use the moving constructor any more? Especially for the needs of `Steal()`, I don\u0027t understand why the copy constructor is correct and the move-only constructor isn\u0027t. (Happy to discuss on chat as well.)",
+      "revId": "9cbc12027abeaa9e3014aace44d16dd0d75b3988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671a263a_94861cbb",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-07T20:45:05Z",
+      "side": 1,
+      "message": "unnecessary dupe of line 1160",
+      "range": {
+        "startLine": 1168,
+        "startChar": 4,
+        "endLine": 1168,
+        "endChar": 37
+      },
+      "revId": "9cbc12027abeaa9e3014aace44d16dd0d75b3988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
