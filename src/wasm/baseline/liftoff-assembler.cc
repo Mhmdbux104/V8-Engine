@@ -597,12 +597,31 @@ LiftoffRegister LiftoffAssembler::PeekToRegister(int index,
   DCHECK_LT(index, cache_state_.stack_state.size());
   VarState& slot = cache_state_.stack_state.end()[-1 - index];
   if (slot.is_reg()) {
-    cache_state_.dec_used(slot.reg());
     return slot.reg();
   }
   LiftoffRegister reg = LoadToRegister(slot, pinned);
   slot.MakeRegister(reg);
   return reg;
+}
+
+void LiftoffAssembler::PopPeekedValues(int count) {
+  for (int i = 0; i < count; ++i) {
+    DCHECK(!cache_state_.stack_state.empty());
+    VarState slot = cache_state_.stack_state.back();
+    cache_state_.stack_state.pop_back();
+    if (slot.is_reg()) {
+      // The value of this slot may not have been in a register initially, or
+      // the register may have been spilled since the value has been peeked to
+      // register. In both cases we should not decrement the use counter.
+      // However, in the case when the register is still in use, we know that
+      // one of its uses is this slot, because no new uses can be introduced
+      // between {PeekToRegister} and {PopPeekedValues}. Therefore, if the
+      // register is still in use, then decrementing the use counter is okay.
+      if (cache_state_.is_used(slot.reg())) {
+        cache_state_.dec_used(slot.reg());
+      }
+    }
+  }
 }
 
 void LiftoffAssembler::PrepareLoopArgs(int num) {
