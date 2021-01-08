@@ -16,6 +16,23 @@
       "message": "Hey Yang, Zhi,\n\nHere\u0027s the refactored Debug Proxy API with interceptors instead of JSProxies.\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "36aeaa501aa6804bde520bafeea07c4ce96a84cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22319bd_aee404b6",
+        "filename": "test/inspector/debugger/wasm-evaluate-on-call-frame-expected.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T08:40:02Z",
+      "side": 1,
+      "message": "This is intentional: I changed the conflict resolution to pick the first name instead of the last name.",
+      "revId": "36aeaa501aa6804bde520bafeea07c4ce96a84cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
