@@ -33,6 +33,24 @@
       "message": "I\u0027m confused about this. You want to test the upper 32 bit but here you\u0027re throwing them away.\n\nAlso, I can\u0027t find TruncateInt64ToInt32 on 32-bit platforms.",
       "revId": "97786801bd89d5d236f7860f87ae7f95a85cc6c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535bdd3b_1a10debb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-08T17:51:56Z",
+      "side": 1,
+      "message": "Oh, good point. This was supposed to be a right shift. I would have noticed when testing traps (a follow-up CL) :)\nFixed this now.\n\nThe Word64Shl plus TruncateInt64ToInt32 will be lowered to operations on 32-bit pairs in int64-lowering. I.e. it will just take the register holding the high word.",
+      "parentUuid": "d4de77df_4bbde404",
+      "revId": "97786801bd89d5d236f7860f87ae7f95a85cc6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
