@@ -69,8 +69,27 @@ bool PerIsolateAssertScope<kType, kAllow>::IsAllowed(Isolate* isolate) {
   return PerIsolateDataBit<kType>::decode(isolate->per_isolate_assert_data());
 }
 
+template <PerIsolateAssertType kType>
+void PerIsolateAssertSwitch<kType>::Allow(Isolate* isolate) {
+  DCHECK_NOT_NULL(isolate);
+  uint32_t old_data = isolate->per_isolate_assert_data();
+  isolate->set_per_isolate_assert_data(
+      PerIsolateDataBit<kType>::update(old_data, true));
+}
+template <PerIsolateAssertType kType>
+void PerIsolateAssertSwitch<kType>::Disallow(Isolate* isolate) {
+  DCHECK_NOT_NULL(isolate);
+  uint32_t old_data = isolate->per_isolate_assert_data();
+  isolate->set_per_isolate_assert_data(
+      PerIsolateDataBit<kType>::update(old_data, false));
+}
+
 // -----------------------------------------------------------------------------
 // Instantiations.
+
+template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_ASSERT>;
+template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_THROWS>;
+template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_DUMP>;
 
 template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, false>;
 template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, true>;
