@@ -34,6 +34,24 @@
       "parentUuid": "f00f3c67_8a1482f3",
       "revId": "bfb4cd914a2dce6f0950ccb585559b39925fbb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8a525e_d0dcdf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-08T17:06:55Z",
+      "side": 1,
+      "message": "Will land the gcmole changes (https://crrev.com/c/2615419) first, so I can reintroduce the DisallowGC scopes again.",
+      "parentUuid": "53cf480b_6a02b4e8",
+      "revId": "bfb4cd914a2dce6f0950ccb585559b39925fbb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
