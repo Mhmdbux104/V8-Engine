@@ -3677,9 +3677,10 @@ Node* EffectControlLinearizer::LowerToBoolean(Node* node) {
 
 Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
-  return ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), __ LoadFramePointer(),
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  return __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                       MachineType::Pointer(), __ LoadFramePointer(),
+                       __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                   __ SmiConstant(kArgcAdditionForReceiver));
 #else
   auto done = __ MakeLabel(MachineRepresentation::kTaggedSigned);
   Node* frame = __ LoadFramePointer();
@@ -3697,9 +3698,10 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
   __ Goto(&if_adaptor_frame);
 
   __ Bind(&if_adaptor_frame);
-  Node* arguments_length = __ BitcastWordToTaggedSigned(__ Load(
-      MachineType::Pointer(), arguments_frame,
-      __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset)));
+  Node* arguments_length = __ BitcastWordToTaggedSigned(__ SmiSub(
+      __ Load(MachineType::Pointer(), arguments_frame,
+              __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset)),
+      __ SmiConstant(kArgcAdditionForReceiver)));
   __ Goto(&done, arguments_length);
   __ Bind(&done);
   return done.PhiAt(0);
@@ -3714,9 +3716,11 @@ Node* EffectControlLinearizer::LowerRestLength(Node* node) {
   Node* frame = __ LoadFramePointer();
 
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
-  Node* arguments_length = ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), frame,
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  Node* arguments_length =
+      __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                    MachineType::Pointer(), frame,
+                    __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                __ SmiConstant(kArgcAdditionForReceiver));
 #else
   Node* arguments_frame = NodeProperties::GetValueInput(node, 0);
 
@@ -3729,9 +3733,10 @@ Node* EffectControlLinearizer::LowerRestLength(Node* node) {
   __ Goto(&if_adaptor_frame);
 
   __ Bind(&if_adaptor_frame);
-  Node* arguments_length = __ BitcastWordToTaggedSigned(__ Load(
-      MachineType::Pointer(), arguments_frame,
-      __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset)));
+  Node* arguments_length = __ BitcastWordToTaggedSigned(__ SmiSub(
+      __ Load(MachineType::Pointer(), arguments_frame,
+              __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset)),
+      __ SmiConstant(kArgcAdditionForReceiver)));
 #endif
 
   Node* rest_length =
