@@ -26,3 +26,11 @@ extern class AccessorPair extends Struct {
   getter: Object;
   setter: Object;
 }
+
+@generateCppClass
+@generatePrint
+extern class MegaDomHandler extends Struct {
+  validity_cell: Cell;
+  accessor: MaybeObject;
+  context: MaybeObject;
+}
