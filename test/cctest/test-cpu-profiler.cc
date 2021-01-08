@@ -768,8 +768,6 @@ TEST(CollectCpuProfileCallerLineNumbers) {
   v8::Local<v8::Value> args[] = {
       v8::Integer::New(env->GetIsolate(), profiling_interval_ms)};
   ProfilerHelper helper(env.local());
-  helper.Run(function, args, arraysize(args), 1000, 0,
-             v8::CpuProfilingMode::kCallerLineNumbers, 0);
   v8::CpuProfile* profile =
       helper.Run(function, args, arraysize(args), 1000, 0,
                  v8::CpuProfilingMode::kCallerLineNumbers, 0);
