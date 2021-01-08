@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "74a5ef9c36fa713fe04ddb401fcaac4ca4c5e255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267008da_3327c0b2",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-08T12:08:42Z",
+      "side": 1,
+      "message": "Should these not be uintptr_t types instead (which would alias to the same type as Address)? Same for above and sp?",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "74a5ef9c36fa713fe04ddb401fcaac4ca4c5e255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
