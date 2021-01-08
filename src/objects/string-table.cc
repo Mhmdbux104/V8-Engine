@@ -372,11 +372,13 @@ class InternalizedStringKey final : public StringTableKey {
     }
     if (FLAG_thin_strings) {
       // External strings get special treatment, to avoid copying their
-      // contents.
-      if (string_->IsExternalOneByteString()) {
+      // contents as long as they are not uncached.
+      if (string_->IsExternalOneByteString() &&
+          !Handle<ExternalString>::cast(string_)->is_uncached()) {
         return isolate->factory()
             ->InternalizeExternalString<ExternalOneByteString>(string_);
-      } else if (string_->IsExternalTwoByteString()) {
+      } else if (string_->IsExternalTwoByteString() &&
+                 !Handle<ExternalString>::cast(string_)->is_uncached()) {
         return isolate->factory()
             ->InternalizeExternalString<ExternalTwoByteString>(string_);
       }
