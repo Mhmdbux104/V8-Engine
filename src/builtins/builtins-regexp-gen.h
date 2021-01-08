@@ -25,10 +25,11 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   // Allocate a RegExpResult with the given length (the number of captures,
   // including the match itself), index (the index where the match starts),
   // and input string.
-  TNode<JSRegExpResult> AllocateRegExpResult(
+  template <typename ResultType>
+  TNode<ResultType> AllocateRegExpResult(
       TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
       TNode<String> input, TNode<JSRegExp> regexp, TNode<Number> last_index,
-      TNode<FixedArray>* elements_out = nullptr);
+      TVariable<FixedArray>* var_elements_out = nullptr);
 
   TNode<Object> FastLoadLastIndexBeforeSmiCheck(TNode<JSRegExp> regexp);
   TNode<Smi> FastLoadLastIndex(TNode<JSRegExp> regexp) {
@@ -56,7 +57,7 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                        TNode<Number> last_index,
                                        TNode<RegExpMatchInfo> match_info);
 
-  TNode<JSRegExpResult> ConstructNewResultFromMatchInfo(
+  TNode<JSArray> ConstructNewResultFromMatchInfo(
       TNode<Context> context, TNode<JSRegExp> regexp,
       TNode<RegExpMatchInfo> match_info, TNode<String> string,
       TNode<Number> last_index);

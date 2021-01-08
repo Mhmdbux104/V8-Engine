@@ -894,6 +894,32 @@ RUNTIME_FUNCTION(Runtime_RegExpExperimentalOneshotExec) {
                                                last_match_info));
 }
 
+RUNTIME_FUNCTION(Runtime_RegExpBuildIndices) {
+  DCHECK(FLAG_harmony_regexp_match_indices);
+
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(RegExpMatchInfo, match_info, 1);
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, result, 2);
+#ifdef DEBUG
+  CONVERT_ARG_HANDLE_CHECKED(JSRegExp, regexp, 0);
+  DCHECK(regexp->GetFlags() & JSRegExp::kHasIndices);
+#endif
+
+  Handle<Object> maybe_names(
+      Object::GetProperty(isolate, result,
+                          isolate->factory()->regexp_result_names_symbol())
+          .ToHandleChecked());
+  Handle<JSRegExpResultIndices> indices =
+      JSRegExpResultIndices::BuildIndices(isolate, match_info, maybe_names);
+
+  Object::SetProperty(isolate, result, isolate->factory()->indices_string(),
+                      indices)
+      .ToHandleChecked();
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 namespace {
 
 class MatchInfoBackedMatch : public String::Match {
