@@ -16,6 +16,23 @@
       "message": "Hi Ross,\n\nCould you please take a look at this change? Do you know of a reason that these bytecodes weren\u0027t already included for Star lookahead?\n\nThanks!",
       "revId": "4df807086180b86b10f63eec2b785f3be2e2506e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f3c293_f10c5d6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-08T10:40:57Z",
+      "side": 1,
+      "message": "LGTM thanks Seth. I wish we had a way of keeping this list up-to-date automatically better :/.\n\nBTW, you can also use the --trace-ignition-dispatches flag (which probably needs to be refactored as a build time flag since it would need to be enabled during mksnapshot to work) to trace which bytecodes dispatch to which others during execution.\n",
+      "revId": "4df807086180b86b10f63eec2b785f3be2e2506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
