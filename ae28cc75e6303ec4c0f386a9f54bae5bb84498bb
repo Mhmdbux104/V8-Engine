@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f540277_3def58de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-08T12:10:07Z",
+      "side": 1,
+      "message": "nit: two spaces",
+      "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e0c98f8_db2d7601",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-01-08T11:41:56Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623ab4c4_f2fdf735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-08T12:10:07Z",
+      "side": 1,
+      "message": "Bots are unhappy. LGTM otherwise. Please ping if fixing requires major changes.",
       "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
