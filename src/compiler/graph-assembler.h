@@ -89,6 +89,7 @@ class BasicBlock;
   V(Word64And)                            \
   V(Word64Equal)                          \
   V(Word64Or)                             \
+  V(Word64Shl)                            \
   V(WordAnd)                              \
   V(WordEqual)                            \
   V(WordOr)                               \
