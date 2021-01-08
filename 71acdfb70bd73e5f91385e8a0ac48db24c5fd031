@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35967d08_d383ea6a",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2021-01-08T09:40:39Z",
+      "side": 1,
+      "message": "Would you add a class header comment + description for each field to explain their usage + meaning?\n\nIt\u0027s hard for me to understand what `data` represents.  For example, `fallback` is expected to be updated by users (\u003d Blink) (I think it\u0027s exceptional, as most options should be read only), but what about `data`?\n\n(I already know `fallback`, but otherwise it should be hard to understand `fallback`, too.)\n\nAlso please reconsider if `data` is the best name.  For the most cases, `data` is an almost meaningless name.",
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2f97eae_8bf298b7",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 4
@@ -31,6 +48,30 @@
       "writtenOn": "2021-01-08T09:16:01Z",
       "side": 1,
       "message": "@Yuki Shiino - please check if this change in the API is aligned with its usage in Blink. I can prepare a CL that updates the old uses.",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1c4ed2_43170136",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2021-01-08T09:40:39Z",
+      "side": 1,
+      "message": "IIUC, the direction is to make the FastApiCallbackOptions argument mandatory, so we don\u0027t need both Make and MakeWithFallbackSupport.  Then, LGTM.  Looks more beautiful than before.  :)",
+      "parentUuid": "e2f97eae_8bf298b7",
       "range": {
         "startLine": 407,
         "startChar": 2,
