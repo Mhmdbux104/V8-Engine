@@ -16,6 +16,24 @@
       "message": "Are the merges approved? I don\u0027t see a merge request in the reference issue.\n\nI\u0027m trying to remember the relevance of the bug. Didn\u0027t it turn out that it could only be observed using fast API calls? If yes, then does it make sense to merge the fix?",
       "revId": "92e1607ac491811a452b584297bae858c926e12f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91eacc17_056b3457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-08T16:19:31Z",
+      "side": 1,
+      "message": "The merges are not approved yet. As we talked offline, I just wanted to prepare the merge CL for when after it\u0027s approved.\n\nRegarding the relevance, indeed it can\u0027t be observed by client JS code. I thought it\u0027s important for some reason for mips, as the original merge request came from them. Otherwise I\u0027m totally fine with not backmerging this and just waiting for it to arrive in the general way.",
+      "parentUuid": "ceaf9bd3_40831269",
+      "revId": "92e1607ac491811a452b584297bae858c926e12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
