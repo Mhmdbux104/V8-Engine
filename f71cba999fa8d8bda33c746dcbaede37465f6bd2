@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb684bc_6a58a6f7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-01-08T19:01:01Z",
+      "side": 1,
+      "message": "Hi, google style forbids exceptions. Adding this here adds cost to toolchain maintenance in addition to being not styleguide-conforming. (I found this because the test fails with some experimental build config I\u0027m currently working on). Please find a different approach for this.",
+      "revId": "f71cba999fa8d8bda33c746dcbaede37465f6bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
