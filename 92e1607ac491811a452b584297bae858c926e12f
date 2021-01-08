@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceaf9bd3_40831269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-08T15:47:02Z",
+      "side": 1,
+      "message": "Are the merges approved? I don\u0027t see a merge request in the reference issue.\n\nI\u0027m trying to remember the relevance of the bug. Didn\u0027t it turn out that it could only be observed using fast API calls? If yes, then does it make sense to merge the fix?",
+      "revId": "92e1607ac491811a452b584297bae858c926e12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
