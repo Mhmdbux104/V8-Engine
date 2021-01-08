@@ -20,6 +20,161 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "45c7f955_17940c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "a bunch of suggestions. overall lgtm.",
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f75a155_a98d26bc",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "We use the term \"materialized object\" for this sort of thing elsewhere. Does it make sense to have the same terminology?",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 62
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90639f6_359efbfa",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "might be worth introducing a canonical string for this? https://source.chromium.org/chromium/chromium/src/+/master:v8/src/init/heap-symbols.h;l\u003d180;drc\u003d9aaf874a1c75046b499efb99b70e7c768585db63",
+      "range": {
+        "startLine": 1262,
+        "startChar": 66,
+        "endLine": 1262,
+        "endChar": 67
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95337963_3e1d268f",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "Using Object::SetProperty to store a non-JS-exposed object (a FixedArray) feels wrong :|",
+      "range": {
+        "startLine": 1300,
+        "startChar": 33,
+        "endLine": 1300,
+        "endChar": 39
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0144116f_04b1eb27",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "Should we put this cache on a native context slot instead?",
+      "range": {
+        "startLine": 1314,
+        "startChar": 28,
+        "endLine": 1315,
+        "endChar": 54
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201d1700_194dd388",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "And instead of using a symbol, we could have an in-object field on the WasmInstanceObject for this?",
+      "range": {
+        "startLine": 1709,
+        "startChar": 6,
+        "endLine": 1709,
+        "endChar": 72
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb51b50c_5017671d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-08T14:57:30Z",
+      "side": 1,
+      "message": "Since these names are known upfront, I think it might be nicer if we installed accessor properties instead, e.g. https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/accessors.cc;l\u003d223;drc\u003d65a062c4528790ff3651920ba9a3934df184e1bc\n\nThat way we don\u0027t need to do property name matching ourselves.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 49,
+        "endLine": 1801,
+        "endChar": 57
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1731ee8e_9a313be3",
         "filename": "test/inspector/debugger/wasm-evaluate-on-call-frame-expected.txt",
         "patchSetId": 8
