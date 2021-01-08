@@ -52,9 +52,6 @@ class ScopeInfo : public FixedArray {
   // True if this scope is a (var) declaration scope.
   bool is_declaration_scope() const;
 
-  // True if this scope is a class scope.
-  bool is_class_scope() const;
-
   // Does this scope make a sloppy eval call?
   bool SloppyEvalCanExtendVars() const;
 
@@ -80,7 +77,7 @@ class ScopeInfo : public FixedArray {
   // Does this scope has class brand (for private methods)?
   bool HasClassBrand() const;
 
-  // Does this scope contains a saved class variable context local slot index
+  // Does this scope contain a saved class variable context local slot index
   // for checking receivers of static private methods?
   bool HasSavedClassVariableIndex() const;
 
@@ -303,10 +300,10 @@ class ScopeInfo : public FixedArray {
   //    Contains two slots with a) the startPosition and b) the endPosition if
   //    the scope belongs to a function or script.
   // 8. OuterScopeInfoIndex:
-  //    The outer scope's ScopeInfo or the hole if there's none.
+  //     The outer scope's ScopeInfo or the hole if there's none.
   // 9. LocalsBlockList: List of stack allocated local variables. Used by
-  //    debug evaluate to properly abort variable lookup when a name clashes
-  //    with a stack allocated local that can't be materialized.
+  //     debug evaluate to properly abort variable lookup when a name clashes
+  //     with a stack allocated local that can't be materialized.
   // 10. SourceTextModuleInfo, ModuleVariableCount, and ModuleVariables:
   //     For a module scope, this part contains the SourceTextModuleInfo, the
   //     number of MODULE-allocated variables, and the metadata of those
