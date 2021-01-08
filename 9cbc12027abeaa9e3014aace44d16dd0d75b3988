@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1db4686_5e4c9538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-08T08:21:29Z",
+      "side": 1,
+      "message": "The point is that, since locals vectors of different environments have different length, we have to preserve the length of an environment even if it goes through a move constructor. I am trying another approach now, where I manually restore the length in Steal().",
+      "parentUuid": "85ccb903_570aa182",
+      "revId": "9cbc12027abeaa9e3014aace44d16dd0d75b3988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671a263a_94861cbb",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-07T20:45:05Z",
       "side": 1,
       "message": "unnecessary dupe of line 1160",
+      "range": {
+        "startLine": 1168,
+        "startChar": 4,
+        "endLine": 1168,
+        "endChar": 37
+      },
+      "revId": "9cbc12027abeaa9e3014aace44d16dd0d75b3988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e92920_6f61bbff",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-08T08:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "671a263a_94861cbb",
       "range": {
         "startLine": 1168,
         "startChar": 4,
