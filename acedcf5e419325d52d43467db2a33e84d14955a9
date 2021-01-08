@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1207ca4_c75de7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "As per offline discussion: Open to more follow up cleanup, but going ahead with this approach for now to not block other important work items.",
+      "revId": "acedcf5e419325d52d43467db2a33e84d14955a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

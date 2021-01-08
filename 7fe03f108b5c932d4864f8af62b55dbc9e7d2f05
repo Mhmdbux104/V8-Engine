@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc194cf_558ff979",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "I don\u0027t really see this as a \"materialized object\" in the general sense. But I\u0027m also not too happy with the current name.\n\nThe plan is to move all of this out of src/wasm and into src/debug and then unify it with the JS code, which might be a good opportunity to align the naming then.",
+      "parentUuid": "6f75a155_a98d26bc",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 62
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a90639f6_359efbfa",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 8
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-08T14:57:30Z",
       "side": 1,
       "message": "might be worth introducing a canonical string for this? https://source.chromium.org/chromium/chromium/src/+/master:v8/src/init/heap-symbols.h;l\u003d180;drc\u003d9aaf874a1c75046b499efb99b70e7c768585db63",
+      "range": {
+        "startLine": 1262,
+        "startChar": 66,
+        "endLine": 1262,
+        "endChar": 67
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8272f8b0_83cd8712",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "I\u0027m planning to nuke this function in a follow up CL and improve the name generation to not start with a ConsString that needs to be flattened immediately for internalization below.",
+      "parentUuid": "a90639f6_359efbfa",
       "range": {
         "startLine": 1262,
         "startChar": 66,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f92121f_e5ec12b1",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "95337963_3e1d268f",
+      "range": {
+        "startLine": 1300,
+        "startChar": 33,
+        "endLine": 1300,
+        "endChar": 39
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0144116f_04b1eb27",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 8
@@ -117,6 +189,30 @@
       "writtenOn": "2021-01-08T14:57:30Z",
       "side": 1,
       "message": "Should we put this cache on a native context slot instead?",
+      "range": {
+        "startLine": 1314,
+        "startChar": 28,
+        "endLine": 1315,
+        "endChar": 54
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0012a7_dc2054ba",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "That\u0027s what I had initially, but then just reusing the cache logic that we already had in place for the WasmInstanceObject felt easier and more consistent.",
+      "parentUuid": "0144116f_04b1eb27",
       "range": {
         "startLine": 1314,
         "startChar": 28,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f466a6b_0ed16a0b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "This was what Philip and Clemens agreed upon before. I guess this was the cost is zero when you\u0027re not debugging.",
+      "parentUuid": "201d1700_194dd388",
+      "range": {
+        "startLine": 1709,
+        "startChar": 6,
+        "endLine": 1709,
+        "endChar": 72
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb51b50c_5017671d",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 8
@@ -163,6 +283,30 @@
       "writtenOn": "2021-01-08T14:57:30Z",
       "side": 1,
       "message": "Since these names are known upfront, I think it might be nicer if we installed accessor properties instead, e.g. https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/accessors.cc;l\u003d223;drc\u003d65a062c4528790ff3651920ba9a3934df184e1bc\n\nThat way we don\u0027t need to do property name matching ourselves.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 49,
+        "endLine": 1801,
+        "endChar": 57
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6dd66c_9bb62a6d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T15:43:47Z",
+      "side": 1,
+      "message": "Yes, but then the instance setup is more involved and we cannot just cache the maps.",
+      "parentUuid": "cb51b50c_5017671d",
       "range": {
         "startLine": 1801,
         "startChar": 49,
