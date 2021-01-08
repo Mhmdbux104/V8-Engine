@@ -85,10 +85,11 @@ TNode<RawPtrT> RegExpBuiltinsAssembler::LoadCodeObjectEntry(TNode<Code> code) {
 // -----------------------------------------------------------------------------
 // ES6 section 21.2 RegExp Objects
 
-TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
+template <typename ResultType>
+TNode<ResultType> RegExpBuiltinsAssembler::AllocateRegExpResult(
     TNode<Context> context, TNode<Smi> length, TNode<Smi> index,
     TNode<String> input, TNode<JSRegExp> regexp, TNode<Number> last_index,
-    TNode<FixedArray>* elements_out) {
+    TVariable<FixedArray>* var_elements_out) {
   CSA_ASSERT(this, SmiLessThanOrEqual(
                        length, SmiConstant(JSArray::kMaxFastArrayLength)));
   CSA_ASSERT(this, SmiGreaterThan(length, SmiConstant(0)));
@@ -97,7 +98,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
 
   const ElementsKind elements_kind = PACKED_ELEMENTS;
   TNode<Map> map = CAST(LoadContextElement(LoadNativeContext(context),
-                                           Context::REGEXP_RESULT_MAP_INDEX));
+                                           ResultType::kMapIndexInContext));
   base::Optional<TNode<AllocationSite>> no_gc_site = base::nullopt;
   TNode<IntPtrT> length_intptr = SmiUntag(length);
 
@@ -108,37 +109,38 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   TNode<FixedArrayBase> elements;
   std::tie(array, elements) = AllocateUninitializedJSArrayWithElements(
       elements_kind, map, length, no_gc_site, length_intptr,
-      kAllowLargeObjectAllocation, JSRegExpResult::kSize);
+      kAllowLargeObjectAllocation, ResultType::kSize);
 
   // Finish result initialization.
 
-  TNode<JSRegExpResult> result = UncheckedCast<JSRegExpResult>(array);
+  TNode<ResultType> result = UncheckedCast<ResultType>(array);
 
   // Load undefined value once here to avoid multiple LoadRoots.
   TNode<Oddball> undefined_value = UncheckedCast<Oddball>(
       CodeAssembler::LoadRoot(RootIndex::kUndefinedValue));
 
-  StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kIndexOffset, index);
+  StoreObjectFieldNoWriteBarrier(result, ResultType::kIndexOffset, index);
   // TODO(jgruber,tebbi): Could skip barrier but the MemoryOptimizer complains.
-  StoreObjectField(result, JSRegExpResult::kInputOffset, input);
-  StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kGroupsOffset,
+  StoreObjectField(result, ResultType::kInputOffset, input);
+  StoreObjectFieldNoWriteBarrier(result, ResultType::kGroupsOffset,
                                  undefined_value);
-  StoreObjectFieldNoWriteBarrier(result, JSRegExpResult::kNamesOffset,
+  StoreObjectFieldNoWriteBarrier(result, ResultType::kNamesOffset,
                                  undefined_value);
 
-  // Stash regexp in order to re-execute and build JSRegExpResultIndices lazily
-  // when the 'indices' property is accessed.
-  StoreObjectField(result, JSRegExpResult::kCachedIndicesOrRegexpOffset,
-                   regexp);
-  StoreObjectField(result, JSRegExpResult::kRegexpInputOffset, input);
+  StoreObjectField(result, ResultType::kRegexpInputOffset, input);
 
   // If non-smi last_index then store an SmiZero instead.
   {
     TNode<Smi> last_index_smi = Select<Smi>(
         TaggedIsSmi(last_index), [=] { return CAST(last_index); },
         [=] { return SmiZero(); });
-    StoreObjectField(result, JSRegExpResult::kRegexpLastIndexOffset,
+    StoreObjectField(result, ResultType::kRegexpLastIndexOffset,
                      last_index_smi);
+  }
+
+  if (std::is_same<ResultType, JSRegExpResultWithIndices>::value) {
+    StoreObjectFieldNoWriteBarrier(
+        result, JSRegExpResultWithIndices::kIndicesOffset, undefined_value);
   }
 
   // Finish elements initialization.
@@ -146,7 +148,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::AllocateRegExpResult(
   FillFixedArrayWithValue(elements_kind, elements, IntPtrZero(), length_intptr,
                           RootIndex::kUndefinedValue);
 
-  if (elements_out) *elements_out = CAST(elements);
+  if (var_elements_out) *var_elements_out = CAST(elements);
   return result;
 }
 
@@ -180,11 +182,11 @@ void RegExpBuiltinsAssembler::SlowStoreLastIndex(TNode<Context> context,
   SetPropertyStrict(context, regexp, name, value);
 }
 
-TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
+TNode<JSArray> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<Context> context, TNode<JSRegExp> regexp,
     TNode<RegExpMatchInfo> match_info, TNode<String> string,
     TNode<Number> last_index) {
-  Label named_captures(this), out(this);
+  Label named_captures(this), maybe_build_indices(this), out(this);
 
   TNode<IntPtrT> num_indices = SmiUntag(CAST(UnsafeLoadFixedArrayElement(
       match_info, RegExpMatchInfo::kNumberOfCapturesIndex)));
@@ -200,12 +202,31 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
   TNode<String> first =
       CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
 
-  TNode<FixedArray> result_elements;
-  TNode<JSRegExpResult> result =
-      AllocateRegExpResult(context, num_results, start, string, regexp,
-                           last_index, &result_elements);
+  // Load flags and check if the result object needs to have indices.
+  const TNode<Smi> flags_smi =
+      CAST(LoadObjectField(regexp, JSRegExp::kFlagsOffset));
+  const TNode<IntPtrT> flags = SmiUntag(flags_smi);
 
-  UnsafeStoreFixedArrayElement(result_elements, 0, first);
+  Label result_has_indices(this), allocated_result(this);
+  TVARIABLE(JSArray, var_result);
+  TVARIABLE(FixedArray, var_result_elements);
+  GotoIf(IsSetWord(flags, JSRegExp::kHasIndices), &result_has_indices);
+  {
+    var_result = AllocateRegExpResult<JSRegExpResult>(
+        context, num_results, start, string, regexp, last_index,
+        &var_result_elements);
+    Goto(&allocated_result);
+  }
+  BIND(&result_has_indices);
+  {
+    var_result = AllocateRegExpResult<JSRegExpResultWithIndices>(
+        context, num_results, start, string, regexp, last_index,
+        &var_result_elements);
+    Goto(&allocated_result);
+  }
+  BIND(&allocated_result);
+
+  UnsafeStoreFixedArrayElement(var_result_elements.value(), 0, first);
 
   // If no captures exist we can skip named capture handling as well.
   GotoIf(SmiEqual(num_results, SmiConstant(1)), &out);
@@ -238,7 +259,8 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
 
     TNode<String> capture =
         CAST(CallBuiltin(Builtins::kSubString, context, string, start, end));
-    UnsafeStoreFixedArrayElement(result_elements, to_cursor, capture);
+    UnsafeStoreFixedArrayElement(var_result_elements.value(), to_cursor,
+                                 capture);
     Goto(&next_iter);
 
     BIND(&next_iter);
@@ -272,7 +294,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     // index at odd indices.
     TNode<Object> maybe_names =
         LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureNameMapIndex);
-    GotoIf(TaggedEqual(maybe_names, SmiZero()), &out);
+    GotoIf(TaggedEqual(maybe_names, SmiZero()), &maybe_build_indices);
 
     // One or more named captures exist, add a property for each one.
 
@@ -281,7 +303,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     CSA_ASSERT(this, IntPtrGreaterThan(names_length, IntPtrZero()));
 
     // Stash names in case we need them to build the indices array later.
-    StoreObjectField(result, JSRegExpResult::kNamesOffset, names);
+    StoreObjectField(var_result.value(), JSRegExpResult::kNamesOffset, names);
 
     // Allocate a new object to store the named capture properties.
     // TODO(jgruber): Could be optimized by adding the object map to the heap
@@ -300,7 +322,8 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     }
 
     TNode<JSObject> group_object = AllocateJSObjectFromMap(map, properties);
-    StoreObjectField(result, JSRegExpResult::kGroupsOffset, group_object);
+    StoreObjectField(var_result.value(), JSRegExpResult::kGroupsOffset,
+                     group_object);
 
     TVARIABLE(IntPtrT, var_i, IntPtrZero());
 
@@ -315,8 +338,8 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
 
       TNode<String> name = CAST(LoadFixedArrayElement(names, i));
       TNode<Smi> index = CAST(LoadFixedArrayElement(names, i_plus_1));
-      TNode<HeapObject> capture =
-          CAST(LoadFixedArrayElement(result_elements, SmiUntag(index)));
+      TNode<HeapObject> capture = CAST(
+          LoadFixedArrayElement(var_result_elements.value(), SmiUntag(index)));
 
       // TODO(v8:8213): For maintainability, we should call a CSA/Torque
       // implementation of CreateDataProperty instead.
@@ -342,8 +365,8 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
       }
 
       var_i = i_plus_2;
-      Branch(IntPtrGreaterThanOrEqual(var_i.value(), names_length), &out,
-             &loop);
+      Branch(IntPtrGreaterThanOrEqual(var_i.value(), names_length),
+             &maybe_build_indices, &loop);
 
       if (!V8_DICT_MODE_PROTOTYPES_BOOL) {
         // TODO(v8:11167) make unconditional  once OrderedNameDictionary
@@ -357,8 +380,17 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     }
   }
 
+  // Build .indices if needed after named capture groups are processed.
+  BIND(&maybe_build_indices);
+  GotoIfNot(IsSetWord(flags, JSRegExp::kHasIndices), &out);
+  {
+    CallRuntime(Runtime::kRegExpBuildIndices, context, regexp, match_info,
+                var_result.value());
+    Goto(&out);
+  }
+
   BIND(&out);
-  return result;
+  return var_result.value();
 }
 
 void RegExpBuiltinsAssembler::GetStringPointers(
@@ -834,9 +866,17 @@ void RegExpBuiltinsAssembler::BranchIfRegExpResult(const TNode<Context> context,
   const TNode<NativeContext> native_context = LoadNativeContext(context);
   const TNode<Object> initial_regexp_result_map =
       LoadContextElement(native_context, Context::REGEXP_RESULT_MAP_INDEX);
+  // JSRegExpResultWithIndices is a subclass of JSRegExpResult.
+  const TNode<Object> initial_regexp_result_with_indices_map =
+      LoadContextElement(native_context,
+                         Context::REGEXP_RESULT_WITH_INDICES_MAP_INDEX);
 
+  Label maybe_result_with_indices(this);
   Branch(TaggedEqual(map, initial_regexp_result_map), if_isunmodified,
-         if_ismodified);
+         &maybe_result_with_indices);
+  BIND(&maybe_result_with_indices);
+  Branch(TaggedEqual(map, initial_regexp_result_with_indices_map),
+         if_isunmodified, if_ismodified);
 }
 
 // Fast path stub for ATOM regexps. String matching is done by StringIndexOf,
@@ -944,6 +984,7 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
     BIND(&next);                                                   \
   } while (false)
 
+    CASE_FOR_FLAG(JSRegExp::kHasIndices);
     CASE_FOR_FLAG(JSRegExp::kGlobal);
     CASE_FOR_FLAG(JSRegExp::kIgnoreCase);
     CASE_FOR_FLAG(JSRegExp::kLinear);
@@ -1028,6 +1069,7 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
     BIND(&next);                                               \
   } while (false)
 
+    CASE_FOR_FLAG(JSRegExp::kHasIndices, 'd');
     CASE_FOR_FLAG(JSRegExp::kGlobal, 'g');
     CASE_FOR_FLAG(JSRegExp::kIgnoreCase, 'i');
     CASE_FOR_FLAG(JSRegExp::kLinear, 'l');
@@ -1281,6 +1323,9 @@ TNode<BoolT> RegExpBuiltinsAssembler::SlowFlagGetter(TNode<Context> context,
       break;
     case JSRegExp::kUnicode:
       name = isolate()->factory()->unicode_string();
+      break;
+    case JSRegExp::kHasIndices:
+      name = isolate()->factory()->has_indices_string();
       break;
     case JSRegExp::kLinear:
       name = isolate()->factory()->linear_string();
