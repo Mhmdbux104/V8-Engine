@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2513ef2e_cf5f2099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-08T14:06:41Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "bc34f90fdf5c3c300cc668129cbda350cd808de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cb5180_a09f3182",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-08T14:06:41Z",
+      "side": 1,
+      "message": "could we switch this into using StringShape, to avoid the multiple map/instance_type lookups?",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 377,
+        "endChar": 65
+      },
+      "revId": "bc34f90fdf5c3c300cc668129cbda350cd808de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
