@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423452e2_03bc06aa",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T17:29:44Z",
+      "side": 1,
+      "message": "As discussed offline, we will keep the flag for now and give the ppc/mips folks some time to adapt.",
+      "parentUuid": "4bb62bec_885e4568",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 58
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccec4113_a10ee890",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-05T10:01:22Z",
       "side": 1,
       "message": "As in x64. We can supposed v8_include_receiver_in_argc is always true for the architecture and simplify this to just __ sub(scratch, r0, Operand(1));",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c59448f_90d66646",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T17:29:44Z",
+      "side": 1,
+      "message": "I think it would be better to keep the Register name and the constant around for readability. IMO it serves as documentation.",
+      "parentUuid": "ccec4113_a10ee890",
       "range": {
         "startLine": 110,
         "startChar": 0,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856923f7_a4de433b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T17:29:44Z",
+      "side": 1,
+      "message": "Yes exactly. Previously sp was adjusted to point to the receiver, which was then overwritten with thisArg. Now with the receiver included in r0, sp points to 1 slot above the receiver.\nThis should be the most efficient way to override the receiver with thisArg now? Maybe the comment \"sp is 1 slot above the receiver\" doesn\u0027t make the situation clear enough? I extended the comment a bit. Hope it is clear now.",
+      "parentUuid": "1871f83f_64cc5702",
+      "range": {
+        "startLine": 1695,
+        "startChar": 51,
+        "endLine": 1695,
+        "endChar": 64
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c1aab27_7eead126",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 6
@@ -117,6 +189,30 @@
       "writtenOn": "2021-01-05T10:01:22Z",
       "side": 1,
       "message": "Easier if we assume kArgcAdditionForReceiver \u003d\u003d 1.",
+      "range": {
+        "startLine": 2572,
+        "startChar": 0,
+        "endLine": 2578,
+        "endChar": 7
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f469f264_fecd7d4d",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2578,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T17:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1aab27_7eead126",
       "range": {
         "startLine": 2572,
         "startChar": 0,
