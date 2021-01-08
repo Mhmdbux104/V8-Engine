@@ -94,19 +94,6 @@ Handle<Object> WasmValueToObject(Isolate* isolate, wasm::WasmValue value) {
   return factory->undefined_value();
 }
 
-MaybeHandle<String> GetLocalNameString(Isolate* isolate,
-                                       NativeModule* native_module,
-                                       int func_index, int local_index) {
-  WireBytesRef name_ref =
-      native_module->GetDebugInfo()->GetLocalName(func_index, local_index);
-  ModuleWireBytes wire_bytes{native_module->wire_bytes()};
-  // Bounds were checked during decoding.
-  DCHECK(wire_bytes.BoundsCheck(name_ref));
-  WasmName name = wire_bytes.GetNameOrNull(name_ref);
-  if (name.size() == 0) return {};
-  return isolate->factory()->NewStringFromUtf8(name);
-}
-
 enum ReturnLocation { kAfterBreakpoint, kAfterWasmCall };
 
 Address FindNewPC(WasmFrame* frame, WasmCode* wasm_code, int byte_offset,
@@ -181,65 +168,6 @@ void DebugSideTable::Entry::Print(std::ostream& os) const {
   os << " ]\n";
 }
 
-Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
-  Isolate* isolate = instance->GetIsolate();
-
-  Handle<JSObject> module_scope_object =
-      isolate->factory()->NewJSObjectWithNullProto();
-
-  Handle<String> instance_name =
-      isolate->factory()->InternalizeString(StaticCharVector("instance"));
-  JSObject::AddProperty(isolate, module_scope_object, instance_name, instance,
-                        NONE);
-
-  Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
-  Handle<String> module_name =
-      isolate->factory()->InternalizeString(StaticCharVector("module"));
-  JSObject::AddProperty(isolate, module_scope_object, module_name,
-                        module_object, NONE);
-
-  if (instance->has_memory_object()) {
-    Handle<String> name;
-    // TODO(duongn): extend the logic when multiple memories are supported.
-    const uint32_t memory_index = 0;
-    if (!WasmInstanceObject::GetMemoryNameOrNull(isolate, instance,
-                                                 memory_index)
-             .ToHandle(&name)) {
-      const char* label = "memory%d";
-      name = PrintFToOneByteString<true>(isolate, label, memory_index);
-    }
-    Handle<WasmMemoryObject> memory_object(instance->memory_object(), isolate);
-    JSObject::AddProperty(isolate, module_scope_object, name, memory_object,
-                          NONE);
-  }
-
-  auto& globals = instance->module()->globals;
-  if (globals.size() > 0) {
-    Handle<JSObject> globals_obj =
-        isolate->factory()->NewJSObjectWithNullProto();
-    Handle<String> globals_name =
-        isolate->factory()->InternalizeString(StaticCharVector("globals"));
-    JSObject::AddProperty(isolate, module_scope_object, globals_name,
-                          globals_obj, NONE);
-
-    for (uint32_t i = 0; i < globals.size(); ++i) {
-      Handle<String> name;
-      if (!WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i)
-               .ToHandle(&name)) {
-        const char* label = "global%d";
-        name = PrintFToOneByteString<true>(isolate, label, i);
-      }
-      WasmValue value =
-          WasmInstanceObject::GetGlobalValue(instance, globals[i]);
-      Handle<Object> value_obj = WasmValueToObject(isolate, value);
-      LookupIterator it(isolate, globals_obj, name, globals_obj,
-                        LookupIterator::OWN_SKIP_INTERCEPTOR);
-      JSObject::CreateDataProperty(&it, value_obj).Check();
-    }
-  }
-  return module_scope_object;
-}
-
 class DebugInfoImpl {
  public:
   explicit DebugInfoImpl(NativeModule* native_module)
@@ -282,68 +210,6 @@ class DebugInfoImpl {
     FrameInspectionScope scope(this, pc);
     auto* module = native_module_->module();
     return module->functions[scope.code->index()];
-  }
-
-  Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc, Address fp,
-                                       Address debug_break_fp) {
-    FrameInspectionScope scope(this, pc);
-    Handle<JSObject> local_scope_object =
-        isolate->factory()->NewJSObjectWithNullProto();
-
-    if (!scope.is_inspectable()) return local_scope_object;
-
-    auto* module = native_module_->module();
-    auto* function = &module->functions[scope.code->index()];
-
-    // Fill parameters and locals.
-    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
-    DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
-    for (int i = 0; i < num_locals; ++i) {
-      Handle<Name> name;
-      if (!GetLocalNameString(isolate, native_module_, function->func_index, i)
-               .ToHandle(&name)) {
-        name = PrintFToOneByteString<true>(isolate, "var%d", i);
-      }
-      WasmValue value =
-          GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
-      Handle<Object> value_obj = WasmValueToObject(isolate, value);
-      // {name} can be a string representation of an element index.
-      LookupIterator::Key lookup_key{isolate, name};
-      LookupIterator it(isolate, local_scope_object, lookup_key,
-                        local_scope_object,
-                        LookupIterator::OWN_SKIP_INTERCEPTOR);
-      if (it.IsFound()) continue;
-      Object::AddDataProperty(&it, value_obj, NONE,
-                              Just(ShouldThrow::kThrowOnError),
-                              StoreOrigin::kNamed)
-          .Check();
-    }
-    return local_scope_object;
-  }
-
-  Handle<JSObject> GetStackScopeObject(Isolate* isolate, Address pc, Address fp,
-                                       Address debug_break_fp) {
-    FrameInspectionScope scope(this, pc);
-    Handle<JSObject> stack_scope_obj =
-        isolate->factory()->NewJSObjectWithNullProto();
-
-    if (!scope.is_inspectable()) return stack_scope_obj;
-
-    // Fill stack values.
-    // Use an object without prototype instead of an Array, for nicer displaying
-    // in DevTools. For Arrays, the length field and prototype is displayed,
-    // which does not make too much sense here.
-    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
-    int value_count = scope.debug_side_table_entry->num_values();
-    for (int i = num_locals; i < value_count; ++i) {
-      WasmValue value =
-          GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
-      Handle<Object> value_obj = WasmValueToObject(isolate, value);
-      JSObject::AddDataElement(stack_scope_obj,
-                               static_cast<uint32_t>(i - num_locals), value_obj,
-                               NONE);
-    }
-    return stack_scope_obj;
   }
 
   WireBytesRef GetLocalName(int func_index, int local_index) {
@@ -844,18 +710,6 @@ WasmValue DebugInfo::GetStackValue(int index, Address pc, Address fp,
 
 const wasm::WasmFunction& DebugInfo::GetFunctionAtAddress(Address pc) {
   return impl_->GetFunctionAtAddress(pc);
-}
-
-Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
-                                                Address fp,
-                                                Address debug_break_fp) {
-  return impl_->GetLocalScopeObject(isolate, pc, fp, debug_break_fp);
-}
-
-Handle<JSObject> DebugInfo::GetStackScopeObject(Isolate* isolate, Address pc,
-                                                Address fp,
-                                                Address debug_break_fp) {
-  return impl_->GetStackScopeObject(isolate, pc, fp, debug_break_fp);
 }
 
 WireBytesRef DebugInfo::GetLocalName(int func_index, int local_index) {
@@ -1625,7 +1479,6 @@ struct LocalsProxy : NamedDebugProxy<LocalsProxy, kLocalsProxy, FixedArray> {
 
   static Handle<JSObject> Create(Isolate* isolate, WasmFrame* frame) {
     auto debug_info = frame->native_module()->GetDebugInfo();
-    // TODO(bmeurer): Check if pc is inspectable.
     int count = debug_info->GetNumLocals(frame->pc());
     auto function = debug_info->GetFunctionAtAddress(frame->pc());
     auto values = isolate->factory()->NewFixedArray(count + 2);
@@ -1751,16 +1604,15 @@ Handle<JSObject> GetOrCreateInstanceProxy(Isolate* isolate,
 // http://bit.ly/devtools-wasm-entities for more details.
 class ContextProxy {
  public:
-  static Handle<JSObject> Create(WasmFrame* frame) {
-    Isolate* isolate = frame->isolate();
+  static Handle<JSObject> Create(Isolate* isolate, WasmFrame* frame) {
     auto object_map =
         GetOrCreateDebugProxyMap(isolate, kContextProxy, &CreateTemplate);
     auto object = isolate->factory()->NewJSObjectFromMap(object_map);
     Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
     object->SetEmbedderField(kInstanceField, *instance);
-    Handle<JSObject> locals = LocalsProxy::Create(isolate, frame);
+    Handle<JSObject> locals = GetLocalScopeObject(isolate, frame);
     object->SetEmbedderField(kLocalsField, *locals);
-    Handle<JSObject> stack = StackProxy::Create(isolate, frame);
+    Handle<JSObject> stack = GetStackScopeObject(isolate, frame);
     object->SetEmbedderField(kStackField, *stack);
     return object;
   }
@@ -1851,8 +1703,53 @@ class ContextProxy {
 
 }  // namespace
 
-Handle<JSObject> GetJSDebugProxy(WasmFrame* frame) {
-  return ContextProxy::Create(frame);
+Handle<JSObject> GetLocalScopeObject(Isolate* isolate, WasmFrame* frame) {
+  return LocalsProxy::Create(isolate, frame);
+}
+
+Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
+  Isolate* isolate = instance->GetIsolate();
+
+  Handle<JSObject> module_scope_object =
+      isolate->factory()->NewJSObjectWithNullProto();
+
+  Handle<String> instance_name =
+      isolate->factory()->InternalizeString(StaticCharVector("instance"));
+  JSObject::AddProperty(isolate, module_scope_object, instance_name, instance,
+                        NONE);
+
+  Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+  Handle<String> module_name =
+      isolate->factory()->InternalizeString(StaticCharVector("module"));
+  JSObject::AddProperty(isolate, module_scope_object, module_name,
+                        module_object, NONE);
+
+  uint32_t memory_count = MemoriesProxy::Count(isolate, instance);
+  for (uint32_t memory_index = 0; memory_index < memory_count; ++memory_index) {
+    auto memory_name = MemoriesProxy::GetName(isolate, instance, memory_index);
+    auto memory_object = MemoriesProxy::Get(isolate, instance, memory_index);
+    JSObject::AddProperty(isolate, module_scope_object, memory_name,
+                          memory_object, NONE);
+  }
+
+  auto& globals = instance->module()->globals;
+  if (globals.size() > 0) {
+    Handle<JSObject> globals_obj =
+        GetOrCreateInstanceProxy<GlobalsProxy>(isolate, instance);
+    Handle<String> globals_name =
+        isolate->factory()->InternalizeString(StaticCharVector("globals"));
+    JSObject::AddProperty(isolate, module_scope_object, globals_name,
+                          globals_obj, NONE);
+  }
+  return module_scope_object;
+}
+
+Handle<JSObject> GetStackScopeObject(Isolate* isolate, WasmFrame* frame) {
+  return StackProxy::Create(isolate, frame);
+}
+
+Handle<JSObject> GetJSDebugProxy(Isolate* isolate, WasmFrame* frame) {
+  return ContextProxy::Create(isolate, frame);
 }
 
 }  // namespace wasm
