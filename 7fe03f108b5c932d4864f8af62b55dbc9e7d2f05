@@ -39,6 +39,30 @@
       },
       "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004d6c45_268f97eb",
+        "filename": "test/inspector/debugger/wasm-evaluate-on-call-frame-expected.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T09:40:12Z",
+      "side": 1,
+      "message": "Not buggy, but before we resolved duplicate names by picking the last one. Now we choose the first one.",
+      "parentUuid": "1731ee8e_9a313be3",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "7fe03f108b5c932d4864f8af62b55dbc9e7d2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
