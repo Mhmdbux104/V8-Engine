@@ -33,6 +33,74 @@
       "message": "Forgot to mention, Clemens for comments on the new helper method, and v8-arm-ports to look at codegen. Thank you!",
       "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8aca4b_d72789d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-08T15:01:14Z",
+      "side": 1,
+      "message": "Just a few comments/suggestions:",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405a7bcf_ef25b10f",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-08T15:01:14Z",
+      "side": 1,
+      "message": "Ideally we should check that we don\u0027t have a shift or extend here either, to make sure this doesn\u0027t break if `GetMemOp` gets modified or if this is used elsewhere.",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e3768b_a2387bb5",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-08T15:01:14Z",
+      "side": 1,
+      "message": "Nit: This part of the comment feels a bit out of place now it\u0027s moved here - the same as which other temp register?",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32d7fe1_f22384e5",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-08T15:01:14Z",
+      "side": 1,
+      "message": "Could you add a DCHECK that `src_op.IsImmediateOffset() \u0026\u0026 src_op.offset() \u003d\u003d 0`, which I think is the intended case, to make sure we don\u0027t accidentally introduce other modes without updating this (e.g. pre- and post-index)?",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
