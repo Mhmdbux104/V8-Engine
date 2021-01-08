@@ -39,6 +39,30 @@
       },
       "revId": "74a5ef9c36fa713fe04ddb401fcaac4ca4c5e255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8986b011_309c67f6",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-08T15:07:31Z",
+      "side": 1,
+      "message": "They\u0027re `uint64_t` because that\u0027s what `Simulator::AddPAC` and (and AuthPAC) expect - they are used to implement the PAC/AUT instructions which get values from registers that are not treated as pointers specifically. I don\u0027t think we use `uintptr_t` for simulated pointers in the simulator in general, like we do with `Address`, so there\u0027ll be a conversion at some point.\n\nI can change `old_pc` and `sp` to be `uintptr_t` and let an implicit cast happen when we call `AddPAC`, but I\u0027m not sure that\u0027s better.\n\n`sp` needs the reinterpret cast anyway, since `pc_address` is an `Address*`.",
+      "parentUuid": "267008da_3327c0b2",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "74a5ef9c36fa713fe04ddb401fcaac4ca4c5e255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
