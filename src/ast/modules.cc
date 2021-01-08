@@ -6,6 +6,8 @@
 
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
+#include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
@@ -228,7 +230,8 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
       ++count;
     } while (next != regular_exports_.end() && next->first == it->first);
 
-    Handle<FixedArray> export_names = isolate->factory()->NewFixedArray(count);
+    Handle<FixedArray> export_names =
+        isolate->factory()->NewFixedArray(count, AllocationType::kOld);
     data[index + SourceTextModuleInfo::kRegularExportLocalNameOffset] =
         it->second->local_name->string();
     data[index + SourceTextModuleInfo::kRegularExportCellIndexOffset] =
@@ -238,11 +241,15 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
     index += SourceTextModuleInfo::kRegularExportLength;
 
     // Collect the export names.
-    int i = 0;
-    for (; it != next; ++it) {
-      export_names->set(i++, *it->second->export_name->string());
+    {
+      DisallowHeapAllocation no_gc;
+      FixedArray raw_export_names = *export_names;
+      int i = 0;
+      for (; it != next; ++it) {
+        raw_export_names.set(i++, *it->second->export_name->string());
+      }
+      DCHECK_EQ(i, count);
     }
-    DCHECK_EQ(i, count);
 
     // Continue with the next distinct key.
     DCHECK(it == next);
@@ -252,9 +259,14 @@ Handle<FixedArray> SourceTextModuleDescriptor::SerializeRegularExports(
 
   // We cannot create the FixedArray earlier because we only now know the
   // precise size.
-  Handle<FixedArray> result = isolate->factory()->NewFixedArray(index);
-  for (int i = 0; i < index; ++i) {
-    result->set(i, *data[i]);
+  Handle<FixedArray> result =
+      isolate->factory()->NewFixedArray(index, AllocationType::kOld);
+  {
+    DisallowHeapAllocation no_gc;
+    FixedArray raw_result = *result;
+    for (int i = 0; i < index; ++i) {
+      raw_result.set(i, *data[i]);
+    }
   }
   return result;
 }
