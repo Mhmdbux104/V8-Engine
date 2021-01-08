@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9e53f653_74659e58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-08T13:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f540277_3def58de",
+      "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e0c98f8_db2d7601",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-08T12:10:07Z",
       "side": 1,
       "message": "Bots are unhappy. LGTM otherwise. Please ping if fixing requires major changes.",
+      "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f182afbf_ac4e697b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-08T13:34:50Z",
+      "side": 1,
+      "message": "This was caused by a unit test that tested the old behavior. Fixed.",
+      "parentUuid": "623ab4c4_f2fdf735",
       "revId": "ae28cc75e6303ec4c0f386a9f54bae5bb84498bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
