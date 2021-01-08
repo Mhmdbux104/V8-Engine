@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dbdf196_35bbe5fb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-08T13:16:58Z",
+      "side": 1,
+      "message": "Sure. Can we not do a lea then?",
+      "parentUuid": "2ca3226c_530112d7",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267f2e7f_e5f351ab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4

@@ -16,6 +16,69 @@
       "message": "Thank you for your feedback, Victor!\nI agree that the changes are simpler with asserting that the receiver is in argc.\nI was probably over-cautious and worried that we need to switch back to the previous version in case of issues. But I agree with you, as we discussed offline, that any issue that may come up is probably easy enough to just fix.",
       "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4ef02b_36920e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-08T13:16:58Z",
+      "side": 1,
+      "message": "I am a bit confused, I thought you would remove all the kArgcAdditionForReceiver in x64 code. Is that a reason why you did not do that?",
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49531922_b6377578",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-08T13:16:58Z",
+      "side": 1,
+      "message": "This text seems a bit confusing, wdyt of: \"The receiver must be always included in the actual argument count on x64\"",
+      "range": {
+        "startLine": 709,
+        "startChar": 10,
+        "endLine": 709,
+        "endChar": 71
+      },
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2881073_2904426f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-08T13:16:58Z",
+      "side": 1,
+      "message": "Remove kArgcAdditionForReceiver since it should be always 1 for x64.",
+      "range": {
+        "startLine": 1664,
+        "startChar": 31,
+        "endLine": 1664,
+        "endChar": 55
+      },
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
