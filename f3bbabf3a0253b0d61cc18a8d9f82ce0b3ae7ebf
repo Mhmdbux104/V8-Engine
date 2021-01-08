@@ -50,6 +50,24 @@
       "message": "WDYT about a \"switch (type.size_log_2()) {...}\" instead?",
       "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9814f029_e5f5fa23",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-08T02:24:05Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit harder to read. The Int8 maps more closely to i8x16, so it\u0027s easier to see what\u0027s going on. Whats the reason for suggesting size_log_2?",
+      "parentUuid": "12a633a1_c63044e9",
+      "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
