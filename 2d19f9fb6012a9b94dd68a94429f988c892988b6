@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3195ce54_1a9849d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Thank you for your feedback, Victor!\nI agree that the changes are simpler with asserting that the receiver is in argc.\nI was probably over-cautious and worried that we need to switch back to the previous version in case of issues. But I agree with you, as we discussed offline, that any issue that may come up is probably easy enough to just fix.",
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

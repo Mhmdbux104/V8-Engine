@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec0d234_9f1bd1d8",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0880dca7_8e741539",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 55
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4934c5e_b5e57805",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-05T09:49:23Z",
       "side": 1,
       "message": "If we do the assert in BUILD.gn, we can remove this, since kArgcAdditionForReceiver is always \u003d\u003d 1. This is the same for the rest of the CL.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ed23b2_29dada82",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4934c5e_b5e57805",
       "range": {
         "startLine": 108,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e327e187_cdc166f8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Yes. With the simplification that we expect kArgcAdditionForReceiver to always be one this can be simplified.",
+      "parentUuid": "406c8fbd_8dd44038",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca27788_61ce6aea",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c625ca50_d4dd7457",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Right, that was a mistake. Thanks for catching it!",
+      "parentUuid": "cca27788_61ce6aea",
+      "range": {
+        "startLine": 1749,
+        "startChar": 1,
+        "endLine": 1750,
+        "endChar": 34
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3883c31f_870e9f45",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-01-05T09:49:23Z",
       "side": 1,
       "message": "FYI: I will remove this and any other ArgumentsAdaptor related function at the end of the month, if 88 is deployed with no issues.",
+      "range": {
+        "startLine": 1941,
+        "startChar": 15,
+        "endLine": 1941,
+        "endChar": 51
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a35b967_7f33376b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3883c31f_870e9f45",
       "range": {
         "startLine": 1941,
         "startChar": 15,
@@ -175,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8f47e13_d8e2c40c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13074,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "The method was added in the CL you refer to, but kArgcAdditionForReceiver was not yet introduced. Therefore previously we always added 1 for the receiver, whereas now we only add 1 if the receiver is not included in argc already.",
+      "parentUuid": "63bd7c16_723ef2df",
+      "range": {
+        "startLine": 13069,
+        "startChar": 0,
+        "endLine": 13074,
+        "endChar": 3
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "398451c3_7bbf7a89",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 7
@@ -186,6 +330,30 @@
       "writtenOn": "2021-01-05T09:49:23Z",
       "side": 1,
       "message": "This file is also only used on x64. It can also be simplified.",
+      "range": {
+        "startLine": 2535,
+        "startChar": 4,
+        "endLine": 2539,
+        "endChar": 0
+      },
+      "revId": "801c80c1c04860a4b8ae9f78db5d3795fd69813a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb221120_38de4628",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398451c3_7bbf7a89",
       "range": {
         "startLine": 2535,
         "startChar": 4,

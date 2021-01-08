@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ca3226c_530112d7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T12:35:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be correct, as the decrement would change the address we load the argument count from. This is a mov not a lea.",
+      "parentUuid": "3db5ef74_81c1d973",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267f2e7f_e5f351ab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
