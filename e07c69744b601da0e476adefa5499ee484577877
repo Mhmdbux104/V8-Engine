@@ -16,6 +16,23 @@
       "message": "Hi Clemens, wdyt of this fix? Ptal, thanks!",
       "revId": "e07c69744b601da0e476adefa5499ee484577877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593bcade_a7ef57ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-08T11:40:34Z",
+      "side": 1,
+      "message": "I like this approach! Thanks, LGTM.",
+      "revId": "e07c69744b601da0e476adefa5499ee484577877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
