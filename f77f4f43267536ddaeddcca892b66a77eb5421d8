@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1473a35b_67653cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-08T09:40:40Z",
+      "side": 1,
+      "message": "Hey Peter, PTAL. This removes the double-indirection from CodeMap, storing the CodeEntry objects directly in the address lookup map instead. This reduces memory usage (by one `unsigned` per entry) and makes implementing CodeMap GC integration a bit easier, as we only have to remove CodeEntry objects from one map. Lookup time is likely improved as well.\n\nThe existing design didn\u0027t seem to make much sense to me, considering the CodeEntry objects weren\u0027t reused anyway. Perhaps they were at one time?\n\nAnyway, thanks!",
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
