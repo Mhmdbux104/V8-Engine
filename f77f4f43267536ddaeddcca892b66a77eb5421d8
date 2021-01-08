@@ -16,6 +16,69 @@
       "message": "Hey Peter, PTAL. This removes the double-indirection from CodeMap, storing the CodeEntry objects directly in the address lookup map instead. This reduces memory usage (by one `unsigned` per entry) and makes implementing CodeMap GC integration a bit easier, as we only have to remove CodeEntry objects from one map. Lookup time is likely improved as well.\n\nThe existing design didn\u0027t seem to make much sense to me, considering the CodeEntry objects weren\u0027t reused anyway. Perhaps they were at one time?\n\nAnyway, thanks!",
       "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39eb12db_b99a2ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-08T14:38:24Z",
+      "side": 1,
+      "message": "Seems like a good idea to me, I can\u0027t remember why it\u0027s like this. LSAN seems unhappy though, can you take a look?",
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c99923_6f8fe79f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-08T14:38:24Z",
+      "side": 1,
+      "message": "Nit: generally spell out types unless it\u0027s an iterator or something",
+      "range": {
+        "startLine": 670,
+        "startChar": 8,
+        "endLine": 670,
+        "endChar": 12
+      },
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a381e5_6a1e0f22",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-08T14:38:24Z",
+      "side": 1,
+      "message": "UNREACHABLE() is preferred I think",
+      "range": {
+        "startLine": 675,
+        "startChar": 6,
+        "endLine": 675,
+        "endChar": 20
+      },
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
