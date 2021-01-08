@@ -318,6 +318,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                            Register home_object);
   void BuildClassLiteral(ClassLiteral* expr, Register name);
   void VisitClassLiteral(ClassLiteral* expr, Register name);
+  void BuildFunctionLiteral(FunctionLiteral* expr);
   void VisitNewTargetVariable(Variable* variable);
   void VisitThisFunctionVariable(Variable* variable);
   void BuildPrivateBrandInitialization(Register receiver);
@@ -325,6 +326,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                          Register instance);
   void BuildGeneratorObjectVariableInitialization();
   void VisitBlockDeclarationsAndStatements(Block* stmt);
+  Register GetReceiverScopeContextRegister(int* depth) const;
+  void BuildHomeObjectLoad();
+  // The value to be stored should be in the accumulator.
+  void BuildHomeObjectStore();
   void VisitSetHomeObject(Register value, Register home_object,
                           LiteralProperty* property);
   void VisitLiteralAccessor(Register home_object, LiteralProperty* property,

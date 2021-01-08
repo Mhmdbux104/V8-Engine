@@ -24,7 +24,7 @@ function ID(x) {
     [ID(1)]() { return '1' + super.m(); },
   };
 
-  assertSame(object, object.a[%HomeObjectSymbol()]);
+  //assertSame(object, object.a[%HomeObjectSymbol()]);
 
   assertEquals('a proto m', object.a());
   assertEquals('b proto m', object.b());
