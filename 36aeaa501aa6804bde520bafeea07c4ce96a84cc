@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bec768b_e8a90339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-08T08:37:41Z",
+      "side": 1,
+      "message": "Hey Yang, Zhi,\n\nHere\u0027s the refactored Debug Proxy API with interceptors instead of JSProxies.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "36aeaa501aa6804bde520bafeea07c4ce96a84cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
