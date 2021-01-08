@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8feb016c_a81f7326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-08T09:16:01Z",
+      "side": 1,
+      "message": "Thanks, overall looks good to me!\n\nI took the liberty to add a Blink bindings owner to the reviewers list, as this change will affect the way the fast API is used by Blink too.",
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f97eae_8bf298b7",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-08T09:16:01Z",
+      "side": 1,
+      "message": "@Yuki Shiino - please check if this change in the API is aligned with its usage in Blink. I can prepare a CL that updates the old uses.",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6417be09_36f1181d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5087,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-08T09:16:01Z",
+      "side": 1,
+      "message": "nit: Please add a comment or even better - a constant for this \u00273\u0027 here.",
+      "range": {
+        "startLine": 5087,
+        "startChar": 32,
+        "endLine": 5087,
+        "endChar": 33
+      },
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
