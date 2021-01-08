@@ -890,6 +890,13 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object,
   }
 }
 
+void MacroAssembler::AssertReceiverInArgc(Register argc) {
+  if (emit_debug_code()) {
+    cmp(argc, Immediate(kArgcAdditionForReceiver));
+    Check(greater_equal, AbortReason::kReceiverNotInArgc);
+  }
+}
+
 void MacroAssembler::AssertNotSmi(Register object) {
   if (emit_debug_code()) {
     test(object, Immediate(kSmiTagMask));
@@ -1276,6 +1283,9 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 
     // If overapplication or if the actual argument count is equal to the
     // formal parameter count, no need to push extra undefined values.
+    // TODO(pthier): Remove the following statement once the receiver is
+    // included in the formal parameter count.
+    inc(expected_parameter_count);
     sub(expected_parameter_count, actual_parameter_count);
     j(less_equal, &regular_invoke, Label::kFar);
 
@@ -1299,8 +1309,8 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
       lea(scratch,
           Operand(expected_parameter_count, times_system_pointer_size, 0));
       AllocateStackSpace(scratch);
-      // Extra words are the receiver and the return address (if a jump).
-      int extra_words = flag == CALL_FUNCTION ? 1 : 2;
+      // Extra word for the return address (if a jump).
+      int extra_words = flag == CALL_FUNCTION ? 0 : 1;
       lea(num, Operand(eax, extra_words));  // Number of words to copy.
       Set(current, 0);
       // Fall-through to the loop body because there are non-zero words to copy.
@@ -1341,7 +1351,14 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
       int3();  // This should be unreachable.
     }
 #else
-    cmp(expected_parameter_count, actual_parameter_count);
+    // TODO(pthier): Remove manipulation of actual_parameter_count once the
+    // receiver is included in the formal parameter count.
+    Register argc_without_receiver = edx;
+    movd(xmm0, edx);
+    lea(argc_without_receiver,
+        Operand(actual_parameter_count, -kArgcAdditionForReceiver));
+    cmp(expected_parameter_count, argc_without_receiver);
+    movd(edx, xmm0);
     j(equal, &regular_invoke);
     Handle<Code> adaptor = BUILTIN_CODE(isolate(), ArgumentsAdaptorTrampoline);
     if (flag == CALL_FUNCTION) {

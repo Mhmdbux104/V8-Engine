@@ -1546,6 +1546,13 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object) {
   }
 }
 
+void MacroAssembler::AssertReceiverInArgc(Register argc) {
+  if (emit_debug_code()) {
+    Cmp(argc, kArgcAdditionForReceiver);
+    Assert(ge, AbortReason::kExpectedUndefinedOrCell);
+  }
+}
+
 void TurboAssembler::AssertPositiveOrZero(Register value) {
   if (emit_debug_code()) {
     Label done;
@@ -2137,6 +2144,9 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   // If overapplication or if the actual argument count is equal to the
   // formal parameter count, no need to push extra undefined values.
   Register extra_argument_count = x2;
+  // TODO(pthier): Remove the following statement once the receiver is included
+  // in the formal parameter count.
+  Add(formal_parameter_count, formal_parameter_count, kArgcAdditionForReceiver);
   Subs(extra_argument_count, formal_parameter_count, actual_argument_count);
   B(le, &regular_invoke);
 
@@ -2149,7 +2159,7 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   Register slots_to_copy = x4;
   Register slots_to_claim = x5;
 
-  Add(slots_to_copy, actual_argument_count, 1);  // Copy with receiver.
+  Mov(slots_to_copy, actual_argument_count);
   Mov(slots_to_claim, extra_argument_count);
   Tbz(extra_argument_count, 0, &even_extra_count);
 
@@ -2163,7 +2173,6 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
     Register scratch = x11;
     Add(slots_to_claim, extra_argument_count, 1);
     And(scratch, actual_argument_count, 1);
-    Eor(scratch, scratch, 1);
     Sub(slots_to_claim, slots_to_claim, Operand(scratch, LSL, 1));
   }
 
@@ -2184,10 +2193,7 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   }
 
   Bind(&skip_move);
-  Register actual_argument_with_receiver = x4;
   Register pointer_next_value = x5;
-  Add(actual_argument_with_receiver, actual_argument_count,
-      1);  // {slots_to_copy} was scratched.
 
   // Copy extra arguments as undefined values.
   {
@@ -2195,7 +2201,7 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
     Register undefined_value = x6;
     Register count = x7;
     LoadRoot(undefined_value, RootIndex::kUndefinedValue);
-    SlotAddress(pointer_next_value, actual_argument_with_receiver);
+    SlotAddress(pointer_next_value, actual_argument_count);
     Mov(count, extra_argument_count);
     Bind(&loop);
     Str(undefined_value,
@@ -2208,7 +2214,7 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   {
     Label skip;
     Register total_args_slots = x4;
-    Add(total_args_slots, actual_argument_with_receiver, extra_argument_count);
+    Add(total_args_slots, actual_argument_count, extra_argument_count);
     Tbz(total_args_slots, 0, &skip);
     Str(padreg, MemOperand(pointer_next_value));
     Bind(&skip);
@@ -2226,7 +2232,11 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   // Check whether the expected and actual arguments count match. The registers
   // are set up according to contract with ArgumentsAdaptorTrampoline.ct.
   // If actual == expected perform a regular invocation.
-  Cmp(formal_parameter_count, actual_argument_count);
+  // TODO(pthier): Remove the following statement once the receiver is
+  // included in the formal parameter count.
+  Register argc_without_receiver = x11;
+  Sub(argc_without_receiver, actual_argument_count, kArgcAdditionForReceiver);
+  Cmp(formal_parameter_count, argc_without_receiver);
   B(eq, &regular_invoke);
 
   // The argument counts mismatch, generate a call to the argument adaptor.
