@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dac6ba96_6b6cad25",
+        "filename": "src/heap/factory-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-08T14:04:16Z",
+      "side": 1,
+      "message": "Moved to .cc",
+      "parentUuid": "05276737_406bffe9",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "e1fbd365c7b18e797850f8fd4f42e91899b07925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f0d2d75_a766be3c",
         "filename": "src/logging/log.cc",
         "patchSetId": 5
