@@ -281,14 +281,7 @@ Expression* Parser::NewThrowError(Runtime::FunctionId id,
 }
 
 Expression* Parser::NewSuperPropertyReference(int pos) {
-  // this_function[home_object_symbol]
-  VariableProxy* this_function_proxy =
-      NewUnresolved(ast_value_factory()->this_function_string(), pos);
-  Expression* home_object_symbol_literal = factory()->NewSymbolLiteral(
-      AstSymbol::kHomeObjectSymbol, kNoSourcePosition);
-  Expression* home_object = factory()->NewProperty(
-      this_function_proxy, home_object_symbol_literal, pos);
-  return factory()->NewSuperPropertyReference(home_object, pos);
+  return factory()->NewSuperPropertyReference(pos);
 }
 
 Expression* Parser::NewSuperCallReference(int pos) {
@@ -2728,7 +2721,7 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     Expect(Token::RBRACE);
     SetLanguageMode(function_scope, language_mode);
     if (uses_super_property) {
-      function_scope->RecordSuperPropertyUsage();
+      function_scope->GetHomeObjectScope()->set_needs_home_object();
     }
     SkipFunctionLiterals(num_inner_functions);
     function_scope->ResetAfterPreparsing(ast_value_factory_, false);
@@ -2992,6 +2985,26 @@ void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
   declaration->set_var(class_variable);
 }
 
+void Parser::DeclareHomeObjectVariable(Scope* scope) {
+  Variable* home_object_variable =
+      scope->DeclareHomeObjectVariable(ast_value_factory());
+  // FIXME: is it important that we add it to the declarations()?
+  Declaration* declaration =
+      factory()->NewVariableDeclaration(kNoSourcePosition);
+  scope->declarations()->Add(declaration);
+  declaration->set_var(home_object_variable);
+}
+
+void Parser::DeclareStaticHomeObjectVariable(Scope* scope) {
+  Variable* static_home_object_variable =
+      scope->DeclareStaticHomeObjectVariable(ast_value_factory());
+  // FIXME: is it important that we add it to the declarations()?
+  Declaration* declaration =
+      factory()->NewVariableDeclaration(kNoSourcePosition);
+  scope->declarations()->Add(declaration);
+  declaration->set_var(static_home_object_variable);
+}
+
 // TODO(gsathya): Ideally, this should just bypass scope analysis and
 // allocate a slot directly on the context. We should just store this
 // index in the AST, instead of storing the variable.
@@ -3092,8 +3105,7 @@ void Parser::DeclarePublicClassMethod(const AstRawString* class_name,
 FunctionLiteral* Parser::CreateInitializerFunction(
     const char* name, DeclarationScope* scope,
     ZonePtrList<ClassLiteral::Property>* fields) {
-  DCHECK_EQ(scope->function_kind(),
-            FunctionKind::kClassMembersInitializerFunction);
+  DCHECK(IsClassMembersInitializerFunction(scope->function_kind()));
   // function() { .. class fields initializer .. }
   ScopedPtrList<Statement> statements(pointer_buffer());
   InitializeClassMembersStatement* stmt =

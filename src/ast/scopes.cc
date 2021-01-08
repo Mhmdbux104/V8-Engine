@@ -98,12 +98,18 @@ Variable* VariableMap::Lookup(const AstRawString* name) {
 // Implementation of Scope
 
 Scope::Scope(Zone* zone)
-    : outer_scope_(nullptr), variables_(zone), scope_type_(SCRIPT_SCOPE) {
+    : outer_scope_(nullptr),
+      scope_for_object_literal_methods_(nullptr),
+      variables_(zone),
+      scope_type_(SCRIPT_SCOPE) {
   SetDefaults();
 }
 
 Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
-    : outer_scope_(outer_scope), variables_(zone), scope_type_(scope_type) {
+    : outer_scope_(outer_scope),
+      scope_for_object_literal_methods_(nullptr),
+      variables_(zone),
+      scope_type_(scope_type) {
   DCHECK_NE(SCRIPT_SCOPE, scope_type);
   SetDefaults();
   set_language_mode(outer_scope->language_mode());
@@ -111,6 +117,30 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
       outer_scope->is_class_scope() &&
       outer_scope->AsClassScope()->IsParsingHeritage();
   outer_scope_->AddInnerScope(this);
+}
+
+Variable* Scope::DeclareHomeObjectVariable(AstValueFactory* ast_value_factory) {
+  DCHECK_NULL(home_object_variable_);
+  bool was_added;
+  home_object_variable_ = Declare(
+      zone(), ast_value_factory->dot_home_object_string(), VariableMode::kConst,
+      NORMAL_VARIABLE, InitializationFlag::kCreatedInitialized,
+      MaybeAssignedFlag::kNotAssigned, &was_added);
+  DCHECK(was_added);
+  return home_object_variable_;
+}
+
+Variable* Scope::DeclareStaticHomeObjectVariable(
+    AstValueFactory* ast_value_factory) {
+  DCHECK_NULL(static_home_object_variable_);
+  bool was_added;
+  static_home_object_variable_ =
+      Declare(zone(), ast_value_factory->dot_static_home_object_string(),
+              VariableMode::kConst, NORMAL_VARIABLE,
+              InitializationFlag::kCreatedInitialized,
+              MaybeAssignedFlag::kNotAssigned, &was_added);
+  DCHECK(was_added);
+  return static_home_object_variable_;
 }
 
 DeclarationScope::DeclarationScope(Zone* zone,
@@ -148,7 +178,7 @@ ModuleScope::ModuleScope(DeclarationScope* script_scope,
 
 ModuleScope::ModuleScope(Isolate* isolate, Handle<ScopeInfo> scope_info,
                          AstValueFactory* avfactory)
-    : DeclarationScope(avfactory->zone(), MODULE_SCOPE, scope_info),
+    : DeclarationScope(avfactory->zone(), MODULE_SCOPE, avfactory, scope_info),
       module_descriptor_(nullptr) {
   set_language_mode(LanguageMode::kStrict);
 }
@@ -163,7 +193,7 @@ ClassScope::ClassScope(Zone* zone, Scope* outer_scope, bool is_anonymous)
 ClassScope::ClassScope(Isolate* isolate, Zone* zone,
                        AstValueFactory* ast_value_factory,
                        Handle<ScopeInfo> scope_info)
-    : Scope(zone, CLASS_SCOPE, scope_info),
+    : Scope(zone, CLASS_SCOPE, ast_value_factory, scope_info),
       rare_data_and_is_parsing_heritage_(nullptr) {
   set_language_mode(LanguageMode::kStrict);
   if (scope_info->HasClassBrand()) {
@@ -193,8 +223,10 @@ ClassScope::ClassScope(Isolate* isolate, Zone* zone,
   }
 }
 
-Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
+Scope::Scope(Zone* zone, ScopeType scope_type,
+             AstValueFactory* ast_value_factory, Handle<ScopeInfo> scope_info)
     : outer_scope_(nullptr),
+      scope_for_object_literal_methods_(nullptr),
       variables_(zone),
       scope_info_(scope_info),
       scope_type_(scope_type) {
@@ -210,11 +242,49 @@ Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
   // We don't really need to use the preparsed scope data; this is just to
   // shorten the recursion in SetMustUsePreparseData.
   must_use_preparsed_scope_data_ = true;
+
+  // Check if the ScopeInfo contains the home object / static home object
+  // variables.
+  VariableMode mode;
+  InitializationFlag init_flag;
+  MaybeAssignedFlag maybe_assigned_flag;
+  IsStaticFlag is_static_flag;
+
+  DCHECK_NOT_NULL(ast_value_factory);
+  int home_object_index = ScopeInfo::ContextSlotIndex(
+      *scope_info, *(ast_value_factory->dot_home_object_string()->string()),
+      &mode, &init_flag, &maybe_assigned_flag, &is_static_flag);
+  if (home_object_index >= 0) {
+    DCHECK(scope_type == CLASS_SCOPE || scope_type == BLOCK_SCOPE);
+    DCHECK_EQ(VariableMode::kConst, mode);
+    DCHECK_EQ(InitializationFlag::kCreatedInitialized, init_flag);
+    DCHECK_EQ(MaybeAssignedFlag::kNotAssigned, maybe_assigned_flag);
+    DCHECK_EQ(IsStaticFlag::kNotStatic, is_static_flag);
+    Variable* var = DeclareHomeObjectVariable(ast_value_factory);
+    var->AllocateTo(VariableLocation::CONTEXT, home_object_index);
+    if (scope_type == BLOCK_SCOPE) {
+      is_block_scope_for_object_literal_ = true;
+    }
+  }
+  int static_home_object_index = ScopeInfo::ContextSlotIndex(
+      *scope_info,
+      *(ast_value_factory->dot_static_home_object_string()->string()), &mode,
+      &init_flag, &maybe_assigned_flag, &is_static_flag);
+  if (static_home_object_index >= 0) {
+    DCHECK(scope_type == CLASS_SCOPE);
+    DCHECK_EQ(VariableMode::kConst, mode);
+    DCHECK_EQ(InitializationFlag::kCreatedInitialized, init_flag);
+    DCHECK_EQ(MaybeAssignedFlag::kNotAssigned, maybe_assigned_flag);
+    DCHECK_EQ(IsStaticFlag::kNotStatic, is_static_flag);
+    Variable* var = DeclareStaticHomeObjectVariable(ast_value_factory);
+    var->AllocateTo(VariableLocation::CONTEXT, static_home_object_index);
+  }
 }
 
 DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
+                                   AstValueFactory* ast_value_factory,
                                    Handle<ScopeInfo> scope_info)
-    : Scope(zone, scope_type, scope_info),
+    : Scope(zone, scope_type, ast_value_factory, scope_info),
       function_kind_(scope_info->function_kind()),
       params_(0, zone) {
   DCHECK_NE(scope_type, SCRIPT_SCOPE);
@@ -228,6 +298,7 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
 Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
              MaybeAssignedFlag maybe_assigned, Handle<ScopeInfo> scope_info)
     : outer_scope_(nullptr),
+      scope_for_object_literal_methods_(nullptr),
       variables_(zone),
       scope_info_(scope_info),
       scope_type_(CATCH_SCOPE) {
@@ -252,7 +323,6 @@ void DeclarationScope::SetDefaults() {
   is_asm_module_ = false;
   force_eager_compilation_ = false;
   has_arguments_parameter_ = false;
-  scope_uses_super_property_ = false;
   has_checked_syntax_ = false;
   has_this_reference_ = false;
   has_this_declaration_ =
@@ -285,6 +355,7 @@ void Scope::SetDefaults() {
 #endif
   inner_scope_ = nullptr;
   sibling_ = nullptr;
+  scope_for_object_literal_methods_ = nullptr;
   unresolved_list_.Clear();
 
   start_position_ = kNoSourcePosition;
@@ -307,6 +378,9 @@ void Scope::SetDefaults() {
   is_repl_mode_scope_ = false;
 
   deserialized_scope_uses_external_cache_ = false;
+
+  needs_home_object_ = false;
+  is_block_scope_for_object_literal_ = false;
 
   num_stack_slots_ = 0;
   num_heap_slots_ = ContextHeaderLength();
@@ -357,13 +431,14 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
   while (!scope_info.is_null()) {
     if (scope_info.scope_type() == WITH_SCOPE) {
       if (scope_info.IsDebugEvaluateScope()) {
-        outer_scope = zone->New<DeclarationScope>(zone, FUNCTION_SCOPE,
-                                                  handle(scope_info, isolate));
+        outer_scope =
+            zone->New<DeclarationScope>(zone, FUNCTION_SCOPE, ast_value_factory,
+                                        handle(scope_info, isolate));
         outer_scope->set_is_debug_evaluate_scope();
       } else {
         // For scope analysis, debug-evaluate is equivalent to a with scope.
-        outer_scope =
-            zone->New<Scope>(zone, WITH_SCOPE, handle(scope_info, isolate));
+        outer_scope = zone->New<Scope>(zone, WITH_SCOPE, ast_value_factory,
+                                       handle(scope_info, isolate));
       }
 
     } else if (scope_info.scope_type() == SCRIPT_SCOPE) {
@@ -377,24 +452,24 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
       DCHECK(!scope_info.HasOuterScopeInfo());
       break;
     } else if (scope_info.scope_type() == FUNCTION_SCOPE) {
-      outer_scope = zone->New<DeclarationScope>(zone, FUNCTION_SCOPE,
-                                                handle(scope_info, isolate));
+      outer_scope = zone->New<DeclarationScope>(
+          zone, FUNCTION_SCOPE, ast_value_factory, handle(scope_info, isolate));
       if (scope_info.IsAsmModule()) {
         outer_scope->AsDeclarationScope()->set_is_asm_module();
       }
     } else if (scope_info.scope_type() == EVAL_SCOPE) {
-      outer_scope = zone->New<DeclarationScope>(zone, EVAL_SCOPE,
-                                                handle(scope_info, isolate));
+      outer_scope = zone->New<DeclarationScope>(
+          zone, EVAL_SCOPE, ast_value_factory, handle(scope_info, isolate));
     } else if (scope_info.scope_type() == CLASS_SCOPE) {
       outer_scope = zone->New<ClassScope>(isolate, zone, ast_value_factory,
                                           handle(scope_info, isolate));
     } else if (scope_info.scope_type() == BLOCK_SCOPE) {
       if (scope_info.is_declaration_scope()) {
-        outer_scope = zone->New<DeclarationScope>(zone, BLOCK_SCOPE,
-                                                  handle(scope_info, isolate));
+        outer_scope = zone->New<DeclarationScope>(
+            zone, BLOCK_SCOPE, ast_value_factory, handle(scope_info, isolate));
       } else {
-        outer_scope =
-            zone->New<Scope>(zone, BLOCK_SCOPE, handle(scope_info, isolate));
+        outer_scope = zone->New<Scope>(zone, BLOCK_SCOPE, ast_value_factory,
+                                       handle(scope_info, isolate));
       }
     } else if (scope_info.scope_type() == MODULE_SCOPE) {
       outer_scope = zone->New<ModuleScope>(isolate, handle(scope_info, isolate),
@@ -1378,6 +1453,19 @@ DeclarationScope* Scope::GetReceiverScope() {
   return scope->AsDeclarationScope();
 }
 
+Scope* Scope::GetHomeObjectScope() {
+  Scope* scope = this;
+  while (scope != nullptr && !scope->is_home_object_scope()) {
+    if (scope->private_name_lookup_skips_outer_class()) {
+      DCHECK(scope->outer_scope()->is_class_scope());
+      scope = scope->outer_scope()->outer_scope();
+    } else {
+      scope = scope->outer_scope();
+    }
+  }
+  return scope;
+}
+
 DeclarationScope* Scope::GetScriptScope() {
   Scope* scope = this;
   while (!scope->is_script_scope()) {
@@ -1781,9 +1869,6 @@ void Scope::Print(int n) {
       AsDeclarationScope()->sloppy_eval_can_extend_vars()) {
     Indent(n1, "// scope calls sloppy 'eval'\n");
   }
-  if (is_declaration_scope() && AsDeclarationScope()->NeedsHomeObject()) {
-    Indent(n1, "// scope needs home object\n");
-  }
   if (private_name_lookup_skips_outer_class()) {
     Indent(n1, "// scope skips outer class for #-names\n");
   }
@@ -1849,6 +1934,16 @@ void Scope::Print(int n) {
                  : ", index not saved");
       PrintVar(n1, class_scope->class_variable());
     }
+  }
+
+  // FIXME: this is duplicate, is the class var also duplicated?
+  if (is_home_object_scope() && home_object_variable() != nullptr) {
+    Indent(n1, "// home object var");
+    PrintVar(n1, home_object_variable());
+  }
+  if (is_home_object_scope() && static_home_object_variable() != nullptr) {
+    Indent(n1, "// static home object var");
+    PrintVar(n1, static_home_object_variable());
   }
 
   // Print inner scopes (disable by providing negative n).
