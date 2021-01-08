@@ -68,6 +68,24 @@
       "parentUuid": "12a633a1_c63044e9",
       "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c9db4_d790cb5c",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-08T11:23:31Z",
+      "side": 1,
+      "message": "Since it\u0027s four different cases (plus the UNREACHABLE), I tend towards a switch by default. A switch would also allow you to do a \"DCHECK_GE(3, mem_type.size_log_2());\" before, and the call to V8_Fatal would only be there in debug mode (you wouldn\u0027t have a default clause in the switch).\n\nThe same optimization can be done in your version of course, by skipping the last \"else if\", and making it a \"DCHECK_EQ(MachineType::Int64(), mem_type);\" instead.\n\nBut that\u0027s all not very strong reasons, mainly just a preference with minor effect on performance and binary size.",
+      "parentUuid": "9814f029_e5f5fa23",
+      "revId": "f3bbabf3a0253b0d61cc18a8d9f82ce0b3ae7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
