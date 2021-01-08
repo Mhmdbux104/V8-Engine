@@ -16,6 +16,23 @@
       "message": "PTAL.\n+neis for src/compiler",
       "revId": "97786801bd89d5d236f7860f87ae7f95a85cc6c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4de77df_4bbde404",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-08T17:20:16Z",
+      "side": 1,
+      "message": "I\u0027m confused about this. You want to test the upper 32 bit but here you\u0027re throwing them away.\n\nAlso, I can\u0027t find TruncateInt64ToInt32 on 32-bit platforms.",
+      "revId": "97786801bd89d5d236f7860f87ae7f95a85cc6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
