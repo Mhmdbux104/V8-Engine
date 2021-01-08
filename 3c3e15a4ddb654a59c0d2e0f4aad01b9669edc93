@@ -16,6 +16,24 @@
       "message": "Do I understand correctly that this condition wasn\u0027t guaranteed?",
       "revId": "3c3e15a4ddb654a59c0d2e0f4aad01b9669edc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88473b3b_12042fb7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-08T17:15:48Z",
+      "side": 0,
+      "message": "Yes, earlier it wasn\u0027t because we evicted the deoptimized code on the feedback vector before creating the closure. Creating the closure could cause GC and mark it for deoptimization. So we now evict the deoptimized code just before accessing it. So, now this should be good.",
+      "parentUuid": "78cb730b_d7bd81df",
+      "revId": "3c3e15a4ddb654a59c0d2e0f4aad01b9669edc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
