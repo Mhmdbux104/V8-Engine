@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cb730b_d7bd81df",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-08T17:08:36Z",
+      "side": 0,
+      "message": "Do I understand correctly that this condition wasn\u0027t guaranteed?",
+      "revId": "3c3e15a4ddb654a59c0d2e0f4aad01b9669edc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

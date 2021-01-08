@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nThanks,\nMythri.",
       "revId": "7d1d11d47a1ee5e083ab2bb7328f0b1f13f8581b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f77ccb0_28e04ec3",
+        "filename": "test/mjsunit/regress/regress-crbug-1163184.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-08T17:08:36Z",
+      "side": 1,
+      "message": "full",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "7d1d11d47a1ee5e083ab2bb7328f0b1f13f8581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
