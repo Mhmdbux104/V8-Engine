@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb0eb83_456d7a08",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-08T18:35:21Z",
+      "side": 0,
+      "message": "drive by: This was an extra line, since the check in 2147 is the one that matters.",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2145,
+        "endChar": 2
+      },
+      "revId": "740d94be0fcd78430711ad2857060c4a7b165b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
