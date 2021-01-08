@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "558e548d_63ad7d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T15:39:04Z",
+      "side": 1,
+      "message": "Yes. I commented on that on the other CL (not published yet).\nI think it is a good idea to keep the constant. It is way easier to read and understand the code if you have a named constant instead of just \"1\". 1 can be anything but the name makes it clear, that it is for the receiver in the argument count.\n\nIs it considered bad practice to use a constant declared in globals.h for this purpose? I thought I can keep it as it is used in many places.",
+      "parentUuid": "4a4ef02b_36920e75",
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49531922_b6377578",
         "filename": "BUILD.gn",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-08T13:16:58Z",
       "side": 1,
       "message": "This text seems a bit confusing, wdyt of: \"The receiver must be always included in the actual argument count on x64\"",
+      "range": {
+        "startLine": 709,
+        "startChar": 10,
+        "endLine": 709,
+        "endChar": 71
+      },
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a54ec3d_26263c89",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T15:39:04Z",
+      "side": 1,
+      "message": "Agree your suggestion is better.",
+      "parentUuid": "49531922_b6377578",
       "range": {
         "startLine": 709,
         "startChar": 10,
@@ -71,6 +113,30 @@
       "writtenOn": "2021-01-08T13:16:58Z",
       "side": 1,
       "message": "Remove kArgcAdditionForReceiver since it should be always 1 for x64.",
+      "range": {
+        "startLine": 1664,
+        "startChar": 31,
+        "endLine": 1664,
+        "endChar": 55
+      },
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5a45f8_274e0ed2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T15:39:04Z",
+      "side": 1,
+      "message": "See reply to comment on the CL. I think it is better to keep the named constant. Do you disagree?",
+      "parentUuid": "d2881073_2904426f",
       "range": {
         "startLine": 1664,
         "startChar": 31,

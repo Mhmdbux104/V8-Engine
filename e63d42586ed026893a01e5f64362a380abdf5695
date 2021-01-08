@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f33e063_a78e3fc6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-08T15:39:04Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t really get what you are suggesting.\nDo you mean like __ leaq(r8, Operand(r8, 1)); after the move? That would be worse than the dec both in performance and in encoding size.\nAnd we can\u0027t replace the move itself with a lea because we have to load, and lea is purely arithmetic.",
+      "parentUuid": "6dbdf196_35bbe5fb",
+      "revId": "e63d42586ed026893a01e5f64362a380abdf5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "267f2e7f_e5f351ab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
