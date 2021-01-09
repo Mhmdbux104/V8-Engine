@@ -4164,6 +4164,7 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
   Handle<String> specifier_str;
   MaybeHandle<String> maybe_specifier = Object::ToString(this, specifier);
   if (!maybe_specifier.ToHandle(&specifier_str)) {
+    CHECK(false);
     Handle<Object> exception(pending_exception(), this);
     clear_pending_exception();
 
