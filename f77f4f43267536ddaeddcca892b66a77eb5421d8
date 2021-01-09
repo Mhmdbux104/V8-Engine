@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbd4c0f_634e4aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-09T01:29:21Z",
+      "side": 1,
+      "message": "Correction, *never deallocated if their address range in the CodeMap was overwritten.",
+      "parentUuid": "6703dedc_e2f8ea68",
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c99923_6f8fe79f",
