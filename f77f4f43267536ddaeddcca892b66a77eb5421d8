@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6703dedc_e2f8ea68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-09T01:28:28Z",
+      "side": 1,
+      "message": "Looks like the LSAN cases are situations where CodeEntries used by a CpuProfile were never deallocated. Fixed this by maintaining a \"used list\" which we can remove once CodeEntry refcounting is in.",
+      "parentUuid": "39eb12db_b99a2ac7",
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c99923_6f8fe79f",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c367cb38_f66f03fe",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-09T01:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c99923_6f8fe79f",
+      "range": {
+        "startLine": 670,
+        "startChar": 8,
+        "endLine": 670,
+        "endChar": 12
+      },
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a381e5_6a1e0f22",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-01-08T14:38:24Z",
       "side": 1,
       "message": "UNREACHABLE() is preferred I think",
+      "range": {
+        "startLine": 675,
+        "startChar": 6,
+        "endLine": 675,
+        "endChar": 20
+      },
+      "revId": "f77f4f43267536ddaeddcca892b66a77eb5421d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0edfefd_3778994a",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-09T01:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a381e5_6a1e0f22",
       "range": {
         "startLine": 675,
         "startChar": 6,
