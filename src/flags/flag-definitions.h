@@ -1368,6 +1368,7 @@ DEFINE_BOOL(native_code_counters, DEBUG_BOOL,
             "generate extra code for manipulating stats counters")
 
 DEFINE_BOOL(super_ic, false, "use an IC for super property loads")
+DEFINE_BOOL(enable_mega_dom_ic, true, "use MegaDOM IC state for API objects")
 
 // objects.cc
 DEFINE_BOOL(thin_strings, true, "Enable ThinString support")
