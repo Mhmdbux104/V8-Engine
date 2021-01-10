@@ -70,6 +70,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     return StubCacheSecondaryOffset(name, seed);
   }
 
+  // TODO(gsathya): Use TNode<FeedbackVector> to type vector
   struct LoadICParameters {
     LoadICParameters(
         TNode<Context> context, TNode<Object> receiver, TNode<Object> name,
@@ -298,6 +299,11 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                              TNode<WeakFixedArray> feedback, Label* if_handler,
                              TVariable<MaybeObject>* var_handler,
                              Label* if_miss);
+
+  void TryMegaDOMCase(TNode<Object> lookup_start_object,
+                      TNode<Map> lookup_start_object_map, TNode<Object> vector,
+                      TNode<TaggedIndex> slot, Label* miss,
+                      ExitPoint* exit_point);
 
   // LoadIC implementation.
   void HandleLoadICHandlerCase(
