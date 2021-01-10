@@ -5620,11 +5620,20 @@ void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
 }
 
 void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
-  RegisterList args = register_allocator()->NewRegisterList(2);
-  VisitForRegisterValue(expr->specifier(), args[1]);
-  builder()
-      ->MoveRegister(Register::function_closure(), args[0])
-      .CallRuntime(Runtime::kDynamicImportCall, args);
+  if (expr->import_assertions()) {
+    RegisterList args = register_allocator()->NewRegisterList(3);
+    VisitForRegisterValue(expr->specifier(), args[1]);
+    VisitForRegisterValue(expr->specifier(), args[2]);
+    builder()
+        ->MoveRegister(Register::function_closure(), args[0])
+        .CallRuntime(Runtime::kDynamicImportCallWithImportAssertions, args);
+  } else {
+    RegisterList args = register_allocator()->NewRegisterList(2);
+    VisitForRegisterValue(expr->specifier(), args[1]);
+    builder()
+        ->MoveRegister(Register::function_closure(), args[0])
+        .CallRuntime(Runtime::kDynamicImportCall, args);
+  }
 }
 
 void BytecodeGenerator::BuildGetIterator(IteratorType hint) {

@@ -24,9 +24,27 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
     script = handle(Script::cast(script->eval_from_shared().script()), isolate);
   }
 
-  RETURN_RESULT_OR_FAILURE(
-      isolate,
-      isolate->RunHostImportModuleDynamicallyCallback(script, specifier));
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           isolate->RunHostImportModuleDynamicallyCallback(
+                               script, specifier, MaybeHandle<Object>()));
+}
+
+RUNTIME_FUNCTION(Runtime_DynamicImportCallWithImportAssertions) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, specifier, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, import_assertions, 2);
+
+  Handle<Script> script(Script::cast(function->shared().script()), isolate);
+
+  while (script->has_eval_from_shared()) {
+    script = handle(Script::cast(script->eval_from_shared().script()), isolate);
+  }
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           isolate->RunHostImportModuleDynamicallyCallback(
+                               script, specifier, import_assertions));
 }
 
 RUNTIME_FUNCTION(Runtime_GetModuleNamespace) {
