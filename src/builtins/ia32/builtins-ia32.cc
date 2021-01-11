@@ -45,6 +45,7 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
   //  -- edx : new target (preserved for callee)
   //  -- edi : target function (preserved for callee)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     // Push a copy of the target function, the new target and the actual
@@ -79,6 +80,7 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   //  -- edx: new target
   //  -- esi: context
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   Label stack_overflow;
 
@@ -103,7 +105,10 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ lea(esi, Operand(ebp, StandardFrameConstants::kCallerSPOffset +
                                  kSystemPointerSize));
     // Copy arguments to the expression stack.
+    STATIC_ASSERT(kArgcAdditionForReceiver == 1);
+    __ dec(eax);
     __ PushArray(esi, eax, ecx);
+    __ inc(eax);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -125,8 +130,7 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   STATIC_ASSERT(kSmiTagSize == 1 && kSmiTag == 0);
   __ PopReturnAddressTo(ecx);
-  __ lea(esp, Operand(esp, edx, times_half_system_pointer_size,
-                      1 * kSystemPointerSize));  // 1 ~ receiver
+  __ lea(esp, Operand(esp, edx, times_half_system_pointer_size, 0));
   __ PushReturnAddressFrom(ecx);
   __ ret(0);
 
@@ -149,6 +153,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   //  -- esi: context
   //  -- sp[...]: constructor arguments
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   FrameScope scope(masm, StackFrame::MANUAL);
   // Enter a construct frame.
@@ -234,7 +239,10 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // InvokeFunction.
 
   // Copy arguments to the expression stack.
+  STATIC_ASSERT(kArgcAdditionForReceiver == 1);
+  __ dec(eax);
   __ PushArray(edi, eax, ecx);
+  __ inc(eax);
 
   // Push implicit receiver.
   __ movd(ecx, xmm0);
@@ -280,8 +288,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Remove caller arguments from the stack and return.
   STATIC_ASSERT(kSmiTagSize == 1 && kSmiTag == 0);
   __ pop(ecx);
-  __ lea(esp, Operand(esp, edx, times_half_system_pointer_size,
-                      1 * kSystemPointerSize));  // 1 ~ receiver
+  __ lea(esp, Operand(esp, edx, times_half_system_pointer_size, 0));
   __ push(ecx);
   __ ret(0);
 
@@ -477,6 +484,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     // Load the number of arguments and setup pointer to the arguments.
     __ mov(eax, Operand(scratch1, EntryFrameConstants::kArgcOffset));
+    __ AssertReceiverInArgc();
     __ mov(scratch1, Operand(scratch1, EntryFrameConstants::kArgvOffset));
 
     // Check if we have enough stack space to push all arguments.
@@ -492,9 +500,9 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     __ bind(&enough_stack_space);
 
-    // Copy arguments to the stack in a loop.
+    // Copy arguments (without the receiver) to the stack in a loop.
     Label loop, entry;
-    __ Move(ecx, eax);
+    __ lea(ecx, Operand(eax, -kArgcAdditionForReceiver));
     __ jmp(&entry, Label::kNear);
     __ bind(&loop);
     // Push the parameter from argv.
@@ -654,6 +662,10 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ mov(eax, FieldOperand(edi, JSFunction::kSharedFunctionInfoOffset));
     __ movzx_w(eax, FieldOperand(
                         eax, SharedFunctionInfo::kFormalParameterCountOffset));
+    // TODO(pthier): Remove once the formal parameter count includes the
+    // receiver.
+    STATIC_ASSERT(kArgcAdditionForReceiver == 1);
+    __ inc(eax);
     // We abuse new.target both to indicate that this is a resume call and to
     // pass in the generator object.  In ordinary calls, new.target is always
     // undefined because generator functions are non-constructable.
@@ -719,8 +731,7 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
   // Compute the size of the actual parameters + receiver (in bytes).
   __ mov(actual_params_size, Operand(ebp, StandardFrameConstants::kArgCOffset));
   __ lea(actual_params_size,
-         Operand(actual_params_size, times_system_pointer_size,
-                 kSystemPointerSize));
+         Operand(actual_params_size, times_system_pointer_size, 0));
 
   // If actual is bigger than formal, then we should use it to free up the stack
   // arguments.
@@ -807,6 +818,8 @@ static void MaybeOptimizeCode(MacroAssembler* masm,
   //  -- edi : target function (preserved for callee if needed, and caller)
   //  -- optimization_marker : a Smi containing a non-zero optimization marker.
   // -----------------------------------
+  __ AssertReceiverInArgc();
+
   DCHECK(!AreAliased(edx, edi, optimization_marker));
 
   // TODO(v8:8394): The logging of first execution will break if
@@ -919,7 +932,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // stack left to right.
 //
 // The live registers are:
-//   o eax: actual argument count (not including the receiver)
+//   o eax: actual argument count (including the receiver)
 //   o edi: the JS function object being called
 //   o edx: the incoming new target or generator object
 //   o esi: our context
@@ -929,6 +942,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
 // frames.h for its layout.
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
+  __ AssertReceiverInArgc();
   Register closure = edi;
 
   __ movd(xmm0, eax);  // Spill actual argument count.
@@ -1201,12 +1215,13 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     InterpreterPushArgsMode mode) {
   DCHECK(mode != InterpreterPushArgsMode::kArrayFunction);
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- ecx : the address of the first argument to be pushed. Subsequent
   //           arguments should be consecutive above this, in the same order as
   //           they are to be pushed onto the stack.
   //  -- edi : the target to call (can be any Object).
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   const Register scratch = edx;
   const Register argv = ecx;
@@ -1218,19 +1233,21 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   }
 
   // Add a stack check before pushing the arguments.
-  __ StackOverflowCheck(eax, scratch, &stack_overflow, true);
+  __ StackOverflowCheck(eax, scratch, &stack_overflow);
 
   __ movd(xmm0, eax);  // Spill number of arguments.
 
   // Compute the expected number of arguments.
-  __ mov(scratch, eax);
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    // Don't copy the receiver.
+    __ lea(scratch, Operand(eax, -kArgcAdditionForReceiver));
+  } else {
+    // Receiver already accounted for in eax.
+    __ mov(scratch, eax);
+  }
 
   // Pop return address to allow tail-call after pushing arguments.
   __ PopReturnAddressTo(eax);
-
-  if (receiver_mode != ConvertReceiverMode::kNullOrUndefined) {
-    __ add(scratch, Immediate(1));  // Add one for receiver.
-  }
 
   // Find the address of the last argument.
   __ shl(scratch, kSystemPointerSizeLog2);
@@ -1296,12 +1313,11 @@ void Generate_InterpreterPushZeroAndArgsAndReturnAddress(
   // | addtl. slot |            | receiver slot |
 
   // Check for stack overflow before we increment the stack pointer.
-  __ StackOverflowCheck(num_args, scratch1, stack_overflow, true);
+  __ StackOverflowCheck(num_args, scratch1, stack_overflow);
 
   // Step 1 - Update the stack pointer.
 
-  __ lea(scratch1,
-         Operand(num_args, times_system_pointer_size, kSystemPointerSize));
+  __ lea(scratch1, Operand(num_args, times_system_pointer_size, 0));
   __ AllocateStackSpace(scratch1);
 
   // Step 2 move return_address and slots around it to the correct locations.
@@ -1310,7 +1326,7 @@ void Generate_InterpreterPushZeroAndArgsAndReturnAddress(
   // extra slot for receiver, so no extra checks are required to avoid copy.
   for (int i = 0; i < num_slots_to_move + 1; i++) {
     __ mov(scratch1, Operand(esp, num_args, times_system_pointer_size,
-                             (i + 1) * kSystemPointerSize));
+                             i * kSystemPointerSize));
     __ mov(Operand(esp, i * kSystemPointerSize), scratch1);
   }
 
@@ -1332,7 +1348,7 @@ void Generate_InterpreterPushZeroAndArgsAndReturnAddress(
   __ bind(&loop_check);
   __ inc(scratch1);
   __ cmp(scratch1, eax);
-  __ j(less_equal, &loop_header, Label::kNear);
+  __ j(less, &loop_header, Label::kNear);
 }
 
 }  // anonymous namespace
@@ -1341,7 +1357,7 @@ void Generate_InterpreterPushZeroAndArgsAndReturnAddress(
 void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     MacroAssembler* masm, InterpreterPushArgsMode mode) {
   // ----------- S t a t e -------------
-  //  -- eax     : the number of arguments (not including the receiver)
+  //  -- eax     : the number of arguments (including the receiver)
   //  -- ecx     : the address of the first argument to be pushed. Subsequent
   //               arguments should be consecutive above this, in the same order
   //               as they are to be pushed onto the stack.
@@ -1350,6 +1366,8 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   //  -- esp[8]  : the new target
   //  -- esp[12] : the constructor
   // -----------------------------------
+  __ AssertReceiverInArgc();
+
   Label stack_overflow;
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
@@ -1639,6 +1657,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- esp[2]  : thisArg
   //  -- esp[3]  : argArray
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load receiver into xmm0, argArray into edx (if present), remove all
   // arguments from the stack (including the receiver), and push thisArg (if
@@ -1647,23 +1666,22 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     Label no_arg_array, no_this_arg;
     StackArgumentsAccessor args(eax);
     // Spill receiver to allow the usage of edi as a scratch register.
-    __ movd(xmm0, args[0]);
+    __ movd(xmm0, args.GetReceiverOperand());
 
     __ LoadRoot(edx, RootIndex::kUndefinedValue);
     __ mov(edi, edx);
-    __ test(eax, eax);
-    __ j(zero, &no_this_arg, Label::kNear);
+    __ cmp(eax, Immediate(kArgcAdditionForReceiver));
+    __ j(equal, &no_this_arg, Label::kNear);
     {
       __ mov(edi, args[1]);
-      __ cmp(eax, Immediate(1));
+      __ cmp(eax, Immediate(1 + kArgcAdditionForReceiver));
       __ j(equal, &no_arg_array, Label::kNear);
       __ mov(edx, args[2]);
       __ bind(&no_arg_array);
     }
     __ bind(&no_this_arg);
     __ PopReturnAddressTo(ecx);
-    __ lea(esp,
-           Operand(esp, eax, times_system_pointer_size, kSystemPointerSize));
+    __ lea(esp, Operand(esp, eax, times_system_pointer_size, 0));
     __ Push(edi);
     __ PushReturnAddressFrom(ecx);
 
@@ -1695,7 +1713,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // arguments to the receiver.
   __ bind(&no_arguments);
   {
-    __ Set(eax, 0);
+    __ Set(eax, kArgcAdditionForReceiver);
     __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
   }
 }
@@ -1707,9 +1725,9 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // esp[8]           : Argument 0 (receiver: callable to call)
   // esp[16]          : Argument 1
   //  ...
-  // esp[8 * n]       : Argument n-1
-  // esp[8 * (n + 1)] : Argument n
-  // eax contains the number of arguments, n, not counting the receiver.
+  // esp[8 * n]       : Argument n
+  // eax contains the number of arguments, n, including the receiver.
+  __ AssertReceiverInArgc();
 
   // 1. Get the callable to call (passed as receiver) from the stack.
   {
@@ -1724,8 +1742,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 3. Make sure we have at least one argument.
   {
     Label done;
-    __ test(eax, eax);
-    __ j(not_zero, &done, Label::kNear);
+    __ cmp(eax, Immediate(kArgcAdditionForReceiver));
+    __ j(greater, &done, Label::kNear);
     __ PushRoot(RootIndex::kUndefinedValue);
     __ inc(eax);
     __ bind(&done);
@@ -1745,10 +1763,11 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
   //  -- eax     : argc
   //  -- esp[0]  : return address
   //  -- esp[4]  : receiver
-  //  -- esp[8]  : target         (if argc >= 1)
-  //  -- esp[12] : thisArgument   (if argc >= 2)
-  //  -- esp[16] : argumentsList  (if argc == 3)
+  //  -- esp[8]  : target         (if argc >= 2)
+  //  -- esp[12] : thisArgument   (if argc >= 3)
+  //  -- esp[16] : argumentsList  (if argc == 4)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load target into edi (if present), argumentsList into edx (if present),
   // remove all arguments from the stack (including the receiver), and push
@@ -1759,12 +1778,12 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
     __ LoadRoot(edi, RootIndex::kUndefinedValue);
     __ mov(edx, edi);
     __ mov(ecx, edi);
-    __ cmp(eax, Immediate(1));
+    __ cmp(eax, Immediate(1 + kArgcAdditionForReceiver));
     __ j(below, &done, Label::kNear);
     __ mov(edi, args[1]);  // target
     __ j(equal, &done, Label::kNear);
     __ mov(ecx, args[2]);  // thisArgument
-    __ cmp(eax, Immediate(3));
+    __ cmp(eax, Immediate(3 + kArgcAdditionForReceiver));
     __ j(below, &done, Label::kNear);
     __ mov(edx, args[3]);  // argumentsList
     __ bind(&done);
@@ -1773,8 +1792,7 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
     __ movd(xmm0, edx);
 
     __ PopReturnAddressTo(edx);
-    __ lea(esp,
-           Operand(esp, eax, times_system_pointer_size, kSystemPointerSize));
+    __ lea(esp, Operand(esp, eax, times_system_pointer_size, 0));
     __ Push(ecx);
     __ PushReturnAddressFrom(edx);
 
@@ -1807,6 +1825,7 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
   //  -- esp[12] : argumentsList
   //  -- esp[16] : new.target (optional)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // 1. Load target into edi (if present), argumentsList into ecx (if present),
   // new.target into edx (if present, otherwise use target), remove all
@@ -1818,13 +1837,13 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
     __ LoadRoot(edi, RootIndex::kUndefinedValue);
     __ mov(edx, edi);
     __ mov(ecx, edi);
-    __ cmp(eax, Immediate(1));
+    __ cmp(eax, Immediate(1 + kArgcAdditionForReceiver));
     __ j(below, &done, Label::kNear);
     __ mov(edi, args[1]);  // target
     __ mov(edx, edi);
     __ j(equal, &done, Label::kNear);
     __ mov(ecx, args[2]);  // argumentsList
-    __ cmp(eax, Immediate(3));
+    __ cmp(eax, Immediate(3 + kArgcAdditionForReceiver));
     __ j(below, &done, Label::kNear);
     __ mov(edx, args[3]);  // new.target
     __ bind(&done);
@@ -1833,8 +1852,7 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
     __ movd(xmm0, ecx);
 
     __ PopReturnAddressTo(ecx);
-    __ lea(esp,
-           Operand(esp, eax, times_system_pointer_size, kSystemPointerSize));
+    __ lea(esp, Operand(esp, eax, times_system_pointer_size, 0));
     __ PushRoot(RootIndex::kUndefinedValue);
     __ PushReturnAddressFrom(ecx);
 
@@ -1893,8 +1911,7 @@ static void LeaveArgumentsAdaptorFrame(MacroAssembler* masm) {
   // Remove caller arguments from the stack.
   STATIC_ASSERT(kSmiTagSize == 1 && kSmiTag == 0);
   __ PopReturnAddressTo(ecx);
-  __ lea(esp, Operand(esp, edi, times_half_system_pointer_size,
-                      1 * kSystemPointerSize));  // 1 ~ receiver
+  __ lea(esp, Operand(esp, edi, times_half_system_pointer_size, 0));
   __ PushReturnAddressFrom(ecx);
 }
 
@@ -1904,12 +1921,13 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
   // ----------- S t a t e -------------
   //  -- edi    : target
   //  -- esi    : context for the Call / Construct builtin
-  //  -- eax    : number of parameters on the stack (not including the receiver)
+  //  -- eax    : number of parameters on the stack (including the receiver)
   //  -- ecx    : len (number of elements to from args)
   //  -- ecx    : new.target (checked to be constructor or undefined)
   //  -- esp[4] : arguments list (a FixedArray)
   //  -- esp[0] : return address.
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   // We need to preserve eax, edi, esi and ebx.
   __ movd(xmm0, edx);
@@ -1959,8 +1977,8 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ mov(src, esp);
     __ lea(tmp, Operand(kArgumentsLength, times_system_pointer_size, 0));
     __ AllocateStackSpace(tmp);
-    // Include return address and receiver.
-    __ add(eax, Immediate(2));
+    // Include return address.
+    __ inc(eax);
     __ mov(current, Immediate(0));
     __ jmp(&check);
     // Loop.
@@ -2019,12 +2037,13 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                       CallOrConstructMode mode,
                                                       Handle<Code> code) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edi : the target to call (can be any Object)
   //  -- esi : context for the Call / Construct builtin
   //  -- edx : the new target (for [[Construct]] calls)
   //  -- ecx : start index (to support rest parameters)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   __ movd(xmm0, esi);  // Spill the context.
 
@@ -2081,12 +2100,16 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   __ bind(&arguments_done);
 #endif
 
+  // Ignore receiver.
+  STATIC_ASSERT(kArgcAdditionForReceiver == 1);
+  __ dec(edx);
+
   Label stack_done, stack_overflow;
   __ sub(edx, ecx);
   __ j(less_equal, &stack_done);
   {
     // ----------- S t a t e -------------
-    //  -- eax : the number of arguments already in the stack (not including the
+    //  -- eax : the number of arguments already in the stack (including the
     //  receiver)
     //  -- ecx : start index (to support rest parameters)
     //  -- edx : number of arguments to copy, i.e. arguments count - start index
@@ -2118,8 +2141,9 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
       __ mov(src, esp);
       __ lea(scratch, Operand(edx, times_system_pointer_size, 0));
       __ AllocateStackSpace(scratch);
-      // Include return address and receiver.
-      __ add(eax, Immediate(2));
+      // Include return address.
+      STATIC_ASSERT(kReturnAddressStackSlotCount == 1);
+      __ inc(eax);
       __ Set(current, 0);
       __ jmp(&check);
       // Loop.
@@ -2134,7 +2158,7 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
     }
 
     // Update total number of arguments.
-    __ sub(eax, Immediate(2));
+    __ dec(eax);
     __ add(eax, edx);
 
     // Copy the additional caller arguments onto the stack.
@@ -2171,9 +2195,10 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
 void Builtins::Generate_CallFunction(MacroAssembler* masm,
                                      ConvertReceiverMode mode) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edi : the function to call (checked to be a JSFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   StackArgumentsAccessor args(eax);
   __ AssertFunction(edi);
 
@@ -2197,7 +2222,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   __ j(not_zero, &done_convert);
   {
     // ----------- S t a t e -------------
-    //  -- eax : the number of arguments (not including the receiver)
+    //  -- eax : the number of arguments (including the receiver)
     //  -- edx : the shared function info.
     //  -- edi : the function to call (checked to be a JSFunction)
     //  -- esi : the function context.
@@ -2255,7 +2280,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   __ bind(&done_convert);
 
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edx : the shared function info.
   //  -- edi : the function to call (checked to be a JSFunction)
   //  -- esi : the function context.
@@ -2277,10 +2302,11 @@ namespace {
 
 void Generate_PushBoundArguments(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edx : new.target (only in case of [[Construct]])
   //  -- edi : target (checked to be a JSBoundFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ movd(xmm0, edx);  // Spill edx.
 
   // Load [[BoundArguments]] into ecx and length of that into edx.
@@ -2292,7 +2318,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
   __ j(zero, &no_bound_arguments);
   {
     // ----------- S t a t e -------------
-    //  -- eax  : the number of arguments (not including the receiver)
+    //  -- eax  : the number of arguments (including the receiver)
     //  -- xmm0 : new.target (only in case of [[Construct]])
     //  -- edi  : target (checked to be a JSBoundFunction)
     //  -- ecx  : the [[BoundArguments]] (implemented as FixedArray)
@@ -2359,9 +2385,10 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 // static
 void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edi : the function to call (checked to be a JSBoundFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertBoundFunction(edi);
 
   // Patch the receiver to [[BoundThis]].
@@ -2381,9 +2408,10 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
 // static
 void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edi : the target to call (can be any Object).
   // -----------------------------------
+  __ AssertReceiverInArgc();
   StackArgumentsAccessor args(eax);
 
   Label non_callable, non_function, non_smi, non_jsfunction,
@@ -2435,10 +2463,11 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
 // static
 void Builtins::Generate_ConstructFunction(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edx : the new target (checked to be a constructor)
   //  -- edi : the constructor to call (checked to be a JSFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertConstructor(edi);
   __ AssertFunction(edi);
 
@@ -2467,10 +2496,11 @@ void Builtins::Generate_ConstructFunction(MacroAssembler* masm) {
 // static
 void Builtins::Generate_ConstructBoundFunction(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edx : the new target (checked to be a constructor)
   //  -- edi : the constructor to call (checked to be a JSBoundFunction)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   __ AssertConstructor(edi);
   __ AssertBoundFunction(edi);
 
@@ -2494,11 +2524,12 @@ void Builtins::Generate_ConstructBoundFunction(MacroAssembler* masm) {
 // static
 void Builtins::Generate_Construct(MacroAssembler* masm) {
   // ----------- S t a t e -------------
-  //  -- eax : the number of arguments (not including the receiver)
+  //  -- eax : the number of arguments (including the receiver)
   //  -- edx : the new target (either the same as the constructor or
   //           the JSFunction on which new was invoked initially)
   //  -- edi : the constructor to call (can be any Object)
   // -----------------------------------
+  __ AssertReceiverInArgc();
   StackArgumentsAccessor args(eax);
 
   // Check if target is a Smi.
@@ -2557,12 +2588,17 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
   //  -- edx : new target (passed through to callee)
   //  -- edi : function (passed through to callee)
   // -----------------------------------
+  __ AssertReceiverInArgc();
 
   const Register kExpectedNumberOfArgumentsRegister = ecx;
 
   Label invoke, dont_adapt_arguments, stack_overflow, enough, too_few;
   __ cmp(kExpectedNumberOfArgumentsRegister, kDontAdaptArgumentsSentinel);
   __ j(equal, &dont_adapt_arguments);
+  // TODO(pthier): Remove the following statement once the receiver is included
+  // in the formal parameter count.
+  STATIC_ASSERT(kArgcAdditionForReceiver == 1);
+  __ inc(kExpectedNumberOfArgumentsRegister);
   __ cmp(eax, kExpectedNumberOfArgumentsRegister);
   __ j(less, &too_few);
 
@@ -2577,7 +2613,7 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
     // Copy receiver and all expected arguments.
     const int offset = StandardFrameConstants::kCallerSPOffset;
     __ lea(edi, Operand(ebp, ecx, times_system_pointer_size, offset));
-    __ mov(eax, -1);  // account for receiver
+    __ mov(eax, Immediate(0));
 
     Label copy;
     __ bind(&copy);
@@ -2616,7 +2652,7 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
     // Copy receiver and all actual arguments.
     const int offset = StandardFrameConstants::kCallerSPOffset;
     __ lea(edi, Operand(ebp, eax, times_system_pointer_size, offset));
-    __ mov(edx, Immediate(-1));
+    __ mov(edx, Immediate(0));
 
     Label copy;
     __ bind(&copy);
