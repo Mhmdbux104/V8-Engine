@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7f52bf_fd36c64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T06:11:50Z",
+      "side": 1,
+      "message": "LGTM modulo redness (with suggestion)",
+      "revId": "547ee7763ead4b0d91d203dc997c647a4c465095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15972a3b_7c6b470a",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T06:11:50Z",
+      "side": 1,
+      "message": "How about using `V8PRIxPTR` as a portable alternative?",
+      "revId": "547ee7763ead4b0d91d203dc997c647a4c465095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
