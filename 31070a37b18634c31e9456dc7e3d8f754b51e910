@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f27def5_996c78f2",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2021-01-11T10:17:02Z",
+      "side": 1,
+      "message": "The only catch is that for `__FreeBSD_version \u003c 1300114` (i.e. before September 2020), FreeBSD lacked the AArch64 ASIMDHP flag, and many subsequent flags were offset by one bit (compared with Linux). I think this affects our use of HWCAP_JSCVT.\n\nIt was corrected here: https://reviews.freebsd.org/D26329",
+      "revId": "31070a37b18634c31e9456dc7e3d8f754b51e910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
