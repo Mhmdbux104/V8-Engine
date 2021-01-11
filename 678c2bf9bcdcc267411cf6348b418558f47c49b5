@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab75f8f_ec5d8966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T11:52:43Z",
+      "side": 1,
+      "message": "Hey Clemens, Yang,\n\nAs promised, here\u0027s the cleanup to separate core Wasm debugging functionality from Inspector related bits. Please take a look.\n\nThanks,\nBenedikt",
+      "revId": "678c2bf9bcdcc267411cf6348b418558f47c49b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
