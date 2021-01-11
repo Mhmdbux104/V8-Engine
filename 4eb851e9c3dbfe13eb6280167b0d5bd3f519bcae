@@ -33,6 +33,24 @@
       "message": "I think it\u0027s better to check:\nDCHECK_EQ(src_op.shift(), NO_SHIFT);\n\nCould you also add:\nDCHECK_EQ(src_op.extend(), NO_EXTEND);\n?",
       "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db496921_0005669a",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-11T14:15:36Z",
+      "side": 1,
+      "message": "I tried that, but it fails because of MemOperand like the one created by line 126 above:\n`if (offset_imm \u003d\u003d 0) return MemOperand(addr.X(), offset.W(), UXTW);`\n\nIn this case the shift_amount is 0, but src_op.extend() \u003d\u003d UXTW, it fails the DCHECK.\nI guess we should update line 126 to be NO_EXTEND? Would that be a right thing to do?",
+      "parentUuid": "1edbb0b6_cafe75f8",
+      "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
