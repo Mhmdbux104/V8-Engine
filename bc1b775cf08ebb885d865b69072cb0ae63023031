@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fca8e6f_cc0c63be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T14:48:27Z",
+      "side": 1,
+      "message": "No. I\u0027ll fix the message.",
+      "parentUuid": "53e8bf88_00f98509",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "bc1b775cf08ebb885d865b69072cb0ae63023031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2645f4d_733b3993",
