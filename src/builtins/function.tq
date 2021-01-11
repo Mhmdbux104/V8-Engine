@@ -102,8 +102,10 @@ FastFunctionPrototypeBind(
       }
     }
   } label Slow {
+    // CSA builtins expect the receiver to be included in argc.
     tail FunctionPrototypeBind(
-        LoadTargetFromFrame(), newTarget, Convert<int32>(argc));
+        LoadTargetFromFrame(), newTarget,
+        Convert<int32>(argc + kArgcAdditionForReceiver));
   }
 }
 }  // namespace function
