@@ -122,6 +122,24 @@
       "parentUuid": "0195a57e_42182847",
       "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6d5724_83091721",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-11T13:45:35Z",
+      "side": 1,
+      "message": "You mean when cross-compiling? Like generating a 32-bit snapshot using a 64-bit build? That won\u0027t work for wasm anyway. We use a funny mix of preprocessor macros, kSystemPointerSize, and MachineOperatorBuilder::Is32(). I think this is not an issue since wasm code is not supported in the snapshot anyway. And when JITting code, all those checks should be interchangeable.\nIf this ever changes, we will have to audit all the existing checks anyway. Let me know if you think that this is relevant, and I will open an issue about it.",
+      "parentUuid": "72695e5a_9474c725",
+      "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
