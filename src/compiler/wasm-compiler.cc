@@ -6835,7 +6835,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
 
         args[pos++] = undefined_node;                        // new target
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+        args[pos++] = mcgraph()->Int32Constant(
+            wasm_count + kArgcAdditionForReceiver);  // argument count
         args[pos++] = function_context;
         args[pos++] = effect();
         args[pos++] = control();
@@ -6865,7 +6866,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           args[pos++] = undefined_node;
         }
         args[pos++] = undefined_node;                        // new target
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+        args[pos++] = mcgraph()->Int32Constant(
+            wasm_count + kArgcAdditionForReceiver);  // argument count
 
         Node* function_context =
             gasm_->LoadContextFromJSFunction(callable_node);
@@ -6893,7 +6895,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
             GetBuiltinPointerTarget(Builtins::kArgumentsAdaptorTrampoline);
         args[pos++] = callable_node;                         // target callable
         args[pos++] = undefined_node;                        // new target
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+        args[pos++] = mcgraph()->Int32Constant(
+            wasm_count + kArgcAdditionForReceiver);  // argument count
 
         // Load shared function info, and then the formal parameter count.
         Node* shared_function_info =
@@ -6933,7 +6936,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         int pos = 0;
         args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
         args[pos++] = callable_node;
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+        args[pos++] = mcgraph()->Int32Constant(
+            wasm_count + kArgcAdditionForReceiver);          // argument count
         args[pos++] = undefined_node;                        // receiver
 
         auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -7124,7 +7128,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     int pos = 0;
     args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
     args[pos++] = callable;
-    args[pos++] = mcgraph()->Int32Constant(wasm_count);   // argument count
+    args[pos++] = mcgraph()->Int32Constant(
+        wasm_count + kArgcAdditionForReceiver);           // argument count
     args[pos++] = BuildLoadUndefinedValueFromInstance();  // receiver
 
     auto call_descriptor = Linkage::GetStubCallDescriptor(
