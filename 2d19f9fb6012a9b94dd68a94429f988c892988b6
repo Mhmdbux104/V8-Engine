@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "539ba00a_a42b54a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-11T08:27:31Z",
+      "side": 1,
+      "message": "Okay then... I have no strong opinion.",
+      "parentUuid": "558e548d_63ad7d24",
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49531922_b6377578",
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "See reply to comment on the CL. I think it is better to keep the named constant. Do you disagree?",
       "parentUuid": "d2881073_2904426f",
+      "range": {
+        "startLine": 1664,
+        "startChar": 31,
+        "endLine": 1664,
+        "endChar": 55
+      },
+      "revId": "2d19f9fb6012a9b94dd68a94429f988c892988b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627fef1f_546b16d2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-11T08:27:31Z",
+      "side": 1,
+      "message": "I do actually think it is nicer without the constant (easier to read), but again, up to you... I have no strong opinion.",
+      "parentUuid": "4e5a45f8_274e0ed2",
       "range": {
         "startLine": 1664,
         "startChar": 31,
