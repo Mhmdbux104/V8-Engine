@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486cb6ea_af7b7eb2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-11T15:05:20Z",
+      "side": 1,
+      "message": "Is this BUILD needed?",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
