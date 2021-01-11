@@ -346,7 +346,7 @@ TEST(Utf8AdvanceUntilOverChunkBoundaries) {
 
     int32_t res = stream->AdvanceUntil(
         [](int32_t c0_) { return unibrow::IsLineTerminator(c0_); });
-    CHECK_EQ(buffer[len + 1], res);
+    CHECK_EQ(buffer[len], res);
   }
 }
 

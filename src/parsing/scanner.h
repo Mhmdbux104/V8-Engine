@@ -111,6 +111,7 @@ class Utf16CharacterStream {
   }
 
   inline void Seek(size_t pos) {
+    // DCHECK_GE(pos, buffer_pos_);
     if (V8_LIKELY(pos >= buffer_pos_ &&
                   pos < (buffer_pos_ + (buffer_end_ - buffer_start_)))) {
       buffer_cursor_ = buffer_start_ + (pos - buffer_pos_);
@@ -527,18 +528,19 @@ class V8_EXPORT_PRIVATE Scanner {
   template <typename FunctionType>
   V8_INLINE void AdvanceUntil(FunctionType check) {
     c0_ = source_->AdvanceUntil(check);
+    source_->Advance();
   }
 
   bool CombineSurrogatePair() {
     DCHECK(!unibrow::Utf16::IsLeadSurrogate(kEndOfInput));
     if (unibrow::Utf16::IsLeadSurrogate(c0_)) {
-      uc32 c1 = source_->Advance();
+      uc32 c1 = source_->Peek();
       DCHECK(!unibrow::Utf16::IsTrailSurrogate(kEndOfInput));
       if (unibrow::Utf16::IsTrailSurrogate(c1)) {
+        source_->Advance();
         c0_ = unibrow::Utf16::CombineSurrogatePair(c0_, c1);
         return true;
       }
-      source_->Back();
     }
     return false;
   }
