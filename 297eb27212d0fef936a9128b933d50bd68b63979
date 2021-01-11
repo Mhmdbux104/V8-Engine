@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d32b3e3_447bb179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-11T22:17:33Z",
+      "side": 1,
+      "message": "Looks good, aside from worrying about `let`. I\u0027d like to see a test for a scenario like:\n\n  (let ...\n    (loop ...\n      (let ...\n        (return)\n      )\n    )\n  )",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486cb6ea_af7b7eb2",
@@ -14,6 +31,93 @@
       "writtenOn": "2021-01-11T15:05:20Z",
       "side": 1,
       "message": "Is this BUILD needed?",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f38019_96f3ee14",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-11T22:17:33Z",
+      "side": 1,
+      "message": "If you want WasmGraphBuilder::LoopExit() (which you just implemented in https://chromium-review.googlesource.com/c/v8/v8/+/2611251/4/src/compiler/wasm-compiler.cc) to get called here, then yes :-)",
+      "parentUuid": "486cb6ea_af7b7eb2",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119daea1_56635ba4",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-11T22:17:33Z",
+      "side": 1,
+      "message": "AFAICT, decoder-\u003enum_locals() returns the same value throughout the function. How does this work for `let`? Am I missing something? Did you mean `env-\u003elocals().size()` or something like that? The SsaEnv doesn\u0027t know local types though...",
+      "range": {
+        "startLine": 390,
+        "startChar": 37,
+        "endLine": 390,
+        "endChar": 58
+      },
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bf9aa7_ca8b3a42",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-11T22:17:33Z",
+      "side": 1,
+      "message": "This constant must be in sync with lines 431, 450, 462, 467, 493, right? Please factor it out as a constant (`kStackValuesReservedSize` or similar). Or, even more elegantly, name the type:\n\n  using StackValueVector \u003d base::SmallVector\u003cValue, 8\u003e;",
+      "range": {
+        "startLine": 413,
+        "startChar": 53,
+        "endLine": 413,
+        "endChar": 54
+      },
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a41302_35957318",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-11T22:17:33Z",
+      "side": 1,
+      "message": "nit: to keep indentation levels under control, turn this into:\n\n  if (!control-\u003eis_loop()) continue;",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 31
+      },
       "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
