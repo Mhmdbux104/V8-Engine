@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b80646e_e31ce3b7",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-11T04:05:14Z",
+      "side": 1,
+      "message": "I added a DCHECK for shift_amount \u003d\u003d 0, ptal.",
+      "parentUuid": "405a7bcf_ef25b10f",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e3768b_a2387bb5",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6012de_26ea981c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-11T04:05:14Z",
+      "side": 1,
+      "message": "Yea good point, removed.",
+      "parentUuid": "93e3768b_a2387bb5",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32d7fe1_f22384e5",
@@ -99,6 +135,24 @@
       "writtenOn": "2021-01-08T15:01:14Z",
       "side": 1,
       "message": "Could you add a DCHECK that `src_op.IsImmediateOffset() \u0026\u0026 src_op.offset() \u003d\u003d 0`, which I think is the intended case, to make sure we don\u0027t accidentally introduce other modes without updating this (e.g. pre- and post-index)?",
+      "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698a458e_2a56b93b",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-11T04:05:14Z",
+      "side": 1,
+      "message": "Good idea, added, thank!",
+      "parentUuid": "c32d7fe1_f22384e5",
       "revId": "c8fc36d7f4b5c27401b437ffbbab56f94739d285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
