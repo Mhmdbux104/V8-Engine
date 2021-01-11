@@ -33,6 +33,24 @@
       "message": "We used to add CHECK(!FLAG_direct_heap_access) or similar to the Data constructors of such types.",
       "revId": "4fae2309f7ed28e15ca1a77f83f3f54e97d02a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c174f9ef_b661cc7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-11T14:43:53Z",
+      "side": 1,
+      "message": "That\u0027s right, nice catch! Added it.",
+      "parentUuid": "22365f83_dfbefe59",
+      "revId": "4fae2309f7ed28e15ca1a77f83f3f54e97d02a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
