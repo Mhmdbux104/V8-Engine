@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2645f4d_733b3993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T13:44:01Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s the final step in the refactoring chain, which finally unifies the implementation of the stack, locals, and globals between Scope and DebugEvaluate.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "bc1b775cf08ebb885d865b69072cb0ae63023031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
