@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da6cdee_0dfc9541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "thanks for working on this :) ",
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de37e0bb_89efc045",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(host_import_module_dynamically_callback_) here would be helpful for code reading (it follows from the logic, just to make it extra clear...)",
+      "range": {
+        "startLine": 4202,
+        "startChar": 2,
+        "endLine": 4202,
+        "endChar": 3
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f48a4c27_d6695eb7",
@@ -43,6 +83,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e734d22c_55bde2bf",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4218,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "style nit (here and below): according to the coding style, if the if clause is \u003e 1 line, this needs { } around the body",
+      "range": {
+        "startLine": 4218,
+        "startChar": 2,
+        "endLine": 4218,
+        "endChar": 3
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa4b5e4_647b4dc5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "In the spec:\n\nLet _assertionsObj_ be ? Get(_arg_, *\"assert\"*).\nLet _assertions_ be a new empty List.\nLet _keys_ be EnumerableOwnPropertyNames(_assertionsObj_, ~key~).\n\nWhat if assertionsObj is not an object? EnumerableOwnPropertyNames asserts that it is.\n\n(Is this a bug in the spec?)",
+      "range": {
+        "startLine": 4234,
+        "startChar": 6,
+        "endLine": 4234,
+        "endChar": 47
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd9f7bb_fa1f9968",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "When does this happen? A comment would be helpful",
+      "range": {
+        "startLine": 4245,
+        "startChar": 2,
+        "endLine": 4246,
+        "endChar": 37
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bec902_1a8d8798",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "When does this happen?",
+      "range": {
+        "startLine": 4274,
+        "startChar": 0,
+        "endLine": 4275,
+        "endChar": 37
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c5be4a_c89a25ab",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "Not convinced this is correct; according to the spec, if the value is not a string, don\u0027t we still put it to the _assertions_ and pass to the embedder?\n\n(In addition, this code block shouldn\u0027t be inside this for loop.)",
+      "range": {
+        "startLine": 4279,
+        "startChar": 6,
+        "endLine": 4283,
+        "endChar": 41
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b99b4d70_86f680dd",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -59,6 +214,52 @@
         "startChar": 0,
         "endLine": 4305,
         "endChar": 16
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e75f9b8_15f9e3fb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5626,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound right, did you mean expr-\u003eimport_assertions() ?\n\nPlease add a failing test too in case this is a bug.\n\nAfaics you don\u0027t have any tests which would actually have a dynamic import clause. Would it be possible to add them?",
+      "range": {
+        "startLine": 5626,
+        "startChar": 26,
+        "endLine": 5626,
+        "endChar": 43
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b097ea31_689ba153",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26188,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:29:58Z",
+      "side": 1,
+      "message": "Can you add more tests?\n\n- assertions obj doesn\u0027t have an \"assert\" key\n- assertions obj has an \"assert\" key but its value is something unexpected (undefined, null, primitive...)\n- assertion values are not strings\n\nEnd-to-end tests (which actually parse the dynamic import and pass the assertions all the way) would be most interesting.",
+      "range": {
+        "startLine": 26188,
+        "startChar": 5,
+        "endLine": 26188,
+        "endChar": 32
       },
       "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
