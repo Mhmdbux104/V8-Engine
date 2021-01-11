@@ -16,6 +16,40 @@
       "message": "Hi Benedikt,\n\nremoving the url for data urls for Runtime.CallFrame and Runtime.ExceptionDetails. PTAL!",
       "revId": "0d55e8380ac632071d3c44b3fce150ee3ca0ca6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e4704c_949ceb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T13:50:25Z",
+      "side": 1,
+      "message": "LGTM with comment.",
+      "revId": "0d55e8380ac632071d3c44b3fce150ee3ca0ca6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0b4711_94b29847",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-11T13:50:25Z",
+      "side": 1,
+      "message": "I think we need to set m_url to something in the else case, i.e. String16(), to keep it consistent.",
+      "revId": "0d55e8380ac632071d3c44b3fce150ee3ca0ca6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
