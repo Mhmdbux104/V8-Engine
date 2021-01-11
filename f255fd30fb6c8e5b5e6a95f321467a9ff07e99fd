@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd3e6f1_77aef75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-11T18:02:17Z",
+      "side": 1,
+      "message": "Nice! This looks a lot more robust. LGTM.",
+      "revId": "f255fd30fb6c8e5b5e6a95f321467a9ff07e99fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
