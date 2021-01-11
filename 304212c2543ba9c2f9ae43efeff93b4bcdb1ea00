@@ -33,6 +33,23 @@
       "message": "I guess you need a top-level owner for this file...",
       "revId": "304212c2543ba9c2f9ae43efeff93b4bcdb1ea00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8803a8_ab213e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315263
+      },
+      "writtenOn": "2021-01-11T17:25:19Z",
+      "side": 1,
+      "message": "Thanks, will try submitting again.",
+      "revId": "304212c2543ba9c2f9ae43efeff93b4bcdb1ea00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
