@@ -51,6 +51,24 @@
       "parentUuid": "1edbb0b6_cafe75f8",
       "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102ad7b5_c9d522bf",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-11T15:51:41Z",
+      "side": 1,
+      "message": "No, it wouldn\u0027t be correct, unless you know for sure that the top 32-bits of `offset` are already zero. You need to handle the UXTW by passing an `Operand(reg, UXTW)` to Add.\n\nI\u0027m wondering if using `GetMemOp` here and going through a MemOperand complicates things rather than simplifying them.",
+      "parentUuid": "db496921_0005669a",
+      "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
