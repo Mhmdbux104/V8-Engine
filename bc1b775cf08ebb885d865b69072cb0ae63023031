@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e8bf88_00f98509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-11T14:44:32Z",
+      "side": 1,
+      "message": "This is a bit misleading. This does not change how debug-evaluate works for JS, right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "bc1b775cf08ebb885d865b69072cb0ae63023031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2645f4d_733b3993",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-01-11T13:44:01Z",
       "side": 1,
       "message": "Hey Yang,\n\nHere\u0027s the final step in the refactoring chain, which finally unifies the implementation of the stack, locals, and globals between Scope and DebugEvaluate.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "bc1b775cf08ebb885d865b69072cb0ae63023031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda2ab62_d4d562f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-11T14:44:32Z",
+      "side": 1,
+      "message": "lgtm with nit",
       "revId": "bc1b775cf08ebb885d865b69072cb0ae63023031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
