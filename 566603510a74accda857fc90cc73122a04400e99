@@ -16,6 +16,40 @@
       "message": "Georg PTAL thanks. This reduces serialization of JSFunctions by a decent amount.",
       "revId": "566603510a74accda857fc90cc73122a04400e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c0ae32_3ac4c0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-11T13:42:00Z",
+      "side": 1,
+      "message": "Hi Ross,\n\nI\u0027m not sure it\u0027s worth massaging the serializer and adding more complexity to it. What is the goal? I\u0027d rather spend the energy on not serializing JSFunctions in general.",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5559e3c3_db0c36ed",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-11T13:42:00Z",
+      "side": 1,
+      "message": "We already have a notion of a function being serialized for compilation (see JSHeapBroker::IsSerializedForCompilation), so adding another notion of a function being serialized for codegen is confusing.",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
