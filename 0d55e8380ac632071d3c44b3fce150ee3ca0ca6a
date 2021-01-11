@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f32989_0b81d220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-01-11T13:33:05Z",
+      "side": 1,
+      "message": "Hi Benedikt,\n\nremoving the url for data urls for Runtime.CallFrame and Runtime.ExceptionDetails. PTAL!",
+      "revId": "0d55e8380ac632071d3c44b3fce150ee3ca0ca6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
