@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0478d2bd_6ba8a23b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-11T08:30:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c59448f_90d66646",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1871f83f_64cc5702",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "Yes exactly. Previously sp was adjusted to point to the receiver, which was then overwritten with thisArg. Now with the receiver included in r0, sp points to 1 slot above the receiver.\nThis should be the most efficient way to override the receiver with thisArg now? Maybe the comment \"sp is 1 slot above the receiver\" doesn\u0027t make the situation clear enough? I extended the comment a bit. Hope it is clear now.",
       "parentUuid": "1871f83f_64cc5702",
+      "range": {
+        "startLine": 1695,
+        "startChar": 51,
+        "endLine": 1695,
+        "endChar": 64
+      },
+      "revId": "7d6632d96e0e94ae55ee0a588111a6587069c120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c6f342_3209aa15",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-11T08:30:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "856923f7_a4de433b",
       "range": {
         "startLine": 1695,
         "startChar": 51,

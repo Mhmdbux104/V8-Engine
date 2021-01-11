@@ -16,6 +16,23 @@
       "message": "Thank you for your feedback, Victor!\n\nI simplified all architectures now (modulo the open discussion about named constant vs value from the parent CL).",
       "revId": "6d32a00edf3290936c8f6327a29c339808d2fe5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dffabff_673640ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-11T08:30:43Z",
+      "side": 1,
+      "message": "Thanks, Patrick.",
+      "revId": "6d32a00edf3290936c8f6327a29c339808d2fe5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
