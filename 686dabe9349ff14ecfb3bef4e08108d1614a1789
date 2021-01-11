@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acc0d48_867986cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-11T14:30:16Z",
+      "side": 1,
+      "message": "It looks like the arm64 backend just ported this from 32-bit arm, where it was introduced a long time ago: https://codereview.chromium.org/1930/patch/401/617\n\nI can\u0027t see why we\u0027d still need the bad frame pointer, but there might be something else I am missing. I like having a more standard frame here, since it also helps with pointer authentication as mentioned above.",
+      "parentUuid": "47a97239_eb2d8925",
+      "range": {
+        "startLine": 32,
+        "startChar": 65,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "686dabe9349ff14ecfb3bef4e08108d1614a1789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf583a24_64f95627",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-01-11T13:35:15Z",
       "side": 1,
       "message": "FYI: https://chromium-review.googlesource.com/c/v8/v8/+/2614429",
+      "revId": "686dabe9349ff14ecfb3bef4e08108d1614a1789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a01e603_95003b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-11T14:30:16Z",
+      "side": 1,
+      "message": "Indeed this is somewhat related, as the \"weird\" frame constructed in JSEntry before these changes is also problematic for pointer authentication.\n\nThis CL brings that closer to working too, since the frame will now have the normal form, but the aut/pac instructions in {Push,Pop}CalleeSavedRegisters are in the wrong place (so they use the wrong SP). I\u0027m planning to fix that and enable the `sim_abort_on_bad_auth` flag (https://chromium-review.googlesource.com/c/v8/v8/+/2473833) by default after this CL is submitted (those changes would be unrelated here).",
+      "parentUuid": "15579ba8_969f103a",
       "revId": "686dabe9349ff14ecfb3bef4e08108d1614a1789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
