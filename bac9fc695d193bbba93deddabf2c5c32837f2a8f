@@ -140,6 +140,24 @@
       "parentUuid": "72695e5a_9474c725",
       "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e115aa_d4785891",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3799,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-11T15:36:00Z",
+      "side": 1,
+      "message": "Yeah such a scenario, although I\u0027m not very familiar with them. No need for an issue from my side.",
+      "parentUuid": "0e6d5724_83091721",
+      "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
