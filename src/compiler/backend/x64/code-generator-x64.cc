@@ -4791,9 +4791,12 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   if (drop_jsargs) {
     // We must pop all arguments from the stack (including the receiver). This
     // number of arguments is given by max(1 + argc_reg, parameter_count).
+    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
     int parameter_count_without_receiver =
-        parameter_count - 1;  // Exclude the receiver to simplify the
-                              // computation. We'll account for it at the end.
+        parameter_count -
+        (1 - kArgcAdditionForReceiver);  // Exclude the receiver to simplify the
+                                         // computation. We'll account for it at
+                                         // the end.
     Label mismatch_return;
     Register scratch_reg = r10;
     DCHECK_NE(argc_reg, scratch_reg);
@@ -4802,7 +4805,6 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     __ Ret(parameter_count * kSystemPointerSize, scratch_reg);
     __ bind(&mismatch_return);
     __ PopReturnAddressTo(scratch_reg);
-    DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
     __ leaq(rsp, Operand(rsp, argc_reg, times_system_pointer_size,
                          // Also pop the receiver if it's not included in argc
                          // already. TODO(pthier): Remove displacement once argc

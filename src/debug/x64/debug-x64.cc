@@ -46,12 +46,9 @@ void DebugCodegen::GenerateFrameDropperTrampoline(MacroAssembler* masm) {
 
   // TODO(pthier): Remove the following statement once the receiver is included
   // in the formal parameter count.
-  Register argc = rbx;
-  if (kArgcAdditionForReceiver != 0) {
-    // Add receiver to actual parameter count.
-    __ leaq(rax, Operand(rbx, kArgcAdditionForReceiver));
-    argc = rax;
-  }
+  Register argc = rax;
+  // Add receiver to actual parameter count.
+  __ leaq(rax, Operand(rbx, kArgcAdditionForReceiver));
   __ InvokeFunction(rdi, no_reg, rbx, argc, JUMP_FUNCTION);
 }
 
