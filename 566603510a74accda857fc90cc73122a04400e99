@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e480cad2_6452dade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-11T14:30:11Z",
+      "side": 1,
+      "message": "The goal is to reduce main-thread time on TurboProp. I agree that I\u0027d rather spend time avoiding serializing JSFunctions entirely, but that will take a couple of quarters to achieve and TurboProp should be ready to launch earlier, so I\u0027d like to land a couple of small improvements to serialization in the mean time. I don\u0027t think landing this CL will add significant complexity to the seralizer, it is similar to things we do on other objects already.",
+      "parentUuid": "36c0ae32_3ac4c0be",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5559e3c3_db0c36ed",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-11T13:42:00Z",
       "side": 1,
       "message": "We already have a notion of a function being serialized for compilation (see JSHeapBroker::IsSerializedForCompilation), so adding another notion of a function being serialized for codegen is confusing.",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1afc73fb_f9d99a78",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-11T14:30:11Z",
+      "side": 1,
+      "message": "Ahh I didn\u0027t realize we had that there, I can integrate this with that check if you agree to the above comment.",
+      "parentUuid": "5559e3c3_db0c36ed",
       "revId": "566603510a74accda857fc90cc73122a04400e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
