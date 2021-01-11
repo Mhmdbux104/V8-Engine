@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055fdc06_acfc27e0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-11T17:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81e965e_3401cb4b",
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2f97eae_8bf298b7",
@@ -137,6 +155,30 @@
       "writtenOn": "2021-01-08T09:16:01Z",
       "side": 1,
       "message": "nit: Please add a comment or even better - a constant for this \u00273\u0027 here.",
+      "range": {
+        "startLine": 5087,
+        "startChar": 32,
+        "endLine": 5087,
+        "endChar": 33
+      },
+      "revId": "71acdfb70bd73e5f91385e8a0ac48db24c5fd031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779b8d5a_2c6b4f69",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5087,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-11T17:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6417be09_36f1181d",
       "range": {
         "startLine": 5087,
         "startChar": 32,
