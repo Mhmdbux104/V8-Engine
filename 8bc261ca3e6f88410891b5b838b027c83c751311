@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3c2f16_f4a81102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-11T00:49:38Z",
+      "side": 1,
+      "message": "This completes the dynamic import() support for import assertions.\n\nNote, I think there\u0027s a small spec bug in https://tc39.es/proposal-import-assertions/#sec-import-call-runtime-semantics-evaluation.  I\u0027m fixing it with https://github.com/tc39/proposal-import-assertions/pull/106.\n\nThanks!",
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
