@@ -198,6 +198,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3955475a_f2bf1314",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-11T09:37:02Z",
+      "side": 1,
+      "message": "Ah, just saw your message now, you\u0027re fixing the spec :) \n\nIn that case, only the comment about moving this out of the loop is relevant.",
+      "parentUuid": "e0c5be4a_c89a25ab",
+      "range": {
+        "startLine": 4279,
+        "startChar": 6,
+        "endLine": 4283,
+        "endChar": 41
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b99b4d70_86f680dd",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
