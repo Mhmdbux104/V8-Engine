@@ -139,6 +139,7 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
 
  private:
   Utf16CharacterStream* stream_;
+  uc32 c0_;
   token_t token_;
   token_t preceding_token_;
   token_t next_token_;         // Only set when in {rewind} state.
@@ -156,13 +157,32 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
   uint32_t unsigned_value_;
   bool preceded_by_newline_;
 
+  void AdvanceStream();
+  template <typename Func>
+  void AdvanceStreamUntil(Func condition);
+
+  inline token_t SelectToken(token_t tok) {
+    AdvanceStream();
+    return tok;
+  }
+
+  inline token_t SelectTokenIf(uc32 next, token_t then, token_t else_) {
+    AdvanceStream();
+    if (c0_ == next) {
+      AdvanceStream();
+      return then;
+    } else {
+      return else_;
+    }
+  }
+
   // Consume multiple characters.
-  void ConsumeIdentifier(uc32 ch);
-  void ConsumeNumber(uc32 ch);
+  token_t ConsumeIdentifier();
+  token_t ConsumeNumber();
   bool ConsumeCComment();
   void ConsumeCPPComment();
-  void ConsumeString(uc32 quote);
-  void ConsumeCompareOrShift(uc32 ch);
+  token_t ConsumeString();
+  token_t ConsumeCompareOrShift();
 
   // Classify character categories.
   bool IsIdentifierStart(uc32 ch);

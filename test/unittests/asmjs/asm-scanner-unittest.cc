@@ -233,7 +233,6 @@ TEST_F(AsmJsScannerTest, UnsignedNumbers) {
 
 TEST_F(AsmJsScannerTest, BadNumber) {
   SetupScanner(".123fe");
-  Skip('.');
   CheckForParseError();
 }
 

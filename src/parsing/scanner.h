@@ -532,13 +532,13 @@ class V8_EXPORT_PRIVATE Scanner {
   bool CombineSurrogatePair() {
     DCHECK(!unibrow::Utf16::IsLeadSurrogate(kEndOfInput));
     if (unibrow::Utf16::IsLeadSurrogate(c0_)) {
-      uc32 c1 = source_->Advance();
+      uc32 c1 = source_->Peek();
       DCHECK(!unibrow::Utf16::IsTrailSurrogate(kEndOfInput));
       if (unibrow::Utf16::IsTrailSurrogate(c1)) {
+        source_->Advance();
         c0_ = unibrow::Utf16::CombineSurrogatePair(c0_, c1);
         return true;
       }
-      source_->Back();
     }
     return false;
   }
