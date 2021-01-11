@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a4f6f1_2c4a5c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-11T11:06:38Z",
+      "side": 1,
+      "message": "that?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "252d096cb1630ca7288e891246c63fbb6094de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be6572c_9b69889e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-11T11:06:38Z",
+      "side": 1,
+      "message": "A few questions:\n\n- Are \u0027log\u0027 and \u0027trace\u0027 now intended to be synonyms? My intuition was that \u0027logging\u0027 goes to a file while \u0027tracing\u0027 goes to stdout, but we probably weren\u0027t very consistent about that.\n- Previously this check was per-isolate, now it\u0027s per-process. I assume that\u0027s safe?\n- If both logger() and is_logging() functions were inline, is there still a noticeable perf improvement by checking the --log value instead?\n- Instead of changing the meaning of --log, did you consider setting an internal global variable, perhaps in InitializeOncePerProcess or so? Essentially moving the flag implications into there.",
+      "revId": "252d096cb1630ca7288e891246c63fbb6094de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b88e0a_c4af5312",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-11T11:06:38Z",
+      "side": 1,
+      "message": "--log-ic",
+      "revId": "252d096cb1630ca7288e891246c63fbb6094de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5a8361_c0298148",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-11T11:06:38Z",
+      "side": 1,
+      "message": "Does this documentation still apply now that --log is the source of truth for enabled logging?",
+      "revId": "252d096cb1630ca7288e891246c63fbb6094de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
