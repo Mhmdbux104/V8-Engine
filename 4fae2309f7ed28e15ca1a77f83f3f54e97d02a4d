@@ -16,6 +16,23 @@
       "message": "Georg PTAL",
       "revId": "4fae2309f7ed28e15ca1a77f83f3f54e97d02a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22365f83_dfbefe59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-11T14:29:44Z",
+      "side": 1,
+      "message": "We used to add CHECK(!FLAG_direct_heap_access) or similar to the Data constructors of such types.",
+      "revId": "4fae2309f7ed28e15ca1a77f83f3f54e97d02a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
