@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b293127_d7a53c63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-11T10:42:06Z",
+      "side": 1,
+      "message": "Drive by comment: It seems that we\u0027re having to cross the API boundary more often than necessary and store extra state in V8 just to make the layering be similar to how the spec is defined. There is definite upside in following the spec but in this case it seems to increase complexity. Can we move all this logic to the embedder? why does v8 need to do the sorting and filtering?",
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee3c2f16_f4a81102",
