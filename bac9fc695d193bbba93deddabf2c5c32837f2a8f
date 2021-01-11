@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2923f8_00176e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-11T13:06:39Z",
+      "side": 1,
+      "message": "In case you forgot: You didn\u0027t LGTM yet.",
+      "parentUuid": "86aad060_aee8ec1a",
+      "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25bc24ac_ec2bf5f3",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-11T08:10:36Z",
       "side": 1,
       "message": "Shouldn\u0027t you be checking V8_TARGET_ARCH_32_BIT instead of kSystemPointerSize here?",
+      "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0195a57e_42182847",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-11T13:06:39Z",
+      "side": 1,
+      "message": "V8_TARGET_ARCH_32_BIT would require an \"#ifdef\" scope, which makes the code more ugly. We already use kSystemPointerSize in quite a few places in this file. Is there any advantage of V8_TARGET_ARCH_32_BIT?",
+      "parentUuid": "25bc24ac_ec2bf5f3",
       "revId": "bac9fc695d193bbba93deddabf2c5c32837f2a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
