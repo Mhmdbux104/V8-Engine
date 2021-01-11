@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa37ec2_c5de3d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-11T10:15:29Z",
+      "side": 1,
+      "message": "As discussed with Jakob, restoring this disabling. The experimental regexp engine will stay disabled by default for now and we\u0027ll attempt to land this in Chrome 88 too. Later re-enabling of the feature might use the regular release process and the command line flag to enable it is still there for other embedders to use.",
+      "revId": "dbe16fb724d0888be1556b15ed9a7e0c36ffbc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
