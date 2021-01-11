@@ -1371,8 +1371,7 @@ static void InitializeFunctionTemplate(
 }
 
 static Local<ObjectTemplate> ObjectTemplateNew(
-    i::Isolate* isolate, v8::Local<FunctionTemplate> constructor,
-    bool do_not_cache);
+    i::Isolate* isolate, v8::Local<FunctionTemplate> constructor);
 
 Local<ObjectTemplate> FunctionTemplate::PrototypeTemplate() {
   auto self = Utils::OpenHandle(this);
@@ -1382,7 +1381,7 @@ Local<ObjectTemplate> FunctionTemplate::PrototypeTemplate() {
   if (result->IsUndefined(i_isolate)) {
     // Do not cache prototype objects.
     result = Utils::OpenHandle(
-        *ObjectTemplateNew(i_isolate, Local<FunctionTemplate>(), true));
+        *ObjectTemplateNew(i_isolate, Local<FunctionTemplate>()));
     i::FunctionTemplateInfo::SetPrototypeTemplate(i_isolate, self, result);
   }
   return ToApiHandle<ObjectTemplate>(result);
@@ -1433,11 +1432,7 @@ static Local<FunctionTemplate> FunctionTemplateNew(
     InitializeFunctionTemplate(obj);
     obj->set_length(length);
     obj->set_do_not_cache(do_not_cache);
-    int next_serial_number = i::FunctionTemplateInfo::kInvalidSerialNumber;
-    if (!do_not_cache) {
-      next_serial_number = isolate->heap()->GetNextTemplateSerialNumber();
-    }
-    obj->set_serial_number(next_serial_number);
+    obj->set_serial_number(0);
   }
   if (callback != nullptr) {
     Utils::ToLocal(obj)->SetCallHandler(callback, data, side_effect_type,
@@ -1640,8 +1635,7 @@ Local<ObjectTemplate> ObjectTemplate::New(
 }
 
 static Local<ObjectTemplate> ObjectTemplateNew(
-    i::Isolate* isolate, v8::Local<FunctionTemplate> constructor,
-    bool do_not_cache) {
+    i::Isolate* isolate, v8::Local<FunctionTemplate> constructor) {
   LOG_API(isolate, ObjectTemplate, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::Handle<i::Struct> struct_obj = isolate->factory()->NewStruct(
@@ -1652,11 +1646,7 @@ static Local<ObjectTemplate> ObjectTemplateNew(
     // Disallow GC until all fields of obj have acceptable types.
     i::DisallowGarbageCollection no_gc;
     InitializeTemplate(obj, Consts::OBJECT_TEMPLATE);
-    int next_serial_number = 0;
-    if (!do_not_cache) {
-      next_serial_number = isolate->heap()->GetNextTemplateSerialNumber();
-    }
-    obj->set_serial_number(next_serial_number);
+    obj->set_serial_number(0);
     obj->set_data(0);
   }
   if (!constructor.IsEmpty())
@@ -1666,7 +1656,7 @@ static Local<ObjectTemplate> ObjectTemplateNew(
 
 Local<ObjectTemplate> ObjectTemplate::New(
     i::Isolate* isolate, v8::Local<FunctionTemplate> constructor) {
-  return ObjectTemplateNew(isolate, constructor, false);
+  return ObjectTemplateNew(isolate, constructor);
 }
 
 // Ensure that the object template has a constructor.  If no
