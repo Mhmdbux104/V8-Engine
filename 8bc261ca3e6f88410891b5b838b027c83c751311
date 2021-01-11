@@ -16,6 +16,52 @@
       "message": "This completes the dynamic import() support for import assertions.\n\nNote, I think there\u0027s a small spec bug in https://tc39.es/proposal-import-assertions/#sec-import-call-runtime-semantics-evaluation.  I\u0027m fixing it with https://github.com/tc39/proposal-import-assertions/pull/106.\n\nThanks!",
       "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48a4c27_d6695eb7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4218,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-11T08:48:15Z",
+      "side": 1,
+      "message": "nit: here and below, braces for trailing branches",
+      "range": {
+        "startLine": 4218,
+        "startChar": 0,
+        "endLine": 4218,
+        "endChar": 35
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99b4d70_86f680dd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4305,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-11T08:48:15Z",
+      "side": 1,
+      "message": "nit: for (const auto\u0026 pair: sorted_assertions)",
+      "range": {
+        "startLine": 4304,
+        "startChar": 0,
+        "endLine": 4305,
+        "endChar": 16
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
