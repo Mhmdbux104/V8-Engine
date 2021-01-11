@@ -16,6 +16,24 @@
       "message": "Note: This is in the top 3 of slow tests in debug mode:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8859405305745745168/+/steps/Check/0/logs/durations/0\n\nCould you speed this up?\n\nAnd/or skip in full debug, where this times out:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux%20-%20full%20debug/15296",
       "revId": "506e893b812e03dbebe34b11d8aa9d4eb6869d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d417ea_5ba98054",
+        "filename": "test/mjsunit/regress/regress-1161357.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-11T10:50:01Z",
+      "side": 1,
+      "message": "Done by Georg at https://chromium-review.googlesource.com/c/v8/v8/+/2616220, thanks!",
+      "parentUuid": "4f4cc973_057edea7",
+      "revId": "506e893b812e03dbebe34b11d8aa9d4eb6869d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
