@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d359261_12c74fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T12:39:23Z",
+      "side": 1,
+      "message": "Nice cleanup, lgtm with comments:\n\nSince this is such a non-standard system for toggling flag values, perhaps comments in flag-definitions would be helpful (explaining what happens in v8.cc).\n\nAlso, consider grouping the log_* flag entries together in one spot (with a comment), s.t. future additions of log_* flags don\u0027t forget to add themselves to the list in v8.cc. \n\nFinally, I\u0027m still a bit confused by the dual purpose of the --log flag. It now appears to be used both as a marker that says \u0027any logging is enabled\u0027, while also enabling minor logging functionality by itself. Would be nice to disentangle.",
+      "revId": "b959b021d1a15adaa7595ee83194a50eecaf289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab57554_3168d43b",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T12:39:23Z",
+      "side": 1,
+      "message": "super-nit: enforcing",
+      "range": {
+        "startLine": 60,
+        "startChar": 39,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "b959b021d1a15adaa7595ee83194a50eecaf289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
