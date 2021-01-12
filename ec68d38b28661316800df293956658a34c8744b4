@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac01a9e_0c154ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-12T08:51:03Z",
+      "side": 1,
+      "message": "Bill for assembler stuff, Clemens for liftoff changes. Ptal, thanks!",
+      "revId": "ec68d38b28661316800df293956658a34c8744b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
