@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcf4d44_52568124",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-12T04:02:04Z",
+      "side": 1,
+      "message": "Make sense, thanks for spotting this!",
+      "parentUuid": "ede29fc7_a8b48319",
+      "revId": "d6519b8482a1b4afc887ca366ad3dcfe9ef45c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d725e7cc_164d6b4b",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-11T13:48:33Z",
       "side": 1,
       "message": "Is this a weird rebasing effect?",
+      "revId": "d6519b8482a1b4afc887ca366ad3dcfe9ef45c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af89f568_e834199c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-12T04:02:04Z",
+      "side": 1,
+      "message": "Yes, it is, thanks!",
+      "parentUuid": "d725e7cc_164d6b4b",
       "revId": "d6519b8482a1b4afc887ca366ad3dcfe9ef45c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
