@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4e12d7_ba1e2a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-12T16:46:13Z",
+      "side": 1,
+      "message": "Hello,\n\nNico: could you please review the src/torque changes?\nPeter: could you please review the rest?\n",
+      "revId": "fe37a9fd0fd0fb0e245aa218ed3318f02bc1997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
