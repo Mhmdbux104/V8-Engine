@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b6bb32f_dd1e46f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-12T15:11:00Z",
+      "side": 1,
+      "message": "Yes, by setting flags manually. In mjsunit tests, use the magic `// Flags: ...` comment (which is parsed by the test driver); in cctests/unittests, use FlagScope (or, if you need to read the flag from a background thread, modify the `FLAG_whatever` variable directly).",
+      "parentUuid": "b71b3c3a_bee5baa8",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486cb6ea_af7b7eb2",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 4
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I could call LoopExit() directly without going though BUILD.",
       "parentUuid": "43f38019_96f3ee14",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a898229c_f4454e41",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-12T15:11:00Z",
+      "side": 1,
+      "message": "Let\u0027s use BUILD consistently.",
+      "parentUuid": "99cd83e9_2c7c014f",
       "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
