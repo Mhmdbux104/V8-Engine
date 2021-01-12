@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b71b3c3a_bee5baa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T09:56:42Z",
+      "side": 1,
+      "message": "Actually, it is a question how we should test this CL in the first place. Can we have some tests run with --wasm-loop-unrolling on?",
+      "parentUuid": "9d32b3e3_447bb179",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "486cb6ea_af7b7eb2",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 4
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99cd83e9_2c7c014f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T09:56:42Z",
+      "side": 1,
+      "message": "I could call LoopExit() directly without going though BUILD.",
+      "parentUuid": "43f38019_96f3ee14",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "119daea1_56635ba4",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 4
@@ -66,6 +102,30 @@
       "writtenOn": "2021-01-11T22:17:33Z",
       "side": 1,
       "message": "AFAICT, decoder-\u003enum_locals() returns the same value throughout the function. How does this work for `let`? Am I missing something? Did you mean `env-\u003elocals().size()` or something like that? The SsaEnv doesn\u0027t know local types though...",
+      "range": {
+        "startLine": 390,
+        "startChar": 37,
+        "endLine": 390,
+        "endChar": 58
+      },
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0853749_b7908786",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T09:56:42Z",
+      "side": 1,
+      "message": "Actually, num_locals() is increased inside DecodeLocals() and then decreased again in Decode(End).",
+      "parentUuid": "119daea1_56635ba4",
       "range": {
         "startLine": 390,
         "startChar": 37,
@@ -99,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25599216_ade28947",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T09:56:42Z",
+      "side": 1,
+      "message": "Done. I also factored out SmallVector\u003cTFNode*, 8/16\u003e.",
+      "parentUuid": "87bf9aa7_ca8b3a42",
+      "range": {
+        "startLine": 413,
+        "startChar": 53,
+        "endLine": 413,
+        "endChar": 54
+      },
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a41302_35957318",
@@ -112,6 +196,30 @@
       "writtenOn": "2021-01-11T22:17:33Z",
       "side": 1,
       "message": "nit: to keep indentation levels under control, turn this into:\n\n  if (!control-\u003eis_loop()) continue;",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 31
+      },
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3d3d58_c9e78567",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T09:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a41302_35957318",
       "range": {
         "startLine": 417,
         "startChar": 6,
