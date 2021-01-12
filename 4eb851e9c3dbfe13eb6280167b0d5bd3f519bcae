@@ -69,6 +69,24 @@
       "parentUuid": "db496921_0005669a",
       "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bf78cc_24f2f1c7",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-12T02:13:44Z",
+      "side": 1,
+      "message": "Yea you\u0027re right, it\u0027s making things messy. Let me remove the MemOperand requirement, ptal.",
+      "parentUuid": "102ad7b5_c9d522bf",
+      "revId": "4eb851e9c3dbfe13eb6280167b0d5bd3f519bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
