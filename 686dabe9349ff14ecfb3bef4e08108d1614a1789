@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0162940d_3de6eb62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-12T10:52:56Z",
+      "side": 1,
+      "message": "I also can\u0027t see a reason we would still need this, it seems likely that it is there as a check to check the code doesn\u0027t accidentally do a normal frame exit instead of a proper JSEntry frame exit. I don\u0027t think this is necessary any longer if it is getting in the way of ETW or CFI.\n\nIf we do this, could we also do the same on Arm to keep things consistent across platforms, thanks.",
+      "parentUuid": "2acc0d48_867986cd",
+      "range": {
+        "startLine": 32,
+        "startChar": 65,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "686dabe9349ff14ecfb3bef4e08108d1614a1789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf583a24_64f95627",
