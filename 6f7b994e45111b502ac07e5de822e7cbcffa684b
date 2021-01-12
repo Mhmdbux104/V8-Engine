@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7fae55a_75f74068",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T11:15:58Z",
+      "side": 1,
+      "message": "I agree and usually do that, however here there\u0027s no obvious tag to add (imo \u0027safepoint-table\u0027 would to be too granular). If you don\u0027t mind, I\u0027ll keep it as is.",
+      "parentUuid": "b8d4a46f_00184a93",
+      "revId": "6f7b994e45111b502ac07e5de822e7cbcffa684b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "24352b11_0d291ff9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,23 @@
       "writtenOn": "2021-01-12T11:12:21Z",
       "side": 1,
       "message": "Thank you very much for the cleanup",
+      "revId": "6f7b994e45111b502ac07e5de822e7cbcffa684b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e83c93c_b51f5359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T11:15:58Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "6f7b994e45111b502ac07e5de822e7cbcffa684b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
