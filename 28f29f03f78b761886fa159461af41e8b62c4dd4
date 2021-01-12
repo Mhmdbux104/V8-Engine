@@ -33,6 +33,24 @@
       "message": "Hi @Clemens, now with js-to-wasm wrapper inlining this test is brittle: test/inspector/cpu-profiler/console-profile-wasm.js.\nIn release builds it might happen that the profiler never see the expected \"js-to-wasm:i:i\" because the test function is compiled by TF before Liftoff has a chance to run, and the TF code does not have the \"js-to-wasm:i:i\" wrapper.\nHow should we modify this test? ",
       "revId": "28f29f03f78b761886fa159461af41e8b62c4dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9423257_40111109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-12T10:56:16Z",
+      "side": 1,
+      "message": "We had problems with js-to-wasm wrappers not showing up in profiles before (even though they were being executed), so I would prefer to just leave the test as it is, and adding \"--no-turbo-inline-js-wasm-calls\" to the flags in that test. Once the flag is enabled by default and eventually removed, we can still think about how to modify the test to test the correct behaviour.",
+      "parentUuid": "e2dcb5a9_59221153",
+      "revId": "28f29f03f78b761886fa159461af41e8b62c4dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
