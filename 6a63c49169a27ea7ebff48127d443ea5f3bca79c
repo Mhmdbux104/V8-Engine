@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17096d49_d9d81ee1",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-12T14:42:09Z",
+      "side": 1,
+      "message": "This looks a lot simpler this way!\n\nHowever, this doesn\u0027t quite match what GetMemOp was doing, in that we don\u0027t zero-extend `offset` here, with `Operand(offset, UXTW)`. Is there a possibility to get a 64-bit value offset that needs truncating and we miss it here, or should `GetMemOp` also be simplified?",
+      "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
