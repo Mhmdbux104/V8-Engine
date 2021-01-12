@@ -33,6 +33,24 @@
       "message": "Are you sure that the `chromium/4240` branch is what you want? AFAIK it was only used for the 86.0.4240.0 Canary, whereas the Chrome/Chromium M86 branch uses V8\u0027s \"8.6\" branch; so assuming this is an 86-LTS backmerge (per the corresponding Merge-Approved label on the bug), I guess you\u0027d want to merge this to branch-heads/8.6?",
       "revId": "b12dfd7b56643277da8c286f1e8d4a149c8eb498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0132485_1add71fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-01-12T15:58:25Z",
+      "side": 1,
+      "message": "I created cherry picks to 8.6 like the others for this CL. Is this automatically added to 8.6-lkgr as well? chromium DEPS references 8.6-lkgr.",
+      "parentUuid": "acf57740_fc0434de",
+      "revId": "b12dfd7b56643277da8c286f1e8d4a149c8eb498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
