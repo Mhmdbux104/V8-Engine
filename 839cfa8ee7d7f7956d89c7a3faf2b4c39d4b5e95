@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf12ee9_69899b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-12T08:52:22Z",
+      "side": 1,
+      "message": "Bill for macro-assembler, Clemens for liftoff, ptal, thanks!",
+      "revId": "839cfa8ee7d7f7956d89c7a3faf2b4c39d4b5e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
