@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ab9812_d05f229e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-12T15:31:03Z",
+      "side": 1,
+      "message": "Not much to add to Georg\u0027s comments.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c50be72_862c92e5",
@@ -117,6 +134,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74597535_4bd1b967",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-12T15:31:03Z",
+      "side": 1,
+      "message": "Could move this up above the branch.",
+      "range": {
+        "startLine": 2729,
+        "startChar": 0,
+        "endLine": 2730,
+        "endChar": 44
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d882652_2aef901d",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 14
@@ -145,6 +185,29 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "You probably want to return nullptr if this is false rather than crash.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88c5a96_9bde97c8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-12T15:31:03Z",
+      "side": 1,
+      "message": "Do we need this additional handle here?",
+      "range": {
+        "startLine": 3507,
+        "startChar": 3,
+        "endLine": 3507,
+        "endChar": 68
+      },
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +356,29 @@
         "startChar": 33,
         "endLine": 31,
         "endChar": 51
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b2f488_ba12a1bb",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-12T15:31:03Z",
+      "side": 1,
+      "message": "You should remove non-synchronizing accessors until explicitly required for performance reasons.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 49
       },
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
