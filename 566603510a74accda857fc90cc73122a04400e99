@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "525bc0e1_6e2c942d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-12T08:56:22Z",
+      "side": 1,
+      "message": "If it\u0027s just a few small CLs then it\u0027s fine with me.",
+      "parentUuid": "e480cad2_6452dade",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5559e3c3_db0c36ed",
