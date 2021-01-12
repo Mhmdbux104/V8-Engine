@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "44876339c6ee27d9d8d40558a38f62d57174971e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69584665_9b95cb89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T14:06:01Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "44876339c6ee27d9d8d40558a38f62d57174971e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5c20ef_c0cb50d4",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-12T14:06:01Z",
+      "side": 1,
+      "message": "nit: I would prefer to have true/false instead of true/undefined options, i.e., a 32-bit memory to define is_memory64: false.",
+      "revId": "44876339c6ee27d9d8d40558a38f62d57174971e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
