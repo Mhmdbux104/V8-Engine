@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1926b14_b6bf4401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-12T14:53:16Z",
+      "side": 1,
+      "message": "added a comment, follow-up CL will move some flags and clean up comments.",
+      "parentUuid": "3d359261_12c74fa0",
+      "revId": "b959b021d1a15adaa7595ee83194a50eecaf289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab57554_3168d43b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-12T12:39:23Z",
       "side": 1,
       "message": "super-nit: enforcing",
+      "range": {
+        "startLine": 60,
+        "startChar": 39,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "b959b021d1a15adaa7595ee83194a50eecaf289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7470bb_845776b7",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-12T14:53:16Z",
+      "side": 1,
+      "message": "pleeaaaz, I\u0027m the king of typos 😄",
+      "parentUuid": "6ab57554_3168d43b",
       "range": {
         "startLine": 60,
         "startChar": 39,
