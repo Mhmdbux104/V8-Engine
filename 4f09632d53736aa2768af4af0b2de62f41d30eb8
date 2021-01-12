@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e1dc31_182bf734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T08:51:36Z",
+      "side": 1,
+      "message": "Mostly rubberstamping, I had a look through all files but didn\u0027t review builtins-* changes in detail.",
+      "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d3a3b6_2713b496",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T08:51:36Z",
+      "side": 1,
+      "message": "No change necessary in this CL, but for such TODOs it may be helpful to additionally tie them to a bug nr `TODO(pthier,v8:1234)`.",
+      "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

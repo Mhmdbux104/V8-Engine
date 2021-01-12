@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78d3b6a_e91ac6bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-12T08:51:36Z",
+      "side": 1,
+      "message": "That dependency is lost in the repo, better to mention either the hash or the gerrit url.",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "976947ac0df366b4d537950eb895aafe6c27a4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "adc11328_04750b8b",
