@@ -104,6 +104,24 @@
       "parentUuid": "ad9726e7_cdedcee6",
       "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf65902f_974da812",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-01-13T16:44:07Z",
+      "side": 1,
+      "message": "Yes, thanks. We are in the process of removing the RISCV (32-bit) portions and rebasing on top of the latest master branch. Should push a new patch here by the end of the week.",
+      "parentUuid": "c80145d6_eba6af75",
+      "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
