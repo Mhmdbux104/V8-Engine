@@ -88,6 +88,24 @@
       "parentUuid": "a63626d8_991331f5",
       "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8262bf52_bddaad6c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-13T17:02:44Z",
+      "side": 1,
+      "message": "Added a comment talking about the use of |offset| here without any extension or register format. Ptal",
+      "parentUuid": "a58fea82_27d1d2fe",
+      "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
