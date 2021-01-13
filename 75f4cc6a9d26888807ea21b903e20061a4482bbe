@@ -16,6 +16,199 @@
       "message": "LGTM modulo compiler.",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefdc086_a8f4a4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "+Nico for the .tq parts.\n\nLooking good, comments below. The largest points are that I\u0027d suggest naming consistency between all JSFunction instance types, and defining + using a macro list.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940e07a8_e75266c9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "ebx is the root register, using it as scratch should be avoided. For example, here you could use edx (overwritten in the next statement).",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bf3fd2_4262f6fe",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "Just TNode (sloppy shouldn\u0027t be used)",
+      "range": {
+        "startLine": 2375,
+        "startChar": 38,
+        "endLine": 2375,
+        "endChar": 49
+      },
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e4fdaf_80aa2b3a",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "Why preserve scratch at all? I\u0027d say the expectation is that `scratch` is clobbered.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b7480b_4d3f5277",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2a625a_c35120bd",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "I\u0027m curious, why not subl(kScratchRegister, lower_limit)?",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50991494_4f6c4948",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "nit: Please mention whether \u0027high\u0027 is inclusive or exclusive, also in other arch files. Also it\u0027d help to clarify that \u0027below_equal\u0027 should be used to test for a positive result, \u0027above\u0027 should be used for a negative result.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe14e36e_5a91a0ac",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "Why not? What was previously JS_FUNCTION_TYPE is now split into a set of types, so I\u0027d say yes.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812ab9ff_5d90442b",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "What about DCHECK(is jsfunction instance type) here?",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4aff67_3f73ae78",
+        "filename": "src/objects/js-array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "About naming, since all of these are closely related to JSFunction, IMO the name should preserve the connection. With the current naming scheme (JSXConstructor) the connection is lost. Wdyt of something like\n\n JSFunctionArrayConstructor\n JSArrayConstructorFunction\n\n? Same for other classes ofc.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa255f5_5a144979",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-13T07:56:28Z",
+      "side": 1,
+      "message": "Instead of repeating this case list in many spots, wdyt about defining it in one spot? E.g. as JS_FUNCTION_INSTANCE_TYPE_CASES, or JS_FUNCTION_INSTANCE_TYPE_LIST used as\n\n#define CASE(instance_type) case instance_type:\n JS_FUNCTION_INSTANCE_TYPE_LIST(CASE)",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
