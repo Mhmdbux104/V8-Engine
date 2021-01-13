@@ -51,6 +51,24 @@
       "parentUuid": "acf57740_fc0434de",
       "revId": "b12dfd7b56643277da8c286f1e8d4a149c8eb498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51b5b56_94ddbf0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-13T11:24:41Z",
+      "side": 1,
+      "message": "Yes, 8.6-lkgr is updated by a bot and follows branch-heads/8.6 (usually lagging behind by a few hours, just until the build bots are green).",
+      "parentUuid": "e0132485_1add71fd",
+      "revId": "b12dfd7b56643277da8c286f1e8d4a149c8eb498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
