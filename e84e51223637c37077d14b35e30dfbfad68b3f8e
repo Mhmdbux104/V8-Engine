@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb215d9d_f4143969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-13T14:59:56Z",
+      "side": 1,
+      "message": "Yes.\n\nThis did not compile: `Member\u003cconst T\u003e t \u003d some_ptr`\n\nThe problem was that we cannot pass a `const T*` to MemberBase(void*)\n\nIt was always a problem in the library where we use untyped storage for the base and thus lost the const qualifier.",
+      "parentUuid": "3086f3a5_b0076e36",
+      "revId": "e84e51223637c37077d14b35e30dfbfad68b3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9ebd05d_530ce565",
