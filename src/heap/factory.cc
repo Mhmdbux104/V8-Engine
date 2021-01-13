@@ -2373,6 +2373,7 @@ Handle<SyntheticModule> Factory::NewSyntheticModule(
   return module;
 }
 
+// FIXME: do we need to add here?
 Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(
     std::shared_ptr<BackingStore> backing_store, AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->array_buffer_fun().initial_map(),
