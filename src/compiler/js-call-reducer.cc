@@ -25,6 +25,7 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/simplified-operator.h"
+#include "src/compiler/state-values-utils.h"
 #include "src/compiler/type-cache.h"
 #include "src/ic/call-optimization.h"
 #include "src/logging/counters.h"
@@ -3875,10 +3876,14 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   }
   // Add the actual parameters to the {node}, skipping the receiver.
   Node* const parameters = frame_state->InputAt(kFrameStateParametersInput);
-  for (int i = start_index + 1; i < parameters->InputCount(); ++i) {
+  StateValuesAccess parameters_access(parameters);
+  auto parameters_it = ++parameters_access.begin();
+  int argument_count = state_info.parameter_count() - 1;  // Minus receiver.
+  for (int i = 0; i < argument_count; ++i, ++parameters_it) {
+    DCHECK_NOT_NULL(parameters_it.node());
     node->InsertInput(graph()->zone(),
                       JSCallOrConstructNode::ArgumentIndex(argc++),
-                      parameters->InputAt(i));
+                      parameters_it.node());
   }
 
   if (IsCallWithArrayLikeOrSpread(node)) {
