@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5738f2b7_bda2c33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T19:05:36Z",
+      "side": 1,
+      "message": "As discussed yesterday, before landing this CL it is better to refactor the way the IR for a \u0027JSToWasm wrapper\u0027 gets inlined in the graph of the caller.\n\nBefore this was done in simplified-lowering, which worked but it was unnecessarily complicated because we had to replicate the inlining logic already implemented in JSInliner and JSInliningHeuristic, with the additional complication that classes SimplifiedLowering and RepresentationSelector do not inherit from Reducer or AdvancedReducer, so they don’t provide all the functionalities to edit a graph that are expected by the JSInliner code.\n\nPatchset 8 introduces a new phase, wasm-inlining, which runs just after simplified-lowering and that reuses JSInliner. This is much cleaner in my opinion. I updated the doc https://docs.google.com/document/d/1mXxYnYN77tK-R1JOVo6tFG3jNpMzfueQN1Zp5h3r9aM/edit# to describe the new logic.\n\nAnother improvement are two tiny changes to wasm_compiler.cc to make sure that the graph \"JSToWasm Wrapper\" subgraph has a valid Control chain; this fixes the problem we had inlining the calls in functions that can throw exception.\n\nPlease take a look, thanks!!!",
+      "revId": "ccff33c8ac16ba60646fe5d54d62564b87f08436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
