@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce65979_57c85202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-13T12:21:53Z",
+      "side": 1,
+      "message": "Thanks for fixing the comments! Let\u0027s wait for Toon\u0027s approval on the API before landing this.",
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
