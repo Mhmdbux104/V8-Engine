@@ -50,6 +50,24 @@
       "message": "nit: I would prefer to have true/false instead of true/undefined options, i.e., a 32-bit memory to define is_memory64: false.",
       "revId": "44876339c6ee27d9d8d40558a38f62d57174971e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd6f768_e3812f07",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-13T16:53:23Z",
+      "side": 1,
+      "message": "Ack, fixed this for both the is_memory64 and the shared flag.",
+      "parentUuid": "7f5c20ef_c0cb50d4",
+      "revId": "44876339c6ee27d9d8d40558a38f62d57174971e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
