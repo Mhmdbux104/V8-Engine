@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bdb922_d5f6f246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Hi Andreas, thanks for the review! \nI am merging these changes in the main CL https://chromium-review.googlesource.com/c/v8/v8/+/2596784 so I am going to abandon this one; I have addressed your comments there.\nThanks again!",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70a8540c_d42e8c30",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-01-05T10:42:12Z",
       "side": 1,
       "message": "I wonder if it would be nicer to write here:\nif (node-\u003eopcode() \u003d\u003d IrOpcode::kJSWasmCall) return ReduceJSWasmCall(node);\nI was confused at first by the current exception here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63d8ebe_3cb0789e",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70a8540c_d42e8c30",
       "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3428ebd6_677fe2b6",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "I added a DCHECK because there cannot ever be a kJSWasmCall below. The Candidate for JSWasmCall inlining is only created with (num_functions \u003d\u003d 1) in JSInliningHeuristic::Reduce.",
+      "parentUuid": "d13abd54_4aa111da",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf22405_d4e3a158",
@@ -65,6 +118,24 @@
       "writtenOn": "2021-01-05T10:42:12Z",
       "side": 1,
       "message": "Also a newline here.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b064ee88_513353cf",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf22405_d4e3a158",
       "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f16a6f9_233bdad9",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff7005e_9dac7158",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4eb9b4f_c755215a",
@@ -99,6 +188,24 @@
       "writtenOn": "2021-01-05T10:42:12Z",
       "side": 1,
       "message": "As far as I can tell, there is only a single caller of {InlineCall}. Maybe we should just change the signature of {InlineCall} and change the single call site to pass in the argument_count. What do you think?",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e0d777_030494c0",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4eb9b4f_c755215a",
       "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d1f433_ed9dbb3c",
+        "filename": "src/compiler/js-inlining.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d3f3f6_e0c15160",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b65003c_77683615",
@@ -133,6 +258,24 @@
       "writtenOn": "2021-01-05T10:42:12Z",
       "side": 1,
       "message": "This looks like a refactoring that can be done in a separate CL. Could you therefore extract this refactoring here into a separate CL? I would even propose another change:\n\n1) Move this class definition to wasm-compiler.cc;\n2) Add a {std::unique_ptr\u003cJSWasmCallData\u003e CreateJSWasmCallData(const wasm::FunctionSig* wasm_signature);} function declaration in wasm-compiler.h that is called from the outside.\n\nThe advantage is that we don\u0027t have unnecessary information in wasm-compiler.h. The internal information of JSWasmCallData is not interesting outside wasm-compiler.cc.",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c2ec8f_91340872",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-13T18:42:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t work, though, js-inlining.cc where we call CreateJSWasmCallData() doesn\u0027t compile because it needs the complete type of JSWasmCallData.",
+      "parentUuid": "0b65003c_77683615",
       "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
