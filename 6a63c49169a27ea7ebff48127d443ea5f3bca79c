@@ -70,6 +70,24 @@
       "parentUuid": "4bda93b7_59237639",
       "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58fea82_27d1d2fe",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-13T11:26:32Z",
+      "side": 1,
+      "message": "Yes, this needs modifications for memory64. We don\u0027t have tests yet for offsets \u003e4GB, since even in memory64 we still only support 4GB of memory.",
+      "parentUuid": "a63626d8_991331f5",
+      "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
