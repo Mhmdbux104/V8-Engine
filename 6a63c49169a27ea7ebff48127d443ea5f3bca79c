@@ -52,6 +52,24 @@
       "parentUuid": "aa5cb985_4373193e",
       "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63626d8_991331f5",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-13T11:16:44Z",
+      "side": 1,
+      "message": "Indeed, since you can guarantee that the offset comes from a write to the W register then that should be correct, but here in particular there seems to be a UXTW instruction as well, as Zhi An points out. A comment may be useful though for future reference, in case someone is tempted to elide too many of these operations.\n\nIt also seems `GetMemOp` is incorrect for memory64 at the moment and removing the UXTW would (partially) address that, right?",
+      "parentUuid": "4bda93b7_59237639",
+      "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
