@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77354355_0105ea24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-13T13:19:34Z",
+      "side": 1,
+      "message": "MemberBase only dealing with `void *`.\n\nWe can either have\na) MemberBase using `void*` which would mean that we loose const in the BasicMember ctor and get it back on accessors, or\nb) MemberBase using `const void*` and cast away the const (potentially) in the accessor.\n\nI chose b) as it\u0027s more strict and tracing is anyways happy with const objects.",
+      "parentUuid": "2e40fbb0_c65bf23d",
+      "revId": "e84e51223637c37077d14b35e30dfbfad68b3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9ebd05d_530ce565",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-13T12:57:52Z",
       "side": 1,
       "message": "I think this could work since GetRawAtomic is used only for tracing which should treat objects as const anyway.",
+      "range": {
+        "startLine": 192,
+        "startChar": 11,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "e84e51223637c37077d14b35e30dfbfad68b3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320c058d_78640f88",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-13T13:19:34Z",
+      "side": 1,
+      "message": "yip",
+      "parentUuid": "d9ebd05d_530ce565",
       "range": {
         "startLine": 192,
         "startChar": 11,
