@@ -50,6 +50,24 @@
       "message": "Ah, got it.  Then, |const ApiObject data;| would be better?\n\nIn case of FunctionCallbackInfo, it provides the accessor APIs rather than exposing the raw data member fields, though.",
       "revId": "6fdd2224482a265a304443655c882792ebcfd9c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e12a77b_58f89f83",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-13T04:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6732ec7c_2c5e2bd2",
+      "revId": "6fdd2224482a265a304443655c882792ebcfd9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
