@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3086f3a5_b0076e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-13T14:56:16Z",
+      "side": 1,
+      "message": "You mentioned that Member\u003cconst T\u003e was broken in some way. I was trying to understand what exactly was broken and why it wasn\u0027t a problem before.\nI guess the issue is that Member in Blink always stored T* and not void*, so constness was simpler.\nAssuming that was the problem, I agree that b is preferable.",
+      "parentUuid": "77354355_0105ea24",
+      "revId": "e84e51223637c37077d14b35e30dfbfad68b3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b58e19_7854ed8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-13T14:56:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e84e51223637c37077d14b35e30dfbfad68b3f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9ebd05d_530ce565",
