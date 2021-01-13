@@ -50,6 +50,24 @@
       "message": "nit: This does another feature check for AVX, and opens another feature scope. I would recommend directly putting this in the two branches above.",
       "revId": "ec68d38b28661316800df293956658a34c8744b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8bea39_79507a37",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-13T00:00:47Z",
+      "side": 1,
+      "message": "Good point, done!",
+      "parentUuid": "b9dbb193_f30ae19a",
+      "revId": "ec68d38b28661316800df293956658a34c8744b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
