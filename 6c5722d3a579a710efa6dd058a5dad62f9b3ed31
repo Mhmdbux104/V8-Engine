@@ -16,6 +16,23 @@
       "message": "Hey Clemens,\n\nHere\u0027s the first step to simplify the debug name handling and storage. It\u0027s properly isolated in DebugInfo now, and the actual String generation happens on the inspector/debugger side.\nPlease take a look.\n\ncheers,\nBenedikt",
       "revId": "6c5722d3a579a710efa6dd058a5dad62f9b3ed31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0babca_82d79b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-13T11:47:53Z",
+      "side": 1,
+      "message": "Thanks, this indeed moves the logic to more appropriate places. LGTM.",
+      "revId": "6c5722d3a579a710efa6dd058a5dad62f9b3ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
