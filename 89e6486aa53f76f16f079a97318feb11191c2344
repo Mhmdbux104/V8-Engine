@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b5fa86_293b5079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-13T09:26:14Z",
+      "side": 1,
+      "message": "Initial comments",
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a138556_e25b829f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2629,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-13T09:26:14Z",
+      "side": 1,
+      "message": "nit: use base::Optional rather than std::unique_ptr, to avoid malloc overheads.",
+      "range": {
+        "startLine": 2629,
+        "startChar": 7,
+        "endLine": 2629,
+        "endChar": 17
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4913ac8_5cca1da6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-13T09:26:14Z",
+      "side": 1,
+      "message": "it would be nice to put all of this in a helper class, that stores the registers and the scope states, e.g.\n\n    class MultipleEntryContextScope {\n       bool is_in_scope_;\n       Register inner_context_, outer_context_;\n       base::Optional\u003cCurrentScope\u003e current_scope_;\n       base::Optional\u003cContextScope\u003e context_scope_;\n       ...\n        \n       void SetEnteredIf(bool condition) {\n         if (condition \u0026\u0026 !is_in_scope) EnterScope();\n         else if (!condition \u0026\u0026 is_in_scope) ExitScope();\n       }\n       ...\n    }",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2712,
+        "endChar": 11
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
