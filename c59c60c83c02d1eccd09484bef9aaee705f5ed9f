@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36419a5f_33bce7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-13T11:39:12Z",
+      "side": 1,
+      "message": "ptal, I think this is the best way to support Member\u003cconst T\u003e\n\nIf you agree, I will add the same thing for Persistent.",
+      "revId": "c59c60c83c02d1eccd09484bef9aaee705f5ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
