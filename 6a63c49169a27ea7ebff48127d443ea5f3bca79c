@@ -34,6 +34,24 @@
       "parentUuid": "17096d49_d9d81ee1",
       "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bda93b7_59237639",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-13T11:00:54Z",
+      "side": 1,
+      "message": "IIUC, writing to the W portion of a register will clear the upper 32 bits, so we can just use the full register without another explicit zero extension.\nWould the code be faster or smaller if we avoid the UXTW in GetMemOp? If so, I think we can and should do it.",
+      "parentUuid": "aa5cb985_4373193e",
+      "revId": "6a63c49169a27ea7ebff48127d443ea5f3bca79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
