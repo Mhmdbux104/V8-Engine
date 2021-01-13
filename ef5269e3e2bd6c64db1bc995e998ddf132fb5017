@@ -16,6 +16,23 @@
       "message": "Hi Sigurd, PTAL.\nThis reverts a change that I introduced accidentally in my recent RA modifications, which caused a mix of regressions and improvements. I\u0027m reverting to the known state for now, and will investigate to see if we can recover only the unexpected improvements somehow.",
       "revId": "ef5269e3e2bd6c64db1bc995e998ddf132fb5017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246f7c7c_ff075090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-01-13T14:57:11Z",
+      "side": 1,
+      "message": "LGTM (rubber-stamp)",
+      "revId": "ef5269e3e2bd6c64db1bc995e998ddf132fb5017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
