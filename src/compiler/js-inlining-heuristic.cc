@@ -144,6 +144,14 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
 Reduction JSInliningHeuristic::Reduce(Node* node) {
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
+  if (node->opcode() == IrOpcode::kJSWasmCall) {
+    if (!enable_wasm_inlining_) return NoChange();
+    Candidate candidate;
+    candidate.num_functions = 1;
+    candidate.node = node;
+    return InlineCandidate(candidate, true);
+  }
+  if (enable_wasm_inlining_) return NoChange();
   if (total_inlined_bytecode_size_ >= FLAG_max_inlined_bytecode_size_absolute) {
     return NoChange();
   }
@@ -671,12 +679,18 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   int const num_calls = candidate.num_functions;
   Node* const node = candidate.node;
   if (num_calls == 1) {
+    if (node->opcode() == IrOpcode::kJSWasmCall) {
+      return inliner_.ReduceJSWasmCall(node);
+    }
+
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
       total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
     }
     return reduction;
   }
+
+  DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
 
   // Expand the JSCall/JSConstruct node to a subgraph first if
   // we have multiple known target functions.
