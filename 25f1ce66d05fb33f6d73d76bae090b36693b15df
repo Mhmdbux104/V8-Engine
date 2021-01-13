@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5295a55b_06daa19b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-13T17:40:20Z",
+      "side": 1,
+      "message": "Good point, removed.",
+      "parentUuid": "aab13b2a_6443e336",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 6
+      },
+      "revId": "25f1ce66d05fb33f6d73d76bae090b36693b15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab8621e_0f0c249c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-13T16:49:53Z",
       "side": 1,
       "message": "Let\u0027s have a constexpr variable for this and use it both here and on line 512",
+      "range": {
+        "startLine": 641,
+        "startChar": 19,
+        "endLine": 641,
+        "endChar": 43
+      },
+      "revId": "25f1ce66d05fb33f6d73d76bae090b36693b15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446d9d05_042aa094",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-13T17:40:20Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "3ab8621e_0f0c249c",
       "range": {
         "startLine": 641,
         "startChar": 19,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05a7d2d_cb97c960",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-13T17:40:20Z",
+      "side": 1,
+      "message": "This was previously done as part of Assembler::ldm(). (I spent a long time yesterday confused about why my code didn\u0027t work before learning that fact, since I didn\u0027t expect that a lowercase assembler function would do something other than just emit an instruction.)",
+      "parentUuid": "0acb164d_04d9389b",
+      "revId": "25f1ce66d05fb33f6d73d76bae090b36693b15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bada9f92_3344e99c",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-01-13T16:49:53Z",
       "side": 1,
       "message": "kDirectCallerRegistersOffset",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "25f1ce66d05fb33f6d73d76bae090b36693b15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7dc71d_7aba9ac4",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-13T17:40:20Z",
+      "side": 1,
+      "message": "I assume this was referring to the general-purpose \"r*\" registers rather than the floating-point \"d*\" registers. But I agree it\u0027s sort of hard to read and looks like a typo, so I\u0027ve renamed it to kDirectCallerGeneralRegistersOffset.",
+      "parentUuid": "bada9f92_3344e99c",
       "range": {
         "startLine": 46,
         "startChar": 23,
