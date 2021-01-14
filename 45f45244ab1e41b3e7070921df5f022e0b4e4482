@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fcd6214_d53fe603",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-14T07:22:14Z",
+      "side": 1,
+      "message": "Late q, sorry if this has been mentioned somewhere: so when wasm inlining is enabled, nothing else gets inlined? Or is something else going on? Please add a comment if it\u0027s not obvious.",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6a3c55_542b17a8",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-14T07:22:14Z",
+      "side": 1,
+      "message": "Wdyt about moving this out of the num_calls \u003d\u003d 1 section? It seems unrelated to the other logic in here.\n\nIn fact, why not just call `inliner_.ReduceJSWasmCall(node);` above in line 152, and `DCHECK_NE(node-\u003eopcode(), IrOpcode::kJSWasmCall);` here?",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7c85b0_d07e1ba0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-14T07:22:14Z",
+      "side": 1,
+      "message": "This is already checked before the phase is started, should it be a DCHECK?",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
