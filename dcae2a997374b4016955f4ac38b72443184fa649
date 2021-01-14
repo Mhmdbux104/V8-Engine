@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c00ec1_d4fd06f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-01-14T02:40:51Z",
+      "side": 1,
+      "message": "Sorry about this but in my previous fix for multi-thread profiling I missed a timing window that results in incorrect samples. Have been noticing this in my own QA tests for our own code. I think the fix is fairly straightforward and with a few changes to the multi-thread cpu-profiler test the problem was reproduced in ~40% of runs on either an X86 Linux or macOS machine.\n\nThanks ",
+      "revId": "dcae2a997374b4016955f4ac38b72443184fa649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
