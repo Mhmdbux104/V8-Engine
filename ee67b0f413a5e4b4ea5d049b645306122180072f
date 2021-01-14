@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3feebd_f83faa87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-14T23:10:15Z",
+      "side": 1,
+      "message": "So on 32 bits something is resulting in boolean return values always being true. I verified the assembly of the fast functions was returning to the correct register and dug around in the compiler a bit but I\u0027m not sure what the issue is.",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94be730b_da2ddcda",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-14T23:10:15Z",
+      "side": 1,
+      "message": "Would it make more sense to add a void to undefined representation change instead of having this branch? Right now kVoid is typed as MachineRepr::Tagged, so that might need to be changed to MachineRepr::None or something? I\u0027m not entirely sure.",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
