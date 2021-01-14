@@ -144,6 +144,19 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
 Reduction JSInliningHeuristic::Reduce(Node* node) {
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
+  if (node->opcode() == IrOpcode::kJSWasmCall) {
+    // If {enable_wasm_inlining_} is not set, we aren't in the "wasm-inlining"
+    // phase, and we should ignore JSWasmCall nodes.
+    if (!enable_wasm_inlining_) return NoChange();
+
+    return inliner_.ReduceJSWasmCall(node);
+  }
+
+  // If {enable_wasm_inlining_} is set, we are in the "wasm-inlining" phase
+  // after "simplified-lowering", not in the normal "inlining" phase, so only
+  // JSWasmCall should be considered for inlining.
+  if (enable_wasm_inlining_) return NoChange();
+
   if (total_inlined_bytecode_size_ >= FLAG_max_inlined_bytecode_size_absolute) {
     return NoChange();
   }
@@ -670,6 +683,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
                                                bool small_function) {
   int const num_calls = candidate.num_functions;
   Node* const node = candidate.node;
+  DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
   if (num_calls == 1) {
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
