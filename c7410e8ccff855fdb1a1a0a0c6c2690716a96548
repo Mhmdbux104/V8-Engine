@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5836fe_43c3562e",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1483522
+      },
+      "writtenOn": "2021-01-14T01:53:05Z",
+      "side": 1,
+      "message": "This looks suspicious.  Was this intended to be (kMaxGrowth / kGrowthFactor - 1)?\n\nkMaxGrowth \u003d 1048576\nkGrowthFactor \u003d 4\n\nWith the current check, (kMaxGrowth / (kGrowthFactor - 1)):\n1048576 / (4 - 1) \u003d 1048576 / 3 \u003d 349525\n\nSo if min_capacity \u003c 349525, this returns min_capacity * 4, which could be up to 1398096.  That\u0027s larger than kMaxGrowth.\n\n\nOn the other hand, if this check were min_capacity \u003c (kMaxGrowth / kGrowthFactor - 1):\n1048576 / 4 - 1 \u003d 262144 - 1 \u003d 262143\n\nSo if min_capacity \u003c 262143, this returns min_capacity * 4, which could be up to 1048568.  Smaller than kMaxGrowth.\n\nThen again, if min_capacity \u003e\u003d either of these, it returns min_capacity + kMaxGrowth, which is likely larger than kMaxGrowth.  So I\u0027m not sure what the goal is here...?",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
