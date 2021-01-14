@@ -34,6 +34,7 @@ class Symbolizer;
   V(CODE_MOVE, CodeMoveEventRecord)              \
   V(CODE_DISABLE_OPT, CodeDisableOptEventRecord) \
   V(CODE_DEOPT, CodeDeoptEventRecord)            \
+  V(CODE_SWEEP, CodeSweepEventRecord)            \
   V(REPORT_BUILTIN, ReportBuiltinEventRecord)
 
 class CodeEventRecord {
@@ -88,6 +89,10 @@ class CodeDeoptEventRecord : public CodeEventRecord {
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
 
+class CodeSweepEventRecord : public CodeEventRecord {
+ public:
+  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+};
 
 class ReportBuiltinEventRecord : public CodeEventRecord {
  public:

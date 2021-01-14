@@ -17,6 +17,8 @@
 #include "include/v8-profiler.h"
 #include "src/base/platform/time.h"
 #include "src/builtins/builtins.h"
+#include "src/execution/isolate.h"
+#include "src/handles/global-handles.h"
 #include "src/logging/code-events.h"
 #include "src/profiler/strings-storage.h"
 #include "src/utils/allocation.h"
@@ -102,7 +104,29 @@ class CodeEntry {
   void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
   bool used() const { return UsedField::decode(bit_field_); }
 
+  bool IsHeapObjectFreed() const {
+    return heap_object_ && *heap_object_ == nullptr;
+  }
+
   void FillFunctionInfo(SharedFunctionInfo shared);
+
+  // Associates this CodeEntry with the given heap object, taking a weak
+  // reference to it. Must be called on the isolate thread.
+  template <typename T>
+  void TrackHeapObject(Isolate* isolate, Handle<T> object) {
+    DCHECK(!heap_object_);
+    auto global_handle = isolate->global_handles()->Create(*object);
+    heap_object_ = std::make_unique<Address*>(global_handle.location());
+    GlobalHandles::MakeWeak(heap_object_.get());
+  }
+
+  // Clears out any weak reference set by TrackHeapObject. Must be called on
+  // the isolate thread.
+  void UntrackHeapObject() {
+    if (heap_object_) {
+      GlobalHandles::ClearWeakness(*heap_object_);
+    }
+  }
 
   void SetBuiltinId(Builtins::Name id);
   Builtins::Name builtin_id() const {
@@ -228,6 +252,7 @@ class CodeEntry {
   int position_;
   std::unique_ptr<SourcePositionTable> line_info_;
   std::unique_ptr<RareData> rare_data_;
+  std::unique_ptr<Address*> heap_object_;
 };
 
 struct CodeEntryAndLineNumber {
@@ -422,6 +447,10 @@ class V8_EXPORT_PRIVATE CodeMap {
   void MoveCode(Address from, Address to);
   CodeEntry* FindEntry(Address addr, Address* out_instruction_start = nullptr);
   void Print();
+
+  // Frees all CodeMap entries that no longer have a heap object, and are not
+  // being included in any profiles.
+  size_t ClearUnused();
 
   void Clear();
 

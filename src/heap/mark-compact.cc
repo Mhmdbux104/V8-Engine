@@ -904,6 +904,9 @@ void MarkCompactCollector::Finish() {
 
   SweepArrayBufferExtensions();
 
+  // Trigger sweeping of code objects that are no longer in use by the profiler.
+  PROFILE(isolate(), CodeSweepEvent());
+
 #ifdef DEBUG
   heap()->VerifyCountersBeforeConcurrentSweeping();
 #endif

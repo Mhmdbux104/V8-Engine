@@ -195,6 +195,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
     case CodeEventRecord::CODE_CREATION:
     case CodeEventRecord::CODE_MOVE:
     case CodeEventRecord::CODE_DISABLE_OPT:
+    case CodeEventRecord::CODE_SWEEP:
       Enqueue(evt_rec);
       break;
     case CodeEventRecord::CODE_DEOPT: {

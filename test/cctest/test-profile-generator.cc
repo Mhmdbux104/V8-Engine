@@ -851,6 +851,37 @@ TEST(NodeSourceTypes) {
   CHECK_EQ(unresolved_node->source_type(), v8::CpuProfileNode::kUnresolved);
 }
 
+TEST(CodeMapClearUnused) {
+  Isolate* isolate = CcTest::i_isolate();
+
+  StringsStorage strings;
+  CodeMap code_map(strings);
+
+  auto* entry = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  code_map.AddCode(0, entry, 1);
+
+  // Ensure that CodeEntry objects without a heap object aren't cleared.
+  CHECK_EQ(code_map.ClearUnused(), 0);
+
+  // Allocate a handle and drop it.
+  auto* gc_entry = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  code_map.AddCode(0x10, gc_entry, 1);
+  {
+    HandleScope scope(isolate);
+
+    // Temporarily associate a random heap object with the entry.
+    Handle<FixedArray> stub_object = isolate->factory()->NewFixedArray(1);
+    gc_entry->TrackHeapObject(isolate, stub_object);
+  }
+
+  // Ensure that the CodeEntry associated with a gc'd address is dropped.
+  CHECK_EQ(code_map.ClearUnused(), 0);
+  CHECK_EQ(code_map.FindEntry(0x10), gc_entry);
+  CcTest::CollectAllGarbage();
+  CHECK_EQ(code_map.ClearUnused(), 1);
+  CHECK_EQ(code_map.FindEntry(0x10), nullptr);
+}
+
 }  // namespace test_profile_generator
 }  // namespace internal
 }  // namespace v8

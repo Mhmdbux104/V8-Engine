@@ -73,6 +73,7 @@ inline CpuProfileNode::SourceType ProfileNode::source_type() const {
     case CodeEventListener::CODE_MOVE_EVENT:
     case CodeEventListener::CODE_DELETE_EVENT:
     case CodeEventListener::CODE_MOVING_GC:
+    case CodeEventListener::CODE_SWEEP_EVENT:
     case CodeEventListener::SHARED_FUNC_MOVE_EVENT:
     case CodeEventListener::SNAPSHOT_CODE_NAME_EVENT:
     case CodeEventListener::TICK_EVENT:

@@ -1675,6 +1675,7 @@ RUNTIME_FUNCTION(Runtime_EnableCodeLoggingForTesting) {
     void CodeDependencyChangeEvent(Handle<Code> code,
                                    Handle<SharedFunctionInfo> shared,
                                    const char* reason) final {}
+    void CodeSweepEvent() final {}
 
     bool is_listening_to_code_events() final { return true; }
   };
