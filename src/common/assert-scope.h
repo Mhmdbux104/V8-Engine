@@ -70,6 +70,13 @@ class V8_NODISCARD PerIsolateAssertScope {
   uint32_t old_data_;
 };
 
+template <PerIsolateAssertType kType>
+class PerIsolateAssertSwitch {
+ public:
+  V8_EXPORT_PRIVATE static void Allow(Isolate* isolate);
+  V8_EXPORT_PRIVATE static void Disallow(Isolate* isolate);
+};
+
 template <typename... Scopes>
 class CombinationAssertScope;
 
@@ -256,6 +263,16 @@ class V8_NODISCARD NoGarbageCollectionMutexGuard {
   std::unique_ptr<DisallowGarbageCollection> no_gc_;
 };
 
+// Per-isolate assert switches.
+using JavascriptExecutionSwitch =
+    PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_ASSERT>;
+
+using JavascriptExecutionThrowSwitch =
+    PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_THROWS>;
+
+using JavascriptExecutionDumpSwitch =
+    PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_DUMP>;
+
 // Per-isolate assert scopes.
 
 // Scope to document where we do not expect javascript execution.
@@ -315,6 +332,10 @@ using AllowExceptions =
     PerIsolateAssertScopeDebugOnly<NO_EXCEPTION_ASSERT, true>;
 
 // Explicit instantiation declarations.
+extern template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_ASSERT>;
+extern template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_THROWS>;
+extern template class PerIsolateAssertSwitch<JAVASCRIPT_EXECUTION_DUMP>;
+
 extern template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, false>;
 extern template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, true>;
 extern template class PerThreadAssertScope<SAFEPOINTS_ASSERT, false>;
