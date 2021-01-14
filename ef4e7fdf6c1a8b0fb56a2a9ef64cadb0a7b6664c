@@ -33,6 +33,92 @@
       "message": "Thanks I will take a look. Going to add Ulan as well",
       "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b2ccfa_36746aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-14T18:23:26Z",
+      "side": 1,
+      "message": "Looks good overall.",
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a47560_fd8e8b09",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-14T18:23:26Z",
+      "side": 1,
+      "message": "Let\u0027s use the existing v8::Isolate::AddGCEpilogueCallback() with kGCTypeMarkSweepCompact here.",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 39
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51458433_29195db5",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-14T18:23:26Z",
+      "side": 1,
+      "message": "This loop runs after every full GC. In the worst case all code entries survive.\n\nAnother option with different trade-offs would be to register an actual weak callback for each CodeEntry. There we could pay for the function call, but that happens only once per CodeEntry. I am not sure which option is better overall. Maybe worthwhile to measure locally.",
+      "range": {
+        "startLine": 670,
+        "startChar": 7,
+        "endLine": 670,
+        "endChar": 58
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9572e3d2_6d2e83a4",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-14T18:23:26Z",
+      "side": 1,
+      "message": "Since CodeEntry cannot be copied and moved (we can make the latter explicit by deleting the move constructor and move assignment), we can store the handle location directly in  CodeEntry and save one allocation:\n\nheap_object_handle_location_ \u003d  isolate-\u003eglobal_handles()-\u003eCreate(*object).location();\nGlobalHandles::MakeWeak(\u0026heap_object_handle_location_);\n\n// ...\n \nAddress* heap_object_handle_location_;",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
