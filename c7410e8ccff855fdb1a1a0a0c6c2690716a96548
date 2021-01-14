@@ -34,6 +34,24 @@
       "parentUuid": "2a5836fe_43c3562e",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba89845_a0e5f97b",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1483522
+      },
+      "writtenOn": "2021-01-14T19:07:42Z",
+      "side": 1,
+      "message": "But because of the way the parentheses are placed, it isn\u0027t limiting the max amount it can grow by correctly.  1398096 \u003e 1048576.\n\nIt looks like the intent here was, \"Reserve up to 4x the min_capacity value, but if that\u0027s \u003e 1MB, then only grow by 1MB.\"  Instead, the result is closer to: \"Reserve up to 4x, but if that\u0027s \u003e 1.3MB, bring it down to 1MB.\"  That result seems strange...",
+      "parentUuid": "8e5e9d80_5f3d2637",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
