@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9dd6c1_ade3c843",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-14T11:08:44Z",
+      "side": 1,
+      "message": "This iteration pattern is taken from js-create-lowering.",
+      "revId": "e18b42c110d54043e79df6c8e2a60d36a2386271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

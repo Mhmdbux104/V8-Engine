@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8985c92c_8556e4cd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-14T11:08:44Z",
+      "side": 0,
+      "message": "Refactored this since the FrameStateInfo in line 3885 might be a different one than this one - to avoid confusion, don\u0027t store it in a variable.",
+      "revId": "50a10443f72046cb4742ff10a1ca5930f951a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
