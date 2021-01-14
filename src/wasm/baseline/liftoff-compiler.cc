@@ -1281,6 +1281,10 @@ class LiftoffCompiler {
         __ PushRegister(kWasmI32, dst);
         return;
       }
+      case kExprI32TestingUConvertF64:
+        CHECK(FLAG_enable_testing_opcode_in_wasm);
+        unsupported(decoder, kOtherReason, "i32_testing_uconvert_f64");
+        return;
       default:
         UNREACHABLE();
     }

@@ -2,19 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-reftypes
+// Flags: --enable-testing-opcode-in-wasm
 
 // Test that tiering up and tiering down works even if functions cannot be
 // compiled with Liftoff.
 
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
+let kSig_i_d = makeSig([kWasmF64], [kWasmI32]);
+const kExprI32TestingUConvertF64 = 0xe6;
 // Create a simple Wasm module.
 function create_builder(i) {
   const builder = new WasmModuleBuilder();
-  builder.addFunction('main', kSig_i_r)
+  builder.addFunction('main', kSig_i_d)
       .addBody([
-        kExprLocalGet, 0, kExprRefIsNull, ...wasmI32Const(i),
+        kExprLocalGet, 0, kExprI32TestingUConvertF64, ...wasmI32Const(i),
         kExprI32Add
       ])
       .exportFunc();

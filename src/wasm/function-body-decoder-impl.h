@@ -3189,6 +3189,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   DECODE(UnknownOrAsmJs) {
     // Deal with special asmjs opcodes.
+    if (FLAG_enable_testing_opcode_in_wasm &&
+        opcode == kExprI32TestingUConvertF64) {
+      const FunctionSig* sig = WasmOpcodes::AsmjsSignature(opcode);
+      DCHECK_NOT_NULL(sig);
+      return BuildSimpleOperator(opcode, sig);
+    }
     if (!VALIDATE(is_asmjs_module(this->module_))) {
       this->DecodeError("Invalid opcode 0x%x", opcode);
       return 0;

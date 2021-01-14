@@ -758,6 +758,8 @@ enum WasmOpcode {
 #undef DECLARE_PREFIX
 };
 
+constexpr WasmOpcode kExprI32TestingUConvertF64 = kExprI32AsmjsUConvertF64;
+
 enum TrapReason {
 #define DECLARE_ENUM(name) k##name,
   FOREACH_WASM_TRAPREASON(DECLARE_ENUM)
