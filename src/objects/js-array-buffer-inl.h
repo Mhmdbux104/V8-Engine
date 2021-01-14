@@ -39,6 +39,14 @@ void JSArrayBuffer::set_byte_length(size_t value) {
   WriteField<size_t>(kByteLengthOffset, value);
 }
 
+void JSArrayBuffer::set_committed_byte_length(size_t value) {
+  WriteField<size_t>(kCommittedByteLengthOffset, value);
+}
+
+void JSArrayBuffer::set_max_byte_length(size_t value) {
+  WriteField<size_t>(kMaxByteLengthOffset, value);
+}
+
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
   Address value = ReadExternalPointerField(kBackingStoreOffset, isolate,
                                            kArrayBufferBackingStoreTag);

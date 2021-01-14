@@ -254,6 +254,7 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
 
   auto result = new BackingStore(buffer_start,  // start
                                  byte_length,   // length
+                                 byte_length,   // committed
                                  byte_length,   // capacity
                                  shared,        // shared
                                  false,         // is_wasm_memory
@@ -292,6 +293,20 @@ void BackingStore::SetAllocatorFromIsolate(Isolate* isolate) {
 std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
     Isolate* isolate, size_t initial_pages, size_t maximum_pages,
     SharedFlag shared) {
+  auto result = TryAllocateButDontCommitMemory(
+      isolate, initial_pages * wasm::kWasmPageSize, wasm::kWasmPageSize,
+      initial_pages, maximum_pages, shared);
+  // Shared Wasm memories need an anchor for the memory object list.
+  if (shared == SharedFlag::kShared) {
+    result->type_specific_data_.shared_wasm_memory_data =
+        new SharedWasmMemoryData();
+  }
+  return result;
+}
+
+std::unique_ptr<BackingStore> BackingStore::TryAllocateButDontCommitMemory(
+    Isolate* isolate, size_t byte_length, size_t page_size,
+    size_t initial_pages, size_t maximum_pages, SharedFlag shared) {
   // Cannot reserve 0 pages on some OSes.
   if (maximum_pages == 0) maximum_pages = 1;
 
@@ -317,15 +332,14 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   };
 
   // Compute size of reserved memory.
-
+  // FIXME: what's the corresponding limit for the non-wasm case?
   size_t engine_max_pages = wasm::max_mem_pages();
   maximum_pages = std::min(engine_max_pages, maximum_pages);
   // If the platform doesn't support so many pages, attempting to allocate
   // is guaranteed to fail, so we don't even try.
   if (maximum_pages > kPlatformMaxPages) return {};
-  CHECK_LE(maximum_pages,
-           std::numeric_limits<size_t>::max() / wasm::kWasmPageSize);
-  size_t byte_capacity = maximum_pages * wasm::kWasmPageSize;
+  CHECK_LE(maximum_pages, std::numeric_limits<size_t>::max() / page_size);
+  size_t byte_capacity = maximum_pages * page_size;
   size_t reservation_size = GetReservationSize(guards, byte_capacity);
 
   //--------------------------------------------------------------------------
@@ -353,7 +367,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   auto allocate_pages = [&] {
     allocation_base =
         AllocatePages(GetPlatformPageAllocator(), nullptr, reservation_size,
-                      wasm::kWasmPageSize, PageAllocator::kNoAccess);
+                      page_size, PageAllocator::kNoAccess);
     return allocation_base != nullptr;
   };
   if (!gc_retry(allocate_pages)) {
@@ -372,17 +386,18 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   //--------------------------------------------------------------------------
   // 3. Commit the initial pages (allow read/write).
   //--------------------------------------------------------------------------
-  size_t byte_length = initial_pages * wasm::kWasmPageSize;
+  size_t committed_byte_length = initial_pages * page_size;
   auto commit_memory = [&] {
-    return byte_length == 0 ||
-           SetPermissions(GetPlatformPageAllocator(), buffer_start, byte_length,
-                          PageAllocator::kReadWrite);
+    return committed_byte_length == 0 ||
+           SetPermissions(GetPlatformPageAllocator(), buffer_start,
+                          committed_byte_length, PageAllocator::kReadWrite);
   };
   if (!gc_retry(commit_memory)) {
     TRACE_BS("BSw:try   failed to set permissions (%p, %zu)\n", buffer_start,
-             byte_length);
+             committed_byte_length);
     // SetPermissions put us over the process memory limit.
-    V8::FatalProcessOutOfMemory(nullptr, "BackingStore::AllocateWasmMemory()");
+    V8::FatalProcessOutOfMemory(nullptr,
+                                "BackingStore::AllocateButDontCommitMemory()");
   }
 
   DebugCheckZero(buffer_start, byte_length);  // touch the bytes.
@@ -390,26 +405,21 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   RecordStatus(isolate, did_retry ? AllocationStatus::kSuccessAfterRetry
                                   : AllocationStatus::kSuccess);
 
-  auto result = new BackingStore(buffer_start,   // start
-                                 byte_length,    // length
-                                 byte_capacity,  // capacity
-                                 shared,         // shared
-                                 true,           // is_wasm_memory
-                                 true,           // free_on_destruct
-                                 guards,         // has_guard_regions
-                                 false,          // custom_deleter
-                                 false);         // empty_deleter
+  auto result = new BackingStore(buffer_start,           // start
+                                 byte_length,            // length
+                                 committed_byte_length,  // committed
+                                 byte_capacity,          // capacity
+                                 shared,                 // shared
+                                 true,                   // is_wasm_memory
+                                 true,                   // free_on_destruct
+                                 guards,                 // has_guard_regions
+                                 false,                  // custom_deleter
+                                 false);                 // empty_deleter
 
   TRACE_BS(
       "BSw:alloc bs=%p mem=%p (length=%zu, capacity=%zu, reservation=%zu)\n",
       result, result->buffer_start(), byte_length, byte_capacity,
       reservation_size);
-
-  // Shared Wasm memories need an anchor for the memory object list.
-  if (shared == SharedFlag::kShared) {
-    result->type_specific_data_.shared_wasm_memory_data =
-        new SharedWasmMemoryData();
-  }
 
   return std::unique_ptr<BackingStore>(result);
 }
@@ -446,6 +456,21 @@ std::unique_ptr<BackingStore> BackingStore::AllocateWasmMemory(
   return backing_store;
 }
 
+// Allocate a backing store for a Wasm memory. Always use the page allocator
+// and add guard regions.
+std::unique_ptr<BackingStore> BackingStore::AllocateButDontCommitMemory(
+    Isolate* isolate, size_t byte_length, size_t page_size,
+    size_t initial_pages, size_t maximum_pages, SharedFlag shared) {
+  DCHECK_LE(byte_length, initial_pages * AllocatePageSize());
+
+  // Enforce engine limitation on the maximum number of pages.
+  if (initial_pages > kPlatformMaxPages) return nullptr;
+
+  return TryAllocateButDontCommitMemory(isolate, byte_length, page_size,
+                                        initial_pages, maximum_pages, shared);
+  // FIXME: retry with smaller page sizes like wasm does?
+}
+
 std::unique_ptr<BackingStore> BackingStore::CopyWasmMemory(Isolate* isolate,
                                                            size_t new_pages) {
   // Note that we could allocate uninitialized to save initialization cost here,
@@ -472,6 +497,7 @@ std::unique_ptr<BackingStore> BackingStore::CopyWasmMemory(Isolate* isolate,
   return new_backing_store;
 }
 
+// FIXME: this prob needs to be refactored
 // Try to grow the size of a wasm memory in place, without realloc + copy.
 base::Optional<size_t> BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
                                                            size_t delta_pages,
@@ -574,6 +600,7 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
     SharedFlag shared, bool free_on_destruct) {
   auto result = new BackingStore(allocation_base,    // start
                                  allocation_length,  // length
+                                 allocation_length,  // committed
                                  allocation_length,  // capacity
                                  shared,             // shared
                                  false,              // is_wasm_memory
@@ -594,6 +621,7 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
   bool is_empty_deleter = (deleter == v8::BackingStore::EmptyDeleter);
   auto result = new BackingStore(allocation_base,    // start
                                  allocation_length,  // length
+                                 allocation_length,  // committed
                                  allocation_length,  // capacity
                                  shared,             // shared
                                  false,              // is_wasm_memory
@@ -611,6 +639,7 @@ std::unique_ptr<BackingStore> BackingStore::EmptyBackingStore(
     SharedFlag shared) {
   auto result = new BackingStore(nullptr,  // start
                                  0,        // length
+                                 0,        // committed
                                  0,        // capacity
                                  shared,   // shared
                                  false,    // is_wasm_memory

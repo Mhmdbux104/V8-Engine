@@ -30,10 +30,15 @@ namespace {
 
 Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
                        Handle<JSReceiver> new_target, Handle<Object> length,
-                       InitializedFlag initialized) {
-  SharedFlag shared = (*target != target->native_context().array_buffer_fun())
-                          ? SharedFlag::kShared
-                          : SharedFlag::kNotShared;
+                       Handle<Object> max_length, InitializedFlag initialized) {
+  SharedFlag shared =
+      (*target != target->native_context().array_buffer_fun() &&
+       *target != target->native_context().resizable_array_buffer_fun())
+          ? SharedFlag::kShared
+          : SharedFlag::kNotShared;
+  bool commit_memory =
+      (*target == target->native_context().array_buffer_fun() ||
+       *target == target->native_context().shared_array_buffer_fun());
   Handle<JSObject> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
@@ -52,8 +57,40 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
   }
 
-  auto backing_store =
-      BackingStore::Allocate(isolate, byte_length, shared, initialized);
+  std::unique_ptr<BackingStore> backing_store;
+  if (commit_memory) {
+    backing_store =
+        BackingStore::Allocate(isolate, byte_length, shared, initialized);
+  } else {
+    size_t max_byte_length;
+    if (!TryNumberToSize(*length, &max_byte_length) ||
+        max_byte_length > JSArrayBuffer::kMaxByteLength) {
+      // ToNumber failed.
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+    if (max_byte_length < byte_length) {
+      // FIXME: what does the API say about this?
+      max_byte_length = byte_length;
+    }
+    size_t page_size = AllocatePageSize();
+    size_t initial_pages;
+    if (byte_length % page_size == 0) {
+      initial_pages = byte_length / page_size;
+    } else {
+      initial_pages = (byte_length / page_size) + 1;
+    }
+    size_t max_pages;
+    if (max_byte_length % page_size == 0) {
+      max_pages = max_byte_length / page_size;
+    } else {
+      max_pages = (max_byte_length / page_size) + 1;
+    }
+
+    backing_store = BackingStore::AllocateButDontCommitMemory(
+        isolate, byte_length, page_size, initial_pages, max_pages, shared);
+  }
   if (!backing_store) {
     // Allocation of backing store failed.
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -71,7 +108,10 @@ BUILTIN(ArrayBufferConstructor) {
   HandleScope scope(isolate);
   Handle<JSFunction> target = args.target();
   DCHECK(*target == target->native_context().array_buffer_fun() ||
-         *target == target->native_context().shared_array_buffer_fun());
+         *target == target->native_context().shared_array_buffer_fun() ||
+         *target == target->native_context().resizable_array_buffer_fun() ||
+         *target ==
+             target->native_context().growable_shared_array_buffer_fun());
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,
@@ -87,21 +127,35 @@ BUILTIN(ArrayBufferConstructor) {
   if (number_length->Number() < 0.0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
-    }
+  }
 
-    return ConstructBuffer(isolate, target, new_target, number_length,
-                           InitializedFlag::kZeroInitialized);
+  Handle<Object> number_max_length;
+  if (*target == target->native_context().resizable_array_buffer_fun() ||
+      *target == target->native_context().growable_shared_array_buffer_fun()) {
+    Handle<Object> max_length = args.atOrUndefined(isolate, 2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_max_length,
+                                       Object::ToInteger(isolate, max_length));
+    if (number_max_length->Number() < 0.0) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+  }
+
+  return ConstructBuffer(isolate, target, new_target, number_length,
+                         number_max_length, InitializedFlag::kZeroInitialized);
 }
 
 // This is a helper to construct an ArrayBuffer with uinitialized memory.
 // This means the caller must ensure the buffer is totally initialized in
 // all cases, or we will expose uinitialized memory to user code.
 BUILTIN(ArrayBufferConstructor_DoNotInitialize) {
+  // FIXME: where is this used
   HandleScope scope(isolate);
   Handle<JSFunction> target(isolate->native_context()->array_buffer_fun(),
                             isolate);
   Handle<Object> length = args.atOrUndefined(isolate, 1);
-  return ConstructBuffer(isolate, target, target, length,
+  return ConstructBuffer(isolate, target, target, length, Handle<Object>(),
                          InitializedFlag::kUninitialized);
 }
 
