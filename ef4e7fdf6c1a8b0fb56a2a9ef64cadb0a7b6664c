@@ -16,6 +16,23 @@
       "message": "Hey Peter, PTAL. This diff is a first attempt at a finalizer-based garbage collection mechanism for CodeEntry objects, to support a long-lived CodeMap (eager logging mode).\n\nAs proposed in a meeting we had a while back, this adds weak references to each associated CodeEntry that\u0027s linked to a heap object. After each cycle of mark-compact that\u0027s run, we run a \"sweep\" on the profiler thread to eliminate all CodeEntries that are no longer being referred to by any active profiles. For now, this still leaks CodeEntry objects if they\u0027re in use by a profile, but that\u0027ll be solved by adding CodeEntry refcounting.\n\nI plan on following up shortly with some memory and performance analysis, particularly how much overhead this adds to each GC, how long the \"sweep\" phase takes on the profiler thread, and lastly how much additional memory the weak references incur. Mostly just looking for feedback on the implementation strategy for now.\n\nFinally, it\u0027s worth noting that we can probably enable this logic only for the eager logging mode (if we want).\n\nThanks a bunch!",
       "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb7af50_f37add2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-14T16:50:31Z",
+      "side": 1,
+      "message": "Thanks I will take a look. Going to add Ulan as well",
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
