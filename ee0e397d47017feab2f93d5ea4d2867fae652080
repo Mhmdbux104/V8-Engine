@@ -282,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebd5fad1_0db30d3a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-14T07:38:47Z",
+      "side": 1,
+      "message": "I see my mistake now. You can have a unique_ptr to an incomplete type when the complete type definition is available at destruction time of the unique_ptr. This can be achieved with the Pimpl idiom when the a destructor is defined in the .cc file. However, as you say correctly, here it is not possible. Sorry for the bad comment.",
+      "parentUuid": "99c2ec8f_91340872",
+      "revId": "ee0e397d47017feab2f93d5ea4d2867fae652080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b20da1d5_25573c8e",
         "filename": "test/cctest/test-js-to-wasm.cc",
         "patchSetId": 2
