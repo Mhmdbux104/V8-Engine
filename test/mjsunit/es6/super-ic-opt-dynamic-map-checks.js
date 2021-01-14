@@ -8,6 +8,10 @@
 
 // This file contains tests which require --dynamic-map-chekcs.
 
+load("test/mjsunit/runtime-callstats-helpers.js");
+
+%GetAndResetRuntimeCallStats();
+
 (function TestMinimorphicPropertyAccess() {
   class A {}
   A.prototype.bar = "wrong value: A.prototype.bar";
@@ -40,3 +44,11 @@
   r = o.foo(false);
   assertEquals("correct value", r);
 })();
+
+// Assert that the tests so far generated real optimized code and not just a
+// bailout to Runtime_LoadFromSuper. TODO(marja, v8:9237): update this to track
+// the builtin we'll use for bailout cases.
+assertEquals(0, getRuntimeFunctionCallCount("LoadFromSuper"));
+
+// Reset runtime stats so that we don't get extra printout.
+%GetAndResetRuntimeCallStats();
