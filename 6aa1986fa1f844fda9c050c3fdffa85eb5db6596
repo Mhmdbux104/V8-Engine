@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984ec9bf_41fc1bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-14T10:57:12Z",
+      "side": 1,
+      "message": "Thanks for the reviews. Unless Jakob has comments on the last CL, I will submit soon.",
+      "revId": "6aa1986fa1f844fda9c050c3fdffa85eb5db6596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

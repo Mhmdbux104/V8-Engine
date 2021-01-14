@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e560d12b_8fe35e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-14T10:57:12Z",
+      "side": 1,
+      "message": "I set the flag to true for some tests, and added a test for let-loop interaction as you asked.",
+      "parentUuid": "6b6bb32f_dd1e46f0",
+      "revId": "297eb27212d0fef936a9128b933d50bd68b63979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486cb6ea_af7b7eb2",
