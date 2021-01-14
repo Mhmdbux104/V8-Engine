@@ -16,6 +16,41 @@
       "message": "Sorry about this but in my previous fix for multi-thread profiling I missed a timing window that results in incorrect samples. Have been noticing this in my own QA tests for our own code. I think the fix is fairly straightforward and with a few changes to the multi-thread cpu-profiler test the problem was reproduced in ~40% of runs on either an X86 Linux or macOS machine.\n\nThanks ",
       "revId": "dcae2a997374b4016955f4ac38b72443184fa649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f2d83e_8583f0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-01-14T02:47:25Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e This change is ready for review.\n\n",
+      "revId": "dcae2a997374b4016955f4ac38b72443184fa649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8259a7ff_7ac665ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-01-14T02:47:25Z",
+      "side": 1,
+      "message": "Should have mentioned... while you probably know this, the easiest way to understand the fix is to look at ThreadManager::RestoreThread in v8threads.cc. The per_thread-\u003eset_thread_state(nullptr) near the end is the key.",
+      "parentUuid": "b4c00ec1_d4fd06f6",
+      "revId": "dcae2a997374b4016955f4ac38b72443184fa649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
