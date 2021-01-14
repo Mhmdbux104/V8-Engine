@@ -6,6 +6,7 @@
 
 #include <iomanip>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/flags.h"
 #include "src/codegen/tick-counter.h"
 #include "src/compiler/common-operator.h"
@@ -990,7 +991,26 @@ Type Typer::Visitor::TypeTypedObjectState(Node* node) {
 
 Type Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
-Type Typer::Visitor::TypeFastApiCall(Node* node) { return Type::Any(); }
+Type Typer::Visitor::TypeFastApiCall(Node* node) {
+  FastApiCallParameters const& params = FastApiCallParametersOf(node->op());
+  switch (params.signature()->ReturnInfo().GetType()) {
+    case CTypeInfo::Type::kVoid:
+      return Type::Undefined();
+    case CTypeInfo::Type::kBool:
+      return Type::Boolean();
+    case CTypeInfo::Type::kInt32:
+      return Type::Signed32();
+    case CTypeInfo::Type::kUint32:
+      return Type::Unsigned32();
+    case CTypeInfo::Type::kInt64:
+    case CTypeInfo::Type::kUint64:
+    case CTypeInfo::Type::kFloat32:
+    case CTypeInfo::Type::kFloat64:
+      UNREACHABLE();
+    case CTypeInfo::Type::kV8Value:
+      return Type::Any();
+  }
+}
 
 Type Typer::Visitor::TypeProjection(Node* node) {
   Type const type = Operand(node, 0);
