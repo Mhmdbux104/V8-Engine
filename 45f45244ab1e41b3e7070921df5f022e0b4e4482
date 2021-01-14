@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bef123_78de30d4",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-14T13:31:04Z",
+      "side": 1,
+      "message": "Yes, when enable_wasm_inlining_ is set JSInliningHeuristic is running in the \"wasm-inlining\" phase after \"simplified-lowering\", not in the normal \"inlining\" phase, so it should just consider JSWasmCall nodes.\nAdding a comment to clarify.",
+      "parentUuid": "4fcd6214_d53fe603",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b6a3c55_542b17a8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082c4fe5_1fe7f9e0",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-14T13:31:04Z",
+      "side": 1,
+      "message": "It is much better indeed! Done.",
+      "parentUuid": "6b6a3c55_542b17a8",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef7c85b0_d07e1ba0",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-01-14T07:22:14Z",
       "side": 1,
       "message": "This is already checked before the phase is started, should it be a DCHECK?",
+      "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5106d19f_09c1cfbb",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-14T13:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7c85b0_d07e1ba0",
       "revId": "45f45244ab1e41b3e7070921df5f022e0b4e4482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
