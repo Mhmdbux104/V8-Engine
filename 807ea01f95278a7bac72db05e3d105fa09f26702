@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7caa6ae_c265dd71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-14T12:21:00Z",
+      "side": 1,
+      "message": "Please always explain briefly what changed in a reland.",
+      "revId": "807ea01f95278a7bac72db05e3d105fa09f26702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2becb0b_d039661f",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-01-14T12:08:57Z",
       "side": 1,
       "message": "Change as discussed,\n\nPTAL",
+      "revId": "807ea01f95278a7bac72db05e3d105fa09f26702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398e1a46_10910589",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-14T12:21:00Z",
+      "side": 1,
+      "message": "Didn\u0027t you want to add a regression test? Should be easy to write one I think. Let me know if I can help.",
       "revId": "807ea01f95278a7bac72db05e3d105fa09f26702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
