@@ -1569,9 +1569,8 @@ void ReduceBuiltin(JSGraph* jsgraph, Node* node, int builtin_index, int arity,
 
 #ifndef V8_NO_ARGUMENTS_ADAPTOR
 bool NeedsArgumentAdaptorFrame(SharedFunctionInfoRef shared, int arity) {
-  static const int sentinel = kDontAdaptArgumentsSentinel;
   const int num_decl_parms = shared.internal_formal_parameter_count();
-  return (num_decl_parms != arity && num_decl_parms != sentinel);
+  return (num_decl_parms != arity && shared.MayAdaptArguments());
 }
 #endif
 
@@ -1764,7 +1763,9 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
 
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
     int formal_count = shared->internal_formal_parameter_count();
-    if (formal_count != kDontAdaptArgumentsSentinel && formal_count > arity) {
+    // TODO(pthier, v8:11112): MayAdaptArguments() check is not necessary, once
+    // kDontAdaptArgumentsSentinel is always zero.
+    if (formal_count > arity && shared->MayAdaptArguments()) {
       node->RemoveInput(n.FeedbackVectorIndex());
       // Underapplication. Massage the arguments to match the expected number of
       // arguments.
@@ -1793,7 +1794,8 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
                         jsgraph()->Constant(arity + kArgcAdditionForReceiver));
       node->InsertInput(
           graph()->zone(), 4,
-          jsgraph()->Constant(shared->internal_formal_parameter_count()));
+          jsgraph()->Constant(shared->internal_formal_parameter_count() +
+                              kArgcAdditionForReceiver));
       NodeProperties::ChangeOp(
           node, common()->Call(Linkage::GetStubCallDescriptor(
                     graph()->zone(), callable.descriptor(), 1 + arity, flags)));

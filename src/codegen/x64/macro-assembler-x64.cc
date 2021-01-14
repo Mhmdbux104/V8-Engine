@@ -2759,22 +2759,19 @@ void MacroAssembler::StackOverflowCheck(
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeFlag flag) {
-  AssertReceiverInArgc();
+  AssertReceiverInArgc(actual_parameter_count);
   if (expected_parameter_count != actual_parameter_count) {
     Label regular_invoke;
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
     // If the expected parameter count is equal to the adaptor sentinel, no need
     // to push undefined value as arguments.
-    cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
-    j(equal, &regular_invoke, Label::kFar);
-
+    // TODO(pthier, v8:11112): Remove once the sentinel is always zero.
+    if (kDontAdaptArgumentsSentinel != 0) {
+      cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
+      j(equal, &regular_invoke, Label::kFar);
+    }
     // If overapplication or if the actual argument count is equal to the
     // formal parameter count, no need to push extra undefined values.
-    // TODO(pthier): Remove the following statement once the receiver is
-    // included in the formal parameter count.
-    DCHECK_EQ(kArgcAdditionForReceiver, 1);
-    incq(expected_parameter_count);
-
     subq(expected_parameter_count, actual_parameter_count);
     j(less_equal, &regular_invoke, Label::kFar);
 
@@ -2831,12 +2828,7 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 #else
     // Both expected and actual are in (different) registers. This
     // is the case when we invoke functions using call and apply.
-    // TODO(pthier): Remove the following statement once the receiver is
-    // included in the formal parameter count.
-    Register argc_without_receiver = kScratchRegister;
-    leaq(kScratchRegister,
-         Operand(actual_parameter_count, -kArgcAdditionForReceiver));
-    cmpq(expected_parameter_count, argc_without_receiver);
+    cmpq(expected_parameter_count, actual_parameter_count);
     j(equal, &regular_invoke, Label::kNear);
     DCHECK_EQ(actual_parameter_count, rax);
     DCHECK_EQ(expected_parameter_count, rbx);

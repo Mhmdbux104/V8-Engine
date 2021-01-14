@@ -1694,10 +1694,11 @@ constexpr int kFunctionLiteralIdTopLevel = 0;
 constexpr int kSmallOrderedHashSetMinCapacity = 4;
 constexpr int kSmallOrderedHashMapMinCapacity = 4;
 
-static const uint16_t kDontAdaptArgumentsSentinel = static_cast<uint16_t>(-1);
 #ifdef V8_INCLUDE_RECEIVER_IN_ARGC
+static const uint16_t kDontAdaptArgumentsSentinel = 0;
 constexpr int kArgcAdditionForReceiver = 1;
 #else
+static const uint16_t kDontAdaptArgumentsSentinel = static_cast<uint16_t>(-1);
 constexpr int kArgcAdditionForReceiver = 0;
 #endif
 // Opaque data type for identifying stack frames. Used extensively

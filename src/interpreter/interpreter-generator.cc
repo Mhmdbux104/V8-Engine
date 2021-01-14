@@ -2992,6 +2992,8 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
       CAST(LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset));
   TNode<Int32T> formal_parameter_count = LoadObjectField<Uint16T>(
       shared, SharedFunctionInfo::kFormalParameterCountOffset);
+  formal_parameter_count =
+      Int32Sub(formal_parameter_count, Int32Constant(kArgcAdditionForReceiver));
 
   ExportParametersAndRegisterFile(array, registers, formal_parameter_count);
   StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
@@ -3068,6 +3070,8 @@ IGNITION_HANDLER(ResumeGenerator, InterpreterAssembler) {
       CAST(LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset));
   TNode<Int32T> formal_parameter_count = LoadObjectField<Uint16T>(
       shared, SharedFunctionInfo::kFormalParameterCountOffset);
+  formal_parameter_count =
+      Int32Sub(formal_parameter_count, Int32Constant(kArgcAdditionForReceiver));
 
   ImportRegisterFile(
       CAST(LoadObjectField(generator,
