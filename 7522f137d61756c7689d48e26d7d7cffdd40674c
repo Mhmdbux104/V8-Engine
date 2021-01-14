@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc7c2ee_1869fdee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-14T14:48:02Z",
+      "side": 1,
+      "message": "PTAL. Would you prefer this to deleting the test?",
+      "revId": "7522f137d61756c7689d48e26d7d7cffdd40674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
