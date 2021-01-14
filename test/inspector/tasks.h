@@ -16,6 +16,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 template <typename T>
 void RunSyncTask(TaskRunner* task_runner, T callback) {
@@ -181,6 +182,7 @@ class SetTimeoutExtension : public IsolateData::SetupGlobalTask {
   }
 };
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 

@@ -13,6 +13,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 namespace {
 
@@ -139,5 +140,6 @@ std::unique_ptr<TaskRunner::Task> TaskRunner::GetNext(bool only_protocol) {
   return nullptr;
 }
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8

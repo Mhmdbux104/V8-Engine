@@ -19,6 +19,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 enum CatchExceptions {
   kFailOnUncaughtExceptions,
@@ -77,6 +78,7 @@ class TaskRunner : public v8::base::Thread {
   std::atomic<int> is_terminated_;
 };
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 

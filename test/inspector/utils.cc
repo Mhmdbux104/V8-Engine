@@ -11,6 +11,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 std::vector<uint8_t> ToBytes(v8::Isolate* isolate, v8::Local<v8::String> str) {
   std::vector<uint8_t> buffer(str->Length());
@@ -78,5 +79,6 @@ std::vector<uint16_t> ToVector(const v8_inspector::StringView& string) {
   return buffer;
 }
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8

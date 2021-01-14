@@ -28,6 +28,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 namespace {
 
 base::SmallVector<TaskRunner*, 2> task_runners;
@@ -612,10 +613,11 @@ void FuzzInspector(const uint8_t* data, size_t size) {
 }
 
 }  //  namespace
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
-  v8::internal::FuzzInspector(data, size);
+  v8::internal::inspector::FuzzInspector(data, size);
   return 0;
 }

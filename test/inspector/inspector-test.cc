@@ -37,6 +37,8 @@ extern v8::StartupData CreateSnapshotDataBlobInternal(
 extern v8::StartupData WarmUpSnapshotDataBlobInternal(
     v8::StartupData cold_snapshot_blob, const char* warmup_source);
 
+namespace inspector {
+
 namespace {
 
 base::SmallVector<TaskRunner*, 2> task_runners;
@@ -813,9 +815,10 @@ int InspectorTestMain(int argc, char* argv[]) {
 }
 }  //  namespace
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 
 int main(int argc, char* argv[]) {
-  return v8::internal::InspectorTestMain(argc, argv);
+  return v8::internal::inspector::InspectorTestMain(argc, argv);
 }

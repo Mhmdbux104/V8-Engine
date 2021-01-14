@@ -14,6 +14,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 class FrontendChannelImpl : public v8_inspector::V8Inspector::Channel {
  public:
@@ -73,6 +74,7 @@ class FrontendChannelImpl : public v8_inspector::V8Inspector::Channel {
   int session_id_;
 };
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 

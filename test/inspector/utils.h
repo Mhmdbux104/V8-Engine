@@ -13,6 +13,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 std::vector<uint8_t> ToBytes(v8::Isolate*, v8::Local<v8::String>);
 
@@ -30,6 +31,7 @@ std::vector<uint16_t> ToVector(v8::Isolate*, v8::Local<v8::String>);
 
 std::vector<uint16_t> ToVector(const v8_inspector::StringView&);
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 

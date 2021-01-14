@@ -11,6 +11,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 namespace {
 
@@ -493,5 +494,6 @@ int64_t IsolateData::generateUniqueId() {
   return ++last_unique_id;
 }
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8

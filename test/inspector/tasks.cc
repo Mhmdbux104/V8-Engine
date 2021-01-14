@@ -13,6 +13,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 void ExecuteStringTask::Run(IsolateData* data) {
   v8::MicrotasksScope microtasks_scope(data->isolate(),
@@ -46,5 +47,6 @@ void ExecuteStringTask::Run(IsolateData* data) {
   }
 }
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8

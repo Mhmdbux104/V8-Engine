@@ -17,6 +17,7 @@
 
 namespace v8 {
 namespace internal {
+namespace inspector {
 
 class TaskRunner;
 
@@ -165,6 +166,7 @@ class IsolateData : public v8_inspector::V8InspectorClient {
   v8::Global<v8::String> additional_console_api_;
 };
 
+}  // namespace inspector
 }  // namespace internal
 }  // namespace v8
 
