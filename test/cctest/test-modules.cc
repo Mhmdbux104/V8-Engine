@@ -1011,7 +1011,7 @@ void DoHostImportModuleDynamically(void* import_data) {
 
 v8::MaybeLocal<v8::Promise> HostImportModuleDynamicallyCallbackResolve(
     Local<Context> context, Local<v8::ScriptOrModule> referrer,
-    Local<String> specifier) {
+    Local<String> specifier, Local<FixedArray> import_assertions) {
   Isolate* isolate = context->GetIsolate();
   Local<v8::Promise::Resolver> resolver =
       v8::Promise::Resolver::New(context).ToLocalChecked();
@@ -1024,7 +1024,7 @@ v8::MaybeLocal<v8::Promise> HostImportModuleDynamicallyCallbackResolve(
 
 v8::MaybeLocal<v8::Promise> HostImportModuleDynamicallyCallbackReject(
     Local<Context> context, Local<v8::ScriptOrModule> referrer,
-    Local<String> specifier) {
+    Local<String> specifier, Local<FixedArray> import_assertions) {
   Isolate* isolate = context->GetIsolate();
   Local<v8::Promise::Resolver> resolver =
       v8::Promise::Resolver::New(context).ToLocalChecked();
@@ -1043,7 +1043,7 @@ TEST(ModuleEvaluationTopLevelAwaitDynamicImport) {
   Isolate* isolate = CcTest::isolate();
   HandleScope scope(isolate);
   isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);
-  isolate->SetHostImportModuleDynamicallyCallback(
+  isolate->SetHostImportModuleDynamicallyWithImportAssertionsCallback(
       HostImportModuleDynamicallyCallbackResolve);
   LocalContext env;
   v8::TryCatch try_catch(isolate);
@@ -1084,7 +1084,7 @@ TEST(ModuleEvaluationTopLevelAwaitDynamicImportError) {
   Isolate* isolate = CcTest::isolate();
   HandleScope scope(isolate);
   isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);
-  isolate->SetHostImportModuleDynamicallyCallback(
+  isolate->SetHostImportModuleDynamicallyWithImportAssertionsCallback(
       HostImportModuleDynamicallyCallbackReject);
   LocalContext env;
   v8::TryCatch try_catch(isolate);
