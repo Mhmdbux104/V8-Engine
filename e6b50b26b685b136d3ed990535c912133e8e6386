@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc6aae5_a92dbb87",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-15T11:14:56Z",
+      "side": 1,
+      "message": "Agree the name was not great. Settled on IsDontAdaptArguments().",
+      "parentUuid": "d48f5bd8_bd361e51",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 1
+      },
+      "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65da0b2_68a74f0a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-15T10:50:27Z",
       "side": 1,
       "message": "q: is this not guaranteed to be zero, because ppc/mips do not support kArgcForAddition?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbb8e66_514608c8",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-15T11:14:56Z",
+      "side": 1,
+      "message": "The sentinel is still UINT16_MAX on ppc/mips. We can\u0027t set the sentinel to zero for ppc/mips until they adapt for kArgcAdditionForReceiver.\nThe intend of this comment is, that we can change this to expected_arity(_exptected_arity) once the sentinel is always zero. But until then we need to keep the check for kDontAdaptArgumentsSentinel around.",
+      "parentUuid": "e65da0b2_68a74f0a",
       "range": {
         "startLine": 31,
         "startChar": 0,
