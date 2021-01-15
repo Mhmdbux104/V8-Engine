@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8e08570_75a33461",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "The console-profile-wasm.js test fails on tsan with --always-opt (v8:10266).\nClemens suggested to disable inlining for this test.\nWhat could be a good test for the profiler with inlining?",
+      "parentUuid": "86c4e529_833be1dc",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f096e99_2b7d840b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-15T12:03:02Z",
       "side": 1,
       "message": "Please move that to the very top or, even better, to the call site.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7564b3e1_3e91b7a8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f096e99_2b7d840b",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e3e2cf_ebff05eb",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done. Actually I don\u0027t think we need IsJSInlineeOpcode, IsInlineeOpcode doesn\u0027t seem to be used in places where we can have JSWasmCall nodes.",
+      "parentUuid": "97b8c04f_376d1f24",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2023e97b_92d3eed3",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8736fee5_12034b70",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2023e97b_92d3eed3",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e3c2d0_52deb7e9",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-01-15T12:03:02Z",
       "side": 1,
       "message": "Please add something like\n\nDCHECK_IMPLIES(IsJSInlineeOpcode(node-\u003eop),\n    argument_count \u003d\u003d JSCallAccessor(call).argument_count());",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1827d0a_b963d744",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e3c2d0_52deb7e9",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37311c7_38727e94",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "It\u0027s better to skip this phase when there are no JSToWasmCalls to inline.\n\nBut what would be a good benchmark to measure the performance overhead in the compiler?",
+      "parentUuid": "430fabe4_6d0f58bb",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e67db17_3f6da69d",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 11
@@ -116,6 +224,24 @@
       "writtenOn": "2021-01-15T12:03:02Z",
       "side": 1,
       "message": "Please add a comment that we don\u0027t lower it here but instead in a subsequent wasm inlining phase.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbf3e97_a8210a16",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e67db17_3f6da69d",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f9b849_40dd80e2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "True, reference types are not supported; this is checked in js-call-reducer.cc, CanInlineJSToWasmCall(), so it\u0027s better to simplify the code here.",
+      "parentUuid": "01c2a891_e34f0e2e",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63be72f1_37118785",
@@ -156,6 +306,24 @@
       "writtenOn": "2021-01-15T12:03:02Z",
       "side": 1,
       "message": "I\u0027d prefer to initialize result_needs_conversion_ here as\n\n: result_needs_conversion_(wasm_signature-\u003ereturn_count() \u003d\u003d 1 \u0026\u0026\n      wasm_signature-\u003eGetReturn().kind() \u003d\u003d wasm::ValueType::kI64)\n\nand remove the false-initialization from the member declaration.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c92b46e_a5910b44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63be72f1_37118785",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f622e90f_5b001fef",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Good catch! It was actually broken with Wasm functions that returns void. I added a test for this case.\n\nThe control-chain here generated was not correct even before this CL, but evidently it didn\u0027t matter much before inlining.",
+      "parentUuid": "69cc2005_9ea662ad",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d738d7e_a5451c7f",
@@ -190,6 +376,24 @@
       "writtenOn": "2021-01-15T13:50:18Z",
       "side": 1,
       "message": "nit: newlines between tests.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f8b25e_e2574072",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d738d7e_a5451c7f",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

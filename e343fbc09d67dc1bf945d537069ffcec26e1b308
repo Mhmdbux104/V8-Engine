@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d986c8_3957ad65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-15T21:40:01Z",
+      "side": 1,
+      "message": "Successfully passed CQ Dry Run with turbo_inline_js_wasm_calls\u003dtrue with Patchset 12.",
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
