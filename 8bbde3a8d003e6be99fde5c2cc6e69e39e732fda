@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf22d7a0_949d0ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048f107e_5dc1b4ce",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "Confused by this... You\u0027re throwing this error when we do import(\u0027sth\u0027, a_non_object); right? The but then import isn\u0027t technically called *on* a non-object, its param is a non-object. In other cases, this error message is used when checking that the receiver is an object.\n\n(Also below.)",
+      "range": {
+        "startLine": 4224,
+        "startChar": 8,
+        "endLine": 4224,
+        "endChar": 43
+      },
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802f1335_8bf6a47a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "Can this be moved up one block? (The previous if also can\u0027t happen when the flag is not on, right?)",
+      "range": {
+        "startLine": 4229,
+        "startChar": 0,
+        "endLine": 4231,
+        "endChar": 41
+      },
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be0c17d_a9aac37a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4316,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "Nit: extra space",
+      "range": {
+        "startLine": 4316,
+        "startChar": 30,
+        "endLine": 4316,
+        "endChar": 31
+      },
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0619d4f7_f306cc09",
+        "filename": "test/mjsunit/harmony/modules-import-assertions-dynamic-3.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "Mega-nit: your tests seem to mix \u0027 and \"; I know we\u0027re super inconsistent with them in our tests, but would be good to have new tests be consistent...\n\nAfaics, \u0027 is the right one to use, per https://google.github.io/styleguide/jsguide.html#features-string-literals .",
+      "range": {
+        "startLine": 8,
+        "startChar": 7,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84da3eb_a613a323",
+        "filename": "test/mjsunit/harmony/modules-skip-1.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-15T13:07:28Z",
+      "side": 1,
+      "message": "Hmm, doesn\u0027t the upload script complain about this trailing space? Weird.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "8bbde3a8d003e6be99fde5c2cc6e69e39e732fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
