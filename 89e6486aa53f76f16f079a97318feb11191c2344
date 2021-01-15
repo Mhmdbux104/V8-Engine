@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf7298f_d4465b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-15T13:28:49Z",
+      "side": 1,
+      "message": "Overall approach lgtm, I\u0027d like to review again after the cleanups mentioned.",
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382f9a56_f413b37d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-15T13:28:49Z",
+      "side": 1,
+      "message": "it\u0027s a shame this is necessary, what\u0027s the reason this doesn\u0027t \"just work\" like other variables?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 3
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a138556_e25b829f",
@@ -76,6 +116,29 @@
         "startChar": 0,
         "endLine": 2712,
         "endChar": 11
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46136d5_6eb1beb7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-15T13:28:49Z",
+      "side": 1,
+      "message": "this might be better as a three-valued enum",
+      "range": {
+        "startLine": 1380,
+        "startChar": 35,
+        "endLine": 1380,
+        "endChar": 65
       },
       "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
