@@ -34,6 +34,24 @@
       "parentUuid": "981f7dc9_535c0ec3",
       "revId": "3345472f87c600fe70dd2b9bad80f38381853d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508a3475_069410eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-15T09:40:54Z",
+      "side": 1,
+      "message": "I remember predictable needs single threaded, but I don\u0027t know the implementation details. Please refer to ishell@. Could you file a bug to track getting this back to green?",
+      "parentUuid": "f37260cb_2160393b",
+      "revId": "3345472f87c600fe70dd2b9bad80f38381853d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
