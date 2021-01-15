@@ -70,6 +70,24 @@
       "parentUuid": "eba89845_a0e5f97b",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f3f6d9_e06ba772",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1483522
+      },
+      "writtenOn": "2021-01-15T21:19:47Z",
+      "side": 1,
+      "message": "Right, but the calculation is off.  Here\u0027s a graph showing the results when min_capacity ranges from 0 to 2MB:\nhttps://screenshot.googleplex.com/6Ph4WPAASSSFEXG\n\nI don\u0027t think that drop is intentional, from:\nmin_capacity\u003d524287, NewCapacity(...)\u003d2097148\nto\nmin_capacity\u003d524288, NewCapacity(...)\u003d1572864  :(\n\nIf, on the other hand, the check were against (kMaxGrowth / kGrowthFactor - 1), then the graph looks like this:\nhttps://screenshot.googleplex.com/7BuPQknJPKx8tYr\n\n...That doesn\u0027t have the drop.  Actually, there\u0027s still a problem.  If it\u0027s intended to be a bit more continuous, it should be:\n\n  return min_capacity \u003c (kMaxGrowth / kGrowthFactor)\n    ? min_capacity * kGrowthFactor\n    : (min_capacity - (kMaxGrowth / kGrowthFactor) + kMaxGrowth);\n\nThen the graph is cleaner.  It grows at 4x until reaching kMaxGrowth, then grows linearly:\nhttps://screenshot.googleplex.com/8EgYTuTzBQ2Yrgr\n\nI\u0027m guessing that last one is what was intended?",
+      "parentUuid": "fbcff1a4_584d3a9c",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
