@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfad274_14415d1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1340867
+      },
+      "writtenOn": "2021-01-15T17:07:23Z",
+      "side": 1,
+      "message": "Unless it is newly added, I don’t believe LLVM places hot functions in a $hot section on Windows.",
+      "parentUuid": "b4206811_5cc7e959",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b237fdba_78fd2092",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "\"a\" means allocated, and \"x\" means executable. It is explained at: https://www.tortall.net/projects/yasm/manual/html/objfmt-elf-section.html\n\nThis is an test file in llvm that use \"ax\" prefix: https://github.com/llvm/llvm-project/blob/main/lld/test/ELF/text-section-prefix.s#L45",
       "parentUuid": "9472aeae_0043cd46",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aad8a2_978e9798",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1340867
+      },
+      "writtenOn": "2021-01-15T17:07:23Z",
+      "side": 1,
+      "message": "That looks ELF specific. Does this mean anything on COFF?",
+      "parentUuid": "ad19e27d_49685204",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
