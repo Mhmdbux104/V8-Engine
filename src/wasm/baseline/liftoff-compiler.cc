@@ -2553,7 +2553,8 @@ class LiftoffCompiler {
     Register mem_size = __ GetUnusedRegister(kGpReg, {}).gp();
     LOAD_INSTANCE_FIELD(mem_size, MemorySize, kSystemPointerSize);
     __ emit_ptrsize_shri(mem_size, mem_size, kWasmPageSizeLog2);
-    __ PushRegister(kWasmI32, LiftoffRegister(mem_size));
+    ValueType result_type = env_->module->is_memory64 ? kWasmI64 : kWasmI32;
+    __ PushRegister(result_type, LiftoffRegister(mem_size));
   }
 
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result_val) {
