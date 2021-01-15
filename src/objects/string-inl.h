@@ -958,6 +958,15 @@ uint16_t StringCharacterStream::GetNext() {
 
 StringCharacterStream::StringCharacterStream(String string, int offset)
     : is_one_byte_(false) {
+#if DEBUG
+  // Check that this method is called only from the main thread.
+  {
+    Isolate* isolate;
+    // We don't have to check read only strings as those won't move.
+    DCHECK_IMPLIES(GetIsolateFromHeapObject(string, &isolate),
+                   ThreadId::Current() == isolate->thread_id());
+  }
+#endif
   Reset(string, offset);
 }
 
