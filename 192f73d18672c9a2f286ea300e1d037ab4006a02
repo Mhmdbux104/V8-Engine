@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1df10e_8c72f55a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T19:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a01e36_4d867772",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f30411d_80244472",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "937df98a_c9022521",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T19:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f30411d_80244472",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37216e70_62ecd0e8",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-01-15T17:50:35Z",
       "side": 1,
       "message": "Please initialize this (by adding \"{0}\" before the semicolon). Otherwise the value will be uninitialized until C++20 (see https://en.cppreference.com/w/cpp/atomic/atomic/atomic).\n\nAlso add a newline after this field.",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5926d1c_43f060f7",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T19:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37216e70_62ecd0e8",
       "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
