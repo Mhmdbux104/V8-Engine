@@ -2549,11 +2549,18 @@ class LiftoffCompiler {
     unsupported(decoder, kSimd, "simd load lane");
   }
 
-  void CurrentMemoryPages(FullDecoder* decoder, Value* result) {
-    Register mem_size = __ GetUnusedRegister(kGpReg, {}).gp();
+  void CurrentMemoryPages(FullDecoder* /* decoder */, Value* /* result */) {
+    const bool need_gp_pair = env_->module->is_memory64 && kNeedI64RegPair;
+    LiftoffRegister result = __ GetUnusedRegister(
+        need_gp_pair ? RegClass::kGpRegPair : RegClass::kGpReg, {});
+    Register mem_size = need_gp_pair ? result.low_gp() : result.gp();
     LOAD_INSTANCE_FIELD(mem_size, MemorySize, kSystemPointerSize);
     __ emit_ptrsize_shri(mem_size, mem_size, kWasmPageSizeLog2);
-    __ PushRegister(kWasmI32, LiftoffRegister(mem_size));
+    if (need_gp_pair) {
+      __ emit_type_conversion(kExprI64UConvertI32, result, result.low(),
+                              nullptr);
+    }
+    __ PushRegister(env_->module->is_memory64 ? kWasmI64 : kWasmI32, result);
   }
 
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result_val) {
