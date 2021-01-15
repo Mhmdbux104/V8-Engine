@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35de7ef_52da73c4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-01-15T18:18:39Z",
+      "side": 1,
+      "message": "This seems wrong.\n\nIf you really want to discriminate between macOS, iOS, and iOS simulator, you should use macros specifically intended to convey that meaning. Don’t use weirdo combinations of host/target, and in fact, you really shouldn’t be considering the host architecture for this at all.\n\nIt’s quite possible that “trap handler doesn’t work with simulator builds” isn’t entirely correct. For one thing, there are now multiple simulators, arm64 and x86_64. For another, the capabilities shift with time as the kernel support improves, and in particular, I think you’ll see a leap in capabilities in the macOS 10.15→11 transition.\n\nIn actuality, all current macOS Chrome builds are produced on x86_64 hosts, including our arm64 builds, which are cross-built on x86_64 for arm64.",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ddb19d_c499b95d",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-01-15T18:18:39Z",
+      "side": 1,
+      "message": "“rip” is a very x86-centric name. It seems that this is the first time that this code will be subjected to non-x86_64. That’s a good opportunity to choose a more generic name.",
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19acd7f_f1e81f55",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-01-15T18:18:39Z",
+      "side": 1,
+      "message": "Again, I don’t like seeing the host architecture being a part of this.",
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
