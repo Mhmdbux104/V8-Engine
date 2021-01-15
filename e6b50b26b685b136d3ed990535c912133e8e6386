@@ -16,6 +16,69 @@
       "message": "The last one of this series. PTAL",
       "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b11ac61_1eee4575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-15T10:50:27Z",
+      "side": 1,
+      "message": "Thanks Patrick, looks great!",
+      "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48f5bd8_bd361e51",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-15T10:50:27Z",
+      "side": 1,
+      "message": "MayAdaptArguments does sounds like a great name for this function. What about AdaptArguments? Or IsDontAdaptArgumentsSentinel?",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 1
+      },
+      "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65da0b2_68a74f0a",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-15T10:50:27Z",
+      "side": 1,
+      "message": "q: is this not guaranteed to be zero, because ppc/mips do not support kArgcForAddition?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "e6b50b26b685b136d3ed990535c912133e8e6386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
