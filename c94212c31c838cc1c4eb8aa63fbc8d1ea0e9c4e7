@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d4cd2c_a579ee96",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK(!parameters_it.done()) at the beginning of both loops. Or maybe that should be done in operator++() and in node() instead.",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db403c86_86f126d0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3883,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "There might not be a rest argument, so I\u0027d rather remove this comment.",
+      "range": {
+        "startLine": 3883,
+        "startChar": 20,
+        "endLine": 3883,
+        "endChar": 65
+      },
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76cfffd_9cd0cf2e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "Why not just do\n\nfor (; !parameters_it.done(); ++parameters_it) {\n ...\n}",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4848c4e8_ab982bfb",
+        "filename": "test/mjsunit/regress/regress-1166136-0.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "Please format.",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8cc175_0cd3d975",
+        "filename": "test/mjsunit/regress/regress-1166136-1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "Nit: 12",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49b7dd5_1a899cd6",
+        "filename": "test/mjsunit/regress/regress-1166136-2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T08:37:34Z",
+      "side": 1,
+      "message": "I don\u0027t see a difference to the previous test.",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
