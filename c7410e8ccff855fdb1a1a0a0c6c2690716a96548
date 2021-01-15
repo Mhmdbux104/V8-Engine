@@ -52,6 +52,24 @@
       "parentUuid": "8e5e9d80_5f3d2637",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcff1a4_584d3a9c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-15T07:40:44Z",
+      "side": 1,
+      "message": "This returns the new capacity, not the amount to grow the capacity by. 1398096 \u003e 1048576, but 1398096 \u003c 349524 + 1048576. It\u0027s \"Reserve up to 4x, but if that\u0027s \u003e 1x + 1MB, bring it down to 1x + 1MB.\"",
+      "parentUuid": "eba89845_a0e5f97b",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
