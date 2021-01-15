@@ -104,6 +104,24 @@
       "parentUuid": "5559e3c3_db0c36ed",
       "revId": "566603510a74accda857fc90cc73122a04400e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c196113a_7936de36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-15T09:16:01Z",
+      "side": 1,
+      "message": "I finally had a chance to look into this, and it\u0027s not quite as simple as I thought. IsSerializedForCompilation takes a SFI+FeedbackVector as arguments, not a JSFunction, so I couldn\u0027t call it for a JSFunction unless I\u0027d already seriaized the feedback vector.  I could probably change IsSerializedForCompilation to instead take a SFI+NativeContext since there we only ever allocate a single feedback vector per SFI+NativeContext pair, but that would be a more involved change, and the serialization code should all disappear relatively soon anyway.\n\nWDYT, is this approach ok or would you like me to try to adapt IsSerializedForCompilation?",
+      "parentUuid": "1afc73fb_f9d99a78",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
