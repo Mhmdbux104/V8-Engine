@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dde4f6_a6aa8ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-15T18:42:35Z",
+      "side": 1,
+      "message": "This should be ready to reland. It is unchanged, except for an added DCHECK in AlignedSlotAllocator::NumSlotsForWidth to sanity check the input width.",
+      "revId": "33ad9027f03a155a9253492e424c75855020ca6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
