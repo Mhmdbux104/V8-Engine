@@ -122,6 +122,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01c2a891_e34f0e2e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T13:50:18Z",
+      "side": 1,
+      "message": "Why don\u0027t you just write `type.kind() \u003d\u003d wasm::ValueType::kI64` here? Reference types are not yet supported by the inlining, are they? If there were, they would not need a conversation, would they?",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63be72f1_37118785",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 11
@@ -133,6 +156,40 @@
       "writtenOn": "2021-01-15T12:03:02Z",
       "side": 1,
       "message": "I\u0027d prefer to initialize result_needs_conversion_ here as\n\n: result_needs_conversion_(wasm_signature-\u003ereturn_count() \u003d\u003d 1 \u0026\u0026\n      wasm_signature-\u003eGetReturn().kind() \u003d\u003d wasm::ValueType::kI64)\n\nand remove the false-initialization from the member declaration.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cc2005_9ea662ad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T13:50:18Z",
+      "side": 1,
+      "message": "Is this really the right place to call SetControl? Why do we not have to set it before line 2886? Would this change already have been needed before this CL?",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d738d7e_a5451c7f",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-15T13:50:18Z",
+      "side": 1,
+      "message": "nit: newlines between tests.",
       "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
