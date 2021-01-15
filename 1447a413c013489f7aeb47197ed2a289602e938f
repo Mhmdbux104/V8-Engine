@@ -16,6 +16,41 @@
       "message": "Just making sure. Is there anything you or Gerrit is waiting for from me? I notice it shows one comment as \"unresolved\" which seems a bit strange to me but dunno if that\u0027s any more than a \"helpful\" hint.\n\nThanks",
       "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8d783a_e55fcad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-15T12:24:40Z",
+      "side": 1,
+      "message": "LGTM! Thanks",
+      "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead7aa1a_c41b5d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-15T12:24:40Z",
+      "side": 1,
+      "message": "I was just waiting for some extra tryjobs to finish (I run all the asan/tsan etc bots as an extra precaution on profiler CLs) + the branch cut is happening now so wanted to make sure this lands after that. It\u0027s done now though so I\u0027ll go ahead and land it. Thanks for the CL!",
+      "parentUuid": "86baa688_ca9fb266",
+      "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
