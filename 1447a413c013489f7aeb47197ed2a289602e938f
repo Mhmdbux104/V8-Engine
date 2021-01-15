@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86baa688_ca9fb266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-01-15T12:21:12Z",
+      "side": 1,
+      "message": "Just making sure. Is there anything you or Gerrit is waiting for from me? I notice it shows one comment as \"unresolved\" which seems a bit strange to me but dunno if that\u0027s any more than a \"helpful\" hint.\n\nThanks",
+      "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
