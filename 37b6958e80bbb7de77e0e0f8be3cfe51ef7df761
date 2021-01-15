@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "996f892d_c5a8442c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-15T22:39:11Z",
+      "side": 1,
+      "message": "Yes, Mark S. is right about the meaning of HOST_ARCH and TARGET_ARCH, and the comment is referring to V8\u0027s own arm simulator.\n\nEnabling the trap handler on a simulator build doesn\u0027t work currently: the instruction pointer would point at the simulator instruction that caused the trap, not at the wasm code. So in this case it\u0027s tricky to detect actual wasm OOBs, and even more so to recover from the trap.\n\nI\u0027ll add some comment to clarify this and rewrite the guard as suggested.",
+      "parentUuid": "275a0a10_8b288d8d",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9ddb19d_c499b95d",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 8
