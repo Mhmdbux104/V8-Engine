@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c4e529_833be1dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "It would be good to have profiler test coverage for the wasm inlining stuff. Could you somehow enforce an order on the compilations? I\u0027m not sure which function is actually getting optimized by TF in that test.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f096e99_2b7d840b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "Please move that to the very top or, even better, to the call site.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b8c04f_376d1f24",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "I\u0027d like the whole wasm stuff to be in a single if block:\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nif (mode() \u003d\u003d kWasmOnly) {\n  return node-\u003eopcode() \u003d\u003d IrOpcode::kJSWasmCall\n      ? inliner_.ReduceJSWasmCall(node)\n      : NoChange();\n}\n\nDCHECK_EQ(mode(), kJSOnly);\nif (!IrOpcode::IsJSInlineeOpcode(node-\u003eopcode())) return NoChange();\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nHere IsJSInlineeOpcode would be the original IsInlineeOpcode (assuming that you have to change the latter because it\u0027s used in places where now wasm call nodes can appear).",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2023e97b_92d3eed3",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "Please make this a InliningMode enum or similar, with e.g. kJSOnly and kWasmOnly.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e3c2d0_52deb7e9",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "Please add something like\n\nDCHECK_IMPLIES(IsJSInlineeOpcode(node-\u003eop),\n    argument_count \u003d\u003d JSCallAccessor(call).argument_count());",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430fabe4_6d0f58bb",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "Did you check the performance overhead of running these reducers when there are no wasm calls? We might want the call reducer to record if there is anything to do at all and skip WasmInliningPhase if not.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e67db17_3f6da69d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "Please add a comment that we don\u0027t lower it here but instead in a subsequent wasm inlining phase.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63be72f1_37118785",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:03:02Z",
+      "side": 1,
+      "message": "I\u0027d prefer to initialize result_needs_conversion_ here as\n\n: result_needs_conversion_(wasm_signature-\u003ereturn_count() \u003d\u003d 1 \u0026\u0026\n      wasm_signature-\u003eGetReturn().kind() \u003d\u003d wasm::ValueType::kI64)\n\nand remove the false-initialization from the member declaration.",
+      "revId": "f1406ed7812d4a82a621bab58f5130a7d4c03e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
