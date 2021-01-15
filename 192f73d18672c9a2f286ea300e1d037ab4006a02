@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bd9bd3_bae27070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T17:50:35Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a01e36_4d867772",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T17:50:35Z",
+      "side": 1,
+      "message": "Please initialize this to -1, and check in the setter that it\u0027s still -1 (to avoid setting it more than once).",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f30411d_80244472",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T17:50:35Z",
+      "side": 1,
+      "message": "Can we DCHECK that the compilation_id_ was initialized here (after addressing the comment above)?",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37216e70_62ecd0e8",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T17:50:35Z",
+      "side": 1,
+      "message": "Please initialize this (by adding \"{0}\" before the semicolon). Otherwise the value will be uninitialized until C++20 (see https://en.cppreference.com/w/cpp/atomic/atomic/atomic).\n\nAlso add a newline after this field.",
+      "revId": "192f73d18672c9a2f286ea300e1d037ab4006a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
