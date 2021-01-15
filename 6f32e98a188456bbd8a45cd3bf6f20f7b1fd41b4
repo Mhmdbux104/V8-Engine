@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b418b4_51c475f1",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-15T18:24:51Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "4bf5e09c_1ade3833",
+      "range": {
+        "startLine": 519,
+        "startChar": 39,
+        "endLine": 519,
+        "endChar": 40
+      },
+      "revId": "6f32e98a188456bbd8a45cd3bf6f20f7b1fd41b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9693e7e_eefce2dc",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-15T12:15:37Z",
       "side": 1,
       "message": "Please change the test to use two different types here.",
+      "range": {
+        "startLine": 1357,
+        "startChar": 0,
+        "endLine": 1360,
+        "endChar": 1
+      },
+      "revId": "6f32e98a188456bbd8a45cd3bf6f20f7b1fd41b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb27e461_2d4ab120",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-15T18:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9693e7e_eefce2dc",
       "range": {
         "startLine": 1357,
         "startChar": 0,
