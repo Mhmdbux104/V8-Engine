@@ -169,7 +169,8 @@ PromisePrototypeFinally(
       MessageTemplate::kCalledOnNonObject, 'Promise.prototype.finally');
 
   // 3. Let C be ? SpeciesConstructor(promise, %Promise%).
-  const nativeContext = LoadNativeContext(context);
+  assert(Is<NativeContext>(context));
+  const nativeContext = UnsafeCast<NativeContext>(context);
   const promiseFun = *NativeContextSlot(ContextSlot::PROMISE_FUNCTION_INDEX);
 
   let constructor: Constructor = UnsafeCast<Constructor>(promiseFun);

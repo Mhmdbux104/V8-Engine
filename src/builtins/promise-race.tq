@@ -13,7 +13,8 @@ PromiseRace(
   const receiver = Cast<JSReceiver>(receiver)
       otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, 'Promise.race');
 
-  const nativeContext = LoadNativeContext(context);
+  assert(Is<NativeContext>(context));
+  const nativeContext = UnsafeCast<NativeContext>(context);
 
   // Let promiseCapability be ? NewPromiseCapability(C).
   // Don't fire debugEvent so that forwarding the rejection through all does
