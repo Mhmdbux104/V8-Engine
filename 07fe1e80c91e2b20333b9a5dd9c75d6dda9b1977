@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc811db_95fb5bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-15T13:03:39Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe structure of the CallRef() method follows the TF implementation in wasm-compiler.cc.\n\nPorting the WasmAllocatePair builtin to Torque was done in order to get rid of the implicit Context parameter, simplifying things on the Liftoff side. In the future, it would be nice to avoid the per-call allocation entirely (there\u0027s a TODO to that effect in wasm-compiler.cc).",
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
