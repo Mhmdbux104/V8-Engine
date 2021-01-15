@@ -51,6 +51,23 @@
       "parentUuid": "86baa688_ca9fb266",
       "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272e3101_b4d8d7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-01-15T12:24:57Z",
+      "side": 1,
+      "message": "I\u0027d also meant to point out that IMO git cl format kinda ran off the rails in formatting my two relatively complex if statements. It does not appear to me eyes, anyway, to have helped the cause of code readability. Is this worth reporting/whining about to anyone?\n\nThanks",
+      "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
