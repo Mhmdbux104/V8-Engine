@@ -50,6 +50,24 @@
       "message": "It would still be extracting a lane, just of a different size, so I\u0027m not sure if a rename here is necessary.",
       "revId": "c43342c738105754a14472216691384a1d1d95cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a19bc7_7e3d3aa6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3761,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-15T02:36:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3aaea54_2f3d7289",
+      "revId": "c43342c738105754a14472216691384a1d1d95cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
