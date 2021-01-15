@@ -119,6 +119,29 @@
       },
       "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2b5868_d0d19140",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-15T15:03:47Z",
+      "side": 1,
+      "message": "How about another test/ add to this test for a used vs unused CodeEntry to make sure that logic combines properly too.\n\nAlso a test for an Entry that does still have a heap object associated after CollectAllGarbage()",
+      "range": {
+        "startLine": 854,
+        "startChar": 5,
+        "endLine": 854,
+        "endChar": 23
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
