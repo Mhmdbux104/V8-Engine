@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4f2467_44579208",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Thanks for raising this point!\n\nThe advantage of following the spec in this literal sense was that it enforces that all embedders will have consistent, interoperable behavior with regards to unknown assertions (ignoring them).  But, some of us talked about this during a sync meeting this week and we\u0027re agreed that this advantage is just not worth the extra complexity. We know that Chromium, at least, will follow the spec (I\u0027m authoring the Blink changes 😊), and we can add comments/documentation to try to ensure that other embedders will do likewise.\n\nI\u0027ll check in with folks from both Blink and V8 to make sure that all interested parties are in agreement, and then I\u0027ll make the changes to make any necessary changes in Blink (just removing a DCHECK, I think) and then remove this filtering from V8.\n\nUntil then, I plan to leave the filtering in this change so that the behavior remains consistent between static and dynamic imports.  I\u0027ll remove the filtering from both at the same time.",
+      "parentUuid": "9b293127_d7a53c63",
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee3c2f16_f4a81102",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b49859_13f26ccf",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de37e0bb_89efc045",
+      "range": {
+        "startLine": 4202,
+        "startChar": 2,
+        "endLine": 4202,
+        "endChar": 3
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f48a4c27_d6695eb7",
@@ -121,6 +163,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37b5600_71c5a299",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4218,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e734d22c_55bde2bf",
+      "range": {
+        "startLine": 4218,
+        "startChar": 2,
+        "endLine": 4218,
+        "endChar": 3
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1f7aba_4e608dde",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4218,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48a4c27_d6695eb7",
+      "range": {
+        "startLine": 4218,
+        "startChar": 0,
+        "endLine": 4218,
+        "endChar": 35
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa4b5e4_647b4dc5",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-01-11T09:29:58Z",
       "side": 1,
       "message": "In the spec:\n\nLet _assertionsObj_ be ? Get(_arg_, *\"assert\"*).\nLet _assertions_ be a new empty List.\nLet _keys_ be EnumerableOwnPropertyNames(_assertionsObj_, ~key~).\n\nWhat if assertionsObj is not an object? EnumerableOwnPropertyNames asserts that it is.\n\n(Is this a bug in the spec?)",
+      "range": {
+        "startLine": 4234,
+        "startChar": 6,
+        "endLine": 4234,
+        "endChar": 47
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c00d00_ceb2d04d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Yes, this is a spec bug.  Fixing it here: https://github.com/tc39/proposal-import-assertions/pull/108\n\nThere\u0027s still a bit of uncertainty about whether to only allow Object and undefined or to do ToObject (and thus allow strings and anything that can be converted to Object).  For now I\u0027ve made the code follow the current form of the PR (allow Object and undefined only).  I can go back and update this later if it changes.",
+      "parentUuid": "9fa4b5e4_647b4dc5",
       "range": {
         "startLine": 4234,
         "startChar": 6,
@@ -169,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b8a26bf_0aa7c5f3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4246,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "I can\u0027t actually figure out a way to get this to occur here.  GetKeys has various failure conditions but none of them seem to apply in this context.  I\u0027ve switched this to ToHandleChecked().  I guess we\u0027ll find out with crashes if I\u0027ve missed something (which is definitely possible, GetKeys can go down lot of different codepaths).",
+      "parentUuid": "ccd9f7bb_fa1f9968",
+      "range": {
+        "startLine": 4245,
+        "startChar": 2,
+        "endLine": 4246,
+        "endChar": 37
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63bec902_1a8d8798",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 5
@@ -180,6 +318,30 @@
       "writtenOn": "2021-01-11T09:29:58Z",
       "side": 1,
       "message": "When does this happen?",
+      "range": {
+        "startLine": 4274,
+        "startChar": 0,
+        "endLine": 4275,
+        "endChar": 37
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334fe9be_9d9f2019",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "The one case I know of where this can happen is if a getter function for the property throws. I added a comment noting this, and a test case in mjsunit/harmony/modules-import-assertions-dynamic-10.mjs\n\nI also had a bug here.  Per the spec, if this Get fails we should reject the promise, so this should return an empty MaybeHandle instead of import_assertions_array.\n\nI also got rid of unnecessary intermediate maybe_assertion_value.",
+      "parentUuid": "63bec902_1a8d8798",
       "range": {
         "startLine": 4274,
         "startChar": 0,
@@ -237,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e2e5da_227c1302",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Based on the discussion in the PR (https://github.com/tc39/proposal-import-assertions/pull/106) the current plan is to only allow strings here (as opposed to trying to convert ToString). I\u0027ve updated this to follow that behavior.",
+      "parentUuid": "3955475a_f2bf1314",
+      "range": {
+        "startLine": 4279,
+        "startChar": 6,
+        "endLine": 4283,
+        "endChar": 41
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99b4d70_86f680dd",
@@ -250,6 +436,30 @@
       "writtenOn": "2021-01-11T08:48:15Z",
       "side": 1,
       "message": "nit: for (const auto\u0026 pair: sorted_assertions)",
+      "range": {
+        "startLine": 4304,
+        "startChar": 0,
+        "endLine": 4305,
+        "endChar": 16
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34c52bb_9b68678d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4305,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99b4d70_86f680dd",
       "range": {
         "startLine": 4304,
         "startChar": 0,
@@ -283,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08bc77c_e7b8e4eb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5626,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "Oops! Fixed.\n\nI\u0027ve added JSON modules support to d8 in order to add some end-to-end tests that would have caught this.",
+      "parentUuid": "8e75f9b8_15f9e3fb",
+      "range": {
+        "startLine": 5626,
+        "startChar": 26,
+        "endLine": 5626,
+        "endChar": 43
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b097ea31_689ba153",
@@ -296,6 +530,30 @@
       "writtenOn": "2021-01-11T09:29:58Z",
       "side": 1,
       "message": "Can you add more tests?\n\n- assertions obj doesn\u0027t have an \"assert\" key\n- assertions obj has an \"assert\" key but its value is something unexpected (undefined, null, primitive...)\n- assertion values are not strings\n\nEnd-to-end tests (which actually parse the dynamic import and pass the assertions all the way) would be most interesting.",
+      "range": {
+        "startLine": 26188,
+        "startChar": 5,
+        "endLine": 26188,
+        "endChar": 32
+      },
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0129e8c_932d18cb",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26188,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T02:23:32Z",
+      "side": 1,
+      "message": "I\u0027ve a set of end-to-end mjsunit tests that include all of these scenarios.",
+      "parentUuid": "b097ea31_689ba153",
       "range": {
         "startLine": 26188,
         "startChar": 5,
