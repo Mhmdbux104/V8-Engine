@@ -16,6 +16,63 @@
       "message": "PTAL.\n\nThe structure of the CallRef() method follows the TF implementation in wasm-compiler.cc.\n\nPorting the WasmAllocatePair builtin to Torque was done in order to get rid of the implicit Context parameter, simplifying things on the Liftoff side. In the future, it would be nice to avoid the per-call allocation entirely (there\u0027s a TODO to that effect in wasm-compiler.cc).",
       "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefd7a02_c002e0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T16:43:17Z",
+      "side": 1,
+      "message": "Phew, it feels like Liftoff was not made for this :/ \nTricky stuff, reviewed as good as I could. One comment, one nit, LGTM otherwise.\nThumbs up for clean code and lots of comments!",
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1361631_fe6feeeb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4684,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T16:43:17Z",
+      "side": 1,
+      "message": "Isn\u0027t the number of imported functions a constant (env_-\u003emodule-\u003enum_imported_functions)?\nYou could use emit_i32_cond_jumpi below then.",
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb1837d_a3f56a7b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4790,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T16:43:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t this use {wrapper_code} instead?",
+      "range": {
+        "startLine": 4790,
+        "startChar": 27,
+        "endLine": 4790,
+        "endChar": 33
+      },
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
