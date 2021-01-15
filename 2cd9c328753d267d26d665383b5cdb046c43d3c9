@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80924710_36bff84c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-15T20:09:01Z",
+      "side": 1,
+      "message": "Landing now to keep the string reverts close together.\nLeszek TBR",
+      "revId": "2cd9c328753d267d26d665383b5cdb046c43d3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
