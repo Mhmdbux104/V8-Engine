@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "275a0a10_8b288d8d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-01-15T19:57:36Z",
+      "side": 1,
+      "message": "Mark, are you referring to Apple-provided simulators here?\n\nThibaud, which simulator does the comment refer to?\n\nI remember that V8 used to have its own ARM emulator that made it easy to test V8\u0027s ARM code generation on x86 machines (and presumably it still does).  This is what HOST_ARCH and TARGET_ARCH refer to, right?  e.g. V8 can be compiled to run on x86 (HOST_ARCH) but generate and run ARM code (TARGET_ARCH).\n\nWithout that, there would be no need to have a HOST_ARCH #define at all.  (For comparison, if you\u0027re cross-compiling Chromium, there\u0027s no #define for the architecture of the machine doing the build AFAIK.)\n\nIf that is what the HOST_ARCH check is about, I think the check makes sense, though maybe we should make it more general and disable the fault handling when the host arch and target arch are different, and also explain the reason more clearly in the comments.",
+      "parentUuid": "e35de7ef_52da73c4",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9ddb19d_c499b95d",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 8
@@ -37,6 +61,24 @@
       "writtenOn": "2021-01-15T18:18:39Z",
       "side": 1,
       "message": "“rip” is a very x86-centric name. It seems that this is the first time that this code will be subjected to non-x86_64. That’s a good opportunity to choose a more generic name.",
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90981fa1_b212c1ba",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-01-15T19:57:36Z",
+      "side": 1,
+      "message": "+1.  \"pc\" or \"ip\" would be arch-neutral, unlike \"rip\".",
+      "parentUuid": "f9ddb19d_c499b95d",
       "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
