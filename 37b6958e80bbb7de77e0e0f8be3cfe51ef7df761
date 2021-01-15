@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0cc8614_4d976ee0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-01-15T23:06:54Z",
+      "side": 1,
+      "message": "Thanks, Mark and Thibaud.\n\nWhat should we expect the V8_HOST_ARCH to be in a Chromium cross-build with an arm64 target, when the build host itself is x86_64?",
+      "parentUuid": "996f892d_c5a8442c",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9ddb19d_c499b95d",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 8
