@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4206811_5cc7e959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-15T14:06:55Z",
+      "side": 1,
+      "message": "Sounds good, and thanks for updating the commit message.",
+      "parentUuid": "7fccf080_860a0f32",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b237fdba_78fd2092",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
