@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc7c272_c050f4f3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-01-15T23:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f12ac6b_57599b01",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ddb19d_c499b95d",
