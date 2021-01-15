@@ -122,6 +122,24 @@
       "parentUuid": "1afc73fb_f9d99a78",
       "revId": "566603510a74accda857fc90cc73122a04400e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc86be6_5e5ab782",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-15T12:19:11Z",
+      "side": 1,
+      "message": "Would you mind calling your method SerializeCodeAndFeedback / serialized_code_and_feeback? Then I\u0027d be happy.\n\nYes, the notion of serialized for compilation is more complex, it\u0027s also relative to a particular set of arguments hints.",
+      "parentUuid": "c196113a_7936de36",
+      "revId": "566603510a74accda857fc90cc73122a04400e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
