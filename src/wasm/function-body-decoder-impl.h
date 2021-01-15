@@ -3751,6 +3751,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       }
       case kExprI32x4WidenI8x16S:
       case kExprI32x4WidenI8x16U: {
+        // TODO(zhin): rename this method to something more generic.
         return SimdExtractLane(opcode, kWasmS128, opcode_length);
       }
       default: {
