@@ -68,6 +68,24 @@
       "message": "I\u0027d also meant to point out that IMO git cl format kinda ran off the rails in formatting my two relatively complex if statements. It does not appear to me eyes, anyway, to have helped the cause of code readability. Is this worth reporting/whining about to anyone?\n\nThanks",
       "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50480b8_17181e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-15T12:28:20Z",
+      "side": 1,
+      "message": "I think it\u0027s kind of working as intended, it kind of tries to \u0027box\u0027 things on either side of an operator like \u0026\u0026 or || so that you can immediately see the left vs right side of them, in this case I agree it doesn\u0027t look great but I don\u0027t think it\u0027s a bug",
+      "parentUuid": "272e3101_b4d8d7ae",
+      "revId": "1447a413c013489f7aeb47197ed2a289602e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
