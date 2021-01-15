@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f578c02_8e132a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-15T21:25:10Z",
+      "side": 1,
+      "message": "Adding adamk@ as OWNER for:\nsrc/execution/isolate.cc\nsrc/interpreter/bytecode-generator.cc\n\nIt looks like both adamk@ and cbruni@ are owners for:\ninclude/v8.h\nsrc/api.cc\nsrc/d8.cc\n\nSo I guess either of you could review for those. 😊\nThanks!",
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
