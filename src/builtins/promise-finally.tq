@@ -76,6 +76,7 @@ PromiseCatchFinally(
   const promise = PromiseResolve(constructor, result);
 
   // 7. Let thrower be equivalent to a function that throws reason.
+  assert(Is<NativeContext>(context));
   const nativeContext = LoadNativeContext(context);
   const thrower = CreateThrowerFunction(nativeContext, reason);
 

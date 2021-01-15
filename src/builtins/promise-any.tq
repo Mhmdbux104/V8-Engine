@@ -96,6 +96,7 @@ PromiseAnyRejectElementClosure(
   const context = %RawDownCast<PromiseAnyRejectElementContext>(context);
 
   // 4. Set alreadyCalled.[[Value]] to true.
+  assert(Is<NativeContext>(context));
   const nativeContext = LoadNativeContext(context);
   target.context = nativeContext;
 
@@ -318,6 +319,7 @@ Reject(Object) {
 transitioning javascript builtin
 PromiseAny(
     js-implicit context: Context, receiver: JSAny)(iterable: JSAny): JSAny {
+  assert(Is<NativeContext>(context));
   const nativeContext = LoadNativeContext(context);
 
   // 1. Let C be the this value.
