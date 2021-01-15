@@ -748,8 +748,6 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
   auto actual_argc =
       UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
 
-  // Subtract receiver if it is included in the arguments count already.
-  actual_argc = Int32Sub(actual_argc, Int32Constant(kArgcAdditionForReceiver));
   TVARIABLE(Int32T, pushed_argc, actual_argc);
 
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
@@ -760,12 +758,16 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
 
   // The number of arguments pushed is the maximum of actual arguments count
   // and formal parameters count. Except when the formal parameters count is
-  // the sentinel.
+  // the sentinel (and the sentinel is not zero).
   Label check_argc(this), update_argc(this), done_argc(this);
 
-  Branch(Word32Equal(formal_count, Int32Constant(kDontAdaptArgumentsSentinel)),
-         &done_argc, &check_argc);
-  BIND(&check_argc);
+  // TODO(pthier, v8:11112): Remove once the sentinel is always zero.
+  if (kDontAdaptArgumentsSentinel != 0) {
+    Branch(
+        Word32Equal(formal_count, Int32Constant(kDontAdaptArgumentsSentinel)),
+        &done_argc, &check_argc);
+    BIND(&check_argc);
+  }
   Branch(Int32GreaterThan(formal_count, pushed_argc.value()), &update_argc,
          &done_argc);
   BIND(&update_argc);
@@ -778,7 +780,11 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
   // including the receiver and the extra arguments.
   TNode<Int32T> argc = Int32Add(
       pushed_argc.value(),
-      Int32Constant(BuiltinExitFrameConstants::kNumExtraArgsWithReceiver));
+      // TODO(pthier, v8:11112): Always use kNumExtraArgs once the receiver is
+      // always included in argc.
+      Int32Constant(kArgcAdditionForReceiver == 0
+                        ? BuiltinExitFrameConstants::kNumExtraArgsWithReceiver
+                        : BuiltinExitFrameConstants::kNumExtraArgs));
 
   const bool builtin_exit_frame = true;
   TNode<Code> code = HeapConstant(CodeFactory::CEntry(
@@ -1099,11 +1105,16 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   // pushed is the maximum of actual arguments count and formal parameters
   // count.
   Label argc_lt_param_count(this), argc_ge_param_count(this);
-  Branch(IntPtrLessThan(args.GetLength(), ChangeInt32ToIntPtr(parameter_count)),
+  // TODO(pthier, v8:11112): Remove addition once the receiver is always
+  // included in the formal parameter count.
+  DCHECK_EQ(kArgcAdditionForReceiver, kArgcAdditionForReceiver & 1);
+  parameter_count =
+      Int32Add(parameter_count, Int32Constant(1 - kArgcAdditionForReceiver));
+  Branch(IntPtrLessThan(args.GetLengthWithReceiver(),
+                        ChangeInt32ToIntPtr(parameter_count)),
          &argc_lt_param_count, &argc_ge_param_count);
   BIND(&argc_lt_param_count);
-  PopAndReturn(Int32Add(parameter_count, Int32Constant(1)),
-               maybe_result_or_smi_zero);
+  PopAndReturn(parameter_count, maybe_result_or_smi_zero);
   BIND(&argc_ge_param_count);
 #endif
   args.PopAndReturn(maybe_result_or_smi_zero);

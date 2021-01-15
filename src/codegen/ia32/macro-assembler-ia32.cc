@@ -1278,15 +1278,14 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
     // If the expected parameter count is equal to the adaptor sentinel, no need
     // to push undefined value as arguments.
-    cmp(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
-    j(equal, &regular_invoke, Label::kFar);
+    // TODO(pthier, v8:11112): Remove once the sentinel is always zero.
+    if (kDontAdaptArgumentsSentinel != 0) {
+      cmp(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
+      j(equal, &regular_invoke, Label::kFar);
+    }
 
     // If overapplication or if the actual argument count is equal to the
     // formal parameter count, no need to push extra undefined values.
-    // TODO(pthier): Remove the following statement once the receiver is
-    // included in the formal parameter count.
-    DCHECK_EQ(kArgcAdditionForReceiver, 1);
-    inc(expected_parameter_count);
     sub(expected_parameter_count, actual_parameter_count);
     j(less_equal, &regular_invoke, Label::kFar);
 
@@ -1353,14 +1352,7 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
       int3();  // This should be unreachable.
     }
 #else
-    // TODO(pthier): Remove manipulation of actual_parameter_count once the
-    // receiver is included in the formal parameter count.
-    Register argc_without_receiver = edx;
-    movd(xmm0, edx);
-    lea(argc_without_receiver,
-        Operand(actual_parameter_count, -kArgcAdditionForReceiver));
-    cmp(expected_parameter_count, argc_without_receiver);
-    movd(edx, xmm0);
+    cmp(expected_parameter_count, actual_parameter_count);
     j(equal, &regular_invoke);
     Handle<Code> adaptor = BUILTIN_CODE(isolate(), ArgumentsAdaptorTrampoline);
     if (flag == CALL_FUNCTION) {

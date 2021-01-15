@@ -1308,8 +1308,6 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
       argument_count_without_receiver - formal_parameter_count;
   // The number of pushed arguments is the maximum of the actual argument count
   // and the formal parameter count + the receiver.
-  // TODO(pthier): Don't add the receiver once it is includedin the formal
-  // parameter count.
   const bool should_pad_args = ShouldPadArguments(
       std::max(argument_count_without_receiver, formal_parameter_count) + 1);
   const int output_frame_size =
@@ -4199,18 +4197,19 @@ TranslatedFrame* TranslatedState::GetArgumentsInfoFromJSFrameIndex(
         // be shown in a stack trace.
         if (frames_[i].kind() ==
                 TranslatedFrame::kJavaScriptBuiltinContinuation &&
-            frames_[i].shared_info()->internal_formal_parameter_count() ==
-                kDontAdaptArgumentsSentinel) {
+            !frames_[i].shared_info()->MayAdaptArguments()) {
           DCHECK(frames_[i].shared_info()->IsApiFunction());
 
           // The argument count for this special case is always the second
           // to last value in the TranslatedFrame. It should also always be
-          // {1}, as the GenericLazyDeoptContinuation builtin only has one
-          // argument (the receiver).
+          // {2}, as the GenericLazyDeoptContinuation builtin has two arguments
+          // (the receiver and the result).
           static constexpr int kTheContext = 1;
           const int height = frames_[i].height() + kTheContext;
           *args_count = frames_[i].ValueAt(height - 1)->GetSmiValue();
-          DCHECK_EQ(*args_count, 1);
+          // TODO(pthier, v8:11112): Set to 2 once the receiver is always
+          // included in the argument count.
+          DCHECK_EQ(*args_count, 1 + kArgcAdditionForReceiver);
         } else {
           *args_count = InternalFormalParameterCountWithReceiver(
               *frames_[i].shared_info());
