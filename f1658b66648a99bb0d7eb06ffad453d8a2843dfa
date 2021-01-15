@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ae6b8e_4a209b1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T13:45:29Z",
+      "side": 1,
+      "message": "This description is outdated now.",
+      "revId": "f1658b66648a99bb0d7eb06ffad453d8a2843dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "657919e1_81615cdb",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-01-15T13:42:30Z",
       "side": 1,
       "message": "LGTM, thanks!",
+      "revId": "f1658b66648a99bb0d7eb06ffad453d8a2843dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042ea143_0e00b3a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-15T13:45:29Z",
+      "side": 1,
+      "message": "Thanks, LGTM from my side as well.",
       "revId": "f1658b66648a99bb0d7eb06ffad453d8a2843dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
