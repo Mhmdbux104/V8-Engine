@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f12ac6b_57599b01",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-15T23:31:50Z",
+      "side": 1,
+      "message": "It should be arm64 in this case.",
+      "parentUuid": "a0cc8614_4d976ee0",
+      "range": {
+        "startLine": 5779,
+        "startChar": 0,
+        "endLine": 5782,
+        "endChar": 64
+      },
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9ddb19d_c499b95d",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 8
@@ -131,6 +155,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930a220d_1f96bcc0",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-15T23:31:50Z",
+      "side": 1,
+      "message": "Good point, thanks. Done.",
+      "parentUuid": "90981fa1_b212c1ba",
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19acd7f_f1e81f55",
@@ -144,6 +186,24 @@
       "writtenOn": "2021-01-15T18:18:39Z",
       "side": 1,
       "message": "Again, I don’t like seeing the host architecture being a part of this.",
+      "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41223b0_6262e8c4",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-15T23:31:50Z",
+      "side": 1,
+      "message": "Resolving, since host here is also referring to the arch on which V8 runs, not the host of a cross-compilation of V8 itself.",
+      "parentUuid": "f19acd7f_f1e81f55",
       "revId": "37b6958e80bbb7de77e0e0f8be3cfe51ef7df761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
