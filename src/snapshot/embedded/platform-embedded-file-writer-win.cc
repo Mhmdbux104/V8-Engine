@@ -567,7 +567,7 @@ int PlatformEmbeddedFileWriterWin::IndentedDataDirective(
 #else
 
 void PlatformEmbeddedFileWriterWin::SectionText() {
-  fprintf(fp_, ".section .text\n");
+  fprintf(fp_, ".section .text$hot,\"xr\"\n");
 }
 
 void PlatformEmbeddedFileWriterWin::SectionData() {
