@@ -13,6 +13,7 @@ PromiseRace(
   const receiver = Cast<JSReceiver>(receiver)
       otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, 'Promise.race');
 
+  assert(Is<NativeContext>(context));
   const nativeContext = LoadNativeContext(context);
 
   // Let promiseCapability be ? NewPromiseCapability(C).
