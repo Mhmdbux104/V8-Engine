@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b2b86a_2c2d9b4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-16T05:00:43Z",
+      "side": 1,
+      "message": "Yes, this is newly added in LLVM \n\nhttps://reviews.llvm.org/D92073",
+      "parentUuid": "acfad274_14415d1f",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b237fdba_78fd2092",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "That looks ELF specific. Does this mean anything on COFF?",
       "parentUuid": "ad19e27d_49685204",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f463907_81ea87f8",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-16T05:00:43Z",
+      "side": 1,
+      "message": "We updated to COFF specific in the latest patch set.\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2628595/5",
+      "parentUuid": "35aad8a2_978e9798",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
