@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3782832_3dc0a9cb",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Thanks! Makes perfect sense.",
+      "parentUuid": "940e07a8_e75266c9",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5bf3fd2_4262f6fe",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-01-13T07:56:28Z",
       "side": 1,
       "message": "Just TNode (sloppy shouldn\u0027t be used)",
+      "range": {
+        "startLine": 2375,
+        "startChar": 38,
+        "endLine": 2375,
+        "endChar": 49
+      },
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402e4b05_edbfa847",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bf3fd2_4262f6fe",
       "range": {
         "startLine": 2375,
         "startChar": 38,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaabc68_9c14f489",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e4fdaf_80aa2b3a",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b7480b_4d3f5277",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-01-13T07:56:28Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e70c38_256162a1",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b7480b_4d3f5277",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0653c9af_90baaecd",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Following the convention from JumpIfIsInRange",
+      "parentUuid": "2a2a625a_c35120bd",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50991494_4f6c4948",
@@ -139,6 +235,24 @@
       "writtenOn": "2021-01-13T07:56:28Z",
       "side": 1,
       "message": "nit: Please mention whether \u0027high\u0027 is inclusive or exclusive, also in other arch files. Also it\u0027d help to clarify that \u0027below_equal\u0027 should be used to test for a positive result, \u0027above\u0027 should be used for a negative result.",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b0aaaa_70497376",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50991494_4f6c4948",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256f4ec1_76aac655",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Because we may not see a constructor here at all? I don\u0027t know if the previous check was too coarse due to lack of finer types or due to necessity.\n\nAnyways, I\u0027ve updated this to be a range check.",
+      "parentUuid": "fe14e36e_5a91a0ac",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812ab9ff_5d90442b",
@@ -173,6 +305,24 @@
       "writtenOn": "2021-01-13T07:56:28Z",
       "side": 1,
       "message": "What about DCHECK(is jsfunction instance type) here?",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8d940b_925dd931",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Good call!",
+      "parentUuid": "812ab9ff_5d90442b",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6539a281_dd931984",
+        "filename": "src/objects/js-array.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "Camillo and I discussed this before I started work on this and decided that this seems unnecessarily verbose. JSArrayConstructor with a type JSFunction makes it very clear that this is a Function. We don\u0027t necessarily say JSObjectArray or JSArrayObject, either.",
+      "parentUuid": "7f4aff67_3f73ae78",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aa255f5_5a144979",
@@ -207,6 +375,24 @@
       "writtenOn": "2021-01-13T07:56:28Z",
       "side": 1,
       "message": "Instead of repeating this case list in many spots, wdyt about defining it in one spot? E.g. as JS_FUNCTION_INSTANCE_TYPE_CASES, or JS_FUNCTION_INSTANCE_TYPE_LIST used as\n\n#define CASE(instance_type) case instance_type:\n JS_FUNCTION_INSTANCE_TYPE_LIST(CASE)",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b503130a_09f39198",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:42:40Z",
+      "side": 1,
+      "message": "I don\u0027t see the advantage of adding more macros unless strictly necessary (like with the TQ instance types here). This is more verbose but makes it much easier to follow the code rather than having to search for this macro.",
+      "parentUuid": "6aa255f5_5a144979",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
