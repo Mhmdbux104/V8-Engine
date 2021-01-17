@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8771e9_a9674d8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T13:44:16Z",
+      "side": 1,
+      "message": "Sounds good. Thank you for looking into this! :)",
+      "parentUuid": "df4f2467_44579208",
+      "revId": "8bc261ca3e6f88410891b5b838b027c83c751311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee3c2f16_f4a81102",
