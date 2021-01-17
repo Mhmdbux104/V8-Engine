@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ef889c_4835fd7d",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T16:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317ab638_90335dbc",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 19
+      },
+      "revId": "28bf541f367f102f26fea51913c4b956567cf66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce29de9_bfc75efb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-12T14:26:55Z",
       "side": 1,
       "message": "nit: do_not_cache \u003d\u003e do_cache",
+      "range": {
+        "startLine": 476,
+        "startChar": 7,
+        "endLine": 476,
+        "endChar": 19
+      },
+      "revId": "28bf541f367f102f26fea51913c4b956567cf66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e244ca66_3616d6c9",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T16:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce29de9_bfc75efb",
       "range": {
         "startLine": 476,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89528f47_97eea9c9",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T16:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af119f63_3f41b397",
+      "range": {
+        "startLine": 477,
+        "startChar": 28,
+        "endLine": 477,
+        "endChar": 31
+      },
+      "revId": "28bf541f367f102f26fea51913c4b956567cf66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b754fa06_a2025f36",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-12T14:26:55Z",
       "side": 1,
       "message": "let\u0027s use a kConstant for this magic number, maybe -1 is a better sentinel anyway.",
+      "range": {
+        "startLine": 1649,
+        "startChar": 27,
+        "endLine": 1649,
+        "endChar": 28
+      },
+      "revId": "28bf541f367f102f26fea51913c4b956567cf66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee38e53_b5fc8a36",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-17T16:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b754fa06_a2025f36",
       "range": {
         "startLine": 1649,
         "startChar": 27,
