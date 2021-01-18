@@ -13,6 +13,8 @@ bitfield struct JSArrayBufferFlags extends uint32 {
 @generateCppClass
 extern class JSArrayBuffer extends JSObject {
   byte_length: uintptr;
+  committed_byte_length: uintptr;
+  max_byte_length: uintptr;
   backing_store: ExternalPointer;
   extension: RawPtr;
   bit_field: JSArrayBufferFlags;

@@ -54,6 +54,10 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
                                                           size_t maximum_pages,
                                                           SharedFlag shared);
 
+  static std::unique_ptr<BackingStore> AllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, SharedFlag shared);
+
   // Create a backing store that wraps existing allocated memory.
   // If {free_on_destruct} is {true}, the memory will be freed using the
   // ArrayBufferAllocator::Free() callback when this backing store is
@@ -76,7 +80,12 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   // Accessors.
   void* buffer_start() const { return buffer_start_; }
   size_t byte_length() const {
+    // FIXME: why relaxed?
     return byte_length_.load(std::memory_order_relaxed);
+  }
+  size_t committed_byte_length() const {
+    // FIXME: what's the right memory order?
+    return committed_byte_length_.load(std::memory_order_relaxed);
   }
   size_t byte_capacity() const { return byte_capacity_; }
   bool is_shared() const { return is_shared_; }
@@ -143,11 +152,13 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
  private:
   friend class GlobalBackingStoreRegistry;
 
-  BackingStore(void* buffer_start, size_t byte_length, size_t byte_capacity,
+  BackingStore(void* buffer_start, size_t byte_length,
+               size_t committed_byte_length, size_t byte_capacity,
                SharedFlag shared, bool is_wasm_memory, bool free_on_destruct,
                bool has_guard_regions, bool custom_deleter, bool empty_deleter)
       : buffer_start_(buffer_start),
         byte_length_(byte_length),
+        committed_byte_length_(committed_byte_length),
         byte_capacity_(byte_capacity),
         is_shared_(shared == SharedFlag::kShared),
         is_wasm_memory_(is_wasm_memory),
@@ -163,6 +174,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
 
   void* buffer_start_ = nullptr;
   std::atomic<size_t> byte_length_{0};
+  std::atomic<size_t> committed_byte_length_{0};
   size_t byte_capacity_ = 0;
 
   struct DeleterInfo {
@@ -211,6 +223,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   static std::unique_ptr<BackingStore> TryAllocateWasmMemory(
       Isolate* isolate, size_t initial_pages, size_t maximum_pages,
       SharedFlag shared);
+  static std::unique_ptr<BackingStore> TryAllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, SharedFlag shared);
 };
 
 // A global, per-process mapping from buffer addresses to backing stores.
