@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2bd06b_e58afe00",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-18T15:05:17Z",
+      "side": 1,
+      "message": "I think it\u0027s okay to keep it as is. The current test is the most readable and robust variant. I think the additional runtime is not too much.",
+      "parentUuid": "76dfe487_15b39150",
+      "range": {
+        "startLine": 213,
+        "startChar": 33,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba597c0_a1ec1fb6",
@@ -119,6 +143,24 @@
       "writtenOn": "2021-01-18T13:04:11Z",
       "side": 1,
       "message": "nit: extra new line",
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88599196_ac1bd706",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-18T15:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba597c0_a1ec1fb6",
       "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
