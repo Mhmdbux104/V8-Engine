@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3adfd4e0_c6f2ee1b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T12:27:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t _quite_ preserve the old values, if they didn\u0027t all have the same value beforehand; isn\u0027t that a state we can get into?\n\nI think it\u0027d be safer to have three separate bools, and possibly force passing them into Allow (maybe rename to smth like \"Open\"?), e.g.\n\n    bool was_execution_allowed_;\n    i::JavascriptExecutionScope::Open(i_isolate, \u0026was_execution_allowed_);\n    i::JavascriptExecutionScope::Close(i_isolate, was_execution_allowed_);",
+      "range": {
+        "startLine": 8714,
+        "startChar": 7,
+        "endLine": 8714,
+        "endChar": 22
+      },
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb0cd60d_4324920e",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 6
@@ -31,6 +54,30 @@
       "writtenOn": "2021-01-18T10:39:24Z",
       "side": 1,
       "message": "I\u0027m not particularly keen on the name. Also fine with moving the Allow/Disallow methods to PerIsolateAssertScope and keeping them static",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159cd7ee_4541bc25",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T12:27:10Z",
+      "side": 1,
+      "message": "Moving Allow/Disallow to PerIsolateAssertScope SGTM, especially since those classes already have a static IsAllowed. I guess the cleanest thing would be for `PerIsolateAssertScope\u003cX\u003e` to be `AssertScope\u003cPerIsolateAssert\u003cX\u003e\u003e`, but whatever, that\u0027s not a refactoring that\u0027s worth doing now.",
+      "parentUuid": "bb0cd60d_4324920e",
       "range": {
         "startLine": 74,
         "startChar": 6,
