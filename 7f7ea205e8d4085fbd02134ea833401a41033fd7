@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a746b794_056a9100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:04:49Z",
+      "side": 1,
+      "message": "I think we are close!",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce762f9_2a1897d1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4070,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:04:49Z",
+      "side": 1,
+      "message": "Suggestion: Rename value to `cell_value`?\nIt confused me in line 4071 seeing `cell.value()-\u003eshared_function_info()` until I realized it is equivalent to `cell.value().value().shared_function_info()`.\nIn essence, my confusion was between the base::Optional\u0027s value, and the FeedbackCellRef\u0027s value",
+      "range": {
+        "startLine": 4070,
+        "startChar": 13,
+        "endLine": 4070,
+        "endChar": 18
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e95646_aeed2eef",
@@ -54,6 +94,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c4541a7_a529194b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:04:49Z",
+      "side": 1,
+      "message": "This is done for you automatically in `AsFeedbackVector` here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d2018;drc\u003da75b129acb38b621408a3e32563cbd403ab12759",
+      "range": {
+        "startLine": 3513,
+        "startChar": 2,
+        "endLine": 3513,
+        "endChar": 36
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2913c1f_1e623ca4",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -65,6 +128,52 @@
       "writtenOn": "2021-01-18T17:40:50Z",
       "side": 1,
       "message": "Let\u0027s remove this comment. It\u0027s out of place now and no longer very useful anyways.",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e195889_8457425c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3925,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:04:49Z",
+      "side": 1,
+      "message": "As a super nit: here and in the other cases you can omit the `.has_value()` for base::Optional and just write `if (value()) {`",
+      "range": {
+        "startLine": 3925,
+        "startChar": 13,
+        "endLine": 3925,
+        "endChar": 25
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dd5306_59acc684",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:04:49Z",
+      "side": 1,
+      "message": "This is maybe renaming it to `cell_value` might help. Here we would need `target-\u003eAsFeedbackCell().value().value()` (note the second value) so that the operator* is safe to do in line 2151. Then:\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value() \u0026\u0026\n    target-\u003eAsFeedbackCell().value().value())\n```\n\nwould be what you want, which is equivalent to\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value().has_value() \u0026\u0026\n    target-\u003eAsFeedbackCell().value().value().has_value())\n```",
+      "range": {
+        "startLine": 2150,
+        "startChar": 14,
+        "endLine": 2150,
+        "endChar": 46
+      },
       "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
