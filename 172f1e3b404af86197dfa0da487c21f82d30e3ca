@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87af0ab7_4e39d276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:50:51Z",
+      "side": 1,
+      "message": "Thanks for the followup!",
+      "revId": "172f1e3b404af86197dfa0da487c21f82d30e3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dfa801_f340f62b",
+        "filename": "src/builtins/regexp.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:50:51Z",
+      "side": 1,
+      "message": "q: is this still needed / could we remove the counter argument in FlagGetter instead?",
+      "revId": "172f1e3b404af86197dfa0da487c21f82d30e3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
