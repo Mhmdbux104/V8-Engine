@@ -37,6 +37,7 @@
 #include "src/objects/code.h"
 #include "src/objects/contexts.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/templates.h"
 #include "src/runtime/runtime.h"
 #include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
@@ -1392,6 +1393,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   static std::string GetTurboCfgFileName(Isolate* isolate);
 
   int GetNextScriptId();
+  int next_template_info_serial_number() {
+    int serial_number = next_template_info_serial_number_;
+    next_template_info_serial_number_ += 1;
+    return serial_number;
+  }
 
 #if V8_SFI_HAS_UNIQUE_ID
   int GetNextUniqueSharedFunctionInfoId() {
@@ -2029,6 +2035,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
+
+  // To distinguish the function templates, so that we can find them in the
+  // function cache of the native context.
+  int next_template_info_serial_number_ = TemplateInfo::kSerialNumberStartIndex;
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.

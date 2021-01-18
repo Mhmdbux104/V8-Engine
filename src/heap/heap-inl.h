@@ -643,12 +643,6 @@ int Heap::NextDebuggingId() {
   return last_id;
 }
 
-int Heap::GetNextTemplateSerialNumber() {
-  int next_serial_number = next_template_serial_number().value() + 1;
-  set_next_template_serial_number(Smi::FromInt(next_serial_number));
-  return next_serial_number;
-}
-
 int Heap::MaxNumberToStringCacheSize() const {
   // Compute the size of the number string cache based on the max newspace size.
   // The number string cache has a minimum size based on twice the initial cache
