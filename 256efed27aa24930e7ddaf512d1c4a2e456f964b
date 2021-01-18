@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979b2ffb_74e93330",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T05:44:04Z",
+      "side": 1,
+      "message": "So this function gets called with bytes\u003d0 and in that case we need to return 1? That\u0027s surprising.",
+      "revId": "256efed27aa24930e7ddaf512d1c4a2e456f964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
