@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cf0f8d0_0cf5c172",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T15:27:15Z",
+      "side": 1,
+      "message": "Are those mutually exclusive? Should we change this into an enum { kUnserialized, kSerialized, kSerializedOnBackground }?",
+      "range": {
+        "startLine": 773,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 41
+      },
+      "revId": "4f135f32a54dca9bea1c2d13decd2db618a708fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fd3e628_7d4d690a",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
