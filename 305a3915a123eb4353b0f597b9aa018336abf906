@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d000093_004b939d",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-18T13:44:18Z",
+      "side": 1,
+      "message": "Hmm, at least not directly. The code returns either the first, the second, or the third local. You cannot pick a local by index at runtime. I could create a module with 3 functions and compile it once. Or I could write one functions that uses select instructions to pick either the first, the second, or the thirds local, depending on an input. I don\u0027t think either of these options is nicer though.",
+      "parentUuid": "496a210a_1a7a4e41",
+      "range": {
+        "startLine": 213,
+        "startChar": 33,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ba597c0_a1ec1fb6",
         "filename": "test/mjsunit/wasm/externref.js",
         "patchSetId": 1
