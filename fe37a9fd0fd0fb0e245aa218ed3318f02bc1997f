@@ -33,6 +33,23 @@
       "message": "profiler/* lgtm",
       "revId": "fe37a9fd0fd0fb0e245aa218ed3318f02bc1997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b8142d_119606a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T15:03:59Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "fe37a9fd0fd0fb0e245aa218ed3318f02bc1997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
