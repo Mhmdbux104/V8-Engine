@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "ce13d88e2e2ef73b573524d59fc030e1d69969bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cdfbfa_4237ee2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T12:20:46Z",
+      "side": 1,
+      "message": "This can be abandoned, right?",
+      "revId": "ce13d88e2e2ef73b573524d59fc030e1d69969bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
