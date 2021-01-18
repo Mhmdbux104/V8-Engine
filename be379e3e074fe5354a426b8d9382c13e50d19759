@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e189773b_7d3b5631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:49:24Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "be379e3e074fe5354a426b8d9382c13e50d19759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4c1642_378cad0b",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:49:24Z",
+      "side": 1,
+      "message": "In these spots, please add a comment explaining why we are guaranteed to get a NC. Did you consider a runtime check() instead of assert()?",
+      "revId": "be379e3e074fe5354a426b8d9382c13e50d19759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
