@@ -16,6 +16,24 @@
       "message": "Hi Thibaud,\nThis CL seems to cause a failure on Mac arm64 simulator builder: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20debug%20builder/2062/overview\nIt doesn\u0027t close the tree, so I\u0027m not reverting it, but please take a look soon, thanks!",
       "revId": "a80d51d488e5483e1270092ab27da2536cf5bff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92adde83_725a35ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T17:15:48Z",
+      "side": 1,
+      "message": "Another failure on Mac, this time with a crash:\n    Received signal 10 BUS_ADRALN 000300100000\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20release/2042/overview",
+      "parentUuid": "eede6fac_ee9661bf",
+      "revId": "a80d51d488e5483e1270092ab27da2536cf5bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
