@@ -22,6 +22,30 @@
       },
       "revId": "603a161c4b3cdf15d3c4cddc43f22fbd590dd501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f28e7f8_1c2b6b4a",
+        "filename": "test/cctest/test-js-to-wasm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T15:12:21Z",
+      "side": 1,
+      "message": "Yes, the important thing to test here is what happens when the Wasm function (store_i32) returns void. In fact this test was failing because a SetControl() was misplaced.",
+      "parentUuid": "c122b05a_0119d206",
+      "range": {
+        "startLine": 466,
+        "startChar": 57,
+        "endLine": 467,
+        "endChar": 9
+      },
+      "revId": "603a161c4b3cdf15d3c4cddc43f22fbd590dd501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
