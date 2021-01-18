@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b0efc9_faefc2f3",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T14:43:01Z",
+      "side": 0,
+      "message": "Is it correct that this is gone?",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 34
+      },
+      "revId": "7480994d41079691b4645da26a7ab7945eb5b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

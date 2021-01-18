@@ -33,6 +33,52 @@
       "message": "compiler/ lgtm please wait for Nico.",
       "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af85f3c0_eeef6f75",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T14:43:01Z",
+      "side": 1,
+      "message": "I find it a bit inconvenient to have to remember/be careful to use the correct condition code after a CompareInstanceTypeRange. Have you considered building a JumpIf[Not]InInstanceTypeRange instead that does both the comparison as well as branching using the correct condition code?",
+      "range": {
+        "startLine": 1916,
+        "startChar": 0,
+        "endLine": 1922,
+        "endChar": 59
+      },
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d304eef2_c7fce798",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T14:43:01Z",
+      "side": 1,
+      "message": "nit: installs",
+      "range": {
+        "startLine": 522,
+        "startChar": 8,
+        "endLine": 522,
+        "endChar": 16
+      },
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
