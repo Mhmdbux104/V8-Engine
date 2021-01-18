@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6050e89d_5a777b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T10:43:55Z",
+      "side": 1,
+      "message": "Two nits, and an idea for a potential simplication. Maybe worth trying. WDYT?",
+      "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c125de_7db815de",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T10:43:55Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e83143_d7f8d3e6",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T10:43:55Z",
+      "side": 1,
+      "message": "nit: this can be const.",
+      "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8132918c_64ac9869",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T10:43:55Z",
+      "side": 1,
+      "message": "We always set the compilation ID right after WasmEngine::NewNativeModule now. I wonder if it would be nicer/easier to make NewNativeModule assign the ID (avoiding the need call set_compilation_id later). We could even call it \"module id\" instead of \"compilation id\" then. Deserialized modules would just get a module ID like any other module.\nNot sure if it would be stored on the NativeModule or on the CompilationStateImpl then.\nWDYT?",
+      "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
