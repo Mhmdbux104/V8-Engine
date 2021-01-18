@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da4e4bc_f22ce032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T13:22:22Z",
+      "side": 1,
+      "message": "Hi Georg and Santiago, ptal. This solution, while not without warts, preserves some consistency to the way we handle function-entry stack checks. Conceptually, both function-entry (FE) and OSR-entry (OE) stack checks happen just before the current bytecode. In the case of FE, that\u0027s the first bytecode of the function (offset 0). In the case of OE, that\u0027s the first bytecode of the OSR\u0027d loop header.",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
