@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac1daf5_faa54708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T10:39:24Z",
+      "side": 1,
+      "message": "Hi Leszek, this is the change we talked about last week, getting rid of heap allocations in {Allow|Disallow}JavascriptExecutionScope classes. I\u0027ve kept the internal counterparts, but added a new class to be used by the public interface. Please let me know if this matches your design idea!\n\nAccording to Austin, the removal of the heap allocation mostly fixes the performance regression we had.",
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0cd60d_4324920e",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T10:39:24Z",
+      "side": 1,
+      "message": "I\u0027m not particularly keen on the name. Also fine with moving the Allow/Disallow methods to PerIsolateAssertScope and keeping them static",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
