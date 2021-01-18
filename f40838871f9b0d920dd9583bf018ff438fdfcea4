@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0408899d_459aa6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T14:34:10Z",
+      "side": 1,
+      "message": "Thanks a lot for the comments, PTAL again. Decided to make both the Allow and Disallow variants store separate information for the OnFailure parameter (i.e. differentiate which behaviour should be allowed), I think that matches the previous behaviour.",
+      "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4851100b_49b298b5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T14:34:10Z",
+      "side": 1,
+      "message": "I was thinking about preserving three different states, but none of our or Node.js tests seems to exercise this.\nThanks for the idea, will rename to Open/Close and add the boolean parameters!",
+      "parentUuid": "3adfd4e0_c6f2ee1b",
+      "range": {
+        "startLine": 8714,
+        "startChar": 7,
+        "endLine": 8714,
+        "endChar": 22
+      },
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb0cd60d_4324920e",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 6
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Moving Allow/Disallow to PerIsolateAssertScope SGTM, especially since those classes already have a static IsAllowed. I guess the cleanest thing would be for `PerIsolateAssertScope\u003cX\u003e` to be `AssertScope\u003cPerIsolateAssert\u003cX\u003e\u003e`, but whatever, that\u0027s not a refactoring that\u0027s worth doing now.",
       "parentUuid": "bb0cd60d_4324920e",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "56f9a3fe16e331f4eec24528e9df65fe73264ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb62b0a4_d8ef6b83",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T14:34:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159cd7ee_4541bc25",
       "range": {
         "startLine": 74,
         "startChar": 6,
