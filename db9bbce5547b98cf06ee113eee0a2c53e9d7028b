@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e1a875_56e2dede",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T15:55:35Z",
+      "side": 1,
+      "message": "It\u0027s not StackGuard\u0027s throwing per se that is responsible for a lazy deopt, it\u0027s that %StackGuard allocates and/or handles various interrupts, either of which can invalidate code.",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6da4e4bc_f22ce032",
@@ -100,6 +117,23 @@
         "endLine": 236,
         "endChar": 77
       },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da3e084_fc487c93",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T15:55:35Z",
+      "side": 1,
+      "message": "Nit: I think this should becalled BuildOSREntryStackCheck to follow the convention in this code (e.g. see BuildLoopHeaderEnvironment).",
       "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
