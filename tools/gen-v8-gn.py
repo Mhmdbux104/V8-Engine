@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-# Copyright 2020 the V8 project authors. All rights reserved.
+# Copyright 2021 the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -34,7 +34,7 @@ def generate_positive_definition(out, define):
 def generate_negative_definition(out, define):
   out.write('''
 #ifdef {define}
-#error {define} was defined when it was disabled when V8 was built
+#error {define} is defined but is disabled by V8's GN build arguments
 #endif  // {define}
 '''.format(define=define))
 
