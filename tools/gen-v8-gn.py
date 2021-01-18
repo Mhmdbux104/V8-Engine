@@ -46,6 +46,9 @@ def generate_header(out):
 // embedder. This will be done automatically if V8_GN_HEADER is defined.
 // Ready-compiled distributions of V8 will need to provide this generated header
 // along with the other headers in include.
+
+// This header must be stand-alone because it is used across targets without
+// introducing dependencies. It should only be included via v8config.h.
 ''')
   if args.positive_define:
     for define in args.positive_define:
