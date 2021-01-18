@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nThanks,\nMythri.",
       "revId": "3132c501a083d1cd5ee9e497076728c51c1b9cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9111c8_ba67a464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T10:57:49Z",
+      "side": 1,
+      "message": "thanks for the quick fix, rubberstamp lgtm.",
+      "revId": "3132c501a083d1cd5ee9e497076728c51c1b9cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
