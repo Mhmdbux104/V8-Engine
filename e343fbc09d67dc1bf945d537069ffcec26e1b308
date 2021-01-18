@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30b09c3_1a6a959c",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T13:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc18155f_d2f04386",
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6040ea04_b8a594e2",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-18T07:12:33Z",
       "side": 1,
       "message": "Let\u0027s call that has_js_wasm_calls_ for clarity.",
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27654229_2c652721",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T13:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6040ea04_b8a594e2",
       "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e558d4fb_877c4ff5",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T13:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e15d12a_a737f3b8",
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a905be_19ee2610",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707cafe3_aadfd217",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T13:33:14Z",
+      "side": 1,
+      "message": "Sorry.",
+      "parentUuid": "d0a905be_19ee2610",
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fab7fc8_8d70a58a",
@@ -99,6 +171,30 @@
       "writtenOn": "2021-01-18T07:12:33Z",
       "side": 1,
       "message": "This is necessarily true when wasm_inlining is true, right? Then let\u0027s move that into the branch as a DCHECK.",
+      "range": {
+        "startLine": 2619,
+        "startChar": 6,
+        "endLine": 2619,
+        "endChar": 41
+      },
+      "revId": "e343fbc09d67dc1bf945d537069ffcec26e1b308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39305eb4_2c70b390",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-18T13:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fab7fc8_8d70a58a",
       "range": {
         "startLine": 2619,
         "startChar": 6,
