@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8065d669_a07c103d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-18T15:45:14Z",
+      "side": 1,
+      "message": "This is following the current convention from CompareInstanceType.\n\nI agree with you that would be more intuitive and worthwhile cleanup -- we should change CompareInstanceType as well to do the same. But I think that\u0027s out of scope for this CL (which is just about adding new instance types). I filed this to capture your thoughts:\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d11325\n\nHappy to do this over a cleanup friday CL.",
+      "parentUuid": "af85f3c0_eeef6f75",
+      "range": {
+        "startLine": 1916,
+        "startChar": 0,
+        "endLine": 1922,
+        "endChar": 59
+      },
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d304eef2_c7fce798",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 15
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-18T14:43:01Z",
       "side": 1,
       "message": "nit: installs",
+      "range": {
+        "startLine": 522,
+        "startChar": 8,
+        "endLine": 522,
+        "endChar": 16
+      },
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5843d8_a6705cd9",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-18T15:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d304eef2_c7fce798",
       "range": {
         "startLine": 522,
         "startChar": 8,

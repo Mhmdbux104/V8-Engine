@@ -22,6 +22,30 @@
       },
       "revId": "7480994d41079691b4645da26a7ab7945eb5b835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd8a0e2_12f8fc99",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-18T15:45:14Z",
+      "side": 0,
+      "message": "Good catch! Thanks.",
+      "parentUuid": "c2b0efc9_faefc2f3",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 34
+      },
+      "revId": "7480994d41079691b4645da26a7ab7945eb5b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
