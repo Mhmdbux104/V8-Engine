@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990d6bdc_ec581eab",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-18T16:03:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8065d669_a07c103d",
+      "range": {
+        "startLine": 1916,
+        "startChar": 0,
+        "endLine": 1922,
+        "endChar": 59
+      },
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d304eef2_c7fce798",
