@@ -8463,7 +8463,12 @@ class V8_EXPORT Isolate {
    */
   class V8_EXPORT V8_NODISCARD DisallowJavascriptExecutionScope {
    public:
-    enum OnFailure { CRASH_ON_FAILURE, THROW_ON_FAILURE, DUMP_ON_FAILURE };
+    enum OnFailure {
+      CRASH_ON_FAILURE,
+      THROW_ON_FAILURE,
+      DUMP_ON_FAILURE,
+      ON_FAILURE_COUNT
+    };
 
     DisallowJavascriptExecutionScope(Isolate* isolate, OnFailure on_failure);
     ~DisallowJavascriptExecutionScope();
@@ -8476,7 +8481,10 @@ class V8_EXPORT Isolate {
 
    private:
     OnFailure on_failure_;
-    void* internal_;
+    Isolate* isolate_;
+
+    static int disallow_scopes_[ON_FAILURE_COUNT];
+    static bool was_execution_allowed_;
   };
 
   /**
@@ -8494,9 +8502,10 @@ class V8_EXPORT Isolate {
         const AllowJavascriptExecutionScope&) = delete;
 
    private:
-    void* internal_throws_;
-    void* internal_assert_;
-    void* internal_dump_;
+    Isolate* isolate_;
+    bool was_execution_allowed_assert_;
+    bool was_execution_allowed_throws_;
+    bool was_execution_allowed_dump_;
   };
 
   /**

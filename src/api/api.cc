@@ -8656,24 +8656,24 @@ void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {
   isolate->SetPrepareStackTraceCallback(callback);
 }
 
+int Isolate::DisallowJavascriptExecutionScope::disallow_scopes_[] = {0, 0, 0};
+bool Isolate::DisallowJavascriptExecutionScope::was_execution_allowed_ = false;
+
 Isolate::DisallowJavascriptExecutionScope::DisallowJavascriptExecutionScope(
     Isolate* isolate,
     Isolate::DisallowJavascriptExecutionScope::OnFailure on_failure)
-    : on_failure_(on_failure) {
+    : on_failure_(on_failure), isolate_(isolate) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  disallow_scopes_[on_failure] += 1;
   switch (on_failure_) {
     case CRASH_ON_FAILURE:
-      internal_ = reinterpret_cast<void*>(
-          new i::DisallowJavascriptExecution(i_isolate));
+      i::AllowJavascriptExecution::Close(i_isolate, false);
       break;
     case THROW_ON_FAILURE:
-      DCHECK_EQ(THROW_ON_FAILURE, on_failure);
-      internal_ =
-          reinterpret_cast<void*>(new i::ThrowOnJavascriptExecution(i_isolate));
+      i::NoThrowOnJavascriptExecution::Close(i_isolate, false);
       break;
     case DUMP_ON_FAILURE:
-      internal_ =
-          reinterpret_cast<void*>(new i::DumpOnJavascriptExecution(i_isolate));
+      i::NoDumpOnJavascriptExecution::Close(i_isolate, false);
       break;
     default:
       UNREACHABLE();
@@ -8681,36 +8681,43 @@ Isolate::DisallowJavascriptExecutionScope::DisallowJavascriptExecutionScope(
 }
 
 Isolate::DisallowJavascriptExecutionScope::~DisallowJavascriptExecutionScope() {
-  switch (on_failure_) {
-    case CRASH_ON_FAILURE:
-      delete reinterpret_cast<i::DisallowJavascriptExecution*>(internal_);
-      break;
-    case THROW_ON_FAILURE:
-      delete reinterpret_cast<i::ThrowOnJavascriptExecution*>(internal_);
-      break;
-    case DUMP_ON_FAILURE:
-      delete reinterpret_cast<i::DumpOnJavascriptExecution*>(internal_);
-      break;
-    default:
-      UNREACHABLE();
+  disallow_scopes_[on_failure_] -= 1;
+  if (disallow_scopes_[on_failure_] == 0) {
+    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
+    switch (on_failure_) {
+      case CRASH_ON_FAILURE:
+        i::AllowJavascriptExecution::Open(i_isolate, &was_execution_allowed_);
+        break;
+      case THROW_ON_FAILURE:
+        i::NoThrowOnJavascriptExecution::Open(i_isolate,
+                                              &was_execution_allowed_);
+        break;
+      case DUMP_ON_FAILURE:
+        i::NoDumpOnJavascriptExecution::Open(i_isolate,
+                                             &was_execution_allowed_);
+        break;
+      default:
+        UNREACHABLE();
+    }
   }
 }
 
 Isolate::AllowJavascriptExecutionScope::AllowJavascriptExecutionScope(
-    Isolate* isolate) {
+    Isolate* isolate)
+    : isolate_(isolate) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  internal_assert_ =
-      reinterpret_cast<void*>(new i::AllowJavascriptExecution(i_isolate));
-  internal_throws_ =
-      reinterpret_cast<void*>(new i::NoThrowOnJavascriptExecution(i_isolate));
-  internal_dump_ =
-      reinterpret_cast<void*>(new i::NoDumpOnJavascriptExecution(i_isolate));
+  i::AllowJavascriptExecution::Open(i_isolate, &was_execution_allowed_assert_);
+  i::NoThrowOnJavascriptExecution::Open(i_isolate,
+                                        &was_execution_allowed_throws_);
+  i::NoDumpOnJavascriptExecution::Open(i_isolate, &was_execution_allowed_dump_);
 }
 
 Isolate::AllowJavascriptExecutionScope::~AllowJavascriptExecutionScope() {
-  delete reinterpret_cast<i::AllowJavascriptExecution*>(internal_assert_);
-  delete reinterpret_cast<i::NoThrowOnJavascriptExecution*>(internal_throws_);
-  delete reinterpret_cast<i::NoDumpOnJavascriptExecution*>(internal_dump_);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
+  i::AllowJavascriptExecution::Close(i_isolate, was_execution_allowed_assert_);
+  i::NoThrowOnJavascriptExecution::Close(i_isolate,
+                                         was_execution_allowed_throws_);
+  i::NoDumpOnJavascriptExecution::Close(i_isolate, was_execution_allowed_dump_);
 }
 
 Isolate::SuppressMicrotaskExecutionScope::SuppressMicrotaskExecutionScope(
