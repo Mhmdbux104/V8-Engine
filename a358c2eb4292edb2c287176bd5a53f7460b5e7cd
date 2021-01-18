@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6b593c_7e4e7b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-18T14:37:30Z",
+      "side": 1,
+      "message": "Thanks for adding a test. Two nits, mostly for next time.",
+      "revId": "a358c2eb4292edb2c287176bd5a53f7460b5e7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,52 @@
       "message": "Thanks for the reviews. Unless Jakob has comments on the last CL, I will submit soon.",
       "revId": "6aa1986fa1f844fda9c050c3fdffa85eb5db6596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc293099_1b2377ee",
+        "filename": "test/mjsunit/wasm/loop-unrolling.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-18T14:37:30Z",
+      "side": 1,
+      "message": "nit: please update the copyright year when copying license headers to new files :-)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6aa1986fa1f844fda9c050c3fdffa85eb5db6596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d420e30b_c9cbeae0",
+        "filename": "test/mjsunit/wasm/module-memory.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-18T14:37:30Z",
+      "side": 1,
+      "message": "nit: a test can have more than one `// Flags:` line, which helps maintain 80col formatting",
+      "range": {
+        "startLine": 5,
+        "startChar": 79,
+        "endLine": 5,
+        "endChar": 100
+      },
+      "revId": "6aa1986fa1f844fda9c050c3fdffa85eb5db6596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
