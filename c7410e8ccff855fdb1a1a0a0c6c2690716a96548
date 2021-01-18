@@ -88,6 +88,24 @@
       "parentUuid": "fbcff1a4_584d3a9c",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ff1f7a_89a9fe20",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T08:48:01Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I\u0027m not seeing the graph you\u0027re seeing, when I try implementing it, this is what I get: https://screenshot.googleplex.com/5EA64incTt4uzuh\n\nIn particular, I don\u0027t see why you would say that \"min_capacity\u003d524287 \u003d\u003e NewCapacity(...)\u003d2097148\"; 524287 is clearly less than 349525. Are you accidentally using two different values of kGrowthFactor? I get your graph if I do (kMaxGrowth / (kGrowthFactor - 2))...",
+      "parentUuid": "11f3f6d9_e06ba772",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
