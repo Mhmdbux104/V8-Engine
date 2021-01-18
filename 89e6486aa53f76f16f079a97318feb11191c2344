@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd9a093_f468ba9a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T13:47:55Z",
+      "side": 1,
+      "message": "After getting rid of home_object_variable_, the only thing needed here is setting is_block_scope_for_object_literal_ (since that wouldn\u0027t be otherwise tracked).",
+      "parentUuid": "382f9a56_f413b37d",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 3
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a138556_e25b829f",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-01-13T09:26:14Z",
       "side": 1,
       "message": "nit: use base::Optional rather than std::unique_ptr, to avoid malloc overheads.",
+      "range": {
+        "startLine": 2629,
+        "startChar": 7,
+        "endLine": 2629,
+        "endChar": 17
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2695a543_1c6ca317",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2629,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T13:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a138556_e25b829f",
       "range": {
         "startLine": 2629,
         "startChar": 7,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c332af9f_97cf25f8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T13:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4913ac8_5cca1da6",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2712,
+        "endChar": 11
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46136d5_6eb1beb7",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-01-15T13:28:49Z",
       "side": 1,
       "message": "this might be better as a three-valued enum",
+      "range": {
+        "startLine": 1380,
+        "startChar": 35,
+        "endLine": 1380,
+        "endChar": 65
+      },
+      "revId": "89e6486aa53f76f16f079a97318feb11191c2344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b921dabb_c1495215",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T13:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46136d5_6eb1beb7",
       "range": {
         "startLine": 1380,
         "startChar": 35,
