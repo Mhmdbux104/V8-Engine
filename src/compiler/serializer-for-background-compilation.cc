@@ -2146,9 +2146,9 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
         } else {
           // Call; target is feedback cell or callee.
           if (target->IsFeedbackCell() &&
-              target->AsFeedbackCell().value().IsFeedbackVector()) {
-            FeedbackVectorRef vector =
-                target->AsFeedbackCell().value().AsFeedbackVector();
+              target->AsFeedbackCell().value().has_value() &&
+              target->AsFeedbackCell().value()) {
+            FeedbackVectorRef vector = *target->AsFeedbackCell().value();
             vector.Serialize();
             VirtualClosure virtual_closure(
                 vector.shared_function_info().object(), vector.object(),
