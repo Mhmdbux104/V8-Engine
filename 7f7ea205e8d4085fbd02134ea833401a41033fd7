@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a6b475_9066b8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Thanks Nico, Georg for the comments. Uploaded a new patch set, and I have a question on two comments.",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

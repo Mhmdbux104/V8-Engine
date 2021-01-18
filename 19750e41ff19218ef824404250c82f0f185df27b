@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44354863_824d11ec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c50be72_862c92e5",
+      "range": {
+        "startLine": 4073,
+        "startChar": 28,
+        "endLine": 4073,
+        "endChar": 48
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a4606d_67e4c405",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "We might want to use TRACE_BROKER_MISSING here to print a warning.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daabc21f_5eea1d6e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a4606d_67e4c405",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326861ac_b2e57b25",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4159,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbfe44b_f50096b3",
+      "range": {
+        "startLine": 4159,
+        "startChar": 31,
+        "endLine": 4159,
+        "endChar": 51
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d217dd_d132bd2a",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b291638b_1cf4658b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d217dd_d132bd2a",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f181a204_a5bc452a",
@@ -128,6 +212,24 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "Maybe defining this as a wrapper isn\u0027t such a good idea after all since it will make it hard to diagnose errors. When return_value unexpectedly is nullptr, we no longer see where we went wrong. How about deciding (in what is currently called TryGetOrCreateData) whether to crash or return nullptr based on a crash_on_error argument?\n\nE.g. line 2757 would become:\n\n  CHECK(!crash_on_error);\n  return nullptr;",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab49b833_0db9cb99",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Really great point. Done.",
+      "parentUuid": "f181a204_a5bc452a",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9be60c_b5557815",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74597535_4bd1b967",
+      "range": {
+        "startLine": 2729,
+        "startChar": 0,
+        "endLine": 2730,
+        "endChar": 44
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d882652_2aef901d",
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea0a9da_2a202ef2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d882652_2aef901d",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e12a50_a0677ec2",
@@ -185,6 +329,24 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "You probably want to return nullptr if this is false rather than crash.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c9a171_91234aa2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "I must confess that I don\u0027t even understand what that would mean at this point. I think this check is guaranteeing the invariants around what it means to be a \"possibly background serialized object.\" Why should I allow that invariant to fail?",
+      "parentUuid": "07e12a50_a0677ec2",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76d5eae_9edf0140",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand, why is it additional? I\u0027m creating it from an Object, so we didn\u0027t have one before.",
+      "parentUuid": "a88c5a96_9bde97c8",
+      "range": {
+        "startLine": 3507,
+        "startChar": 3,
+        "endLine": 3507,
+        "endChar": 68
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12ca3f0_4bff81a0",
@@ -225,6 +411,24 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "You could now turn this switch into a CHECK_NE(broker-\u003emode(), kRetired).",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c6740c_57363980",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12ca3f0_4bff81a0",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba0c684_9b6033f8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6742fff_24555862",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac941151_a963d6a1",
@@ -259,6 +481,30 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "Not needed.",
+      "range": {
+        "startLine": 119,
+        "startChar": 52,
+        "endLine": 119,
+        "endChar": 72
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a6e6f6_85caec6a",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac941151_a963d6a1",
       "range": {
         "startLine": 119,
         "startChar": 52,
@@ -292,6 +538,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f90b0b5_69a9e20e",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff9b8b2_198474ef",
+      "range": {
+        "startLine": 134,
+        "startChar": 52,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a12ecd_73ca5e4e",
@@ -305,6 +575,30 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "Not needed.",
+      "range": {
+        "startLine": 2150,
+        "startChar": 14,
+        "endLine": 2150,
+        "endChar": 66
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35935d97_c0e24e8e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a12ecd_73ca5e4e",
       "range": {
         "startLine": 2150,
         "startChar": 14,
@@ -338,6 +632,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3a6b25_f71ac074",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2328f47d_c3277044",
+      "range": {
+        "startLine": 2152,
+        "startChar": 48,
+        "endLine": 2152,
+        "endChar": 68
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d087db_871684cd",
@@ -351,6 +669,30 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "You\u0027re mixing two styles here, the obsolete \"synchronized_\" prefix and the newer kAcquireLoad (etc.) argument tag implicit in the DECL_RELEASE_ACQUIRE_ACCESSORS macro. Please remove the \"synchronized_\" prefix, and if reasonable remove the original getter/setter as well.",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527ea0a6_4fdc7247",
+        "filename": "src/objects/feedback-cell.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d087db_871684cd",
       "range": {
         "startLine": 31,
         "startChar": 33,
@@ -384,6 +726,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7911c87a_eabadf36",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Good point, thanks. In this case I\u0027ll keep it because it\u0027s queried so often. We\u0027ve learned over the fall that these show up.",
+      "parentUuid": "d5b2f488_ba12a1bb",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 49
+      },
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3231c53_bbc4b8db",
@@ -397,6 +763,24 @@
       "writtenOn": "2021-01-05T13:13:19Z",
       "side": 1,
       "message": "See my previous comment.",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc7699f_2dedb9f6",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3231c53_bbc4b8db",
       "revId": "19750e41ff19218ef824404250c82f0f185df27b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
