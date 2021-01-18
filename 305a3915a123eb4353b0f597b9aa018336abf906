@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7d8d1b_0709f3ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-18T13:04:11Z",
+      "side": 1,
+      "message": "LGTM with a suggestion to optimize the test a bit",
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496a210a_1a7a4e41",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-18T13:04:11Z",
+      "side": 1,
+      "message": "Can we build and instantiate the module once outside the loop and pass this as an argument?",
+      "range": {
+        "startLine": 213,
+        "startChar": 33,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba597c0_a1ec1fb6",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-18T13:04:11Z",
+      "side": 1,
+      "message": "nit: extra new line",
+      "revId": "305a3915a123eb4353b0f597b9aa018336abf906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
