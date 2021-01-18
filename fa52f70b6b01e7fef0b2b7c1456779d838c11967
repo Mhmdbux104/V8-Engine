@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883cb639_749840d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "Georg, Toon: would you mind taking another look?\n\nWe would like to land this this week.",
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fdd4b3_9ec98b61",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "This should not be needed because a packed map will look like a SMI, so VerifyPointer would skip it anyway.",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 34
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb047b8_2615d183",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "This DCHECK is always true because we checked for IsHeapObject above. Let\u0027s remove it.\n\nIn general it seems that we have too many map-related DCHECKs in places that are not concerned with maps at all. Maybe we should just keep this DCHECKs in verifying visitors and remove from all other visitors?",
+      "range": {
+        "startLine": 1077,
+        "startChar": 8,
+        "endLine": 1077,
+        "endChar": 66
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981b754a_db50b39a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1109,
+        "startChar": 7,
+        "endLine": 1109,
+        "endChar": 59
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e465d38_e9c67bbd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "This check can never trigger because we push only heap objects onto the marking worklist (packed maps look like a SMI and filtered out before pushing).",
+      "range": {
+        "startLine": 1832,
+        "startChar": 4,
+        "endLine": 1832,
+        "endChar": 45
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857807f6_a99b9d2e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "I think it should be simply DCHECK(!MapWord::IsPacked(...))",
+      "range": {
+        "startLine": 2755,
+        "startChar": 6,
+        "endLine": 2757,
+        "endChar": 53
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc6a3e7_9359005a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4337,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "This could be DCHECK(!MapWord::IsPacked((*slot).ptr());",
+      "range": {
+        "startLine": 4332,
+        "startChar": 6,
+        "endLine": 4337,
+        "endChar": 72
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256420dc_0f034190",
+        "filename": "src/objects/compressed-slots-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "// Simply forward to contains_value because map packing is not supported with pointer compiression.\nDCHECK(!V8_MAP_PACKING_BOOL);",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97056fe8_26d41510",
+        "filename": "src/objects/compressed-slots-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce290c1_e21d52eb",
+        "filename": "src/objects/compressed-slots-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183eb37f_3f546257",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3115,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "Are the new DCHECKS in this function leftovers from debugging?\n\nIf they needed please move them to the beginning of the corresponding functions as preconditions.",
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a5c544_45a34b84",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "Please fix the stale comment",
+      "range": {
+        "startLine": 673,
+        "startChar": 3,
+        "endLine": 675,
+        "endChar": 68
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a51a5d_3f9b8aef",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "Can we remove these DCHECKs or put them as pre/post conditions of functions?",
+      "range": {
+        "startLine": 805,
+        "startChar": 4,
+        "endLine": 805,
+        "endChar": 36
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea70b4a_03ba146c",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 812,
+        "startChar": 2,
+        "endLine": 812,
+        "endChar": 36
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18810fa_46088662",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 817,
+        "startChar": 4,
+        "endLine": 817,
+        "endChar": 36
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2ca484_f5f3ad03",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "This function does not fit into this class because it is on a higher level of abstraction.\nTaggedImpl shouldn\u0027t be concerned with specific roots.\n\nI checked the usages of this function. It seems that they are all in DCHECKs that can be adjusted to not use IsFillerMap",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fccc1ac_ef823068",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "How about naming this ClearField and adding a comment explaining why we need to use filler_map_word value for clearing?\n\n// This function sets the sentinel value in a deleted field. Thes sentinel has\n// to look like a proper standalone object because the slack tracking may\n// complete at any time. For this reason we use the filler map word.\n// If V8_MAP_PACKING is enabled, then the filler map word is a packed filler map.\n// Otherwise, the filler map word is the same as the filler map.\nvoid ClearField(Isolate* isolate, JSObject object, FieldIndex index) {\n  MapWord filler_map_word \u003d ReadOnlyRoots(isolate).one_pointer_filler_map_word();\n  #ifndef V8_MAP_PACKING\n  DCHECK_EQ(filler_map_word, ReadOnlyRoots(isolate).one_pointer_filler_map);\n  #endif\n  ...\n}",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05688399_c45ea225",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-18T11:21:11Z",
+      "side": 1,
+      "message": "Instead of bailing out here, I think we should update GenerateFieldValueVerifier to handle the packed map value.\n\nIfdefScope can be used to conditionally emit #ifdef V8_MAP_PACKING",
+      "range": {
+        "startLine": 4590,
+        "startChar": 2,
+        "endLine": 4590,
+        "endChar": 44
+      },
+      "revId": "fa52f70b6b01e7fef0b2b7c1456779d838c11967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
