@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6000bec3_4b82ba44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-18T08:28:02Z",
+      "side": 1,
+      "message": "I replied to one of your other comments:\n\n\u003e Camillo and I discussed this before I started work on this and decided that this seems unnecessarily verbose. JSArrayConstructor with a type JSFunction makes it very clear that this is a Function. We don\u0027t necessarily say JSObjectArray or JSArrayObject, either.",
+      "parentUuid": "8dc874ef_4ce69746",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940e07a8_e75266c9",
@@ -429,6 +447,24 @@
       "side": 1,
       "message": "The point is to tie related sites in the code together. That way, one can easily find all spots that use all function instance types; and to add new types in the future, one only needs to update a single list instead of hunting down multiple spots.\n\nNot a blocker (thus leaving resolved), but I still think having a macro list would be an advantage.",
       "parentUuid": "b503130a_09f39198",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf889b1f_6d01fd61",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-18T08:28:02Z",
+      "side": 1,
+      "message": "This seems to optimize for *writing* code rather than *reading* code. Updating a single list is definitely useful but not having to go search for this list every time is also useful.",
+      "parentUuid": "4a449424_3aad0963",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
