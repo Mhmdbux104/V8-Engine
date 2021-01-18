@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694843f1_a56f17a5",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T14:48:22Z",
+      "side": 1,
+      "message": "Done (the else case doesn\u0027t contain anything interesting in that case though, since I don\u0027t want to do the same lookup just to be able to assert \"if was found, then it\u0027s a class scope\".",
+      "parentUuid": "f91ff5d9_e3bc48e9",
+      "range": {
+        "startLine": 254,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b0d5741_e74ae24e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-18T13:58:35Z",
       "side": 1,
       "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 2206,
+        "startChar": 2,
+        "endLine": 2206,
+        "endChar": 8
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21a5c36_d98b5898",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T14:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0d5741_e74ae24e",
       "range": {
         "startLine": 2206,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490ecc9f_bf449a50",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T14:48:22Z",
+      "side": 1,
+      "message": "As discussed, not doing this, since then I\u0027d need to check before every SetEnteredIf.\n\nHowever, moving the register allocation inside the MultipleEntryContextScope.",
+      "parentUuid": "6b00c8b1_7bee14e5",
+      "range": {
+        "startLine": 2691,
+        "startChar": 2,
+        "endLine": 2691,
+        "endChar": 42
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1345c3_93f7349f",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-01-18T13:58:35Z",
       "side": 1,
       "message": "nit: smth like object_literal_context_scope? Or is it obvious that it\u0027s the object literal scope from context (no pun intended)?",
+      "range": {
+        "startLine": 2751,
+        "startChar": 10,
+        "endLine": 2751,
+        "endChar": 23
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66916d4_92fad980",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-18T14:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1345c3_93f7349f",
       "range": {
         "startLine": 2751,
         "startChar": 10,
