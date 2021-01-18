@@ -16,6 +16,98 @@
       "message": "thanks for looking!\n\ndiff for the changes after the latest one (minus rebase):\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2563275/29..32",
       "revId": "520953830135f48e629191d6a708739f8b75fb65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91ff5d9_e3bc48e9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T13:58:35Z",
+      "side": 1,
+      "message": "could this entire lookup be guarded by `scope_type \u003d\u003d BLOCK_SCOPE`, with maybe a DCHECK that it correctly succeeds/fails in the `else` case?",
+      "range": {
+        "startLine": 254,
+        "startChar": 32,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0d5741_e74ae24e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T13:58:35Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 2206,
+        "startChar": 2,
+        "endLine": 2206,
+        "endChar": 8
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b00c8b1_7bee14e5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T13:58:35Z",
+      "side": 1,
+      "message": "you could make this base::Optional too, to get rid of the two Register variables above (you could do the register_allocator()-\u003eNewRegister() calls inside the MultipleEntryContextScope directly), and get rid of the scope \u003d\u003d nullptr check inside MultipleEntryContextScope too",
+      "range": {
+        "startLine": 2691,
+        "startChar": 2,
+        "endLine": 2691,
+        "endChar": 42
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1345c3_93f7349f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-18T13:58:35Z",
+      "side": 1,
+      "message": "nit: smth like object_literal_context_scope? Or is it obvious that it\u0027s the object literal scope from context (no pun intended)?",
+      "range": {
+        "startLine": 2751,
+        "startChar": 10,
+        "endLine": 2751,
+        "endChar": 23
+      },
+      "revId": "520953830135f48e629191d6a708739f8b75fb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
