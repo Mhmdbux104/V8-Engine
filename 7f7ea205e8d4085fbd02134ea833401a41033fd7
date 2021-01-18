@@ -176,6 +176,30 @@
       },
       "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b42f001_bba0d17a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T18:30:35Z",
+      "side": 1,
+      "message": "Double checking this since I made a mistake.\n`target` is a `base::Optional\u003cHeapObjectRef\u003e` and we already know `target.has_value()` because of line 2136.\n`target-\u003eIsFeedbackCell()` is equivalent to `target.value().IsFeedbackCell()`.\n`target-\u003eAsFeedbackCell().value()` would be calling FeedbackCell\u0027s value() which is a `base::Optional\u003cFeedbackVectorRef\u003e`. Then we want:\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value().has_value())\n```\n\nas we want to check if the `base::Optional\u003cFeedbackVectorRef\u003e` inside the FeedbackCell has a value.\n\nAn equivalent code would be:\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value())\n```",
+      "parentUuid": "d2dd5306_59acc684",
+      "range": {
+        "startLine": 2150,
+        "startChar": 14,
+        "endLine": 2150,
+        "endChar": 46
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
