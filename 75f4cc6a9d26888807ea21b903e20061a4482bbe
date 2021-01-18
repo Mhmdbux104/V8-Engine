@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dc874ef_4ce69746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T07:00:33Z",
+      "side": 1,
+      "message": "You probably missed this since it\u0027s hidden in the auto-resolved top-level comment, wdyt about more consistent naming? IMO the JS_X_CONSTRUCTOR naming hides the fact that these are all really JSFunctions.",
+      "parentUuid": "aefdc086_a8f4a4ff",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "940e07a8_e75266c9",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 14
@@ -393,6 +411,24 @@
       "side": 1,
       "message": "I don\u0027t see the advantage of adding more macros unless strictly necessary (like with the TQ instance types here). This is more verbose but makes it much easier to follow the code rather than having to search for this macro.",
       "parentUuid": "6aa255f5_5a144979",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a449424_3aad0963",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T07:00:33Z",
+      "side": 1,
+      "message": "The point is to tie related sites in the code together. That way, one can easily find all spots that use all function instance types; and to add new types in the future, one only needs to update a single list instead of hunting down multiple spots.\n\nNot a blocker (thus leaving resolved), but I still think having a macro list would be an advantage.",
+      "parentUuid": "b503130a_09f39198",
       "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
