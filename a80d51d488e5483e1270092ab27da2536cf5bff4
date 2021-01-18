@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eede6fac_ee9661bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-18T17:12:31Z",
+      "side": 1,
+      "message": "Hi Thibaud,\nThis CL seems to cause a failure on Mac arm64 simulator builder: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20debug%20builder/2062/overview\nIt doesn\u0027t close the tree, so I\u0027m not reverting it, but please take a look soon, thanks!",
+      "revId": "a80d51d488e5483e1270092ab27da2536cf5bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
