@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0d9f80_211d7298",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "Good idea, done (in node and operator++).",
+      "parentUuid": "53d4cd2c_a579ee96",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db403c86_86f126d0",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-15T08:37:34Z",
       "side": 1,
       "message": "There might not be a rest argument, so I\u0027d rather remove this comment.",
+      "range": {
+        "startLine": 3883,
+        "startChar": 20,
+        "endLine": 3883,
+        "endChar": 65
+      },
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "792c9ace_db9ef1bd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3883,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "There are rest arguments if we enter the loop.. I\u0027ll mention that rest args only exist in that case.",
+      "parentUuid": "db403c86_86f126d0",
       "range": {
         "startLine": 3883,
         "startChar": 20,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94537278_04eb7a1c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "Sure, that\u0027s (part of) the idea; but I wanted to do it in two steps. It\u0027s not obvious that the two forms are equivalent from reading the code, so I\u0027m adding the DCHECK first to catch any unexpected values. Once we have some confidence, we can update the loop form everywhere.\n\nThe second part of the idea is to have a convenient way to access parameters_without_receiver - not sure yet how helpful that is, but we\u0027ll see in the upcoming refactor.",
+      "parentUuid": "b76cfffd_9cd0cf2e",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4848c4e8_ab982bfb",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-01-15T08:37:34Z",
       "side": 1,
       "message": "Please format.",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7262475a_01c2bed1",
+        "filename": "test/mjsunit/regress/regress-1166136-0.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4848c4e8_ab982bfb",
       "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0228fd_2b56a62b",
+        "filename": "test/mjsunit/regress/regress-1166136-1.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "Done, but just to point out: the test was taken from the original bug report, and the values don\u0027t matter.",
+      "parentUuid": "6b8cc175_0cd3d975",
+      "range": {
+        "startLine": 19,
+        "startChar": 48,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d49b7dd5_1a899cd6",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-01-15T08:37:34Z",
       "side": 1,
       "message": "I don\u0027t see a difference to the previous test.",
+      "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f4604a_478954db",
+        "filename": "test/mjsunit/regress/regress-1166136-2.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T06:28:40Z",
+      "side": 1,
+      "message": "Good catch, editing fail on my part. One should\u0027ve been with rest args, one without. Fixed.",
+      "parentUuid": "d49b7dd5_1a899cd6",
       "revId": "c94212c31c838cc1c4eb8aa63fbc8d1ea0e9c4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
