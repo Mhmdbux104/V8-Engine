@@ -351,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd5d91b_e892a7c6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T17:40:50Z",
+      "side": 1,
+      "message": "The same situation for which we are introducing TryGetOrCreateData might also occur with an object that\u0027s on the HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST.\n\nSo here I\u0027d write\nif (mode() \u003d\u003d kSerialized) {\n  if (background_serialization \u003d\u003d BackgroundSerialization::kAllowed) {\n    ... create data ...\n  } else {\n    CHECK(!crash_on_error);\n    return nullptr;\n  }\n}",
+      "parentUuid": "d0c9a171_91234aa2",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88c5a96_9bde97c8",

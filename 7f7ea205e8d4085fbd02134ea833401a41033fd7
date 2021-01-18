@@ -16,6 +16,57 @@
       "message": "Thanks Nico, Georg for the comments. Uploaded a new patch set, and I have a question on two comments.",
       "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e95646_aeed2eef",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T17:40:50Z",
+      "side": 1,
+      "message": "I think this can be DCHECK_NOT_NULL now, since the \u0027true\u0027 argument to TryGetOrCreateData means we won\u0027t get nullptr back.",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2b1d31_ea2f2af5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T17:40:50Z",
+      "side": 1,
+      "message": "You need to return base::nullopt here if vector is nullptr. That was the point of TryGetOrCreateData ;)",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2913c1f_1e623ca4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-18T17:40:50Z",
+      "side": 1,
+      "message": "Let\u0027s remove this comment. It\u0027s out of place now and no longer very useful anyways.",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
