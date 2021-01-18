@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed9dc37_12059023",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T14:55:53Z",
+      "side": 0,
+      "message": "This if is missing from the method above (line 218, patchset 6). Was this on purpose? I can see that we do the same check in line 1284, but not doing this check on `BytecodeGraphBuilder::PrepareFrameState(Node* node, OutputFrameStateCombine combine)` would mean creating the liveness of the current offset too.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 2,
+        "endLine": 1244,
+        "endChar": 59
+      },
+      "revId": "8ba6fb7fbc743b58a1a08fb908daef4cbb487c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,92 @@
       "message": "Hi Georg and Santiago, ptal. This solution, while not without warts, preserves some consistency to the way we handle function-entry stack checks. Conceptually, both function-entry (FE) and OSR-entry (OE) stack checks happen just before the current bytecode. In the case of FE, that\u0027s the first bytecode of the function (offset 0). In the case of OE, that\u0027s the first bytecode of the OSR\u0027d loop header.",
       "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f71560_3b5e7d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T14:55:53Z",
+      "side": 1,
+      "message": "Overall LGTM, I have some comments",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf23a77_c4139898",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T14:55:53Z",
+      "side": 1,
+      "message": "nit: new line between methods",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f886ca7c_f55912ec",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T14:55:53Z",
+      "side": 1,
+      "message": "same nit here",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 1
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcd2999_0cbf9544",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-18T14:55:53Z",
+      "side": 1,
+      "message": "Suggestion: Move this part of the comment to PrepareFrameStateForFunctionEntryStackCheck to keep only OSR comments here.",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 236,
+        "endChar": 77
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
