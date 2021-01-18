@@ -16,6 +16,23 @@
       "message": "Hi Clemens,\nI\u0027m back porting this to 8.9.",
       "revId": "d5b63e4d601285d57594859216feade9c4f6873e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d58028_4d885694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-18T09:18:30Z",
+      "side": 1,
+      "message": "LGTM (assuming this does not need merge approval since it only affects big endian systems)",
+      "revId": "d5b63e4d601285d57594859216feade9c4f6873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
