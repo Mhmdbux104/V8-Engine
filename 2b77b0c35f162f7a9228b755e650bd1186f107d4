@@ -16,6 +16,23 @@
       "message": "nico ping",
       "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0a2313_e12568e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T09:17:56Z",
+      "side": 1,
+      "message": "compiler/ lgtm please wait for Nico.",
+      "revId": "2b77b0c35f162f7a9228b755e650bd1186f107d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

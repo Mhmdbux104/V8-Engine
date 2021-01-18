@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5942f789_421d4204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-18T09:17:56Z",
+      "side": 1,
+      "message": "Ugh right I did not see your reply 😊\n\nIMO the situation for your \u0027JSArrayObject\u0027 example is quite different, since almost everything is a JSArray. Here OTOH we have a limited and uncommon situation of JSFunction suddenly being split into multiple types. I still vote for the more explicit JS_X_CONSTRUCTOR_FUNCTION naming, having the 9 extra characters doesn\u0027t hurt and it may help every future reader.",
+      "parentUuid": "6000bec3_4b82ba44",
+      "revId": "75f4cc6a9d26888807ea21b903e20061a4482bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940e07a8_e75266c9",
