@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea363c35_7e4994a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-19T18:15:28Z",
+      "side": 1,
+      "message": "turbolizer revealed this interesting graph (https://gc.gy/78784850.png) for a fast call like `test(true)`.\n\nThis makes me feel suspicious about the receiver argument (undefined) as it seems that it is unconditionally wired into the fast call node as value 2, but then not handled in the effect control linearizer based on whether the function actually accepts a receiver. But then i have no idea why this would only show up on 32 bits.",
+      "parentUuid": "4018e5b5_4c9578ea",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be730b_da2ddcda",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "UndefinedConstant technically represents a tagged value, so I believe the MachineRepresentation::kTagged is the correct one in this case and I\u0027m fine with having the branch.",
       "parentUuid": "94be730b_da2ddcda",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e1d106_20b6ddbd",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-19T18:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbd832e_b2716d4a",
       "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
