@@ -16,6 +16,23 @@
       "message": "Adding adamk@ as OWNER for:\nsrc/execution/isolate.cc\nsrc/interpreter/bytecode-generator.cc\n\nIt looks like both adamk@ and cbruni@ are owners for:\ninclude/v8.h\nsrc/api.cc\nsrc/d8.cc\n\nSo I guess either of you could review for those. 😊\nThanks!",
       "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5838783f_e8384eb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-01-19T20:55:46Z",
+      "side": 1,
+      "message": "Given that the changes in interpreter/ and execution/ aren\u0027t trivial, I\u0027d rather someone with owners in those directories look at this change, rather than use my ENG_REVIEW_OWNERS powers here. mythria@ is in both those files, so should be able to fill in here. Apologies for the extra hop.",
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
