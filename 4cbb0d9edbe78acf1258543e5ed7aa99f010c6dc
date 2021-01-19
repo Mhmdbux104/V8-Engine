@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d06379_31fb4301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-01-19T19:37:09Z",
+      "side": 1,
+      "message": "2021-01-14 ECMA402 meeting decided to take PR500",
+      "revId": "4cbb0d9edbe78acf1258543e5ed7aa99f010c6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
