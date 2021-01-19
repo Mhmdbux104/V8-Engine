@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1e4ae6_f5471ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-19T10:54:44Z",
+      "side": 1,
+      "message": "I moved the serial number from the roots list to the isolate but that\u0027s causing tests to break. I\u0027d like to land this first before trying to fix the broken tests as it\u0027s a separate change and I don\u0027t want to keep rebasing this.",
+      "revId": "c9a1811484a8e5fc6741f46b81edcbf6b7b1443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

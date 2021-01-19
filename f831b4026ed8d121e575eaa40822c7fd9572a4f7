@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22cf41b5_c29d574d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-19T10:54:44Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "187f9a11_3d0239e1",
+      "range": {
+        "startLine": 1321,
+        "startChar": 36,
+        "endLine": 1321,
+        "endChar": 48
+      },
+      "revId": "f831b4026ed8d121e575eaa40822c7fd9572a4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5cf61d40_29a19710",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-18T08:34:15Z",
       "side": 1,
       "message": "Note: This could probably be directly an int by now, I don\u0027t see non C++ accesses anymore.",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 33
+      },
+      "revId": "f831b4026ed8d121e575eaa40822c7fd9572a4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca70718_dd24ed3e",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-19T10:54:44Z",
+      "side": 1,
+      "message": "this is stored in the roots list of the native context which requires it to be a tagged value.",
+      "parentUuid": "5cf61d40_29a19710",
       "range": {
         "startLine": 648,
         "startChar": 2,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "384f4c45_5f3bd998",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-19T10:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483a081a_adcdb173",
+      "revId": "f831b4026ed8d121e575eaa40822c7fd9572a4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618d04a4_b6543360",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-01-18T08:34:15Z",
       "side": 1,
       "message": "why not use negative values for this and then start normally at 0?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "f831b4026ed8d121e575eaa40822c7fd9572a4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549c3c39_80918003",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-19T10:54:44Z",
+      "side": 1,
+      "message": "because we store this as a Smi",
+      "parentUuid": "618d04a4_b6543360",
       "range": {
         "startLine": 29,
         "startChar": 0,
