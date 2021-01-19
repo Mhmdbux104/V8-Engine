@@ -1129,17 +1129,8 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     __ j(below, &stack_overflow);
 
     // If ok, push undefined as the initial value for all register file entries.
-    Label loop_header;
-    Label loop_check;
     __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
-    __ j(always, &loop_check, Label::kNear);
-    __ bind(&loop_header);
-    // TODO(rmcilroy): Consider doing more than one push per loop iteration.
-    __ Push(kInterpreterAccumulatorRegister);
-    // Continue loop if not done.
-    __ bind(&loop_check);
-    __ subq(rcx, Immediate(kSystemPointerSize));
-    __ j(greater_equal, &loop_header, Label::kNear);
+    __ PushMultipleTimes(kInterpreterAccumulatorRegister, rcx);
   }
 
   // If the bytecode array has a valid incoming new target or generator object
