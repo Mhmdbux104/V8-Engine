@@ -34,6 +34,24 @@
       "parentUuid": "979b2ffb_74e93330",
       "revId": "256efed27aa24930e7ddaf512d1c4a2e456f964b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85e6015_29599911",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-19T00:36:43Z",
+      "side": 1,
+      "message": "Nevermind, I am trying to call NumSlotsForWidth on the alignment value, which can be 0. I will fix that.",
+      "parentUuid": "ec95aa38_e045eee9",
+      "revId": "256efed27aa24930e7ddaf512d1c4a2e456f964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
