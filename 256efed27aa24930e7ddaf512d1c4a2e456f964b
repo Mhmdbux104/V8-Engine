@@ -16,6 +16,24 @@
       "message": "So this function gets called with bytes\u003d0 and in that case we need to return 1? That\u0027s surprising.",
       "revId": "256efed27aa24930e7ddaf512d1c4a2e456f964b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec95aa38_e045eee9",
+        "filename": "src/codegen/aligned-slot-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-19T00:29:43Z",
+      "side": 1,
+      "message": "That surprised me too! I didn\u0027t dig too deeply but you can see the test failures for patchset #2:\n\n    4   cctest                              0x0000000103fbde7d v8::internal::compiler::Frame::AllocateSpillSlot(int, int) + 413\n    5   cctest                              0x00000001053203e5 v8::internal::compiler::InstructionSelector::VisitStackSlot(v8::internal::compiler::Node*) + 53\n    6   cctest                              0x0000000105452638 v8::internal::compiler::InstructionSelector::VisitBlock(v8::internal::compiler::BasicBlock*) + 4888\n    7   cctest                              0x0000000105450b82 v8::internal::compiler::InstructionSelector::SelectInstructions() + 482\n\nI can try to skip the call at this call site to see if that helps matters.",
+      "parentUuid": "979b2ffb_74e93330",
+      "revId": "256efed27aa24930e7ddaf512d1c4a2e456f964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
