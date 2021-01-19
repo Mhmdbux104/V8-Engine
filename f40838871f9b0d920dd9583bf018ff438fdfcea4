@@ -16,6 +16,52 @@
       "message": "Thanks a lot for the comments, PTAL again. Decided to make both the Allow and Disallow variants store separate information for the OnFailure parameter (i.e. differentiate which behaviour should be allowed), I think that matches the previous behaviour.",
       "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e7303_ce9235ad",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8470,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T08:45:38Z",
+      "side": 1,
+      "message": "let\u0027s move this to a private const int, so that it\u0027s not part of the public API",
+      "range": {
+        "startLine": 8470,
+        "startChar": 6,
+        "endLine": 8470,
+        "endChar": 22
+      },
+      "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c371e93_4520ad9f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8670,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T08:45:38Z",
+      "side": 1,
+      "message": "Why not `i::DisallowJavascriptExecution::Open(i_isolate, \u0026was_execution_allowed_assert_);` ? Then you could skip the disallow_scopes_ count entirely",
+      "range": {
+        "startLine": 8670,
+        "startChar": 6,
+        "endLine": 8670,
+        "endChar": 59
+      },
+      "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
