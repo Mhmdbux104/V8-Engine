@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5eb170_fcf2cd31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-19T11:27:32Z",
+      "side": 1,
+      "message": "Could you write in the CL description what caused the revert, and how you fixed it?",
+      "revId": "625229d6e4a4977d2a910823e3e7604498f7e76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
