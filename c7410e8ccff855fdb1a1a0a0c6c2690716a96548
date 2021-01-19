@@ -124,6 +124,24 @@
       "parentUuid": "f1ff1f7a_89a9fe20",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b336ff_7be64994",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-19T09:08:05Z",
+      "side": 1,
+      "message": "Note that you can read min_capacity*kGrowthFactor below as \"min_capacity + min_capacity * (kGrowthFactor - 1)\" which is why we compare min_capacity with kMaxGrowth / (GrowthFactor - 1) or min_capacity * kGrowthFactor - 1 \u003c kMaxGrowth but since * could cause overflows we use / instead for security.",
+      "parentUuid": "59b95068_c112e831",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
