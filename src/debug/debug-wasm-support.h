@@ -22,6 +22,8 @@ class WasmFrame;
 class WasmInstanceObject;
 class WasmModuleObject;
 
+constexpr int kWasmDebugProxyMaps = 7;
+
 Handle<JSObject> GetWasmDebugProxy(WasmFrame* frame);
 
 std::unique_ptr<debug::ScopeIterator> GetWasmScopeIterator(WasmFrame* frame);
