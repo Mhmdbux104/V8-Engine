@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4018e5b5_4c9578ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T15:07:00Z",
+      "side": 1,
+      "message": "This is surprising indeed. It could be that we\u0027re hitting some unpopular code path in SimplifiedLowering with the current combination of representations we have for booleans.\nI\u0027d try debugging with Turbolizer to see if the \"false\" value is getting lost (or becomes true somehow) during the lowering phases. Please let me know if you got any success with this, otherwise I\u0027ll spend some time tomorrow to apply your patch and look around.",
+      "parentUuid": "ee3feebd_f83faa87",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6ed38f_be30a9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T15:07:00Z",
+      "side": 1,
+      "message": "Thanks for working on this and sorry for the late reply!\n\ntest/* already LGTM, for the compiler part the code looks okay to me, but let\u0027s dig into this boolean issue. It only appears on 32-bit architectures, right?\n\nI\u0027ll retrigger linux-rel, it seems to have timed out.",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94be730b_da2ddcda",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-01-14T23:10:15Z",
       "side": 1,
       "message": "Would it make more sense to add a void to undefined representation change instead of having this branch? Right now kVoid is typed as MachineRepr::Tagged, so that might need to be changed to MachineRepr::None or something? I\u0027m not entirely sure.",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbd832e_b2716d4a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T15:07:00Z",
+      "side": 1,
+      "message": "UndefinedConstant technically represents a tagged value, so I believe the MachineRepresentation::kTagged is the correct one in this case and I\u0027m fine with having the branch.",
+      "parentUuid": "94be730b_da2ddcda",
       "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
