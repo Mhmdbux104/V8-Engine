@@ -244,6 +244,24 @@
       "parentUuid": "6da3e084_fc487c93",
       "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a8428f_34479145",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-19T12:20:29Z",
+      "side": 1,
+      "message": "It was a nit, i.e. I can live with either. The style I described is used extensively in interpreter related code. It\u0027s possible that by now there are multiple styles.",
+      "parentUuid": "4cfb566f_bdbdfa54",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
