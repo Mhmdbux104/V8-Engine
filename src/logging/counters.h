@@ -653,6 +653,12 @@ class RuntimeCallCounter final {
   RuntimeCallCounter() : RuntimeCallCounter(nullptr) {}
   explicit RuntimeCallCounter(const char* name)
       : name_(name), count_(0), time_(0) {}
+  RuntimeCallCounter& operator=(const RuntimeCallCounter& other) V8_NOEXCEPT {
+    name_ = other.name_;
+    // The assignment operator should only be used during initialization.
+    DCHECK_EQ(0, other.count());
+    return *this;
+  }
   V8_NOINLINE void Reset();
   V8_NOINLINE void Dump(v8::tracing::TracedValue* value);
   void Add(RuntimeCallCounter* other);
@@ -669,9 +675,9 @@ class RuntimeCallCounter final {
   friend class RuntimeCallStats;
 
   const char* name_;
-  int64_t count_;
+  std::atomic<int64_t> count_;
   // Stored as int64_t so that its initialization can be deferred.
-  int64_t time_;
+  std::atomic<int64_t> time_;
 };
 
 // RuntimeCallTimer is used to keep track of the stack of currently active
