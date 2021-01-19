@@ -2432,13 +2432,17 @@ TEST_F(MachineOperatorReducerTest, Float64Atan2WithNaN) {
     Reduction const r =
         Reduce(graph()->NewNode(machine()->Float64Atan2(), p0, nan));
     ASSERT_TRUE(r.Changed());
-    EXPECT_EQ(nan, r.replacement());
+    EXPECT_THAT(r.replacement(),
+                IsFloat64Constant(NanSensitiveDoubleEq(
+                    std::numeric_limits<double>::quiet_NaN())));
   }
   {
     Reduction const r =
         Reduce(graph()->NewNode(machine()->Float64Atan2(), nan, p0));
     ASSERT_TRUE(r.Changed());
-    EXPECT_EQ(nan, r.replacement());
+    EXPECT_THAT(r.replacement(),
+                IsFloat64Constant(NanSensitiveDoubleEq(
+                    std::numeric_limits<double>::quiet_NaN())));
   }
 }
 
