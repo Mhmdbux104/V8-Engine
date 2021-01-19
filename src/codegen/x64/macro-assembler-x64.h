@@ -791,6 +791,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // to get the index into the root-array.
   void PushRoot(RootIndex index);
 
+  // Push the specified register 'count' times.
+  void PushMultipleTimes(Register src, Register count);
+
   // Compare the object in a register to a value and jump if they are equal.
   void JumpIfRoot(Register with, RootIndex index, Label* if_equal,
                   Label::Distance if_equal_distance = Label::kFar) {
