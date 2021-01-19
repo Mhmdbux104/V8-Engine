@@ -120,6 +120,30 @@
       },
       "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07070b9f_b0dfdb9c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-19T18:38:35Z",
+      "side": 1,
+      "message": "linter won\u0027t let me `#include \"src/base/template-utils.h\"` here. not sure what to do.",
+      "parentUuid": "cf9dc901_0e5f8dad",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
