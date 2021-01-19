@@ -159,7 +159,7 @@ static bool supportsSTFLE() {
 #endif
 }
 
-void CpuFeatures::ProbeImpl(bool cross_compile) {
+void CpuFeatures::ProbeImpl(bool cross_compile, const char* target_os) {
   supported_ |= CpuFeaturesImpliedByCompiler();
   icache_line_size_ = 256;
 

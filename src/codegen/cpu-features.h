@@ -87,11 +87,11 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
   CpuFeatures(const CpuFeatures&) = delete;
   CpuFeatures& operator=(const CpuFeatures&) = delete;
 
-  static void Probe(bool cross_compile) {
+  static void Probe(bool cross_compile, const char* target_os = nullptr) {
     STATIC_ASSERT(NUMBER_OF_CPU_FEATURES <= kBitsPerInt);
     if (initialized_) return;
     initialized_ = true;
-    ProbeImpl(cross_compile);
+    ProbeImpl(cross_compile, target_os);
   }
 
   static unsigned SupportedFeatures() {
@@ -127,7 +127,7 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
   static void FlushICache(void* start, size_t size);
 
   // Platform-dependent implementation.
-  static void ProbeImpl(bool cross_compile);
+  static void ProbeImpl(bool cross_compile, const char* target_os);
 
   static unsigned supported_;
   static unsigned icache_line_size_;

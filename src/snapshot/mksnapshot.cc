@@ -232,7 +232,7 @@ int main(int argc, char** argv) {
     return result;
   }
 
-  i::CpuFeatures::Probe(true);
+  i::CpuFeatures::Probe(true, i::FLAG_target_os);
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform.get());

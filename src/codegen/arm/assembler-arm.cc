@@ -198,7 +198,7 @@ static constexpr unsigned CpuFeaturesFromCompiler() {
 #endif
 }
 
-void CpuFeatures::ProbeImpl(bool cross_compile) {
+void CpuFeatures::ProbeImpl(bool cross_compile, const char* target_os) {
   dcache_line_size_ = 64;
 
   unsigned command_line = CpuFeaturesFromCommandLine();

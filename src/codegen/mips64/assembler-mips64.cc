@@ -66,7 +66,7 @@ static unsigned CpuFeaturesImpliedByCompiler() {
   return answer;
 }
 
-void CpuFeatures::ProbeImpl(bool cross_compile) {
+void CpuFeatures::ProbeImpl(bool cross_compile, const char* target_os) {
   supported_ |= CpuFeaturesImpliedByCompiler();
 
   // Only use statically determined features for cross compile (snapshot).

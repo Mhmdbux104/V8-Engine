@@ -122,7 +122,7 @@ bool OSHasAVXSupport() {
 
 }  // namespace
 
-void CpuFeatures::ProbeImpl(bool cross_compile) {
+void CpuFeatures::ProbeImpl(bool cross_compile, const char* target_os) {
   base::CPU cpu;
   CHECK(cpu.has_sse2());  // SSE2 support is mandatory.
   CHECK(cpu.has_cmov());  // CMOV support is mandatory.
