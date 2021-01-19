@@ -16,6 +16,24 @@
       "message": "Sorry, I\u0027m wondering the same here. Why do we need one alignment slot when we don\u0027t care about alignment?",
       "revId": "18768bb35d21095e98b3e0db8d163c9fc42fa9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf41897_08dbb185",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-19T18:16:39Z",
+      "side": 1,
+      "message": "A better name would be \"alignment_in_slots\" but I\u0027ve reworked this code to try to make it clearer. I also added a TODO to add some unit tests, which I think won\u0027t be too hard for this class.",
+      "parentUuid": "7fdfbd4f_b23ccc0b",
+      "revId": "18768bb35d21095e98b3e0db8d163c9fc42fa9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
