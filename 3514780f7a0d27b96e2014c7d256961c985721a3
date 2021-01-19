@@ -16,6 +16,46 @@
       "message": "Rebased now that Nico\u0027s CL has landed. PTAL thanks.",
       "revId": "3514780f7a0d27b96e2014c7d256961c985721a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f8717d_5a7d584c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-19T12:22:56Z",
+      "side": 1,
+      "message": "LGTM % comment.\n\nThanks",
+      "revId": "3514780f7a0d27b96e2014c7d256961c985721a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4283be6d_49ea4807",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-19T12:22:56Z",
+      "side": 1,
+      "message": "So the idea is that we start in kUnserialized, then Serialize() is called on the main thread which transitions into kSerializedOnMainThread and eventually go into kFullySerialized when additionally SerializeOnBackground is called from the background thread?\n\nCan you please add a short comment mentioning that?",
+      "range": {
+        "startLine": 787,
+        "startChar": 2,
+        "endLine": 787,
+        "endChar": 80
+      },
+      "revId": "3514780f7a0d27b96e2014c7d256961c985721a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
