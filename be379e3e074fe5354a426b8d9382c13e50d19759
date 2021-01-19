@@ -33,6 +33,24 @@
       "message": "In these spots, please add a comment explaining why we are guaranteed to get a NC. Did you consider a runtime check() instead of assert()?",
       "revId": "be379e3e074fe5354a426b8d9382c13e50d19759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07833101_360c28ae",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2021-01-19T20:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4c1642_378cad0b",
+      "revId": "be379e3e074fe5354a426b8d9382c13e50d19759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
