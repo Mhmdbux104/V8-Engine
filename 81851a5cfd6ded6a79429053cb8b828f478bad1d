@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84b8b73_b88d1738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T12:33:45Z",
+      "side": 1,
+      "message": "LAB?",
+      "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d82ae3ca_9cc58cee",
@@ -14,6 +31,40 @@
       "writtenOn": "2021-01-19T12:08:42Z",
       "side": 1,
       "message": "Jakob, PTAL -- I\u0027m resurrecting this as a templating approach, rather than a runtime one like the previous landed approach, to stay consistent with other LocalIsolate code (particularly where this calls into templated code). Eventually we\u0027ll want to move the entire deserializer to LocalIsolate-only, but there are currently blockers for that on the heap side.",
+      "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8d56f8_59bb17ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T12:33:45Z",
+      "side": 1,
+      "message": "Mostly-rubberstamped lgtm, with comments below.",
+      "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a116959_590dc645",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T12:33:45Z",
+      "side": 1,
+      "message": "So there\u0027s a lot of these methods that exist only for serializer templatization and are all UNREACHABLE. Will they be removed again sometime soon? Could we ensure somehow that it\u0027s easy to find them again, e.g. by using a new dedicated UNREACHABLE_XXX macro?",
       "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
