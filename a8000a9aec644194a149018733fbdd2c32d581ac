@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07224823_c475c538",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19806eea_10020250",
+      "range": {
+        "startLine": 1490,
+        "startChar": 2,
+        "endLine": 1490,
+        "endChar": 44
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a76b34b2_16857ab3",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-16T08:40:23Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 1503,
+        "startChar": 2,
+        "endLine": 1503,
+        "endChar": 44
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042ff57d_61c62543",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76b34b2_16857ab3",
       "range": {
         "startLine": 1503,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1e68d3_b065bde3",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9ffbfc_ca8d463f",
+      "range": {
+        "startLine": 684,
+        "startChar": 1,
+        "endLine": 684,
+        "endChar": 64
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17a80c8_4d3fb743",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-16T08:40:23Z",
       "side": 1,
       "message": "It is okay to put such assertions into GC code, but other visitors (that are outside src/heap) should be concerned with map packing.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3c9302_94bf8bcd",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17a80c8_4d3fb743",
       "range": {
         "startLine": 52,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "138ef282_4d6eab6e",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f609d034_f9ed22a7",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb135891_04610676",
@@ -129,6 +249,30 @@
       "writtenOn": "2020-12-16T08:40:23Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 811,
+        "startChar": 2,
+        "endLine": 811,
+        "endChar": 41
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345d12c5_2e0b0be9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb135891_04610676",
       "range": {
         "startLine": 811,
         "startChar": 2,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dc3a68_7bf3bbdf",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50048f05_6278607c",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 55
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "427e1a72_5ce47eb3",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f4a623_f46f60eb",
+        "filename": "test/unittests/execution/microtask-queue-unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427e1a72_5ce47eb3",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 63
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32b6e9ee_a684ff60",
@@ -198,6 +390,30 @@
       "writtenOn": "2020-12-16T08:40:23Z",
       "side": 1,
       "message": "We should probably change the GetMapValue generator to either assert that there is no map packing or to unpack the map after running the accessor [2].\n\nThat would allow us to remove these assertions.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/torque/class-debug-reader-generator.cc;l\u003d257;drc\u003d21b585165f441c461a203f838faf0787b873202f\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:out/Debug/gen/v8/torque-generated/class-debug-readers.cc;l\u003d80;drc\u003d2565475c8d30c7fc57e307fa2cf1357c2db5a905",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 58
+      },
+      "revId": "a8000a9aec644194a149018733fbdd2c32d581ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221ef83f_9453b8b3",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-19T16:11:12Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve already inserted an extra line of code in GetMapValue to unpack the mapword before return. I\u0027ll just remove this assertion.",
+      "parentUuid": "32b6e9ee_a684ff60",
       "range": {
         "startLine": 152,
         "startChar": 2,
