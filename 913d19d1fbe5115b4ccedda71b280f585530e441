@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d8779d_6ebc4644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T13:24:53Z",
+      "side": 1,
+      "message": "PTAL - see the CL message for reasoning. Wdyt?",
+      "revId": "913d19d1fbe5115b4ccedda71b280f585530e441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
