@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a5d3bc_79b7402c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Partially fixed for Georg to gather something.\nI still have more comments from Santiago to address, and I will try a refactoring of TryGetOrCreateData.",
+      "revId": "75ac8b590369b1589392b0a4ca29e65027e09f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

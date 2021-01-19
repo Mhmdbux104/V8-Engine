@@ -75,6 +75,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "812aa9f1_04c7ddf1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Ah, clearly so, thanks.",
+      "parentUuid": "e4e95646_aeed2eef",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de2b1d31_ea2f2af5",
@@ -88,6 +106,24 @@
       "writtenOn": "2021-01-18T17:40:50Z",
       "side": 1,
       "message": "You need to return base::nullopt here if vector is nullptr. That was the point of TryGetOrCreateData ;)",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aea15eb_e21de20c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de2b1d31_ea2f2af5",
       "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +151,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0a7872_00348719",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4541a7_a529194b",
+      "range": {
+        "startLine": 3513,
+        "startChar": 2,
+        "endLine": 3513,
+        "endChar": 36
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2913c1f_1e623ca4",
@@ -132,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62369368_8568d515",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2913c1f_1e623ca4",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e195889_8457425c",
@@ -145,6 +223,30 @@
       "writtenOn": "2021-01-18T18:04:49Z",
       "side": 1,
       "message": "As a super nit: here and in the other cases you can omit the `.has_value()` for base::Optional and just write `if (value()) {`",
+      "range": {
+        "startLine": 3925,
+        "startChar": 13,
+        "endLine": 3925,
+        "endChar": 25
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73825564_cb3b9dd7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3925,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e195889_8457425c",
       "range": {
         "startLine": 3925,
         "startChar": 13,

@@ -369,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562298de_9258fbab",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-19T14:32:05Z",
+      "side": 1,
+      "message": "Okay. Done. But this function is not to my liking. I\u0027m going to upload this and then try an idea Nico suggested: case on the broker serialization mode which separates this logic more cleanly.",
+      "parentUuid": "efd5d91b_e892a7c6",
+      "revId": "19750e41ff19218ef824404250c82f0f185df27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88c5a96_9bde97c8",
