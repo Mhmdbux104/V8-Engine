@@ -121,6 +121,24 @@
       "parentUuid": "8132918c_64ac9869",
       "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a666a03_9b6362bd",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-19T09:28:09Z",
+      "side": 1,
+      "message": "Ack. If we need a module ID for some other reason later, we can still refactor.",
+      "parentUuid": "02641266_68d67c35",
+      "revId": "6b5f46c5841c3eceac12afa3df058bbc3a9fcf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
