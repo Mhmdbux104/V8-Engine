@@ -106,6 +106,24 @@
       "parentUuid": "11f3f6d9_e06ba772",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b95068_c112e831",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-19T09:04:18Z",
+      "side": 1,
+      "message": "What is the issue you\u0027re trying to solve actually?\n\nThat what we\u0027ll grow by is \u003e maxgrowth? \"MaxGrowth\" is a limit on the next unused buffer space on the literal buffer after growing (overallocating). \"min_capacity\" is the space we need *now*, so that\u0027ll be used up. We compare maxgrowth with 3x min_capacity because we\u0027ll grow by 4x but we\u0027ll use up one of the min_capacity for the value we\u0027re adding right now, so the unused space after growing will be just 3x min_capacity; and if that\u0027s smaller than kMaxGrowth we\u0027ll grow by that.",
+      "parentUuid": "f1ff1f7a_89a9fe20",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
