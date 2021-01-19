@@ -79,6 +79,29 @@
       },
       "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9dc901_0e5f8dad",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T10:28:18Z",
+      "side": 1,
+      "message": "Actually, we can get rid of `count`, and just use base::fold for this:\n\nstatic constexpr int kOptionsArgCount \u003d base::fold(std::plus\u003c\u003e{}, 0, std::is_same\u003cFastApiCallbackOptions\u0026, Args\u003e::value...);",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
