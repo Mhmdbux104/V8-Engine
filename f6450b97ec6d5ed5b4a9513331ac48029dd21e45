@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29428427_e8624dde",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-19T17:58:52Z",
+      "side": 0,
+      "message": "Removed this check because zero-length ScopeInfos are no longer possible as of https://chromium-review.googlesource.com/c/v8/v8/+/2561598",
+      "revId": "f6450b97ec6d5ed5b4a9513331ac48029dd21e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
