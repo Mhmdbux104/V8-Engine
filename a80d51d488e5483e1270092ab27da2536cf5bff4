@@ -34,6 +34,23 @@
       "parentUuid": "eede6fac_ee9661bf",
       "revId": "a80d51d488e5483e1270092ab27da2536cf5bff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad7c0a5_d6d7cfd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-19T08:49:03Z",
+      "side": 1,
+      "message": "Note, this also broke compile on mac arm simulator:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20debug%20builder/2062",
+      "revId": "a80d51d488e5483e1270092ab27da2536cf5bff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
