@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82ae3ca_9cc58cee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T12:08:42Z",
+      "side": 1,
+      "message": "Jakob, PTAL -- I\u0027m resurrecting this as a templating approach, rather than a runtime one like the previous landed approach, to stay consistent with other LocalIsolate code (particularly where this calls into templated code). Eventually we\u0027ll want to move the entire deserializer to LocalIsolate-only, but there are currently blockers for that on the heap side.",
+      "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
