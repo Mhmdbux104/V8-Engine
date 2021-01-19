@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cc2ec0b_f0bd01d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-19T19:29:52Z",
+      "side": 1,
+      "message": "Putting the receiver in fixed my d8 test. I tried various combinations of fast arguments with receivers and callback options but I\u0027m now unable to reproduce the error that the cctest gives (it still unconditionally returns true). The graph for the failing test is a bit beyond me (https://gc.gy/78788551.png), but it seems to be a number of different implementations of checking if the parameter is true or false, based on whether its an int32, float, etc. The code in repr change seems to be correct, so my only guess is this: https://gc.gy/78789491.png The c call feeds directly into a Phi typed as kRepTagged, so it seems like there is a missing ChangeBitToTagged impl there?",
+      "parentUuid": "ea363c35_7e4994a9",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be730b_da2ddcda",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
