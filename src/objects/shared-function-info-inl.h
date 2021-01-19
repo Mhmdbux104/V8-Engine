@@ -230,6 +230,9 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, has_optimized_at_least_once,
                     SharedFunctionInfo::HasOptimizedAtLeastOnceBit)
 
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, num_tp_code_deopts,
+                    SharedFunctionInfo::NumTpCodeDeoptsBits)
+
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, may_have_cached_code,
                     SharedFunctionInfo::MayHaveCachedCodeBit)
 
