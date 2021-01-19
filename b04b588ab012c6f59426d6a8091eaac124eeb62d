@@ -16,6 +16,52 @@
       "message": "Hey Yang,\n\nFollowing up on the earlier review, I\u0027m changing the place where we cache the debug proxy maps to the native context, to align with what we do for other per-context maps.\nPlease take a look.\n\ncheers,\nBenedikt",
       "revId": "b04b588ab012c6f59426d6a8091eaac124eeb62d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8779e23c_ab85d0a7",
+        "filename": "src/debug/debug-wasm-support.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-19T13:28:00Z",
+      "side": 1,
+      "message": "but we could also use `static const int`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "b04b588ab012c6f59426d6a8091eaac124eeb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cfbaa0_6357e410",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4635,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-19T13:28:00Z",
+      "side": 1,
+      "message": "if we use an empty fixed array here we don\u0027t need to know how large this needs to be (and therefore not include the .h file), until later when we actually start using this.\n\nAlso would save 36 bytes for regular non-developers :P",
+      "range": {
+        "startLine": 4635,
+        "startChar": 51,
+        "endLine": 4635,
+        "endChar": 70
+      },
+      "revId": "b04b588ab012c6f59426d6a8091eaac124eeb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
