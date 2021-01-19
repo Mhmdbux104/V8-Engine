@@ -65,6 +65,11 @@ class V8_NODISCARD PerIsolateAssertScope {
 
   static bool IsAllowed(Isolate* isolate);
 
+  V8_EXPORT_PRIVATE static void Open(Isolate* isolate,
+                                     bool* was_execution_allowed);
+  V8_EXPORT_PRIVATE static void Close(Isolate* isolate,
+                                      bool was_execution_allowed);
+
  private:
   Isolate* isolate_;
   uint32_t old_data_;
@@ -314,7 +319,6 @@ using DisallowExceptions =
 using AllowExceptions =
     PerIsolateAssertScopeDebugOnly<NO_EXCEPTION_ASSERT, true>;
 
-// Explicit instantiation declarations.
 extern template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, false>;
 extern template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, true>;
 extern template class PerThreadAssertScope<SAFEPOINTS_ASSERT, false>;
