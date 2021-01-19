@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da387de8_7b4b58f5",
+        "filename": "src/debug/debug-wasm-support.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-19T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8779e23c_ab85d0a7",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "b04b588ab012c6f59426d6a8091eaac124eeb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1cfbaa0_6357e410",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-19T13:28:00Z",
       "side": 1,
       "message": "if we use an empty fixed array here we don\u0027t need to know how large this needs to be (and therefore not include the .h file), until later when we actually start using this.\n\nAlso would save 36 bytes for regular non-developers :P",
+      "range": {
+        "startLine": 4635,
+        "startChar": 51,
+        "endLine": 4635,
+        "endChar": 70
+      },
+      "revId": "b04b588ab012c6f59426d6a8091eaac124eeb62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b09074_4a52c46c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4635,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-19T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1cfbaa0_6357e410",
       "range": {
         "startLine": 4635,
         "startChar": 51,
