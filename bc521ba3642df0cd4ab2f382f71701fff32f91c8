@@ -33,6 +33,46 @@
       "message": "LGTM for src/init",
       "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e5ee0c_d892b2be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-01-19T06:27:54Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26d3227_570b7435",
+        "filename": "test/fuzzer/inspector/regress-1166549",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-01-19T06:27:54Z",
+      "side": 1,
+      "message": "For my understanding: Is there a reason why the regression test is implemented as a \"fuzzer test\" instead of a \"normal\" inspector test? Does the repro include a fuzzer modified harness?\n\nIIRC, plain inspector tests serve as corpus for the fuzzer. Do the tests in test/fuzzer/inspector also get added to the corpus?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
