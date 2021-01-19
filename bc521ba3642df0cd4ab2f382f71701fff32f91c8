@@ -121,6 +121,30 @@
       },
       "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5418cd_4b0cecba",
+        "filename": "test/fuzzer/inspector/regress-1166549",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-19T13:23:59Z",
+      "side": 1,
+      "message": "Ack, let\u0027s land it as a fuzzer regression test for now then.",
+      "parentUuid": "ad80adba_501f8273",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
