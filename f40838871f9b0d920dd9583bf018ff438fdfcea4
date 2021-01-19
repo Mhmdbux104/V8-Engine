@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7313f7ab_5a525139",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8470,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T13:56:06Z",
+      "side": 1,
+      "message": "Good point, thanks!\nBut I removed it anyway in the new implementation.",
+      "parentUuid": "399e7303_ce9235ad",
+      "range": {
+        "startLine": 8470,
+        "startChar": 6,
+        "endLine": 8470,
+        "endChar": 22
+      },
+      "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c371e93_4520ad9f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-19T08:45:38Z",
       "side": 1,
       "message": "Why not `i::DisallowJavascriptExecution::Open(i_isolate, \u0026was_execution_allowed_assert_);` ? Then you could skip the disallow_scopes_ count entirely",
+      "range": {
+        "startLine": 8670,
+        "startChar": 6,
+        "endLine": 8670,
+        "endChar": 59
+      },
+      "revId": "f40838871f9b0d920dd9583bf018ff438fdfcea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4854f01a_c030d45c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8670,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T13:56:06Z",
+      "side": 1,
+      "message": "Somehow I didn\u0027t realize the bool logic you came up with could be used for both the allow and disallow scopes. That\u0027s a great simplification, thanks!",
+      "parentUuid": "4c371e93_4520ad9f",
       "range": {
         "startLine": 8670,
         "startChar": 6,
