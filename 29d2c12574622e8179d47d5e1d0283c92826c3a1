@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c3daee_98f1ab61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-01-19T13:10:12Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nAs briefly mentioned during a sync meeting, here\u0027s a CL to enable the use of JSCVT in the builtins when cross compiling. Hopefully the approach is sound, we might want to generalise target information when cross-compiling sometimes, wiring down only `target_os` seemed OK to me for now though.\n\nThanks!\nPierre\n",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
