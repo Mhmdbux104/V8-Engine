@@ -26,3 +26,14 @@ extern class AccessorPair extends Struct {
   getter: Object;
   setter: Object;
 }
+
+@generateCppClass
+@generatePrint
+@generateBodyDescriptor
+extern class MegaDomHandler extends Struct {
+  // TODO(gsathya): Do we need to store this here? We can just read it directly
+  // from the native context.
+  validity_cell: Cell;
+  accessor: MaybeObject;
+  context: MaybeObject;
+}
