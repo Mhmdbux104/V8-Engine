@@ -16,6 +16,24 @@
       "message": "Could you write in the CL description what caused the revert, and how you fixed it?",
       "revId": "625229d6e4a4977d2a910823e3e7604498f7e76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5763da99_d5a8bdb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-19T11:31:40Z",
+      "side": 1,
+      "message": "I will, but I did not fix everything yet. I will ping when this is ready.",
+      "parentUuid": "7e5eb170_fcf2cd31",
+      "revId": "625229d6e4a4977d2a910823e3e7604498f7e76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
