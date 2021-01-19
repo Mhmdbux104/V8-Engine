@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87116f45_ba826dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e1a875_56e2dede",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6da4e4bc_f22ce032",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fb8400_fdcca153",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf23a77_c4139898",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f886ca7c_f55912ec",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-01-18T14:55:53Z",
       "side": 1,
       "message": "same nit here",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 1
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3941a4f_99c87be5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f886ca7c_f55912ec",
       "range": {
         "startLine": 231,
         "startChar": 0,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223ffee2_4fdc22f1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abcd2999_0cbf9544",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 236,
+        "endChar": 77
+      },
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da3e084_fc487c93",
@@ -134,6 +224,24 @@
       "writtenOn": "2021-01-18T15:55:35Z",
       "side": 1,
       "message": "Nit: I think this should becalled BuildOSREntryStackCheck to follow the convention in this code (e.g. see BuildLoopHeaderEnvironment).",
+      "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfb566f_bdbdfa54",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 1,
+      "message": "I would argue that BuildLoopHeaderEnvironment should be called MaybeBuildLoopHeaderEnvironment. That clarifies that the function only does something sometimes.\n\nNote that we also have MaybeBuildTierTierUpCheck and MaybeBuildIncrementInvocationCount, so there\u0027s convention for both ways in this file.\n\nIf you agree, I\u0027ll leave the current name.",
+      "parentUuid": "6da3e084_fc487c93",
       "revId": "db9bbce5547b98cf06ee113eee0a2c53e9d7028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

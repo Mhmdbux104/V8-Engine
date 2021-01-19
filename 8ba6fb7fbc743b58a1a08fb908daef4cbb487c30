@@ -22,6 +22,30 @@
       },
       "revId": "8ba6fb7fbc743b58a1a08fb908daef4cbb487c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b65624_2ad1fb1a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-19T11:27:50Z",
+      "side": 0,
+      "message": "Good point, I added it above and some dchecks for the specialized versions.",
+      "parentUuid": "bed9dc37_12059023",
+      "range": {
+        "startLine": 1244,
+        "startChar": 2,
+        "endLine": 1244,
+        "endChar": 59
+      },
+      "revId": "8ba6fb7fbc743b58a1a08fb908daef4cbb487c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
