@@ -16,6 +16,52 @@
       "message": "Thanks for fixing the comments! Let\u0027s wait for Toon\u0027s approval on the API before landing this.",
       "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b847ba_ac51dd68",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T09:41:17Z",
+      "side": 1,
+      "message": "drive-by nit: this non-specialized implementation doesn\u0027t need to exist I think?",
+      "range": {
+        "startLine": 360,
+        "startChar": 12,
+        "endLine": 360,
+        "endChar": 49
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b01d3ad_4d2dfe4c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-19T09:41:17Z",
+      "side": 1,
+      "message": "drive-by nit: would this be more readable as a pattern match for T? e.g.\n\n    template \u003ctypename T, typename... Rest\u003e\n    struct count\u003cT, T, Rest...\u003e : std::integral_constant\u003cint, 1 + count\u003cT, Rest...\u003e;\n    template \u003ctypename T, typename Head, typename... Rest\u003e\n    struct count\u003cT, Head, Rest...\u003e : count\u003cT, Rest\u003e;",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
