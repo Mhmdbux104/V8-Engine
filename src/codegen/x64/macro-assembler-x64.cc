@@ -1471,6 +1471,24 @@ void TurboAssembler::Push(Handle<HeapObject> source) {
   Push(kScratchRegister);
 }
 
+void MacroAssembler::PushMultipleTimes(Register src, Register count) {
+  Label loop_header, loop_checker;
+
+  // Push the last one (if required).
+  testl(count, Immediate(1 * kSystemPointerSize));
+  j(zero, &loop_checker, Label::kNear);
+  Push(src);
+  j(always, &loop_checker, Label::kNear);
+
+  // Push groups of two.
+  bind(&loop_header);
+  Push(src);
+  Push(src);
+  bind(&loop_checker);
+  subq(count, Immediate(2 * kSystemPointerSize));
+  j(greater_equal, &loop_header);
+}
+
 void TurboAssembler::PushArray(Register array, Register size, Register scratch,
                                PushArrayOrder order) {
   DCHECK(!AreAliased(array, size, scratch));
