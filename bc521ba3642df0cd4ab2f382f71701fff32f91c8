@@ -73,6 +73,30 @@
       },
       "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b7293c_7fe9ce74",
+        "filename": "test/fuzzer/inspector/regress-1166549",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-19T12:19:15Z",
+      "side": 1,
+      "message": "Yes, those tests would get added to the fuzzer corpus, but I didn\u0027t know how to trigger this from an inspector test. The fuzzer automatically terminates execution after two seconds (and this is not something encoded in the test itself). Do you know a way to trigger this from a regular inspector test?",
+      "parentUuid": "b26d3227_570b7435",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "bc521ba3642df0cd4ab2f382f71701fff32f91c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
