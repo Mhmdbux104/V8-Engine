@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a59c9_6cc714d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-19T14:15:10Z",
+      "side": 1,
+      "message": "Thanks for the plug, Toon!\n\nI also find Leszek\u0027s suggestion to give a nice simplification, and the whole discussion is very educational for me personally.",
+      "parentUuid": "292b95f8_7c205c75",
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b847ba_ac51dd68",
