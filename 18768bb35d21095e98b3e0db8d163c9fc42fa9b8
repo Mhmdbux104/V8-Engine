@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdfbd4f_b23ccc0b",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-19T10:40:07Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m wondering the same here. Why do we need one alignment slot when we don\u0027t care about alignment?",
+      "revId": "18768bb35d21095e98b3e0db8d163c9fc42fa9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
