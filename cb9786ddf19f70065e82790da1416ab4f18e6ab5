@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5e54c3_4b1c21da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-19T15:55:05Z",
+      "side": 1,
+      "message": "LGTM (with a probably non-actionable comment). Also, tsan is unhappy.",
+      "revId": "cb9786ddf19f70065e82790da1416ab4f18e6ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "932992c6_e5a4de1f",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-01-19T15:36:06Z",
       "side": 1,
       "message": "Assuming this is where all the wasm code comes from?",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 60
+      },
+      "revId": "cb9786ddf19f70065e82790da1416ab4f18e6ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4822746c_2bb4115a",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-19T15:55:05Z",
+      "side": 1,
+      "message": "Yes, this is all wasm code. It also includes wasm-to-js wrappers. Not sure if we want to put them in the \"other\" category. In that case, you would need to check the {code-\u003ekind()}.\nIf we decide to do this, we should also put js-to-wasm wrappers in \"other\". That would be {Code} objects with JS_TO_WASM_FUNCTION kind.\n\nBut I am not sure if we should do this. We could also leave it as-is, and count js-to-wasm code as JS, and wasm-to-js as wasm. Just wanted to bring this up in case anyone considers it important :)",
+      "parentUuid": "932992c6_e5a4de1f",
       "range": {
         "startLine": 213,
         "startChar": 34,
