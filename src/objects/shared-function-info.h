@@ -394,6 +394,8 @@ class SharedFunctionInfo
   // guide native-context-independent codegen.
   DECL_BOOLEAN_ACCESSORS(has_optimized_at_least_once)
 
+  DECL_INT32_ACCESSORS(num_tp_code_deopts)
+
   // True if a Code object associated with this SFI has been inserted into the
   // compilation cache. Note that the cache entry may be removed by aging,
   // hence the 'may'.
