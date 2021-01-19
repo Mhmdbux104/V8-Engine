@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26d2f6f_8492b6d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-19T15:36:06Z",
+      "side": 1,
+      "message": "Clemens PTAL\nPaul FYI for the format",
+      "revId": "cb9786ddf19f70065e82790da1416ab4f18e6ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932992c6_e5a4de1f",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-19T15:36:06Z",
+      "side": 1,
+      "message": "Assuming this is where all the wasm code comes from?",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 60
+      },
+      "revId": "cb9786ddf19f70065e82790da1416ab4f18e6ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
