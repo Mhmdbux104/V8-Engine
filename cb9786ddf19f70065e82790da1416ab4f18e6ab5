@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f29abdfb_1193036c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-19T16:37:22Z",
+      "side": 1,
+      "message": "Oh man the \u0027used\u0027 field of the bitfield on the CodeEntry is written to from the background thread while the new \u0027code_type\u0027 is being read. I guess technically fine but TSAN is rightly upset. Let me think about that",
+      "parentUuid": "cd5e54c3_4b1c21da",
+      "revId": "cb9786ddf19f70065e82790da1416ab4f18e6ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "932992c6_e5a4de1f",
         "filename": "src/profiler/profiler-listener.cc",
         "patchSetId": 2
