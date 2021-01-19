@@ -142,6 +142,24 @@
       "parentUuid": "59b95068_c112e831",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fb6328_545a180b",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1483522
+      },
+      "writtenOn": "2021-01-19T19:55:20Z",
+      "side": 1,
+      "message": "Thanks for the script in your screenshot, Leszek.  And thanks for the 3x/4x explanation, Toon.\n\nI unfortunately didn\u0027t save the script I used to generate my graphs, and now I can\u0027t reproduce them.  It looks like I mistyped something.  And now that I see the explanation about (min_capacity + min_capacity * (kGrowthFactor - 1)), the calculation makes sense to me.  Thanks again for the explanation, and my apologies for the spam.  Math is hard, indeed.  :)\n\nOne minor note, from your Python script, Leszek: np.linspace(0, 2 * MB) only generates 50 samples (see https://numpy.org/doc/stable/reference/generated/numpy.linspace.html).  But even if you increase it to 2*MB samples (or replace it with list(range(2*MB))), the graph still looks correct.",
+      "parentUuid": "c9b336ff_7be64994",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
