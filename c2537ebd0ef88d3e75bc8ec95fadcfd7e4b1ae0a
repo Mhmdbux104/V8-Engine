@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5332577_df2f676a",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-20T08:31:19Z",
+      "side": 0,
+      "message": "accidentally removed?",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 39
+      },
+      "revId": "c2537ebd0ef88d3e75bc8ec95fadcfd7e4b1ae0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
