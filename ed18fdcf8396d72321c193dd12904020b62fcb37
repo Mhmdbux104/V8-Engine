@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80816080_f0b5261c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-01-20T11:05:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ed18fdcf8396d72321c193dd12904020b62fcb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d761611_54daa550",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11336,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-01-20T11:05:52Z",
+      "side": 1,
+      "message": "Please note that we can\u0027t use the ENTER_V8 macros and friends here. This is still not a proper API function.\n\nThe reason is that the `DebugPropertyIterator` holds on to a Handle\u003cFixedArray\u003e for its keys and the underlying prototype iterator is also used in the handlified version. Introducing a HandleScope here would immediately nuke the iterator itself.\n\nGiven that this class is only available in the inspector, I feel that this shortcoming can be addressed later (if it can be fixed at all).",
+      "range": {
+        "startLine": 11333,
+        "startChar": 0,
+        "endLine": 11336,
+        "endChar": 59
+      },
+      "revId": "ed18fdcf8396d72321c193dd12904020b62fcb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
