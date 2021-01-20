@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb1a5b2_8fafd6d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-20T17:01:23Z",
+      "side": 1,
+      "message": "Georg, could you PTAL at the discussion in the comments? In short, it seems that calling code like `fast_api_call(false)` (where fast_api_call simply returns its argument), always returns true on x86. There doesn\u0027t seem to be any issue with this on x64. We both did some debugging and I suspect there\u0027s a simple omission in EffectControlLinearizer, but I\u0027m really out of ideas. Thanks!",
+      "revId": "87c216411311db08fca431cf817b9f5047d8e0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
