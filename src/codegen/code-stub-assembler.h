@@ -250,16 +250,17 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 #define CSA_ASSERT_BRANCH(csa, gen, ...) \
   (csa)->Assert(gen, #gen, __FILE__, __LINE__, CSA_ASSERT_ARGS(__VA_ARGS__))
 
-#define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)                    \
-  (csa)->Assert(                                                        \
-      [&]() -> TNode<BoolT> {                                           \
-        const TNode<Word32T> argc = (csa)->UncheckedParameter<Word32T>( \
-            Descriptor::kJSActualArgumentsCount);                       \
-        return (csa)->Op(argc, (csa)->Int32Constant(expected));         \
-      },                                                                \
-      "argc " #op " " #expected, __FILE__, __LINE__,                    \
-      {{SmiFromInt32((csa)->UncheckedParameter<Int32T>(                 \
-            Descriptor::kJSActualArgumentsCount)),                      \
+#define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)                          \
+  (csa)->Assert(                                                              \
+      [&]() -> TNode<BoolT> {                                                 \
+        const TNode<Word32T> argc = (csa)->UncheckedParameter<Word32T>(       \
+            Descriptor::kJSActualArgumentsCount);                             \
+        return (csa)->Op(                                                     \
+            argc, (csa)->Int32Constant(expected + kArgcAdditionForReceiver)); \
+      },                                                                      \
+      "argc " #op " " #expected, __FILE__, __LINE__,                          \
+      {{SmiFromInt32((csa)->UncheckedParameter<Int32T>(                       \
+            Descriptor::kJSActualArgumentsCount)),                            \
         "argc"}})
 
 #define CSA_ASSERT_JS_ARGC_EQ(csa, expected) \
@@ -3814,9 +3815,14 @@ class V8_EXPORT_PRIVATE CodeStubArguments {
   CodeStubArguments(CodeStubAssembler* assembler,
                     TorqueStructArguments torque_arguments)
       : assembler_(assembler),
-        argc_(torque_arguments.length),
         base_(torque_arguments.base),
-        fp_(torque_arguments.frame) {}
+        fp_(torque_arguments.frame) {
+    // CodeStubArguments requires argc including the receiver, but
+    // torque_arguments don't count the receiver in argc.
+    argc_ = assembler_->IntPtrAdd(
+        torque_arguments.length,
+        assembler_->IntPtrConstant(kArgcAdditionForReceiver));
+  }
 
   TNode<Object> GetReceiver() const;
   // Replaces receiver argument on the expression stack. Should be used only
@@ -3832,12 +3838,12 @@ class V8_EXPORT_PRIVATE CodeStubArguments {
   TNode<Object> AtIndex(int index) const;
 
   // Return the number of arguments (excluding the receiver).
-  TNode<IntPtrT> GetLength() const { return argc_; }
+  TNode<IntPtrT> GetLength() const;
   // Return the number of arguments (including the receiver).
   TNode<IntPtrT> GetLengthWithReceiver() const;
 
   TorqueStructArguments GetTorqueArguments() const {
-    return TorqueStructArguments{fp_, base_, argc_};
+    return TorqueStructArguments{fp_, base_, GetLength()};
   }
 
   TNode<Object> GetOptionalArgumentValue(TNode<IntPtrT> index,

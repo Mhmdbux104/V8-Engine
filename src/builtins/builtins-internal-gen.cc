@@ -748,6 +748,8 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
   auto actual_argc =
       UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
 
+  // Subtract receiver if it is included in the arguments count already.
+  actual_argc = Int32Sub(actual_argc, Int32Constant(kArgcAdditionForReceiver));
   TVARIABLE(Int32T, pushed_argc, actual_argc);
 
   TNode<SharedFunctionInfo> shared = LoadJSFunctionSharedFunctionInfo(target);

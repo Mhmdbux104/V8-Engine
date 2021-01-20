@@ -101,9 +101,10 @@ transitioning javascript builtin ArrayPrototypeShift(
   } label Slow {
     return GenericArrayShift(receiver);
   } label Runtime {
+    // CSA builtins expect the receiver to be included in argc.
     tail ArrayShift(
         context, LoadTargetFromFrame(), Undefined,
-        Convert<int32>(arguments.length));
+        Convert<int32>(arguments.length + kArgcAdditionForReceiver));
   }
 }
 }

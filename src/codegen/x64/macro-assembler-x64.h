@@ -40,12 +40,12 @@ enum class StackLimitKind { kInterruptStackLimit, kRealStackLimit };
 // Convenient class to access arguments below the stack pointer.
 class StackArgumentsAccessor {
  public:
-  // argc = the number of arguments not including the receiver.
+  // argc = the number of arguments including the receiver.
   explicit StackArgumentsAccessor(Register argc) : argc_(argc) {
     DCHECK_NE(argc_, no_reg);
   }
 
-  // Argument 0 is the receiver (despite argc not including the receiver).
+  // Argument 0 is the receiver.
   Operand operator[](int index) const { return GetArgumentOperand(index); }
 
   Operand GetArgumentOperand(int index) const;
