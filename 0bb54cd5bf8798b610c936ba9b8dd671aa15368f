@@ -186,6 +186,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3ff4a54_c9ac5bcd",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "Let\u0027s use Map here so a DCHECK will fail when used with a root_index that\u0027s not a map.",
+      "range": {
+        "startLine": 724,
+        "startChar": 34,
+        "endLine": 724,
+        "endChar": 44
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5171f0c3_c459e398",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 30
@@ -197,6 +220,199 @@
       "writtenOn": "2021-01-20T09:06:31Z",
       "side": 1,
       "message": "These DCHECKs just confused me for a while. Can we remove them? I should be able to use LoadRoot to get any map as TNode\u003cMap\u003e, even those three. Only if I want the packed map word instead, I would use LoadRootMapWord.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7259c5_2a974925",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "Please add a comment, e.g.\n\nIf map packing is enabled, LoadRoot for a root map returns the unpacked map word (i.e., the map). Use LoadRootMapWord to obtain the packed map word instead.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0112571e_d460e5bd",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "This should be BitcastWordToTagged.",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d74435c_132b76cc",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "The cast to Map seems wrong. I think you should just do \"return packed\" here.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f0ecc1_9a39b0cb",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "This is hard to read because the control flow depends on the macro. Can you do:\n\n\u003d\u003d\u003d\nif (V8_MAP_PACKING_BOOL \u0026\u0026 IsMapWord) return ReduceLoadMap(node);\n\nNodeProperties::ChangeOp(node, machine()-\u003eLoad(machine_type));\nreturn Changed(node);\n\u003d\u003d\u003d\n\nand then move the ChangeOp and the CHECK_EQ into ReduceLoadMap?\n\nAlternatively, always call ReduceLoadMap for maps and to the case split inside there:\n\n\u003d\u003d\u003d\nif (IsMapWord) return ReduceLoadMap(node);\n\nNodeProperties::ChangeOp(node, machine()-\u003eLoad(machine_type));\nreturn Changed(node);\n\u003d\u003d\u003d",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8d1351_2bf7df51",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "See comment above.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2b78e3_7d82c93b",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "We should CHECK that when we take the ReduceLoadMap path NeedsPoisoning is false.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77be958b_397809c9",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "and have a CHECK or DCHECK that access.type.Is(Type::SandboxedExternalPointer()) is also false.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5278f8da_8ee30652",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "This seems unnecessary.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09760d0d_3c949004",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "if (V8_MAP_PACKING_BOOL \u0026\u0026 ...)\n\nThen you can remove the #ifdef.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717176b3_37469e2a",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "Please delete empty line.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcca952_0791b8a8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:30:28Z",
+      "side": 1,
+      "message": "WasmGraphAssembler inherits from GraphAssembler. Can we remove this definiton?",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
