@@ -33,6 +33,24 @@
       "message": "LGTM. I guess none of this is performance critical, right? Otherwise you might want to switch to relaxed memory ordering to avoid some unneeded memory barriers on ARM.",
       "revId": "1b9b6e7389b1362ab03ec2ceeed06a1b352fa96d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952bd0d9_f6983527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-20T14:30:55Z",
+      "side": 1,
+      "message": "It\u0027s not perf critical so I think this is fine. Thanks!",
+      "parentUuid": "e1d42956_7fc0ea1b",
+      "revId": "1b9b6e7389b1362ab03ec2ceeed06a1b352fa96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
