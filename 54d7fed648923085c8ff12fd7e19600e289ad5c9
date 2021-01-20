@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2083fe1_6f06947b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-20T17:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b847ba_ac51dd68",
+      "range": {
+        "startLine": 360,
+        "startChar": 12,
+        "endLine": 360,
+        "endChar": 49
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b01d3ad_4d2dfe4c",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-01-19T09:41:17Z",
       "side": 1,
       "message": "drive-by nit: would this be more readable as a pattern match for T? e.g.\n\n    template \u003ctypename T, typename... Rest\u003e\n    struct count\u003cT, T, Rest...\u003e : std::integral_constant\u003cint, 1 + count\u003cT, Rest...\u003e;\n    template \u003ctypename T, typename Head, typename... Rest\u003e\n    struct count\u003cT, Head, Rest...\u003e : count\u003cT, Rest\u003e;",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b76838_623d3e64",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-20T17:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b01d3ad_4d2dfe4c",
       "range": {
         "startLine": 361,
         "startChar": 0,
@@ -160,6 +208,30 @@
       "side": 1,
       "message": "Ahhh, sorry, I didn\u0027t notice this was in \u0027include\u0027. In that case keep the count struct, we unfortunately can\u0027t pull in base methods here, however useful they might be.",
       "parentUuid": "07070b9f_b0dfdb9c",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f1db8_5683cab0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-20T17:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec62abe_bbb62be7",
       "range": {
         "startLine": 373,
         "startChar": 2,
