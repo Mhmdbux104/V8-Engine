@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70da6c11_4bd4d6fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-20T07:36:24Z",
+      "side": 1,
+      "message": "PTAL, first in a series to make the deoptimizer a bit easier to understand.",
+      "revId": "ed615b278c8dbf1264d3f54c98c1fd7cb813a17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
