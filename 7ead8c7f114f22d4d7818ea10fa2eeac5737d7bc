@@ -33,6 +33,24 @@
       "message": "Please add a regression test.\n\nBut see also the discussion on your Reland CL regarding another issue.",
       "revId": "7ead8c7f114f22d4d7818ea10fa2eeac5737d7bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387dbe92_9cf6fcde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-20T10:46:42Z",
+      "side": 1,
+      "message": "The reported failure in numfuzz wasm/memory_4gb_oob.js is the same issue.\nI am adding a regression test.",
+      "parentUuid": "66e74044_c773042f",
+      "revId": "7ead8c7f114f22d4d7818ea10fa2eeac5737d7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
