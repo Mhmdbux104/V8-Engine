@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "acbf1a28c324326015ea67dbefd1c86f10f90377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc50e2ec_252f4dc9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-20T09:49:47Z",
+      "side": 1,
+      "message": "It looks like this callback and the semaphore are not used anymore, can we remove them?",
+      "revId": "acbf1a28c324326015ea67dbefd1c86f10f90377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0d90aa_723ef566",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-20T09:49:47Z",
+      "side": 1,
+      "message": "Why baseline only? Don\u0027t we also want to take part in top tier recompilation?",
+      "range": {
+        "startLine": 2911,
+        "startChar": 41,
+        "endLine": 2911,
+        "endChar": 54
+      },
+      "revId": "acbf1a28c324326015ea67dbefd1c86f10f90377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
