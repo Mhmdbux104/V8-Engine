@@ -16,6 +16,24 @@
       "message": "Thanks for doing this, I\u0027m wondering if it makes to do the renumbering in this change as well? Incremental changes are great, but as you are already touching all the same files it\u0027s probably best to avoid two large changes that are doing somewhat the same thing. (Feel free to disagree if you would like to split them though.)",
       "revId": "3e718c708b8580483a8fb812e6a037e79e35cf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04b0792_029a2565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-20T17:50:36Z",
+      "side": 1,
+      "message": "I meant renaming and not renumbering. :)",
+      "parentUuid": "294ea932_a8a3c863",
+      "revId": "3e718c708b8580483a8fb812e6a037e79e35cf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
