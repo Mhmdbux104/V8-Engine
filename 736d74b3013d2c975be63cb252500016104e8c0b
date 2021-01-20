@@ -33,6 +33,23 @@
       "message": "LGTM, thanks!",
       "revId": "736d74b3013d2c975be63cb252500016104e8c0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3312f86_f567a102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-20T19:08:02Z",
+      "side": 1,
+      "message": "lgtm - optionally you could also add this to the rolling DEPS change that caused the error - to make sure it helps... and maybe make a CL like this block on the optional tsan trybot.",
+      "revId": "736d74b3013d2c975be63cb252500016104e8c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
