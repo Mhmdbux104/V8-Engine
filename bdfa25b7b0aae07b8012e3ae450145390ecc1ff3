@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744aa005_2faf1e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-20T10:00:46Z",
+      "side": 1,
+      "message": "Can you remind me what the status of the threads proposal is?\nIs it still in phase 2? What is blocking phase 3 currently?\nAnd we enable it by default in chrome, except on android, right? Shouldn\u0027t we also ship it in V8 then, for consistency?\nMy worry is that this CL makes it even harder to tell where exactly the threads proposal is available.\n\n+Andreas for another pair of eyes\n+Emanuel also",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
