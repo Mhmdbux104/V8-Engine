@@ -5060,8 +5060,9 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   inputs[c_arg_count + 2] = __ effect();
   inputs[c_arg_count + 3] = __ control();
 
-  __ Call(call_descriptor,
-          c_arg_count + FastApiCallNode::kFastCallExtraInputCount, inputs);
+  Node* c_call_result =
+      __ Call(call_descriptor,
+              c_arg_count + FastApiCallNode::kFastCallExtraInputCount, inputs);
 
   __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                kNoWriteBarrier),
@@ -5080,7 +5081,12 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
 
   // Generate fast call.
   __ Bind(&if_success);
-  Node* then_result = [&]() { return __ UndefinedConstant(); }();
+  Node* then_result = [&]() -> Node* {
+    if (c_signature->ReturnInfo().GetType() == CTypeInfo::Type::kVoid) {
+      return __ UndefinedConstant();
+    }
+    return c_call_result;
+  }();
   __ Goto(&merge, then_result);
 
   // Generate direct slow call.
