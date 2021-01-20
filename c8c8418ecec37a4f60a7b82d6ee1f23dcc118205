@@ -211,6 +211,24 @@
       "parentUuid": "35aad8a2_978e9798",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11de97de_1bb4a0d6",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-20T06:09:15Z",
+      "side": 1,
+      "message": "In a comment, please explain briefly what \u0027hot\u0027, \u0027x\u0027, \u0027r\u0027 mean, and add a link to extended documentation. Thanks!",
+      "parentUuid": "5f463907_81ea87f8",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
