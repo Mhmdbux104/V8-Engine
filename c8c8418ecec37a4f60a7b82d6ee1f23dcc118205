@@ -229,6 +229,24 @@
       "parentUuid": "5f463907_81ea87f8",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7087d131_d2634501",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-20T10:14:38Z",
+      "side": 1,
+      "message": "@Michael Holman Could you please provide a MSVC official document to explain these? We only found the explanation in GNU\u0027s Manual https://ftp.gnu.org/old-gnu/Manuals/gas-2.9.1/html_chapter/as_7.html",
+      "parentUuid": "11de97de_1bb4a0d6",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
