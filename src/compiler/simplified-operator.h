@@ -972,7 +972,6 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* NumberIsSafeInteger();
   const Operator* ObjectIsInteger();
 
-  const Operator* ArgumentsFrame();
   const Operator* ArgumentsLength(int formal_parameter_count);
   const Operator* RestLength(int formal_parameter_count);
 
