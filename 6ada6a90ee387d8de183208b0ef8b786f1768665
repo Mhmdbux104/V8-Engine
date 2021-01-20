@@ -34,6 +34,41 @@
       "parentUuid": "406ea531_67273e81",
       "revId": "6ada6a90ee387d8de183208b0ef8b786f1768665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13a6755_2e7b101d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-20T10:39:49Z",
+      "side": 1,
+      "message": "Looking. It should also be related to this fuzzer issue: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1168386#c5",
+      "parentUuid": "406ea531_67273e81",
+      "revId": "6ada6a90ee387d8de183208b0ef8b786f1768665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26821e64_8156db56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-20T10:39:49Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/2639927 should be a good workaround.",
+      "revId": "6ada6a90ee387d8de183208b0ef8b786f1768665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
