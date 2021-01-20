@@ -34,6 +34,23 @@
       "parentUuid": "744aa005_2faf1e26",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efc2ba6_cc65c077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-20T21:54:50Z",
+      "side": 1,
+      "message": "LGTM. The CL by itself is okay, IMO. I agree with Clemens that we should think about how and when we are going to ship WebAssembly threads in V8 and Chrome. However, we don\u0027t have to have this discussion in this CL. If you think we should address this issue, feel free to land this CL. We can discuss shipping threads afterwards. If it is not urgent, it would be better to wait and first decide how to ship threads.",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
