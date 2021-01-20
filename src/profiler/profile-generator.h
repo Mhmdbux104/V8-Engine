@@ -17,6 +17,8 @@
 #include "include/v8-profiler.h"
 #include "src/base/platform/time.h"
 #include "src/builtins/builtins.h"
+#include "src/execution/isolate.h"
+#include "src/handles/global-handles.h"
 #include "src/logging/code-events.h"
 #include "src/profiler/strings-storage.h"
 #include "src/utils/allocation.h"
@@ -102,7 +104,35 @@ class CodeEntry {
   void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
   bool used() const { return UsedField::decode(bit_field_); }
 
+  bool is_tracking_heap_object() const {
+    return TrackingHeapObjectField::decode(bit_field_);
+  }
+
+  bool IsHeapObjectFreed() const {
+    return is_tracking_heap_object() && heap_object_handle_location_ == nullptr;
+  }
+
   void FillFunctionInfo(SharedFunctionInfo shared);
+
+  // Associates this CodeEntry with the given heap object, taking a weak
+  // reference to it. Must be called on the isolate thread.
+  template <typename T>
+  void TrackHeapObject(Isolate* isolate, Handle<T> object) {
+    DCHECK(!is_tracking_heap_object());
+    bit_field_ = TrackingHeapObjectField::update(bit_field_, true);
+    heap_object_handle_location_ =
+        isolate->global_handles()->Create(*object).location();
+    GlobalHandles::MakeWeak(&heap_object_handle_location_);
+  }
+
+  // Clears out any weak reference set by TrackHeapObject. Must be called on
+  // the isolate thread.
+  void UntrackHeapObject() {
+    if (is_tracking_heap_object()) {
+      bit_field_ = TrackingHeapObjectField::update(bit_field_, false);
+      GlobalHandles::ClearWeakness(heap_object_handle_location_);
+    }
+  }
 
   void SetBuiltinId(Builtins::Name id);
   Builtins::Name builtin_id() const {
@@ -213,9 +243,10 @@ class CodeEntry {
       CodeEntry, RootEntryCreateTrait>::type kRootEntry;
 
   using TagField = base::BitField<CodeEventListener::LogEventsAndTags, 0, 8>;
-  using BuiltinIdField = base::BitField<Builtins::Name, 8, 22>;
+  using BuiltinIdField = base::BitField<Builtins::Name, 8, 21>;
   static_assert(Builtins::builtin_count <= BuiltinIdField::kNumValues,
                 "builtin_count exceeds size of bitfield");
+  using TrackingHeapObjectField = base::BitField<bool, 29, 1>;
   using UsedField = base::BitField<bool, 30, 1>;
   using SharedCrossOriginField = base::BitField<bool, 31, 1>;
 
@@ -228,6 +259,7 @@ class CodeEntry {
   int position_;
   std::unique_ptr<SourcePositionTable> line_info_;
   std::unique_ptr<RareData> rare_data_;
+  Address* heap_object_handle_location_ = nullptr;
 };
 
 struct CodeEntryAndLineNumber {
@@ -422,6 +454,12 @@ class V8_EXPORT_PRIVATE CodeMap {
   void MoveCode(Address from, Address to);
   CodeEntry* FindEntry(Address addr, Address* out_instruction_start = nullptr);
   void Print();
+
+  // Frees all CodeMap entries that no longer have a heap object, and are not
+  // being included in any profiles.
+  size_t ClearUnused();
+
+  size_t size() const { return code_map_.size(); }
 
   void Clear();
 
