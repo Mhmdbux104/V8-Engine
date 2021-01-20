@@ -16,6 +16,41 @@
       "message": "I like it! I hope performance is similar? I\u0027ve had this idea in the back of my mind to better pack the data in ScopeInfo, will this become easier or harder with this change? I can see it being easier by avoiding things like get(), but I\u0027m not sure how well Torque supports objects that contain pointers and raw data in separate areas. I suppose it should be doable :)",
       "revId": "00c620f09c8b6d0c2fea0fcf2d95a70cee2d7be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf42d72_5d029b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-20T11:54:02Z",
+      "side": 1,
+      "message": "Thanks to everyone who reviewed!",
+      "revId": "00c620f09c8b6d0c2fea0fcf2d95a70cee2d7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c20762e_4db7c4a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-20T11:54:02Z",
+      "side": 1,
+      "message": "Thanks! I expect performance to be unchanged. Torque does support objects that have both tagged and untagged data, though I think there are still some restrictions on the ordering of that data. I hope that refactoring field types would be easier after moving the definition to Torque, because the C++ compiler could tell you where generated accessors are being used in an invalid way, rather than current state which requires calling get() and casting.",
+      "parentUuid": "a7144601_f3dbabe6",
+      "revId": "00c620f09c8b6d0c2fea0fcf2d95a70cee2d7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
