@@ -126,6 +126,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ae1f7f_334249b4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-20T12:33:15Z",
+      "side": 1,
+      "message": "I think changing ExportParametersAndRegisterFile/ImportRegisterFile to skip over the receiver is indeed cleaner. Changed that.",
+      "parentUuid": "0c1fc408_b3d7b0b1",
+      "range": {
+        "startLine": 2995,
+        "startChar": 2,
+        "endLine": 2995,
+        "endChar": 24
+      },
+      "revId": "20719b5c019a84180cfe9f33391e0108c5a4a3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e5805b_f1419fdd",
@@ -139,6 +163,30 @@
       "writtenOn": "2021-01-20T09:54:23Z",
       "side": 1,
       "message": "as above.",
+      "range": {
+        "startLine": 3073,
+        "startChar": 2,
+        "endLine": 3073,
+        "endChar": 24
+      },
+      "revId": "20719b5c019a84180cfe9f33391e0108c5a4a3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdd7df3_7cef7bf8",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-20T12:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3e5805b_f1419fdd",
       "range": {
         "startLine": 3073,
         "startChar": 2,

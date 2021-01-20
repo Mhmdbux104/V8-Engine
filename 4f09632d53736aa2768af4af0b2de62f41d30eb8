@@ -16,6 +16,24 @@
       "message": "Isn\u0027t the receiver the +1 in the line below?",
       "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43de0c07_bda5be5c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-20T12:33:15Z",
+      "side": 0,
+      "message": "Yes it is. But since the getter (sfi.internal_formal_parameter_count()) returns the count without the receiver the comment isn\u0027t valid anymore. I was thinking about adding internal_formal_parameter_count_with_receiver() during cleanup when all architectures (mips and ppc) are adapted.\nThen we can simplify the line below to std::max(argument_count, formal_parameter_count_with_receiver) to get rid of the +1.",
+      "parentUuid": "d17db1a1_e1c7b018",
+      "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
