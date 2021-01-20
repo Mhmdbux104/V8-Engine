@@ -16,6 +16,24 @@
       "message": "Can you remind me what the status of the threads proposal is?\nIs it still in phase 2? What is blocking phase 3 currently?\nAnd we enable it by default in chrome, except on android, right? Shouldn\u0027t we also ship it in V8 then, for consistency?\nMy worry is that this CL makes it even harder to tell where exactly the threads proposal is available.\n\n+Andreas for another pair of eyes\n+Emanuel also",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeb7294_531995ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-20T17:56:45Z",
+      "side": 1,
+      "message": "The threads proposal is currently at Phase 2, it needs formal spec text, spec tests etc. to move it forward to Phase 3. As Ben was the previous champion, and we don\u0027t have a current champion for it I don\u0027t think we should gate proposal advancement in this case as Mozilla has also already shipped threads everywhere. \n\nI agree, that this makes it somewhat confusing where threads are shipped. We could enable it as a wasm feature too by flipping the flag here - https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/wasm-feature-flags.h;l\u003d71?q\u003dfeature-flags\u0026ss\u003dchromium\n\nIs it possible to have an android configuration where SetIsCrossOriginIsolated() is not called?",
+      "parentUuid": "744aa005_2faf1e26",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
