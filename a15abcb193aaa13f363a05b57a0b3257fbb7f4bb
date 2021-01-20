@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f619ad_ac828fde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "For my understanding, Isn\u0027t it DOM accessors that actually have the same handler i.e. access the same c++ accessor.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341d4488_40993f87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Till we have that code it isn\u0027t safe to use the MegaDom state right?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e729164_cd3a3b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Thanks Sathya! It looks great. Added some comments and some questions to understand better.\n\nThanks,\nMythri.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d9568d_8e58f1c9",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "I was actually thinking of this when I saw in the doc too how about MINIMORPHICDOM or MINIDOM :D. I am fine with megadom too, i just suggested minimorphic because the handler remains the same similar to minimorphic.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c3cfb3_14e79b69",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Any reason why we want AllocationType::kYoung? IIRC, I think feedback vectors and load / store handlers by default go to old space.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dda1d57_4704c3ce",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Why do we need this check here? Not sure I understood the comment. I think we only ever come here when there is a feedback vector after checking that feedback is MegaDomSymbol. I also didn\u0027t follow why we would need LoadICParametersNoFeedback here. It could make it clear for LoadIC_NoFeedback builtin but here don\u0027t we always expect a vector?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c54d95_fae27253",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "We are just checking it is a JSApiObject here right? Is it possible that two JSApiObjects have two different accessors for the same name? i.e. nodeType refers to two different accessors for different JSApiObjects.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ab7472_770e3ddd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Ya, +1 for somehow keeping this and IC::ComputeHandler in sync.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a3262d_6a413ca0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Given dom_validity_cell is on native_context, do we want to store it in handler? We could check the validity cell from native_context directly in accessor-assember too right?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5dc26c_b55e08f7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "IIUC, We want to stay mono / polymorphic as long as we have seen less than 4 maps and only beyond that we are moving to megadom state is it? I somehow thought we always go to MegaDom state. I am fine with this, but just wondering if it makes sense to transition from mono -\u003e mega dom state directly. That might save us few misses? I can see why staying mono might be important but I am a bit less sure about polymorphic. I don\u0027t know too much about the behaviour of these ICs, so if it makes sense then I am also good with mono -\u003e poly -\u003e mega dom.\n\nHere, (similar to the one in updateDomIC) are we sure that all handlers installed in the polymorphic state are the same. Do we need to add a DCHECK somewhere?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f90693_f894d6cd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Do we need this as well? I thought we were only looking at LoadIC now.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db6d2a5_1c8ad389",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "seems ok to me. It writes sentinel in the first slot and handler in the second.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7e6de8_e3d38b23",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "Maybe DCHECK that it is kLoadProperty for now?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24d77e8_7429fa6e",
+        "filename": "src/objects/struct.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-20T16:10:39Z",
+      "side": 1,
+      "message": "+1, I thought the same and added a comment somewhere else too. I think we can directly access it too.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
