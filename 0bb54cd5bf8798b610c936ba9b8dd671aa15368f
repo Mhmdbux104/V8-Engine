@@ -51,6 +51,91 @@
       "message": "Does this test pass now?",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986c4b43_6b6b8d64",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T09:06:31Z",
+      "side": 1,
+      "message": "Please add a comment saying what this is testing.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a744f01_bdd0c05a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T09:06:31Z",
+      "side": 1,
+      "message": "Nit: I\u0027d move the LoadRoot(root_index) out of the conditional.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f98256b_63b020f0",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T09:06:31Z",
+      "side": 1,
+      "message": "Please move that to the top of the function.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d307836b_bbee02df",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T09:06:31Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5171f0c3_c459e398",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T09:06:31Z",
+      "side": 1,
+      "message": "These DCHECKs just confused me for a while. Can we remove them? I should be able to use LoadRoot to get any map as TNode\u003cMap\u003e, even those three. Only if I want the packed map word instead, I would use LoadRootMapWord.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
