@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7638cfc_573c6336",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-20T11:59:39Z",
+      "side": 1,
+      "message": "Oh, true. Removed it.",
+      "parentUuid": "cc50e2ec_252f4dc9",
+      "revId": "acbf1a28c324326015ea67dbefd1c86f10f90377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0d90aa_723ef566",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-20T09:49:47Z",
       "side": 1,
       "message": "Why baseline only? Don\u0027t we also want to take part in top tier recompilation?",
+      "range": {
+        "startLine": 2911,
+        "startChar": 41,
+        "endLine": 2911,
+        "endChar": 54
+      },
+      "revId": "acbf1a28c324326015ea67dbefd1c86f10f90377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2466a1_fb538563",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-20T11:59:39Z",
+      "side": 1,
+      "message": "Good point. Recompilation units will always be scheduled as baseline units, but if we do not process top-tier units we might run a busy-waiting loop here. Change to kBaselineOrTopTier.",
+      "parentUuid": "2a0d90aa_723ef566",
       "range": {
         "startLine": 2911,
         "startChar": 41,
