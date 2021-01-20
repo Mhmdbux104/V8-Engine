@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3456ac26_c995291b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-20T14:14:26Z",
+      "side": 1,
+      "message": "Thanks Maya!",
+      "revId": "1d18d9073535b38c1cfc1875ddfc871db4522c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d0354c_e018fb2a",
@@ -65,6 +82,30 @@
       "writtenOn": "2021-01-20T14:04:06Z",
       "side": 1,
       "message": "Should we add a `DCHECK(!caller-\u003eIsJSFunctionCall())` before the switch?",
+      "range": {
+        "startLine": 3044,
+        "startChar": 2,
+        "endLine": 3044,
+        "endChar": 8
+      },
+      "revId": "1d18d9073535b38c1cfc1875ddfc871db4522c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810eb6e0_ae33d5ba",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-20T14:14:26Z",
+      "side": 1,
+      "message": "That would fail, since caller can still be JSFunctionCall.\nThe only difference now is that kArchTailCallCodeObjectFromJSFunction \u003d\u003d kCallCodeObject.\nOr do you mean a DCHECK inside the two cases kCallAddress and kCallWasmFunction?\nSince JSFunctionCall should never reach these cases.",
+      "parentUuid": "f3d0354c_e018fb2a",
       "range": {
         "startLine": 3044,
         "startChar": 2,
