@@ -69,6 +69,24 @@
       "message": "https://chromium-review.googlesource.com/c/v8/v8/+/2639927 should be a good workaround.",
       "revId": "6ada6a90ee387d8de183208b0ef8b786f1768665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32942366_0704a01c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T11:56:40Z",
+      "side": 1,
+      "message": "Cool, seems to be the same issue after all and a fix should land shortly, so no need to revery anymore. Thanks!",
+      "parentUuid": "26821e64_8156db56",
+      "revId": "6ada6a90ee387d8de183208b0ef8b786f1768665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
