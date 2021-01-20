@@ -16,6 +16,23 @@
       "message": "Thank you all for your quick review!",
       "revId": "f9834108e55b833a86c7685f205308ccae5c2d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2310bd85_8640fb57",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-20T13:30:38Z",
+      "side": 1,
+      "message": "Please do this on a seperate line rather than inlined into the intptr extension.",
+      "revId": "f9834108e55b833a86c7685f205308ccae5c2d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
