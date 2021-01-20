@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "80a8026a4c25aa7809c94737e8c8e1fbbb6a451f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c7d77e_9bae64d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-20T15:04:42Z",
+      "side": 1,
+      "message": "LGTM with some general questions:\n- Is there a related bug for context?\n- Can we test this somehow?\n- Did you plan to do the same for arm64 in a separate change? This also seems needed there.",
+      "revId": "80a8026a4c25aa7809c94737e8c8e1fbbb6a451f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
