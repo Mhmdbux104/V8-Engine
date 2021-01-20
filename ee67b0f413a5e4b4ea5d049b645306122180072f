@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61e41b79_f9303380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-20T01:53:40Z",
+      "side": 1,
+      "message": "I tried some more stuff but couldn\u0027t get anywhere. One thing I noticed is that the VisitCall in simplified lowering always says that the return type is kReprTagged|kAny but the type is set to kReprBit|kBool in LowerFastApiCall. Not sure if that\u0027s significant.",
+      "parentUuid": "6cc2ec0b_f0bd01d2",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be730b_da2ddcda",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
