@@ -625,7 +625,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
            FieldOperand(edx, JSGeneratorObject::kParametersAndRegistersOffset));
     {
       Label done_loop, loop;
-      __ mov(edi, ecx);
+      __ lea(edi, Operand(ecx, -kArgcAdditionForReceiver));
 
       __ bind(&loop);
       __ dec(edi);
@@ -662,10 +662,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ mov(eax, FieldOperand(edi, JSFunction::kSharedFunctionInfoOffset));
     __ movzx_w(eax, FieldOperand(
                         eax, SharedFunctionInfo::kFormalParameterCountOffset));
-    // TODO(pthier): Remove once the formal parameter count includes the
-    // receiver.
-    DCHECK_EQ(kArgcAdditionForReceiver, 1);
-    __ inc(eax);
     // We abuse new.target both to indicate that this is a resume call and to
     // pass in the generator object.  In ordinary calls, new.target is always
     // undefined because generator functions are non-constructable.
@@ -1600,9 +1596,10 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
     // Overwrite the hole inserted by the deoptimizer with the return value from
     // the LAZY deopt point. eax contains the arguments count, the return value
     // from LAZY is always the last argument.
-    __ movd(Operand(esp, eax, times_system_pointer_size,
-                    BuiltinContinuationFrameConstants::kFixedFrameSize),
-            xmm0);
+    int offset = BuiltinContinuationFrameConstants::kFixedFrameSize
+                 // Adjust for receiver being the first explicit argument.
+                 - kArgcAdditionForReceiver * kSystemPointerSize;
+    __ movd(Operand(esp, eax, times_system_pointer_size, offset), xmm0);
   }
   __ mov(
       ebp,

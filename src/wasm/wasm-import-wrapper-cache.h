@@ -28,6 +28,8 @@ class WasmImportWrapperCache {
              int _expected_arity)
         : kind(_kind),
           signature(_sig),
+          // TODO(pthier, v8:11112): Simplify once the sentinel is guaranteed to
+          // be zero.
           expected_arity(_expected_arity == kDontAdaptArgumentsSentinel
                              ? 0
                              : _expected_arity) {}

@@ -281,7 +281,10 @@ class BuiltinExitFrameConstants : public ExitFrameConstants {
   static constexpr int kPaddingOffset = kArgcOffset + 1 * kSystemPointerSize;
   static constexpr int kFirstArgumentOffset =
       kPaddingOffset + 1 * kSystemPointerSize;
-  static constexpr int kNumExtraArgsWithReceiver = 5;
+  static constexpr int kNumExtraArgs = 4;
+  // TODO(pthier, v8:11112): Remove kNumExtraArgsWithReceiver once the receiver
+  // is always included in argc.
+  static constexpr int kNumExtraArgsWithReceiver = kNumExtraArgs + 1;
 };
 
 class InterpreterFrameConstants : public StandardFrameConstants {
