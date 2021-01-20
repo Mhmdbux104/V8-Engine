@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef6fa00_e7e2604b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-20T10:11:50Z",
+      "side": 1,
+      "message": "Hi folks, all comments addressed. Two tasks on my end:\n\n* rebase to tip of tree,\n* Investigate a refactoring of TryGetOrCreateData which separates by current serialization mode\n\nThe latter could be done in a separate CL. I\u0027ll share the results in some way, either here if there is interest or elsewhere. Thanks,\n--Michael\n",
+      "revId": "219a115d5203c4b179fbf9cdb26ab5b41b40d687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

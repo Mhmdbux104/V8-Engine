@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb30064_bda4e297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-20T10:11:50Z",
+      "side": 1,
+      "message": "LOL,thanks for all the help! :)",
+      "parentUuid": "a746b794_056a9100",
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ce762f9_2a1897d1",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-18T18:04:49Z",
       "side": 1,
       "message": "Suggestion: Rename value to `cell_value`?\nIt confused me in line 4071 seeing `cell.value()-\u003eshared_function_info()` until I realized it is equivalent to `cell.value().value().shared_function_info()`.\nIn essence, my confusion was between the base::Optional\u0027s value, and the FeedbackCellRef\u0027s value",
+      "range": {
+        "startLine": 4070,
+        "startChar": 13,
+        "endLine": 4070,
+        "endChar": 18
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d218edec_a5f2298c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4070,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-20T10:11:50Z",
+      "side": 1,
+      "message": "I agree about the confusion! Though I sought to eliminate it in the worst places, generally, trying to avoid a chain of value().value() with the \"*\" or \"-\u003e\" operator, or (much better), making use of contextual information. I\u0027d like to try keeping it value() for now.",
+      "parentUuid": "6ce762f9_2a1897d1",
       "range": {
         "startLine": 4070,
         "startChar": 13,
@@ -294,6 +336,30 @@
       "side": 1,
       "message": "Double checking this since I made a mistake.\n`target` is a `base::Optional\u003cHeapObjectRef\u003e` and we already know `target.has_value()` because of line 2136.\n`target-\u003eIsFeedbackCell()` is equivalent to `target.value().IsFeedbackCell()`.\n`target-\u003eAsFeedbackCell().value()` would be calling FeedbackCell\u0027s value() which is a `base::Optional\u003cFeedbackVectorRef\u003e`. Then we want:\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value().has_value())\n```\n\nas we want to check if the `base::Optional\u003cFeedbackVectorRef\u003e` inside the FeedbackCell has a value.\n\nAn equivalent code would be:\n\n```\nif (target-\u003eIsFeedbackCell() \u0026\u0026\n    target-\u003eAsFeedbackCell().value())\n```",
       "parentUuid": "d2dd5306_59acc684",
+      "range": {
+        "startLine": 2150,
+        "startChar": 14,
+        "endLine": 2150,
+        "endChar": 46
+      },
+      "revId": "7f7ea205e8d4085fbd02134ea833401a41033fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc1f0a9_53a928ab",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-20T10:11:50Z",
+      "side": 1,
+      "message": "I like that last, thx for the suggestion to use the result of Optional\u003c\u003e::value() as a conditional (here and in other places).",
+      "parentUuid": "3b42f001_bba0d17a",
       "range": {
         "startLine": 2150,
         "startChar": 14,
