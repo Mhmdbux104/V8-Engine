@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "734bc8be_a78a0951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-20T16:27:13Z",
+      "side": 1,
+      "message": "changing the label type didn\u0027t help, and, just as a test, neither did explicitly inlining ChangeBitToTagged (copied the code from LowerChangeBitToTagged) into the return of the call. Is there someone more familiar with the specifics of x86 we could cc in to look at this?",
+      "parentUuid": "6f97b083_c9dd13fe",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be730b_da2ddcda",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
