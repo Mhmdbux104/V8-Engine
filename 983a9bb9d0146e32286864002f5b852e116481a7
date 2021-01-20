@@ -16,6 +16,40 @@
       "message": "Fixed error.",
       "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8d8231_93be38d3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3608,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:45:01Z",
+      "side": 1,
+      "message": "Let\u0027s print something with TRACE_BROKER_MISSING.",
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d77f93_5baf8d40",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T12:45:01Z",
+      "side": 1,
+      "message": "I think this part should stay as it was before, i.e. don\u0027t do that check in 3611. The nullptr situation is not expected to happen.",
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
