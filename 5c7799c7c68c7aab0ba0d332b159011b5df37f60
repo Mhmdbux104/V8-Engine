@@ -33,6 +33,121 @@
       "message": "Given that the changes in interpreter/ and execution/ aren\u0027t trivial, I\u0027d rather someone with owners in those directories look at this change, rather than use my ENG_REVIEW_OWNERS powers here. mythria@ is in both those files, so should be able to fill in here. Apologies for the extra hop.",
       "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85860c67_3bfa563e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-20T11:29:30Z",
+      "side": 1,
+      "message": "nit: missing curly braces",
+      "range": {
+        "startLine": 1010,
+        "startChar": 6,
+        "endLine": 1010,
+        "endChar": 14
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616e721b_1571fc89",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-20T11:29:30Z",
+      "side": 1,
+      "message": "nit: String::NewFromUtf8Literal(isolate, \"default\", NewStringType::kInternalized);",
+      "range": {
+        "startLine": 1032,
+        "startChar": 15,
+        "endLine": 1032,
+        "endChar": 71
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255341b7_4d6ab2b9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-20T11:29:30Z",
+      "side": 1,
+      "message": "nit: move this try_catch further up an reuse",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1200,
+        "endChar": 29
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94100051_fee3adaa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5633,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-20T11:29:30Z",
+      "side": 1,
+      "message": "Update according to RT function changes mentioned below.",
+      "range": {
+        "startLine": 5633,
+        "startChar": 0,
+        "endLine": 5633,
+        "endChar": 65
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75359f86_239bd17e",
+        "filename": "src/runtime/runtime-module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-20T11:29:30Z",
+      "side": 1,
+      "message": "Let\u0027s just do one RT function with variable number of arguments (see \nRuntime_NewArray as an example).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
