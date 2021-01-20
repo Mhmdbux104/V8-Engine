@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8123713_6606d7d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-20T13:54:40Z",
+      "side": 1,
+      "message": "ptal\n\nThe code objects have different offset and page type, so we can simply adjust the object start for fixed double arrays.",
+      "revId": "3513cceccba9fffe125d60695d59e9c997069e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
