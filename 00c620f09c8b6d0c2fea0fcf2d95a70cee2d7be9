@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7144601_f3dbabe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-20T09:00:11Z",
+      "side": 1,
+      "message": "I like it! I hope performance is similar? I\u0027ve had this idea in the back of my mind to better pack the data in ScopeInfo, will this become easier or harder with this change? I can see it being easier by avoiding things like get(), but I\u0027m not sure how well Torque supports objects that contain pointers and raw data in separate areas. I suppose it should be doable :)",
+      "revId": "00c620f09c8b6d0c2fea0fcf2d95a70cee2d7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
