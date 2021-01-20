@@ -16,6 +16,23 @@
       "message": "PTAL (will have to be rebased once the parent CL lands)",
       "revId": "badcdb9d90cebc5dcd0320fbcc755e6d93a7a418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e624ed_b64e84a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-20T11:45:36Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "badcdb9d90cebc5dcd0320fbcc755e6d93a7a418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
