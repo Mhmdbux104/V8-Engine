@@ -330,6 +330,22 @@ void InterpreterAssembler::StoreRegister(TNode<Object> value,
                                 RegisterFrameOffset(reg_index), value);
 }
 
+void InterpreterAssembler::StoreRegisterForShortStar(TNode<Object> value,
+                                                     TNode<WordT> opcode) {
+  // StoreRegister expects a register destination to be formatted like an
+  // operand, so add a constant to map the range [kStarN, kStar0] to the range
+  // [Register(N).ToOperand(), Register(0).ToOperand()].
+  constexpr int stack_slot_offset =
+      Register(0).ToOperand() - static_cast<int>(Bytecode::kStar0);
+  // Make sure the values count in the right direction.
+  STATIC_ASSERT(stack_slot_offset ==
+                Register(1).ToOperand() - static_cast<int>(Bytecode::kStar1));
+  TNode<IntPtrT> reg_as_operand =
+      IntPtrAdd(Signed(opcode), IntPtrConstant(stack_slot_offset));
+
+  StoreRegister(value, reg_as_operand);
+}
+
 void InterpreterAssembler::StoreRegisterAtOperandIndex(TNode<Object> value,
                                                        int operand_index) {
   StoreRegister(value,
@@ -1135,40 +1151,48 @@ TNode<WordT> InterpreterAssembler::LoadBytecode(
   return ChangeUint32ToWord(bytecode);
 }
 
-TNode<WordT> InterpreterAssembler::StarDispatchLookahead(
-    TNode<WordT> target_bytecode) {
+void InterpreterAssembler::StarDispatchLookahead(TNode<WordT> target_bytecode) {
   Label do_inline_star(this), done(this);
 
-  TVARIABLE(WordT, var_bytecode, target_bytecode);
-
-  TNode<Int32T> star_bytecode =
-      Int32Constant(static_cast<int>(Bytecode::kStar));
-  TNode<BoolT> is_star =
-      Word32Equal(TruncateWordToInt32(target_bytecode), star_bytecode);
+  // Check whether the following opcode is one of the short Star codes: subtract
+  // the beginning of the range, and then use an unsigned comparison against the
+  // length of the range.
+  TNode<IntPtrT> difference_from_first_short_star =
+      IntPtrSub(Signed(target_bytecode),
+                IntPtrConstant(static_cast<int>(Bytecode::kFirstShortStar)));
+  TNode<BoolT> is_star = Uint32LessThan(
+      TruncateWordToInt32(Unsigned(difference_from_first_short_star)),
+      Uint32Constant(Bytecodes::kShortStarCount));
   Branch(is_star, &do_inline_star, &done);
 
   BIND(&do_inline_star);
   {
-    InlineStar();
-    var_bytecode = LoadBytecode(BytecodeOffset());
-    Goto(&done);
+    InlineShortStar(target_bytecode);
+
+    // Rather than merging control flow to a single indirect jump, we can get
+    // better branch prediction by duplicating it. This is because the
+    // instruction following a merged X + StarN is a bad predictor of the
+    // instruction following a non-merged X, and vice versa.
+    DispatchToBytecode(LoadBytecode(BytecodeOffset()), BytecodeOffset());
   }
   BIND(&done);
-  return var_bytecode.value();
 }
 
-void InterpreterAssembler::InlineStar() {
+void InterpreterAssembler::InlineShortStar(TNode<WordT> target_bytecode) {
   Bytecode previous_bytecode = bytecode_;
   AccumulatorUse previous_acc_use = accumulator_use_;
 
-  bytecode_ = Bytecode::kStar;
+  // At this point we don't know statically what bytecode we're executing, but
+  // kStar0 has the right attributes (namely, no operands) for any of the short
+  // Star codes.
+  bytecode_ = Bytecode::kStar0;
   accumulator_use_ = AccumulatorUse::kNone;
 
 #ifdef V8_TRACE_IGNITION
   TraceBytecode(Runtime::kInterpreterTraceBytecodeEntry);
 #endif
-  StoreRegister(GetAccumulator(),
-                BytecodeOperandReg(0, LoadSensitivity::kSafe));
+
+  StoreRegisterForShortStar(GetAccumulator(), target_bytecode);
 
   DCHECK_EQ(accumulator_use_, Bytecodes::GetAccumulatorUse(bytecode_));
 
@@ -1184,7 +1208,7 @@ void InterpreterAssembler::Dispatch() {
   TNode<WordT> target_bytecode = LoadBytecode(target_offset);
 
   if (Bytecodes::IsStarLookahead(bytecode_, operand_scale_)) {
-    target_bytecode = StarDispatchLookahead(target_bytecode);
+    StarDispatchLookahead(target_bytecode);
   }
   DispatchToBytecode(target_bytecode, BytecodeOffset());
 }
