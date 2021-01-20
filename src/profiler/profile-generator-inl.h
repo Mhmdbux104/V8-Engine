@@ -5,9 +5,10 @@
 #ifndef V8_PROFILER_PROFILE_GENERATOR_INL_H_
 #define V8_PROFILER_PROFILE_GENERATOR_INL_H_
 
-#include "src/profiler/profile-generator.h"
-
 #include <memory>
+
+#include "src/base/lazy-instance.h"
+#include "src/profiler/profile-generator.h"
 
 namespace v8 {
 namespace internal {
@@ -37,6 +38,41 @@ ProfileNode::ProfileNode(ProfileTree* tree, CodeEntry* entry,
       parent_(parent),
       id_(tree->next_node_id()) {
   tree_->EnqueueNode(this);
+}
+
+// static
+inline CodeEntry* CodeEntry::program_entry() {
+  static base::LeakyObject<CodeEntry> instance(CodeEventListener::FUNCTION_TAG,
+                                               CodeEntry::kProgramEntryName);
+  return instance.get();
+}
+
+// static
+inline CodeEntry* CodeEntry::idle_entry() {
+  static base::LeakyObject<CodeEntry> instance(CodeEventListener::FUNCTION_TAG,
+                                               CodeEntry::kIdleEntryName);
+  return instance.get();
+}
+
+// static
+inline CodeEntry* CodeEntry::gc_entry() {
+  static base::LeakyObject<CodeEntry> instance(
+      CodeEventListener::BUILTIN_TAG, CodeEntry::kGarbageCollectorEntryName);
+  return instance.get();
+}
+
+// static
+inline CodeEntry* CodeEntry::unresolved_entry() {
+  static base::LeakyObject<CodeEntry> instance(
+      CodeEventListener::FUNCTION_TAG, CodeEntry::kUnresolvedFunctionName);
+  return instance.get();
+}
+
+// static
+inline CodeEntry* CodeEntry::root_entry() {
+  static base::LeakyObject<CodeEntry> instance(CodeEventListener::FUNCTION_TAG,
+                                               CodeEntry::kRootEntryName);
+  return instance.get();
 }
 
 inline CpuProfileNode::SourceType ProfileNode::source_type() const {
