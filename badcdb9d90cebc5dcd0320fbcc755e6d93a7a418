@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518ab495_be0b839c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-20T08:43:03Z",
+      "side": 1,
+      "message": "PTAL (will have to be rebased once the parent CL lands)",
+      "revId": "badcdb9d90cebc5dcd0320fbcc755e6d93a7a418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
