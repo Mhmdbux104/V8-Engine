@@ -33,6 +33,41 @@
       "message": "More precisely, the fuzzer test failed because in JSInliner::ReduceJSWasmCall (like in JSInliner::ReduceJSCall) we assume that if we are inside a try/catch all possibly throwing node should get {IfSuccess} and {IfException} projections.\n\nBut in this case the operator that fails is a kOsrValue, which does not have control outputs. Can an OsrValue throw, or should it have the property kNoThrow? \nIn any case, there could be other operators that cause the same issue, so this fix that disables inlining inside try/catch is safer.\n\n",
       "revId": "f031119bd8277168dc15d3bc7697baedfa3f263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9c987c_66bdf864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T14:06:05Z",
+      "side": 1,
+      "message": "Cool, let\u0027s land this.",
+      "revId": "f031119bd8277168dc15d3bc7697baedfa3f263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc47d50f_63af170c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-20T14:06:05Z",
+      "side": 1,
+      "message": "OsrValue can\u0027t throw, perhaps it should have that kNoThrow.",
+      "parentUuid": "93bc5147_2144b614",
+      "revId": "f031119bd8277168dc15d3bc7697baedfa3f263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
