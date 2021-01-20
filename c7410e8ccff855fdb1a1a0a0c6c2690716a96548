@@ -160,6 +160,24 @@
       "parentUuid": "c9b336ff_7be64994",
       "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fabf11_7f0d8f22",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-20T11:57:27Z",
+      "side": 1,
+      "message": "No worries. I seem to recall I got it wrong ~4 times while writing this code :)",
+      "parentUuid": "c0fb6328_545a180b",
+      "revId": "c7410e8ccff855fdb1a1a0a0c6c2690716a96548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
