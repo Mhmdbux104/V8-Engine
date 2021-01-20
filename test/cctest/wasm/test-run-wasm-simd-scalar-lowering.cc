@@ -233,7 +233,7 @@ WASM_SIMD_TEST(AnyTrue_DifferentShapes) {
     WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);
 
     BUILD(r, WASM_SIMD_I32x4_SPLAT(WASM_LOCAL_GET(0)),
-          WASM_SIMD_OP(kExprV16x8AnyTrue));
+          WASM_SIMD_OP(kExprV8x16AnyTrue));
 
     CHECK_EQ(1, r.Call(0x000000FF));
   }
