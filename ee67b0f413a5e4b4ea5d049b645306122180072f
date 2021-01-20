@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f97b083_c9dd13fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-20T15:49:08Z",
+      "side": 1,
+      "message": "Re: implicit receiver - indeed, this is currently always passed when creating the FastApiCall node in ReduceFastApiCall (look in js-call-reducer.cc).\n\nRe: The c call feeds directly into a Phi typed as kRepTagged - that might be a problem, so I\u0027d try making the merge in EffectControlLinearizer::LowerFastApiCall use the representation of the return type, i.e.\n    auto merge \u003d __ MakeLabel(return_type.representation());\n\nRe: it seems like there is a missing ChangeBitToTagged impl there - that might be a problem. I see a ChangeBitToTagged node that was the output of FastApiCall after SimplifiedLowering, and then after EffectControlLinearizer seems to hang off of the graph (without its output edge being connected), so it\u0027s becoming a dead node. I tried explicitly updating the effect and control by doing\n    return __ AddNode(c_call_result);\nwhere c_call_result was returned before, but without any luck.\n\nIt\u0027s also unclear to me why this seems to be an issue only on x86.",
+      "parentUuid": "61e41b79_f9303380",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94be730b_da2ddcda",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 1
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3cbd832e_b2716d4a",
+      "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03394732_7434ff55",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5143,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-20T15:49:08Z",
+      "side": 1,
+      "message": "Some more context, from Georg:\n\"[Machine] type None usually is an empty type meaning that if you see a value of that type it must be in dead code.\"\nSo I think that\u0027s the correct way to implement this.",
+      "parentUuid": "23e1d106_20b6ddbd",
       "revId": "ee67b0f413a5e4b4ea5d049b645306122180072f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
