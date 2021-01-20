@@ -144,6 +144,30 @@
       },
       "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec62abe_bbb62be7",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-20T10:02:21Z",
+      "side": 1,
+      "message": "Ahhh, sorry, I didn\u0027t notice this was in \u0027include\u0027. In that case keep the count struct, we unfortunately can\u0027t pull in base methods here, however useful they might be.",
+      "parentUuid": "07070b9f_b0dfdb9c",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 48
+      },
+      "revId": "54d7fed648923085c8ff12fd7e19600e289ad5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
