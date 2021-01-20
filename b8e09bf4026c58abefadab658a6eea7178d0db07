@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e54e7d4_a96d28c2",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1168386.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-20T12:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b04d75_d092c4bb",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "b8e09bf4026c58abefadab658a6eea7178d0db07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd97fd7_2cfb9e86",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-01-20T11:55:49Z",
       "side": 1,
       "message": "Could you get rid of the loop (e.g. with %OptimizeFunctionOnNextCall etc.) or make it very short? We want to avoid long running tests.",
+      "revId": "b8e09bf4026c58abefadab658a6eea7178d0db07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbadcfd4_55e11c60",
+        "filename": "test/mjsunit/regress/wasm/regress-crbug-1168386.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-20T12:53:34Z",
+      "side": 1,
+      "message": "I cannot make it fail with %OptimizeFunctionOnNextCall, but I simplified the loop. The iterations depend on the value of --interrupt-budget.",
+      "parentUuid": "ffd97fd7_2cfb9e86",
       "revId": "b8e09bf4026c58abefadab658a6eea7178d0db07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
