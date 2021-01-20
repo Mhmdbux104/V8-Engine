@@ -29,6 +29,8 @@ class RuntimeProfiler {
   // Likewise, from generated code.
   void MarkCandidatesForOptimizationFromCode();
 
+  void SetTicksAtFeedbackVectorAllocation(Handle<JSFunction> function);
+
   void NotifyICChanged() { any_ic_changed_ = true; }
 
   void AttemptOnStackReplacement(InterpretedFrame* frame,
@@ -65,6 +67,7 @@ class RuntimeProfiler {
 
   Isolate* isolate_;
   bool any_ic_changed_;
+  int current_global_ticks_;
 };
 
 }  // namespace internal
