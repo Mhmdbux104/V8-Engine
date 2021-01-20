@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3491a90_3648c14d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-20T15:27:32Z",
+      "side": 1,
+      "message": "Resolving old comment.",
+      "parentUuid": "7d0eefcd_dbc526d7",
+      "range": {
+        "startLine": 3548,
+        "startChar": 11,
+        "endLine": 3548,
+        "endChar": 24
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "676d43a9_88ad2237",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Right, good point.\n\nBytecode flushing affects the cell. If we decide to flush it, then the marking thread will replace the feedback vector with the closure array from the (now being discarded) feedback vector.\n\nTherefore, as long as we live in a world with serialization I can\u0027t risk re-reading the value. We need to return the value that we first saw during bytecode serialization or bytecode graph building.\n\nSince value() is the only field in FeedbackCell, then I guess it\u0027s not worth it to try this work at this point.",
       "parentUuid": "676d43a9_88ad2237",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 68
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bc7b48_898ae4f4",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-20T15:27:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6d980f9_8b715121",
       "range": {
         "startLine": 322,
         "startChar": 0,
