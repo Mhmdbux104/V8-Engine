@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35151dc4_2e89d347",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-20T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85860c67_3bfa563e",
+      "range": {
+        "startLine": 1010,
+        "startChar": 6,
+        "endLine": 1010,
+        "endChar": 14
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616e721b_1571fc89",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-01-20T11:29:30Z",
       "side": 1,
       "message": "nit: String::NewFromUtf8Literal(isolate, \"default\", NewStringType::kInternalized);",
+      "range": {
+        "startLine": 1032,
+        "startChar": 15,
+        "endLine": 1032,
+        "endChar": 71
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6914c1c0_98ef63d2",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-20T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616e721b_1571fc89",
       "range": {
         "startLine": 1032,
         "startChar": 15,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc20be4b_a66c30c5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-20T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255341b7_4d6ab2b9",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1200,
+        "endChar": 29
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94100051_fee3adaa",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552a76ce_9257acf2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5633,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-20T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94100051_fee3adaa",
+      "range": {
+        "startLine": 5633,
+        "startChar": 0,
+        "endLine": 5633,
+        "endChar": 65
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75359f86_239bd17e",
@@ -157,6 +253,30 @@
       "writtenOn": "2021-01-20T11:29:30Z",
       "side": 1,
       "message": "Let\u0027s just do one RT function with variable number of arguments (see \nRuntime_NewArray as an example).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "5c7799c7c68c7aab0ba0d332b159011b5df37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331f16d1_1bde1658",
+        "filename": "src/runtime/runtime-module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-20T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75359f86_239bd17e",
       "range": {
         "startLine": 32,
         "startChar": 0,
