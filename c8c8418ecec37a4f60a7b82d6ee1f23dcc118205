@@ -247,6 +247,24 @@
       "parentUuid": "11de97de_1bb4a0d6",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0401b6_9f3cb2c5",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1340867
+      },
+      "writtenOn": "2021-01-20T19:45:14Z",
+      "side": 1,
+      "message": "I don\u0027t think MSVC supports flags like this. They seem to be a feature of the LLVM MC assembler.\n\nAs far as documentation goes, this is what I found:\nhttps://llvm.org/docs/Extensions.html#section-directive",
+      "parentUuid": "7087d131_d2634501",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
