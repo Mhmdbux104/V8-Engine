@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c345d92d_f64c363c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-21T18:55:08Z",
+      "side": 1,
+      "message": "Fixed the issues we discussed in the previous CL, I happened to do these changes on a separate branch so uploaded them the same way. Merge conflict will only be in the macros so should be trivial to resolve.",
+      "parentUuid": "327d4aad_80854a9d",
+      "revId": "339580de4acd4433e35686c906bf6953b7f6f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1250952a_5156436e",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 1
