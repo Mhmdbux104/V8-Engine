@@ -357,5 +357,46 @@ TEST_F(HistogramRecorderTest, ConcurrentSamplesAreReported) {
   }
 }
 
+TEST_F(HistogramRecorderTest, ObjectSizeHistogramSamplesNoAllocations) {
+  // Populate previous event.
+  StartGC();
+  EndGC(1000);
+  // Populate current event.
+  StartGC();
+  EndGC(800);
+  EXPECT_EQ(1000u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                       .objects_before_bytes);
+  EXPECT_EQ(800u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                      .objects_after_bytes);
+  EXPECT_EQ(200u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                      .objects_freed_bytes);
+  EXPECT_EQ(
+      0u,
+      HistogramRecorderImpl::HistogramCycleEndSamples_event.memory_freed_bytes);
+}
+
+TEST_F(HistogramRecorderTest, ObjectSizeHistogramSamplesWithAllocations) {
+  // Populate previous event.
+  StartGC();
+  EndGC(1000);
+  // Populate current event.
+  StartGC();
+  stats->NotifyAllocation(300);
+  stats->NotifyFreedMemory(700);
+  stats->NotifyMarkingCompleted(800);
+  stats->NotifyAllocation(150);
+  stats->NotifyFreedMemory(400);
+  stats->NotifySweepingCompleted();
+  EXPECT_EQ(1300u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                       .objects_before_bytes);
+  EXPECT_EQ(950u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                      .objects_after_bytes);
+  EXPECT_EQ(500u, HistogramRecorderImpl::HistogramCycleEndSamples_event
+                      .objects_freed_bytes);
+  EXPECT_EQ(
+      400u,
+      HistogramRecorderImpl::HistogramCycleEndSamples_event.memory_freed_bytes);
+}
+
 }  // namespace internal
 }  // namespace cppgc

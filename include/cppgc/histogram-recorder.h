@@ -33,6 +33,11 @@ class HistogramRecorder {
     uint64_t incremental_sweep_ms;
     uint64_t concurrent_mark_ms;
     uint64_t concurrent_sweep_ms;
+
+    uint64_t objects_before_bytes;
+    uint64_t objects_after_bytes;
+    uint64_t objects_freed_bytes;
+    uint64_t memory_freed_bytes;
   };
 
   struct HistogramIncrementalMarkSample {
