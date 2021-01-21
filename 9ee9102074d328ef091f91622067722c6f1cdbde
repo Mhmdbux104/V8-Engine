@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c28e8b_3d96ced3",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-21T09:06:29Z",
+      "side": 1,
+      "message": "I\u0027ve possibly picked the wrong target here and perhaps it needs to be conditional on cppgc_is_standalone with some alternative for that case, but there needs to be some dependency on the cppgc sources (which would then bring in the gen_v8_gn dependency).",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
