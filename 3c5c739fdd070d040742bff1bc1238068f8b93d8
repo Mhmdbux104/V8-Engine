@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10cad993_b71c2387",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-21T10:03:20Z",
+      "side": 1,
+      "message": "I don\u0027t really like that we\u0027re reintroducing this (and GetIsolateIfNeeded), it was quite a performance sink. Why do we need to drop the lock in ::Reset? It should be independent of the String anyway.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca7282c_e7199edd",
         "filename": "src/objects/string.h",
         "patchSetId": 4
