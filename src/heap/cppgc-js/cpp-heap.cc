@@ -165,6 +165,29 @@ void UnifiedHeapMarker::AddObject(void* object) {
       cppgc::internal::HeapObjectHeader::FromPayload(object));
 }
 
+class CppgcRecorderAdapter final : public cppgc::HistogramRecorder {
+ public:
+  explicit CppgcRecorderAdapter(CppHeap* cpp_heap) : cpp_heap_(cpp_heap) {
+    USE(cpp_heap_);
+  }
+  void AddMainThreadEvent(const HistogramIncrementalMarkSample& event,
+                          ContextId context_id) {
+    // TODO(chromium:1154636): Forward histogram sample to
+    // v8::metrics::Recorder. The following line obtain the relevant Recorder:
+    // reinterpret_cast<Isolate*>(cpp_heap_->isolate())->metrics_recorder().get();
+  }
+
+  void AddMainThreadEvent(const HistogramIncrementalSweepSample& event,
+                          ContextId context_id) {
+    // TODO(chromium:1154636): Forward histogram sample to
+    // v8::metrics::Recorder. The following line obtain the relevant Recorder:
+    // reinterpret_cast<Isolate*>(cpp_heap_->isolate())->metrics_recorder().get();
+  }
+
+ private:
+  CppHeap* cpp_heap_;
+};
+
 }  // namespace
 
 CppHeap::CppHeap(
@@ -173,7 +196,8 @@ CppHeap::CppHeap(
     : cppgc::internal::HeapBase(std::make_shared<CppgcPlatformAdapter>(isolate),
                                 custom_spaces,
                                 cppgc::internal::HeapBase::StackSupport::
-                                    kSupportsConservativeStackScan),
+                                    kSupportsConservativeStackScan,
+                                std::make_unique<CppgcRecorderAdapter>(this)),
       isolate_(*reinterpret_cast<Isolate*>(isolate)) {
   if (isolate_.heap_profiler()) {
     isolate_.heap_profiler()->AddBuildEmbedderGraphCallback(
