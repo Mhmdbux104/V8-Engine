@@ -546,15 +546,6 @@ struct BranchOnExceptionImmediate {
 };
 
 template <Decoder::ValidateFlag validate>
-struct FunctionIndexImmediate {
-  uint32_t index = 0;
-  uint32_t length = 1;
-  inline FunctionIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc, &length, "function index");
-  }
-};
-
-template <Decoder::ValidateFlag validate>
 struct MemoryIndexImmediate {
   uint32_t index = 0;
   uint32_t length = 1;
@@ -578,16 +569,33 @@ struct TableIndexImmediate {
   }
 };
 
-// TODO(jkummerow): Introduce a common superclass for StructIndexImmediate and
-// ArrayIndexImmediate? Maybe even FunctionIndexImmediate too?
 template <Decoder::ValidateFlag validate>
-struct StructIndexImmediate {
+struct TypeIndexImmediate {
   uint32_t index = 0;
-  uint32_t length = 0;
-  const StructType* struct_type = nullptr;
-  inline StructIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc, &length, "struct index");
+  uint32_t length = 1;
+  inline TypeIndexImmediate(Decoder* decoder, const byte* pc) {
+    index = decoder->read_u32v<validate>(pc, &length, "type index");
   }
+};
+
+template <Decoder::ValidateFlag validate>
+struct FunctionIndexImmediate : TypeIndexImmediate<validate> {
+  inline FunctionIndexImmediate(Decoder* decoder, const byte* pc)
+      : TypeIndexImmediate<validate>(decoder, pc) {}
+};
+
+template <Decoder::ValidateFlag validate>
+struct ArrayIndexImmediate : TypeIndexImmediate<validate> {
+  const ArrayType* array_type = nullptr;
+  inline ArrayIndexImmediate(Decoder* decoder, const byte* pc)
+      : TypeIndexImmediate<validate>(decoder, pc) {}
+};
+
+template <Decoder::ValidateFlag validate>
+struct StructIndexImmediate : TypeIndexImmediate<validate> {
+  const StructType* struct_type = nullptr;
+  inline StructIndexImmediate(Decoder* decoder, const byte* pc)
+      : TypeIndexImmediate<validate>(decoder, pc) {}
 };
 
 template <Decoder::ValidateFlag validate>
@@ -600,16 +608,6 @@ struct FieldIndexImmediate {
     index = decoder->read_u32v<validate>(pc + struct_index.length, &length,
                                          "field index");
     length += struct_index.length;
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ArrayIndexImmediate {
-  uint32_t index = 0;
-  uint32_t length = 0;
-  const ArrayType* array_type = nullptr;
-  inline ArrayIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc, &length, "array index");
   }
 };
 
@@ -1309,6 +1307,40 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
+  inline bool Validate(const byte* pc, TypeIndexImmediate<validate>& imm) {
+    if (!VALIDATE(module_->has_type(imm.index))) {
+      DecodeError(pc, "invalid type index: %u", imm.index);
+      return false;
+    }
+    return true;
+  }
+
+  inline bool Complete(ArrayIndexImmediate<validate>& imm) {
+    if (!VALIDATE(module_->has_array(imm.index))) return false;
+    imm.array_type = module_->array_type(imm.index);
+    return true;
+  }
+
+  inline bool Validate(const byte* pc, ArrayIndexImmediate<validate>& imm) {
+    if (!Complete(imm)) {
+      DecodeError(pc, "invalid array index: %u", imm.index);
+      return false;
+    }
+    return true;
+  }
+
+  inline bool Validate(const byte* pc, FunctionIndexImmediate<validate>& imm) {
+    if (!VALIDATE(imm.index < module_->functions.size())) {
+      DecodeError(pc, "invalid function index: %u", imm.index);
+      return false;
+    }
+    if (!VALIDATE(module_->functions[imm.index].declared)) {
+      DecodeError(pc, "undeclared reference to function #%u", imm.index);
+      return false;
+    }
+    return true;
+  }
+
   inline bool Complete(StructIndexImmediate<validate>& imm) {
     if (!VALIDATE(module_->has_struct(imm.index))) return false;
     imm.struct_type = module_->struct_type(imm.index);
@@ -1326,20 +1358,6 @@ class WasmDecoder : public Decoder {
     if (!VALIDATE(imm.index < imm.struct_index.struct_type->field_count())) {
       DecodeError(pc + imm.struct_index.length, "invalid field index: %u",
                   imm.index);
-      return false;
-    }
-    return true;
-  }
-
-  inline bool Complete(ArrayIndexImmediate<validate>& imm) {
-    if (!VALIDATE(module_->has_array(imm.index))) return false;
-    imm.array_type = module_->array_type(imm.index);
-    return true;
-  }
-
-  inline bool Validate(const byte* pc, ArrayIndexImmediate<validate>& imm) {
-    if (!Complete(imm)) {
-      DecodeError(pc, "invalid array index: %u", imm.index);
       return false;
     }
     return true;
@@ -1508,18 +1526,6 @@ class WasmDecoder : public Decoder {
     if (!Complete(imm)) {
       DecodeError(pc, "block type index %u is not a signature definition",
                   imm.sig_index);
-      return false;
-    }
-    return true;
-  }
-
-  inline bool Validate(const byte* pc, FunctionIndexImmediate<validate>& imm) {
-    if (!VALIDATE(imm.index < module_->functions.size())) {
-      DecodeError(pc, "invalid function index: %u", imm.index);
-      return false;
-    }
-    if (!VALIDATE(module_->functions[imm.index].declared)) {
-      DecodeError(pc, "undeclared reference to function #%u", imm.index);
       return false;
     }
     return true;
