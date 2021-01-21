@@ -4572,6 +4572,7 @@ v8_source_set("cppgc_base") {
     "include/cppgc/garbage-collected.h",
     "include/cppgc/heap-consistency.h",
     "include/cppgc/heap.h",
+    "include/cppgc/histogram-recorder.h",
     "include/cppgc/internal/api-constants.h",
     "include/cppgc/internal/atomic-entry-flag.h",
     "include/cppgc/internal/compiler-specific.h",
