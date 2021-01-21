@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09c19e3_904ab385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-21T07:21:29Z",
+      "side": 1,
+      "message": "FYI, in similar cases we have used the initializer-list version e.g. std::min({a, b}) to force call-by-value.",
+      "revId": "352b9ecbdb090cbb22ee3362fadae28f86ba6773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
