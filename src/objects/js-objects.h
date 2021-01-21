@@ -460,8 +460,9 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   static void OptimizeAsPrototype(Handle<JSObject> object,
                                   bool enable_setup_mode = true);
   static void ReoptimizeIfPrototype(Handle<JSObject> object);
-  static void MakePrototypesFast(Handle<Object> receiver,
-                                 WhereToStart where_to_start, Isolate* isolate);
+  static void OptimizePrototypeChain(Handle<Object> receiver,
+                                     WhereToStart where_to_start,
+                                     Isolate* isolate);
   static void LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate);
   static void UpdatePrototypeUserRegistration(Handle<Map> old_map,
                                               Handle<Map> new_map,

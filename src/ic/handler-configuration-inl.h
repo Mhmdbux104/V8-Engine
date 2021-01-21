@@ -129,10 +129,14 @@ Handle<Smi> StoreHandler::StoreGlobalProxy(Isolate* isolate) {
   return handle(Smi::FromInt(config), isolate);
 }
 
-Handle<Smi> StoreHandler::StoreNormal(Isolate* isolate) {
+Handle<Smi> StoreHandler::StoreNormal(Isolate* isolate,
+                                      PropertyConstness constness) {
   // TODO(v8:11167) remove DCHECK once OrderedNameDictionary supported.
   DCHECK(!V8_DICT_MODE_PROTOTYPES_BOOL);
-  int config = KindBits::encode(kNormal);
+  DCHECK_IMPLIES(!V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
+                 constness == PropertyConstness::kMutable);
+  Kind kind = constness == PropertyConstness::kConst ? kConstNormal : kNormal;
+  int config = KindBits::encode(kind);
   return handle(Smi::FromInt(config), isolate);
 }
 

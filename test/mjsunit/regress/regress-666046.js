@@ -33,7 +33,8 @@ var o = new A();
 foo(o);
 foo(o);
 foo(o);
-assertTrue(%HasFastProperties(proto));
+if (!%IsDictPropertyConstTrackingEnabled())
+  assertTrue(%HasFastProperties(proto));
 
 // Contruct a double value that looks like a tagged pointer.
 var buffer = new ArrayBuffer(8);
@@ -48,8 +49,10 @@ proto.a4 = {a: 0};
 // Immediately delete the field.
 delete proto.a4;
 
-// |proto| must sill be fast.
-assertTrue(%HasFastProperties(proto));
+if (!%IsDictPropertyConstTrackingEnabled()) {
+  // |proto| must sill be fast.
+  assertTrue(%HasFastProperties(proto));
+}
 
 // Add a double field instead of deleted a4 that looks like a tagged pointer.
 proto.boom = boom;
