@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b776812e_a41ce019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 1,
+      "message": "ptal.\nThis only includes the time histograms.\nThe data needed for object/memory size histogram is added by the next CL in the chain.",
+      "revId": "f3d4254857a03c69eea0cea562f036113b76088f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21515bb3_b8b05b06",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 1,
+      "message": "We can merge this struct with the one below and add a field to distinguish the phase, but I think keeping the separate would be preferable later.",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "f3d4254857a03c69eea0cea562f036113b76088f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4469982c_94f0d1c7",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 1,
+      "message": "At least these 2 overrides will be needed for forwarding the individual incremental events.\nI think overriding the method for the cycle end histogram would also be preferable.",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "f3d4254857a03c69eea0cea562f036113b76088f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bd3262_f09206cd",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 1,
+      "message": "This method is responsible for reporting individual events for the *.Event.* histograms.\nThis is needed only for incremental since atomic should be (and can be) treated as a single event and thus can be reported at the end of the GC cycle.",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "f3d4254857a03c69eea0cea562f036113b76088f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5144c9ae_c4e262f3",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 1,
+      "message": "Splitting the macros to scopes that contribute to histogram and other scopes means we don\u0027t need to keep counters for all the other scopes.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "f3d4254857a03c69eea0cea562f036113b76088f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

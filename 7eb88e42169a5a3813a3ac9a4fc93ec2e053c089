@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a109958_2a14404c",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-21T15:57:38Z",
+      "side": 0,
+      "message": "We kept this one around because we thought it will be useful for UMA but turns out it\u0027s not needed.",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "7eb88e42169a5a3813a3ac9a4fc93ec2e053c089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
