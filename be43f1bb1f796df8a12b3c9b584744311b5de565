@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3a4ed2_20e383a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T14:59:28Z",
+      "side": 1,
+      "message": "PTAL, the last in the series. If you like we can chat about it on Monday.",
+      "revId": "be43f1bb1f796df8a12b3c9b584744311b5de565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
