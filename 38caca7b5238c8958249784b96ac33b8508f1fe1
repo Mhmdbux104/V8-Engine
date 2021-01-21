@@ -16,6 +16,23 @@
       "message": "Ping",
       "revId": "38caca7b5238c8958249784b96ac33b8508f1fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e58de2_8d3f467e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-21T16:59:10Z",
+      "side": 1,
+      "message": "Hi Tamer, ptal, thanks!",
+      "revId": "38caca7b5238c8958249784b96ac33b8508f1fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
