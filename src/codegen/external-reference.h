@@ -253,6 +253,12 @@ class StatsCounter;
   V(re_match_for_call_from_js, "IrregexpInterpreter::MatchForCallFromJs")      \
   V(re_experimental_match_for_call_from_js,                                    \
     "ExperimentalRegExp::MatchForCallFromJs")                                  \
+  V(address_of_i32x4_widen_i8x16_u1_mask, "i32x4_widen_i8x16_u1_mask")         \
+  V(address_of_i32x4_widen_i8x16_u2_mask, "i32x4_widen_i8x16_u2_mask")         \
+  V(address_of_i32x4_widen_i8x16_u3_mask, "i32x4_widen_i8x16_u3_mask")         \
+  V(address_of_i32x4_widen_i8x16_s1_mask, "i32x4_widen_i8x16_s1_mask")         \
+  V(address_of_i32x4_widen_i8x16_s2_mask, "i32x4_widen_i8x16_s2_mask")         \
+  V(address_of_i32x4_widen_i8x16_s3_mask, "i32x4_widen_i8x16_s3_mask")         \
   EXTERNAL_REFERENCE_LIST_INTL(V)                                              \
   EXTERNAL_REFERENCE_LIST_HEAP_SANDBOX(V)
 
