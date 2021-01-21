@@ -121,6 +121,24 @@
       "parentUuid": "bd91335e_2ac8567b",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43573b21_22fa2809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-21T19:25:57Z",
+      "side": 1,
+      "message": "Yes, so just to summarize - (a) This CL can land, and backmerged as needed. (b) We can flip the threads flag as a part of the general release cycle. \n\nBill, does this sound okay to you as well?",
+      "parentUuid": "64f8d244_9ca6abcc",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
