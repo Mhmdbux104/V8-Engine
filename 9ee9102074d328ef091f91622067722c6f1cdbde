@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86271c6a_f296df95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-21T09:54:27Z",
+      "side": 1,
+      "message": "+Omer who also had a look at gn targets recently.",
+      "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c28e8b_3d96ced3",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-01-21T09:06:29Z",
       "side": 1,
       "message": "I\u0027ve possibly picked the wrong target here and perhaps it needs to be conditional on cppgc_is_standalone with some alternative for that case, but there needs to be some dependency on the cppgc sources (which would then bring in the gen_v8_gn dependency).",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdc37f0_5f8d0fc0",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-21T09:54:27Z",
+      "side": 1,
+      "message": "v8_cppgc_shared_for_testing doesn\u0027t depend on the cppgc source but merely on v8_libbase, which probably pulls in the gen_v8_gn dep this way.\n\nI generally thought that sources stay with little deps and we pull in the deps at the target site. This obviously does not work if the sources depend on a generated header.\n\nI think the slightly better thing may be\n\nif (cppgc_is_standalone) {\n  deps +\u003d [\"../..:cppgc_for_testing\"]\nelse\n  deps +\u003d [\"../..:v8_for_testing\"]\n\nwdyt?",
+      "parentUuid": "29c28e8b_3d96ced3",
       "range": {
         "startLine": 133,
         "startChar": 0,
