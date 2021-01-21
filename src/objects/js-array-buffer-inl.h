@@ -35,8 +35,16 @@ size_t JSArrayBuffer::byte_length() const {
   return ReadField<size_t>(kByteLengthOffset);
 }
 
+size_t JSArrayBuffer::reserved_byte_length() const {
+  return ReadField<size_t>(kByteLengthOffset);
+}
+
 void JSArrayBuffer::set_byte_length(size_t value) {
   WriteField<size_t>(kByteLengthOffset, value);
+}
+
+void JSArrayBuffer::set_reserved_byte_length(size_t value) {
+  WriteField<size_t>(kReservedByteLengthOffset, value);
 }
 
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
