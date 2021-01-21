@@ -16,6 +16,23 @@
       "message": "Nico, PTAL thanks. This should hopefully fix the bug seen in issue 1168435.",
       "revId": "f3c7e44339fb98066db9bfb1a7f109c052fac91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af2b42d_fc2cd52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-21T08:58:12Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "f3c7e44339fb98066db9bfb1a7f109c052fac91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
