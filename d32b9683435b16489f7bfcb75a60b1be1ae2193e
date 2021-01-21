@@ -63,6 +63,30 @@
       },
       "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d98bbc7_bb20b012",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T07:19:06Z",
+      "side": 1,
+      "message": "I see, thank you.",
+      "parentUuid": "5fc61944_2e942f3e",
+      "range": {
+        "startLine": 569,
+        "startChar": 24,
+        "endLine": 569,
+        "endChar": 25
+      },
+      "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
