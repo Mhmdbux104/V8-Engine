@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ca40dd_9e0d9332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T11:31:43Z",
+      "side": 1,
+      "message": "Because tebbi left the team.\n\nThe drive-by below (jarin, titzer) is because I came across them, no other reason - I removed the drive-by in the latest PS.\n\nI agree it makes sense to do it systematically, but in this CL the intent was to do it for tebbi.",
+      "parentUuid": "70a4e5d5_5bc986a4",
+      "revId": "b8b4eb684f6572c8ac41be3b02daa98dd315204a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35020f96_22b9c941",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-21T11:21:56Z",
       "side": 1,
       "message": "This should be TODO(ignition) or similar",
+      "range": {
+        "startLine": 4471,
+        "startChar": 16,
+        "endLine": 4471,
+        "endChar": 24
+      },
+      "revId": "b8b4eb684f6572c8ac41be3b02daa98dd315204a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79642c7a_298d3b15",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T11:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6ff1cd_fdcfe16e",
       "range": {
         "startLine": 4471,
         "startChar": 16,
