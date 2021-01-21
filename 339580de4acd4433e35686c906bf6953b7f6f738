@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327d4aad_80854a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-21T17:07:44Z",
+      "side": 1,
+      "message": "Similar comments to the x64 change about instruction-selector. You might want to rebase this onto the x64 change (or the other way round), since these 2 changes are guaranteed to have a merge conflict.",
+      "revId": "339580de4acd4433e35686c906bf6953b7f6f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1250952a_5156436e",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-21T17:07:44Z",
+      "side": 1,
+      "message": "same as x64, i think this should be 3. Same for below as well.",
+      "range": {
+        "startLine": 706,
+        "startChar": 28,
+        "endLine": 706,
+        "endChar": 29
+      },
+      "revId": "339580de4acd4433e35686c906bf6953b7f6f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
