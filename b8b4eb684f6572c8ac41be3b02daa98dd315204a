@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a4e5d5_5bc986a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-21T11:17:15Z",
+      "side": 1,
+      "message": "but why? this seems like a very specific subset of folks who are no longer working on v8, I see others who no longer work on v8 but still remain OWNERS. Is there a policy on removing folks?\n\n(I\u0027m fine with removing folks from OWNERS, I just think it should be consistent)",
+      "revId": "b8b4eb684f6572c8ac41be3b02daa98dd315204a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35020f96_22b9c941",
