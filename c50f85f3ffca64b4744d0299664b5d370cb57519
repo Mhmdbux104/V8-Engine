@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd166059_939cd2cc",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-21T17:05:44Z",
+      "side": 1,
+      "message": "Should this be inputs[3]? GetEffectiveAddressMemryOperand can use up to 3 inputs (via GenerateMemoryOperandInputs)\nSame for VisitPrefetchNonTemporal.",
+      "range": {
+        "startLine": 580,
+        "startChar": 21,
+        "endLine": 580,
+        "endChar": 30
+      },
+      "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
