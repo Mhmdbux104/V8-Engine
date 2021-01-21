@@ -266,6 +266,14 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
+  if (FLAG_turboprop && !active_tier_is_turboprop) {
+    // TODO(mythria): Check if it's better to use this heuristic when tiering up
+    // to top tier too.
+    // When tiering up to mid tier, wait longer if the function has deopted
+    // earlier.
+    ticks_for_optimization +=
+        std::min(2 * function.shared().num_midtier_deopts(), 10);
+  }
   ticks_for_optimization *= scale_factor;
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;

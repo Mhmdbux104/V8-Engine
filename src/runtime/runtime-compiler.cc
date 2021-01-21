@@ -56,7 +56,8 @@ Object CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   }
 
   // Compile for the next tier.
-  if (!Compiler::CompileOptimized(function, mode, function->NextTier())) {
+  CodeKind kind = function->NextTier();
+  if (!Compiler::CompileOptimized(function, mode, kind)) {
     return ReadOnlyRoots(isolate).exception();
   }
 
@@ -228,6 +229,7 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   // For OSR the optimized code isn't installed on the function, so get the
   // code object from deoptimizer.
   Handle<Code> optimized_code = deoptimizer->compiled_code();
+  CodeKind code_kind = optimized_code->kind();
   DeoptimizeKind type = deoptimizer->deopt_kind();
   bool should_reuse_code = deoptimizer->should_reuse_code();
 
@@ -251,6 +253,9 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   // Invalidate the underlying optimized code on eager and soft deopts.
   if (type == DeoptimizeKind::kEager || type == DeoptimizeKind::kSoft) {
+    if (code_kind == CodeKind::TURBOPROP) {
+      function->shared().SaturatingIncrementMidtierDeopts();
+    }
     Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
   }
 
