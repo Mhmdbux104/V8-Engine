@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c127818_406653c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-01-21T20:01:13Z",
+      "side": 1,
+      "message": "```\n#define SIMD_VISIT_SIGN_SELECT(Type)                                       \\\n  void InstructionSelector::Visit##Type(Node* node) {                      \\\n    PPCOperandGenerator g(this);                                           \\\n    Emit(kPPC_##Type, g.DefineAsRegister(node),                            \\\n         g.UseRegister(node-\u003eInputAt(0)), g.UseRegister(node-\u003eInputAt(1)), \\\n         g.UseRegister(node-\u003eInputAt(2)));                                 \\\n  }\nSIMD_VISIT_SIGN_SELECT(I8x16SignSelect)\nSIMD_VISIT_SIGN_SELECT(I16x8SignSelect)\nSIMD_VISIT_SIGN_SELECT(I32x4SignSelect)\nSIMD_VISIT_SIGN_SELECT(I64x2SignSelect)\n#undef SIMD_VISIT_SIGN_SELECT\n```",
+      "revId": "1e51f9034c13791112960918839bacee68a8ddd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
