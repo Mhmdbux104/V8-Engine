@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b823ab_3cf78a2e",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-21T15:16:58Z",
+      "side": 1,
+      "message": "That\u0027s true.\nIn the only case where we reset it (the one linked above) we use the same string, so we wouldn\u0027t need to drop and re-acquire it. Updated the code to only acquire it once.\n\nIn this new version we would only acquire the lock once per string so I think the perf cost should be acceptable. The reason I am pushing for this version is that if we pipe the isolate through we have to do so on many layers and methods (e.g operator\u003c\u003c). WDYT?",
+      "parentUuid": "b71d8aa9_6b90f129",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca7282c_e7199edd",
         "filename": "src/objects/string.h",
         "patchSetId": 4
@@ -136,6 +160,24 @@
       "writtenOn": "2021-01-21T08:08:08Z",
       "side": 1,
       "message": "Please add a comment on the restriction of the old VisitFlat.",
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932d0581_b96f95df",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-21T15:16:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca7282c_e7199edd",
       "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
