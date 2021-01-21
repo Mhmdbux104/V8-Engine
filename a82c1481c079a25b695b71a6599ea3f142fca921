@@ -16,6 +16,29 @@
       "message": "Thanks for the feedback!",
       "revId": "a82c1481c079a25b695b71a6599ea3f142fca921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6074b05f_034caf22",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-21T10:39:41Z",
+      "side": 1,
+      "message": "The comment on bit_field_ says that the |Used| bit is written by the profiler thread. Since this update happens on the main thread and is not atomic, we may lose the concurrent |Used| bit update.\n\nWe have three options:\n1) Use (heap_object_handle_location_ \u003d\u003d nullptr) instead of the tracking bit.\n2) Use an atomic compare-exchange loop in all places that modify bit_field_\n3) Extract the profiler bit into a separate byte.\n\nThe latter may be the best option to avoid such race conditions in the future. The bitfield could be split as follows:\n\nuint16_t builtin_id_; (There are currently 1630 builtins, so 16-bit seems sufficient)\nuint8_t tag_;\nuint8_t main_bit_field_; (bit fields owned by the isolate thread)\nuint8_t profiler_bit_field_; (bit fields owned by the profiler thread)\n\nDue to padding this would increase the CodeEntry size by 4 bytes on 32-bit platforms. There would be no overhead on 64-bit platforms because the existing bit_field is already padded to 8 bytes.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 67
+      },
+      "revId": "a82c1481c079a25b695b71a6599ea3f142fca921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
