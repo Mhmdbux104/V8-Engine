@@ -70,6 +70,30 @@
       },
       "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b0c24b_33eedd9b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-21T18:23:35Z",
+      "side": 1,
+      "message": "Added a DCHECK_LE check as it\u0027s possible for index to be null. PTAL",
+      "parentUuid": "aeef8761_539c4c86",
+      "range": {
+        "startLine": 580,
+        "startChar": 21,
+        "endLine": 580,
+        "endChar": 30
+      },
+      "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
