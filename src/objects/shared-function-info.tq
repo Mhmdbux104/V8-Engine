@@ -44,6 +44,7 @@ bitfield struct SharedFunctionInfoFlags2 extends uint8 {
   has_static_private_methods_or_accessors: bool: 1 bit;
   has_optimized_at_least_once: bool: 1 bit;
   may_have_cached_code: bool: 1 bit;
+  num_midtier_deopts: int32: 3 bit;
 }
 
 @export
