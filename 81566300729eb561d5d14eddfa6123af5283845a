@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c268db9_a7f8c257",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f266cdd_84ed5c3d",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0a1e16a_41ee5e5f",
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8668999_602b512a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62954a20_77fe90b0",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41750ad0_dcd4a6e3",
@@ -127,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b8052_60eafd22",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "The DCHECK is the one I wanted, but the \nconstness \u003d lookup-\u003econstness()\npart above was a copy-paste bug that was just supposed to be\nlookup-\u003econstness()\ninstead. Simplified this whole part a bit now.\nThanks for catching! :)",
+      "parentUuid": "41750ad0_dcd4a6e3",
+      "range": {
+        "startLine": 1810,
+        "startChar": 8,
+        "endLine": 1811,
+        "endChar": 75
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4344d77b_7432f51c",
@@ -140,6 +200,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Yes, we could but we might also need to trigger deopts of dependent code if we are updating prototype object. Let\u0027s keep it simple and handle this case in runtime.\n\nSpeaking of deopts... Once you add TF support you should review all calls to InvalidateValidityCellIfPrototype() for dictionary-mode prototype objects - we might need to trigger deopts too.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de35b2b_c80e2921",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4344d77b_7432f51c",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +256,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de341a25_c60f4870",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e582168_4d825f43",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1486624a_6cf662e0",
@@ -191,6 +287,30 @@
       "writtenOn": "2020-12-03T08:34:45Z",
       "side": 1,
       "message": "Style nit: more common to write details.constness() \u003d\u003d PropertyConstness::kMutable\n\n(Yea it is the \"wrong way around\" in the DCHECK_EQ, but that\u0027s another story :)",
+      "range": {
+        "startLine": 3585,
+        "startChar": 19,
+        "endLine": 3585,
+        "endChar": 69
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a796a1_4cfe0a0b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1486624a_6cf662e0",
       "range": {
         "startLine": 3585,
         "startChar": 19,
@@ -218,6 +338,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87ef099_75f2c844",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Okay, I left a TODO here to consider this later on.",
+      "parentUuid": "77471f56_279dc7b1",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae4e844_bbf9a3a3",
@@ -235,6 +373,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccac291e_d6de33e2",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae4e844_bbf9a3a3",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b55ae12_e48bb278",
@@ -248,6 +404,30 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Here and below: this part is not necessary, please keep it short.",
+      "range": {
+        "startLine": 173,
+        "startChar": 27,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c0e582_18757b36",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b55ae12_e48bb278",
       "range": {
         "startLine": 173,
         "startChar": 27,
@@ -281,6 +461,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb1d9f4_4c7a4125",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5bf174_f7414ce9",
+      "range": {
+        "startLine": 474,
+        "startChar": 7,
+        "endLine": 474,
+        "endChar": 9
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53578a07_60b8933b",
@@ -294,6 +498,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "I think it should always be like this, PropertyCellType::kMutable makes sense only for global dictionaries.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26aad894_7f945cfb",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53578a07_60b8933b",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -315,6 +537,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2fd438_58c9856b",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40735f8_ffb20470",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ad7f04f_6f09fe45",
@@ -328,6 +568,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Please copy the comment here.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b1fa4e_8249502c",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad7f04f_6f09fe45",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -349,6 +607,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2274afb_3de9c4e5",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b557f3_6d82cafc",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acbee864_d1d01551",
@@ -366,6 +642,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db74c42_77c405b2",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3538,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbee864_d1d01551",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57fadb2d_18b6d823",
@@ -379,6 +673,30 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "... and set it to kMutable here explicitly.",
+      "range": {
+        "startLine": 3544,
+        "startChar": 24,
+        "endLine": 3544,
+        "endChar": 70
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443245d0_c8e64fba",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3544,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fadb2d_18b6d823",
       "range": {
         "startLine": 3544,
         "startChar": 24,
@@ -412,6 +730,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8db97d1_5298bb2f",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606675a5_bfe9c19e",
+      "range": {
+        "startLine": 227,
+        "startChar": 44,
+        "endLine": 227,
+        "endChar": 63
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88b5d7d1_613e3804",
@@ -425,6 +767,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Please add a comment above this line, something like this:\n  // We track PropertyCell constness via PropertyCellTypeField, \n  // so we set ConstnessField to kMutable to simplify DCHECKs related to\n  // non-global property constness tracking.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995efc23_7e9e74ce",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b5d7d1_613e3804",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -452,6 +812,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba81d25_8e88692b",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac3432b_36da0851",
+      "range": {
+        "startLine": 369,
+        "startChar": 23,
+        "endLine": 369,
+        "endChar": 57
+      },
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c043c1_6cb8507d",
@@ -465,6 +849,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Please rename it to IsXxxEnabled.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53e4773_d02f1408",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c043c1_6cb8507d",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -486,6 +888,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6e8348_d3378be3",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df38be82_d9b07850",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84543c3d_281f9c07",
@@ -499,6 +919,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9fedaeb_bf8e9da0",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84543c3d_281f9c07",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -520,6 +958,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed50389_f492ee2e",
+        "filename": "test/mjsunit/dictionary-prototypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6df0d4e_bf8bae3c",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa9e50b_a7ffb8f2",
@@ -533,6 +989,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Same here and below, and please move the comment above inside then part.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99d6660_2469a1e5",
+        "filename": "test/mjsunit/fast-prototype.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa9e50b_a7ffb8f2",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -567,6 +1041,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Same here and in all the tests below.",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170a34d1_7b3d239e",
+        "filename": "test/mjsunit/regress/regress-666046.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b4f8d0_739c98a8",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

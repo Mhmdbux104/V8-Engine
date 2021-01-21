@@ -16,6 +16,24 @@
       "message": "I think you can keep the early return for JSProxies here. Just update the comment that we are not planning to do constant tracking in JSProxy\u0027s dictionaries.",
       "revId": "ca5e705f88d827ef35a527a2de596068dca3f3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ee5bb9_a6b6b9c7",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-21T09:53:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e633d8d6_c0e98afe",
+      "revId": "ca5e705f88d827ef35a527a2de596068dca3f3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
