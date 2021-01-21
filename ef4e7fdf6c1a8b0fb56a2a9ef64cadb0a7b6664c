@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed659489_7852e3ca",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-21T02:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a47560_fd8e8b09",
+      "range": {
+        "startLine": 908,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 39
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51458433_29195db5",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-01-14T18:23:26Z",
       "side": 1,
       "message": "This loop runs after every full GC. In the worst case all code entries survive.\n\nAnother option with different trade-offs would be to register an actual weak callback for each CodeEntry. There we could pay for the function call, but that happens only once per CodeEntry. I am not sure which option is better overall. Maybe worthwhile to measure locally.",
+      "range": {
+        "startLine": 670,
+        "startChar": 7,
+        "endLine": 670,
+        "endChar": 58
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceea02de_40149b01",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-21T02:28:20Z",
+      "side": 1,
+      "message": "This is definitely an interesting option to consider. One of the benefits of the current approach is that it avoids a need to deal with concurrent access to the CodeMap, or passing a ton of messages to the profiler thread for each code object -- I\u0027m happy to explore this if the CodeMap \"sweep\" ends up too expensive.",
+      "parentUuid": "51458433_29195db5",
       "range": {
         "startLine": 670,
         "startChar": 7,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299e2f25_dcda5549",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-21T02:28:20Z",
+      "side": 1,
+      "message": "Done, this works fine after adding an extra bit to represent the \"tracked\" state (that would normally be represented by having a non-null unique_ptr).",
+      "parentUuid": "9572e3d2_6d2e83a4",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e2b5868_d0d19140",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-01-15T15:03:47Z",
       "side": 1,
       "message": "How about another test/ add to this test for a used vs unused CodeEntry to make sure that logic combines properly too.\n\nAlso a test for an Entry that does still have a heap object associated after CollectAllGarbage()",
+      "range": {
+        "startLine": 854,
+        "startChar": 5,
+        "endLine": 854,
+        "endChar": 23
+      },
+      "revId": "ef4e7fdf6c1a8b0fb56a2a9ef64cadb0a7b6664c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14239e86_80483fbc",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-21T02:28:20Z",
+      "side": 1,
+      "message": "Done, sounds good.",
+      "parentUuid": "5e2b5868_d0d19140",
       "range": {
         "startLine": 854,
         "startChar": 5,
