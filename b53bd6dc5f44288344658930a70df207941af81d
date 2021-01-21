@@ -16,6 +16,23 @@
       "message": "Change in general lgtm, I\u0027m not sure about the sustainability of using external references for masks though, especially as in the SIMD case we have a number of constants that this would be useful for. I\u0027m not opposed to using this as an interim strategy till we land on a good way to load known 128-bit constants (RIP-relative or other). Adding ahaas@ as an additional reviewer to get another opinion about external references.  ",
       "revId": "b53bd6dc5f44288344658930a70df207941af81d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29348447_ea38be38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-21T18:36:14Z",
+      "side": 1,
+      "message": "LGTM\n\nIt should not be too big of a deal to have the constants in the external references. If they get too many, we may want to think about a v8 constant pool that is not related to the reloc table.",
+      "revId": "b53bd6dc5f44288344658930a70df207941af81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
