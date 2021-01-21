@@ -80,6 +80,30 @@
       },
       "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5674cd24_765ff205",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-21T11:42:29Z",
+      "side": 1,
+      "message": "Done.\n\nNot depending on the headers directly means the dependency information is missing. I think that means updating those headers wouldn\u0027t force a rebuild of these files.\n\nTo be honest I\u0027m surprised that v8_source_set still builds the files separately in some configurations since they\u0027re declared as source sets for component builds:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/gni/v8.gni;l\u003d178;drc\u003d0e0d1b0d7c08b9527bf98808dd1b8353d1962d79\n\nso i guess the difference between it and a library is that it builds the object files but doesn\u0027t package them up.",
+      "parentUuid": "0bdc37f0_5f8d0fc0",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
