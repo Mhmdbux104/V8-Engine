@@ -39,6 +39,30 @@
       },
       "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc61944_2e942f3e",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-21T07:16:33Z",
+      "side": 1,
+      "message": "Sorry for the typo. An no, the entire string is the prefix for the text section.\n\nYou can refer to this example in LLVM\nhttps://github.com/llvm/llvm-project/blob/main/lld/test/ELF/text-section-prefix.s",
+      "parentUuid": "2022552a_90427e6b",
+      "range": {
+        "startLine": 569,
+        "startChar": 24,
+        "endLine": 569,
+        "endChar": 25
+      },
+      "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
