@@ -16,6 +16,23 @@
       "message": "Ross looks like I need your lgtm too for COMMON_OWNERS.",
       "revId": "8e3efb3c5418a74a00ac7c9571f51a62be144527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f45b15d_7a8f0d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-21T13:21:26Z",
+      "side": 1,
+      "message": "LGTM thanks.",
+      "revId": "8e3efb3c5418a74a00ac7c9571f51a62be144527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
