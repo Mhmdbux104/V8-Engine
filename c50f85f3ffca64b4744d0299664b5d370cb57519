@@ -22,6 +22,30 @@
       },
       "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ffde66_ddcafdee",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-01-21T17:37:48Z",
+      "side": 1,
+      "message": "Unless I\u0027m misunderstanding something, we shouldn\u0027t have a displacement for opcodes with Wasm memory operands because we handle that in the wasm-compiler. WDYT about a DCHECK for input_count\u003d\u003d2 instead?",
+      "parentUuid": "cd166059_939cd2cc",
+      "range": {
+        "startLine": 580,
+        "startChar": 21,
+        "endLine": 580,
+        "endChar": 30
+      },
+      "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
