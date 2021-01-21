@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3317af29_be0d6078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-01-21T17:24:00Z",
+      "side": 1,
+      "message": "Sorry for the delay, but I had a chat with Camillo and he\u0027s already reviewing the isolate.cc changes. Happy to defer this to him.",
+      "revId": "16d864201e16b4208c66014e616f0c91cd401e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ed9b01_ebd333e6",
