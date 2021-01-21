@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23447374_171d6366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T07:06:36Z",
+      "side": 1,
+      "message": "Thanks, still lgtm.",
+      "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2022552a_90427e6b",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-21T07:06:36Z",
+      "side": 1,
+      "message": "nit: \u0027text\u0027, and did you mean \u0027suffix\u0027?",
+      "range": {
+        "startLine": 569,
+        "startChar": 24,
+        "endLine": 569,
+        "endChar": 25
+      },
+      "revId": "d32b9683435b16489f7bfcb75a60b1be1ae2193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
