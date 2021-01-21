@@ -33,6 +33,29 @@
       "message": "Thanks! lgtm on interpreter/",
       "revId": "16d864201e16b4208c66014e616f0c91cd401e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ed9b01_ebd333e6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-21T16:24:00Z",
+      "side": 1,
+      "message": "nit: once https://crrev.com/c/2639767 lands, can you use d8\u0027s Throw() helper here?",
+      "range": {
+        "startLine": 1192,
+        "startChar": 0,
+        "endLine": 1193,
+        "endChar": 55
+      },
+      "revId": "16d864201e16b4208c66014e616f0c91cd401e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
