@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1d3a56_505a7557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-21T12:19:38Z",
+      "side": 1,
+      "message": "Moving Leszek to reviewer per Georg comment",
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10cad993_b71c2387",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-01-21T10:03:20Z",
       "side": 1,
       "message": "I don\u0027t really like that we\u0027re reintroducing this (and GetIsolateIfNeeded), it was quite a performance sink. Why do we need to drop the lock in ::Reset? It should be independent of the String anyway.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da67a59a_507fd149",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-21T12:19:38Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t really like that we\u0027re reintroducing this (and GetIsolateIfNeeded), it was quite a performance sink.\n\nOne of the reasons it was a performance sink was that it was called often. This would usually be called once per String so it should be okay I think. If we do end up having performance regressions, we can go ahead and pipe the Isolate. Currently, we are blocking some tracing with DCHECKs enabled.\n\n\u003e Why do we need to drop the lock in ::Reset? It should be independent of the String anyway.\n\nAs far as I can see, the StringCharacterStream can be reset with an arbitrary String. Then, it could be that the first String was a read-only String and the second one isn\u0027t.\nTo prevent this, we might potentially refactor StringCharacterStream to not allow this and only allow to reset offset and not the String. That ::Reset is only used once [1] after initialization. However, the only alternative I can think of is to actually store the String which would entail memory increases.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/string.cc;l\u003d593;drc\u003dba444d0ae7b047aea0e4e464d5bd46e95a6fe254",
+      "parentUuid": "10cad993_b71c2387",
       "range": {
         "startLine": 45,
         "startChar": 0,
