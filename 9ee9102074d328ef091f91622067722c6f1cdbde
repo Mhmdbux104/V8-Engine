@@ -104,6 +104,30 @@
       },
       "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05394496_691090ec",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-21T12:55:34Z",
+      "side": 1,
+      "message": "thanks!\n\nI am a bit puzzled about source sets as well. At some point I thought they wouldn\u0027t actually build anything but I learnt a few weeks ago that this is wrong.",
+      "parentUuid": "5674cd24_765ff205",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "9ee9102074d328ef091f91622067722c6f1cdbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
