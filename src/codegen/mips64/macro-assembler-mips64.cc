@@ -5000,6 +5000,14 @@ void MacroAssembler::GetObjectType(Register object, Register map,
   Lhu(type_reg, FieldMemOperand(map, Map::kInstanceTypeOffset));
 }
 
+void MacroAssembler::GetInstanceTypeRange(Register map, Register type_reg,
+                                          InstanceType lower_limit,
+                                          Register range) {
+  DCHECK_LT(lower_limit, higher_limit);
+  Lhu(type_reg, FieldMemOperand(map, Map::kInstanceTypeOffset));
+  Dsubu(range, type_reg, Operand(lower_limit));
+}
+
 // -----------------------------------------------------------------------------
 // Runtime calls.
 
@@ -5512,16 +5520,17 @@ void MacroAssembler::AssertConstructor(Register object) {
 }
 
 void MacroAssembler::AssertFunction(Register object) {
-  if (emit_debug_code()) {
-    BlockTrampolinePoolScope block_trampoline_pool(this);
-    STATIC_ASSERT(kSmiTag == 0);
-    SmiTst(object, t8);
-    Check(ne, AbortReason::kOperandIsASmiAndNotAFunction, t8,
-          Operand(zero_reg));
-    GetObjectType(object, t8, t8);
-    Check(eq, AbortReason::kOperandIsNotAFunction, t8,
-          Operand(JS_FUNCTION_TYPE));
-  }
+  /* if (emit_debug_code()) {
+     BlockTrampolinePoolScope block_trampoline_pool(this);
+     STATIC_ASSERT(kSmiTag == 0);
+     SmiTst(object, t8);
+     Check(ne, AbortReason::kOperandIsASmiAndNotAFunction, t8,
+           Operand(zero_reg));
+     GetObjectType(object, t8, t8);
+     Dsubu(t8, t8, FIRST_JS_FUNCTION_TYPE);
+     Check(ls, AbortReason::kOperandIsNotAFunction, t8,
+           Operand(LAST_JS_FUNCTION_TYPE - FIRST_JS_FUNCTION_TYPE));
+   }*/
 }
 
 void MacroAssembler::AssertBoundFunction(Register object) {
