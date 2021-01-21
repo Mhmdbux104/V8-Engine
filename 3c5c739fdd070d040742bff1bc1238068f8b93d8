@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1a0ca84_79c37662",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-21T15:49:27Z",
+      "side": 1,
+      "message": "Hm, I agree that pushing through the Isolate is awkward. Would it be less awkward if we only had to push through when we have a LocalIsolate, and DCHECKed that the guard isn\u0027t needed for the no-Isolate, no-LocalIsolate constructor?\n\nIf not, then this approach LGTM, I don\u0027t _love_ losing the invariant that this is an isolate-level decision but it seems like that best tradeoff. A static constructor which makes it explicit that this is slow (e.g. guard \u003d StringAccessGuardIfNeeded::SlowFromString(string)) would be slightly nicer, but I won\u0027t insist.",
+      "parentUuid": "a6b823ab_3cf78a2e",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca7282c_e7199edd",
         "filename": "src/objects/string.h",
         "patchSetId": 4
