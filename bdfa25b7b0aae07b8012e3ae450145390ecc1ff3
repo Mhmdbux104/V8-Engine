@@ -51,6 +51,23 @@
       "message": "LGTM. The CL by itself is okay, IMO. I agree with Clemens that we should think about how and when we are going to ship WebAssembly threads in V8 and Chrome. However, we don\u0027t have to have this discussion in this CL. If you think we should address this issue, feel free to land this CL. We can discuss shipping threads afterwards. If it is not urgent, it would be better to wait and first decide how to ship threads.",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb30b47_a14e4357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-21T01:05:24Z",
+      "side": 1,
+      "message": "I noticed today that the V8 API already exposes a way to determine if wasm threads are enabled. We could implement a callback in Blink to check the context for cross-origin isolation:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8.h;drc\u003d70fbfb0cc422fcf1a7e499ac1448780ad8654016;l\u003d9593\n\nIt\u0027s not quite as tidy this way, but avoids a V8 change. Which do people prefer?",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
