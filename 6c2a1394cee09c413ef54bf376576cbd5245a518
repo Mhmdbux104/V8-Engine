@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb912545_33a09f6c",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2021-01-21T17:08:11Z",
+      "side": 1,
+      "message": "This. Is. Awesome. \n\nVery cool to see this degree of rigor, automation, power and flexibility around generating V8\u0027s internal types. This was a raison d\u0027être for Torque, and it\u0027s very cool to see it actually happening.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "6c2a1394cee09c413ef54bf376576cbd5245a518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
