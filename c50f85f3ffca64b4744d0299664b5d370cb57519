@@ -46,6 +46,30 @@
       },
       "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeef8761_539c4c86",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-21T17:45:39Z",
+      "side": 1,
+      "message": "Oh, are you saying that in places like [0], we only ever have 2 notes, index and offset, so we won\u0027t need a displacement case? Yea make sense, let\u0027s add a DCHECK then. Thanks!\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;l\u003d4236-4239;drc\u003d352b9ecbdb090cbb22ee3362fadae28f86ba6773",
+      "parentUuid": "b5ffde66_ddcafdee",
+      "range": {
+        "startLine": 580,
+        "startChar": 21,
+        "endLine": 580,
+        "endChar": 30
+      },
+      "revId": "c50f85f3ffca64b4744d0299664b5d370cb57519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
