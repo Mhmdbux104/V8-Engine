@@ -103,6 +103,24 @@
       "parentUuid": "2a9f72f8_18f7c7ce",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f8d244_9ca6abcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-21T18:25:48Z",
+      "side": 1,
+      "message": "Ack, since chrome overrides our flag setting anyway, we can simply roll out the flag flip via the standard release cycle. Since we are just after a branch point, now might be a good time to go from staging to shipped (i.e. flip the flag).",
+      "parentUuid": "bd91335e_2ac8567b",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
