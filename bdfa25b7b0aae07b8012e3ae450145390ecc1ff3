@@ -68,6 +68,23 @@
       "message": "I noticed today that the V8 API already exposes a way to determine if wasm threads are enabled. We could implement a callback in Blink to check the context for cross-origin isolation:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8.h;drc\u003d70fbfb0cc422fcf1a7e499ac1448780ad8654016;l\u003d9593\n\nIt\u0027s not quite as tidy this way, but avoids a V8 change. Which do people prefer?",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9f72f8_18f7c7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-21T12:09:46Z",
+      "side": 1,
+      "message": "Both would be fine for me.\nSorry for not providing LGTM yesterday. I didn\u0027t mean to block this CL, I was just wondering if we can simplify this later.\nIIUC, the threads proposal can just be shipped anywhere. As long as SAB is not available, you cannot use it for side channel attacks.\nAnd since chrome is already shipping threads, I think we wouldn\u0027t even need any launch approval. We could (and should) just flip the flag in V8.\n\nDeepti, as the V8-side owner of the threads proposal, do you want to drive this?",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
