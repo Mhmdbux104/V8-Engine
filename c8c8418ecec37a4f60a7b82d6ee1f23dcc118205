@@ -265,6 +265,24 @@
       "parentUuid": "7087d131_d2634501",
       "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8398f69f_ba7dbfc9",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-21T03:06:50Z",
+      "side": 1,
+      "message": "Thanks！\n\nI updated the explanation and document in patch set 6\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2628595/6/src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+      "parentUuid": "cf0401b6_9f3cb2c5",
+      "revId": "c8c8418ecec37a4f60a7b82d6ee1f23dcc118205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
