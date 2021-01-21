@@ -96,6 +96,10 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
   DCHECK_EQ(GarbageCollectionState::kMarking, gc_state_);
   gc_state_ = GarbageCollectionState::kSweeping;
   current_.marked_bytes = marked_bytes;
+  current_.object_size_before_sweep_bytes =
+      previous_.marked_bytes + allocated_bytes_since_end_of_marking_ +
+      allocated_bytes_since_safepoint_ -
+      explicitly_freed_bytes_since_safepoint_;
   allocated_bytes_since_safepoint_ = 0;
   explicitly_freed_bytes_since_safepoint_ = 0;
 
@@ -107,6 +111,7 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
   // execution of ResetAllocatedObjectSize.
   allocated_bytes_since_end_of_marking_ = 0;
   time_of_last_end_of_marking_ = v8::base::TimeTicks::Now();
+  freed_memory_bytes_since_end_of_marking_ = 0;
 }
 
 double StatsCollector::GetRecentAllocationSpeedInBytesPerMs() const {
@@ -131,7 +136,15 @@ void StatsCollector::NotifySweepingCompleted() {
         previous_.scope_data[kIncrementalMark].InMilliseconds(),
         previous_.scope_data[kIncrementalSweep].InMilliseconds(),
         previous_.concurrent_scope_data[kConcurrentMark],
-        previous_.concurrent_scope_data[kConcurrentSweep]};
+        previous_.concurrent_scope_data[kConcurrentSweep],
+        previous_.object_size_before_sweep_bytes /* objects_before */,
+        previous_.marked_bytes +
+            (allocated_bytes_since_end_of_marking_ +
+             allocated_bytes_since_safepoint_ -
+             explicitly_freed_bytes_since_safepoint_) /* objects_after */,
+        previous_.object_size_before_sweep_bytes -
+            previous_.marked_bytes /* objects_freed */,
+        freed_memory_bytes_since_end_of_marking_ /* memory_freed */};
     histogram_recorder_->AddMainThreadEvent(event,
                                             histogram_recorder_context_id_);
   }
@@ -148,6 +161,10 @@ size_t StatsCollector::allocated_object_size() const {
             0);
   return static_cast<size_t>(static_cast<int64_t>(event.marked_bytes) +
                              allocated_bytes_since_end_of_marking_);
+}
+
+void StatsCollector::NotifyFreedMemory(int64_t size) {
+  freed_memory_bytes_since_end_of_marking_ += size;
 }
 
 void StatsCollector::RecordHistogramSample(ScopeId scope_id_,
