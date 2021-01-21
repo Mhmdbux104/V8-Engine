@@ -157,6 +157,42 @@
       "parentUuid": "43573b21_22fa2809",
       "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fb8536_8cea7fc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-21T20:28:07Z",
+      "side": 1,
+      "message": "On renderers that are not cross-origin isolated, SetIsCrossOriginIsolated is not called.",
+      "parentUuid": "aaeb7294_531995ca",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2471755_4b3c1de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-21T20:28:07Z",
+      "side": 1,
+      "message": "I will proceed with this approach. On the Chromium side, a change is needed to enable Wasm threads on Android renderers that are cross-origin isolated. The SetIsCrossOriginIsolated function is needed because sometimes we don\u0027t know whether we are isolated until after the renderer process is started.",
+      "parentUuid": "0eb30b47_a14e4357",
+      "revId": "bdfa25b7b0aae07b8012e3ae450145390ecc1ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
