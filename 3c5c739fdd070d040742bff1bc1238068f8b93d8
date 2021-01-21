@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d665711_15e24083",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-21T18:29:55Z",
+      "side": 1,
+      "message": "\u003e Hm, I agree that pushing through the Isolate is awkward. Would it be less awkward if we only had to push through when we have a LocalIsolate, and DCHECKed that the guard isn\u0027t needed for the no-Isolate, no-LocalIsolate constructor?\n\nIt would help slightly since we wouldn\u0027t have as many call sites. However, we would still need to pipe the LocalIsolate and if we do that we might as well do the Isolate at the same time.\n\n\u003e If not, then this approach LGTM, I don\u0027t _love_ losing the invariant that this is an isolate-level decision but it seems like that best tradeoff. A static constructor which makes it explicit that this is slow (e.g. guard \u003d StringAccessGuardIfNeeded::SlowFromString(string)) would be slightly nicer, but I won\u0027t insist.\n\nI like the idea of the static constructor but the problem is that we would need to create a move/copy constructor for the class. We have one, but it is trivially empty to create the NotNeeded. Having a proper copy constructor is a no-go because the SharedMutexGuard itself has its copy constructor deleted https://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/platform/mutex.h;l\u003d330;drc\u003d9a0faab2944b29ef45c577dab20b684b30fa22aa",
+      "parentUuid": "e1a0ca84_79c37662",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "3c5c739fdd070d040742bff1bc1238068f8b93d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca7282c_e7199edd",
