@@ -121,7 +121,7 @@ void TraceRecompile(JSFunction function, OptimizationReason reason,
 }  // namespace
 
 RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
-    : isolate_(isolate), any_ic_changed_(false) {}
+    : isolate_(isolate), any_ic_changed_(false), current_global_ticks_(0) {}
 
 void RuntimeProfiler::Optimize(JSFunction function, OptimizationReason reason,
                                CodeKind code_kind) {
@@ -191,6 +191,9 @@ void RuntimeProfiler::MaybeOptimizeFrame(JSFunction function,
 
   if (reason != OptimizationReason::kDoNotOptimize) {
     Optimize(function, reason, code_kind);
+  } else {
+    function.feedback_vector().set_global_ticks_at_fb_allocation(
+        current_global_ticks_);
   }
 }
 
@@ -263,9 +266,20 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   bool active_tier_is_turboprop = function.ActiveTierIsMidtierTurboprop();
   int scale_factor =
       active_tier_is_turboprop ? FLAG_ticks_scale_factor_for_top_tier : 1;
-  int ticks_for_optimization =
-      kProfilerTicksBeforeOptimization +
-      (bytecode.length() / kBytecodeSizeAllowancePerTick);
+  int ticks_at_feedback_allocation =
+      function.feedback_vector().global_ticks_at_fb_allocation();
+  int global_ticks_diff =
+      (current_global_ticks_ - ticks_at_feedback_allocation);
+  int additional_ticks = std::min(global_ticks_diff / 200, 10);
+  int allowance = kBytecodeSizeAllowancePerTick;
+  int additional_ticks_for_bytecode = (bytecode.length() / allowance);
+  int ticks_for_optimization = kProfilerTicksBeforeOptimization;
+  if (!active_tier_is_turboprop) {
+    ticks_for_optimization = ticks_for_optimization + additional_ticks +
+                             additional_ticks_for_bytecode;
+  } else {
+    ticks_for_optimization += additional_ticks_for_bytecode;
+  }
   ticks_for_optimization *= scale_factor;
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;
@@ -294,6 +308,7 @@ RuntimeProfiler::MarkCandidatesForOptimizationScope::
     : handle_scope_(profiler->isolate_), profiler_(profiler) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.MarkCandidatesForOptimization");
+  profiler_->current_global_ticks_ += 1;
 }
 
 RuntimeProfiler::MarkCandidatesForOptimizationScope::
@@ -329,6 +344,12 @@ void RuntimeProfiler::MarkCandidatesForOptimizationFromCode() {
   JavaScriptFrameIterator it(isolate_);
   DCHECK(it.frame()->is_optimized());
   MarkCandidatesForOptimization(it.frame());
+}
+
+void RuntimeProfiler::SetTicksAtFeedbackVectorAllocation(
+    Handle<JSFunction> function) {
+  function->feedback_vector().set_global_ticks_at_fb_allocation(
+      current_global_ticks_);
 }
 
 }  // namespace internal

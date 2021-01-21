@@ -217,6 +217,8 @@ class FeedbackVector
   inline bool has_optimization_marker() const;
   inline OptimizationMarker optimization_marker() const;
   inline OptimizationTier optimization_tier() const;
+  inline int global_ticks_at_fb_allocation() const;
+  inline void set_global_ticks_at_fb_allocation(int ticks);
   void ClearOptimizedCode();
   void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);

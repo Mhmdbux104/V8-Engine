@@ -126,6 +126,16 @@ OptimizationMarker FeedbackVector::optimization_marker() const {
   return OptimizationMarkerBits::decode(flags());
 }
 
+int FeedbackVector::global_ticks_at_fb_allocation() const {
+  return GlobalTicksAtFbAllocationBits::decode(flags());
+}
+
+void FeedbackVector::set_global_ticks_at_fb_allocation(int ticks) {
+  int32_t state = flags();
+  state = GlobalTicksAtFbAllocationBits::update(state, ticks);
+  set_flags(state);
+}
+
 OptimizationTier FeedbackVector::optimization_tier() const {
   OptimizationTier tier = OptimizationTierBits::decode(flags());
   // It is possible that the optimization tier bits aren't updated when the code
