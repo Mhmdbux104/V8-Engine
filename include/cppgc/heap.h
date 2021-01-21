@@ -10,6 +10,7 @@
 
 #include "cppgc/common.h"
 #include "cppgc/custom-space.h"
+#include "cppgc/histogram-recorder.h"
 #include "cppgc/platform.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -148,6 +149,13 @@ class V8_EXPORT Heap {
      * GC scheduler follows.
      */
     ResourceConstraints resource_constraints;
+
+    /**
+     * Implementation of the `HistogramRecorder` interface used for reporting GC
+     * statistics histograms. Set `histogram_recorder` to nullptr to disable
+     * histogram reporting.
+     */
+    std::unique_ptr<HistogramRecorder> histogram_recorder;
   };
 
   /**

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "include/cppgc/histogram-recorder.h"
 #include "src/base/logging.h"
 
 namespace cppgc {
@@ -14,6 +15,13 @@ namespace internal {
 
 // static
 constexpr size_t StatsCollector::kAllocationThresholdBytes;
+
+StatsCollector::StatsCollector(
+    std::unique_ptr<HistogramRecorder> histogram_recorder)
+    : histogram_recorder_(std::move(histogram_recorder)),
+      histogram_recorder_context_id_(
+          histogram_recorder_ ? HistogramRecorder::ContextId::GetNewContextId()
+                              : HistogramRecorder::ContextId::Empty()) {}
 
 void StatsCollector::RegisterObserver(AllocationObserver* observer) {
   DCHECK_EQ(allocation_observers_.end(),
@@ -114,6 +122,19 @@ void StatsCollector::NotifySweepingCompleted() {
   gc_state_ = GarbageCollectionState::kNotRunning;
   previous_ = std::move(current_);
   current_ = Event();
+  if (histogram_recorder_) {
+    histogram_recorder_->AddMainThreadEvent(
+        (HistogramRecorder::HistogramCycleEndSamples){
+            previous_.scope_data[kAtomicMark].InMilliseconds(),
+            previous_.scope_data[kAtomicWeak].InMilliseconds(),
+            previous_.scope_data[kAtomicCompact].InMilliseconds(),
+            previous_.scope_data[kAtomicSweep].InMilliseconds(),
+            previous_.scope_data[kIncrementalMark].InMilliseconds(),
+            previous_.scope_data[kIncrementalSweep].InMilliseconds(),
+            previous_.concurrent_scope_data[kConcurrentMark],
+            previous_.concurrent_scope_data[kConcurrentSweep]},
+        histogram_recorder_context_id_);
+  }
 }
 
 size_t StatsCollector::allocated_object_size() const {
@@ -127,6 +148,27 @@ size_t StatsCollector::allocated_object_size() const {
             0);
   return static_cast<size_t>(static_cast<int64_t>(event.marked_bytes) +
                              allocated_bytes_since_end_of_marking_);
+}
+
+void StatsCollector::RecordHistogramSample(ScopeId scope_id_,
+                                           v8::base::TimeDelta time) {
+  if (!histogram_recorder_) return;
+  switch (scope_id_) {
+    case kIncrementalMark:
+      histogram_recorder_->AddMainThreadEvent(
+          (HistogramRecorder::HistogramIncrementalMarkSample){
+              time.InMilliseconds()},
+          histogram_recorder_context_id_);
+      break;
+    case kIncrementalSweep:
+      histogram_recorder_->AddMainThreadEvent(
+          (HistogramRecorder::HistogramIncrementalSweepSample){
+              time.InMilliseconds()},
+          histogram_recorder_context_id_);
+      break;
+    default:
+      break;
+  }
 }
 
 }  // namespace internal
