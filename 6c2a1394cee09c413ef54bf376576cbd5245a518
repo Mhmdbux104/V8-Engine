@@ -22,6 +22,30 @@
       },
       "revId": "6c2a1394cee09c413ef54bf376576cbd5245a518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2520f3c_6730507a",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-01-21T17:38:23Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m also very happy with how far Torque has progressed, so that we can now represent complicated things like ScopeInfo fields. This is of course the result of a lot of features by a lot of people (many of which you listed almost two years ago in https://docs.google.com/document/d/1tiGK7_lubxPHnInI2vscUwMHfadn8gIEa1apmI8HxR4/edit ).",
+      "parentUuid": "cb912545_33a09f6c",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "6c2a1394cee09c413ef54bf376576cbd5245a518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
