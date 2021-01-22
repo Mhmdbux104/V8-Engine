@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c5c07e_d8d4ac6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-22T11:24:26Z",
+      "side": 1,
+      "message": "One (the?) main issue seems to be that v8::ApiObject is a struct and returning a struct on x86 (and maybe 32-bit ARM) works via memory, not register. An additional pointer is expected to be passed in as first argument and the function then writes the result to that memory. The problem is we don\u0027t pass such an extra pointer, hence the function mixes up the arguments. I read some rules regarding when a struct will be returned via register and from what I can tell they seem satisfied but perhaps modern compilers don\u0027t follow that anymore.\n\nI saw another issue, regarding the \"data\" stuff in the Options stack slot. However, that should be fixed with https://chromium-review.googlesource.com/c/v8/v8/+/2640890.",
+      "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
