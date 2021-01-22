@@ -80,6 +80,30 @@
       },
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7610e4_597b1a5c",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T19:10:08Z",
+      "side": 1,
+      "message": "Good point. LO don\u0027t make sense as miixns. Should we have a DCHECK here as well that the object is not large?",
+      "parentUuid": "87323b40_eacebb52",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
