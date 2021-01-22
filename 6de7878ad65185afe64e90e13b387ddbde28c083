@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dee97da_beccc617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:59:42Z",
+      "side": 1,
+      "message": "lgtm assuming that the transition from the public API to internal API is done.",
+      "revId": "6de7878ad65185afe64e90e13b387ddbde28c083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
