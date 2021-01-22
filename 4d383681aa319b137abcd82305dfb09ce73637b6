@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc686b78_6a9fed98",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:20:39Z",
+      "side": 1,
+      "message": "My idea (which was somewhat implemented when I still had the MetricRecorderAdapter in the code) was the implementation of AddMainThreadEvent for incremental step would query is_in_nested_embedder_step_ and would decide how to forward/record the event based on nestedness. It\u0027s harder to demonstrate now since I removed the adaptor for now.\n\nI can replace the scope with a comment for now (I\u0027m concerned we will miss the double accounting when implementing the v8 side of uma).",
+      "parentUuid": "9e50281f_624fefef",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 25
+      },
+      "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27526718_35002b9c",
         "filename": "src/heap/cppgc-js/cpp-heap.h",
         "patchSetId": 5
