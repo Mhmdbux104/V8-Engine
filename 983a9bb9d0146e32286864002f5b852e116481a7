@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acc1c12_18895a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Thanks! I will follow up with that outside of this CL, since a) it\u0027s rather long in the tooth! and b) Georg can use the logic we\u0027ve developed here.",
+      "parentUuid": "0572eed7_f470f4a5",
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464be229_2509ba91",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-20T15:27:32Z",
       "side": 1,
       "message": "Maybe I missed something so I am double checking: The reason we do a Lookup first is to see if we already created the data. Then, we do LookupOrInsert in some specific cases since we want to (maybe) crash on others. This means we can\u0027t do one catch-all LookupOrInsert. Is this correct?",
+      "range": {
+        "startLine": 2764,
+        "startChar": 2,
+        "endLine": 2764,
+        "endChar": 58
+      },
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd4e9b5_f2230c0b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Yeah. It comes from the specific use case for feedback cells here, but Georg indicated he sees it being useful elsewhere (I think PropertyCells?). I want to either insert one time and continually retrieve THAT value, or settle for the recognition that I have nothing.",
+      "parentUuid": "464be229_2509ba91",
       "range": {
         "startLine": 2764,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd3a4bd_b02ab1fa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "cb1df34b_835d54b5",
+      "range": {
+        "startLine": 2768,
+        "startChar": 4,
+        "endLine": 2768,
+        "endChar": 20
+      },
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dabc4ff_2dfe9a41",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-01-20T15:27:32Z",
       "side": 1,
       "message": "This can be only one if, i.e mode() \u003d\u003d kSerialized \u0026\u0026 ...",
+      "range": {
+        "startLine": 2807,
+        "startChar": 6,
+        "endLine": 2809,
+        "endChar": 57
+      },
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57d34b5_1ad76298",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Oh, you think in this painful macro syntax I\u0027d appreciated eliding unnecessary text!",
+      "parentUuid": "7dabc4ff_2dfe9a41",
       "range": {
         "startLine": 2807,
         "startChar": 6,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9a1416_347404c6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3608,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "7a8d8231_93be38d3",
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4d77f93_5baf8d40",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a0342a_c9100a14",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d77f93_5baf8d40",
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a35f409_700bc4d5",
@@ -151,6 +277,30 @@
       "writtenOn": "2021-01-20T15:27:32Z",
       "side": 1,
       "message": "Is it safe without checking if it has value before? i.e. are we sure it has a value in this code path?",
+      "range": {
+        "startLine": 116,
+        "startChar": 54,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "983a9bb9d0146e32286864002f5b852e116481a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc33d63c_6e5bd4a7",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-01-22T11:09:13Z",
+      "side": 1,
+      "message": "Yes, we only create a CheckClosure node if we have a valid FeedbackVector (in the Cell that we hang on to). Earlier in the life of this CL, I was keen to make that more apparent by including a pointer to the vector rather than just the Cell, but that was set aside.",
+      "parentUuid": "8a35f409_700bc4d5",
       "range": {
         "startLine": 116,
         "startChar": 54,
