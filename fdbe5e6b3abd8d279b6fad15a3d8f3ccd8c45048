@@ -16,6 +16,24 @@
       "message": "PTAL. As discussed, this uses the Jobs API now. I think it\u0027s a bit cleaner, as it makes joining and participating from the main thread a lot easier.\nI hope it does not regress performance, since the main thread does not run copy\u0026reloc in parallel to the background thread now, since it\u0027s limited to concurrency one. I plan to increase this in a follow-up, since copy\u0026relocate can run in parallel. Not sure if this is a bottleneck though, since publishing is still surprisingly slow.",
       "revId": "fdbe5e6b3abd8d279b6fad15a3d8f3ccd8c45048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469bb16f_6d665b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-22T16:43:34Z",
+      "side": 1,
+      "message": "Copy\u0026reloc looks very much IO-bound and not CPU-bound, so even if it is the bottleneck it\u0027s not clear to me that running it in parallel would help.\nIn any case +1, because I agree that this looks much cleaner.",
+      "parentUuid": "778383e5_43c111ff",
+      "revId": "fdbe5e6b3abd8d279b6fad15a3d8f3ccd8c45048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
