@@ -33,6 +33,29 @@
       "message": "lgtm",
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1350a80_a2dd1132",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:42:07Z",
+      "side": 1,
+      "message": "Before you changed the IsGarbageCollectedMixin trait, we couldn\u0027t have a large object that inherits from a mixin (https://source.chromium.org/chromium/chromium/src/+/master:v8/include/cppgc/allocation.h;drc\u003defb5786a21ba628557afc3bc3ddd0c8ef8701679;l\u003d159).\nI think it\u0027s fine to allow large object to inherit from mixin, but just making sure.",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
