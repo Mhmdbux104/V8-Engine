@@ -50,6 +50,46 @@
       "message": "heap changes lgtm",
       "revId": "0b421c221e3bcefa2120f3f3c6d8bb016bed939a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9aa326_47e820cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T15:21:28Z",
+      "side": 1,
+      "message": "LGTM, very nice! Just one nit.",
+      "revId": "0b421c221e3bcefa2120f3f3c6d8bb016bed939a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ed0c45_33ba21ff",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T15:21:28Z",
+      "side": 1,
+      "message": "nit: I don\u0027t feel strongly about it, but I\u0027d prefer `Handle\u003cMap\u003e opt_parent`. The reasoning is that MaybeHandles are used as return types to signal failure cases (\u003dpending exceptions) to callers. Since there are no exceptions at play here, it\u0027s surprising to see a MaybeHandle used as an argument. You can still check with `.is_null()`, and won\u0027t need the `.ToHandleChecked()` conversions any more.",
+      "range": {
+        "startLine": 1311,
+        "startChar": 46,
+        "endLine": 1311,
+        "endChar": 69
+      },
+      "revId": "0b421c221e3bcefa2120f3f3c6d8bb016bed939a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
