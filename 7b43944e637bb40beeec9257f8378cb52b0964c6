@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed97e728_e11c7d9f",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T10:36:58Z",
+      "side": 1,
+      "message": "\u003e We can move this out of the api for now but if we want to provide histogram for the standalone library as well (and I was assuming we do) we will need this interface on the api eventually.\n\nIf there\u0027s no user, then it should not be on the API for now. We can easily add it if needed.",
+      "parentUuid": "132f4416_2e818150",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e304ff40_7d548c9d",
         "filename": "include/cppgc/histogram-recorder.h",
         "patchSetId": 4
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "I was matching what we currently have in blink.\nOur uma histograms are reported as ms and using int64_t.\nI\u0027m happy to change it to double and/or to us.",
       "parentUuid": "e304ff40_7d548c9d",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee9f980_4019e3a2",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T10:36:58Z",
+      "side": 1,
+      "message": "I double-checked and it looks like we report ms granularity for all histograms. Let\u0027s keep this as is then to avoid even more churn here.",
+      "parentUuid": "4e3aba25_12ff07a6",
       "range": {
         "startLine": 29,
         "startChar": 4,
