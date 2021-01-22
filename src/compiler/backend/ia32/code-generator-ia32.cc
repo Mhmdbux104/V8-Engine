@@ -2602,7 +2602,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Pextrd(i.OutputRegister(), i.InputSimd128Register(0), i.InputInt8(1));
       break;
     }
+    case kIA32RepL: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
+      XMMRegister dst = i.OutputSimd128Register();
+      int8_t laneidx = i.InputInt8(0);
+      __ Pxor(dst, dst);
+      if (instr->InputAt(1)->IsImmediate()) {
+        Register src = i.TempRegister(0);
+        __ mov(src, i.InputImmediate(1));
+        __ vpinsrd(dst, dst, src, laneidx);
+      } else {
+        __ vpinsrd(dst, dst, i.InputOperand(1), laneidx);
+      }
+      break;
+    }
     case kIA32I32x4SConvertF32x4: {
+      CpuFeatureScope avx_scope(tasm(), AVX);
       XMMRegister dst = i.OutputSimd128Register();
       XMMRegister src = i.InputSimd128Register(0);
       // NAN->0

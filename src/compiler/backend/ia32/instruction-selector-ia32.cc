@@ -13,6 +13,7 @@
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/optional.h"
 #include "src/base/platform/wrappers.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/ia32/assembler-ia32.h"
@@ -2356,6 +2357,23 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(I16x8ShrS)                               \
   V(I16x8ShrU)
 
+base::Optional<int> CanBePinsrd(uint32_t val[]) {
+  int num_zero = 0;
+  int non_zero_index = -1;
+  for (int i = 0; i < 4; i++) {
+    if (val[i] == 0) {
+      num_zero += 1;
+    } else {
+      non_zero_index = i;
+    }
+  }
+  if (num_zero == 3) {
+    return (non_zero_index);
+  } else {
+    return base::nullopt;
+  }
+}
+
 void InstructionSelector::VisitS128Const(Node* node) {
   IA32OperandGenerator g(this);
   static const int kUint32Immediates = kSimd128Size / sizeof(uint32_t);
@@ -2365,12 +2383,31 @@ void InstructionSelector::VisitS128Const(Node* node) {
   bool all_zeros = !(val[0] || val[1] || val[2] || val[3]);
   bool all_ones = val[0] == UINT32_MAX && val[1] == UINT32_MAX &&
                   val[2] == UINT32_MAX && val[3] == UINT32_MAX;
-  InstructionOperand dst = g.DefineAsRegister(node);
   if (all_zeros) {
+    InstructionOperand dst = g.DefineAsRegister(node);
     Emit(kIA32S128Zero, dst);
   } else if (all_ones) {
+    InstructionOperand dst = g.DefineAsRegister(node);
     Emit(kIA32S128AllOnes, dst);
+  } else if (auto index = CanBePinsrd(val)) {
+    InstructionOperand temps[] = {g.TempRegister()};
+    Emit(kIA32RepL, g.DefineAsRegister(node), g.UseImmediate(*index),
+         g.UseImmediate(val[*index]), arraysize(temps), temps);
+    /* Emit(kIA32Movl, dst, */
+    /* if (IsSupported(AVX)) { */
+    /*   /1* pinsrd(dst, dst, *1/ */
+    /*   /1* Emit(kAVXI32x4ReplaceLane, dst, dst, g.UseImmediate(*index), *1/ */
+    /*   /1*      g.UseImmediate(val[*index]), arraysize(temps), temps); *1/ */
+    /*   Emit(kAVXI32x4ReplaceLane, g.DefineSameAsFirst(node),
+     * g.UseRegister(node), g.UseImmediate(*index), */
+    /*        g.UseImmediate(val[*index]), arraysize(temps), temps); */
+    /* } else { */
+    /*   Emit(kSSEI32x4ReplaceLane, g.DefineSameAsFirst(node),
+     * g.UseRegister(node), g.UseImmediate(*index), */
+    /*        g.UseImmediate(val[*index]), arraysize(temps), temps); */
+    /* } */
   } else {
+    InstructionOperand dst = g.DefineAsRegister(node);
     InstructionOperand inputs[kUint32Immediates];
     for (int i = 0; i < kUint32Immediates; ++i) {
       inputs[i] = g.UseImmediate(val[i]);
