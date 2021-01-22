@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9c29d8_30b35b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T10:51:03Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fe0203_77875655",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T10:51:03Z",
+      "side": 1,
+      "message": "I didn\u0027t really like TraceStrongContainer (we don\u0027t have other TraceStrong() methods for regular pointers).\n\nThe alternative would\u0027ve been to expose Trace(T* fully) which seemed even less ideal.",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
