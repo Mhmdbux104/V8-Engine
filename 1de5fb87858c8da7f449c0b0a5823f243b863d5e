@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7bf72f0b_d42701e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-22T14:10:54Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "1de5fb87858c8da7f449c0b0a5823f243b863d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "89a126c7_19c9b9df",
         "filename": "src/api/api.cc",
         "patchSetId": 2
