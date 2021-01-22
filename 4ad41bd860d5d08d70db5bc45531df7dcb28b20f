@@ -103,6 +103,30 @@
       },
       "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043eef2e_98c07917",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:16:13Z",
+      "side": 1,
+      "message": "Are you sure?\nI thought this is actually an interesting statistic because it tells you how close you are to needing a new GC when you finally finish the previous one. Not sure what I would use that statistic for but it did sound interesting.\nWe can still get marked_bytes by subtracting the freed bytes from the before bytes.",
+      "parentUuid": "cbc6339e_66131e50",
+      "range": {
+        "startLine": 138,
+        "startChar": 18,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
