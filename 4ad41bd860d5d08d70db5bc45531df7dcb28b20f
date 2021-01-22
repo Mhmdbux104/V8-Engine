@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46556b1a_842e0a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:21:08Z",
+      "side": 1,
+      "message": "ptal. This one adds the stats we need for for *.Objects.* and *.Memory.* histograms.",
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7994861_e4e45b5e",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:21:08Z",
+      "side": 1,
+      "message": "Note that memory is not necessarily freed here since normal pages can go back to the pool, but this is the closest option to what we currently have in blink.",
+      "range": {
+        "startLine": 127,
+        "startChar": 35,
+        "endLine": 127,
+        "endChar": 52
+      },
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
