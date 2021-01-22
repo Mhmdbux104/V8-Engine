@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbaa5a1f_2678da99",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-22T13:37:25Z",
+      "side": 1,
+      "message": "You can use \"nan\" here from above. Note that this assertion doesn\u0027t ensure that the result is a silent NaN.",
+      "range": {
+        "startLine": 2437,
+        "startChar": 20,
+        "endLine": 2437,
+        "endChar": 61
+      },
+      "revId": "5b4cf318b8ce100245f61af16429db57e3d67ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
