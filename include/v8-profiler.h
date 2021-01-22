@@ -165,8 +165,8 @@ class V8_EXPORT CpuProfileNode {
   /** Retrieves deopt infos for the node. */
   const std::vector<CpuProfileDeoptInfo>& GetDeoptInfos() const;
 
-  static const int kNoLineNumberInfo = Message::kNoLineNumberInfo;
-  static const int kNoColumnNumberInfo = Message::kNoColumnInfo;
+  static const int kNoLineNumberInfo;
+  static const int kNoColumnNumberInfo;
 };
 
 
