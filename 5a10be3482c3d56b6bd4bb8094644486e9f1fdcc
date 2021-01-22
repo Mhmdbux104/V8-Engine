@@ -52,6 +52,24 @@
       "parentUuid": "a016538f_0bb40f3f",
       "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38635e03_2754e67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-22T14:39:54Z",
+      "side": 1,
+      "message": "Rebased on latest master, the bool is still failing. running x86.debug cctest for test-api/FastApiCalls reproduces it for me.",
+      "parentUuid": "6ac4d0a5_01314656",
+      "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
