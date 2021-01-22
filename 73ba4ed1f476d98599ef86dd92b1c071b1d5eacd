@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c82b87_d1c38e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:49:46Z",
+      "side": 1,
+      "message": "+Georg for machine-operator OWNERS, ptal, thanks!",
+      "revId": "73ba4ed1f476d98599ef86dd92b1c071b1d5eacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
