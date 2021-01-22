@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20eeb8e_8e1b201a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-22T14:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af0e8fb_adf8b38f",
+      "revId": "020d4c0836c8191834b24145e587fc4abc17f388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ccfc5f_63cbe339",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-01-21T15:54:35Z",
       "side": 1,
       "message": "The pinned set is empty at this point so we can just omit it.",
+      "range": {
+        "startLine": 2005,
+        "startChar": 60,
+        "endLine": 2005,
+        "endChar": 66
+      },
+      "revId": "020d4c0836c8191834b24145e587fc4abc17f388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be2c63f_9695e7f1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-22T14:46:44Z",
+      "side": 1,
+      "message": "I admit, I like it this way, and I think it is not ideal that {PopToRegister} has a default parameter. The advantage of passing {pinned} here is that it avoids errors with copy-paste code. Forgetting {pinned} when it\u0027s actually needed is very annoying.\n\nI will change it though if you really think it should be omitted.",
+      "parentUuid": "f1ccfc5f_63cbe339",
       "range": {
         "startLine": 2005,
         "startChar": 60,
