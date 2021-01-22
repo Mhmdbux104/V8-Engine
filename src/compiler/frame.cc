@@ -26,13 +26,12 @@ void Frame::AlignFrame(int alignment) {
 
   // We have to align return slots separately, because they are claimed
   // separately on the stack.
-  int return_delta =
-      alignment_slots - (return_slot_count_ & (alignment_slots - 1));
+  const int mask = alignment_slots - 1;
+  int return_delta = alignment_slots - (return_slot_count_ & mask);
   if (return_delta != alignment_slots) {
-    slot_allocator_.Align(alignment_slots);
+    return_slot_count_ += return_delta;
   }
-  int delta =
-      alignment_slots - (slot_allocator_.Size() & (alignment_slots - 1));
+  int delta = alignment_slots - (slot_allocator_.Size() & mask);
   if (delta != alignment_slots) {
     slot_allocator_.Align(alignment_slots);
     if (spill_slot_count_ != 0) {
