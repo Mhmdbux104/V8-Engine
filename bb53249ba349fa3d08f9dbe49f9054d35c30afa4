@@ -86,6 +86,24 @@
       "parentUuid": "8b919b97_43ae6cef",
       "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75acbb0c_554db31c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-01-22T07:23:46Z",
+      "side": 1,
+      "message": "We tested a microbench in several intel CPU (7700k, 9900k, 1065, 1165) and found that, when register count \u003c 4, there is no performance impact in all CPU. When register count \u003e 10, there is 0% ~ 16% gain in different CPU. The fact is that this optimization bring more gain to older CPU and almost no gain for the latest ones.\n\nWe also tested Speedometer2 in Windows in the mentioned platforms and do not observed such a regression. We will do some test in Linux ASAP.",
+      "parentUuid": "f84cd82f_c9c49102",
+      "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
