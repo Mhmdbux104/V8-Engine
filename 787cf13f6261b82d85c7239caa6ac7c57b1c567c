@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a408832c_ce43c367",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97bb870_013692ee",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "787cf13f6261b82d85c7239caa6ac7c57b1c567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a050d2e_99cab193",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-22T12:40:33Z",
       "side": 1,
       "message": "1) We should have a way to mock time, but we don\u0027t if we use base::TimeTicks :)\n\n2) Crazy thought: How about we subtract the time from the scope (and CHECK that it stays \u003e0). E.g.,\n  Scope::DecreaseStartTimeForTesting(v8::base::TimeDelta)",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "787cf13f6261b82d85c7239caa6ac7c57b1c567c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abba0b7_8d85acb8",
+        "filename": "test/unittests/heap/cppgc/metric-recorder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:16:46Z",
+      "side": 1,
+      "message": "2) I like it. Done.",
+      "parentUuid": "5a050d2e_99cab193",
       "range": {
         "startLine": 70,
         "startChar": 5,

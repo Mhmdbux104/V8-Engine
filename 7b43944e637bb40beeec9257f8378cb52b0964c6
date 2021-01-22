@@ -767,6 +767,30 @@
       },
       "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1904c04_0222a6c5",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:16:46Z",
+      "side": 1,
+      "message": "This is pretty much what I tried.\nI added the following to StatsCollector:\nstatic constexpr MetricRecorder* kNoMetricRecorder \u003d nullptr;\nThe compiler then tries to implicitly convert the kNoMetricRecorder variable to a std::unique_ptr and complains it cannot make that conversion.\n(Removing the static should not make a difference)",
+      "parentUuid": "6f52a461_02d78b00",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
