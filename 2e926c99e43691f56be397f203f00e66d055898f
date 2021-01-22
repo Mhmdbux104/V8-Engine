@@ -104,6 +104,30 @@
       },
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0295ba_478b1e72",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T19:34:31Z",
+      "side": 1,
+      "message": "I added a DCHECK which should hold as long as the static_assert for allocation works. However, if we really come in here with a mixin offset larger than a page, then already BasePage::* is off and anything may break.",
+      "parentUuid": "bc7610e4_597b1a5c",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
