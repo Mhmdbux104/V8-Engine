@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-const worker = new Worker("onmessage = function(){}", {type: 'string'});
+function workerCode() {
+  onmessage = function(){}
+}
+
+const worker = new Worker(workerCode);
 const buffer = new ArrayBuffer();
 worker.postMessage(buffer, [buffer]);
 try {

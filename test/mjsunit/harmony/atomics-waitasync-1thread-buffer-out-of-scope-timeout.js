@@ -4,9 +4,21 @@
 
 // Flags: --harmony-sharedarraybuffer --harmony-atomics-waitasync --expose-gc --no-stress-opt
 
-load("test/mjsunit/harmony/atomics-waitasync-helpers.js");
+// For better fuzzability, this function is duplicated (instead of having a
+// separate helper script).
+function runTestWithWorker(worker_code, expected_messages) {
+  const w = new Worker(worker_code);
+  w.postMessage('start');
+  let i = 0;
+  while (i < expected_messages.length) {
+    const m = w.getMessage();
+    assertEquals(expected_messages[i], m);
+    ++i;
+  }
+  w.terminate();
+}
 
-const script = `
+function workerCode() {
   onmessage = function() {
     (function() {
       const sab = new SharedArrayBuffer(16);
@@ -31,7 +43,8 @@ const script = `
 
     const notify_return_value = Atomics.notify(i32a2, 0);
     postMessage("notify return value " + notify_return_value);
-  }`;
+  };
+}
 
 const expected_messages = [
   "notify return value 1",
@@ -39,4 +52,4 @@ const expected_messages = [
   "result timed-out"
 ];
 
-runTestWithWorker(script, expected_messages);
+runTestWithWorker(workerCode, expected_messages);
