@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25026fed_d195411a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:24:01Z",
+      "side": 1,
+      "message": "We were missing a scope for incremental/atomic marking nested in v8 steps.\nThe new scope can cause us to double account the marking time (since it\u0027s accounted in both the cppgc scope and the outer v8 scope).\nTo address that we can have a NestedEmbedderStepScope and the MetricRecorder implementation can query it to decide whether it wants to account the incremental marking step or not.\nThis is only relevant to marking since incremental sweeping is never nested and atomic scopes are always nested.",
+      "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
