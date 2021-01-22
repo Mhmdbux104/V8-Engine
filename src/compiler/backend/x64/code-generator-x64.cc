@@ -3700,13 +3700,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64S128Not: {
       XMMRegister dst = i.OutputSimd128Register();
       XMMRegister src = i.InputSimd128Register(0);
-      if (dst == src) {
-        __ Movdqa(kScratchDoubleReg, dst);
-        __ Pcmpeqd(dst, dst);
-        __ Pxor(dst, kScratchDoubleReg);
+      if (CpuFeatures::IsSupported(AVX)) {
+        CpuFeatureScope avx_scope(tasm(), AVX);
+        __ vpcmpeqd(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg);
+        __ vpxor(dst, kScratchDoubleReg, src);
       } else {
-        __ Pcmpeqd(dst, dst);
-        __ Pxor(dst, src);
+        if (dst == src) {
+          __ Movdqa(kScratchDoubleReg, dst);
+          __ Pcmpeqd(dst, dst);
+          __ Pxor(dst, kScratchDoubleReg);
+        } else {
+          __ Pcmpeqd(dst, dst);
+          __ Pxor(dst, src);
+        }
       }
 
       break;
