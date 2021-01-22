@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46422330_e74a2ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179305
+      },
+      "writtenOn": "2021-01-22T14:09:26Z",
+      "side": 1,
+      "message": "Hi Clemens, do you mind taking a look? I tried building Chromium with std\u003dc++17 earlier and ran across this issue.",
+      "revId": "1de5fb87858c8da7f449c0b0a5823f243b863d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a126c7_19c9b9df",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11315,
+      "author": {
+        "id": 1179305
+      },
+      "writtenOn": "2021-01-22T14:09:26Z",
+      "side": 1,
+      "message": "Alternatively I could have added V8_NOEXCEPT to the declaration inside v8/include/v8.h, but since there are no other usages of V8_NOEXCEPT inside that file I removed it here for consistency.",
+      "revId": "1de5fb87858c8da7f449c0b0a5823f243b863d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
