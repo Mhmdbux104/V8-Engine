@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "c60b41b6eb81495f7eab319c39df31a50c64b9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02442804_1f38caf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:13:19Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c60b41b6eb81495f7eab319c39df31a50c64b9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d566279b_aabc3ead",
+        "filename": "include/cppgc/object-size-trait.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:13:19Z",
+      "side": 1,
+      "message": "nit: Add comment that the base class is needed if we want to keep the implementation in the .cc file.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "c60b41b6eb81495f7eab319c39df31a50c64b9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
