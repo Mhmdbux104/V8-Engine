@@ -128,6 +128,30 @@
       },
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934ec571_e650f1e3",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T19:51:07Z",
+      "side": 1,
+      "message": "Thanks. Still lgtm!",
+      "parentUuid": "2f0295ba_478b1e72",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
