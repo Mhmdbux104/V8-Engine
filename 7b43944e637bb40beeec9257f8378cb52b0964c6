@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ee77f3_ae5c4887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:00:57Z",
+      "side": 1,
+      "message": "Looking good.",
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05330ec_9334ec39",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:00:57Z",
+      "side": 1,
+      "message": "Could this be \"MetricRecorder\"?\n\n\"Histogram\" assumes a specific implementation details (i.e. metrics are stored in histograms) which is not necessarily true.",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f90d4f_aff1d23e",
@@ -66,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0cbe519_db14c2ee",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:00:57Z",
+      "side": 1,
+      "message": "V8 will not funnel through GC cycle times. We need to combine V8 and CppGC times and report that as a single event.\n\nThe way I see it working:\n- V8 defines a recorder for CppGC metrics.\n- on AddMainThreadEvent V8 saves CppGC times.\n- when V8 sweeping finishes, V8 saves V8 times.\n- when both CppGC and V8 times are available V8 calls the embedder metrics recorder with V8+CppGC times.\n\nThe incremental sweeping and marking steps can be forwarded to the embedder recorder.",
+      "parentUuid": "86127263_19f7a994",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e304ff40_7d548c9d",
         "filename": "include/cppgc/histogram-recorder.h",
         "patchSetId": 4
@@ -82,6 +146,29 @@
         "startChar": 4,
         "endLine": 29,
         "endChar": 11
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503eb431_d17eec13",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:00:57Z",
+      "side": 1,
+      "message": "We can safely assume that the embedder uses one recorder per heap.\n\nV8 recorders ContextId is used to identify a context (iframe) within a heap. (There can be multiple contexts hosted on the same heap). It is useful for metrics like compilation that are context dependnet.\n\nSince GC metrics a heap-global we can remove the ContextId here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 50
       },
       "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -128,6 +215,29 @@
         "startChar": 15,
         "endLine": 78,
         "endChar": 33
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244e544b_72861865",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T10:00:57Z",
+      "side": 1,
+      "message": "Let\u0027s postpone defining this until we have V8 implementation.\n\nI think it will be defined in src/heap/heap.cc and will save GC cycle time and forward incremental steps.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 26
       },
       "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
