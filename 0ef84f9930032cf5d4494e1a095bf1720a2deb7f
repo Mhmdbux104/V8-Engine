@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a6826b_b1af2ea7",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T12:50:52Z",
+      "side": 0,
+      "message": "What was wrong with these two tests? Covered by the static knowledge tests in function-body-decoder-unittest.cc?",
+      "range": {
+        "startLine": 1170,
+        "startChar": 2,
+        "endLine": 1170,
+        "endChar": 60
+      },
+      "revId": "0ef84f9930032cf5d4494e1a095bf1720a2deb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
