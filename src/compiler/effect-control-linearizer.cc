@@ -5070,12 +5070,20 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   inputs[c_arg_count + 2] = __ effect();
   inputs[c_arg_count + 3] = __ control();
 
-  __ Call(call_descriptor,
-          c_arg_count + FastApiCallNode::kFastCallExtraInputCount, inputs);
+  Node* c_call_result =
+      __ Call(call_descriptor,
+              c_arg_count + FastApiCallNode::kFastCallExtraInputCount, inputs);
 
   __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                kNoWriteBarrier),
            target_address, 0, __ IntPtrConstant(0));
+
+  auto gen_c_call_return = [&]() -> Node* {
+    if (c_signature->ReturnInfo().GetType() == CTypeInfo::Type::kVoid) {
+      return __ UndefinedConstant();
+    }
+    return c_call_result;
+  };
 
   if (c_signature->HasOptions()) {
     // Generate the load from `fast_api_call_stack_slot_`.
@@ -5093,7 +5101,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
 
     // Generate fast call.
     __ Bind(&if_success);
-    Node* then_result = [&]() { return __ UndefinedConstant(); }();
+    Node* then_result = gen_c_call_return();
     __ Goto(&merge, then_result);
 
     // Generate direct slow call.
@@ -5124,7 +5132,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     return merge.PhiAt(0);
   }
 
-  return __ UndefinedConstant();
+  return gen_c_call_return();
 }
 
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
