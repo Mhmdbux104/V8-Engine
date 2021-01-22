@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bca2ebaf_187d9e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Yes. I\u0027ll remove this text.",
+      "parentUuid": "288b82f3_fdfc5520",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b67b667c_ecbadbbb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 30
@@ -95,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e8b4887_79cc5fc5",
+        "filename": "BUILD.gn",
+        "patchSetId": 30
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Sure. But it looks like I have to keep this for now (as well as enabling map-packing by default), so the trybots will disable map packing for platforms other than x64 and run correctly.",
+      "parentUuid": "b1d5d030_c2b5992b",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 329,
+        "endChar": 28
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "065a6055_a34ee165",
         "filename": "BUILD.gn",
         "patchSetId": 30
@@ -106,6 +148,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Since we are using V8_MAP_PACKING in V8\u0027s public API (include/v8-internal.h), we need to set enabled_external_v8_defines.\n\nPlease move this up to line 569 and change to:\nif (v8_enable_map_packing) {\n  enabled_external_v8_defines +\u003d [ \"V8_MAP_PACKING\" ]\n}",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 3
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ff17b7_9e8e048b",
+        "filename": "BUILD.gn",
+        "patchSetId": 30
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065a6055_a34ee165",
       "range": {
         "startLine": 583,
         "startChar": 2,
@@ -133,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae5d981_83c5e78d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986c4b43_6b6b8d64",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a744f01_bdd0c05a",
@@ -146,6 +230,24 @@
       "writtenOn": "2021-01-20T09:06:31Z",
       "side": 1,
       "message": "Nit: I\u0027d move the LoadRoot(root_index) out of the conditional.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55bbc31_acf1e142",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a744f01_bdd0c05a",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b516c75d_74dab706",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f98256b_63b020f0",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d307836b_bbee02df",
@@ -180,6 +300,24 @@
       "writtenOn": "2021-01-20T09:06:31Z",
       "side": 1,
       "message": "Why did this change?",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54855ab6_6c4f4f4a",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "It\u0027s because the old version of this CL used to have an additional field in MachineType (I remember it was `bool in_header`).\nSince the field is removed now, I\u0027ll revert the changes here.\n\nDone.",
+      "parentUuid": "d307836b_bbee02df",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23bfe43_4e68a978",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3ff4a54_c9ac5bcd",
+      "range": {
+        "startLine": 724,
+        "startChar": 34,
+        "endLine": 724,
+        "endChar": 44
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5171f0c3_c459e398",
@@ -224,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c03a75_7bfe7ff4",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Yes looks like these DCHECKs are unnecessary.",
+      "parentUuid": "5171f0c3_c459e398",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7259c5_2a974925",
@@ -237,6 +417,24 @@
       "writtenOn": "2021-01-20T12:30:28Z",
       "side": 1,
       "message": "Please add a comment, e.g.\n\nIf map packing is enabled, LoadRoot for a root map returns the unpacked map word (i.e., the map). Use LoadRootMapWord to obtain the packed map word instead.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9432b310_c703fe07",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7259c5_2a974925",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -264,6 +462,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05af99f_4d3b7e51",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0112571e_d460e5bd",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d74435c_132b76cc",
@@ -277,6 +499,24 @@
       "writtenOn": "2021-01-20T12:30:28Z",
       "side": 1,
       "message": "The cast to Map seems wrong. I think you should just do \"return packed\" here.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7f2755_f9eb5da8",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Ah yes. Thanks for pointing this out.",
+      "parentUuid": "7d74435c_132b76cc",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +538,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "449edfeb_3a561631",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Tried both. The second approach seems clearer. Thanks.",
+      "parentUuid": "f3f0ecc1_9a39b0cb",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8d1351_2bf7df51",
@@ -311,6 +569,24 @@
       "writtenOn": "2021-01-20T12:30:28Z",
       "side": 1,
       "message": "See comment above.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3e39d4_37fac1df",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8d1351_2bf7df51",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -332,6 +608,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a24ca4c_cce598b6",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2b78e3_7d82c93b",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77be958b_397809c9",
@@ -345,6 +639,24 @@
       "writtenOn": "2021-01-20T12:30:28Z",
       "side": 1,
       "message": "and have a CHECK or DCHECK that access.type.Is(Type::SandboxedExternalPointer()) is also false.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1bac63_2783ef5d",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77be958b_397809c9",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -366,6 +678,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a14502_ac61a63b",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Yes I think this is a debug leftover. Removed.",
+      "parentUuid": "5278f8da_8ee30652",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09760d0d_3c949004",
@@ -379,6 +709,24 @@
       "writtenOn": "2021-01-20T12:30:28Z",
       "side": 1,
       "message": "if (V8_MAP_PACKING_BOOL \u0026\u0026 ...)\n\nThen you can remove the #ifdef.",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef60573_ce926176",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09760d0d_3c949004",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -400,6 +748,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "348418de_3ba1ab86",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717176b3_37469e2a",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdcca952_0791b8a8",
@@ -417,6 +783,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0339c69c_2bc17ca3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdcca952_0791b8a8",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83918968_70a09fa6",
@@ -430,6 +814,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "heap_object has type HeapObject which guarantees this check, so we can remove it.",
+      "range": {
+        "startLine": 412,
+        "startChar": 2,
+        "endLine": 412,
+        "endChar": 48
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4acf316_d76f80c2",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83918968_70a09fa6",
       "range": {
         "startLine": 412,
         "startChar": 2,
@@ -463,6 +871,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c23ba5_e8724914",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d8a046_27028de5",
+      "range": {
+        "startLine": 507,
+        "startChar": 66,
+        "endLine": 507,
+        "endChar": 80
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9443c8e4_0d639633",
@@ -476,6 +908,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "The IsHeapObject check above makes this redundant. (We cannot move this before this check because of embedder fields)",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a546ac11_28f4688c",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9443c8e4_0d639633",
       "range": {
         "startLine": 134,
         "startChar": 2,
@@ -509,6 +965,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ba77da_a369ffd3",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93966d0_124441b9",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "621d2972_61e1a15a",
@@ -522,6 +1002,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc37d493_5181082f",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "621d2972_61e1a15a",
       "range": {
         "startLine": 213,
         "startChar": 2,
@@ -555,6 +1059,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1659542_8cc10264",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a2df7b_7bcdb00c",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e484ce2d_f34cdcd0",
@@ -568,6 +1096,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44603972_1e2c244b",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e484ce2d_f34cdcd0",
       "range": {
         "startLine": 227,
         "startChar": 1,
@@ -601,6 +1153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ec2aa9_42116f2f",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done\n---\nI thought |slot| can only be a object field (or a map field). So unconditionally clear metadata and store tag-bits to 0b10 does no harm to object fields.",
+      "parentUuid": "0973f48f_4dc0f1b1",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c409b2_d2254d19",
@@ -614,6 +1190,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "As discussed offline, let\u0027s remove such DCHECKs as they don\u0027t fit here (we don\u0027t expect to see maps in a string table anyway).",
+      "range": {
+        "startLine": 1914,
+        "startChar": 0,
+        "endLine": 1914,
+        "endChar": 65
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb43e1b8_40217f18",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c409b2_d2254d19",
       "range": {
         "startLine": 1914,
         "startChar": 0,
@@ -647,6 +1247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468fd78b_b708f7f6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2772,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114ec185_d8d3fd11",
+      "range": {
+        "startLine": 2772,
+        "startChar": 8,
+        "endLine": 2772,
+        "endChar": 59
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648e2e4c_8a0d5c8b",
@@ -660,6 +1284,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 3054,
+        "startChar": 6,
+        "endLine": 3054,
+        "endChar": 57
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70d057b_dcc93ad4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648e2e4c_8a0d5c8b",
       "range": {
         "startLine": 3054,
         "startChar": 6,
@@ -693,6 +1341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83996ba_1d155e4c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3564,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fa2946_4a90d217",
+      "range": {
+        "startLine": 3564,
+        "startChar": 6,
+        "endLine": 3564,
+        "endChar": 57
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36760ec8_91787944",
@@ -706,6 +1378,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "I think this could be *slot as well",
+      "range": {
+        "startLine": 4158,
+        "startChar": 32,
+        "endLine": 4158,
+        "endChar": 57
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e079446_4ce36d87",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Yes but (*slot).ptr() instead.",
+      "parentUuid": "36760ec8_91787944",
       "range": {
         "startLine": 4158,
         "startChar": 32,
@@ -739,6 +1435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17977d8_3f9b5cd7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4222,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfb0026_94c56918",
+      "range": {
+        "startLine": 4222,
+        "startChar": 22,
+        "endLine": 4222,
+        "endChar": 55
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75dc91f2_42b7d534",
@@ -752,6 +1472,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant.",
+      "range": {
+        "startLine": 4225,
+        "startChar": 4,
+        "endLine": 4225,
+        "endChar": 79
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49672c5_6fa8ddef",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4225,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75dc91f2_42b7d534",
       "range": {
         "startLine": 4225,
         "startChar": 4,
@@ -785,6 +1529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca12047_c1078a4f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Probably yes. Removed.",
+      "parentUuid": "24baff55_f765c4c6",
+      "range": {
+        "startLine": 4232,
+        "startChar": 4,
+        "endLine": 4232,
+        "endChar": 39
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec60592_268e7f0c",
@@ -798,6 +1566,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Line 4420 bails out if p contains a Smi or a packed map word. This check is redundant.",
+      "range": {
+        "startLine": 4423,
+        "startChar": 4,
+        "endLine": 4424,
+        "endChar": 50
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401d467d_4de5fab8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4424,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec60592_268e7f0c",
       "range": {
         "startLine": 4423,
         "startChar": 4,
@@ -831,6 +1623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cdd057_91335b6a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 5938,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba11eb3_d5d4a049",
+      "range": {
+        "startLine": 5938,
+        "startChar": 8,
+        "endLine": 5938,
+        "endChar": 46
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "776319b5_df735041",
@@ -844,6 +1660,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant. GetHeapObject guarantees that this check holds.",
+      "range": {
+        "startLine": 5957,
+        "startChar": 10,
+        "endLine": 5957,
+        "endChar": 51
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6713ddd0_fb325c1c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 5957,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776319b5_df735041",
       "range": {
         "startLine": 5957,
         "startChar": 10,
@@ -877,6 +1717,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5e79ef_7179ae11",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47264749_6d82d003",
+      "range": {
+        "startLine": 6421,
+        "startChar": 12,
+        "endLine": 6421,
+        "endChar": 43
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad3b0aa_79d8fc76",
@@ -890,6 +1754,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e19f0d_702b1366",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad3b0aa_79d8fc76",
       "range": {
         "startLine": 26,
         "startChar": 3,
@@ -923,6 +1811,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74592eb6_5c6a4415",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448b0a6e_517a5893",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42e3525d_738d4c3a",
@@ -936,6 +1848,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc617df_fd7789de",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42e3525d_738d4c3a",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -969,6 +1905,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed6127f_44cdde01",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace2ff47_7a7ee0e8",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997fd282_e19ff302",
@@ -982,6 +1942,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7533af5b_d64496b7",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997fd282_e19ff302",
       "range": {
         "startLine": 69,
         "startChar": 1,
@@ -1015,6 +1999,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e755719a_546b15e3",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0d12ad_2c541b21",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "699785da_00db82ac",
@@ -1028,6 +2036,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "We need to keep the acquire memory ordering: black_object.synchronized_map()",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 214,
+        "endChar": 44
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8118a6_12004453",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699785da_00db82ac",
       "range": {
         "startLine": 214,
         "startChar": 41,
@@ -1061,6 +2093,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bfffb1_2f8075d8",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53509d65_426567df",
+      "range": {
+        "startLine": 246,
+        "startChar": 35,
+        "endLine": 246,
+        "endChar": 38
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a241950b_83af113b",
@@ -1074,6 +2130,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "This cast seems redundant: object.map() should already return a Map.\nFurther simplification:\nVerifyMap(object.map())",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037f8ab4_d9824eed",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a241950b_83af113b",
       "range": {
         "startLine": 110,
         "startChar": 14,
@@ -1107,6 +2187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b136a652_335aade9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644fa1c3_7cded05e",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 45
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024dce64_37f94a2a",
@@ -1120,6 +2224,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d17534f_c182e930",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024dce64_37f94a2a",
       "range": {
         "startLine": 180,
         "startChar": 4,
@@ -1153,6 +2281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faecf7f_846ee166",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73825383_aa91a971",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 47
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a48aea7_d783dce2",
@@ -1166,6 +2318,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 249,
+        "startChar": 3,
+        "endLine": 249,
+        "endChar": 49
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25cd782_7ef8aa48",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a48aea7_d783dce2",
       "range": {
         "startLine": 249,
         "startChar": 3,
@@ -1199,6 +2375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a01f13_19706943",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1471a6d7_47bb9c18",
+      "range": {
+        "startLine": 259,
+        "startChar": 8,
+        "endLine": 259,
+        "endChar": 54
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a77ab30_b7a35746",
@@ -1212,6 +2412,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "VerifyMap(object.map()) ?",
+      "range": {
+        "startLine": 288,
+        "startChar": 3,
+        "endLine": 289,
+        "endChar": 19
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e705a12_94cdca02",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a77ab30_b7a35746",
       "range": {
         "startLine": 288,
         "startChar": 3,
@@ -1245,6 +2469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b549637_72cf7837",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870bfaa1_8efa3779",
+      "range": {
+        "startLine": 372,
+        "startChar": 8,
+        "endLine": 372,
+        "endChar": 54
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15bfdd27_89386137",
@@ -1258,6 +2506,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 559,
+        "startChar": 3,
+        "endLine": 559,
+        "endChar": 45
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c298e1cf_b3871c66",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bfdd27_89386137",
       "range": {
         "startLine": 559,
         "startChar": 3,
@@ -1291,6 +2563,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22e2521_cfd2ebd5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ab3fc3_c731766a",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97c1b288_72bb49a8",
@@ -1304,6 +2600,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "This does not necessarily hold due to embedder fields.",
+      "range": {
+        "startLine": 1025,
+        "startChar": 6,
+        "endLine": 1025,
+        "endChar": 57
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a660c5_c616c171",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c1b288_72bb49a8",
       "range": {
         "startLine": 1025,
         "startChar": 6,
@@ -1337,6 +2657,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "563dfda6_f6c4b29d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c709c54b_a57002b3",
+      "range": {
+        "startLine": 1026,
+        "startChar": 5,
+        "endLine": 1027,
+        "endChar": 64
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6383ea28_b7fbc830",
@@ -1350,6 +2694,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant (object is HeapObject)",
+      "range": {
+        "startLine": 1430,
+        "startChar": 3,
+        "endLine": 1430,
+        "endChar": 45
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441c195d_2ac3d23b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6383ea28_b7fbc830",
       "range": {
         "startLine": 1430,
         "startChar": 3,
@@ -1383,6 +2751,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0425dce6_ac3eb8a5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce1f0d3_3198c64d",
+      "range": {
+        "startLine": 2721,
+        "startChar": 0,
+        "endLine": 2721,
+        "endChar": 45
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "886a36be_9ed03ad0",
@@ -1396,6 +2788,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "This does not necessarily hold due to embedder fields.",
+      "range": {
+        "startLine": 2789,
+        "startChar": 6,
+        "endLine": 2789,
+        "endChar": 45
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da729794_018339ae",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "886a36be_9ed03ad0",
       "range": {
         "startLine": 2789,
         "startChar": 6,
@@ -1429,6 +2845,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379d8b77_781ca7a6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f44859f_974448c7",
+      "range": {
+        "startLine": 2797,
+        "startChar": 6,
+        "endLine": 2797,
+        "endChar": 57
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109fda33_4325458c",
@@ -1442,6 +2882,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant because of GetHeapObject",
+      "range": {
+        "startLine": 4248,
+        "startChar": 8,
+        "endLine": 4248,
+        "endChar": 49
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d604c3f_983d4fd4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4248,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109fda33_4325458c",
       "range": {
         "startLine": 4248,
         "startChar": 8,
@@ -1475,6 +2939,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37595e37_c8a71d0c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4282,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181596ba_c7489298",
+      "range": {
+        "startLine": 4282,
+        "startChar": 8,
+        "endLine": 4282,
+        "endChar": 49
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54abb2d3_bc144ebc",
@@ -1488,6 +2976,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "This does not necessarily hold due to embedder fields.",
+      "range": {
+        "startLine": 4364,
+        "startChar": 3,
+        "endLine": 4364,
+        "endChar": 48
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d862fa1_f8fe2934",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4364,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54abb2d3_bc144ebc",
       "range": {
         "startLine": 4364,
         "startChar": 3,
@@ -1521,6 +3033,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f250de_dc2e88dd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4690,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298bd720_3ee5708f",
+      "range": {
+        "startLine": 4690,
+        "startChar": 7,
+        "endLine": 4690,
+        "endChar": 44
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c786b1_f2d8c923",
@@ -1534,6 +3070,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Redundant.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91845b1c_cd93c750",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c786b1_f2d8c923",
       "range": {
         "startLine": 77,
         "startChar": 6,
@@ -1567,6 +3127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055a775d_6d03cb4d",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04a04e9_524ab027",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91283657_65328c51",
@@ -1580,6 +3164,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "This is implication is trivially true, we can remove this.",
+      "range": {
+        "startLine": 421,
+        "startChar": 1,
+        "endLine": 421,
+        "endChar": 76
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09118ae1_5abbe368",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91283657_65328c51",
       "range": {
         "startLine": 421,
         "startChar": 1,
@@ -1613,6 +3221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace6a61f_8511a915",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726172be_4f47904e",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 48
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7641eeec_996506ba",
@@ -1626,6 +3258,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Rendundant",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 490,
+        "endChar": 47
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c479995_9226aa93",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7641eeec_996506ba",
       "range": {
         "startLine": 490,
         "startChar": 5,
@@ -1659,6 +3315,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e165baa9_872e4626",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0226c9d9_8618b038",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0023054_393caed0",
@@ -1682,6 +3362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a011f5be_baf52147",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0023054_393caed0",
+      "range": {
+        "startLine": 657,
+        "startChar": 2,
+        "endLine": 658,
+        "endChar": 20
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95dd07d_10c8acda",
@@ -1695,6 +3399,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "We can avoid introducing this function (and explaining why we need to set a MapWord into a property array) if we adjust the ClearField function to use one_word_filler_map() in the case of the property array:\n\nobject.property_array().set(index.outobject_array_index(), ReadOnlyRoots(isolate).one_pointer_filler_map());\n\nCould you please check if that works?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036accf1_e481663c",
+        "filename": "src/objects/property-array.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Yes that works. Thanks for the suggestion.",
+      "parentUuid": "f95dd07d_10c8acda",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -1730,6 +3458,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ab0257d_5825f559",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Fixed. One problem for this is, we can now call this load function from any types of field -- not only MapField. This looks incorrect. One possible solution I can come up with is simply inline these {Load/Store}_Map_Word functions. Since they only have 1 usage each. Any suggestions?",
+      "parentUuid": "bcd1064a_49d168f8",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c9e0394_8f962d09",
         "filename": "src/objects/tagged-field.h",
         "patchSetId": 30
@@ -1741,6 +3493,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Ditto: Relaxed_Store_Map_Word",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3a9335_33dd2e1f",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9e0394_8f962d09",
       "range": {
         "startLine": 52,
         "startChar": 21,
@@ -1774,6 +3550,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3d8135_25978dec",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65186f6_0b35127a",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d38fae4_1cc5c141",
@@ -1787,6 +3587,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcff772a_1413119f",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d38fae4_1cc5c141",
       "range": {
         "startLine": 63,
         "startChar": 21,
@@ -1820,6 +3644,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b444b547_bbf92b02",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b49d36f_bb97a469",
+      "range": {
+        "startLine": 766,
+        "startChar": 4,
+        "endLine": 766,
+        "endChar": 50
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bbd7853_981c2f76",
@@ -1833,6 +3681,30 @@
       "writtenOn": "2021-01-20T09:31:21Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 4679,
+        "startChar": 2,
+        "endLine": 4679,
+        "endChar": 47
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dcc23c_a23feb86",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 4679,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-22T08:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bbd7853_981c2f76",
       "range": {
         "startLine": 4679,
         "startChar": 2,
