@@ -164,6 +164,18 @@ class V8_EXPORT Visitor {
   }
 
   /**
+   * Trace method for containers.
+   *
+   * \param object reference of the container, treated strongly.
+   * \param callback to be invoked.
+   * \param data custom data that is passed to the callback.
+   */
+  template <typename T>
+  void TraceContainer(const T* object) {
+    Trace(object);
+  }
+
+  /**
    * Trace method for weak containers.
    *
    * \param object reference of the weak container.
