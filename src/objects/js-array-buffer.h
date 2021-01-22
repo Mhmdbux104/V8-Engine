@@ -41,6 +41,8 @@ class JSArrayBuffer
   // [byte_length]: length in bytes
   DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
 
+  DECL_PRIMITIVE_ACCESSORS(reserved_byte_length, size_t)
+
   // [backing_store]: backing memory for this array
   DECL_GETTER(backing_store, void*)
   inline void set_backing_store(Isolate* isolate, void* value);

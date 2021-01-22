@@ -65,6 +65,9 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   Isolate* isolate = GetIsolate();
   set_backing_store(isolate, backing_store->buffer_start());
   set_byte_length(backing_store->byte_length());
+  set_reserved_byte_length(backing_store->byte_capacity());
+  // FIXME: do we need to change this "is_detachable" thing or will they still
+  // be detachable?
   if (backing_store->is_wasm_memory()) set_is_detachable(false);
   if (!backing_store->free_on_destruct()) set_is_external(true);
   Heap* heap = isolate->heap();
