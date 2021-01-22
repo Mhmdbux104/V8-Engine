@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63b219bb_e61c0eec",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T11:22:25Z",
+      "side": 1,
+      "message": "There are no callback and data params.",
+      "range": {
+        "startLine": 170,
+        "startChar": 12,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06fe0203_77875655",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 1
@@ -31,6 +54,30 @@
       "writtenOn": "2021-01-22T10:51:03Z",
       "side": 1,
       "message": "I didn\u0027t really like TraceStrongContainer (we don\u0027t have other TraceStrong() methods for regular pointers).\n\nThe alternative would\u0027ve been to expose Trace(T* fully) which seemed even less ideal.",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913bce34_1798509a",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T11:22:25Z",
+      "side": 1,
+      "message": "Ack, but since we don\u0027t have a way to confirm that object is a container this method is essentially the same as Trace(T* fully). Other than the method name, there is nothing to prevent passing arbitrary objects.\n\nWe could introduce a GarbageCollectedContainer base class and have the on-heap containers in blink inherit from that instead of the regular GarbageCollected. Then we can add some check here. It\u0027s not air-tight but I think it will a bit more secure then what we currently have. Not sure the benefits are worth it though.",
+      "parentUuid": "06fe0203_77875655",
       "range": {
         "startLine": 174,
         "startChar": 7,
