@@ -248,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05196b7d_070b1553",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T11:03:58Z",
+      "side": 1,
+      "message": "I had to also remove it from HeapOptions (std::unique_ptr needs more than just a forward declaration) so right now standalone heap passes hardcoded nullptr.",
+      "parentUuid": "3b70f391_cbd71829",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e304ff40_7d548c9d",
@@ -544,6 +568,30 @@
       "writtenOn": "2021-01-22T10:59:42Z",
       "side": 1,
       "message": "Yes, I think it should work.",
+      "parentUuid": "9554b3a0_7166e545",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37654e17_46cbc902",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T11:03:58Z",
+      "side": 1,
+      "message": "Removed.",
       "parentUuid": "9554b3a0_7166e545",
       "range": {
         "startLine": 168,
