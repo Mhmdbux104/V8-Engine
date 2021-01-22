@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_FRAME_H_
 #define V8_COMPILER_FRAME_H_
 
+#include "src/base/bits.h"
 #include "src/codegen/aligned-slot-allocator.h"
 #include "src/execution/frame-constants.h"
 #include "src/utils/bit-vector.h"
@@ -93,7 +94,9 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   Frame(const Frame&) = delete;
   Frame& operator=(const Frame&) = delete;
 
-  inline int GetTotalFrameSlotCount() const { return slot_allocator_.Size(); }
+  inline int GetTotalFrameSlotCount() const {
+    return slot_allocator_.Size() + return_slot_count_;
+  }
   inline int GetFixedSlotCount() const { return fixed_slot_count_; }
   inline int GetSpillSlotCount() const { return spill_slot_count_; }
   inline int GetReturnSlotCount() const { return return_slot_count_; }
@@ -113,8 +116,10 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   }
 
   void AlignSavedCalleeRegisterSlots(int alignment = kDoubleSize) {
-    int alignment_slots = AlignedSlotAllocator::NumSlotsForWidth(alignment);
-    int padding = slot_allocator_.Align(alignment_slots);
+    DCHECK(base::bits::IsPowerOfTwo(alignment));
+    DCHECK_LE(alignment, kSimd128Size);
+    int alignment_in_slots = AlignedSlotAllocator::NumSlotsForWidth(alignment);
+    int padding = slot_allocator_.Align(alignment_in_slots);
     spill_slot_count_ += padding;
   }
 
@@ -125,9 +130,9 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   int AllocateSpillSlot(int width, int alignment = 0) {
     DCHECK_EQ(GetTotalFrameSlotCount(),
               fixed_slot_count_ + spill_slot_count_ + return_slot_count_);
-    // TODO(bbudge) Add unit tests for this class.
-    int actual_width = std::max(width, AlignedSlotAllocator::kSlotSize);
-    int actual_alignment = std::max(alignment, AlignedSlotAllocator::kSlotSize);
+    int actual_width = std::max({width, AlignedSlotAllocator::kSlotSize});
+    int actual_alignment =
+        std::max({alignment, AlignedSlotAllocator::kSlotSize});
     int slots = AlignedSlotAllocator::NumSlotsForWidth(actual_width);
     int old_end = slot_allocator_.Size();
     int slot;
@@ -147,15 +152,11 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     int end = slot_allocator_.Size();
 
     spill_slot_count_ += end - old_end;
-    return slot + slots - return_slot_count_ - 1;
+    return slot + slots - 1;
   }
 
   void EnsureReturnSlots(int count) {
-    if (count > return_slot_count_) {
-      count -= return_slot_count_;
-      slot_allocator_.AllocateUnaligned(count);
-      return_slot_count_ += count;
-    }
+    return_slot_count_ = std::max(return_slot_count_, count);
   }
 
   void AlignFrame(int alignment = kDoubleSize);
