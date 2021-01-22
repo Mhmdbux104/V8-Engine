@@ -2235,8 +2235,8 @@ class V8_EXPORT Message {
   // TODO(1245381): Print to a string instead of on a FILE.
   static void PrintCurrentStackTrace(Isolate* isolate, FILE* out);
 
-  static const int kNoLineNumberInfo = 0;
-  static const int kNoColumnInfo = 0;
+  static constexpr int kNoLineNumberInfo = 0;
+  static constexpr int kNoColumnInfo = 0;
   static const int kNoScriptIdInfo = 0;
   static const int kNoWasmFunctionIndexInfo = -1;
 };
