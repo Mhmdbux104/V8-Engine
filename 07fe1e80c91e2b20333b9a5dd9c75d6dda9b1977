@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018e5466_071a7dc2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4684,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T18:48:38Z",
+      "side": 1,
+      "message": "We\u0027re loading it from the callee instance, so I think that could be a different module. Please correct me if I\u0027m wrong. (FWIW, the TF implementation does the same.)",
+      "parentUuid": "d1361631_fe6feeeb",
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feb1837d_a3f56a7b",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-01-15T16:43:17Z",
       "side": 1,
       "message": "shouldn\u0027t this use {wrapper_code} instead?",
+      "range": {
+        "startLine": 4790,
+        "startChar": 27,
+        "endLine": 4790,
+        "endChar": 33
+      },
+      "revId": "07fe1e80c91e2b20333b9a5dd9c75d6dda9b1977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c444c765_2ae2edb3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4790,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T18:48:38Z",
+      "side": 1,
+      "message": "Indeed, thanks. Fixed. (Not that it makes a functional difference, given the line above, but it\u0027s clearly clearer.)",
+      "parentUuid": "feb1837d_a3f56a7b",
       "range": {
         "startLine": 4790,
         "startChar": 27,

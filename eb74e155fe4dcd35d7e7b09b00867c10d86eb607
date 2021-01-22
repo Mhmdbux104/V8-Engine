@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672248e0_e74cd787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T18:48:38Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Addressed comment (patch set 2), rebased (trivial; patch set 3), landing now.",
+      "revId": "eb74e155fe4dcd35d7e7b09b00867c10d86eb607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
