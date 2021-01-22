@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8365724b_9de7496e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T12:38:24Z",
+      "side": 1,
+      "message": "LGTM for V8_TARGET_OS (I can also take another look if you like -- I\u0027ll be quicker this time!).",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc79f1a1_2a88ffd7",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-01-21T12:26:58Z",
       "side": 1,
       "message": "Regarding this new interface change, I realised after the fact we could probably skip it, and instead just rely on `V8_TARGET_OS` at compile time and hardcode JSCVT instead of checking it at runtime.\n\nIt would be simpler, and still allow cross compiling from an x86 Mac. However it wouldn\u0027t support cross compiling from another OS. That being said, I\u0027m not sure that\u0027s even possible?\n\nLet me know what you think, I\u0027m happy to switch to a compile-time check if that\u0027s better.",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396aa582_99ab2e32",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T12:38:24Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, I think using V8_TARGET_OS is cleaner.\n\nCompiling for arm64 Macs is only supported on x64 Macs. Even if we changed that in the future, wouldn\u0027t we still set V8_TARGET_OS accordingly?",
+      "parentUuid": "cc79f1a1_2a88ffd7",
       "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
