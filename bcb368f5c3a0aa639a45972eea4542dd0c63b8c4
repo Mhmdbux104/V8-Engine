@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32092c52_27ed8bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-22T20:56:32Z",
+      "side": 1,
+      "message": "Just noticed this typo... the shiny new check didn\u0027t do anything so far :facepalm:",
+      "revId": "bcb368f5c3a0aa639a45972eea4542dd0c63b8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
