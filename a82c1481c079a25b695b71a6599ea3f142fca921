@@ -39,6 +39,30 @@
       },
       "revId": "a82c1481c079a25b695b71a6599ea3f142fca921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80caeba2_3f4d6084",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-01-22T03:15:41Z",
+      "side": 1,
+      "message": "Ah, excellent point. One thing worth noting is that we\u0027ll need to implement (atomic) reference counting support for CodeEntry objects at some point as well in order to support the long-lived CodeMap, which would deprecate the used bit entirely. Perhaps we should land those changes first, if removing the used bit resolves the raciness concerns?",
+      "parentUuid": "6074b05f_034caf22",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 67
+      },
+      "revId": "a82c1481c079a25b695b71a6599ea3f142fca921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
