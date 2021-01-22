@@ -48,6 +48,16 @@ static const int kMaxBytecodeSizeForEarlyOpt = 90;
 // FLAG_ticks_scale_factor_for_top_tier.
 static const int kProfilerTicksForTurboPropOSR = 4 * 10;
 
+// These are used to deciede when we tiering up to Turboprop.
+// kGlobalProfilerTicksAllowance is used to decice how many additional ticks we
+// wait based on how "soon" (the difference in global ticks between the last
+// tick and the current tick) the function becomes hot.
+static const int kGlobalProfilerTicksAllowance = 100;
+
+// This is used to limit the number of additional ticks we have to wait when
+// tiering up to Turboprop.
+static const int kMaxAdditionalTicksForMidTierTierUp = 10;
+
 #define OPTIMIZATION_REASON_LIST(V)   \
   V(DoNotOptimize, "do not optimize") \
   V(HotAndStable, "hot and stable")   \
@@ -121,7 +131,7 @@ void TraceRecompile(JSFunction function, OptimizationReason reason,
 }  // namespace
 
 RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
-    : isolate_(isolate), any_ic_changed_(false) {}
+    : isolate_(isolate), any_ic_changed_(false), current_global_ticks_(0) {}
 
 void RuntimeProfiler::Optimize(JSFunction function, OptimizationReason reason,
                                CodeKind code_kind) {
@@ -192,6 +202,8 @@ void RuntimeProfiler::MaybeOptimizeFrame(JSFunction function,
   if (reason != OptimizationReason::kDoNotOptimize) {
     Optimize(function, reason, code_kind);
   }
+  function.feedback_vector().set_global_ticks_at_prev_tick(
+      current_global_ticks_);
 }
 
 bool RuntimeProfiler::MaybeOSR(JSFunction function, InterpretedFrame* frame) {
@@ -266,6 +278,15 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
+  if (FLAG_turboprop && !active_tier_is_turboprop) {
+    int global_ticks_diff =
+        (current_global_ticks_ -
+         function.feedback_vector().global_ticks_at_prev_tick());
+    ticks_for_optimization =
+        ticks_for_optimization +
+        std::min(global_ticks_diff / kGlobalProfilerTicksAllowance,
+                 kMaxAdditionalTicksForMidTierTierUp);
+  }
   ticks_for_optimization *= scale_factor;
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;
@@ -294,6 +315,10 @@ RuntimeProfiler::MarkCandidatesForOptimizationScope::
     : handle_scope_(profiler->isolate_), profiler_(profiler) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.MarkCandidatesForOptimization");
+  if (profiler_->current_global_ticks_ <
+      FeedbackVector::GlobalTicksAtPrevTickBits::kMax - 1) {
+    profiler_->current_global_ticks_ += 1;
+  }
 }
 
 RuntimeProfiler::MarkCandidatesForOptimizationScope::
