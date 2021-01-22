@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2933217_74b9b889",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T11:27:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63b219bb_e61c0eec",
+      "range": {
+        "startLine": 170,
+        "startChar": 12,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fe0203_77875655",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Ack, but since we don\u0027t have a way to confirm that object is a container this method is essentially the same as Trace(T* fully). Other than the method name, there is nothing to prevent passing arbitrary objects.\n\nWe could introduce a GarbageCollectedContainer base class and have the on-heap containers in blink inherit from that instead of the regular GarbageCollected. Then we can add some check here. It\u0027s not air-tight but I think it will a bit more secure then what we currently have. Not sure the benefits are worth it though.",
       "parentUuid": "06fe0203_77875655",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "62bc71133eb2481c93c162207004c30a69abaa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38745a2_fbb345f8",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T11:27:07Z",
+      "side": 1,
+      "message": "I just found that we anyways need a raw Trace() method for slots in containers (TraceInCollectionTrait), so I just made the raw pointer version public.",
+      "parentUuid": "913bce34_1798509a",
       "range": {
         "startLine": 174,
         "startChar": 7,
