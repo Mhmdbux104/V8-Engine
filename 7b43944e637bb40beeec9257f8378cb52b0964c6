@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beaf0807_12230e4f",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f90d4f_aff1d23e",
+      "range": {
+        "startLine": 155,
+        "startChar": 30,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86127263_19f7a994",
@@ -130,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "132f4416_2e818150",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "v8::metrics::Recorder is defined over a set of structs (https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-metrics.h;drc\u003d9750bda3dfd985a5f2732f163daf3c24ceea1547;l\u003d112). Currently there are no structs there that match our needs.\nThe way I see it, there are 2 options:\n1) v8::metrics::Recorder \"inherits\" our structs (or even fully inherits from HistogramRecorder) and then we can simply pass the struct forward as is.\n2) v8::metrics::Recorder defines a set of structs for v8 GC histogram and the adapter needs to convert the cppgc struct to the corresponding v8 struct.\nPersonally, I think the 2nd option makes more sense right now since we want all UMA histogram to go strictly through v8.\n\nWe can move this out of the api for now but if we want to provide histogram for the standalone library as well (and I was assuming we do) we will need this interface on the api eventually.",
+      "parentUuid": "86127263_19f7a994",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e304ff40_7d548c9d",
         "filename": "include/cppgc/histogram-recorder.h",
         "patchSetId": 4
@@ -141,6 +189,30 @@
       "writtenOn": "2021-01-22T08:15:57Z",
       "side": 1,
       "message": "Why int64_t? Asking because we\u0027ve had problems in the past with interpreting sub-millisecond measurements. Can we make this double, or \"_us\". \n\nSimple example: We currently have 4 atomic top-level scopes that can be truncated to 0ms. Loosing 4ms may be okay for a full GC, but it\u0027s likely the whole young-generation GC.\n\n(We may drop the accuracy on the Blink side for now, but at least we support it here.)",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3aba25_12ff07a6",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "I was matching what we currently have in blink.\nOur uma histograms are reported as ms and using int64_t.\nI\u0027m happy to change it to double and/or to us.",
+      "parentUuid": "e304ff40_7d548c9d",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -199,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccd1fc1c_3b191440",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "I copied the format of v8::metric::Recorder (https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-metrics.h;bpv\u003d1;bpt\u003d1;l\u003d89?q\u003dv8::metrics::Recorder\u0026ss\u003dchromium\u0026gsn\u003dContextId\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23ContextId%253ARecorder%253Ametrics%253Av8%2523c%2523fkkhOE4kVws\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23O3CSkr5vZyPJB29wAP_pmsP73NlFSV9Sdldb4Zv6ts8\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23UeRE2sqVVuInW6NmhNjJBTjJyV9HVunJ2ySkZ5v21NM).\nAssuming v8::metrics::Recorder and HistogramRecorder serve a similar purpose, I thought it makes sense for them to look similar as well.",
+      "parentUuid": "d9e5a301_ec95230c",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5a67c9_8c35c6ca",
         "filename": "include/cppgc/histogram-recorder.h",
         "patchSetId": 4
@@ -210,6 +306,30 @@
       "writtenOn": "2021-01-22T08:15:57Z",
       "side": 1,
       "message": "nit: I guess the V8 version uses {Sample, Id} as well? Checking as most APIs we have take whatever id is needed as first parameter.",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5641f77_99575421",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "Yes, v8::metrics::Recorder takes the id last.",
+      "parentUuid": "5c5a67c9_8c35c6ca",
       "range": {
         "startLine": 78,
         "startChar": 15,
@@ -268,6 +388,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee8fda01_38b6b59c",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "See first answer in histogram-recorder.h",
+      "parentUuid": "ad8107ac_e88993e6",
+      "range": {
+        "startLine": 176,
+        "startChar": 20,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aa5a668_6fb4d415",
         "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
         "patchSetId": 4
@@ -279,6 +423,30 @@
       "writtenOn": "2021-01-22T08:15:57Z",
       "side": 1,
       "message": "nit: You could declare kNoHistogramRecorder (internally) and use that here.",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bee967_a77d1fb4",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:30:00Z",
+      "side": 1,
+      "message": "StatsCollector currently takes the HistogramRecorder as a std::unique_ptr.\nDefining kNoHistogramRecorder as a field/variable doesn\u0027t work because it can\u0027t explicitly convert to std::unique_ptr. We could define it as a macro but I\u0027d rather avoid that.",
+      "parentUuid": "3aa5a668_6fb4d415",
       "range": {
         "startLine": 21,
         "startChar": 31,
