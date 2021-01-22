@@ -16,6 +16,23 @@
       "message": "Hi Zhi, could you please take a look.\n\nAlternatively we can save all the array values in byte sizes.",
       "revId": "1472d3215dd8168e9601859c9d48160b97368380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1949a71f_fa21c149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T23:51:58Z",
+      "side": 1,
+      "message": "Oh huh good catch, I guess we can deal with everything in byte size? To avoid this macro. Do you mind making that change please?",
+      "revId": "1472d3215dd8168e9601859c9d48160b97368380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
