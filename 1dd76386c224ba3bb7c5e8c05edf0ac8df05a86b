@@ -50,6 +50,24 @@
       "message": "It looks like this was the declaration that was missing. Does it really not work to leave the value (\" \u003d Message::kNoLineNumberInfo\") in the header, and just put the definition here?\n\n// static\nconst int CpuProfileNode::kNoLineNumberInfo;",
       "revId": "1dd76386c224ba3bb7c5e8c05edf0ac8df05a86b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f5a849_1bf52c84",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10825,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-01-22T12:24:23Z",
+      "side": 1,
+      "message": "That gives\nerror: default initialization of an object of const type \u0027const int\u0027\n\nI think it expects the initialization in the .cc file",
+      "parentUuid": "5a807240_e72b684d",
+      "revId": "1dd76386c224ba3bb7c5e8c05edf0ac8df05a86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
