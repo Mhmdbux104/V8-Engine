@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "916e5a22_672cb2c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:43:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7994861_e4e45b5e",
@@ -36,6 +53,53 @@
         "startChar": 35,
         "endLine": 127,
         "endChar": 52
+      },
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c31cbe_87e752c3",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:43:45Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s keep it in sync with Blink for now. The pool should be uncommitted so that is less critical.",
+      "parentUuid": "f7994861_e4e45b5e",
+      "range": {
+        "startLine": 127,
+        "startChar": 35,
+        "endLine": 127,
+        "endChar": 52
+      },
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc6339e_66131e50",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:43:45Z",
+      "side": 1,
+      "message": "I think we just want `marked_bytes` here because we are not interested about the next cycle (which the other terms essentially are about).",
+      "range": {
+        "startLine": 138,
+        "startChar": 18,
+        "endLine": 138,
+        "endChar": 30
       },
       "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
