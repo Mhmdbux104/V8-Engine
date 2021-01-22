@@ -16,6 +16,23 @@
       "message": "PTAL, the last in the series. If you like we can chat about it on Monday.",
       "revId": "be43f1bb1f796df8a12b3c9b584744311b5de565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a10764a_9ce57d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-22T14:26:24Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "be43f1bb1f796df8a12b3c9b584744311b5de565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
