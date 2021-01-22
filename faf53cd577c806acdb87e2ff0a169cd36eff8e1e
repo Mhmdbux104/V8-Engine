@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096f3228_ebeefd51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T14:15:09Z",
+      "side": 1,
+      "message": "See [1]. I guess we can be confident that the object start bitmap works though...\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/include/cppgc/trace-trait.h;l\u003d23?q\u003dtrace-trait.h\u0026ss\u003dchromium",
+      "revId": "faf53cd577c806acdb87e2ff0a169cd36eff8e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
