@@ -233,7 +233,25 @@ void CppHeap::TracePrologue(TraceFlags flags) {
   marking_done_ = false;
 }
 
+struct CppHeap::NestedEmbedderStepScope final {
+  explicit NestedEmbedderStepScope(CppHeap* cppheap) : cppheap_(cppheap) {
+    cppheap_->is_in_nested_embedder_step_ = true;
+  }
+  ~NestedEmbedderStepScope() { cppheap_->is_in_nested_embedder_step_ = false; }
+
+ private:
+  CppHeap* const cppheap_;
+};
+
 bool CppHeap::AdvanceTracing(double deadline_in_ms) {
+  // The kAtomicMark/kIncrementalMark scope below is needed for recording all
+  // cpp marking time. To avoid double accounting marking time in nested
+  // embedder steps, the EmbedderStepScope is used to mark nested steps.
+  NestedEmbedderStepScope nested_embedder_step_scope(this);
+  cppgc::internal::StatsCollector::EnabledScope stats_scope(
+      AsBase(), is_in_final_pause_
+                    ? cppgc::internal::StatsCollector::kAtomicMark
+                    : cppgc::internal::StatsCollector::kIncrementalMark);
   v8::base::TimeDelta deadline =
       is_in_final_pause_
           ? v8::base::TimeDelta::Max()
@@ -293,6 +311,8 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
   }
   sweeper().NotifyDoneIfNeeded();
 }
+
+bool CppHeap::IsInEmbedderStep() const { return is_in_nested_embedder_step_; }
 
 }  // namespace internal
 }  // namespace v8
