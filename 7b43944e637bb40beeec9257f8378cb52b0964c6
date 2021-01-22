@@ -508,6 +508,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4605fe69_b36c5094",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T12:40:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5641f77_99575421",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244e544b_72861865",
@@ -650,6 +674,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71cef82_0e95404f",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T12:40:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee8fda01_38b6b59c",
+      "range": {
+        "startLine": 176,
+        "startChar": 20,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa5a668_6fb4d415",
@@ -687,6 +735,30 @@
       "side": 1,
       "message": "StatsCollector currently takes the HistogramRecorder as a std::unique_ptr.\nDefining kNoHistogramRecorder as a field/variable doesn\u0027t work because it can\u0027t explicitly convert to std::unique_ptr. We could define it as a macro but I\u0027d rather avoid that.",
       "parentUuid": "3aa5a668_6fb4d415",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f52a461_02d78b00",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T12:40:33Z",
+      "side": 1,
+      "message": "I was thinking of using somewhere\n  constexpr cppgc::internal::MetricRecorder* kNoMetricRecorder \u003d nullptr;\n\nThat doesn\u0027t work?",
+      "parentUuid": "23bee967_a77d1fb4",
       "range": {
         "startLine": 21,
         "startChar": 31,
