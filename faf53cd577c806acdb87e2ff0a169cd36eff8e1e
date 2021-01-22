@@ -33,6 +33,24 @@
       "message": "lgtm\n\nI think we need to improve documentation about mixins.\nGenerally speaking if class C inherits from class A and class B, then in my mind I say that C is a A and C is a B.\nFor GarbageCollected and GarbageCollectedMixin, that doesn\u0027t apply.\nOnce a class inherits from GarbageCollected it can no longer be a mixin since it can no longer be a non-left-most parent.\nThe semantics of mixins diverge from the regular semantics of inheritance.",
       "revId": "faf53cd577c806acdb87e2ff0a169cd36eff8e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192e7f6d_9f002222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:20:49Z",
+      "side": 1,
+      "message": "\u003e lgtm\n\u003e \n\u003e I think we need to improve documentation about mixins.\n\u003e Generally speaking if class C inherits from class A and class B, then in my mind I say that C is a A and C is a B.\n\u003e For GarbageCollected and GarbageCollectedMixin, that doesn\u0027t apply.\n\u003e Once a class inherits from GarbageCollected it can no longer be a mixin since it can no longer be a non-left-most parent.\n\u003e The semantics of mixins diverge from the regular semantics of inheritance.\n\nI was wrong about the usage of TraceTrait and TraceTraitImpl:\n- TraceTrait\u003cT\u003e::Trace() can be used with non-GCed objects.\n- TraceTraitImpl\u003cT\u003e::GetTraceDescriptor() must be either GarbageCollected or GarabgeCollectedMixin. I added a static_assert to the non-mixin case.",
+      "parentUuid": "26749ce2_54c89f04",
+      "revId": "faf53cd577c806acdb87e2ff0a169cd36eff8e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
