@@ -151,6 +151,30 @@
       },
       "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7724ffee_3fe63146",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:42:22Z",
+      "side": 1,
+      "message": "Arithmetics not on different histograms, but within the same event.\n\nRegardless, I updated the code.",
+      "parentUuid": "b1e23722_95333124",
+      "range": {
+        "startLine": 138,
+        "startChar": 18,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "4ad41bd860d5d08d70db5bc45531df7dcb28b20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
