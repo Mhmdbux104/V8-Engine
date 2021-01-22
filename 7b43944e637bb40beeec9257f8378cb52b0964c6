@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9562b5_4832045e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:47:28Z",
+      "side": 1,
+      "message": "Done. I was trying to avoid confusion with the gc metrics.",
+      "parentUuid": "d05330ec_9334ec39",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f90d4f_aff1d23e",
@@ -200,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b70f391_cbd71829",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed97e728_e11c7d9f",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e304ff40_7d548c9d",
@@ -294,6 +342,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0fd425_64114cf0",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:47:28Z",
+      "side": 1,
+      "message": "Sounds good. Removed.",
+      "parentUuid": "503eb431_d17eec13",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e5a301_ec95230c",
@@ -331,6 +403,30 @@
       "side": 1,
       "message": "I copied the format of v8::metric::Recorder (https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-metrics.h;bpv\u003d1;bpt\u003d1;l\u003d89?q\u003dv8::metrics::Recorder\u0026ss\u003dchromium\u0026gsn\u003dContextId\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23ContextId%253ARecorder%253Ametrics%253Av8%2523c%2523fkkhOE4kVws\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23O3CSkr5vZyPJB29wAP_pmsP73NlFSV9Sdldb4Zv6ts8\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Finclude%2Fv8-metrics.h%23UeRE2sqVVuInW6NmhNjJBTjJyV9HVunJ2ySkZ5v21NM).\nAssuming v8::metrics::Recorder and HistogramRecorder serve a similar purpose, I thought it makes sense for them to look similar as well.",
       "parentUuid": "d9e5a301_ec95230c",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fcf261_67d625d0",
+        "filename": "include/cppgc/histogram-recorder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:47:28Z",
+      "side": 1,
+      "message": "ContextId is removed.",
+      "parentUuid": "ccd1fc1c_3b191440",
       "range": {
         "startLine": 53,
         "startChar": 4,
@@ -401,6 +497,30 @@
       "writtenOn": "2021-01-22T10:00:57Z",
       "side": 1,
       "message": "Let\u0027s postpone defining this until we have V8 implementation.\n\nI think it will be defined in src/heap/heap.cc and will save GC cycle time and forward incremental steps.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "7b43944e637bb40beeec9257f8378cb52b0964c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9554b3a0_7166e545",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T10:47:28Z",
+      "side": 1,
+      "message": "I added this one mostly as an example for how I intended the interface to be used.\nWhether it\u0027s implemented here or in src/heap/heap.cc doesn\u0027t matter to me.\nThe part that is important is that we pass it on heap creation.\nWould that still work if it\u0027s defined in src/heap/heap.cc?\n(I guess CppHeap can also get it as an argument)",
+      "parentUuid": "244e544b_72861865",
       "range": {
         "startLine": 168,
         "startChar": 6,
