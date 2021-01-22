@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f007899_2a7b37f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:35:36Z",
+      "side": 1,
+      "message": "Good catches, thanks!",
+      "revId": "101aaae5cc139f69b72f4af22042311b2d32722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d3b20e_ecbab86a",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-01-22T05:15:54Z",
       "side": 1,
       "message": "Should be MOVAPS on SSE, but VMOVDQA on AVX",
+      "range": {
+        "startLine": 3792,
+        "startChar": 6,
+        "endLine": 3794,
+        "endChar": 76
+      },
+      "revId": "101aaae5cc139f69b72f4af22042311b2d32722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7d549d_5acb7a41",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d3b20e_ecbab86a",
       "range": {
         "startLine": 3792,
         "startChar": 6,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f622acf_f3a050df",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3806,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a615f248_093db7cb",
+      "range": {
+        "startLine": 3801,
+        "startChar": 0,
+        "endLine": 3806,
+        "endChar": 9
+      },
+      "revId": "101aaae5cc139f69b72f4af22042311b2d32722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd94b9ce_a57bcbf7",
@@ -70,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ce3c84_d03deab7",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3809,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd94b9ce_a57bcbf7",
+      "range": {
+        "startLine": 3809,
+        "startChar": 11,
+        "endLine": 3809,
+        "endChar": 18
+      },
+      "revId": "101aaae5cc139f69b72f4af22042311b2d32722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9722aed_bd8d1c29",
@@ -83,6 +172,30 @@
       "writtenOn": "2021-01-22T05:15:54Z",
       "side": 1,
       "message": "No longer needed",
+      "range": {
+        "startLine": 3815,
+        "startChar": 8,
+        "endLine": 3815,
+        "endChar": 31
+      },
+      "revId": "101aaae5cc139f69b72f4af22042311b2d32722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc377c05_1484c9a4",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-22T19:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9722aed_bd8d1c29",
       "range": {
         "startLine": 3815,
         "startChar": 8,
