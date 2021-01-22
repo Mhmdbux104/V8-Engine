@@ -1177,6 +1177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfba2c10_24b17058",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T12:40:32Z",
+      "side": 1,
+      "message": "The value could be a weak reference. It could also happen that map metadata bits are actually used bits in ordinary objects.",
+      "parentUuid": "a5ec2aa9_42116f2f",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c409b2_d2254d19",
@@ -3470,6 +3494,30 @@
       "side": 1,
       "message": "Fixed. One problem for this is, we can now call this load function from any types of field -- not only MapField. This looks incorrect. One possible solution I can come up with is simply inline these {Load/Store}_Map_Word functions. Since they only have 1 usage each. Any suggestions?",
       "parentUuid": "bcd1064a_49d168f8",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c399a80_472c163a",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-22T12:40:32Z",
+      "side": 1,
+      "message": "Inlining is a good idea!",
+      "parentUuid": "1ab0257d_5825f559",
       "range": {
         "startLine": 49,
         "startChar": 18,
