@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42d9a7a_b0bb4538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-01-22T13:32:11Z",
+      "side": 1,
+      "message": "Another issue with the SafeStackFrameIterator that came up as incorrect authentication for CFI: we sometimes (after an exception) can end up iterating stale exit frames, if they\u0027ve been replaced with other frames, since `IsValidExitFrame` can\u0027t tell that this is the case: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/frames.cc;l\u003d443;drc\u003d0c74444bcb5c0dea8fed57b49413b18b9ca54b5d;bpv\u003d1;bpt\u003d1.\n\nWhilst looking at this, I also noticed we don\u0027t set c_entry_fp to zero after entering JS, which means the SafeStackFrameIterator may miss JS parts of the stack that are on top of a valid exit frame.\n\nAs far as I can tell, the stack won\u0027t be iterated correctly for other architectures in these cases either, but I haven\u0027t seen this cause any noticeable issues (e.g. a crash). Are these kinds of issues with the SafeStackFrameIterator already known? I wasn\u0027t sure how much real use it has outside of tests, so I don\u0027t know if it\u0027s worth making similar changes for other architectures.",
+      "revId": "66f322dca4b613096980bdfd736f57b348582f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
