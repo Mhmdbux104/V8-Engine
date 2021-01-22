@@ -10,6 +10,7 @@
 
 #include "cppgc/common.h"
 #include "cppgc/custom-space.h"
+#include "cppgc/metric-recorder.h"
 #include "cppgc/platform.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -148,6 +149,12 @@ class V8_EXPORT Heap {
      * GC scheduler follows.
      */
     ResourceConstraints resource_constraints;
+
+    /**
+     * Implementation of the `MetricRecorder` interface used for reporting GC
+     * statistics histograms. Default (nullptr) disables histogram reporting.
+     */
+    std::unique_ptr<MetricRecorder> histogram_recorder;
   };
 
   /**
