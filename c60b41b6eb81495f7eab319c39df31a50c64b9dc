@@ -80,6 +80,30 @@
       },
       "revId": "c60b41b6eb81495f7eab319c39df31a50c64b9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a82bbb_a658a201",
+        "filename": "include/cppgc/object-size-trait.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:38:32Z",
+      "side": 1,
+      "message": "It took a minute to realize that you added this base class so that you can have the implementation in the .cc file.\nOtherwise it seemed weird to me to have a base class doesn\u0027t provide any \"shared\" interface.\n\nOn second thought, the kind of comment I had in mind is a bit to implementation specific for a api-level file, so never mind.",
+      "parentUuid": "02e32099_0e927521",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "c60b41b6eb81495f7eab319c39df31a50c64b9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

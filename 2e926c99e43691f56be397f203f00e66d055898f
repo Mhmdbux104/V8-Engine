@@ -16,6 +16,23 @@
       "message": "(Had to fix large object support.)",
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495be2c9_5e9fdb23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T16:38:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
