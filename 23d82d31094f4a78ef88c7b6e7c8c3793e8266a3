@@ -16,6 +16,41 @@
       "message": "ptal and lmk if that makes sense to you as well\n- Catch-all trait is IsGarbageCollectedOrMixinTypeV\u003cT\u003e\n- Mixin application is IsGarbageCollectedWithMixinTypeV\u003cT\u003e\n- The individual checkers are left as is",
       "revId": "23d82d31094f4a78ef88c7b6e7c8c3793e8266a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4dde6b_ecfd4a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T20:06:46Z",
+      "side": 1,
+      "message": "It does.",
+      "parentUuid": "0b29c795_88f9368a",
+      "revId": "23d82d31094f4a78ef88c7b6e7c8c3793e8266a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2afa6e_e530809d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T20:06:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "23d82d31094f4a78ef88c7b6e7c8c3793e8266a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
