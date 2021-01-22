@@ -16,6 +16,23 @@
       "message": "Thanks folks, here all outstanding comments are addressed.",
       "revId": "1074430ce2376fe1f30cf27d29bc0bbf9cbdffd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0a150e_80459437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-01-22T12:45:57Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "1074430ce2376fe1f30cf27d29bc0bbf9cbdffd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
