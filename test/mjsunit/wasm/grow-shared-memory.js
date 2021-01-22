@@ -36,14 +36,17 @@ let workerHelpers = assertTrue.toString() + assertIsWasmSharedMemory.toString();
 
 (function TestPostMessageWithGrow() {
   print(arguments.callee.name);
-  let worker = new Worker(workerHelpers +
-    `onmessage = function(obj) {
-       assertIsWasmSharedMemory(obj.memory);
-       assertTrue(1 === obj.memory.grow(1));
-       assertTrue(obj.memory.buffer.byteLength === obj.expected_size);
-       assertIsWasmSharedMemory(obj.memory);
-       postMessage("OK");
-     }`, {type: 'string'});
+  function workerCode(workerHelpers) {
+    eval(workerHelpers);
+    onmessage = function(obj) {
+      assertIsWasmSharedMemory(obj.memory);
+      assertTrue(1 === obj.memory.grow(1));
+      assertTrue(obj.memory.buffer.byteLength === obj.expected_size);
+      assertIsWasmSharedMemory(obj.memory);
+      postMessage("OK");
+    }
+  }
+  let worker = new Worker(workerCode, [workerHelpers]);
 
   let memory = new WebAssembly.Memory({initial: 1, maximum: 5, shared: true});
   let obj = {memory: memory, expected_size: 2 * kPageSize};
