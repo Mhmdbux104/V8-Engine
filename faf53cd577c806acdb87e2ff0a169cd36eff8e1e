@@ -16,6 +16,23 @@
       "message": "See [1]. I guess we can be confident that the object start bitmap works though...\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/include/cppgc/trace-trait.h;l\u003d23?q\u003dtrace-trait.h\u0026ss\u003dchromium",
       "revId": "faf53cd577c806acdb87e2ff0a169cd36eff8e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26749ce2_54c89f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-22T14:41:26Z",
+      "side": 1,
+      "message": "lgtm\n\nI think we need to improve documentation about mixins.\nGenerally speaking if class C inherits from class A and class B, then in my mind I say that C is a A and C is a B.\nFor GarbageCollected and GarbageCollectedMixin, that doesn\u0027t apply.\nOnce a class inherits from GarbageCollected it can no longer be a mixin since it can no longer be a non-left-most parent.\nThe semantics of mixins diverge from the regular semantics of inheritance.",
+      "revId": "faf53cd577c806acdb87e2ff0a169cd36eff8e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
