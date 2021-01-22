@@ -16,6 +16,75 @@
       "message": "We were missing a scope for incremental/atomic marking nested in v8 steps.\nThe new scope can cause us to double account the marking time (since it\u0027s accounted in both the cppgc scope and the outer v8 scope).\nTo address that we can have a NestedEmbedderStepScope and the MetricRecorder implementation can query it to decide whether it wants to account the incremental marking step or not.\nThis is only relevant to marking since incremental sweeping is never nested and atomic scopes are always nested.",
       "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b62ef98_98a8086d",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:47:15Z",
+      "side": 1,
+      "message": "nit: cpp_heap_",
+      "range": {
+        "startLine": 243,
+        "startChar": 17,
+        "endLine": 243,
+        "endChar": 25
+      },
+      "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e50281f_624fefef",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:47:15Z",
+      "side": 1,
+      "message": "I don\u0027t see how this is used (we use is_in_final_pause_ below). Can we introduce it when it is needed?",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 25
+      },
+      "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27526718_35002b9c",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T15:47:15Z",
+      "side": 1,
+      "message": "nit: move up",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "4d383681aa319b137abcd82305dfb09ce73637b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
