@@ -16,6 +16,23 @@
       "message": "Thanks for addressing the comments, Wenyu!",
       "revId": "4a8b520ff97c5a08b157a1772d128aae8d40dd3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72bf7bb_bbe6a77e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-22T12:53:44Z",
+      "side": 1,
+      "message": "Thanks, looks good from my side! :)",
+      "revId": "4a8b520ff97c5a08b157a1772d128aae8d40dd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
