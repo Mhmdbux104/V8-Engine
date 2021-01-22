@@ -56,6 +56,30 @@
       },
       "revId": "2e926c99e43691f56be397f203f00e66d055898f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87323b40_eacebb52",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-22T18:29:06Z",
+      "side": 1,
+      "message": "Good catch! It\u0027s not okay to have an LO object to be a mixin because we cannot get to the header from an inner address that is \u003e1 page away. We prohibit this case to make our lives easier (and LO mixins are not really needed). I missed the cases because they were using the trait directly and not the value object. Will prepare a fixup because we need to rule this out at compile time.\n\nAlso, I will change GetObjectSizeForGarbageCollectedMixin() to avoid the LO check and add a comment.\n\nLeaving the comment open for now.",
+      "parentUuid": "e1350a80_a2dd1132",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "2e926c99e43691f56be397f203f00e66d055898f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
