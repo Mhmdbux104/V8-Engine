@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daecd94c_cbe74982",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-24T01:49:35Z",
+      "side": 1,
+      "message": "is StringCharCodeAt the best op to use here? even after this reduction, `string[0]` is still 2x faster than `string.at(0)`",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
