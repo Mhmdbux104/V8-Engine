@@ -5,9 +5,14 @@
 # found in the LICENSE file.
 
 import argparse
-from io import BytesIO
 import os
 import sys
+
+if (sys.version_info >= (3, 0)):
+  from io import StringIO as BytesIO
+else:
+  from io import BytesIO
+
 
 def parse_args():
   global args
