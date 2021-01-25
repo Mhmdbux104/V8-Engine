@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc421fa_8b892bcf",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-01-25T15:04:33Z",
+      "side": 1,
+      "message": "I would prefer to have a `DEFINE_BOOL_READONLY` in the second case to prevent meaningless overrides of the flag and potential inconsistencies arising from it. It should also allow eliminate more dead code as the value is set at compile time.",
+      "revId": "564048563c2b12b9bce8495f688d1accae314831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
