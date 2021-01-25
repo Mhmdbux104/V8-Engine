@@ -40,6 +40,7 @@ Operand StackArgumentsAccessor::GetArgumentOperand(int index) const {
   DCHECK_GE(index, 0);
   // arg[0] = rsp + kPCOnStackSize;
   // arg[i] = arg[0] + i * kSystemPointerSize;
+  // TODO(pthier): Check that index < argc in debug mode
   return Operand(rsp, kPCOnStackSize + index * kSystemPointerSize);
 }
 
@@ -2802,11 +2803,6 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeFlag flag) {
   AssertReceiverInArgc();
-  // Subtract the receiver from argument count.
-  // TODO(pthier): Remove once all builtins expect argc including the receiver.
-  if (kArgcAdditionForReceiver != 0) {
-    subq(actual_parameter_count, Immediate(kArgcAdditionForReceiver));
-  }
   if (expected_parameter_count != actual_parameter_count) {
     Label regular_invoke;
     // If the expected parameter count is equal to the adaptor sentinel, no need
@@ -2816,6 +2812,11 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
 
     // If overapplication or if the actual argument count is equal to the
     // formal parameter count, no need to push extra undefined values.
+    // TODO(pthier): Remove the following statement once the receiver is
+    // included in the formal parameter count.
+    DCHECK_EQ(kArgcAdditionForReceiver, 1);
+    incq(expected_parameter_count);
+
     subq(expected_parameter_count, actual_parameter_count);
     j(less_equal, &regular_invoke, Label::kFar);
 
@@ -2831,9 +2832,11 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
       leaq(kScratchRegister,
            Operand(expected_parameter_count, times_system_pointer_size, 0));
       AllocateStackSpace(kScratchRegister);
-      // Extra words are the receiver and the return address (if a jump).
-      int extra_words = flag == CALL_FUNCTION ? 1 : 2;
-      leaq(num, Operand(rax, extra_words));  // Number of words to copy.
+      // Extra word for the return address (if a jump).
+      int extra_words =
+          flag == CALL_FUNCTION ? 0 : kReturnAddressStackSlotCount;
+      leaq(num, Operand(actual_parameter_count,
+                        extra_words));  // Number of words to copy.
       Set(current, 0);
       // Fall-through to the loop body because there are non-zero words to copy.
       bind(&copy);

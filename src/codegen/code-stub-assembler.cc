@@ -8939,7 +8939,8 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
             GetCreationContext(CAST(holder), if_bailout);
         var_value = CallBuiltin(
             Builtins::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver,
-            creation_context, getter, IntPtrConstant(0), receiver);
+            creation_context, getter, IntPtrConstant(kArgcAdditionForReceiver),
+            receiver);
         Goto(&done);
       }
     } else {
@@ -13031,6 +13032,9 @@ CodeStubArguments::CodeStubArguments(CodeStubAssembler* assembler,
       argc_(argc),
       base_(),
       fp_(fp != nullptr ? fp : assembler_->LoadFramePointer()) {
+  CSA_ASSERT(assembler_,
+             assembler_->UintPtrOrSmiGreaterThanOrEqual(
+                 argc, assembler_->IntPtrConstant(kArgcAdditionForReceiver)));
   TNode<IntPtrT> offset = assembler_->IntPtrConstant(
       (StandardFrameConstants::kFixedSlotCountAboveFp + 1) *
       kSystemPointerSize);
@@ -13067,9 +13071,22 @@ TNode<Object> CodeStubArguments::AtIndex(int index) const {
   return AtIndex(assembler_->IntPtrConstant(index));
 }
 
+TNode<IntPtrT> CodeStubArguments::GetLength() const {
+  TNode<IntPtrT> argc = argc_;
+  if (kArgcAdditionForReceiver != 0) {
+    DCHECK_NOT_NULL(argc);
+    argc = assembler_->IntPtrSub(
+        argc, assembler_->IntPtrConstant(kArgcAdditionForReceiver));
+  }
+  return argc;
+}
+
 TNode<IntPtrT> CodeStubArguments::GetLengthWithReceiver() const {
-  TNode<IntPtrT> argc = GetLength();
-  argc = assembler_->IntPtrAdd(argc, assembler_->IntPtrConstant(1));
+  TNode<IntPtrT> argc = argc_;
+  if (kArgcAdditionForReceiver == 0) {
+    DCHECK_NOT_NULL(argc);
+    argc = assembler_->IntPtrAdd(argc, assembler_->IntPtrConstant(1));
+  }
   return argc;
 }
 
@@ -13079,7 +13096,7 @@ TNode<Object> CodeStubArguments::GetOptionalArgumentValue(
   CodeStubAssembler::Label argument_missing(assembler_),
       argument_done(assembler_, &result);
 
-  assembler_->GotoIf(assembler_->UintPtrGreaterThanOrEqual(index, argc_),
+  assembler_->GotoIf(assembler_->UintPtrGreaterThanOrEqual(index, GetLength()),
                      &argument_missing);
   result = AtIndex(index);
   assembler_->Goto(&argument_done);
@@ -13101,7 +13118,7 @@ void CodeStubArguments::ForEach(
     first = assembler_->IntPtrConstant(0);
   }
   if (last == nullptr) {
-    last = argc_;
+    last = GetLength();
   }
   TNode<RawPtrT> start = AtIndexPtr(first);
   TNode<RawPtrT> end = AtIndexPtr(last);
@@ -13117,7 +13134,7 @@ void CodeStubArguments::ForEach(
 
 void CodeStubArguments::PopAndReturn(TNode<Object> value) {
   TNode<IntPtrT> pop_count =
-      assembler_->IntPtrAdd(argc_, assembler_->IntPtrConstant(1));
+      assembler_->IntPtrAdd(GetLength(), assembler_->IntPtrConstant(1));
   assembler_->PopAndReturn(pop_count, value);
 }
 
@@ -13491,7 +13508,11 @@ TNode<Object> CodeStubAssembler::GetArgumentValue(TorqueStructArguments args,
 
 TorqueStructArguments CodeStubAssembler::GetFrameArguments(
     TNode<RawPtrT> frame, TNode<IntPtrT> argc) {
-  return CodeStubArguments(this, argc, frame).GetTorqueArguments();
+  // CodeStubArguments requires argc including the receiver.
+  TNode<IntPtrT> argc_with_receiver =
+      IntPtrAdd(argc, IntPtrConstant(kArgcAdditionForReceiver));
+  return CodeStubArguments(this, argc_with_receiver, frame)
+      .GetTorqueArguments();
 }
 
 void CodeStubAssembler::Print(const char* s) {

@@ -890,7 +890,9 @@ void Deoptimizer::DoComputeOutputFrames() {
       function_.IsHeapObject()
           ? function_.shared().internal_formal_parameter_count()
           : 0,
-      actual_argument_count_);
+      actual_argument_count_ -
+          kArgcAdditionForReceiver);  // TranslatedState tracks argc without the
+                                      // receiver.
 
   // Do the input frame to output frame(s) translation.
   size_t count = translated_state_.frames().size();
@@ -1039,12 +1041,16 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
     frame_writer.PushRawObject(roots.the_hole_value(), "padding\n");
   }
 
-  // Note: parameters_count includes the receiver.
+  // TODO(pthier): Simplify once the receiver is always included in the actual
+  // argument count. Note: parameters_count includes the receiver.
   if (verbose_tracing_enabled() && is_bottommost &&
-      actual_argument_count_ > parameters_count - 1) {
+      actual_argument_count_ - kArgcAdditionForReceiver >
+          parameters_count - 1) {
+    DCHECK(kArgcAdditionForReceiver == 0 || kArgcAdditionForReceiver == 1);
     PrintF(trace_scope_->file(),
            "    -- %d extra argument(s) already in the stack --\n",
-           actual_argument_count_ - parameters_count + 1);
+           actual_argument_count_ - parameters_count +
+               (1 - kArgcAdditionForReceiver));
   }
   frame_writer.PushStackJSArguments(value_iterator, parameters_count);
 
@@ -1123,9 +1129,10 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   } else {
     TranslatedFrame::Kind previous_frame_kind =
         (translated_state_.frames()[frame_index - 1]).kind();
+    DCHECK(kArgcAdditionForReceiver == 0 || kArgcAdditionForReceiver == 1);
     argc = previous_frame_kind == TranslatedFrame::kArgumentsAdaptor
                ? output_[frame_index - 1]->parameter_count()
-               : parameters_count - 1;
+               : parameters_count - (1 - kArgcAdditionForReceiver);
   }
   frame_writer.PushRawValue(argc, "actual argument count\n");
 
@@ -1285,13 +1292,16 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   // https://docs.google.com/document/d/150wGaUREaZI6YWqOQFD5l2mWQXaPbbZjcAIJLOFrzMs
 
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
-  const int argument_count_without_receiver = translated_frame->height() - 1;
+  const int argument_count = translated_frame->height();
+  const int argument_count_without_receiver = argument_count - 1;
   const int formal_parameter_count =
       translated_frame->raw_shared_info().internal_formal_parameter_count();
   const int extra_argument_count =
       argument_count_without_receiver - formal_parameter_count;
   // The number of pushed arguments is the maximum of the actual argument count
   // and the formal parameter count + the receiver.
+  // TODO(pthier): Don't add the receiver once it is includedin the formal
+  // parameter count.
   const bool should_pad_args = ShouldPadArguments(
       std::max(argument_count_without_receiver, formal_parameter_count) + 1);
   const int output_frame_size =
@@ -1304,8 +1314,12 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   }
 
   // Allocate and store the output frame description.
+  // TODO(pthier): Use arguments_count instead of
+  // argument_count_without_receiver once the receiver is always included in the
+  // argument count.
   FrameDescription* output_frame = new (output_frame_size)
-      FrameDescription(output_frame_size, argument_count_without_receiver);
+      FrameDescription(output_frame_size, argument_count_without_receiver +
+                                              kArgcAdditionForReceiver);
   // The top address of the frame is computed from the previous frame's top and
   // this frame's size.
   const intptr_t top_address =
@@ -1424,7 +1438,12 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
   frame_writer.PushTranslatedValue(value_iterator++, "context");
 
   // Number of incoming arguments.
-  const uint32_t parameters_count_without_receiver = parameters_count - 1;
+  // TODO(pthier): Use parameters_count instead of
+  // parameters_count_without_receiver once the receiver is always included in
+  // argc.
+  DCHECK(kArgcAdditionForReceiver == 0 || kArgcAdditionForReceiver == 1);
+  const uint32_t parameters_count_without_receiver =
+      parameters_count - (1 - kArgcAdditionForReceiver);
   frame_writer.PushRawObject(Smi::FromInt(parameters_count_without_receiver),
                              "argc\n");
 

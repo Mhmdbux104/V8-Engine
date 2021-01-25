@@ -563,9 +563,11 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
 
       csa_ccfile() << "   TNode<Word32T> argc = UncheckedParameter<Word32T>("
                    << "Descriptor::kJSActualArgumentsCount);\n";
-      csa_ccfile() << "  TNode<IntPtrT> "
-                      "arguments_length(ChangeInt32ToIntPtr(UncheckedCast<"
-                      "Int32T>(argc)));\n";
+      // Torque argument counts are without the receiver.
+      csa_ccfile()
+          << "  TNode<IntPtrT> "
+             "arguments_length(ChangeInt32ToIntPtr(Int32Sub(UncheckedCast<"
+             "Int32T>(argc),Int32Constant(kArgcAdditionForReceiver))));\n";
       csa_ccfile() << "  TNode<RawPtrT> arguments_frame = "
                       "UncheckedCast<RawPtrT>(LoadFramePointer());\n";
       csa_ccfile() << "  TorqueStructArguments "

@@ -66,8 +66,13 @@ operator '.caller' macro LoadCallerFromFrame(f: Frame): Frame {
 
 const kStandardFrameArgCOffset: constexpr int31
     generates 'StandardFrameConstants::kArgCOffset';
+const kArgcAdditionForReceiver: constexpr int31
+    generates 'kArgcAdditionForReceiver';
 operator '.argument_count' macro LoadArgCFromFrame(f: Frame): intptr {
-  return LoadIntptrFromFrame(f, kStandardFrameArgCOffset);
+  // Return argument count without the receiver.
+  const argc = LoadIntptrFromFrame(f, kStandardFrameArgCOffset) -
+      kArgcAdditionForReceiver;
+  return argc;
 }
 
 type ContextOrFrameType = Context|FrameType;
