@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "a08c70ffe36cc69e17cd93fa676f95dbedaebda2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ddcacd_d7f913a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:23:36Z",
+      "side": 1,
+      "message": "LGTM. \n\nSide note: I do wonder how long we\u0027ll stick with this behavior. In particular, having `ref.cast` have different behavior from `ref.test` and `br_on_cast` seems inconsistent... ",
+      "revId": "a08c70ffe36cc69e17cd93fa676f95dbedaebda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f485a7_a07f5888",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4374,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:23:36Z",
+      "side": 1,
+      "message": "For the record: preferred style is to introduce an enum:\n\n  enum NullSucceeds : bool {\n    kNullSucceeds \u003d true,\n    kNullFails \u003d false\n  }\n\nthen you can still write `null_succeeds ? \u0026match : no_match`, while call sites are more readable: `SubtypeCheck(..., kNullFails, ...)` is more descriptive than `SubtypeCheck(..., false, ...)`. But as long as we only have one boolean flag in this signature, I\u0027m also fine with keeping the bool for simplicity; the above becomes more important when there are more such flags.",
+      "range": {
+        "startLine": 4374,
+        "startChar": 31,
+        "endLine": 4374,
+        "endChar": 49
+      },
+      "revId": "a08c70ffe36cc69e17cd93fa676f95dbedaebda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
