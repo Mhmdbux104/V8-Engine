@@ -22,6 +22,30 @@
       },
       "revId": "0ef84f9930032cf5d4494e1a095bf1720a2deb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8018ee61_bf97bec3",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-25T12:48:25Z",
+      "side": 0,
+      "message": "These tests will probably go away later due to changes in the typing or classification instructions, but I am restoring them for now.",
+      "parentUuid": "63a6826b_b1af2ea7",
+      "range": {
+        "startLine": 1170,
+        "startChar": 2,
+        "endLine": 1170,
+        "endChar": 60
+      },
+      "revId": "0ef84f9930032cf5d4494e1a095bf1720a2deb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
