@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e10107_d40b565f",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-25T18:07:17Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need the memcpy here anymore right? The definition of selection would but the bytes in the right order? Or not?",
+      "range": {
+        "startLine": 807,
+        "startChar": 2,
+        "endLine": 807,
+        "endChar": 54
+      },
+      "revId": "4dc903331ad66859acac5d77ea20554716ced62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
