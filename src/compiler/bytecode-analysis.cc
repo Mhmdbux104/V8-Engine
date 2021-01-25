@@ -166,6 +166,13 @@ void UpdateInLiveness(Bytecode bytecode, BytecodeLivenessState* in_liveness,
     }
   }
 
+  // Short Star codes don't have a OperandType::kRegOut, but must still kill
+  // values.
+  if (Bytecodes::IsShortStar(bytecode)) {
+    in_liveness->MarkRegisterDead(
+        interpreter::Register::FromShortStar(bytecode).index());
+  }
+
   if (Bytecodes::ReadsAccumulator(bytecode)) {
     in_liveness->MarkAccumulatorLive();
   }
@@ -307,6 +314,12 @@ void UpdateAssignments(Bytecode bytecode, BytecodeLoopAssignments* assignments,
         DCHECK(!Bytecodes::IsRegisterOutputOperandType(operand_types[i]));
         break;
     }
+  }
+
+  // Short Star codes don't have a OperandType::kRegOut, but must still assign
+  // values.
+  if (Bytecodes::IsShortStar(bytecode)) {
+    assignments->Add(interpreter::Register::FromShortStar(bytecode));
   }
 }
 
