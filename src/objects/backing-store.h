@@ -54,6 +54,10 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
                                                           size_t maximum_pages,
                                                           SharedFlag shared);
 
+  static std::unique_ptr<BackingStore> AllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, SharedFlag shared);
+
   // Create a backing store that wraps existing allocated memory.
   // If {free_on_destruct} is {true}, the memory will be freed using the
   // ArrayBufferAllocator::Free() callback when this backing store is
@@ -88,6 +92,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   base::Optional<size_t> GrowWasmMemoryInPlace(Isolate* isolate,
                                                size_t delta_pages,
                                                size_t max_pages);
+
+  bool ResizeInPlace(Isolate* isolate, size_t new_byte_length,
+                     size_t new_committed_length, bool allow_shrinking);
 
   // Wrapper around ArrayBuffer::Allocator::Reallocate.
   bool Reallocate(Isolate* isolate, size_t new_byte_length);
@@ -211,6 +218,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   static std::unique_ptr<BackingStore> TryAllocateWasmMemory(
       Isolate* isolate, size_t initial_pages, size_t maximum_pages,
       SharedFlag shared);
+  static std::unique_ptr<BackingStore> TryAllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, SharedFlag shared);
 };
 
 // A global, per-process mapping from buffer addresses to backing stores.

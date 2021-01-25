@@ -292,6 +292,20 @@ void BackingStore::SetAllocatorFromIsolate(Isolate* isolate) {
 std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
     Isolate* isolate, size_t initial_pages, size_t maximum_pages,
     SharedFlag shared) {
+  auto result = TryAllocateButDontCommitMemory(
+      isolate, initial_pages * wasm::kWasmPageSize, wasm::kWasmPageSize,
+      initial_pages, maximum_pages, shared);
+  // Shared Wasm memories need an anchor for the memory object list.
+  if (shared == SharedFlag::kShared) {
+    result->type_specific_data_.shared_wasm_memory_data =
+        new SharedWasmMemoryData();
+  }
+  return result;
+}
+
+std::unique_ptr<BackingStore> BackingStore::TryAllocateButDontCommitMemory(
+    Isolate* isolate, size_t byte_length, size_t page_size,
+    size_t initial_pages, size_t maximum_pages, SharedFlag shared) {
   // Cannot reserve 0 pages on some OSes.
   if (maximum_pages == 0) maximum_pages = 1;
 
@@ -317,15 +331,14 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   };
 
   // Compute size of reserved memory.
-
+  // FIXME: what's the corresponding limit for the non-wasm case?
   size_t engine_max_pages = wasm::max_mem_pages();
   maximum_pages = std::min(engine_max_pages, maximum_pages);
   // If the platform doesn't support so many pages, attempting to allocate
   // is guaranteed to fail, so we don't even try.
   if (maximum_pages > kPlatformMaxPages) return {};
-  CHECK_LE(maximum_pages,
-           std::numeric_limits<size_t>::max() / wasm::kWasmPageSize);
-  size_t byte_capacity = maximum_pages * wasm::kWasmPageSize;
+  CHECK_LE(maximum_pages, std::numeric_limits<size_t>::max() / page_size);
+  size_t byte_capacity = maximum_pages * page_size;
   size_t reservation_size = GetReservationSize(guards, byte_capacity);
 
   //--------------------------------------------------------------------------
@@ -353,7 +366,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   auto allocate_pages = [&] {
     allocation_base =
         AllocatePages(GetPlatformPageAllocator(), nullptr, reservation_size,
-                      wasm::kWasmPageSize, PageAllocator::kNoAccess);
+                      page_size, PageAllocator::kNoAccess);
     return allocation_base != nullptr;
   };
   if (!gc_retry(allocate_pages)) {
@@ -372,17 +385,18 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
   //--------------------------------------------------------------------------
   // 3. Commit the initial pages (allow read/write).
   //--------------------------------------------------------------------------
-  size_t byte_length = initial_pages * wasm::kWasmPageSize;
+  size_t committed_byte_length = initial_pages * page_size;
   auto commit_memory = [&] {
-    return byte_length == 0 ||
-           SetPermissions(GetPlatformPageAllocator(), buffer_start, byte_length,
-                          PageAllocator::kReadWrite);
+    return committed_byte_length == 0 ||
+           SetPermissions(GetPlatformPageAllocator(), buffer_start,
+                          committed_byte_length, PageAllocator::kReadWrite);
   };
   if (!gc_retry(commit_memory)) {
     TRACE_BS("BSw:try   failed to set permissions (%p, %zu)\n", buffer_start,
-             byte_length);
+             committed_byte_length);
     // SetPermissions put us over the process memory limit.
-    V8::FatalProcessOutOfMemory(nullptr, "BackingStore::AllocateWasmMemory()");
+    V8::FatalProcessOutOfMemory(nullptr,
+                                "BackingStore::AllocateButDontCommitMemory()");
   }
 
   DebugCheckZero(buffer_start, byte_length);  // touch the bytes.
@@ -404,12 +418,6 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateWasmMemory(
       "BSw:alloc bs=%p mem=%p (length=%zu, capacity=%zu, reservation=%zu)\n",
       result, result->buffer_start(), byte_length, byte_capacity,
       reservation_size);
-
-  // Shared Wasm memories need an anchor for the memory object list.
-  if (shared == SharedFlag::kShared) {
-    result->type_specific_data_.shared_wasm_memory_data =
-        new SharedWasmMemoryData();
-  }
 
   return std::unique_ptr<BackingStore>(result);
 }
@@ -444,6 +452,19 @@ std::unique_ptr<BackingStore> BackingStore::AllocateWasmMemory(
         TryAllocateWasmMemory(isolate, initial_pages, sizes[i], shared);
   }
   return backing_store;
+}
+
+std::unique_ptr<BackingStore> BackingStore::AllocateButDontCommitMemory(
+    Isolate* isolate, size_t byte_length, size_t page_size,
+    size_t initial_pages, size_t max_pages, SharedFlag shared) {
+  DCHECK_LE(byte_length, initial_pages * AllocatePageSize());
+
+  // Enforce engine limitation on the maximum number of pages.
+  if (initial_pages > kPlatformMaxPages) return nullptr;
+
+  return TryAllocateButDontCommitMemory(isolate, byte_length, page_size,
+                                        initial_pages, max_pages, shared);
+  // FIXME: retry with smaller page sizes like wasm does?
 }
 
 std::unique_ptr<BackingStore> BackingStore::CopyWasmMemory(Isolate* isolate,
@@ -544,6 +565,73 @@ base::Optional<size_t> BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
         ->AdjustAmountOfExternalAllocatedMemory(new_length - old_length);
   }
   return {old_length / wasm::kWasmPageSize};
+}
+
+// Commit already reserved memory.
+bool BackingStore::ResizeInPlace(Isolate* isolate, size_t new_byte_length,
+                                 size_t new_committed_length,
+                                 bool allow_shrinking) {
+  DCHECK_LE(new_byte_length, new_committed_length);
+  // This function grows memory by
+  // * changing the permissions of additional pages to kReadWrite;
+  // * increment {byte_length_};
+  //
+  // As this code is executed concurrently, the following steps are executed:
+  // 1) Read the current value of {byte_length_};
+  // 2) Change the permission of all pages from {buffer_start_} to
+  //    {new_committed_byte_length} * {page_size} to kReadWrite;
+  //    * This operation may be executed racefully. The OS takes care of
+  //      synchronization.
+  // 3) Try to update {byte_length_} with a compare_exchange;
+  // 4) Repeat 1) to 3) until the compare_exchange in 3) succeeds;
+  //
+  // The result of this function is the {byte_length_} before growing in pages.
+  // The result of this function appears like the result of an RMW-update on
+  // {byte_length_}, i.e. two concurrent calls to this function will result in
+  // different return values if {delta_pages} != 0.
+  //
+  // Invariants:
+  // * Permissions are always set incrementally, i.e. for any page {b} with
+  //   kReadWrite permission, all pages between the first page {a} and page {b}
+  //   also have kReadWrite permission.
+  // * {byte_length_} is always lower or equal than the amount of memory with
+  //   permissions set to kReadWrite;
+  //     * This is guaranteed by incrementing {byte_length_} with a
+  //       compare_exchange after changing the permissions.
+  //     * This invariant is the reason why we cannot use a fetch_add.
+
+  // Do a compare-exchange loop, because we also need to adjust page
+  // permissions. Note that multiple racing grows both try to set page
+  // permissions for the entire range (to be RW), so the operating system
+  // should deal with that raciness. We know we succeeded when we can
+  // compare/swap the old length with the new length.
+  size_t old_byte_length = byte_length_.load(std::memory_order_relaxed);
+  while (true) {
+    if (new_byte_length < old_byte_length && !allow_shrinking) {
+      return false;
+    }
+
+    // FIXME: why buffer_start_? would old_length be enough? Try to adjust the
+    // permissions on the memory.
+    if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_,
+                           new_committed_length, PageAllocator::kReadWrite)) {
+      return false;
+    }
+    if (byte_length_.compare_exchange_weak(old_byte_length, new_byte_length,
+                                           std::memory_order_acq_rel)) {
+      // Successfully updated both the length and permissions.
+      break;
+    }
+  }
+  // FIXME: memory accounting?
+  return true;
+
+  /*if (!is_shared_ && free_on_destruct_) {
+    // Only do per-isolate accounting for non-shared backing stores.
+    reinterpret_cast<v8::Isolate*>(isolate)
+        ->AdjustAmountOfExternalAllocatedMemory(new_length - old_length);
+  }
+  return {old_length / wasm::kWasmPageSize};*/
 }
 
 void BackingStore::AttachSharedWasmMemoryObject(
