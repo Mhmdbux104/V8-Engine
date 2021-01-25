@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac3bced_9ebc88df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-25T02:59:11Z",
+      "side": 1,
+      "message": "This removes the HostGetSupportedImportAssertions filtering, per previous discussion.  A change to remove Isolate::CreateParams::supported_import_assertions will come after Blink\u0027s reference to it is removed.\n\nThanks!",
+      "revId": "d2d8eb98be56a1e77c939d0ab89ec91ac22680e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
