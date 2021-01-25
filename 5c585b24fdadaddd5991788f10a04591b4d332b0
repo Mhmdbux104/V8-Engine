@@ -16,6 +16,161 @@
       "message": "Friendly ping on this review.  If I\u0027m following the comment chain correctly I think all that\u0027s left is a review of isolate.cc from Camillo.\n\nNote, in Patchset 14/15 I renamed SetHostImportModuleDynamicallyWithImportAssertionsCallback to instead overload SetHostImportModuleDynamicallyCallback with the new typedef parameter.  This will somewhat reduce friction for embedders when deprecating the old version, and it eliminates the long/clumsy name and matches the pattern we used for v8::Module::InstantiateModule.\n\nThanks!",
       "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315f5b22_9d0f11d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "LGTM with some minor nits.\nSorry for the delay!",
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7446916_09f5a7d6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26164,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "If low prio nit: if https://crrev.com/c/2642459 landed by the time you see this, please change to a simple length check.",
+      "range": {
+        "startLine": 26162,
+        "startChar": 0,
+        "endLine": 26164,
+        "endChar": 25
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3f26f5_e5de2ed0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "nit: not needed, see below",
+      "range": {
+        "startLine": 26175,
+        "startChar": 0,
+        "endLine": 26175,
+        "endChar": 22
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a69f9e_e68a7d4e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26180,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "nit: \n  for (int i \u003d0; i \u003c arrasyize(expected_assertions); i++) {",
+      "range": {
+        "startLine": 26180,
+        "startChar": 0,
+        "endLine": 26180,
+        "endChar": 62
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6b1906_06a2062f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26182,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "nit: kAssertionEntrySizeForDynamicImport",
+      "range": {
+        "startLine": 26182,
+        "startChar": 45,
+        "endLine": 26182,
+        "endChar": 46
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233fc196_0820e7a7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26229,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "low prio nit: if https://crrev.com/c/2642459 landed by tonight, please simplify to \n\n  referrer-\u003eset_host_defined_options(i_isolate-\u003efactory()-\u003eNewFixedArray(kCustomHostDefinedOptionsLength));",
+      "range": {
+        "startLine": 26227,
+        "startChar": 0,
+        "endLine": 26229,
+        "endChar": 29
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08594302_1572b3a2",
+        "filename": "test/mjsunit/harmony/modules-import-assertions-2.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T09:36:32Z",
+      "side": 1,
+      "message": "nit: could you add a static import with a failing assertion as well?\n\nSee test/message/fail/export-duplicate.mjs with the expected output in test/message/fail/export-duplicate.out",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
