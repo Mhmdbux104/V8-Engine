@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d7583c_edd9a23a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-01-25T02:00:44Z",
+      "side": 1,
+      "message": "Hello, this store op won\u0027t work on big endian 64-bit platforms with pointer compression enabled, since stacks are always system pointer size instead of compressed pointer size. This leads to later DCHECK failure in the cctest below. Would you please recommend a proper fix? Thanks.",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5029,
+        "endChar": 78
+      },
+      "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
