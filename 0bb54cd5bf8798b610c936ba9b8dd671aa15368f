@@ -3530,6 +3530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0d03053_a1b2b371",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-25T04:41:49Z",
+      "side": 1,
+      "message": "Hi Ulan, I had a try of inlining Relaxed_Store_Map_Word in HeapObject::set_map_word. The only problem is that Relaxed_Store_Map_Word uses private methods in TaggedField class. I have to put HeapObject as a friend class of TaggedField to make it compile. I\u0027m not sure whether such private leak is okay or not.\n\nAnother approach is to remove Relaxed_Store_Map_Word, and replace it with a partial specialized version of TaggedField\u003cMapWord, kMapOffset\u003e::Relaxed_Store. \n\nWhich approach do you prefer? Although both of them work correctly.\n\n--Wenyu\n\n---\n\nBTW, could you please help me trigger the trybots again? I think I\u0027ve fixed the trybot errors in the previous patchset. Thanks.",
+      "parentUuid": "6c399a80_472c163a",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c9e0394_8f962d09",
         "filename": "src/objects/tagged-field.h",
         "patchSetId": 30
