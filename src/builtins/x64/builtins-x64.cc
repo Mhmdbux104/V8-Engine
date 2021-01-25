@@ -727,7 +727,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   {
     {
       Label done_loop, loop;
-      __ movq(r9, rcx);
+      __ leaq(r9, Operand(rcx, -kArgcAdditionForReceiver));
 
       __ bind(&loop);
       __ decq(r9);
@@ -764,11 +764,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
         rax, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
     __ movzxwq(rax, FieldOperand(
                         rax, SharedFunctionInfo::kFormalParameterCountOffset));
-    // Add the receiver
-    // TODO(pthier): Remove once the formal parameter count includes the
-    // receiver.
-    DCHECK_EQ(kArgcAdditionForReceiver, 1);
-    __ incq(rax);
     // We abuse new.target both to indicate that this is a resume call and to
     // pass in the generator object.  In ordinary calls, new.target is always
     // undefined because generator functions are non-constructable.
@@ -1584,8 +1579,10 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
     // Overwrite the hole inserted by the deoptimizer with the return value from
     // the LAZY deopt point. rax contains the arguments count, the return value
     // from LAZY is always the last argument.
-    __ movq(Operand(rsp, rax, times_system_pointer_size,
-                    BuiltinContinuationFrameConstants::kFixedFrameSize),
+    int offset = BuiltinContinuationFrameConstants::kFixedFrameSize
+                 // Adjust for receiver being the first explicit argument.
+                 - kArgcAdditionForReceiver * kSystemPointerSize;
+    __ movq(Operand(rsp, rax, times_system_pointer_size, offset),
             kScratchRegister);
   }
   __ movq(
@@ -3365,8 +3362,6 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // Add one to also pop the receiver. The receiver is passed to a JSFunction
   // over the stack but is not included in the number of parameters expected in
   // this function.
-  // TODO(pthier): Remove the increment, once the receiver is included in the
-  // formal parameter count.
   __ incq(caller_frame_slots_count);
   __ shlq(caller_frame_slots_count, Immediate(kSystemPointerSizeLog2));
   __ addq(rsp, caller_frame_slots_count);

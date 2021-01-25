@@ -109,9 +109,28 @@ RELEASE_ACQUIRE_ACCESSORS(SharedFunctionInfo, script_or_debug_info, HeapObject,
 RENAME_TORQUE_ACCESSORS(SharedFunctionInfo,
                         raw_outer_scope_info_or_feedback_metadata,
                         outer_scope_info_or_feedback_metadata, HeapObject)
-RENAME_UINT16_TORQUE_ACCESSORS(SharedFunctionInfo,
-                               internal_formal_parameter_count,
-                               formal_parameter_count)
+
+int16_t SharedFunctionInfo::length() const {
+  return TorqueGeneratedClass::length() - kArgcAdditionForReceiver;
+}
+
+void SharedFunctionInfo::set_length(int16_t value) {
+  TorqueGeneratedClass::set_length(value + kArgcAdditionForReceiver);
+}
+uint16_t SharedFunctionInfo::internal_formal_parameter_count() const {
+  uint16_t param_count = TorqueGeneratedClass::formal_parameter_count();
+  if (param_count != kDontAdaptArgumentsSentinel) {
+    param_count -= kArgcAdditionForReceiver;
+  }
+  return param_count;
+}
+
+void SharedFunctionInfo::set_internal_formal_parameter_count(int value) {
+  DCHECK_EQ(value, static_cast<uint16_t>(value));
+  TorqueGeneratedClass::set_formal_parameter_count(value +
+                                                   kArgcAdditionForReceiver);
+}
+
 RENAME_UINT16_TORQUE_ACCESSORS(SharedFunctionInfo, raw_function_token_offset,
                                function_token_offset)
 
@@ -355,7 +374,12 @@ void SharedFunctionInfo::UpdateFunctionMapIndex() {
 void SharedFunctionInfo::DontAdaptArguments() {
   // TODO(leszeks): Revise this DCHECK now that the code field is gone.
   DCHECK(!HasWasmExportedFunctionData());
-  set_internal_formal_parameter_count(kDontAdaptArgumentsSentinel);
+  TorqueGeneratedClass::set_formal_parameter_count(kDontAdaptArgumentsSentinel);
+}
+
+bool SharedFunctionInfo::IsDontAdaptArguments() {
+  return TorqueGeneratedClass::formal_parameter_count() ==
+         kDontAdaptArgumentsSentinel;
 }
 
 bool SharedFunctionInfo::IsInterpreted() const { return HasBytecodeArray(); }

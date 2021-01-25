@@ -44,12 +44,7 @@ void DebugCodegen::GenerateFrameDropperTrampoline(MacroAssembler* masm) {
   __ movzxwq(
       rbx, FieldOperand(rbx, SharedFunctionInfo::kFormalParameterCountOffset));
 
-  // TODO(pthier): Remove the following statement once the receiver is included
-  // in the formal parameter count.
-  Register argc = rax;
-  // Add receiver to actual parameter count.
-  __ leaq(rax, Operand(rbx, kArgcAdditionForReceiver));
-  __ InvokeFunction(rdi, no_reg, rbx, argc, JUMP_FUNCTION);
+  __ InvokeFunction(rdi, no_reg, rbx, rbx, JUMP_FUNCTION);
 }
 
 const bool LiveEdit::kFrameDropperSupported = true;

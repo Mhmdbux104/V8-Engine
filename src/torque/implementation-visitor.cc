@@ -3382,7 +3382,8 @@ void ImplementationVisitor::GenerateBuiltinDefinitionsAndInterfaceDescriptors(
           // FixedArg javascript builtins need to offer the parameter
           // count.
           int parameter_count =
-              static_cast<int>(builtin->signature().ExplicitCount());
+              static_cast<int>(builtin->signature().ExplicitCount()) +
+              kArgcAdditionForReceiver;
           builtin_definitions << ", " << parameter_count;
           // And the receiver is explicitly declared.
           builtin_definitions << ", kReceiver";

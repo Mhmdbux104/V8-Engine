@@ -257,7 +257,7 @@ namespace internal {
   CPP(Illegal)                                                                 \
   CPP(StrictPoisonPillThrower)                                                 \
   CPP(UnsupportedThrower)                                                      \
-  TFJ(ReturnReceiver, 0, kReceiver)                                            \
+  TFJ(ReturnReceiver, 0 + kArgcAdditionForReceiver, kReceiver)                 \
                                                                                \
   /* Array */                                                                  \
   TFC(ArrayConstructor, JSTrampoline)                                          \
@@ -328,13 +328,13 @@ namespace internal {
   TFS(CloneFastJSArrayFillingHoles, kSource)                                   \
   TFS(ExtractFastJSArray, kSource, kBegin, kCount)                             \
   /* ES6 #sec-array.prototype.entries */                                       \
-  TFJ(ArrayPrototypeEntries, 0, kReceiver)                                     \
+  TFJ(ArrayPrototypeEntries, 0 + kArgcAdditionForReceiver, kReceiver)          \
   /* ES6 #sec-array.prototype.keys */                                          \
-  TFJ(ArrayPrototypeKeys, 0, kReceiver)                                        \
+  TFJ(ArrayPrototypeKeys, 0 + kArgcAdditionForReceiver, kReceiver)             \
   /* ES6 #sec-array.prototype.values */                                        \
-  TFJ(ArrayPrototypeValues, 0, kReceiver)                                      \
+  TFJ(ArrayPrototypeValues, 0 + kArgcAdditionForReceiver, kReceiver)           \
   /* ES6 #sec-%arrayiteratorprototype%.next */                                 \
-  TFJ(ArrayIteratorPrototypeNext, 0, kReceiver)                                \
+  TFJ(ArrayIteratorPrototypeNext, 0 + kArgcAdditionForReceiver, kReceiver)     \
   /* https://tc39.github.io/proposal-flatMap/#sec-FlattenIntoArray */          \
   TFS(FlattenIntoArray, kTarget, kSource, kSourceLength, kStart, kDepth)       \
   TFS(FlatMapIntoArray, kTarget, kSource, kSourceLength, kStart, kDepth,       \
@@ -357,8 +357,10 @@ namespace internal {
   TFC(AsyncFunctionLazyDeoptContinuation, AsyncFunctionStackParameter)         \
   TFS(AsyncFunctionAwaitCaught, kAsyncFunctionObject, kValue)                  \
   TFS(AsyncFunctionAwaitUncaught, kAsyncFunctionObject, kValue)                \
-  TFJ(AsyncFunctionAwaitRejectClosure, 1, kReceiver, kSentError)               \
-  TFJ(AsyncFunctionAwaitResolveClosure, 1, kReceiver, kSentValue)              \
+  TFJ(AsyncFunctionAwaitRejectClosure, 1 + kArgcAdditionForReceiver,           \
+      kReceiver, kSentError)                                                   \
+  TFJ(AsyncFunctionAwaitResolveClosure, 1 + kArgcAdditionForReceiver,          \
+      kReceiver, kSentValue)                                                   \
                                                                                \
   /* BigInt */                                                                 \
   CPP(BigIntConstructor)                                                       \
@@ -424,45 +426,47 @@ namespace internal {
   /* ES #sec-date-constructor */                                               \
   CPP(DateConstructor)                                                         \
   /* ES6 #sec-date.prototype.getdate */                                        \
-  TFJ(DatePrototypeGetDate, 0, kReceiver)                                      \
+  TFJ(DatePrototypeGetDate, 0 + kArgcAdditionForReceiver, kReceiver)           \
   /* ES6 #sec-date.prototype.getday */                                         \
-  TFJ(DatePrototypeGetDay, 0, kReceiver)                                       \
+  TFJ(DatePrototypeGetDay, 0 + kArgcAdditionForReceiver, kReceiver)            \
   /* ES6 #sec-date.prototype.getfullyear */                                    \
-  TFJ(DatePrototypeGetFullYear, 0, kReceiver)                                  \
+  TFJ(DatePrototypeGetFullYear, 0 + kArgcAdditionForReceiver, kReceiver)       \
   /* ES6 #sec-date.prototype.gethours */                                       \
-  TFJ(DatePrototypeGetHours, 0, kReceiver)                                     \
+  TFJ(DatePrototypeGetHours, 0 + kArgcAdditionForReceiver, kReceiver)          \
   /* ES6 #sec-date.prototype.getmilliseconds */                                \
-  TFJ(DatePrototypeGetMilliseconds, 0, kReceiver)                              \
+  TFJ(DatePrototypeGetMilliseconds, 0 + kArgcAdditionForReceiver, kReceiver)   \
   /* ES6 #sec-date.prototype.getminutes */                                     \
-  TFJ(DatePrototypeGetMinutes, 0, kReceiver)                                   \
+  TFJ(DatePrototypeGetMinutes, 0 + kArgcAdditionForReceiver, kReceiver)        \
   /* ES6 #sec-date.prototype.getmonth */                                       \
-  TFJ(DatePrototypeGetMonth, 0, kReceiver)                                     \
+  TFJ(DatePrototypeGetMonth, 0 + kArgcAdditionForReceiver, kReceiver)          \
   /* ES6 #sec-date.prototype.getseconds */                                     \
-  TFJ(DatePrototypeGetSeconds, 0, kReceiver)                                   \
+  TFJ(DatePrototypeGetSeconds, 0 + kArgcAdditionForReceiver, kReceiver)        \
   /* ES6 #sec-date.prototype.gettime */                                        \
-  TFJ(DatePrototypeGetTime, 0, kReceiver)                                      \
+  TFJ(DatePrototypeGetTime, 0 + kArgcAdditionForReceiver, kReceiver)           \
   /* ES6 #sec-date.prototype.gettimezoneoffset */                              \
-  TFJ(DatePrototypeGetTimezoneOffset, 0, kReceiver)                            \
+  TFJ(DatePrototypeGetTimezoneOffset, 0 + kArgcAdditionForReceiver, kReceiver) \
   /* ES6 #sec-date.prototype.getutcdate */                                     \
-  TFJ(DatePrototypeGetUTCDate, 0, kReceiver)                                   \
+  TFJ(DatePrototypeGetUTCDate, 0 + kArgcAdditionForReceiver, kReceiver)        \
   /* ES6 #sec-date.prototype.getutcday */                                      \
-  TFJ(DatePrototypeGetUTCDay, 0, kReceiver)                                    \
+  TFJ(DatePrototypeGetUTCDay, 0 + kArgcAdditionForReceiver, kReceiver)         \
   /* ES6 #sec-date.prototype.getutcfullyear */                                 \
-  TFJ(DatePrototypeGetUTCFullYear, 0, kReceiver)                               \
+  TFJ(DatePrototypeGetUTCFullYear, 0 + kArgcAdditionForReceiver, kReceiver)    \
   /* ES6 #sec-date.prototype.getutchours */                                    \
-  TFJ(DatePrototypeGetUTCHours, 0, kReceiver)                                  \
+  TFJ(DatePrototypeGetUTCHours, 0 + kArgcAdditionForReceiver, kReceiver)       \
   /* ES6 #sec-date.prototype.getutcmilliseconds */                             \
-  TFJ(DatePrototypeGetUTCMilliseconds, 0, kReceiver)                           \
+  TFJ(DatePrototypeGetUTCMilliseconds, 0 + kArgcAdditionForReceiver,           \
+      kReceiver)                                                               \
   /* ES6 #sec-date.prototype.getutcminutes */                                  \
-  TFJ(DatePrototypeGetUTCMinutes, 0, kReceiver)                                \
+  TFJ(DatePrototypeGetUTCMinutes, 0 + kArgcAdditionForReceiver, kReceiver)     \
   /* ES6 #sec-date.prototype.getutcmonth */                                    \
-  TFJ(DatePrototypeGetUTCMonth, 0, kReceiver)                                  \
+  TFJ(DatePrototypeGetUTCMonth, 0 + kArgcAdditionForReceiver, kReceiver)       \
   /* ES6 #sec-date.prototype.getutcseconds */                                  \
-  TFJ(DatePrototypeGetUTCSeconds, 0, kReceiver)                                \
+  TFJ(DatePrototypeGetUTCSeconds, 0 + kArgcAdditionForReceiver, kReceiver)     \
   /* ES6 #sec-date.prototype.valueof */                                        \
-  TFJ(DatePrototypeValueOf, 0, kReceiver)                                      \
+  TFJ(DatePrototypeValueOf, 0 + kArgcAdditionForReceiver, kReceiver)           \
   /* ES6 #sec-date.prototype-@@toprimitive */                                  \
-  TFJ(DatePrototypeToPrimitive, 1, kReceiver, kHint)                           \
+  TFJ(DatePrototypeToPrimitive, 1 + kArgcAdditionForReceiver, kReceiver,       \
+      kHint)                                                                   \
   CPP(DatePrototypeGetYear)                                                    \
   CPP(DatePrototypeSetYear)                                                    \
   CPP(DateNow)                                                                 \
@@ -529,9 +533,9 @@ namespace internal {
   CPP(GlobalUnescape)                                                          \
   CPP(GlobalEval)                                                              \
   /* ES6 #sec-isfinite-number */                                               \
-  TFJ(GlobalIsFinite, 1, kReceiver, kNumber)                                   \
+  TFJ(GlobalIsFinite, 1 + kArgcAdditionForReceiver, kReceiver, kNumber)        \
   /* ES6 #sec-isnan-number */                                                  \
-  TFJ(GlobalIsNaN, 1, kReceiver, kNumber)                                      \
+  TFJ(GlobalIsNaN, 1 + kArgcAdditionForReceiver, kReceiver, kNumber)           \
                                                                                \
   /* JSON */                                                                   \
   CPP(JsonParse)                                                               \
@@ -579,23 +583,23 @@ namespace internal {
   /* Map */                                                                    \
   TFS(FindOrderedHashMapEntry, kTable, kKey)                                   \
   TFJ(MapConstructor, kDontAdaptArgumentsSentinel)                             \
-  TFJ(MapPrototypeSet, 2, kReceiver, kKey, kValue)                             \
-  TFJ(MapPrototypeDelete, 1, kReceiver, kKey)                                  \
-  TFJ(MapPrototypeGet, 1, kReceiver, kKey)                                     \
-  TFJ(MapPrototypeHas, 1, kReceiver, kKey)                                     \
+  TFJ(MapPrototypeSet, 2 + kArgcAdditionForReceiver, kReceiver, kKey, kValue)  \
+  TFJ(MapPrototypeDelete, 1 + kArgcAdditionForReceiver, kReceiver, kKey)       \
+  TFJ(MapPrototypeGet, 1 + kArgcAdditionForReceiver, kReceiver, kKey)          \
+  TFJ(MapPrototypeHas, 1 + kArgcAdditionForReceiver, kReceiver, kKey)          \
   CPP(MapPrototypeClear)                                                       \
   /* ES #sec-map.prototype.entries */                                          \
-  TFJ(MapPrototypeEntries, 0, kReceiver)                                       \
+  TFJ(MapPrototypeEntries, 0 + kArgcAdditionForReceiver, kReceiver)            \
   /* ES #sec-get-map.prototype.size */                                         \
-  TFJ(MapPrototypeGetSize, 0, kReceiver)                                       \
+  TFJ(MapPrototypeGetSize, 0 + kArgcAdditionForReceiver, kReceiver)            \
   /* ES #sec-map.prototype.forEach */                                          \
   TFJ(MapPrototypeForEach, kDontAdaptArgumentsSentinel)                        \
   /* ES #sec-map.prototype.keys */                                             \
-  TFJ(MapPrototypeKeys, 0, kReceiver)                                          \
+  TFJ(MapPrototypeKeys, 0 + kArgcAdditionForReceiver, kReceiver)               \
   /* ES #sec-map.prototype.values */                                           \
-  TFJ(MapPrototypeValues, 0, kReceiver)                                        \
+  TFJ(MapPrototypeValues, 0 + kArgcAdditionForReceiver, kReceiver)             \
   /* ES #sec-%mapiteratorprototype%.next */                                    \
-  TFJ(MapIteratorPrototypeNext, 0, kReceiver)                                  \
+  TFJ(MapIteratorPrototypeNext, 0 + kArgcAdditionForReceiver, kReceiver)       \
   TFS(MapIteratorToList, kSource)                                              \
                                                                                \
   /* ES #sec-number-constructor */                                             \
@@ -643,27 +647,30 @@ namespace internal {
   CPP(ObjectDefineProperties)                                                  \
   CPP(ObjectDefineProperty)                                                    \
   CPP(ObjectDefineSetter)                                                      \
-  TFJ(ObjectEntries, 1, kReceiver, kObject)                                    \
+  TFJ(ObjectEntries, 1 + kArgcAdditionForReceiver, kReceiver, kObject)         \
   CPP(ObjectFreeze)                                                            \
   TFJ(ObjectGetOwnPropertyDescriptor, kDontAdaptArgumentsSentinel)             \
   CPP(ObjectGetOwnPropertyDescriptors)                                         \
-  TFJ(ObjectGetOwnPropertyNames, 1, kReceiver, kObject)                        \
+  TFJ(ObjectGetOwnPropertyNames, 1 + kArgcAdditionForReceiver, kReceiver,      \
+      kObject)                                                                 \
   CPP(ObjectGetOwnPropertySymbols)                                             \
-  TFJ(ObjectIs, 2, kReceiver, kLeft, kRight)                                   \
+  TFJ(ObjectIs, 2 + kArgcAdditionForReceiver, kReceiver, kLeft, kRight)        \
   CPP(ObjectIsFrozen)                                                          \
   CPP(ObjectIsSealed)                                                          \
-  TFJ(ObjectKeys, 1, kReceiver, kObject)                                       \
+  TFJ(ObjectKeys, 1 + kArgcAdditionForReceiver, kReceiver, kObject)            \
   CPP(ObjectLookupGetter)                                                      \
   CPP(ObjectLookupSetter)                                                      \
   /* ES6 #sec-object.prototype.hasownproperty */                               \
-  TFJ(ObjectPrototypeHasOwnProperty, 1, kReceiver, kKey)                       \
-  TFJ(ObjectPrototypeIsPrototypeOf, 1, kReceiver, kValue)                      \
+  TFJ(ObjectPrototypeHasOwnProperty, 1 + kArgcAdditionForReceiver, kReceiver,  \
+      kKey)                                                                    \
+  TFJ(ObjectPrototypeIsPrototypeOf, 1 + kArgcAdditionForReceiver, kReceiver,   \
+      kValue)                                                                  \
   CPP(ObjectPrototypePropertyIsEnumerable)                                     \
   CPP(ObjectPrototypeGetProto)                                                 \
   CPP(ObjectPrototypeSetProto)                                                 \
   CPP(ObjectSeal)                                                              \
   TFS(ObjectToString, kReceiver)                                               \
-  TFJ(ObjectValues, 1, kReceiver, kObject)                                     \
+  TFJ(ObjectValues, 1 + kArgcAdditionForReceiver, kReceiver, kObject)          \
                                                                                \
   /* instanceof */                                                             \
   TFC(OrdinaryHasInstance, Compare)                                            \
@@ -693,14 +700,16 @@ namespace internal {
   CPP(RegExpCapture8Getter)                                                    \
   CPP(RegExpCapture9Getter)                                                    \
   /* ES #sec-regexp-pattern-flags */                                           \
-  TFJ(RegExpConstructor, 2, kReceiver, kPattern, kFlags)                       \
+  TFJ(RegExpConstructor, 2 + kArgcAdditionForReceiver, kReceiver, kPattern,    \
+      kFlags)                                                                  \
   CPP(RegExpInputGetter)                                                       \
   CPP(RegExpInputSetter)                                                       \
   CPP(RegExpLastMatchGetter)                                                   \
   CPP(RegExpLastParenGetter)                                                   \
   CPP(RegExpLeftContextGetter)                                                 \
   /* ES #sec-regexp.prototype.compile */                                       \
-  TFJ(RegExpPrototypeCompile, 2, kReceiver, kPattern, kFlags)                  \
+  TFJ(RegExpPrototypeCompile, 2 + kArgcAdditionForReceiver, kReceiver,         \
+      kPattern, kFlags)                                                        \
   CPP(RegExpPrototypeToString)                                                 \
   CPP(RegExpRightContextGetter)                                                \
                                                                                \
@@ -712,34 +721,41 @@ namespace internal {
                                                                                \
   /* Set */                                                                    \
   TFJ(SetConstructor, kDontAdaptArgumentsSentinel)                             \
-  TFJ(SetPrototypeHas, 1, kReceiver, kKey)                                     \
-  TFJ(SetPrototypeAdd, 1, kReceiver, kKey)                                     \
-  TFJ(SetPrototypeDelete, 1, kReceiver, kKey)                                  \
+  TFJ(SetPrototypeHas, 1 + kArgcAdditionForReceiver, kReceiver, kKey)          \
+  TFJ(SetPrototypeAdd, 1 + kArgcAdditionForReceiver, kReceiver, kKey)          \
+  TFJ(SetPrototypeDelete, 1 + kArgcAdditionForReceiver, kReceiver, kKey)       \
   CPP(SetPrototypeClear)                                                       \
   /* ES #sec-set.prototype.entries */                                          \
-  TFJ(SetPrototypeEntries, 0, kReceiver)                                       \
+  TFJ(SetPrototypeEntries, 0 + kArgcAdditionForReceiver, kReceiver)            \
   /* ES #sec-get-set.prototype.size */                                         \
-  TFJ(SetPrototypeGetSize, 0, kReceiver)                                       \
+  TFJ(SetPrototypeGetSize, 0 + kArgcAdditionForReceiver, kReceiver)            \
   /* ES #sec-set.prototype.foreach */                                          \
   TFJ(SetPrototypeForEach, kDontAdaptArgumentsSentinel)                        \
   /* ES #sec-set.prototype.values */                                           \
-  TFJ(SetPrototypeValues, 0, kReceiver)                                        \
+  TFJ(SetPrototypeValues, 0 + kArgcAdditionForReceiver, kReceiver)             \
   /* ES #sec-%setiteratorprototype%.next */                                    \
-  TFJ(SetIteratorPrototypeNext, 0, kReceiver)                                  \
+  TFJ(SetIteratorPrototypeNext, 0 + kArgcAdditionForReceiver, kReceiver)       \
   TFS(SetOrSetIteratorToList, kSource)                                         \
                                                                                \
   /* SharedArrayBuffer */                                                      \
   CPP(SharedArrayBufferPrototypeSlice)                                         \
-  TFJ(AtomicsLoad, 2, kReceiver, kArray, kIndex)                               \
-  TFJ(AtomicsStore, 3, kReceiver, kArray, kIndex, kValue)                      \
-  TFJ(AtomicsExchange, 3, kReceiver, kArray, kIndex, kValue)                   \
-  TFJ(AtomicsCompareExchange, 4, kReceiver, kArray, kIndex, kOldValue,         \
-      kNewValue)                                                               \
-  TFJ(AtomicsAdd, 3, kReceiver, kArray, kIndex, kValue)                        \
-  TFJ(AtomicsSub, 3, kReceiver, kArray, kIndex, kValue)                        \
-  TFJ(AtomicsAnd, 3, kReceiver, kArray, kIndex, kValue)                        \
-  TFJ(AtomicsOr, 3, kReceiver, kArray, kIndex, kValue)                         \
-  TFJ(AtomicsXor, 3, kReceiver, kArray, kIndex, kValue)                        \
+  TFJ(AtomicsLoad, 2 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex)    \
+  TFJ(AtomicsStore, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,   \
+      kValue)                                                                  \
+  TFJ(AtomicsExchange, 3 + kArgcAdditionForReceiver, kReceiver, kArray,        \
+      kIndex, kValue)                                                          \
+  TFJ(AtomicsCompareExchange, 4 + kArgcAdditionForReceiver, kReceiver, kArray, \
+      kIndex, kOldValue, kNewValue)                                            \
+  TFJ(AtomicsAdd, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,     \
+      kValue)                                                                  \
+  TFJ(AtomicsSub, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,     \
+      kValue)                                                                  \
+  TFJ(AtomicsAnd, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,     \
+      kValue)                                                                  \
+  TFJ(AtomicsOr, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,      \
+      kValue)                                                                  \
+  TFJ(AtomicsXor, 3 + kArgcAdditionForReceiver, kReceiver, kArray, kIndex,     \
+      kValue)                                                                  \
   CPP(AtomicsNotify)                                                           \
   CPP(AtomicsIsLockFree)                                                       \
   CPP(AtomicsWait)                                                             \
@@ -757,15 +773,17 @@ namespace internal {
   /* ES6 #sec-string.prototype.lastindexof */                                  \
   CPP(StringPrototypeLastIndexOf)                                              \
   /* ES6 #sec-string.prototype.match */                                        \
-  TFJ(StringPrototypeMatch, 1, kReceiver, kRegexp)                             \
+  TFJ(StringPrototypeMatch, 1 + kArgcAdditionForReceiver, kReceiver, kRegexp)  \
   /* ES #sec-string.prototype.matchAll */                                      \
-  TFJ(StringPrototypeMatchAll, 1, kReceiver, kRegexp)                          \
+  TFJ(StringPrototypeMatchAll, 1 + kArgcAdditionForReceiver, kReceiver,        \
+      kRegexp)                                                                 \
   /* ES6 #sec-string.prototype.localecompare */                                \
   CPP(StringPrototypeLocaleCompare)                                            \
   /* ES6 #sec-string.prototype.replace */                                      \
-  TFJ(StringPrototypeReplace, 2, kReceiver, kSearch, kReplace)                 \
+  TFJ(StringPrototypeReplace, 2 + kArgcAdditionForReceiver, kReceiver,         \
+      kSearch, kReplace)                                                       \
   /* ES6 #sec-string.prototype.search */                                       \
-  TFJ(StringPrototypeSearch, 1, kReceiver, kRegexp)                            \
+  TFJ(StringPrototypeSearch, 1 + kArgcAdditionForReceiver, kReceiver, kRegexp) \
   /* ES6 #sec-string.prototype.split */                                        \
   TFJ(StringPrototypeSplit, kDontAdaptArgumentsSentinel)                       \
   /* ES6 #sec-string.raw */                                                    \
@@ -781,15 +799,15 @@ namespace internal {
                                                                                \
   /* TypedArray */                                                             \
   /* ES #sec-typedarray-constructors */                                        \
-  TFJ(TypedArrayBaseConstructor, 0, kReceiver)                                 \
+  TFJ(TypedArrayBaseConstructor, 0 + kArgcAdditionForReceiver, kReceiver)      \
   TFJ(TypedArrayConstructor, kDontAdaptArgumentsSentinel)                      \
   CPP(TypedArrayPrototypeBuffer)                                               \
   /* ES6 #sec-get-%typedarray%.prototype.bytelength */                         \
-  TFJ(TypedArrayPrototypeByteLength, 0, kReceiver)                             \
+  TFJ(TypedArrayPrototypeByteLength, 0 + kArgcAdditionForReceiver, kReceiver)  \
   /* ES6 #sec-get-%typedarray%.prototype.byteoffset */                         \
-  TFJ(TypedArrayPrototypeByteOffset, 0, kReceiver)                             \
+  TFJ(TypedArrayPrototypeByteOffset, 0 + kArgcAdditionForReceiver, kReceiver)  \
   /* ES6 #sec-get-%typedarray%.prototype.length */                             \
-  TFJ(TypedArrayPrototypeLength, 0, kReceiver)                                 \
+  TFJ(TypedArrayPrototypeLength, 0 + kArgcAdditionForReceiver, kReceiver)      \
   /* ES6 #sec-%typedarray%.prototype.copywithin */                             \
   CPP(TypedArrayPrototypeCopyWithin)                                           \
   /* ES6 #sec-%typedarray%.prototype.fill */                                   \
@@ -803,7 +821,7 @@ namespace internal {
   /* ES6 #sec-%typedarray%.prototype.reverse */                                \
   CPP(TypedArrayPrototypeReverse)                                              \
   /* ES6 #sec-get-%typedarray%.prototype-@@tostringtag */                      \
-  TFJ(TypedArrayPrototypeToStringTag, 0, kReceiver)                            \
+  TFJ(TypedArrayPrototypeToStringTag, 0 + kArgcAdditionForReceiver, kReceiver) \
   /* ES6 %TypedArray%.prototype.map */                                         \
   TFJ(TypedArrayPrototypeMap, kDontAdaptArgumentsSentinel)                     \
                                                                                \
@@ -819,16 +837,17 @@ namespace internal {
   /* WeakMap */                                                                \
   TFJ(WeakMapConstructor, kDontAdaptArgumentsSentinel)                         \
   TFS(WeakMapLookupHashIndex, kTable, kKey)                                    \
-  TFJ(WeakMapGet, 1, kReceiver, kKey)                                          \
-  TFJ(WeakMapPrototypeHas, 1, kReceiver, kKey)                                 \
-  TFJ(WeakMapPrototypeSet, 2, kReceiver, kKey, kValue)                         \
-  TFJ(WeakMapPrototypeDelete, 1, kReceiver, kKey)                              \
+  TFJ(WeakMapGet, 1 + kArgcAdditionForReceiver, kReceiver, kKey)               \
+  TFJ(WeakMapPrototypeHas, 1 + kArgcAdditionForReceiver, kReceiver, kKey)      \
+  TFJ(WeakMapPrototypeSet, 2 + kArgcAdditionForReceiver, kReceiver, kKey,      \
+      kValue)                                                                  \
+  TFJ(WeakMapPrototypeDelete, 1 + kArgcAdditionForReceiver, kReceiver, kKey)   \
                                                                                \
   /* WeakSet */                                                                \
   TFJ(WeakSetConstructor, kDontAdaptArgumentsSentinel)                         \
-  TFJ(WeakSetPrototypeHas, 1, kReceiver, kKey)                                 \
-  TFJ(WeakSetPrototypeAdd, 1, kReceiver, kValue)                               \
-  TFJ(WeakSetPrototypeDelete, 1, kReceiver, kValue)                            \
+  TFJ(WeakSetPrototypeHas, 1 + kArgcAdditionForReceiver, kReceiver, kKey)      \
+  TFJ(WeakSetPrototypeAdd, 1 + kArgcAdditionForReceiver, kReceiver, kValue)    \
+  TFJ(WeakSetPrototypeDelete, 1 + kArgcAdditionForReceiver, kReceiver, kValue) \
                                                                                \
   /* WeakSet / WeakMap Helpers */                                              \
   TFS(WeakCollectionDelete, kCollection, kKey)                                 \
@@ -859,12 +878,18 @@ namespace internal {
   /* specific to Async Generators. Internal / Not exposed to JS code. */       \
   TFS(AsyncGeneratorAwaitCaught, kAsyncGeneratorObject, kValue)                \
   TFS(AsyncGeneratorAwaitUncaught, kAsyncGeneratorObject, kValue)              \
-  TFJ(AsyncGeneratorAwaitResolveClosure, 1, kReceiver, kValue)                 \
-  TFJ(AsyncGeneratorAwaitRejectClosure, 1, kReceiver, kValue)                  \
-  TFJ(AsyncGeneratorYieldResolveClosure, 1, kReceiver, kValue)                 \
-  TFJ(AsyncGeneratorReturnClosedResolveClosure, 1, kReceiver, kValue)          \
-  TFJ(AsyncGeneratorReturnClosedRejectClosure, 1, kReceiver, kValue)           \
-  TFJ(AsyncGeneratorReturnResolveClosure, 1, kReceiver, kValue)                \
+  TFJ(AsyncGeneratorAwaitResolveClosure, 1 + kArgcAdditionForReceiver,         \
+      kReceiver, kValue)                                                       \
+  TFJ(AsyncGeneratorAwaitRejectClosure, 1 + kArgcAdditionForReceiver,          \
+      kReceiver, kValue)                                                       \
+  TFJ(AsyncGeneratorYieldResolveClosure, 1 + kArgcAdditionForReceiver,         \
+      kReceiver, kValue)                                                       \
+  TFJ(AsyncGeneratorReturnClosedResolveClosure, 1 + kArgcAdditionForReceiver,  \
+      kReceiver, kValue)                                                       \
+  TFJ(AsyncGeneratorReturnClosedRejectClosure, 1 + kArgcAdditionForReceiver,   \
+      kReceiver, kValue)                                                       \
+  TFJ(AsyncGeneratorReturnResolveClosure, 1 + kArgcAdditionForReceiver,        \
+      kReceiver, kValue)                                                       \
                                                                                \
   /* Async-from-Sync Iterator */                                               \
                                                                                \
@@ -877,7 +902,8 @@ namespace internal {
   /* #sec-%asyncfromsynciteratorprototype%.return */                           \
   TFJ(AsyncFromSyncIteratorPrototypeReturn, kDontAdaptArgumentsSentinel)       \
   /* #sec-async-iterator-value-unwrap-functions */                             \
-  TFJ(AsyncIteratorValueUnwrap, 1, kReceiver, kValue)                          \
+  TFJ(AsyncIteratorValueUnwrap, 1 + kArgcAdditionForReceiver, kReceiver,       \
+      kValue)                                                                  \
                                                                                \
   /* CEntry */                                                                 \
   ASM(CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit, Dummy)          \
@@ -921,141 +947,141 @@ namespace internal {
   CPP(CallAsyncModuleRejected)
 
 #ifdef V8_INTL_SUPPORT
-#define BUILTIN_LIST_INTL(CPP, TFJ, TFS)                               \
-  /* ecma402 #sec-intl.collator */                                     \
-  CPP(CollatorConstructor)                                             \
-  /* ecma 402 #sec-collator-compare-functions*/                        \
-  CPP(CollatorInternalCompare)                                         \
-  /* ecma402 #sec-intl.collator.prototype.compare */                   \
-  CPP(CollatorPrototypeCompare)                                        \
-  /* ecma402 #sec-intl.collator.supportedlocalesof */                  \
-  CPP(CollatorSupportedLocalesOf)                                      \
-  CPP(CollatorPrototypeResolvedOptions)                                \
-  /* ecma402 #sup-date.prototype.tolocaledatestring */                 \
-  CPP(DatePrototypeToLocaleDateString)                                 \
-  /* ecma402 #sup-date.prototype.tolocalestring */                     \
-  CPP(DatePrototypeToLocaleString)                                     \
-  /* ecma402 #sup-date.prototype.tolocaletimestring */                 \
-  CPP(DatePrototypeToLocaleTimeString)                                 \
-  /* ecma402 #sec-intl.datetimeformat */                               \
-  CPP(DateTimeFormatConstructor)                                       \
-  /* ecma402 #sec-datetime-format-functions */                         \
-  CPP(DateTimeFormatInternalFormat)                                    \
-  /* ecma402 #sec-intl.datetimeformat.prototype.format */              \
-  CPP(DateTimeFormatPrototypeFormat)                                   \
-  /* ecma402 #sec-intl.datetimeformat.prototype.formatrange */         \
-  CPP(DateTimeFormatPrototypeFormatRange)                              \
-  /* ecma402 #sec-intl.datetimeformat.prototype.formatrangetoparts */  \
-  CPP(DateTimeFormatPrototypeFormatRangeToParts)                       \
-  /* ecma402 #sec-intl.datetimeformat.prototype.formattoparts */       \
-  CPP(DateTimeFormatPrototypeFormatToParts)                            \
-  /* ecma402 #sec-intl.datetimeformat.prototype.resolvedoptions */     \
-  CPP(DateTimeFormatPrototypeResolvedOptions)                          \
-  /* ecma402 #sec-intl.datetimeformat.supportedlocalesof */            \
-  CPP(DateTimeFormatSupportedLocalesOf)                                \
-  /* ecma402 #sec-Intl.DisplayNames */                                 \
-  CPP(DisplayNamesConstructor)                                         \
-  /* ecma402 #sec-Intl.DisplayNames.prototype.of */                    \
-  CPP(DisplayNamesPrototypeOf)                                         \
-  /* ecma402 #sec-Intl.DisplayNames.prototype.resolvedOptions */       \
-  CPP(DisplayNamesPrototypeResolvedOptions)                            \
-  /* ecma402 #sec-Intl.DisplayNames.supportedLocalesOf */              \
-  CPP(DisplayNamesSupportedLocalesOf)                                  \
-  /* ecma402 #sec-intl.getcanonicallocales */                          \
-  CPP(IntlGetCanonicalLocales)                                         \
-  /* ecma402 #sec-intl-listformat-constructor */                       \
-  CPP(ListFormatConstructor)                                           \
-  /* ecma402 #sec-intl-list-format.prototype.format */                 \
-  TFJ(ListFormatPrototypeFormat, kDontAdaptArgumentsSentinel)          \
-  /* ecma402 #sec-intl-list-format.prototype.formattoparts */          \
-  TFJ(ListFormatPrototypeFormatToParts, kDontAdaptArgumentsSentinel)   \
-  /* ecma402 #sec-intl.listformat.prototype.resolvedoptions */         \
-  CPP(ListFormatPrototypeResolvedOptions)                              \
-  /* ecma402 #sec-intl.ListFormat.supportedlocalesof */                \
-  CPP(ListFormatSupportedLocalesOf)                                    \
-  /* ecma402 #sec-intl-locale-constructor */                           \
-  CPP(LocaleConstructor)                                               \
-  CPP(LocalePrototypeBaseName)                                         \
-  CPP(LocalePrototypeCalendar)                                         \
-  CPP(LocalePrototypeCaseFirst)                                        \
-  CPP(LocalePrototypeCollation)                                        \
-  CPP(LocalePrototypeHourCycle)                                        \
-  CPP(LocalePrototypeLanguage)                                         \
-  /* ecma402 #sec-Intl.Locale.prototype.maximize */                    \
-  CPP(LocalePrototypeMaximize)                                         \
-  /* ecma402 #sec-Intl.Locale.prototype.minimize */                    \
-  CPP(LocalePrototypeMinimize)                                         \
-  CPP(LocalePrototypeNumeric)                                          \
-  CPP(LocalePrototypeNumberingSystem)                                  \
-  CPP(LocalePrototypeRegion)                                           \
-  CPP(LocalePrototypeScript)                                           \
-  CPP(LocalePrototypeToString)                                         \
-  /* ecma402 #sec-intl.numberformat */                                 \
-  CPP(NumberFormatConstructor)                                         \
-  /* ecma402 #sec-number-format-functions */                           \
-  CPP(NumberFormatInternalFormatNumber)                                \
-  /* ecma402 #sec-intl.numberformat.prototype.format */                \
-  CPP(NumberFormatPrototypeFormatNumber)                               \
-  /* ecma402 #sec-intl.numberformat.prototype.formattoparts */         \
-  CPP(NumberFormatPrototypeFormatToParts)                              \
-  /* ecma402 #sec-intl.numberformat.prototype.resolvedoptions */       \
-  CPP(NumberFormatPrototypeResolvedOptions)                            \
-  /* ecma402 #sec-intl.numberformat.supportedlocalesof */              \
-  CPP(NumberFormatSupportedLocalesOf)                                  \
-  /* ecma402 #sec-intl.pluralrules */                                  \
-  CPP(PluralRulesConstructor)                                          \
-  CPP(PluralRulesPrototypeResolvedOptions)                             \
-  /* ecma402 #sec-intl.pluralrules.prototype.select */                 \
-  CPP(PluralRulesPrototypeSelect)                                      \
-  /* ecma402 #sec-intl.pluralrules.supportedlocalesof */               \
-  CPP(PluralRulesSupportedLocalesOf)                                   \
-  /* ecma402 #sec-intl.RelativeTimeFormat.constructor */               \
-  CPP(RelativeTimeFormatConstructor)                                   \
-  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.format */          \
-  CPP(RelativeTimeFormatPrototypeFormat)                               \
-  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.formatToParts */   \
-  CPP(RelativeTimeFormatPrototypeFormatToParts)                        \
-  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.resolvedOptions */ \
-  CPP(RelativeTimeFormatPrototypeResolvedOptions)                      \
-  /* ecma402 #sec-intl.RelativeTimeFormat.supportedlocalesof */        \
-  CPP(RelativeTimeFormatSupportedLocalesOf)                            \
-  /* ecma402 #sec-Intl.Segmenter */                                    \
-  CPP(SegmenterConstructor)                                            \
-  /* ecma402 #sec-Intl.Segmenter.prototype.resolvedOptions */          \
-  CPP(SegmenterPrototypeResolvedOptions)                               \
-  /* ecma402 #sec-Intl.Segmenter.prototype.segment  */                 \
-  CPP(SegmenterPrototypeSegment)                                       \
-  /* ecma402  #sec-Intl.Segmenter.supportedLocalesOf */                \
-  CPP(SegmenterSupportedLocalesOf)                                     \
-  /* ecma402 #sec-segment-iterator-prototype-next */                   \
-  CPP(SegmentIteratorPrototypeNext)                                    \
-  /* ecma402 #sec-%segmentsprototype%.containing */                    \
-  CPP(SegmentsPrototypeContaining)                                     \
-  /* ecma402 #sec-%segmentsprototype%-@@iterator */                    \
-  CPP(SegmentsPrototypeIterator)                                       \
-  /* ES #sec-string.prototype.normalize */                             \
-  CPP(StringPrototypeNormalizeIntl)                                    \
-  /* ecma402 #sup-string.prototype.tolocalelowercase */                \
-  CPP(StringPrototypeToLocaleLowerCase)                                \
-  /* ecma402 #sup-string.prototype.tolocaleuppercase */                \
-  CPP(StringPrototypeToLocaleUpperCase)                                \
-  /* ES #sec-string.prototype.tolowercase */                           \
-  TFJ(StringPrototypeToLowerCaseIntl, 0, kReceiver)                    \
-  /* ES #sec-string.prototype.touppercase */                           \
-  CPP(StringPrototypeToUpperCaseIntl)                                  \
-  TFS(StringToLowerCaseIntl, kString)                                  \
-  CPP(V8BreakIteratorConstructor)                                      \
-  CPP(V8BreakIteratorInternalAdoptText)                                \
-  CPP(V8BreakIteratorInternalBreakType)                                \
-  CPP(V8BreakIteratorInternalCurrent)                                  \
-  CPP(V8BreakIteratorInternalFirst)                                    \
-  CPP(V8BreakIteratorInternalNext)                                     \
-  CPP(V8BreakIteratorPrototypeAdoptText)                               \
-  CPP(V8BreakIteratorPrototypeBreakType)                               \
-  CPP(V8BreakIteratorPrototypeCurrent)                                 \
-  CPP(V8BreakIteratorPrototypeFirst)                                   \
-  CPP(V8BreakIteratorPrototypeNext)                                    \
-  CPP(V8BreakIteratorPrototypeResolvedOptions)                         \
+#define BUILTIN_LIST_INTL(CPP, TFJ, TFS)                                       \
+  /* ecma402 #sec-intl.collator */                                             \
+  CPP(CollatorConstructor)                                                     \
+  /* ecma 402 #sec-collator-compare-functions*/                                \
+  CPP(CollatorInternalCompare)                                                 \
+  /* ecma402 #sec-intl.collator.prototype.compare */                           \
+  CPP(CollatorPrototypeCompare)                                                \
+  /* ecma402 #sec-intl.collator.supportedlocalesof */                          \
+  CPP(CollatorSupportedLocalesOf)                                              \
+  CPP(CollatorPrototypeResolvedOptions)                                        \
+  /* ecma402 #sup-date.prototype.tolocaledatestring */                         \
+  CPP(DatePrototypeToLocaleDateString)                                         \
+  /* ecma402 #sup-date.prototype.tolocalestring */                             \
+  CPP(DatePrototypeToLocaleString)                                             \
+  /* ecma402 #sup-date.prototype.tolocaletimestring */                         \
+  CPP(DatePrototypeToLocaleTimeString)                                         \
+  /* ecma402 #sec-intl.datetimeformat */                                       \
+  CPP(DateTimeFormatConstructor)                                               \
+  /* ecma402 #sec-datetime-format-functions */                                 \
+  CPP(DateTimeFormatInternalFormat)                                            \
+  /* ecma402 #sec-intl.datetimeformat.prototype.format */                      \
+  CPP(DateTimeFormatPrototypeFormat)                                           \
+  /* ecma402 #sec-intl.datetimeformat.prototype.formatrange */                 \
+  CPP(DateTimeFormatPrototypeFormatRange)                                      \
+  /* ecma402 #sec-intl.datetimeformat.prototype.formatrangetoparts */          \
+  CPP(DateTimeFormatPrototypeFormatRangeToParts)                               \
+  /* ecma402 #sec-intl.datetimeformat.prototype.formattoparts */               \
+  CPP(DateTimeFormatPrototypeFormatToParts)                                    \
+  /* ecma402 #sec-intl.datetimeformat.prototype.resolvedoptions */             \
+  CPP(DateTimeFormatPrototypeResolvedOptions)                                  \
+  /* ecma402 #sec-intl.datetimeformat.supportedlocalesof */                    \
+  CPP(DateTimeFormatSupportedLocalesOf)                                        \
+  /* ecma402 #sec-Intl.DisplayNames */                                         \
+  CPP(DisplayNamesConstructor)                                                 \
+  /* ecma402 #sec-Intl.DisplayNames.prototype.of */                            \
+  CPP(DisplayNamesPrototypeOf)                                                 \
+  /* ecma402 #sec-Intl.DisplayNames.prototype.resolvedOptions */               \
+  CPP(DisplayNamesPrototypeResolvedOptions)                                    \
+  /* ecma402 #sec-Intl.DisplayNames.supportedLocalesOf */                      \
+  CPP(DisplayNamesSupportedLocalesOf)                                          \
+  /* ecma402 #sec-intl.getcanonicallocales */                                  \
+  CPP(IntlGetCanonicalLocales)                                                 \
+  /* ecma402 #sec-intl-listformat-constructor */                               \
+  CPP(ListFormatConstructor)                                                   \
+  /* ecma402 #sec-intl-list-format.prototype.format */                         \
+  TFJ(ListFormatPrototypeFormat, kDontAdaptArgumentsSentinel)                  \
+  /* ecma402 #sec-intl-list-format.prototype.formattoparts */                  \
+  TFJ(ListFormatPrototypeFormatToParts, kDontAdaptArgumentsSentinel)           \
+  /* ecma402 #sec-intl.listformat.prototype.resolvedoptions */                 \
+  CPP(ListFormatPrototypeResolvedOptions)                                      \
+  /* ecma402 #sec-intl.ListFormat.supportedlocalesof */                        \
+  CPP(ListFormatSupportedLocalesOf)                                            \
+  /* ecma402 #sec-intl-locale-constructor */                                   \
+  CPP(LocaleConstructor)                                                       \
+  CPP(LocalePrototypeBaseName)                                                 \
+  CPP(LocalePrototypeCalendar)                                                 \
+  CPP(LocalePrototypeCaseFirst)                                                \
+  CPP(LocalePrototypeCollation)                                                \
+  CPP(LocalePrototypeHourCycle)                                                \
+  CPP(LocalePrototypeLanguage)                                                 \
+  /* ecma402 #sec-Intl.Locale.prototype.maximize */                            \
+  CPP(LocalePrototypeMaximize)                                                 \
+  /* ecma402 #sec-Intl.Locale.prototype.minimize */                            \
+  CPP(LocalePrototypeMinimize)                                                 \
+  CPP(LocalePrototypeNumeric)                                                  \
+  CPP(LocalePrototypeNumberingSystem)                                          \
+  CPP(LocalePrototypeRegion)                                                   \
+  CPP(LocalePrototypeScript)                                                   \
+  CPP(LocalePrototypeToString)                                                 \
+  /* ecma402 #sec-intl.numberformat */                                         \
+  CPP(NumberFormatConstructor)                                                 \
+  /* ecma402 #sec-number-format-functions */                                   \
+  CPP(NumberFormatInternalFormatNumber)                                        \
+  /* ecma402 #sec-intl.numberformat.prototype.format */                        \
+  CPP(NumberFormatPrototypeFormatNumber)                                       \
+  /* ecma402 #sec-intl.numberformat.prototype.formattoparts */                 \
+  CPP(NumberFormatPrototypeFormatToParts)                                      \
+  /* ecma402 #sec-intl.numberformat.prototype.resolvedoptions */               \
+  CPP(NumberFormatPrototypeResolvedOptions)                                    \
+  /* ecma402 #sec-intl.numberformat.supportedlocalesof */                      \
+  CPP(NumberFormatSupportedLocalesOf)                                          \
+  /* ecma402 #sec-intl.pluralrules */                                          \
+  CPP(PluralRulesConstructor)                                                  \
+  CPP(PluralRulesPrototypeResolvedOptions)                                     \
+  /* ecma402 #sec-intl.pluralrules.prototype.select */                         \
+  CPP(PluralRulesPrototypeSelect)                                              \
+  /* ecma402 #sec-intl.pluralrules.supportedlocalesof */                       \
+  CPP(PluralRulesSupportedLocalesOf)                                           \
+  /* ecma402 #sec-intl.RelativeTimeFormat.constructor */                       \
+  CPP(RelativeTimeFormatConstructor)                                           \
+  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.format */                  \
+  CPP(RelativeTimeFormatPrototypeFormat)                                       \
+  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.formatToParts */           \
+  CPP(RelativeTimeFormatPrototypeFormatToParts)                                \
+  /* ecma402 #sec-intl.RelativeTimeFormat.prototype.resolvedOptions */         \
+  CPP(RelativeTimeFormatPrototypeResolvedOptions)                              \
+  /* ecma402 #sec-intl.RelativeTimeFormat.supportedlocalesof */                \
+  CPP(RelativeTimeFormatSupportedLocalesOf)                                    \
+  /* ecma402 #sec-Intl.Segmenter */                                            \
+  CPP(SegmenterConstructor)                                                    \
+  /* ecma402 #sec-Intl.Segmenter.prototype.resolvedOptions */                  \
+  CPP(SegmenterPrototypeResolvedOptions)                                       \
+  /* ecma402 #sec-Intl.Segmenter.prototype.segment  */                         \
+  CPP(SegmenterPrototypeSegment)                                               \
+  /* ecma402  #sec-Intl.Segmenter.supportedLocalesOf */                        \
+  CPP(SegmenterSupportedLocalesOf)                                             \
+  /* ecma402 #sec-segment-iterator-prototype-next */                           \
+  CPP(SegmentIteratorPrototypeNext)                                            \
+  /* ecma402 #sec-%segmentsprototype%.containing */                            \
+  CPP(SegmentsPrototypeContaining)                                             \
+  /* ecma402 #sec-%segmentsprototype%-@@iterator */                            \
+  CPP(SegmentsPrototypeIterator)                                               \
+  /* ES #sec-string.prototype.normalize */                                     \
+  CPP(StringPrototypeNormalizeIntl)                                            \
+  /* ecma402 #sup-string.prototype.tolocalelowercase */                        \
+  CPP(StringPrototypeToLocaleLowerCase)                                        \
+  /* ecma402 #sup-string.prototype.tolocaleuppercase */                        \
+  CPP(StringPrototypeToLocaleUpperCase)                                        \
+  /* ES #sec-string.prototype.tolowercase */                                   \
+  TFJ(StringPrototypeToLowerCaseIntl, 0 + kArgcAdditionForReceiver, kReceiver) \
+  /* ES #sec-string.prototype.touppercase */                                   \
+  CPP(StringPrototypeToUpperCaseIntl)                                          \
+  TFS(StringToLowerCaseIntl, kString)                                          \
+  CPP(V8BreakIteratorConstructor)                                              \
+  CPP(V8BreakIteratorInternalAdoptText)                                        \
+  CPP(V8BreakIteratorInternalBreakType)                                        \
+  CPP(V8BreakIteratorInternalCurrent)                                          \
+  CPP(V8BreakIteratorInternalFirst)                                            \
+  CPP(V8BreakIteratorInternalNext)                                             \
+  CPP(V8BreakIteratorPrototypeAdoptText)                                       \
+  CPP(V8BreakIteratorPrototypeBreakType)                                       \
+  CPP(V8BreakIteratorPrototypeCurrent)                                         \
+  CPP(V8BreakIteratorPrototypeFirst)                                           \
+  CPP(V8BreakIteratorPrototypeNext)                                            \
+  CPP(V8BreakIteratorPrototypeResolvedOptions)                                 \
   CPP(V8BreakIteratorSupportedLocalesOf)
 #else
 #define BUILTIN_LIST_INTL(CPP, TFJ, TFS)      \

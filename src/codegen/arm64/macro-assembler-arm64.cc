@@ -2139,15 +2139,15 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
 
   // If the formal parameter count is equal to the adaptor sentinel, no need
   // to push undefined value as arguments.
-  Cmp(formal_parameter_count, Operand(kDontAdaptArgumentsSentinel));
-  B(eq, &regular_invoke);
+  // TODO(pthier, v8:11112): Remove once the sentinel is always zero.
+  if (kDontAdaptArgumentsSentinel != 0) {
+    Cmp(formal_parameter_count, Operand(kDontAdaptArgumentsSentinel));
+    B(eq, &regular_invoke);
+  }
 
   // If overapplication or if the actual argument count is equal to the
   // formal parameter count, no need to push extra undefined values.
   Register extra_argument_count = x2;
-  // TODO(pthier): Remove the following statement once the receiver is included
-  // in the formal parameter count.
-  Add(formal_parameter_count, formal_parameter_count, kArgcAdditionForReceiver);
   Subs(extra_argument_count, formal_parameter_count, actual_argument_count);
   B(le, &regular_invoke);
 

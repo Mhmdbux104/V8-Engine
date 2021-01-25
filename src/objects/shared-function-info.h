@@ -251,19 +251,28 @@ class SharedFunctionInfo
   template <typename LocalIsolate>
   inline IsCompiledScope is_compiled_scope(LocalIsolate* isolate) const;
 
-
   // [internal formal parameter count]: The declared number of parameters.
+  // Getter/setter returns/expects the parameter count without the receiver.
+  // On the stack, the receiver is included in the count.
   // For subclass constructors, also includes new.target.
   // The size of function's frame is internal_formal_parameter_count + 1.
   DECL_UINT16_ACCESSORS(internal_formal_parameter_count)
+
+  // [length]: The function length - usually the number of declared parameters.
+  // Getter/setter returns/expects the length without the receiver.
+  // On the stack, the receiver is included in the length.
+  DECL_INT16_ACCESSORS(length)
  private:
   using TorqueGeneratedSharedFunctionInfo::formal_parameter_count;
+  using TorqueGeneratedSharedFunctionInfo::length;
   using TorqueGeneratedSharedFunctionInfo::set_formal_parameter_count;
+  using TorqueGeneratedSharedFunctionInfo::set_length;
 
  public:
   // Set the formal parameter count so the function code will be
   // called without using argument adaptor frames.
   inline void DontAdaptArguments();
+  inline bool IsDontAdaptArguments();
 
   // [function data]: This field holds some additional data for function.
   // Currently it has one of:

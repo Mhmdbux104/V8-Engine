@@ -1760,7 +1760,9 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
     Node* new_target = jsgraph()->UndefinedConstant();
 
     int formal_count = shared->internal_formal_parameter_count();
-    if (formal_count != kDontAdaptArgumentsSentinel && formal_count > arity) {
+    // TODO(pthier, v8:11112): IsDontAdaptArguments() check is not necessary,
+    // once kDontAdaptArgumentsSentinel is always zero.
+    if (formal_count > arity && !shared->IsDontAdaptArguments()) {
       node->RemoveInput(n.FeedbackVectorIndex());
       // Underapplication. Massage the arguments to match the expected number of
       // arguments.

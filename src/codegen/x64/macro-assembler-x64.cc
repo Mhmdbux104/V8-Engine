@@ -2802,21 +2802,18 @@ void MacroAssembler::StackOverflowCheck(
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeFlag flag) {
-  AssertReceiverInArgc();
+  AssertReceiverInArgc(actual_parameter_count);
   if (expected_parameter_count != actual_parameter_count) {
     Label regular_invoke;
     // If the expected parameter count is equal to the adaptor sentinel, no need
     // to push undefined value as arguments.
-    cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
-    j(equal, &regular_invoke, Label::kFar);
-
+    // TODO(pthier, v8:11112): Remove once the sentinel is always zero.
+    if (kDontAdaptArgumentsSentinel != 0) {
+      cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
+      j(equal, &regular_invoke, Label::kFar);
+    }
     // If overapplication or if the actual argument count is equal to the
     // formal parameter count, no need to push extra undefined values.
-    // TODO(pthier): Remove the following statement once the receiver is
-    // included in the formal parameter count.
-    DCHECK_EQ(kArgcAdditionForReceiver, 1);
-    incq(expected_parameter_count);
-
     subq(expected_parameter_count, actual_parameter_count);
     j(less_equal, &regular_invoke, Label::kFar);
 

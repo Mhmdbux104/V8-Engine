@@ -1210,6 +1210,8 @@ TF_BUILTIN(CreateGeneratorObject, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> formal_parameter_count =
       ChangeInt32ToIntPtr(LoadObjectField<Uint16T>(
           shared, SharedFunctionInfo::kFormalParameterCountOffset));
+  formal_parameter_count = IntPtrSub(formal_parameter_count,
+                                     IntPtrConstant(kArgcAdditionForReceiver));
   TNode<IntPtrT> frame_size = ChangeInt32ToIntPtr(
       LoadObjectField<Int32T>(bytecode_array, BytecodeArray::kFrameSizeOffset));
   TNode<IntPtrT> size =

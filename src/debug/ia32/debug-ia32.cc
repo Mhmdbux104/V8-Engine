@@ -43,13 +43,7 @@ void DebugCodegen::GenerateFrameDropperTrampoline(MacroAssembler* masm) {
   // The expected and actual argument counts don't matter as long as they match
   // and we don't enter the ArgumentsAdaptorTrampoline.
   __ mov(esi, FieldOperand(edi, JSFunction::kContextOffset));
-  // TODO(pthier): Replace expected_argc with eax and remove increment of eax
-  // once the receiver is included in the formal parameter count.
-  Register expected_argc = ecx;
-  __ mov(expected_argc, eax);
-  DCHECK_EQ(kArgcAdditionForReceiver, 1);
-  __ inc(eax);
-  __ InvokeFunctionCode(edi, no_reg, expected_argc, eax, JUMP_FUNCTION);
+  __ InvokeFunctionCode(edi, no_reg, eax, eax, JUMP_FUNCTION);
 }
 
 const bool LiveEdit::kFrameDropperSupported = true;

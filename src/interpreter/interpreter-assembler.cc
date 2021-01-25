@@ -1395,8 +1395,13 @@ TNode<FixedArray> InterpreterAssembler::ExportParametersAndRegisterFile(
     TNode<Int32T> formal_parameter_count) {
   // Store the formal parameters (without receiver) followed by the
   // registers into the generator's internal parameters_and_registers field.
+  CSA_ASSERT(this,
+             Int32GreaterThanOrEqual(formal_parameter_count,
+                                     Int32Constant(kArgcAdditionForReceiver)));
+  TNode<Int32T> formal_parameter_count_without_receiver =
+      Int32Sub(formal_parameter_count, Int32Constant(kArgcAdditionForReceiver));
   TNode<IntPtrT> formal_parameter_count_intptr =
-      Signed(ChangeUint32ToWord(formal_parameter_count));
+      Signed(ChangeUint32ToWord(formal_parameter_count_without_receiver));
   TNode<UintPtrT> register_count = ChangeUint32ToWord(registers.reg_count());
   if (FLAG_debug_code) {
     CSA_ASSERT(this, IntPtrEqual(registers.base_reg_location(),
@@ -1467,8 +1472,13 @@ TNode<FixedArray> InterpreterAssembler::ExportParametersAndRegisterFile(
 TNode<FixedArray> InterpreterAssembler::ImportRegisterFile(
     TNode<FixedArray> array, const RegListNodePair& registers,
     TNode<Int32T> formal_parameter_count) {
+  CSA_ASSERT(this,
+             Int32GreaterThanOrEqual(formal_parameter_count,
+                                     Int32Constant(kArgcAdditionForReceiver)));
+  TNode<Int32T> formal_parameter_count_without_receiver =
+      Int32Sub(formal_parameter_count, Int32Constant(kArgcAdditionForReceiver));
   TNode<IntPtrT> formal_parameter_count_intptr =
-      Signed(ChangeUint32ToWord(formal_parameter_count));
+      Signed(ChangeUint32ToWord(formal_parameter_count_without_receiver));
   TNode<UintPtrT> register_count = ChangeUint32ToWord(registers.reg_count());
   if (FLAG_debug_code) {
     CSA_ASSERT(this, IntPtrEqual(registers.base_reg_location(),

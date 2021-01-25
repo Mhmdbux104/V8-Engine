@@ -1694,10 +1694,16 @@ constexpr int kFunctionLiteralIdTopLevel = 0;
 constexpr int kSmallOrderedHashSetMinCapacity = 4;
 constexpr int kSmallOrderedHashMapMinCapacity = 4;
 
-static const uint16_t kDontAdaptArgumentsSentinel = static_cast<uint16_t>(-1);
-#ifdef V8_INCLUDE_RECEIVER_IN_ARGC
+// It is already asserted in BUILD.gn that V8_INCLUDE_RECEIVER_IN_ARGC is
+// defined for all supported architectures. Checking the target architecture
+// here again just for gcmole.
+#if defined(V8_INCLUDE_RECEIVER_IN_ARGC) || defined(V8_TARGET_ARCH_IA32) || \
+    defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) ||           \
+    defined(V8_TARGET_ARCH_ARM64)
+static const uint16_t kDontAdaptArgumentsSentinel = 0;
 constexpr int kArgcAdditionForReceiver = 1;
 #else
+static const uint16_t kDontAdaptArgumentsSentinel = static_cast<uint16_t>(-1);
 constexpr int kArgcAdditionForReceiver = 0;
 #endif
 // Opaque data type for identifying stack frames. Used extensively

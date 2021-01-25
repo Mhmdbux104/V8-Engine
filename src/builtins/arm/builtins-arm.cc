@@ -384,7 +384,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
          FieldMemOperand(r1, JSGeneratorObject::kParametersAndRegistersOffset));
   {
     Label done_loop, loop;
-    __ mov(r6, r3);
+    __ sub(r6, r3, Operand(kArgcAdditionForReceiver));
 
     __ bind(&loop);
     __ sub(r6, r6, Operand(1), SetCC);
@@ -420,10 +420,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     // undefined because generator functions are non-constructable.
     __ Move(r3, r1);
     __ Move(r1, r4);
-    // TODO(pthier): Remove once the formal parameter count includes the
-    // receiver.
-    __ add(r0, r0, Operand(kArgcAdditionForReceiver));
-
     static_assert(kJavaScriptCallCodeStartRegister == r2, "ABI mismatch");
     __ ldr(r2, FieldMemOperand(r1, JSFunction::kCodeOffset));
     __ JumpCodeObject(r2);
@@ -1522,7 +1518,10 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
     // Overwrite the hole inserted by the deoptimizer with the return value from
     // the LAZY deopt point. r0 contains the arguments count, the return value
     // from LAZY is always the last argument.
-    __ add(r0, r0, Operand(BuiltinContinuationFrameConstants::kFixedSlotCount));
+    int offset = BuiltinContinuationFrameConstants::kFixedSlotCount
+                 // Adjust for receiver being the first explicit argument.
+                 - kArgcAdditionForReceiver;
+    __ add(r0, r0, Operand(offset));
     __ str(scratch, MemOperand(sp, r0, LSL, kPointerSizeLog2));
     // Recover arguments count.
     __ sub(r0, r0, Operand(BuiltinContinuationFrameConstants::kFixedSlotCount));

@@ -158,8 +158,12 @@ Code BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
   CanonicalHandleScope canonical(isolate);
 
   Zone zone(isolate->allocator(), ZONE_NAME, kCompressGraphZone);
-  const int argc_with_recv =
-      (argc == kDontAdaptArgumentsSentinel) ? 0 : argc + 1;
+  // TODO(pthier, v8:11112): Remove once the receiver is always included in
+  // argc and the sentinel is always zero.
+  DCHECK(kArgcAdditionForReceiver == 0 || kArgcAdditionForReceiver == 1);
+  const int argc_with_recv = (argc == kDontAdaptArgumentsSentinel)
+                                 ? 0
+                                 : argc + (1 - kArgcAdditionForReceiver);
   compiler::CodeAssemblerState state(
       isolate, &zone, argc_with_recv, CodeKind::BUILTIN, name,
       PoisoningMitigationLevel::kDontPoison, builtin_index);

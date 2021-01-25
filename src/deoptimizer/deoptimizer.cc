@@ -1300,8 +1300,6 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
       argument_count_without_receiver - formal_parameter_count;
   // The number of pushed arguments is the maximum of the actual argument count
   // and the formal parameter count + the receiver.
-  // TODO(pthier): Don't add the receiver once it is includedin the formal
-  // parameter count.
   const bool should_pad_args = ShouldPadArguments(
       std::max(argument_count_without_receiver, formal_parameter_count) + 1);
   const int output_frame_size =

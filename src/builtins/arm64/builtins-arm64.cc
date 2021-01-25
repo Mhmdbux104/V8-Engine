@@ -477,7 +477,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
                    x10, SharedFunctionInfo::kFormalParameterCountOffset));
 
   // Claim slots for arguments and receiver (rounded up to a multiple of two).
-  __ Add(x11, x10, 2);
+  __ Add(x11, x10, 1);
   __ Bic(x11, x11, 1);
   __ Claim(x11);
 
@@ -539,10 +539,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     // undefined because generator functions are non-constructable.
     __ Mov(x3, x1);
     __ Mov(x1, x4);
-    // TODO(pthier): Remove once the formal parameter count includes the
-    // receiver.
-    __ Add(x0, x0, kArgcAdditionForReceiver);
-
     static_assert(kJavaScriptCallCodeStartRegister == x2, "ABI mismatch");
     __ LoadTaggedPointerField(x2, FieldMemOperand(x1, JSFunction::kCodeOffset));
     __ JumpCodeObject(x2);
@@ -1736,14 +1732,15 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   }
 
   if (java_script_builtin) __ SmiUntag(kJavaScriptCallArgCountRegister);
-
   if (java_script_builtin && with_result) {
     // Overwrite the hole inserted by the deoptimizer with the return value from
     // the LAZY deopt point. r0 contains the arguments count, the return value
     // from LAZY is always the last argument.
-    __ add(x0, x0,
-           BuiltinContinuationFrameConstants::kCallerSPOffset /
-               kSystemPointerSize);
+    int offset =
+        BuiltinContinuationFrameConstants::kCallerSPOffset / kSystemPointerSize
+        // Adjust for receiver being the first explicit argument.
+        - kArgcAdditionForReceiver;
+    __ add(x0, x0, offset);
     __ Str(scratch, MemOperand(fp, x0, LSL, kSystemPointerSizeLog2));
     // Recover argument count.
     __ sub(x0, x0,

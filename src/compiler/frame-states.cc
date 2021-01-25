@@ -171,8 +171,11 @@ FrameState CreateJavaScriptBuiltinContinuationFrameState(
     ContinuationFrameStateMode mode) {
   // Depending on {mode}, final parameters are added by the deoptimizer
   // and aren't explicitly passed in the frame state.
-  DCHECK_EQ(Builtins::GetStackParameterCount(name) + 1,  // add receiver
-            stack_parameter_count + DeoptimizerParameterCountFor(mode));
+  // TODO(pthier, v8:11112): Remove +1 for receiver once it is always included.
+  DCHECK(kArgcAdditionForReceiver == 0 || kArgcAdditionForReceiver == 1);
+  DCHECK_EQ(
+      Builtins::GetStackParameterCount(name) + (1 - kArgcAdditionForReceiver),
+      stack_parameter_count + DeoptimizerParameterCountFor(mode));
 
   Node* argc = jsgraph->Constant(Builtins::GetStackParameterCount(name));
 

@@ -46,10 +46,6 @@ void DebugCodegen::GenerateFrameDropperTrampoline(MacroAssembler* masm) {
           FieldMemOperand(x0, SharedFunctionInfo::kFormalParameterCountOffset));
   __ mov(x3, x0);
 
-  // TODO(pthier): Remove the following statement once the receiver is included
-  // in the formal parameter count.
-  __ Add(x0, x0, kArgcAdditionForReceiver);
-
   __ InvokeFunctionWithNewTarget(x1, x3, x0, JUMP_FUNCTION);
 }
 
