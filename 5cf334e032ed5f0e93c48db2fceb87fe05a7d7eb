@@ -16,6 +16,75 @@
       "message": "ptal:\n\nahaas: wasm tests\ncbruni: everything else\nmachenbach: fyi",
       "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203df3e6_5310ce88",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T08:41:22Z",
+      "side": 1,
+      "message": "nit: String::NewFromUtf8Literal, without the ToLocalChecked, here and below",
+      "range": {
+        "startLine": 1827,
+        "startChar": 13,
+        "endLine": 1827,
+        "endChar": 32
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789ac6d5_c996c482",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T08:41:22Z",
+      "side": 1,
+      "message": "humm, I\u0027m not sure I fully like this implementation (all in for the general change though!).\nWhile probably not a common use-case, but it would be nice to stay compatible with the default Worker api in chrome?\n\nCan\u0027t we extend the options object with some v8-specific properties instead?\n\n  new Worker(string, {type:\"string\"});\n  new Worker(path, {type:\"classic\"});\n  new Worker(function(){...}, {type:\"function\", arguments: [...]});",
+      "range": {
+        "startLine": 1833,
+        "startChar": 0,
+        "endLine": 1833,
+        "endChar": 56
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053ce2aa_88e33181",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-25T08:41:22Z",
+      "side": 1,
+      "message": "I guess this was not on purpose, but the check on line 1816 makes this whole branch here dead.",
+      "range": {
+        "startLine": 1857,
+        "startChar": 7,
+        "endLine": 1857,
+        "endChar": 25
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
