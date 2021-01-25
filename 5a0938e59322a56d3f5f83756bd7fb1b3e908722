@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af72e090_5032e354",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-01-25T21:17:39Z",
+      "side": 1,
+      "message": "Should be movaps, it is 1 byte shorter",
+      "range": {
+        "startLine": 2031,
+        "startChar": 6,
+        "endLine": 2031,
+        "endChar": 12
+      },
+      "revId": "5a0938e59322a56d3f5f83756bd7fb1b3e908722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
