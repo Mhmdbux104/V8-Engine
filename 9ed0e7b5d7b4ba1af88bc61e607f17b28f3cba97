@@ -16,6 +16,46 @@
       "message": "+ tool creator",
       "revId": "9ed0e7b5d7b4ba1af88bc61e607f17b28f3cba97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bae922_01d4d950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-25T09:20:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9ed0e7b5d7b4ba1af88bc61e607f17b28f3cba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c348492_196f8659",
+        "filename": "tools/gen-v8-gn.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-25T09:20:36Z",
+      "side": 1,
+      "message": "Can we do the import the other way around, with python2 BytesIO importing as StringIO? It\u0027s probably better for it to look natural for python3 since that\u0027s where we\u0027re going long term.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "9ed0e7b5d7b4ba1af88bc61e607f17b28f3cba97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
