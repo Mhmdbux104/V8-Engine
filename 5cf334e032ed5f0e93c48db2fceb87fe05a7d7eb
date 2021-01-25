@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbc0309_d7b38725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-25T11:12:34Z",
+      "side": 1,
+      "message": "nit: remove this newline. Some tools only regard lines with Foo: if they appear in the last paragraph without newlines.",
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2f57047_b6ce5797",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-01-25T07:33:39Z",
       "side": 1,
       "message": "ptal:\n\nahaas: wasm tests\ncbruni: everything else\nmachenbach: fyi",
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8accb39_9c1446b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-25T11:12:34Z",
+      "side": 1,
+      "message": "General approach lg! Thanks for working on this!",
       "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +116,29 @@
         "startChar": 7,
         "endLine": 1857,
         "endChar": 25
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7a3324_67ac61f4",
+        "filename": "test/mjsunit/harmony/atomics-waitasync-1thread-2timeout.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-25T11:12:34Z",
+      "side": 1,
+      "message": "Not sure this is required. Our mutation-based fuzzers collect all dependencies and paste the code into the created test cases. See e.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/clusterfuzz/js_fuzzer/source_helpers.js;l\u003d330",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
       },
       "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
