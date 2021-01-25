@@ -16,6 +16,92 @@
       "message": "PTAL.",
       "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3881a9b_b30d8f05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:50:38Z",
+      "side": 1,
+      "message": "I have to say I\u0027m not a huge fan of callback passing style (because tracing manually what gets called when and where is cumbersome); but then again I\u0027m not a huge fan of the code duplication we had before either, so... LGTM with comments :-)",
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92da51a_8eab99e2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5753,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:50:38Z",
+      "side": 1,
+      "message": "Considering that this (and the other two *Callbacks) functions are just \"object literals\" with a single call site each, wouldn\u0027t it simplify things to inline them? In particular, that would keep the \"5, 6, 2, 3\" details out of the header file.",
+      "range": {
+        "startLine": 5753,
+        "startChar": 0,
+        "endLine": 5753,
+        "endChar": 61
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666b33ef_f6fed314",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:50:38Z",
+      "side": 1,
+      "message": "nit: for readability, maybe add a comment `// succeed_if` before this line, and analogously before 5768 and 5777?",
+      "range": {
+        "startLine": 5759,
+        "startChar": 6,
+        "endLine": 5759,
+        "endChar": 36
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce49ca6_610ee01c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5824,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-25T20:50:38Z",
+      "side": 1,
+      "message": "Please extend this comment a bit:\n\n  // We have up to 5 control nodes to merge (5 calls to fail_if/fail_if_not\n  // in {TypeCheck} above); the EffectPhi needs an additional input.",
+      "range": {
+        "startLine": 5824,
+        "startChar": 19,
+        "endLine": 5824,
+        "endChar": 20
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
