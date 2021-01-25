@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "23f2b835_9ce44f64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebbc0309_d7b38725",
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2f57047_b6ce5797",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c7fa98_f5bc256c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203df3e6_5310ce88",
+      "range": {
+        "startLine": 1827,
+        "startChar": 13,
+        "endLine": 1827,
+        "endChar": 32
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "789ac6d5_c996c482",
@@ -105,6 +147,30 @@
       "writtenOn": "2021-01-25T08:41:22Z",
       "side": 1,
       "message": "humm, I\u0027m not sure I fully like this implementation (all in for the general change though!).\nWhile probably not a common use-case, but it would be nice to stay compatible with the default Worker api in chrome?\n\nCan\u0027t we extend the options object with some v8-specific properties instead?\n\n  new Worker(string, {type:\"string\"});\n  new Worker(path, {type:\"classic\"});\n  new Worker(function(){...}, {type:\"function\", arguments: [...]});",
+      "range": {
+        "startLine": 1833,
+        "startChar": 0,
+        "endLine": 1833,
+        "endChar": 56
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d81ca4_f60aa93a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 1,
+      "message": "made it an option",
+      "parentUuid": "789ac6d5_c996c482",
       "range": {
         "startLine": 1833,
         "startChar": 0,
@@ -138,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3057151d_45488bfd",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 1,
+      "message": "(As discussed, this wasn\u0027t the case.)",
+      "parentUuid": "053ce2aa_88e33181",
+      "range": {
+        "startLine": 1857,
+        "startChar": 7,
+        "endLine": 1857,
+        "endChar": 25
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a7a3324_67ac61f4",
@@ -151,6 +241,30 @@
       "writtenOn": "2021-01-25T11:12:34Z",
       "side": 1,
       "message": "Not sure this is required. Our mutation-based fuzzers collect all dependencies and paste the code into the created test cases. See e.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/clusterfuzz/js_fuzzer/source_helpers.js;l\u003d330",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "5cf334e032ed5f0e93c48db2fceb87fe05a7d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40b6f10_e3209bfd",
+        "filename": "test/mjsunit/harmony/atomics-waitasync-1thread-2timeout.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 1,
+      "message": "Cancelled this change.",
+      "parentUuid": "0a7a3324_67ac61f4",
       "range": {
         "startLine": 7,
         "startChar": 0,
