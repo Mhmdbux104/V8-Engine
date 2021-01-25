@@ -118,6 +118,30 @@
       },
       "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbd7ad8_989ba0bf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-25T15:46:46Z",
+      "side": 1,
+      "message": "Thanks! For reference, here\u0027s the follow-up CL: https://chromium-review.googlesource.com/c/v8/v8/+/2645721",
+      "parentUuid": "4808b169_f93b4602",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5029,
+        "endChar": 78
+      },
+      "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
