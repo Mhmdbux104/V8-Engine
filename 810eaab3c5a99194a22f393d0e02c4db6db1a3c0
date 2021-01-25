@@ -46,6 +46,30 @@
       },
       "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc94824_bec4aa28",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-25T04:47:11Z",
+      "side": 1,
+      "message": "I\u0027m not familiar enough with pointer compression to know how to fix that, apologies. If none of the people CC\u0027d on this know you might have to open a bug report.",
+      "parentUuid": "abd3025b_5be6fc4c",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5029,
+        "endChar": 78
+      },
+      "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
