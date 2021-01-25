@@ -34,6 +34,24 @@
       "parentUuid": "d17db1a1_e1c7b018",
       "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de96ceca_ffdcfcad",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-01-25T12:14:45Z",
+      "side": 0,
+      "message": "Actually, there is InternalFormalParameterCountWithReceiver (now in translated-state.cc). So we could also get rid of this function when I add internal_formal_parameter_count_with_receiver() to SharedFunctionInfo (which makes sense IMO).",
+      "parentUuid": "43de0c07_bda5be5c",
+      "revId": "4f09632d53736aa2768af4af0b2de62f41d30eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
