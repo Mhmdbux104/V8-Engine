@@ -1826,6 +1826,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // via --debug-code.
   void AssertUndefinedOrAllocationSite(Register object);
 
+  // Assert receiver is included in argument count, enabled via --debug-code.
+  void AssertReceiverInArgc(Register argc = x0);
+
   // ---- Calling / Jumping helpers ----
 
   void CallRuntime(const Runtime::Function* f, int num_arguments,

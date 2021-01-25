@@ -3935,8 +3935,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
 
   if (drop_jsargs) {
     // We must pop all arguments from the stack (including the receiver). This
-    // number of arguments is given by max(1 + argc_reg, parameter_count).
-    __ add(argc_reg, argc_reg, Operand(1));  // Also pop the receiver.
+    // number of arguments is given by max(argc_reg, parameter_count).
     if (parameter_count > 1) {
       __ cmp(argc_reg, Operand(parameter_count));
       __ mov(argc_reg, Operand(parameter_count), LeaveCC, lt);
