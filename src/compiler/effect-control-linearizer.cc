@@ -3678,9 +3678,10 @@ Node* EffectControlLinearizer::LowerToBoolean(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
-  return ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), __ LoadFramePointer(),
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  return __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                       MachineType::Pointer(), __ LoadFramePointer(),
+                       __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                   __ SmiConstant(kArgcAdditionForReceiver));
 }
 
 Node* EffectControlLinearizer::LowerRestLength(Node* node) {
@@ -3690,9 +3691,11 @@ Node* EffectControlLinearizer::LowerRestLength(Node* node) {
   auto done = __ MakeLabel(MachineRepresentation::kTaggedSigned);
   Node* frame = __ LoadFramePointer();
 
-  Node* arguments_length = ChangeIntPtrToSmi(
-      __ Load(MachineType::Pointer(), frame,
-              __ IntPtrConstant(StandardFrameConstants::kArgCOffset)));
+  Node* arguments_length =
+      __ SmiSub(ChangeIntPtrToSmi(__ Load(
+                    MachineType::Pointer(), frame,
+                    __ IntPtrConstant(StandardFrameConstants::kArgCOffset))),
+                __ SmiConstant(kArgcAdditionForReceiver));
   Node* rest_length =
       __ SmiSub(arguments_length, __ SmiConstant(formal_parameter_count));
   __ GotoIf(__ SmiLessThan(rest_length, __ SmiConstant(0)), &done,

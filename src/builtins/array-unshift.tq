@@ -87,9 +87,10 @@ transitioning javascript builtin ArrayPrototypeUnshift(
     if (!IsExtensibleMap(map)) goto Slow;
     EnsureArrayLengthWritable(map) otherwise Slow;
 
+    // CSA builtins expect the receiver to be included in argc.
     tail ArrayUnshift(
         context, LoadTargetFromFrame(), Undefined,
-        Convert<int32>(arguments.length));
+        Convert<int32>(arguments.length) + kArgcAdditionForReceiver);
   } label Slow {
     return GenericArrayUnshift(context, receiver, arguments);
   }
