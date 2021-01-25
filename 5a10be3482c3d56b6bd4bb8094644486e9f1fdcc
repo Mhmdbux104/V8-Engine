@@ -106,6 +106,24 @@
       "parentUuid": "108d5d67_e6079acb",
       "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79e0873_7d9e5ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-25T11:22:07Z",
+      "side": 1,
+      "message": "For me the boolean test that Gus has mentioned fails first, and if I comment it out, I get a failure with CheckFastReturnValue\u003cv8::ApiObject\u003e, which Georg points out. I don\u0027t know why the boolean test is not failing for Georg, but the ApiObject return seems to produce an issue indeed.\n\n@Gus - those look to me like two separate issues, how about leaving out the ApiObject support for a follow-up CL? Maybe Georg can provide links to what he\u0027s found on returning structs, so that we make a detailed design upfront. Which types are the most needed as return types in Node.js?\n\nFor reference, my x86 gn.args are the following, I don\u0027t see anything suspicious in any of the configurations:\nis_debug \u003d true\ntarget_cpu \u003d \"x86\"\nv8_enable_backtrace \u003d true\nv8_enable_slow_dchecks \u003d true\nv8_optimized_debug \u003d true\nv8_enable_fast_mksnapshot \u003d true\nv8_enable_object_print \u003d true",
+      "parentUuid": "ce9e44e4_296f40d1",
+      "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
