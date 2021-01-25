@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a75b920_5ea32cd2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-25T17:13:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. In one case you return a tagged value (undefined), in the other cases you return an untagged C value. The C return value should get converted here.",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
