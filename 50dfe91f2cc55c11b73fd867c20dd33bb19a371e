@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8718b098_2d471f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-25T06:42:42Z",
+      "side": 1,
+      "message": "Thanks! Rebase on top of https://chromium-review.googlesource.com/c/v8/v8/+/2644758, landing.",
+      "revId": "50dfe91f2cc55c11b73fd867c20dd33bb19a371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
