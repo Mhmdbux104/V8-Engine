@@ -54,6 +54,10 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
                                                           size_t maximum_pages,
                                                           SharedFlag shared);
 
+  static std::unique_ptr<BackingStore> AllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, SharedFlag shared);
+
   // Create a backing store that wraps existing allocated memory.
   // If {free_on_destruct} is {true}, the memory will be freed using the
   // ArrayBufferAllocator::Free() callback when this backing store is
@@ -81,6 +85,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   size_t byte_capacity() const { return byte_capacity_; }
   bool is_shared() const { return is_shared_; }
   bool is_wasm_memory() const { return is_wasm_memory_; }
+  bool is_rab_gsag() const { return is_rab_gsab_; }
   bool has_guard_regions() const { return has_guard_regions_; }
   bool free_on_destruct() const { return free_on_destruct_; }
 
@@ -88,6 +93,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   base::Optional<size_t> GrowWasmMemoryInPlace(Isolate* isolate,
                                                size_t delta_pages,
                                                size_t max_pages);
+
+  bool ResizeInPlace(Isolate* isolate, size_t new_byte_length,
+                     size_t new_committed_length, bool allow_shrinking);
 
   // Wrapper around ArrayBuffer::Allocator::Reallocate.
   bool Reallocate(Isolate* isolate, size_t new_byte_length);
@@ -144,19 +152,23 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   friend class GlobalBackingStoreRegistry;
 
   BackingStore(void* buffer_start, size_t byte_length, size_t byte_capacity,
-               SharedFlag shared, bool is_wasm_memory, bool free_on_destruct,
-               bool has_guard_regions, bool custom_deleter, bool empty_deleter)
+               SharedFlag shared, bool is_wasm_memory, bool is_rab_gsab,
+               bool free_on_destruct, bool has_guard_regions,
+               bool custom_deleter, bool empty_deleter)
       : buffer_start_(buffer_start),
         byte_length_(byte_length),
         byte_capacity_(byte_capacity),
         is_shared_(shared == SharedFlag::kShared),
         is_wasm_memory_(is_wasm_memory),
+        is_rab_gsab_(is_rab_gsab),
         holds_shared_ptr_to_allocator_(false),
         free_on_destruct_(free_on_destruct),
         has_guard_regions_(has_guard_regions),
         globally_registered_(false),
         custom_deleter_(custom_deleter),
-        empty_deleter_(empty_deleter) {}
+        empty_deleter_(empty_deleter) {
+    DCHECK(!is_wasm_memory_ || !is_rab_gsab_);
+  }
   BackingStore(const BackingStore&) = delete;
   BackingStore& operator=(const BackingStore&) = delete;
   void SetAllocatorFromIsolate(Isolate* isolate);
@@ -196,6 +208,8 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
 
   bool is_shared_ : 1;
   bool is_wasm_memory_ : 1;
+  // Backing stores for (Resizable|GrowableShared)ArrayBuffer
+  bool is_rab_gsab_ : 1;
   bool holds_shared_ptr_to_allocator_ : 1;
   bool free_on_destruct_ : 1;
   bool has_guard_regions_ : 1;
@@ -210,6 +224,10 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   void Clear();  // Internally clears fields after deallocation.
   static std::unique_ptr<BackingStore> TryAllocateWasmMemory(
       Isolate* isolate, size_t initial_pages, size_t maximum_pages,
+      SharedFlag shared);
+  static std::unique_ptr<BackingStore> TryAllocateButDontCommitMemory(
+      Isolate* isolate, size_t byte_length, size_t page_size,
+      size_t initial_pages, size_t maximum_pages, bool is_wasm_memory,
       SharedFlag shared);
 };
 
