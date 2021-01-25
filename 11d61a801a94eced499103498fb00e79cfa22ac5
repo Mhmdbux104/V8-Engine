@@ -33,6 +33,69 @@
       "message": "PTAL",
       "revId": "11d61a801a94eced499103498fb00e79cfa22ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d3ed99_dadb5ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-25T09:51:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused...",
+      "revId": "11d61a801a94eced499103498fb00e79cfa22ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abea835_e053a052",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26105,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-25T09:51:19Z",
+      "side": 1,
+      "message": "I don\u0027t understand where the number 7 is coming from. Is this defined for every embedder? Where? Is 7 the one from d8?",
+      "range": {
+        "startLine": 26105,
+        "startChar": 0,
+        "endLine": 26105,
+        "endChar": 46
+      },
+      "revId": "11d61a801a94eced499103498fb00e79cfa22ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b098ce01_c244ed76",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26143,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-01-25T09:51:19Z",
+      "side": 1,
+      "message": "If CHECK_EQ(referrer-\u003eGetHostDefinedOptions()-\u003eLength(), kCustomHostDefinedOptionsLength), why not do\n  referrer-\u003eset_host_defined_options(\n      *i_isolate-\u003efactory()-\u003eNewFixedArray(referrer-\u003eGetHostDefinedOptions()-\u003eLength()))\nand avoid the constant?",
+      "range": {
+        "startLine": 26142,
+        "startChar": 0,
+        "endLine": 26143,
+        "endChar": 77
+      },
+      "revId": "11d61a801a94eced499103498fb00e79cfa22ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
