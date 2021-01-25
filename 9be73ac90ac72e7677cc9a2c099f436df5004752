@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c4b3d9_5e9ac246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-25T13:54:54Z",
+      "side": 1,
+      "message": "PTAL. This one is independent of the others, so we can land it any time.",
+      "revId": "9be73ac90ac72e7677cc9a2c099f436df5004752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
