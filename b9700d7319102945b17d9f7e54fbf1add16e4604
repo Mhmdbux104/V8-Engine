@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e311eedf_fa3cb4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-25T16:12:27Z",
+      "side": 1,
+      "message": "I had to undo that change (to make the flag readonly), as there are assignments to FLAG_expose_wasm in the codebase. I will address this in a follow-up. For now the goal is to add the gn arg, such that the bot can be set up.",
+      "revId": "b9700d7319102945b17d9f7e54fbf1add16e4604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
