@@ -22,6 +22,30 @@
       },
       "revId": "5a0938e59322a56d3f5f83756bd7fb1b3e908722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7485307d_1c12823c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-25T22:44:19Z",
+      "side": 1,
+      "message": "Fixed in the reland https://crrev.com/c/2648967",
+      "parentUuid": "af72e090_5032e354",
+      "range": {
+        "startLine": 2031,
+        "startChar": 6,
+        "endLine": 2031,
+        "endChar": 12
+      },
+      "revId": "5a0938e59322a56d3f5f83756bd7fb1b3e908722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
