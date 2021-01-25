@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t make sense. In one case you return a tagged value (undefined), in the other cases you return an untagged C value. The C return value should get converted here.",
       "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc26403e_3311806e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-25T18:18:19Z",
+      "side": 1,
+      "message": "isn\u0027t the representation changer supposed to do that during lowering? if not, how do i do that? do i create a new representation changer instance?",
+      "parentUuid": "3a75b920_5ea32cd2",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
