@@ -142,6 +142,24 @@
       "parentUuid": "f79e0873_7d9e5ae5",
       "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448f2d1b_e015934b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-25T15:38:46Z",
+      "side": 1,
+      "message": "We exchanged some build flags and Georg reproduced it too. I\u0027ll also give it another try tomorrow. I wonder if there\u0027s some memory corruption going on with the returned value because of some peculiarity of boolean returns on x86 with Clang. Am I correct that the \"false\" appears as \"true\" because the memory there is non-zero?\n\nOTOH, the Turbofan graph seems a little weird. I just took another look and I noticed the following after EffectControlLinearizer:\n1) The input to the c-call which represents the boolean argument is a Phi[kRepBit]. Most of its inputs are connected to Int32Constant[0], but input #4 is connected to Int32Constant[1]. I don\u0027t know where this constant [1] comes from.\n2) Input #4 of the related Merge node is connected to a Word32Equal of a LoadField, connected to the original Parameter[1], which is supposed to contain the false. Not sure what the load represents.\n3) The LoadField and Word32Equal originate from a TruncateTaggedToBit, which becomes dead after ECL.\n\nThe argument in the fast callback seems to have the correct value, so looking at 1)-3), it\u0027s possible that we\u0027re messing up the representation of the return value due to a misuse of SimplifiedLowering. In particular, this code was never exercised before for values other than MachineRepresentation::kTagged, so I\u0027m not confident in its correctness: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/simplified-lowering.cc;l\u003d1818?q\u003dsimplified%20lowering\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F",
+      "parentUuid": "7a14327b_be57c554",
+      "revId": "5a10be3482c3d56b6bd4bb8094644486e9f1fdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
