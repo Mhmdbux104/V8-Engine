@@ -70,6 +70,30 @@
       },
       "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9606bd4_33563465",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-25T09:48:28Z",
+      "side": 1,
+      "message": "It makes sense to me to use the system pointer size for this store. This is what is done on e.g. ia32 and x64 for the default API calls (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/x64/builtins-x64.cc;l\u003d3723?q\u003dGenerate_CallApiCallback\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F). So I\u0027d recommend using MachineType::PointerRepresentation() when constructing the StoreRepresentation, instead of kTaggedPointer or kWord64. Sorry for not checking this earlier.\n\n@Junliang Yan could you check if this works on the big endian platforms with pointer compression? If so, please feel free to send a CL for me to review or let me know and I\u0027ll create one and run it through the trybots, thanks!",
+      "parentUuid": "8dc94824_bec4aa28",
+      "range": {
+        "startLine": 5025,
+        "startChar": 4,
+        "endLine": 5029,
+        "endChar": 78
+      },
+      "revId": "810eaab3c5a99194a22f393d0e02c4db6db1a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
