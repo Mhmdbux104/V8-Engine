@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75ea2fd4_8b09e16a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "Now that https://chromium-review.googlesource.com/c/v8/v8/+/2643563 has landed, removing the filtering, we can get non-\u0027type\u0027 assertions here.  Some of my mjsunit tests in this change would hit this condition.",
+      "parentUuid": "73e5fd58_df003966",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 36
+      },
+      "revId": "16d864201e16b4208c66014e616f0c91cd401e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1ed9b01_ebd333e6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 12

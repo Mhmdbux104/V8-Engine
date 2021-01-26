@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "647b2c4d_71bdfd35",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26164,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "https://crrev.com/c/2642459 is not landed as of this writing.  I can do a follow up change to make this and the other related edit you suggested after https://crrev.com/c/2642459 lands.",
+      "parentUuid": "f7446916_09f5a7d6",
+      "range": {
+        "startLine": 26162,
+        "startChar": 0,
+        "endLine": 26164,
+        "endChar": 25
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff3f26f5_e5de2ed0",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-25T09:36:32Z",
       "side": 1,
       "message": "nit: not needed, see below",
+      "range": {
+        "startLine": 26175,
+        "startChar": 0,
+        "endLine": 26175,
+        "endChar": 22
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7867e03b_26f1f1cf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26175,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3f26f5_e5de2ed0",
       "range": {
         "startLine": 26175,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a23fec_9d1c9b02",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26180,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a69f9e_e68a7d4e",
+      "range": {
+        "startLine": 26180,
+        "startChar": 0,
+        "endLine": 26180,
+        "endChar": 62
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6b1906_06a2062f",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-01-25T09:36:32Z",
       "side": 1,
       "message": "nit: kAssertionEntrySizeForDynamicImport",
+      "range": {
+        "startLine": 26182,
+        "startChar": 45,
+        "endLine": 26182,
+        "endChar": 46
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5afe4d2_3ced55df",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26182,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6b1906_06a2062f",
       "range": {
         "startLine": 26182,
         "startChar": 45,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93a68fe3_069a28e4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26229,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "https://crrev.com/c/2642459 is not landed as of this writing.  I can do a follow up change to make this and the other related edit you suggested after https://crrev.com/c/2642459 lands.",
+      "parentUuid": "233fc196_0820e7a7",
+      "range": {
+        "startLine": 26227,
+        "startChar": 0,
+        "endLine": 26229,
+        "endChar": 29
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08594302_1572b3a2",
         "filename": "test/mjsunit/harmony/modules-import-assertions-2.mjs",
         "patchSetId": 15
@@ -163,6 +283,30 @@
       "writtenOn": "2021-01-25T09:36:32Z",
       "side": 1,
       "message": "nit: could you add a static import with a failing assertion as well?\n\nSee test/message/fail/export-duplicate.mjs with the expected output in test/message/fail/export-duplicate.out",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "5c585b24fdadaddd5991788f10a04591b4d332b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30508269_8b7448cc",
+        "filename": "test/mjsunit/harmony/modules-import-assertions-2.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-01-26T03:15:24Z",
+      "side": 1,
+      "message": "Added tests.  Thanks for suggesting this, it caught a bug in my d8.cc changes where I needed to Throw() on line 1006.",
+      "parentUuid": "08594302_1572b3a2",
       "range": {
         "startLine": 7,
         "startChar": 0,
