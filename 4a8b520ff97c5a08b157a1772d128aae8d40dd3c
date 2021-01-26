@@ -50,6 +50,24 @@
       "message": "Please ping me on chat after rebase and I\u0027ll start try-bots.",
       "revId": "4a8b520ff97c5a08b157a1772d128aae8d40dd3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c06b4b_fad26140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-26T09:54:44Z",
+      "side": 1,
+      "message": "(Forgot to explain that there is a merge conflict currently, so I cannot start try-bots)",
+      "parentUuid": "48ab4407_2b2d72b0",
+      "revId": "4a8b520ff97c5a08b157a1772d128aae8d40dd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
