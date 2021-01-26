@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a77b1d4_1ca72a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-26T15:21:21Z",
+      "side": 1,
+      "message": "No review, I only looked at the flags definition :) ",
+      "revId": "388d0e12ecb910a5408dec415c425966628a42da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a84a52d_3278fbb2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-26T15:21:21Z",
+      "side": 1,
+      "message": "Please skip this implication initially. The regression tests you add can set the flag explicitly. Once this CL landed, and sticks for a day or two, then you can add this implication to increase test coverage and fuzzer coverage.",
+      "revId": "388d0e12ecb910a5408dec415c425966628a42da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b505975_54d518f0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-26T15:21:21Z",
+      "side": 1,
+      "message": "This should be false by default.",
+      "revId": "388d0e12ecb910a5408dec415c425966628a42da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
