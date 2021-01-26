@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a53df3_6efb3d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-26T15:53:51Z",
+      "side": 1,
+      "message": "Nice, thanks so much! I think this works way better especially for small functions.",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff86a8c_5d9d0b23",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-26T15:53:51Z",
+      "side": 1,
+      "message": "I\u0027m not 100% convinced we want to go back cold entirely after a flush. This could e.g., be a latency-sensitive callback that would benefit from getting feedback immediately, and possibly not being flushed in the future. It\u0027s fine for now; we could add a flag to experiment, but at least have a TODO that we should investigate.",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7492c4_8c168437",
