@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac474936_8fb1170d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-26T12:46:17Z",
+      "side": 1,
+      "message": "code generally lg (I don\u0027t know the answer to the remaining fixme)",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0033204_946d9702",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-26T12:46:17Z",
+      "side": 1,
+      "message": "Here and below: Is your intention that read_z etc would get optimized? Then you also need to %OptimizeFunctionOnNextCall. And you could assert it really got optimized and stays optimized after you\u0027ve called it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3481371d_136d3f36",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-01-26T12:46:17Z",
+      "side": 1,
+      "message": "Prob leftover",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
