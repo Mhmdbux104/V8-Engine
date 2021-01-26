@@ -22,10 +22,17 @@ class WasmCode;
 class SafepointEntry {
  public:
   SafepointEntry()
-      : deopt_index_(0), bits_(nullptr), trampoline_pc_(kNoTrampolinePC) {}
+      : deopt_index_(0),
+        bits_(nullptr),
+        trampoline_pc_(kNoTrampolinePC),
+        is_wasm_call_(false) {}
 
-  SafepointEntry(unsigned deopt_index, uint8_t* bits, int trampoline_pc)
-      : deopt_index_(deopt_index), bits_(bits), trampoline_pc_(trampoline_pc) {
+  SafepointEntry(unsigned deopt_index, uint8_t* bits, int trampoline_pc,
+                 bool is_wasm_call)
+      : deopt_index_(deopt_index),
+        bits_(bits),
+        trampoline_pc_(trampoline_pc),
+        is_wasm_call_(is_wasm_call) {
     DCHECK(is_valid());
   }
 
@@ -41,6 +48,8 @@ class SafepointEntry {
   }
 
   int trampoline_pc() { return trampoline_pc_; }
+
+  bool is_wasm_call() const { return is_wasm_call_; }
 
   static const unsigned kNoDeoptIndex = kMaxUInt32;
   static constexpr int kNoTrampolinePC = -1;
@@ -65,6 +74,7 @@ class SafepointEntry {
   uint8_t* bits_;
   // It needs to be an integer as it is -1 for eager deoptimizations.
   int trampoline_pc_;
+  bool is_wasm_call_;
 };
 
 class SafepointTable {
@@ -101,7 +111,8 @@ class SafepointTable {
     int trampoline_pc = has_deopt_
                             ? base::Memory<int>(GetTrampolineLocation(index))
                             : SafepointEntry::kNoTrampolinePC;
-    return SafepointEntry(deopt_index, bits, trampoline_pc);
+    int is_wasm_call = base::Memory<int>(GetIsWasmCallLocation(index));
+    return SafepointEntry(deopt_index, bits, trampoline_pc, is_wasm_call);
   }
 
   // Returns the entry for the given pc.
@@ -122,7 +133,8 @@ class SafepointTable {
   static const int kPcOffset = 0;
   static const int kEncodedInfoOffset = kPcOffset + kIntSize;
   static const int kTrampolinePcOffset = kEncodedInfoOffset + kIntSize;
-  static const int kFixedEntrySize = kTrampolinePcOffset + kIntSize;
+  static const int kIsWasmCallOffset = kTrampolinePcOffset + kIntSize;
+  static const int kFixedEntrySize = kIsWasmCallOffset + kIntSize;
 
   static uint32_t ReadLength(Address table) {
     return base::Memory<uint32_t>(table + kLengthOffset);
@@ -147,6 +159,10 @@ class SafepointTable {
 
   Address GetTrampolineLocation(unsigned index) const {
     return GetPcOffsetLocation(index) + kTrampolinePcOffset;
+  }
+
+  Address GetIsWasmCallLocation(unsigned index) const {
+    return GetPcOffsetLocation(index) + kIsWasmCallOffset;
   }
 
   static void PrintBits(std::ostream& os, uint8_t byte, int digits);
@@ -195,7 +211,8 @@ class SafepointTableBuilder {
   unsigned GetCodeOffset() const;
 
   // Define a new safepoint for the current position in the body.
-  Safepoint DefineSafepoint(Assembler* assembler, Safepoint::DeoptMode mode);
+  Safepoint DefineSafepoint(Assembler* assembler, Safepoint::DeoptMode mode,
+                            bool is_wasm_call = false);
 
   // Emit the safepoint table after the body. The number of bits per
   // entry must be enough to hold all the pointer indexes.
@@ -213,11 +230,13 @@ class SafepointTableBuilder {
     unsigned pc;
     unsigned deopt_index;
     int trampoline;
+    bool is_wasm_call;
     ZoneChunkList<int>* indexes;
-    DeoptimizationInfo(Zone* zone, unsigned pc)
+    DeoptimizationInfo(Zone* zone, unsigned pc, bool wasm_call)
         : pc(pc),
           deopt_index(Safepoint::kNoDeoptimizationIndex),
           trampoline(-1),
+          is_wasm_call(wasm_call),
           indexes(zone->New<ZoneChunkList<int>>(
               zone, ZoneChunkList<int>::StartMode::kSmall)) {}
   };
