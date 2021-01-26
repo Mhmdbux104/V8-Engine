@@ -68,6 +68,24 @@
       "parentUuid": "cc79f1a1_2a88ffd7",
       "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9a0e94_af1c196d",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-01-26T10:59:52Z",
+      "side": 1,
+      "message": "Yeah, I believe it would still work accordingly, I admit I\u0027m a little confused about the need for the runtime --target-os/--target-arch flags as opposed to compile-time macros. Looking into https://bugs.chromium.org/p/v8/issues/detail?id\u003d9103, it would seem the V8_TARGET_* macros are not available when compiling src/snapshot/embedded, but they are for src/codegen.\n\nAnyways, done! PTAL",
+      "parentUuid": "396aa582_99ab2e32",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
