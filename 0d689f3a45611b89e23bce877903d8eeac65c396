@@ -33,6 +33,24 @@
       "message": "Nit: Why not use B(), H(), S(), D() here to be consistent with `LoadLane` above? AFAICT, either works anyway.",
       "revId": "0d689f3a45611b89e23bce877903d8eeac65c396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd124ae7_c30082e1",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-26T18:59:57Z",
+      "side": 1,
+      "message": "Good point, fixed.",
+      "parentUuid": "ef75be13_7f3fbf6d",
+      "revId": "0d689f3a45611b89e23bce877903d8eeac65c396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
