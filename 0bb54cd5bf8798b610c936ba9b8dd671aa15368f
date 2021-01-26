@@ -3554,6 +3554,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "622771ad_fbf7be8f",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-26T09:54:00Z",
+      "side": 1,
+      "message": "Considering that, I think the existing approach with Relaxed_Load_Map_Word is okay.\n\nCould you please group all *_Map_Word functions together and add a comment for them explaining when to use them and when not?",
+      "parentUuid": "b0d03053_a1b2b371",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c9e0394_8f962d09",
         "filename": "src/objects/tagged-field.h",
         "patchSetId": 30
