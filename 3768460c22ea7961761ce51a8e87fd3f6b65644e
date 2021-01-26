@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f91043c_08514449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-26T16:08:31Z",
+      "side": 1,
+      "message": "LG one question and a couple of nits.",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff86a8c_5d9d0b23",
@@ -65,6 +82,75 @@
       "writtenOn": "2021-01-26T10:41:11Z",
       "side": 1,
       "message": "I will remove the TODO and the InitializeFeedbackCell in a followup cl. That cleanup is independent of the allocation heuristics.",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aeb0388_a22fb680",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-26T16:08:31Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 277,
+        "startChar": 21,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde5e6c5_31547344",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-26T16:08:31Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 278,
+        "startChar": 58,
+        "endLine": 278,
+        "endChar": 59
+      },
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebb1fee_49664591",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-26T16:08:31Z",
+      "side": 1,
+      "message": "Any reason we are doing this heard or feedback_allocation_on_bytecode_size and on bytecode flush for the fixed budget case?",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 59
+      },
       "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
