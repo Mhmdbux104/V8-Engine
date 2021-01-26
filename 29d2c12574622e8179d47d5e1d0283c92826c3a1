@@ -86,6 +86,24 @@
       "parentUuid": "396aa582_99ab2e32",
       "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34020422_27ddb530",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-26T11:13:32Z",
+      "side": 1,
+      "message": "It\u0027s because the same mksnapshot binary is able to generate embedded.S for a platform different from the platform specified by V8_TARGET_X macros. See also https://docs.google.com/document/d/1A8p_OXE8fXE-IvL_qnpz7dYfs__VuUkVpivtLQFjY-Q/edit.",
+      "parentUuid": "aa9a0e94_af1c196d",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
