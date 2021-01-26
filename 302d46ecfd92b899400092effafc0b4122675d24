@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7903353e_02500a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-26T13:52:28Z",
+      "side": 1,
+      "message": "Issues fixed, PTAL.\nChanges:\n- Fixed offset overflow in Liftoff,\n- Added protected loads and stores for SIMD instructions,\n- Fixed platform guards in src/api.",
+      "revId": "302d46ecfd92b899400092effafc0b4122675d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
