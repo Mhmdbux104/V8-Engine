@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efa48a0_570a920f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-26T22:32:33Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaa1580_5781e5a0",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-26T22:32:33Z",
+      "side": 1,
+      "message": "I\u0027m not super happy about this part of the CL.\nLazy sweeping inherently mixes sweeping and allocation, which is unfortunate.\nI think it\u0027s fine for the sweeper to know that it is \"searching\" for a big enough slot for a specific allocation, but I don\u0027t like that the sweeper is the one actually doing the allocation.\nI consider replacing this with a callback that the ObjectAllocator will provide (e.g. rename the method to SweepWithCallback where the callback tells the sweeper whether to stop or keep sweeping; the implementation provided by ObjectAllocator could then try to allocate and store the address of the new allocation), but eventually determined that it was overkill and is not worth the performance cost.\nOn the other end of the spectrum, I considered making AllocateFromFreeList public and call it here directly, but didn\u0027t like having such an \"internal\" method available to users. Wrapping it with TryAllocationDuringSweep doesn\u0027t really change what users of ObjectAllocator can do, but it makes it clearer what this method is intended for.\n\nBottom line, I don\u0027t like that sweeper calls the ObjectAllocator here but didn\u0027t think the alternatives made much more sense.\nI\u0027m open to other ideas if you have any.",
+      "range": {
+        "startLine": 552,
+        "startChar": 30,
+        "endLine": 552,
+        "endChar": 54
+      },
+      "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
