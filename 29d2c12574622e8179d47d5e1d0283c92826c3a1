@@ -104,6 +104,24 @@
       "parentUuid": "aa9a0e94_af1c196d",
       "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87af86c7_bea3e1d5",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-01-26T11:59:58Z",
+      "side": 1,
+      "message": "Ah yes, thanks for this document! Always had trouble wrapping my head around this issue, let\u0027s see if I get this right :-)\n\nIIUC, MT (mksnapshot target) and TFT (turbofan target) can be different if:\n\n  - We have a simulator build, where MT needs to be the host but TFT is the target. Since we encode the target ISA into code sections meant for the host, that the simulator executes.\n\n  - We are cross-compiling *and* need to run startup code on the host. This puts us in the same situation where the simulator needs to run on the host and so MT !\u003d TFT for the host run.\n\nHowever in this case, we want to let turbofan generate JSCVT when targeting MacOS. So here we don\u0027t actually want to follow MT but TFT, sooo using the V8_TARGET_OS_MACOSX would be the correct thing to do.\n\nDoes that seem right to you?",
+      "parentUuid": "34020422_27ddb530",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
