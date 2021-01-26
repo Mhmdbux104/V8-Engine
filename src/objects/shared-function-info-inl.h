@@ -230,6 +230,9 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, has_optimized_at_least_once,
                     SharedFunctionInfo::HasOptimizedAtLeastOnceBit)
 
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, num_midtier_deopts,
+                    SharedFunctionInfo::NumMidtierDeoptsBits)
+
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, may_have_cached_code,
                     SharedFunctionInfo::MayHaveCachedCodeBit)
 
@@ -344,6 +347,13 @@ void SharedFunctionInfo::set_function_map_index(int index) {
 void SharedFunctionInfo::clear_padding() {
   memset(reinterpret_cast<void*>(this->address() + kSize), 0,
          kAlignedSize - kSize);
+}
+
+void SharedFunctionInfo::SaturatingIncrementMidtierDeopts() {
+  int count = num_midtier_deopts();
+  if (count < NumMidtierDeoptsBits::kMax - 1) {
+    set_num_midtier_deopts(count + 1);
+  }
 }
 
 void SharedFunctionInfo::UpdateFunctionMapIndex() {
