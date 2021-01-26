@@ -16,6 +16,23 @@
       "message": "Issues fixed, PTAL.\nChanges:\n- Fixed offset overflow in Liftoff,\n- Added protected loads and stores for SIMD instructions,\n- Fixed platform guards in src/api.",
       "revId": "302d46ecfd92b899400092effafc0b4122675d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef6b62a_d53ea0d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-26T17:13:32Z",
+      "side": 1,
+      "message": "The SIMD instructions in instruction selector and code generator LGTM, thanks Thibaud!",
+      "revId": "302d46ecfd92b899400092effafc0b4122675d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
