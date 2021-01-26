@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "497df012_587fb39d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-26T15:01:28Z",
+      "side": 1,
+      "message": "Done.\n\nThe generated header file includes lines like this:\n\n#ifdef CPPGC_CAGED_HEAP\n#error \"CPPGC_CAGED_HEAP is defined but is disabled by V8\u0027s GN build arguments\"\n#endif  // CPPGC_CAGED_HEAP\n\nFor negative defines, you get lines like this:\n\n#ifndef V8_ENABLE_CHECKS\n#define V8_ENABLE_CHECKS 1\n#else\n#if V8_ENABLE_CHECKS !\u003d 1\n#error \"V8_ENABLE_CHECKS defined but not set to 1\"\n#endif\n#endif  // V8_ENABLE_CHECKS\n\nSo it won\u0027t detect the case where -DV8_FOO isn\u0027t supplied but the header does define it, but it will detect where there\u0027s a -DV8_FOO and the header wants it to be unset.\n\nI guess I could change the generated header to a pure detector, but I think our mix of positive/negative defaults should detect any issues.",
+      "parentUuid": "a7e75b30_2632157b",
+      "range": {
+        "startLine": 12,
+        "startChar": 39,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "b262641704bd64f3ebc3d7fd05b1a5b9d44f43a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e6358d3_bc335e4e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
