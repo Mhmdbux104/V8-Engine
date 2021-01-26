@@ -3414,7 +3414,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 
         uint8_t bmask = static_cast<uint8_t>(0xff << shift);
         uint32_t mask = bmask << 24 | bmask << 16 | bmask << 8 | bmask;
-        __ movl(tmp, Immediate(mask));
+        __ Set(tmp, mask);
         __ Movd(tmp_simd, tmp);
         __ Pshufd(tmp_simd, tmp_simd, uint8_t{0});
         __ Pand(dst, tmp_simd);
@@ -3563,7 +3563,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 
         uint8_t bmask = 0xff >> shift;
         uint32_t mask = bmask << 24 | bmask << 16 | bmask << 8 | bmask;
-        __ movl(tmp, Immediate(mask));
+        __ Set(tmp, mask);
         __ Movd(tmp_simd, tmp);
         __ Pshufd(tmp_simd, tmp_simd, byte{0});
         __ Pand(dst, tmp_simd);
@@ -4410,7 +4410,7 @@ void CodeGenerator::AssembleBranchPoisoning(FlagsCondition condition,
   }
 
   condition = NegateFlagsCondition(condition);
-  __ movl(kScratchRegister, Immediate(0));
+  __ Set(kScratchRegister, 0);
   __ cmovq(FlagsConditionToCondition(condition), kSpeculationPoisonRegister,
            kScratchRegister);
 }
@@ -4487,11 +4487,11 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
   Register reg = i.OutputRegister(instr->OutputCount() - 1);
   if (condition == kUnorderedEqual) {
     __ j(parity_odd, &check, Label::kNear);
-    __ movl(reg, Immediate(0));
+    __ Set(reg, 0);
     __ jmp(&done, Label::kNear);
   } else if (condition == kUnorderedNotEqual) {
     __ j(parity_odd, &check, Label::kNear);
-    __ movl(reg, Immediate(1));
+    __ Set(reg, 1);
     __ jmp(&done, Label::kNear);
   }
   __ bind(&check);
@@ -4732,7 +4732,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     if (additional_pop_count->IsImmediate()) {
       DCHECK_EQ(g.ToConstant(additional_pop_count).ToInt32(), 0);
     } else if (__ emit_debug_code()) {
-      __ cmpq(g.ToRegister(additional_pop_count), Immediate(0));
+      __ Set(g.ToRegister(additional_pop_count), 0);
       __ Assert(equal, AbortReason::kUnexpectedAdditionalPopValue);
     }
   }
