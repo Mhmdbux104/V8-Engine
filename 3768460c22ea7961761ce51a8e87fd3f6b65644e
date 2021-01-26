@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34decec9_3db88869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-26T10:41:11Z",
+      "side": 1,
+      "message": "PTAL.\n\nCurrently this heuristic is turned off by default. I ran pinpoint with this heuristic and there seems to be a slight improvement in speedometer (1.4%) and the memory has regressed by 0.8% on desktop and improved by 0.3% on mobile. All these numbers are within noise range, so I was thinking we can just try enabling the flag to see performance on bots and decide if we want to enable it by default or not. \nIf it isn\u0027t looking good on default, this can be turned on for sparkplug only for now.\n\nThanks,\nMythri",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7492c4_8c168437",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-26T10:41:11Z",
+      "side": 1,
+      "message": "I will remove the TODO and the InitializeFeedbackCell in a followup cl. That cleanup is independent of the allocation heuristics.",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
