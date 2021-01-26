@@ -133,6 +133,28 @@ class HeapConsistency final {
 };
 
 /**
+ * Helpers to peek into heap-internal state.
+ */
+class V8_EXPORT HeapState final {
+ public:
+  /**
+   * \param heap_handle The corresponding heap.
+   * \returns true if the garbage collector is currently marking incrementally,
+   * and false otherwise.
+   */
+  static bool IsIncrementalMarking(HeapHandle& heap_handle);
+
+  /**
+   * \param heap_handle The corresponding heap.
+   * \returns true if allocations are allowed, and false otherwise.
+   */
+  static bool IsAllocationAllowed(HeapHandle& heap_handle);
+
+ private:
+  HeapState() = delete;
+};
+
+/**
  * Avoids invoking garbage collection finalizations. Already running garbage
  * collection phase are unaffected by this scope.
  *
