@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "76e7fd2909763b4c9735a8d7aa73f9b2e7262edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbac30a1_749307a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-26T22:41:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "76e7fd2909763b4c9735a8d7aa73f9b2e7262edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b2af5c_a689f58c",
+        "filename": "src/heap/cppgc/compaction-worklists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-26T22:41:51Z",
+      "side": 1,
+      "message": "This was based off what we have in MarkingWorklists.\nYou might want to make the same changes there as well.",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "76e7fd2909763b4c9735a8d7aa73f9b2e7262edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
