@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b506a2_f29f199c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-01-26T10:47:43Z",
+      "side": 1,
+      "message": "This is a g3 generated change that I\u0027ve copied into gerrit.",
+      "revId": "7bd926513fd3d1023bd74118e8be76b42d52af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
