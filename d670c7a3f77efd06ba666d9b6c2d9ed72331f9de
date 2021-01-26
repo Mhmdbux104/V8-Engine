@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2364de28_aefff395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-26T15:04:35Z",
+      "side": 1,
+      "message": "Let\u0027s try again. :-)\n\nThere was a problem with the GC: V8 expected that all arguments passed on the stack for a call made from JavaScript are tagged. This is not the case anymore if we inline the JS-to-Wasm wrapper.\nTo fix this, we need to store somehow the information that a call is made to Wasm.\n\nThis CL (in Patchset 2) fixes this storing a flag in the SafepointEntry, but probably it would be better to find a more compact representation for this information.\n\n\nhttps://docs.google.com/document/d/1mXxYnYN77tK-R1JOVo6tFG3jNpMzfueQN1Zp5h3r9aM/edit#",
+      "revId": "d670c7a3f77efd06ba666d9b6c2d9ed72331f9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
