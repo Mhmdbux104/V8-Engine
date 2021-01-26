@@ -16,6 +16,64 @@
       "message": "BTW, I\u0027ve gone ahead and done some initial benchmarking of this approach on facebook.com, plus a local microbenchmark in d8 with ~15,000 alive code objects (around the same as we see on FB). Here\u0027s what I\u0027ve found so far:\n\n- With 15k live code objects, ClearUnused converged at around 0.5 CPU-ms to sweep over.\n  - This may cause us to miss a sample or two at a high sampling frequency post-GC. Is this sufficient to motivate the complexity of going the alternate finalizer callback route?\n- Main-thread GC performance seems to be minimally affected.\n  - No difference in GC timings via RCS was observable on Facebook.\n  - GC tracing in the microbenchmark with 15,000 code objects seems to indicate a slight ~1 CPU-ms regression in main-thread GC time, mainly spent checking the weak references.\n\nLet me know your thoughts -- thanks!",
       "revId": "2339e7640c7b215bd04f9e334fbb18eaefe752e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18443d59_b05933c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-26T09:47:17Z",
+      "side": 1,
+      "message": "Thanks for measuring. The numbers look okay to me. Let\u0027s proceed with this approach and measure how it performs in production (https://bugs.chromium.org/p/v8/issues/detail?id\u003d11351).",
+      "parentUuid": "caf34860_79f19f78",
+      "revId": "2339e7640c7b215bd04f9e334fbb18eaefe752e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93e423f_95b960c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-26T09:47:17Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "2339e7640c7b215bd04f9e334fbb18eaefe752e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dab309e_2df2864c",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-26T09:47:17Z",
+      "side": 1,
+      "message": "Can we make this an ordinary field now instead of atomic?",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 28
+      },
+      "revId": "2339e7640c7b215bd04f9e334fbb18eaefe752e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
