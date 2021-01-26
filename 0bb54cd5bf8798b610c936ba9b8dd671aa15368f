@@ -488,6 +488,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad01d0f7_a3e84127",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-26T12:58:37Z",
+      "side": 1,
+      "message": "Update after fixed verify_csa trybot error:\nI have to use BitcastWordToTaggedSigned instead of BitcastWordToTagged. Because BitcastWordToTagged adds unexpected control and effect edges to the node and will cause verify_csa to fail.",
+      "parentUuid": "d05af99f_4d3b7e51",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d74435c_132b76cc",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 30
@@ -517,6 +541,24 @@
       "side": 1,
       "message": "Ah yes. Thanks for pointing this out.",
       "parentUuid": "7d74435c_132b76cc",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef2cd6c_583c4082",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-26T12:58:37Z",
+      "side": 1,
+      "message": "Looks like I still need to keep BitcastWordToTaggedSigned(packed) instead of returning packed directly. verify_csa complains that packed has type kWord64 but expects a taggeed type. So I have to do a word-to-tagged cast here.\n\nSame as above, I have to use BitcastWordToTaggedSigned instead of BitcastWordToTagged.",
+      "parentUuid": "4d7f2755_f9eb5da8",
       "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3566,6 +3608,30 @@
       "side": 1,
       "message": "Considering that, I think the existing approach with Relaxed_Load_Map_Word is okay.\n\nCould you please group all *_Map_Word functions together and add a comment for them explaining when to use them and when not?",
       "parentUuid": "b0d03053_a1b2b371",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e108ac67_1c2b6872",
+        "filename": "src/objects/tagged-field.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-01-26T12:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622771ad_fbf7be8f",
       "range": {
         "startLine": 49,
         "startChar": 18,
