@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65b9a94_28fc5fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-26T10:15:16Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s a quickfix for the misuse of embedder fields. Already talked to verwaest@ about a proper solution (dedicated instance type), which we will pursue later.\nPlease take a look.\n\ncheers,\nBenedikt",
+      "revId": "0afa3c34fed0924c203984f1f953ab44b3fc9270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
