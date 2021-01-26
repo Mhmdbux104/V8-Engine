@@ -16,6 +16,24 @@
       "message": "+Milad, this test case should help check the bug on ppc/s390.",
       "revId": "45e2ae023dc5d0764142bf6b0f552a111b192ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cea8d2_c3a6cbac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-01-26T18:44:15Z",
+      "side": 1,
+      "message": "Thanks for your help.",
+      "parentUuid": "9da18326_3bb09e0e",
+      "revId": "45e2ae023dc5d0764142bf6b0f552a111b192ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
