@@ -92,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6952fe61_c80d7e75",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-26T19:25:29Z",
+      "side": 1,
+      "message": "Good suggestion, fixed!",
+      "parentUuid": "e3307f9b_5e5ec58b",
+      "revId": "8493436bab7ca6aa4c535b7c9e37635ea4999ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "740de38d_6c97d9c1",
@@ -105,6 +123,24 @@
       "writtenOn": "2021-01-26T09:51:57Z",
       "side": 1,
       "message": "Looks sensible - thanks for finding this. Perhaps add a simple regression test in test/cctest/test-assembler-arm64.cc ?",
+      "revId": "8493436bab7ca6aa4c535b7c9e37635ea4999ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9dd3a84_070f52ce",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3859,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-26T19:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "740de38d_6c97d9c1",
       "revId": "8493436bab7ca6aa4c535b7c9e37635ea4999ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
