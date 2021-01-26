@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399d9c90_fb9ad2d7",
+        "filename": "test/intl/regress-11350.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-26T14:40:23Z",
+      "side": 1,
+      "message": "nit: line length off by one. Move \"-ms-metric\" to the second part?",
+      "range": {
+        "startLine": 7,
+        "startChar": 80,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "152ce59ef2a2de47926848b90f2c311d5eb53cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
