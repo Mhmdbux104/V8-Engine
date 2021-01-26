@@ -1652,6 +1652,8 @@ void Assembler::emit_mov(Operand dst, Register src, int size) {
 
 void Assembler::emit_mov(Register dst, Immediate value, int size) {
   EnsureSpace ensure_space(this);
+  // Use shorter xorl / Set(dst, 0);
+  DCHECK_NE(value.value_, 0);
   emit_rex(dst, size);
   if (size == kInt64Size) {
     emit(0xC7);
