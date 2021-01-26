@@ -832,24 +832,29 @@ TEST(BasicRTT) {
   //     return (ref.test local_struct local_rtt) +
   //            ((ref.cast local_struct local_rtt)[field0]);
   //   }
+  // local_rtt is stored either as an rtt with explicit depth, or without one.
   // The expected return value is 1+42 = 43.
-  const byte kRefCast = tester.DefineFunction(
-      tester.sigs.i_v(), {optref(type_index)},
-      {WASM_LET_1_I(
-          WASM_RTT(1, subtype_index),
-          WASM_RTT_SUB(subtype_index, WASM_RTT_CANON(type_index)),
-          WASM_LOCAL_SET(kStructIndexCode,
-                         WASM_STRUCT_NEW_WITH_RTT(
-                             subtype_index, WASM_I32V(11), WASM_I32V(42),
-                             WASM_LOCAL_GET(kRttIndexCode))),
-          WASM_I32_ADD(
-              WASM_REF_TEST(subtype_index, WASM_LOCAL_GET(kStructIndexCode),
-                            WASM_LOCAL_GET(kRttIndexCode)),
-              WASM_STRUCT_GET(
-                  subtype_index, kFieldIndex,
-                  WASM_REF_CAST(subtype_index, WASM_LOCAL_GET(kStructIndexCode),
-                                WASM_LOCAL_GET(kRttIndexCode)))),
+#define REF_TEST_CAST(rtt_type)                                               \
+  tester.DefineFunction(                                                      \
+      tester.sigs.i_v(), {optref(type_index)},                                \
+      {WASM_LET_1_I(                                                          \
+          WASM_SEQ(rtt_type),                                                 \
+          WASM_RTT_SUB(subtype_index, WASM_RTT_CANON(type_index)),            \
+          WASM_LOCAL_SET(kStructIndexCode,                                    \
+                         WASM_STRUCT_NEW_WITH_RTT(                            \
+                             subtype_index, WASM_I32V(11), WASM_I32V(42),     \
+                             WASM_LOCAL_GET(kRttIndexCode))),                 \
+          WASM_I32_ADD(                                                       \
+              WASM_REF_TEST(subtype_index, WASM_LOCAL_GET(kStructIndexCode),  \
+                            WASM_LOCAL_GET(kRttIndexCode)),                   \
+              WASM_STRUCT_GET(subtype_index, kFieldIndex,                     \
+                              WASM_REF_CAST(subtype_index,                    \
+                                            WASM_LOCAL_GET(kStructIndexCode), \
+                                            WASM_LOCAL_GET(kRttIndexCode)))), \
           kExprEnd)});
+
+  byte kRefCastWithDepth = REF_TEST_CAST(WASM_RTT_WITH_DEPTH(1, subtype_index));
+  byte kRefCast = REF_TEST_CAST(WASM_RTT(subtype_index));
 
   tester.CompileModule();
 
@@ -879,6 +884,7 @@ TEST(BasicRTT) {
   CHECK_EQ(Handle<WasmStruct>::cast(s)->map(), *map);
 
   tester.CheckResult(kRefCast, 43);
+  tester.CheckResult(kRefCastWithDepth, 43);
 }
 
 WASM_COMPILED_EXEC_TEST(ArrayNewMap) {
