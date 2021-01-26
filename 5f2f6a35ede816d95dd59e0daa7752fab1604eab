@@ -16,6 +16,23 @@
       "message": "PTAL\nThanks!",
       "revId": "5f2f6a35ede816d95dd59e0daa7752fab1604eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debafb5c_6508962e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-26T10:14:59Z",
+      "side": 1,
+      "message": "Thanks. +yyanagisawa@ is anything else required? Does the task account need to be added to some group?",
+      "revId": "5f2f6a35ede816d95dd59e0daa7752fab1604eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
