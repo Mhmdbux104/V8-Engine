@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "20ad5a243b5edc80389b65d1a88cb7bd37158008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60c1343_ce2b01ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-26T17:18:24Z",
+      "side": 1,
+      "message": "LGTM with one question",
+      "revId": "20ad5a243b5edc80389b65d1a88cb7bd37158008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7908d3_1bfc1d2a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-26T17:18:24Z",
+      "side": 1,
+      "message": "I\u0027m confused, shouldn\u0027t the old count be at least 2 to ensure that it doesn\u0027t drop to zero after the decrement?",
+      "revId": "20ad5a243b5edc80389b65d1a88cb7bd37158008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
