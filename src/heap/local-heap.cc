@@ -50,7 +50,8 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
       handles_(new LocalHandles),
       persistent_handles_(std::move(persistent_handles)),
       marking_barrier_(new MarkingBarrier(this)),
-      old_space_allocator_(this, heap->old_space()) {
+      old_space_allocator_(this, heap->old_space()),
+      map_space_allocator_(this, heap->map_space()) {
   heap_->safepoint()->AddLocalHeap(this, [this] {
     if (FLAG_local_heaps && !is_main_thread()) {
       WriteBarrier::SetForThread(marking_barrier_.get());
@@ -166,18 +167,22 @@ void LocalHeap::EnterSafepoint() {
 
 void LocalHeap::FreeLinearAllocationArea() {
   old_space_allocator_.FreeLinearAllocationArea();
+  map_space_allocator_.FreeLinearAllocationArea();
 }
 
 void LocalHeap::MakeLinearAllocationAreaIterable() {
   old_space_allocator_.MakeLinearAllocationAreaIterable();
+  map_space_allocator_.MakeLinearAllocationAreaIterable();
 }
 
 void LocalHeap::MarkLinearAllocationAreaBlack() {
   old_space_allocator_.MarkLinearAllocationAreaBlack();
+  map_space_allocator_.MarkLinearAllocationAreaBlack();
 }
 
 void LocalHeap::UnmarkLinearAllocationArea() {
   old_space_allocator_.UnmarkLinearAllocationArea();
+  map_space_allocator_.UnmarkLinearAllocationArea();
 }
 
 void LocalHeap::PerformCollection() {
