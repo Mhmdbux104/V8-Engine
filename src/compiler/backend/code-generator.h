@@ -161,7 +161,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
 
   // Record a safepoint with the given pointer map.
   void RecordSafepoint(ReferenceMap* references,
-                       Safepoint::DeoptMode deopt_mode);
+                       Safepoint::DeoptMode deopt_mode,
+                       bool is_wasm_call = false);
 
   Zone* zone() const { return zone_; }
   TurboAssembler* tasm() { return &tasm_; }
