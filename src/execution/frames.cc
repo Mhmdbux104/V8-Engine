@@ -928,7 +928,8 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
     code = entry->code;
     safepoint_entry = entry->safepoint_entry;
     stack_slots = code.stack_slots();
-    has_tagged_params = code.has_tagged_params();
+    has_tagged_params =
+        !safepoint_entry.is_wasm_call() && code.has_tagged_params();
   }
   uint32_t slot_space = stack_slots * kSystemPointerSize;
 

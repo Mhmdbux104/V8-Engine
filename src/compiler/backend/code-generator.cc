@@ -607,8 +607,10 @@ bool CodeGenerator::IsNextInAssemblyOrder(RpoNumber block) const {
 }
 
 void CodeGenerator::RecordSafepoint(ReferenceMap* references,
-                                    Safepoint::DeoptMode deopt_mode) {
-  Safepoint safepoint = safepoints()->DefineSafepoint(tasm(), deopt_mode);
+                                    Safepoint::DeoptMode deopt_mode,
+                                    bool is_wasm_call) {
+  Safepoint safepoint =
+      safepoints()->DefineSafepoint(tasm(), deopt_mode, is_wasm_call);
   int frame_header_offset = frame()->GetFixedSlotCount();
   for (const InstructionOperand& operand : references->reference_operands()) {
     if (operand.IsStackSlot()) {
@@ -1049,9 +1051,11 @@ Label* CodeGenerator::AddJumpTable(Label** targets, size_t target_count) {
 void CodeGenerator::RecordCallPosition(Instruction* instr) {
   const bool needs_frame_state =
       instr->HasCallDescriptorFlag(CallDescriptor::kNeedsFrameState);
-  RecordSafepoint(instr->reference_map(), needs_frame_state
-                                              ? Safepoint::kLazyDeopt
-                                              : Safepoint::kNoLazyDeopt);
+  ArchOpcode arch_opcode = ArchOpcodeField::decode(instr->opcode());
+  RecordSafepoint(
+      instr->reference_map(),
+      needs_frame_state ? Safepoint::kLazyDeopt : Safepoint::kNoLazyDeopt,
+      arch_opcode == kArchCallWasmFunction);
 
   if (instr->HasCallDescriptorFlag(CallDescriptor::kHasExceptionHandler)) {
     InstructionOperandConverter i(this, instr);
@@ -1192,6 +1196,14 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
     case FrameStateType::kBuiltinContinuation: {
       translation->BeginBuiltinContinuationFrame(bailout_id, shared_info_id,
                                                  height);
+      break;
+    }
+    case FrameStateType::kJSToWasmBuiltinContinuation: {
+      const JSToWasmFrameStateDescriptor* js_to_wasm_descriptor =
+          static_cast<const JSToWasmFrameStateDescriptor*>(descriptor);
+      translation->BeginJSToWasmBuiltinContinuationFrame(
+          bailout_id, shared_info_id, height,
+          js_to_wasm_descriptor->return_type());
       break;
     }
     case FrameStateType::kJavaScriptBuiltinContinuation: {
