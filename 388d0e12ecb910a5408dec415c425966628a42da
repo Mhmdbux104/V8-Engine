@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eca548_39b4b1d6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-26T15:35:34Z",
+      "side": 1,
+      "message": "Yes of course, already done that in PS7.",
+      "parentUuid": "6a84a52d_3278fbb2",
+      "revId": "388d0e12ecb910a5408dec415c425966628a42da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b505975_54d518f0",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-26T15:21:21Z",
       "side": 1,
       "message": "This should be false by default.",
+      "revId": "388d0e12ecb910a5408dec415c425966628a42da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f976801c_6b0f7970",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-26T15:35:34Z",
+      "side": 1,
+      "message": "Yes, it was just to do a CQ Dry run. Also done in PS#7.\n\nBy the way, is there a way to do a dry run setting specific flags?",
+      "parentUuid": "2b505975_54d518f0",
       "revId": "388d0e12ecb910a5408dec415c425966628a42da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
