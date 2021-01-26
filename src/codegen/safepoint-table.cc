@@ -89,9 +89,9 @@ void SafepointTable::PrintBits(std::ostream& os,  // NOLINT
 }
 
 Safepoint SafepointTableBuilder::DefineSafepoint(
-    Assembler* assembler, Safepoint::DeoptMode deopt_mode) {
-  deoptimization_info_.push_back(
-      DeoptimizationInfo(zone_, assembler->pc_offset_for_safepoint()));
+    Assembler* assembler, Safepoint::DeoptMode deopt_mode, bool is_wasm_call) {
+  deoptimization_info_.push_back(DeoptimizationInfo(
+      zone_, assembler->pc_offset_for_safepoint(), is_wasm_call));
   DeoptimizationInfo& new_info = deoptimization_info_.back();
   return Safepoint(new_info.indexes);
 }
@@ -141,11 +141,13 @@ void SafepointTableBuilder::Emit(Assembler* assembler, int bits_per_entry) {
   STATIC_ASSERT(SafepointTable::kPcOffset == 0 * kIntSize);
   STATIC_ASSERT(SafepointTable::kEncodedInfoOffset == 1 * kIntSize);
   STATIC_ASSERT(SafepointTable::kTrampolinePcOffset == 2 * kIntSize);
-  STATIC_ASSERT(SafepointTable::kFixedEntrySize == 3 * kIntSize);
+  STATIC_ASSERT(SafepointTable::kIsWasmCallOffset == 3 * kIntSize);
+  STATIC_ASSERT(SafepointTable::kFixedEntrySize == 4 * kIntSize);
   for (const DeoptimizationInfo& info : deoptimization_info_) {
     assembler->dd(info.pc);
     assembler->dd(info.deopt_index);
     assembler->dd(info.trampoline);
+    assembler->dd(info.is_wasm_call);
   }
 
   // Emit table of bitmaps.
@@ -194,6 +196,7 @@ void SafepointTableBuilder::RemoveDuplicates() {
 bool SafepointTableBuilder::IsIdenticalExceptForPc(
     const DeoptimizationInfo& info1, const DeoptimizationInfo& info2) const {
   if (info1.deopt_index != info2.deopt_index) return false;
+  if (info1.is_wasm_call != info2.is_wasm_call) return false;
 
   ZoneChunkList<int>* indexes1 = info1.indexes;
   ZoneChunkList<int>* indexes2 = info2.indexes;
