@@ -122,6 +122,24 @@
       "parentUuid": "34020422_27ddb530",
       "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb491bc_cc705cac",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-26T12:10:01Z",
+      "side": 1,
+      "message": "Yes everything related to V8 codegen should use V8_TARGET_ macros. --target-os and --target-cpu are only relevant for how embedded.S is generated. This is only needed for a very special build process, which builds and runs a custom snapshot generator on the host, and of course also builds V8 for the target.",
+      "parentUuid": "87af86c7_bea3e1d5",
+      "revId": "29d2c12574622e8179d47d5e1d0283c92826c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
