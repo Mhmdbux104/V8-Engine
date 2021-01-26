@@ -33,6 +33,23 @@
       "message": "Simulator LGTM",
       "revId": "8493436bab7ca6aa4c535b7c9e37635ea4999ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740de38d_6c97d9c1",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3859,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2021-01-26T09:51:57Z",
+      "side": 1,
+      "message": "Looks sensible - thanks for finding this. Perhaps add a simple regression test in test/cctest/test-assembler-arm64.cc ?",
+      "revId": "8493436bab7ca6aa4c535b7c9e37635ea4999ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
