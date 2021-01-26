@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd24a8b9_3956cf5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-26T16:17:15Z",
+      "side": 1,
+      "message": "We sure have a lot of those switch statements, don\u0027t we? :-) ",
+      "revId": "58032b1187c6a83e557e33d728dc941858b71c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f60d4b_495d7230",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4458,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-26T16:17:15Z",
+      "side": 1,
+      "message": "This won\u0027t work; step 4 needs the super types list in {tmp1}, so you can\u0027t clobber that here.\nI think we need a third temp register here, which is difficult because we\u0027re already using four registers (obj_reg, rtt_reg, tmp1, tmp2), and on ia32 we can\u0027t get more than that.\nOne solution would be to reload the super types list after line 4464, but that\u0027s a bit ugly because we need two loads (see steps 1+2 above).\nAnother solution would be to manually spill+restore some register (rtt_reg maybe?), see the use of `__ PushRegisters(saved_regs);` in CallRef() below for an example.\nOr maybe you could use `__ PeekToRegister(...)` to solve the problem, though I\u0027m not immediately sure how to do that...\n\nAlso, if this implementation passes tests as-is, then we need more tests. I\u0027d expect the load in line 4468 to segfault.",
+      "range": {
+        "startLine": 4458,
+        "startChar": 6,
+        "endLine": 4458,
+        "endChar": 50
+      },
+      "revId": "58032b1187c6a83e557e33d728dc941858b71c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c212015_2be18e57",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4460,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-26T16:17:15Z",
+      "side": 1,
+      "message": "You need a two-step load here, see steps 1+2 above: load the WasmTypeInfo from the RTT, then load the super types list from that.",
+      "range": {
+        "startLine": 4460,
+        "startChar": 27,
+        "endLine": 4460,
+        "endChar": 44
+      },
+      "revId": "58032b1187c6a83e557e33d728dc941858b71c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
