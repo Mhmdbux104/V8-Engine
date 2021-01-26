@@ -33,6 +33,23 @@
       "message": "Thanks. +yyanagisawa@ is anything else required? Does the task account need to be added to some group?",
       "revId": "5f2f6a35ede816d95dd59e0daa7752fab1604eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e78a592_2227f441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-01-26T10:19:36Z",
+      "side": 1,
+      "message": "lgtm.",
+      "revId": "5f2f6a35ede816d95dd59e0daa7752fab1604eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
