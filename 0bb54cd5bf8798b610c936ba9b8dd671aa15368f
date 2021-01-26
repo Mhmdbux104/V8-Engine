@@ -512,6 +512,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "351baf68_b3ae4526",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-26T13:08:30Z",
+      "side": 1,
+      "message": "I\u0027ll take a look at this because BitcastWordToTaggedSigned is wrong.",
+      "parentUuid": "ad01d0f7_a3e84127",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d74435c_132b76cc",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 30
