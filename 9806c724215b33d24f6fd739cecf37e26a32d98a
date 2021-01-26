@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eed4465_768c32bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-26T14:06:58Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "9806c724215b33d24f6fd739cecf37e26a32d98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2d484a_43dd8b89",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4454,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-26T14:06:58Z",
+      "side": 1,
+      "message": "I am not confident about this code due to my lack of Liftoff knowledge. PTAL.",
+      "revId": "9806c724215b33d24f6fd739cecf37e26a32d98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
