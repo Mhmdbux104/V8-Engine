@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea12b74c_cdb2659c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5753,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-26T13:58:20Z",
+      "side": 1,
+      "message": "They have a single call site for now, but they will have more once the new opcodes hit. I suggest instead we use a single length for the node vectors. Please confirm.",
+      "parentUuid": "f92da51a_8eab99e2",
+      "range": {
+        "startLine": 5753,
+        "startChar": 0,
+        "endLine": 5753,
+        "endChar": 61
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "666b33ef_f6fed314",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-25T20:50:38Z",
       "side": 1,
       "message": "nit: for readability, maybe add a comment `// succeed_if` before this line, and analogously before 5768 and 5777?",
+      "range": {
+        "startLine": 5759,
+        "startChar": 6,
+        "endLine": 5759,
+        "endChar": 36
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffef04b_f668caf0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5759,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-26T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666b33ef_f6fed314",
       "range": {
         "startLine": 5759,
         "startChar": 6,
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-25T20:50:38Z",
       "side": 1,
       "message": "Please extend this comment a bit:\n\n  // We have up to 5 control nodes to merge (5 calls to fail_if/fail_if_not\n  // in {TypeCheck} above); the EffectPhi needs an additional input.",
+      "range": {
+        "startLine": 5824,
+        "startChar": 19,
+        "endLine": 5824,
+        "endChar": 20
+      },
+      "revId": "8cd4bdb03f878b1119a595d370cb63a21effd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a7f128_91a0518f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5824,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-26T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce49ca6_610ee01c",
       "range": {
         "startLine": 5824,
         "startChar": 19,
