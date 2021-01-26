@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4046cee3_f1b3008c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-26T12:26:35Z",
+      "side": 1,
+      "message": "Sorry for the noise. I abandoned my reland.",
+      "revId": "d805cc3e7156eabece82ad9e9c8e2bf5af3863fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
