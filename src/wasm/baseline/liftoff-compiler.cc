@@ -494,6 +494,7 @@ class LiftoffCompiler {
       case ValueType::kRef:
       case ValueType::kOptRef:
       case ValueType::kRtt:
+      case ValueType::kRttWithDepth:
       case ValueType::kI8:
       case ValueType::kI16:
         if (FLAG_experimental_liftoff_extern_ref) return true;
@@ -4450,8 +4451,19 @@ class LiftoffCompiler {
     // Step 3: check the list's length.
     LiftoffRegister list_length = tmp2;
     __ LoadFixedArrayLengthAsInt32(list_length, tmp1.gp(), pinned);
-    __ emit_i32_cond_jumpi(kUnsignedLessEqual, no_match, list_length.gp(),
-                           rtt.type.depth());
+    if (rtt.type.has_depth()) {
+      __ emit_i32_cond_jumpi(kUnsignedLessEqual, no_match, list_length.gp(),
+                             rtt.type.depth());
+    } else {
+      LiftoffRegister rtt_supertype_length = tmp1;
+      __ LoadTaggedPointer(rtt_supertype_length.gp(), rtt_reg.gp(), no_reg,
+                           kSuperTypesOffset, pinned);
+      __ LoadFixedArrayLengthAsInt32(rtt_supertype_length,
+                                     rtt_supertype_length.gp(), pinned);
+      __ emit_cond_jump(kUnsignedLessEqual, no_match, kWasmI32,
+                        list_length.gp(), rtt_supertype_length.gp());
+    }
+
     // Step 4: load the candidate list slot into {tmp1}, and compare it.
     __ LoadTaggedPointer(
         tmp1.gp(), tmp1.gp(), no_reg,
@@ -5009,6 +5021,7 @@ class LiftoffCompiler {
       case ValueType::kOptRef:
         return LoadNullValue(reg.gp(), pinned);
       case ValueType::kRtt:
+      case ValueType::kRttWithDepth:
       case ValueType::kStmt:
       case ValueType::kBottom:
       case ValueType::kRef:
