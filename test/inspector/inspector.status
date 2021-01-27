@@ -181,4 +181,10 @@
   'runtime/evaluate-async': [SKIP],
 }], # asan == True
 
+##############################################################################
+['tsan == True || asan == True', {
+  # The test is slow(er than it already is) on sanitizers.
+  'debugger/wasm-step-a-lot': [SKIP],
+}],  # 'tsan == True || asan == True'
+
 ]
