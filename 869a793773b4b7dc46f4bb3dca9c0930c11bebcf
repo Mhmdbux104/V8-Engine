@@ -16,6 +16,23 @@
       "message": "PTAL. PS2 skips the new test on sanitizers. I added some tsan and asan bots to the CQ.",
       "revId": "869a793773b4b7dc46f4bb3dca9c0930c11bebcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e38a77e_d5f52c13",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-27T10:45:12Z",
+      "side": 1,
+      "message": "Why was this reverted?",
+      "revId": "869a793773b4b7dc46f4bb3dca9c0930c11bebcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
