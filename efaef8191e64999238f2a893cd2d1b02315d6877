@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab2f9d6_8168be3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5c11c5_7590acdd",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "Can this be refactored to call something like\n\n  Entry* FindEntry(size_t\u0026 entry_index)\n\nthat can be shared with Allocate?",
+      "range": {
+        "startLine": 156,
+        "startChar": 29,
+        "endLine": 156,
+        "endChar": 40
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacfa194_34e490b8",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "nit: Not a super fan of \"*IfRunning\" but we also use it for Finish below. Should we add it?",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 32
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a5e54c_629e2755",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "I was going to suggest adjusting the `InlinedFinalizationBuilder` to in addition return a maximum free list block to avoid the CanAllocate() at all. It looks like this would work nicely with FinalizePage() above, so I guess we cannot nicely do that?",
+      "range": {
+        "startLine": 554,
+        "startChar": 16,
+        "endLine": 554,
+        "endChar": 25
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de61461_8527035d",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "I think you could rewrite the test in a way that uses a regular GC (with incremental sweeping but the same DisableBackgroundTaskScope) and std::vector\u003cPersistent\u003e which doesn\u0027t require manually marking objects.\n\nIt\u0027s pulling in the marker as dependency but would avoid using vector\u003cMember\u003e (which is not really supported).\n\nwdyt?\n\nOtherwise, you could write vector\u003cUntracedMember\u003c\u003e\u003e.",
+      "range": {
+        "startLine": 286,
+        "startChar": 14,
+        "endLine": 286,
+        "endChar": 20
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749e4a5c_b2ac9286",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T11:32:10Z",
+      "side": 1,
+      "message": "There\u0027s a MarkObjectHelper() in case you leave the test in the same style.",
+      "range": {
+        "startLine": 298,
+        "startChar": 55,
+        "endLine": 298,
+        "endChar": 68
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
