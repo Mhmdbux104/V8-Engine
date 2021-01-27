@@ -33,6 +33,24 @@
       "message": "lgtm\n(this CL also aligns the library LivenessBroker with the blink version)",
       "revId": "ef47432b252c7ebfc53206198976e687c0f6746b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bef25a_02aee385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T07:57:21Z",
+      "side": 1,
+      "message": "Yip, I intentionally didn\u0027t add the WeakMember version in first place because I didn\u0027t see need (WeakMember are anyways cleared automatically). Oh well..",
+      "parentUuid": "476074f6_1b655459",
+      "revId": "ef47432b252c7ebfc53206198976e687c0f6746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
