@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adf1f60_1ebdde5b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-01-27T16:18:29Z",
+      "side": 0,
+      "message": "we may want to keep this one?",
+      "revId": "dc18dce635a3ebd71ac617fff0370185abdf973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
