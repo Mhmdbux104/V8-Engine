@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f5fd70_b328fafe",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-27T14:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598c9438_565850bb",
+      "range": {
+        "startLine": 1091,
+        "startChar": 40,
+        "endLine": 1091,
+        "endChar": 66
+      },
+      "revId": "e626eba81bcd9fc0536115bdb04c66081658413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcbccfbe_43dec72f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-27T13:52:36Z",
       "side": 1,
       "message": "Please add it also to this bot as it\u0027s added to its trybot counterpart v8_linux64_tsan_no_cm_rel_ng_triggered",
+      "range": {
+        "startLine": 1283,
+        "startChar": 2,
+        "endLine": 1283,
+        "endChar": 44
+      },
+      "revId": "e626eba81bcd9fc0536115bdb04c66081658413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df41616b_8357d472",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-27T14:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbccfbe_43dec72f",
       "range": {
         "startLine": 1283,
         "startChar": 2,
