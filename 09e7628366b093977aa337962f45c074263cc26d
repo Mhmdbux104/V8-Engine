@@ -18,6 +18,262 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8594b4d_d3ced5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "next round of comments",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3f4a51_af5258af",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Here and below, please use a shorter style of constructing locals:\n  PropertyDetails details(kData, ...);",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09c0d95_5cc6637e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Maybe something like this\n  // If the \"maybe_holder_or_constant\" in the handler is a smi, then it\u0027s guaranteed\n  // that it\u0027s not a holder object, but a constant value.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e91e87_d5442658",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Given that we have to load property details anyway a couple of lines earlier, we can simplify the code by removing kConstNormal value completely and using\n  IsPropertyDetailsConst(details)\nhere instead.",
+      "range": {
+        "startLine": 1084,
+        "startChar": 15,
+        "endLine": 1084,
+        "endChar": 26
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0359a4_3e32a201",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "TaggedEqual() doesn\u0027t handle the case where we have two different heap number objects but containing to the same number value. Please use this comparison instead:\n   BranchIfSameValue(current_value, value, \u0026done, miss, \n                            SameValueMode::kNumbersOnly);\nSee how it\u0027s used in handling stores to constant properties of fast objects.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d41a573_883b181a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bb57bc_a11f7591",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "I think we can merge this case with kNormal. See comments above.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b176449f_301b8035",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Same here, you should use BranchIfSameValue() instead.",
+      "range": {
+        "startLine": 870,
+        "startChar": 10,
+        "endLine": 870,
+        "endChar": 28
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e97a4ab_1c6e0766",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Suggestion to discuss:\nHow about keeping the old name and treating \"Fast\" in\nMakePrototypesFast(), SetShouldBeFastPrototypeMap() and should_be_fast_prototype_map() as \"the prototype is prepared according to V8_DICT_PROPERTY_CONST_TRACKING_BOOL flag\"?\nFor the V8_DICT_PROPERTY_CONST_TRACKING_BOOL case the preparation will ensure that\nthe prototype object and all its upper prototypes are already in dictionary mode (this would also handle the case that initial heap setup still creates objects with fast prototypes).\nThis would allow us to \nWe could even add a CHECK to object verifier that if the object is a prototype with should_be_fast_prototype_map() then it must be in dictionary mode.\n\nWe can keep this confusing name for now, until we stick with dictionary mode prototypes and then remove this logic completely.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf54de4_72e50b57",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4458,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "Given the suggestions above this will still be \"true\".",
+      "range": {
+        "startLine": 4458,
+        "startChar": 15,
+        "endLine": 4458,
+        "endChar": 52
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd6c830_413fbbdc",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "I think as a temporary mean we can say here\n  if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) return true;\n\nThe idea is that this would ensure that ALL prototype objects we care about have dictionary properties.\nSuch a change should have the following consequences:\n1) we could enable DCHECK in OptimizeAsPrototype().\n2) there will be garbage objects created during heap setup phase, but we can ignore that for now.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf1b7fb_8ef8851d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4487,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "I think if we make the changes suggested above we can enable this check.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd0724a9_d9c60c5b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "I think we can remove this check. Map::Copy() doesn\u0027t change anything in the map.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346ca080_62052155",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "It might be helpful to keep such functions as small as possible, i.e. containing just a singe LoadIC. So, here you could just\n  return o.z;\n\nand assertEquals() on the call site.",
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0033204_946d9702",
@@ -37,6 +293,47 @@
         "endLine": 37,
         "endChar": 42
       },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bec9bf8_e7671537",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "+1\nOr is your intention here to ensure that the feedback vector is created? Please add a comment if that\u0027s the case.",
+      "parentUuid": "c0033204_946d9702",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "09e7628366b093977aa337962f45c074263cc26d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049495d2_294021b4",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-01-27T13:49:23Z",
+      "side": 1,
+      "message": "let z \u003d read_z();\nassertEquals(1, z);",
       "revId": "09e7628366b093977aa337962f45c074263cc26d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
