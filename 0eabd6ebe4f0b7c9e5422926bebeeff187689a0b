@@ -63,6 +63,30 @@
       },
       "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54299737_ef030cb1",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-27T08:31:30Z",
+      "side": 1,
+      "message": "I considered something like that. I assume PeekFreeList checks whether we can allocate from the free list, in which it does 90% of the allocation. I didn\u0027t use this option because it felt weird to essentially allocate twice. I guess it\u0027s still better than the current implementation since, as you said, it is a slow path.\nI\u0027ll give it a try.",
+      "parentUuid": "98a99863_a557c537",
+      "range": {
+        "startLine": 552,
+        "startChar": 30,
+        "endLine": 552,
+        "endChar": 54
+      },
+      "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
