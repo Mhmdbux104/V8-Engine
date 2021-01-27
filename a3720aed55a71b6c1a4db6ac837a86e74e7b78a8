@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13a5cac_f6281b4b",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-27T08:20:33Z",
+      "side": 1,
+      "message": "We could probably steal a bit from the deopt index (\"encoded info\").\nBut did you consider Clemens\u0027s suggestion (from the doc) of checking on demand if the callee is wasm code?",
+      "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
