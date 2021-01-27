@@ -52,6 +52,24 @@
       "parentUuid": "bc26403e_3311806e",
       "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ab9c8d_624c642c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-27T14:37:55Z",
+      "side": 1,
+      "message": "That code doesn\u0027t look quite right.\n- We want to do SetOutput only once, and with kTagged representation.\n- To properly insert the conversion you have to create a replacement subgraph and then call DeferReplacement. The new subgraph should contain a clone of the original node and the conversion operation consuming that. You\u0027ll also need to replace all effect uses of the original node with the clone.",
+      "parentUuid": "6df7e40a_ce39976b",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
