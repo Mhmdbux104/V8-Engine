@@ -16,6 +16,24 @@
       "message": "WDYT about lowering the max code space limit in the test? Then we should be able to run fewer iterations and still expect it to crash if the code is not collected.",
       "revId": "789ef1e50debb5fe7ee1d75ce5012fb403724631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2e353d_bb4f78d9",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T11:43:41Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a great idea! I reduced it to 2MB now. 1MB would also be enough, but I am afraid that a too low limit might create flakes depending on GC timing.\n\nThis entry in the status file is removed now.",
+      "parentUuid": "29fcea3a_d70d4afa",
+      "revId": "789ef1e50debb5fe7ee1d75ce5012fb403724631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
