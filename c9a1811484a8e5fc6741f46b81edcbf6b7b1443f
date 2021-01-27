@@ -16,6 +16,29 @@
       "message": "I moved the serial number from the roots list to the isolate but that\u0027s causing tests to break. I\u0027d like to land this first before trying to fix the broken tests as it\u0027s a separate change and I don\u0027t want to keep rebasing this.",
       "revId": "c9a1811484a8e5fc6741f46b81edcbf6b7b1443f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a5cbf5_a64047cc",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-01-27T12:11:16Z",
+      "side": 1,
+      "message": "let\u0027s drop this, and use -1 and -2 as sentinel values.\n\nThis should simplify the code a bit, Smi::FromInt(-1) and Smi::FromInt(-2) should still work.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "c9a1811484a8e5fc6741f46b81edcbf6b7b1443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
