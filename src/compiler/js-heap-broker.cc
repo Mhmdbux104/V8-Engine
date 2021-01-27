@@ -1410,12 +1410,13 @@ void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
   CHECK_EQ(*descriptors, map->instance_descriptors(kRelaxedLoad));
 
   PropertyDescriptor d;
-  if (!FLAG_turbo_direct_heap_access)
+  if (!FLAG_turbo_direct_heap_access) {
     d.key = broker->GetOrCreateData(descriptors->GetKey(descriptor_index));
-  MaybeObject value = descriptors->GetValue(descriptor_index);
-  HeapObject obj;
-  if (value.GetHeapObjectIfStrong(&obj)) {
-    d.value = broker->GetOrCreateData(obj);
+    MaybeObject value = descriptors->GetValue(descriptor_index);
+    HeapObject obj;
+    if (value.GetHeapObjectIfStrong(&obj)) {
+      d.value = broker->GetOrCreateData(obj);
+    }
   }
   d.details = descriptors->GetDetails(descriptor_index);
   if (d.details.location() == kField) {
@@ -3619,24 +3620,7 @@ base::Optional<FeedbackVectorRef> FeedbackCellRef::value() const {
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
     InternalIndex descriptor_index) const {
-  if (data_->should_access_heap()) {
-    MaybeObject value =
-        object()->instance_descriptors(kRelaxedLoad).GetValue(descriptor_index);
-    HeapObject object;
-    if (value.GetHeapObjectIfStrong(&object)) {
-      return ObjectRef(broker(), broker()->CanonicalPersistentHandle((object)));
-    }
-    return base::nullopt;
-  }
-  ObjectData* value = data()
-                          ->AsMap()
-                          ->instance_descriptors()
-                          ->AsDescriptorArray()
-                          ->GetStrongValue(descriptor_index);
-  if (!value) {
-    return base::nullopt;
-  }
-  return ObjectRef(broker(), value);
+  return instance_descriptors().GetStrongValue(descriptor_index);
 }
 
 DescriptorArrayRef MapRef::instance_descriptors() const {
@@ -4060,6 +4044,24 @@ MapRef DescriptorArrayRef::FindFieldOwner(
   }
   return MapRef(broker(),
                 data()->AsDescriptorArray()->FindFieldOwner(descriptor_index));
+}
+
+base::Optional<ObjectRef> DescriptorArrayRef::GetStrongValue(
+    InternalIndex descriptor_index) const {
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    HeapObject heap_object;
+    if (object()
+            ->GetValue(descriptor_index)
+            .GetHeapObjectIfStrong(&heap_object)) {
+      return ObjectRef(broker(),
+                       broker()->CanonicalPersistentHandle(heap_object));
+    }
+    return base::nullopt;
+  }
+  ObjectData* value =
+      data()->AsDescriptorArray()->GetStrongValue(descriptor_index);
+  if (!value) return base::nullopt;
+  return ObjectRef(broker(), value);
 }
 
 base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
