@@ -33,6 +33,24 @@
       "message": "Nice, thanks for fixing the test as well!",
       "revId": "5dd09241f044c0d2641ee24fca4b55b5d1366dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e200a7aa_c90c1ff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T17:08:46Z",
+      "side": 1,
+      "message": "Feel free to LGTM if you took a look already :)",
+      "parentUuid": "7fc0ce54_c1e4133f",
+      "revId": "5dd09241f044c0d2641ee24fca4b55b5d1366dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
