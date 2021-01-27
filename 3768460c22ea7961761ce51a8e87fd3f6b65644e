@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8451c44f_03fd5314",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-27T11:46:11Z",
+      "side": 1,
+      "message": "I was thinking if we have a bit on SFI that says if feedback vector was allocated and using that bit to allocate feedback immediately might be a more general solution? That would work also when we want to learn from other Native contexts. That would also avoid cases where\nif bytecode was flushed for functions that never had feedback vector it may not be great to eagerly allocate one here. Added a TODO for now so we can investigate and pick the right solution here.\n\nAlso, not sure I understood how allocating FV here would avoid flushing. We do flush even when we have a FV.",
+      "parentUuid": "9ff86a8c_5d9d0b23",
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f7492c4_8c168437",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
@@ -109,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ae4e10_2c340a31",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-27T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aeb0388_a22fb680",
+      "range": {
+        "startLine": 277,
+        "startChar": 21,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde5e6c5_31547344",
@@ -132,6 +174,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e588cc_b6d72dd1",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-27T11:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde5e6c5_31547344",
+      "range": {
+        "startLine": 278,
+        "startChar": 58,
+        "endLine": 278,
+        "endChar": 59
+      },
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ebb1fee_49664591",
@@ -145,6 +211,30 @@
       "writtenOn": "2021-01-26T16:08:31Z",
       "side": 1,
       "message": "Any reason we are doing this heard or feedback_allocation_on_bytecode_size and on bytecode flush for the fixed budget case?",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 59
+      },
+      "revId": "3768460c22ea7961761ce51a8e87fd3f6b65644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6b660a_e518d89a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-27T11:46:11Z",
+      "side": 1,
+      "message": "Earlier, since it was a fixed budget we could just initialize when we create a feedback cell or  when we are clearing out FV. Now the budget depends on bytecode size and we don\u0027t know the bytecode size till we compile the SFI. Also we don\u0027t have bytecode when we reset FV after a bytecode flush. So we initialize it here when we compile after the bytecode flush.",
+      "parentUuid": "8ebb1fee_49664591",
       "range": {
         "startLine": 279,
         "startChar": 12,
