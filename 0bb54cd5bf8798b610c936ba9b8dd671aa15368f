@@ -536,6 +536,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76fbff22_4a520e8e",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-27T06:56:29Z",
+      "side": 1,
+      "message": "I\u0027m not getting any test failures with BitcastWordToTagged here.\n\n-- a/src/compiler/graph-assembler.cc\n+++ b/src/compiler/graph-assembler.cc\n@@ -536,7 +536,7 @@ TNode\u003cMap\u003e GraphAssembler::UnpackMapWord(Node* map_word) {\n   map_word \u003d BitcastTaggedToWordForTagAndSmiBits(map_word);\n   // TODO(wenyuzhao): Clear header metadata.\n   Node* map \u003d WordXor(map_word, IntPtrConstant(Internals::kMapWordXorMask));\n-  return TNode\u003cMap\u003e::UncheckedCast(BitcastWordToTaggedSigned(map));\n+  return TNode\u003cMap\u003e::UncheckedCast(BitcastWordToTagged(map));\n }",
+      "parentUuid": "351baf68_b3ae4526",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d74435c_132b76cc",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 30
