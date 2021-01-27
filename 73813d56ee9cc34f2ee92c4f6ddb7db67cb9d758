@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecaba7c_251d1b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-01-27T14:39:38Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the metrics.",
+      "revId": "73813d56ee9cc34f2ee92c4f6ddb7db67cb9d758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
