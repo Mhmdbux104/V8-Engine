@@ -50,6 +50,24 @@
       "message": "needed?",
       "revId": "2d426cd662f330b9cd9702b1739d76b2a9ed5f13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a1c5ea_6aadb01b",
+        "filename": "test/mjsunit/regress/regress-1170261.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-01-27T14:00:07Z",
+      "side": 1,
+      "message": "Yes, started from the clusterfuzz repro and simplified to this. Removing this line eliminated the crash.",
+      "parentUuid": "d9a00157_761cc23c",
+      "revId": "2d426cd662f330b9cd9702b1739d76b2a9ed5f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
