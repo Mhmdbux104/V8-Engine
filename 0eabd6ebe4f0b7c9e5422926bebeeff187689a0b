@@ -39,6 +39,30 @@
       },
       "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a99863_a557c537",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T08:19:18Z",
+      "side": 1,
+      "message": "I think there\u0027s a slightly better way to do this, considering that we are already running in a slow path and can afford another check.\n\nObjectAllocator:\n  if (EagerSweepOnAllocation(requested_size)) {\n    result \u003d AllocateFromFreeList()\n    CHECK(result)\n    ...\n  }\n\nSweeper::EagerSweepOnAllocation(requested_size):\n  bool found \u003d false;\n  do {\n    SweepPage();\n    found \u003d PeekFreeList(requested_size)\n  } while (!found);\n  return found\n\nNow, PeekFreeList() is accessing a free list on a Space from a sweeper, which is still not ideal but better than providing an allocation method.\n\nThis can be worked around if SweepPage() returns the maximum block it freed.\n\nIIRC, then V8 does something similar (even though the sweeper and the allocator are tangled in other ways).",
+      "parentUuid": "0eaa1580_5781e5a0",
+      "range": {
+        "startLine": 552,
+        "startChar": 30,
+        "endLine": 552,
+        "endChar": 54
+      },
+      "revId": "0eabd6ebe4f0b7c9e5422926bebeeff187689a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
