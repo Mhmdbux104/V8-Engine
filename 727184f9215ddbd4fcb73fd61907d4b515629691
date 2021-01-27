@@ -50,6 +50,23 @@
       "message": "I\u0027ll wait a day for possible comments from Ulan/Shu.",
       "revId": "727184f9215ddbd4fcb73fd61907d4b515629691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a794dfe1_14bf23cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-27T16:23:54Z",
+      "side": 1,
+      "message": "gc flags lgtm, thanks!",
+      "revId": "727184f9215ddbd4fcb73fd61907d4b515629691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
