@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d87e714_3bc41b06",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4458,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-27T08:38:35Z",
+      "side": 1,
+      "message": "I decided to remove Liftoff support for now. Let\u0027s do it later. Agreed that the tests were not enough, in fact, I had a similar bug in turbofan as well. I added tests that hopefully provide good coverage.",
+      "parentUuid": "45f60d4b_495d7230",
+      "range": {
+        "startLine": 4458,
+        "startChar": 6,
+        "endLine": 4458,
+        "endChar": 50
+      },
+      "revId": "58032b1187c6a83e557e33d728dc941858b71c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c212015_2be18e57",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-26T16:17:15Z",
       "side": 1,
       "message": "You need a two-step load here, see steps 1+2 above: load the WasmTypeInfo from the RTT, then load the super types list from that.",
+      "range": {
+        "startLine": 4460,
+        "startChar": 27,
+        "endLine": 4460,
+        "endChar": 44
+      },
+      "revId": "58032b1187c6a83e557e33d728dc941858b71c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33ca780_1d695515",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4460,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-01-27T08:38:35Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "5c212015_2be18e57",
       "range": {
         "startLine": 4460,
         "startChar": 27,
