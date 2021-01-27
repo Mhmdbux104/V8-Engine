@@ -33,6 +33,24 @@
       "message": "Not sure if changing the bounds is supported (Michael, do you know?). The safest would be to introduce a new histograms and remove the old ones.\n\n",
       "revId": "a24163803423dc7f492100ab6810159dc1bc9dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fe1585_591c992f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T14:07:34Z",
+      "side": 1,
+      "message": "It should go into a new histogram then :/\n\nhttps://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#revising-histograms",
+      "parentUuid": "3b74030c_e928f057",
+      "revId": "a24163803423dc7f492100ab6810159dc1bc9dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
