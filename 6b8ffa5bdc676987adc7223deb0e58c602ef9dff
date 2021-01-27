@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c06226d_ef1bd554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T14:30:19Z",
+      "side": 1,
+      "message": "lgtm\n\nUlan: FYI",
+      "revId": "6b8ffa5bdc676987adc7223deb0e58c602ef9dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e864b7c_6a73a1cf",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-27T14:30:19Z",
+      "side": 1,
+      "message": "DCHECK_LE",
+      "range": {
+        "startLine": 426,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 8
+      },
+      "revId": "6b8ffa5bdc676987adc7223deb0e58c602ef9dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
