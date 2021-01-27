@@ -41,6 +41,11 @@ class SweeperTest : public testing::TestWithHeap {
   SweeperTest() { g_destructor_callcount = 0; }
 
   void Sweep() {
+    StartSweeping(Sweeper::SweepingConfig::SweepingType::kAtomic);
+    FinishSweeping();
+  }
+
+  void StartSweeping(Sweeper::SweepingConfig::SweepingType sweeping_type) {
     Heap* heap = Heap::From(GetHeap());
     ResetLinearAllocationBuffers();
     Sweeper& sweeper = heap->sweeper();
@@ -51,11 +56,12 @@ class SweeperTest : public testing::TestWithHeap {
         GarbageCollector::Config::IsForcedGC::kNotForced);
     heap->stats_collector()->NotifyMarkingCompleted(0);
     const Sweeper::SweepingConfig sweeping_config{
-        Sweeper::SweepingConfig::SweepingType::kAtomic,
+        sweeping_type,
         Sweeper::SweepingConfig::CompactableSpaceHandling::kSweep};
     sweeper.Start(sweeping_config);
-    sweeper.FinishIfRunning();
   }
+
+  void FinishSweeping() { Heap::From(GetHeap())->sweeper().FinishIfRunning(); }
 
   void MarkObject(void* payload) {
     HeapObjectHeader& header = HeapObjectHeader::FromPayload(payload);
@@ -267,6 +273,63 @@ TEST_F(SweeperTest, UnmarkObjects) {
   EXPECT_TRUE(normal_object_header.IsMarked());
   EXPECT_TRUE(large_object_header.IsMarked());
 #endif
+}
+
+TEST_F(SweeperTest, LazySweepingDuringAllocation) {
+  using GCedObject = GCed<256>;
+  static const size_t kObjectsPerPage =
+      NormalPage::PayloadSize() /
+      (sizeof(GCedObject) + sizeof(HeapObjectHeader));
+  // This test expects each page contain at least 2 objects.
+  DCHECK_LT(2u, kObjectsPerPage);
+  PreciseGC();
+  std::vector<Member<GCedObject>> first_page;
+  for (size_t i = 0; i < kObjectsPerPage; ++i) {
+    first_page.push_back(
+        MakeGarbageCollected<GCedObject>(GetAllocationHandle()));
+  }
+  std::vector<Member<GCedObject>> second_page;
+  for (size_t i = 0; i < kObjectsPerPage; ++i) {
+    second_page.push_back(
+        MakeGarbageCollected<GCedObject>(GetAllocationHandle()));
+  }
+  HeapObjectHeader::FromPayload(first_page[0].Get()).TryMarkAtomic();
+  for (size_t i = 2; i < kObjectsPerPage; ++i) {
+    HeapObjectHeader::FromPayload(first_page[i].Get()).TryMarkAtomic();
+  }
+  HeapObjectHeader::FromPayload(second_page[0].Get()).TryMarkAtomic();
+  for (size_t i = 2; i < kObjectsPerPage; ++i) {
+    HeapObjectHeader::FromPayload(second_page[i].Get()).TryMarkAtomic();
+  }
+  testing::TestPlatform::DisableBackgroundTasksScope no_concurrent_sweep_scope(
+      GetPlatformHandle().get());
+  g_destructor_callcount = 0;
+  GCedObject* expected_address1 = first_page[1].Get();
+  GCedObject* expected_address2 = second_page[1].Get();
+  StartSweeping(
+      Sweeper::SweepingConfig::SweepingType::kIncrementalAndConcurrent);
+  // Incremetal sweeping is active and the space should have two pages with
+  // no room for an additional GCedObject. Allocating a new GCedObject should
+  // trigger sweeping. All objects other than the 2nd object on each page are
+  // marked. Lazy sweeping on allocation should reclaim the object on one of
+  // the pages and reuse its memory. The object on the other page should remain
+  // un-reclaimed. To confirm: the newly object will be allcoated at one of the
+  // expected addresses and the GCedObject destructor is only called once.
+  GCedObject* new_object1 =
+      MakeGarbageCollected<GCedObject>(GetAllocationHandle());
+  EXPECT_EQ(1u, g_destructor_callcount);
+  EXPECT_TRUE((new_object1 == expected_address1) ||
+              (new_object1 == expected_address2));
+  // Allocating again should reclaim the other unmarked object and reuse its
+  // memory. The destructor will be called again and the new object will be
+  // allocated in one of the expected addresses but not the same one as before.
+  GCedObject* new_object2 =
+      MakeGarbageCollected<GCedObject>(GetAllocationHandle());
+  EXPECT_EQ(2u, g_destructor_callcount);
+  EXPECT_TRUE((new_object2 == expected_address1) ||
+              (new_object2 == expected_address2));
+  EXPECT_NE(new_object1, new_object2);
+  FinishSweeping();
 }
 
 }  // namespace internal
