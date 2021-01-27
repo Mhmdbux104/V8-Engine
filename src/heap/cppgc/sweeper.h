@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "include/cppgc/heap.h"
+#include "include/cppgc/internal/gc-info.h"
 #include "src/base/macros.h"
 
 namespace cppgc {
@@ -19,6 +20,7 @@ namespace internal {
 class StatsCollector;
 class RawHeap;
 class ConcurrentSweeperTest;
+class NormalPageSpace;
 
 class V8_EXPORT_PRIVATE Sweeper final {
  public:
@@ -41,6 +43,10 @@ class V8_EXPORT_PRIVATE Sweeper final {
   void Start(SweepingConfig);
   void FinishIfRunning();
   void NotifyDoneIfNeeded();
+  // SweepForAllocationIfRunning sweeps the given |space| until a slot that can
+  // fit an allocation of size |size| is found. Returns true if a slot was
+  // found.
+  bool SweepForAllocationIfRunning(NormalPageSpace* space, size_t size);
 
   bool IsSweepingOnMutatorThread() const;
 
