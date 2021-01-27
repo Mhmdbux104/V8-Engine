@@ -6,6 +6,7 @@
 
 #include <iomanip>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/flags.h"
 #include "src/codegen/tick-counter.h"
 #include "src/compiler/common-operator.h"
