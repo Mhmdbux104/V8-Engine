@@ -34,6 +34,24 @@
       "parentUuid": "a13a5cac_f6281b4b",
       "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d650d2_b7ca1401",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T15:58:23Z",
+      "side": 1,
+      "message": "Since we already do a lookup in IterateCompiledFrame (for the current pc instead of the callee_pc) it shouldn\u0027t be a problem to do another lookup.",
+      "parentUuid": "cc0faab8_144cacdf",
+      "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
