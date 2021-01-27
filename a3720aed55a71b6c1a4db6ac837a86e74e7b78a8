@@ -16,6 +16,24 @@
       "message": "We could probably steal a bit from the deopt index (\"encoded info\").\nBut did you consider Clemens\u0027s suggestion (from the doc) of checking on demand if the callee is wasm code?",
       "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0faab8_144cacdf",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-27T14:00:51Z",
+      "side": 1,
+      "message": "Clemens\u0027 idea works very well, the changing becomes as simple as adding this to CommonFrame::IterateCompiledFrame:\n\n      wasm::WasmCode* wasm_callee \u003d\n          callee_pc() !\u003d kNullAddress\n              ? isolate()-\u003ewasm_engine()-\u003ecode_manager()-\u003eLookupCode(\n                    callee_pc())\n              : nullptr;\n      bool is_wasm_call \u003d (wasm_callee !\u003d nullptr);\n\nand we have a valid callee_pc() for Wasm calls.\nThe only concern could be the time spent for the lookup. It should not be huge, but there would still be a lookup for each stack frame, and we don\u0027t want to slow down GC.\nI\u0027ll run a few benchmarks. What would be a good benchmark to detect regression in the speed of GC?",
+      "parentUuid": "a13a5cac_f6281b4b",
+      "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

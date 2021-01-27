@@ -16,6 +16,24 @@
       "message": "Could you check how this change to the GC interacts with WebAssembly return calls? For a return call, the parameter area would get overwritten with the parameters for the return-callee. In other words, for a return call the parameters may get written into the JavaScript frame. It will be especially interesting when the return-callee has externref parameters.\nFor WebAssembly to WebAssembly calls, the parameter area is actually scanned by the GC as part of the callee frame, not as part of the caller frame, even though the parameter area is considered a part of the caller frame. It could be that with the wrapper inlining, the return-callee would just visit the parameter area of the JavaScript frame, and everything would work just fine. However, it would be better to check that and add tests.\nFor the tests it would be good if they were mjsunit tests, so that the fuzzer can pick them up to build even more test.",
       "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1754c383_0382e9de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-27T14:00:51Z",
+      "side": 1,
+      "message": "I am not sure I have all the context here, but with the inlining of the Wasm wrapper we are only dealing with JS-\u003eWasm calls, while Wasm tail calls are only Wasm-\u003eWasm calls, so we would still have the Wasm frame for the caller.\nIs there a way to have tail calls from JS to Wasm?",
+      "parentUuid": "9b6812c1_7c116320",
+      "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
