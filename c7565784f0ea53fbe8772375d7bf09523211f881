@@ -33,6 +33,23 @@
       "message": "joyee, leszeks, ptal",
       "revId": "c7565784f0ea53fbe8772375d7bf09523211f881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43240d8e_3a94d2d8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4210,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-01-27T15:09:14Z",
+      "side": 1,
+      "message": "According to https://tc39.es/proposal-private-methods/#sec-privatefieldget, if the receiver does not actually have a brand, then it should error first on the brand check (instead of erroring on the missing setter/invalid write to private method). In reality, these are all just TypeErrors, do we care about whether the order is reflected in the error message?",
+      "revId": "c7565784f0ea53fbe8772375d7bf09523211f881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
