@@ -24,6 +24,10 @@
   # The initial CL only fixed the crash. The test still causes an endless
   # loop instead of properly reporting a RangeError for a stack overflow.
   'regress/regress-crbug-1080638': [SKIP],
+
+  # This test is slow (as it checks that we do not run OOM), thus skip it in
+  # slower variants and on sanitizers.
+  'debugger/wasm-step-a-lot': [SLOW, ['tsan = True || asan = True', SKIP]]
 }],  # ALWAYS
 
 ##############################################################################
