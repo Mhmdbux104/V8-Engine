@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97955ef6_47246478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-27T16:45:37Z",
+      "side": 1,
+      "message": "Infra and test changes lgtm. The remaining test failures look like related to flag incompatibility. I.e. something should be incompatible but isn\u0027t? Or the other way around?",
+      "revId": "669902e5e4bc90b40a411e6f368cef98ff4eccda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
