@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c29b378_785ac2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-01-27T00:27:12Z",
+      "side": 1,
+      "message": "This got reverted due to many thread-sanitizer failures. See links below for more details:\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN/35141/overview\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20TSAN%20-%20stress-incremental-marking/1770/overview\n",
+      "revId": "3a405b01ba882b2013212e3672a190dc35e26ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
