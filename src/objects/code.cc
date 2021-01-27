@@ -861,6 +861,14 @@ bool DependentCode::MarkCodeForDeoptimization(
     Code code = Code::cast(obj->GetHeapObjectAssumeWeak());
     if (!code.marked_for_deoptimization()) {
       code.SetMarkedForDeoptimization(DependencyGroupName(group));
+      Object maybe_data = code.deoptimization_data();
+      if (maybe_data != ReadOnlyRoots(code.GetIsolate()).empty_fixed_array()) {
+        DeoptimizationData deopt_data = DeoptimizationData::cast(maybe_data);
+        Object sfi = deopt_data.SharedFunctionInfo();
+        if (sfi.IsSharedFunctionInfo()) {
+          SharedFunctionInfo::cast(sfi).SaturatingIncrementMidtierDeopts();
+        }
+      }
       marked = true;
     }
   }

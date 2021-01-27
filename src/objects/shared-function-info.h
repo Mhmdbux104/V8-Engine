@@ -394,6 +394,12 @@ class SharedFunctionInfo
   // guide native-context-independent codegen.
   DECL_BOOLEAN_ACCESSORS(has_optimized_at_least_once)
 
+  // Counts number of midtier deopts that happened on this function. This value
+  // is used to determine how many ticks we need to wait before re-optimizing
+  // again. This is on SFI, so we can learn across native contexts.
+  DECL_INT32_ACCESSORS(num_midtier_deopts)
+  inline void SaturatingIncrementMidtierDeopts();
+
   // True if a Code object associated with this SFI has been inserted into the
   // compilation cache. Note that the cache entry may be removed by aging,
   // hence the 'may'.
