@@ -16,6 +16,24 @@
       "message": "Nice!\nI never knew that the interpreter calls out to C functions for the conversions.\nDo you think it would be possible to replace more stuff, to get rid of CallExternalFloatToIntFunction completely?",
       "revId": "c5ee15b43121feba20824211bfba803a64f404ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84644b55_9a504727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-27T17:24:18Z",
+      "side": 1,
+      "message": "For CallExternalFloatToIntFunction specifically, there\u0027s nothing we can immediately reuse, since we need to set the trap reason, but we can probably inline that to something like:\n\nif (base::IsValueInRangeForNumericType\u003cdst\u003e(src)) {\n  static_cast\u003cdst\u003e(src);\n} else {\n  *trap \u003d something\n}\n\nThat way we save writing src to Address and then later reading it out again inside the float_to_int_wrappers.\nThat should help get rid of CallExternalFloatToIntFunction. I can do that in a follow-up.",
+      "parentUuid": "af2e56da_1d32c479",
+      "revId": "c5ee15b43121feba20824211bfba803a64f404ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
