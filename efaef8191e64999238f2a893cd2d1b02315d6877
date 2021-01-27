@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76090647_f4a89454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-01-27T11:39:52Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4256d547_7af54eb4",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-01-27T11:39:52Z",
+      "side": 1,
+      "message": "tiny nit: can we move index initialization to the scope of the for loop?\ni.e. for (size_t index_\u003d...)",
+      "range": {
+        "startLine": 155,
+        "startChar": 9,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5c11c5_7590acdd",
@@ -31,6 +71,30 @@
       "writtenOn": "2021-01-27T11:32:10Z",
       "side": 1,
       "message": "Can this be refactored to call something like\n\n  Entry* FindEntry(size_t\u0026 entry_index)\n\nthat can be shared with Allocate?",
+      "range": {
+        "startLine": 156,
+        "startChar": 29,
+        "endLine": 156,
+        "endChar": 40
+      },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b895b2_9d54c8c7",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-01-27T11:39:52Z",
+      "side": 1,
+      "message": "+1, if possible",
+      "parentUuid": "1a5c11c5_7590acdd",
       "range": {
         "startLine": 156,
         "startChar": 29,
@@ -60,6 +124,23 @@
         "endLine": 140,
         "endChar": 32
       },
+      "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3968d1_1001e558",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-01-27T11:39:52Z",
+      "side": 1,
+      "message": "tiny nit: can we add a comment here to complement the previous comment, e.g.:\n\"Then, help out the concurrent sweeper.\".",
       "revId": "efaef8191e64999238f2a893cd2d1b02315d6877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
