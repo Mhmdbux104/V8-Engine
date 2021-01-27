@@ -68,6 +68,24 @@
       "message": "LGTM\n\nOnCompilationStopped is quite a generic name for a function which just submits detected features. I would like something like \"SubmitDetectedFeatures\" more. On the other hands, this is a naming discussion, so please feel free to ignore this comment.",
       "revId": "5dd09241f044c0d2641ee24fca4b55b5d1366dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916ef0bb_19063fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T17:35:34Z",
+      "side": 1,
+      "message": "Yeah, that function used to do more. I will upload a follow-up to rename it.",
+      "parentUuid": "56491e8f_2218c9bd",
+      "revId": "5dd09241f044c0d2641ee24fca4b55b5d1366dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
