@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420c32d5_8309fe11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T10:35:27Z",
+      "side": 1,
+      "message": "PTAL. PS2 skips the new test on sanitizers. I added some tsan and asan bots to the CQ.",
+      "revId": "869a793773b4b7dc46f4bb3dca9c0930c11bebcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
