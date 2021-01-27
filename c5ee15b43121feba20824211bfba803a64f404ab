@@ -34,6 +34,24 @@
       "parentUuid": "af2e56da_1d32c479",
       "revId": "c5ee15b43121feba20824211bfba803a64f404ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e63bdf1_44b64144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-27T17:33:44Z",
+      "side": 1,
+      "message": "Yeah, I think the interpreter should be pretty much self-contained, such that it can serve as an independent reference implementation.\nOnly do it if you feel like it though. It\u0027s nothing urgent.",
+      "parentUuid": "84644b55_9a504727",
+      "revId": "c5ee15b43121feba20824211bfba803a64f404ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
