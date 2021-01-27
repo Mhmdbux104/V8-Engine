@@ -70,6 +70,24 @@
       "parentUuid": "6df7e40a_ce39976b",
       "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba8a5b5_0742064a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5086,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-01-27T14:43:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the output of the FastApiCall node itself always be tagged, since it could contain a fallback c++ call? I feel like the conversions should be directly on the output of the c call.",
+      "parentUuid": "e1ab9c8d_624c642c",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
