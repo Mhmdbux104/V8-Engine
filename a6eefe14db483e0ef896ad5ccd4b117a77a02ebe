@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f46f7b7_bf13d55d",
+        "filename": "test/mjsunit/regress/wasm/regress-1161555.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-27T08:13:36Z",
+      "side": 1,
+      "message": "nit: Guess this line is not required. The fuzzer will add those lines when creating new test cases. Having some in original test cases is confusing (though there\u0027s code in the fuzzer to detect and neuter exactly those, so not so important).",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "a6eefe14db483e0ef896ad5ccd4b117a77a02ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
