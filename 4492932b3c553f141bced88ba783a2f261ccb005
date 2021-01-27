@@ -34,6 +34,24 @@
       "parentUuid": "9b6812c1_7c116320",
       "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19ba5e2_0dda4674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-01-27T17:10:05Z",
+      "side": 1,
+      "message": "A function accesses two areas on the stack: the parameter area where parameters passed to the function are stored, and the spill area where the function can put its own values. In V8, however, only the spill area belongs to the stack frame of the function. The parameter area belongs to the stack frame of the caller. If the function is a wasm function, the caller is a js function, and the js-to-wasm wrapper was inlined, then the parameter area belongs to a js function. When the wasm function now return-calls another wasm function, then the wasm function would store the parameters for the callee function into the parameter area of the js function, so that the callee function can return directly to the js function. The parameters passed to the callee function may contain externrefs, i.e. references that have to be scanned by the GC. This would mean that after the return call, the parameter area of the js function would contain references that have to be scanned, even though when the js function initially called the wasm function, no references were passed as parameters.\n\nFortunately this does not seem to be a problem. The parameter area of a WebAssembly function is scanned together with the spill area (see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/frames.cc;l\u003d1027;drc\u003d957d872bf5cd6a38f687535d1f70b0594f47f09a). A WebAssembly function never scans the parameters that it passes to a callee, just the parameters passed to itself. With your fix, also the js function does not scan the parameters it passes to wasm functions, but the wasm function would scan the parameters passed to it. In that sense, the change here should already be sufficient even for inlining js-to-wasm wrappers with externref parameters.",
+      "parentUuid": "1754c383_0382e9de",
+      "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
