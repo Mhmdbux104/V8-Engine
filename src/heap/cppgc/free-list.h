@@ -32,6 +32,10 @@ class V8_EXPORT_PRIVATE FreeList {
   // Allocates entries which are at least of the provided size.
   Block Allocate(size_t);
 
+  // Returns true if it is possible to allocate a block of size at least
+  // |allocation_size| from the free list.
+  bool CanAllocate(size_t allocation_size);
+
   // Adds block to the freelist. The minimal block size is two words.
   void Add(Block);
 

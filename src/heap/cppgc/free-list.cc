@@ -148,6 +148,27 @@ FreeList::Block FreeList::Allocate(size_t allocation_size) {
   return {nullptr, 0u};
 }
 
+bool FreeList::CanAllocate(size_t allocation_size) {
+  // This method uses the same search algorithm as FreeList::Allocate.
+  // bucket_size represents minimal size of entries in a bucket.
+  size_t bucket_size = static_cast<size_t>(1) << biggest_free_list_index_;
+  size_t index = biggest_free_list_index_;
+  for (; index > 0; --index, bucket_size >>= 1) {
+    DCHECK(IsConsistent(index));
+    Entry* entry = free_list_heads_[index];
+    if (allocation_size > bucket_size) {
+      // Final bucket candidate; check initial entry if it is able
+      // to service this allocation. Do not perform a linear scan,
+      // as it is considered too costly.
+      if (!entry || entry->GetSize() < allocation_size) break;
+    }
+    if (entry) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void FreeList::Clear() {
   std::fill(free_list_heads_.begin(), free_list_heads_.end(), nullptr);
   std::fill(free_list_tails_.begin(), free_list_tails_.end(), nullptr);
