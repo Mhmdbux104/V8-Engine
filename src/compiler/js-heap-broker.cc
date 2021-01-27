@@ -1024,7 +1024,6 @@ struct PropertyDescriptor {
   FieldIndex field_index;
   ObjectData* field_owner = nullptr;
   ObjectData* field_type = nullptr;
-  bool is_unboxed_double_field = false;
 };
 
 class MapData : public HeapObjectData {
@@ -1380,10 +1379,6 @@ class DescriptorArrayData : public HeapObjectData {
     return contents_.at(descriptor_index.as_int()).field_type;
   }
 
-  bool IsUnboxedDoubleField(InternalIndex descriptor_index) const {
-    return contents_.at(descriptor_index.as_int()).is_unboxed_double_field;
-  }
-
   ObjectData* GetStrongValue(InternalIndex descriptor_index) const {
     return contents_.at(descriptor_index.as_int()).value;
   }
@@ -1425,7 +1420,6 @@ void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
         broker->GetOrCreateData(map->FindFieldOwner(isolate, descriptor_index));
     d.field_type =
         broker->GetOrCreateData(descriptors->GetFieldType(descriptor_index));
-    d.is_unboxed_double_field = map->IsUnboxedDoubleField(d.field_index);
   }
   contents_[descriptor_index.as_int()] = d;
 
@@ -3184,13 +3178,8 @@ ObjectRef MapRef::GetFieldType(InternalIndex descriptor_index) const {
 }
 
 bool MapRef::IsUnboxedDoubleField(InternalIndex descriptor_index) const {
-  if (data_->should_access_heap()) {
-    return object()->IsUnboxedDoubleField(
-        FieldIndex::ForDescriptor(*object(), descriptor_index));
-  }
-  DescriptorArrayData* descriptors =
-      data()->AsMap()->instance_descriptors()->AsDescriptorArray();
-  return descriptors->IsUnboxedDoubleField(descriptor_index);
+  DCHECK(!FLAG_unbox_double_fields);
+  return false;
 }
 
 base::Optional<int> StringRef::length() const {
