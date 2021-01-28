@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "5d037a8e6061b799b6c9625d6088bd1654f0686a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3414f231_b6fd28a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T14:18:21Z",
+      "side": 1,
+      "message": "Mythri ptal at the interpreter/ drive-by.",
+      "revId": "5d037a8e6061b799b6c9625d6088bd1654f0686a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
