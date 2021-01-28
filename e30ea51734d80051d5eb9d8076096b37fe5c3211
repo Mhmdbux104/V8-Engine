@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9a39d5_5945c74b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-28T18:54:16Z",
+      "side": 1,
+      "message": "I\u0027m concerned about what I view as a divergence between the scope\u0027s name and it\u0027s semantics.\nThe name indicates that the scope only disallows GCs, but in practice it is also used to disallow allocations. I understand that we disallow allocations because they might trigger a GC and I think we should keep disallowing them, but now it seems like the ban on allocations is just a side-effect of disallowing GCs.\nFurthermore, In some cases we want to disallow allocations not just to prevent GCs from triggering. For example, allocations in pre-finalizer are banned because they will create black-to-white references. I\u0027d argue that for prefinalizers it is more important to prohibit allocations then to prevent GC finalization.\nI\u0027m not sure yet how to resolve this concerns (renaming the scope to Disallow*AllocationAnd*GarbageCollectionScope feels excessive and I don\u0027t like it).\n\nSorry that I didn\u0027t mention it in our chat earlier today but this only occurred to me now.",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42013fec_d2869ae3",
