@@ -913,7 +913,6 @@ void TraceScheduleAndVerify(OptimizedCompilationInfo* info, PipelineData* data,
                             Schedule* schedule, const char* phase_name) {
   if (info->trace_turbo_json()) {
     UnparkedScopeIfNeeded scope(data->broker());
-    AllowHandleDereference allow_deref;
     TurboJsonFile json_of(info, std::ios_base::app);
     json_of << "{\"name\":\"" << phase_name << "\",\"type\":\"schedule\""
             << ",\"data\":\"";
@@ -927,7 +926,6 @@ void TraceScheduleAndVerify(OptimizedCompilationInfo* info, PipelineData* data,
   }
   if (info->trace_turbo_graph() || FLAG_trace_turbo_scheduler) {
     UnparkedScopeIfNeeded scope(data->broker());
-    AllowHandleDereference allow_deref;
     CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
     tracing_scope.stream()
         << "-- Schedule --------------------------------------\n"
@@ -2403,7 +2401,6 @@ struct PrintGraphPhase {
 
     if (info->trace_turbo_json()) {  // Print JSON.
       UnparkedScopeIfNeeded scope(data->broker());
-      AllowHandleDereference allow_deref;
 
       TurboJsonFile json_of(info, std::ios_base::app);
       json_of << "{\"name\":\"" << phase << "\",\"type\":\"graph\",\"data\":"
@@ -2421,14 +2418,12 @@ struct PrintGraphPhase {
       }
 
       UnparkedScopeIfNeeded scope(data->broker());
-      AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
           << "-- Graph after " << phase << " -- " << std::endl
           << AsScheduledGraph(schedule);
     } else if (info->trace_turbo_graph()) {  // Simple textual RPO.
       UnparkedScopeIfNeeded scope(data->broker());
-      AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
           << "-- Graph after " << phase << " -- " << std::endl
@@ -3336,7 +3331,6 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   if (verify_stub_graph) {
     if (FLAG_trace_verify_csa) {
       UnparkedScopeIfNeeded scope(data->broker());
-      AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
           << "--------------------------------------------------\n"
@@ -3374,7 +3368,6 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
 
   if (info()->trace_turbo_json() && !data->MayHaveUnverifiableGraph()) {
     UnparkedScopeIfNeeded scope(data->broker());
-    AllowHandleDereference allow_deref;
     TurboCfgFile tcf(isolate());
     tcf << AsC1V("CodeGen", data->schedule(), data->source_positions(),
                  data->sequence());
@@ -3615,7 +3608,6 @@ void TraceSequence(OptimizedCompilationInfo* info, PipelineData* data,
                    const char* phase_name) {
   if (info->trace_turbo_json()) {
     UnparkedScopeIfNeeded scope(data->broker());
-    AllowHandleDereference allow_deref;
     TurboJsonFile json_of(info, std::ios_base::app);
     json_of << "{\"name\":\"" << phase_name << "\",\"type\":\"sequence\""
             << ",\"blocks\":" << InstructionSequenceAsJSON{data->sequence()}
@@ -3626,7 +3618,6 @@ void TraceSequence(OptimizedCompilationInfo* info, PipelineData* data,
   }
   if (info->trace_turbo_graph()) {
     UnparkedScopeIfNeeded scope(data->broker());
-    AllowHandleDereference allow_deref;
     CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
     tracing_scope.stream() << "----- Instruction sequence " << phase_name
                            << " -----\n"
