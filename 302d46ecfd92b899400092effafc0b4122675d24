@@ -33,6 +33,23 @@
       "message": "The SIMD instructions in instruction selector and code generator LGTM, thanks Thibaud!",
       "revId": "302d46ecfd92b899400092effafc0b4122675d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b56afe8_d5dd2ff2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11332,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-28T10:46:50Z",
+      "side": 1,
+      "message": "These V8_NOEXCEPT were removed in https://crrev.com/c/2643391 to allow compiling with C++17. Is there a reason to add them back, or is this a merge error?",
+      "revId": "302d46ecfd92b899400092effafc0b4122675d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
