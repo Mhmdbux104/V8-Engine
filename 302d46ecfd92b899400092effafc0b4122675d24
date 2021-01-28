@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a765cc3_32ce6ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-28T10:54:55Z",
+      "side": 1,
+      "message": "If you want to test on MAC arm DTKs, please ping almothanna@ for the instructions. We can not just run the trybots sadly.\n\nThe armsim debug bot seems to be in a bad shape. Or does this CL make things slower? You could add some more shards in builders.pyl and see if it stops timing out.",
+      "revId": "302d46ecfd92b899400092effafc0b4122675d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b56afe8_d5dd2ff2",
