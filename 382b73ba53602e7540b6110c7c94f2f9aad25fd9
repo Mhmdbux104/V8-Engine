@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1588d5b_95c1154d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-01-28T08:21:33Z",
+      "side": 1,
+      "message": "Hey Kim, Clemens,\n\nThis adds a link from (Shared)ArrayBuffers back to the owning WebAssembly.Memory objects, which we will primarily use for the Linear Memory Inspector, but is beyond that also going to be useful for developers using the Basic Wasm Debugging experience.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "382b73ba53602e7540b6110c7c94f2f9aad25fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
