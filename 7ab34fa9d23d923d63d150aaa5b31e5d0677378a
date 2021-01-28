@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c25e97_0057bf69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-28T13:15:31Z",
+      "side": 1,
+      "message": "Your changes look good at a first glance. I\u0027ll take a closer look when I find more time.",
+      "parentUuid": "2488ad33_504330dd",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a75b920_5ea32cd2",
