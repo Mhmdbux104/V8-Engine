@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efeb1556_9c1c75f3",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-01-28T14:44:51Z",
+      "side": 1,
+      "message": "Do we ever cast JSRegExp to JSObjects or similar in TurboFan? I\u0027m worried that we are safe to do this on a background for all JSRegExp operations, but it is unsafe if we every rely on something related to it being a JSObject?",
+      "revId": "6c5362a41afb05bc971759655e51f39b810c75de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
