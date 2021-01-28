@@ -89,6 +89,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ea598d1_8a420344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-28T20:42:58Z",
+      "side": 1,
+      "message": "I agree that users should generally only care about disallowing GC, but not all internal usecases of this scope only care about disallowing GC (prefinalizers being an example of such a usecase where allocations are problematic even if they are guaranteed to not trigger GC finalization).\n\nThe code itself should the same thing.\nWhat bothers me is a syntactic-vs-semantic issue.",
+      "parentUuid": "0623e18a_e42ffcea",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7adada7c_79853c1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-28T20:42:58Z",
+      "side": 1,
+      "message": "lgtm because I haven\u0027t found a better solution yet",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42013fec_d2869ae3",
         "filename": "src/heap/cppgc/object-allocator.h",
         "patchSetId": 1
