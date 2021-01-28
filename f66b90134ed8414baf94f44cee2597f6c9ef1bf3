@@ -16,6 +16,24 @@
       "message": "The changes you added between PS3 and PS4, are they intentional, or was this a failed rebase? They seem to be disconnected to the fixes you describe.",
       "revId": "f66b90134ed8414baf94f44cee2597f6c9ef1bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23963197_77a5ff33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-28T13:58:44Z",
+      "side": 1,
+      "message": "These changes are fixing a failed rebase; Deoptimizer classes had been moved into different files and this complicated the rebase.\nLooking at the differences between Base and the PS4, the changes seems correct.\nMaybe Jakob, who refactored the deoptimizer code, can also take a look and double check.",
+      "parentUuid": "4d4c85b5_45ac038e",
+      "revId": "f66b90134ed8414baf94f44cee2597f6c9ef1bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
