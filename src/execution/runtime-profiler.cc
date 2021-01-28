@@ -282,7 +282,7 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
-  if (FLAG_turboprop && !active_tier_is_turboprop) {
+  if (FLAG_turboprop) {
     DCHECK_EQ(function.NextTier(), CodeKind::TURBOPROP);
     int global_ticks_diff =
         (current_global_ticks_ -
