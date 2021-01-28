@@ -50,6 +50,24 @@
       "message": "Yep, this simplifies the implementation on V8 side.\n\nlgtm!",
       "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9728ac_647dd0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-01-28T11:29:01Z",
+      "side": 1,
+      "message": "Ulan, please note that specifically for incremental marking you should not just blindly plumb the values through since some might be nested in v8 steps.",
+      "parentUuid": "b63ff3fd_7ef7095c",
+      "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
