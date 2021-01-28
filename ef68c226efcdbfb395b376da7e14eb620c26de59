@@ -33,6 +33,23 @@
       "message": "lgtm, thanks for aligning\n\nUlan, since you are likely plumbing the values here through: does that make sense?",
       "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63ff3fd_7ef7095c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-01-28T11:18:58Z",
+      "side": 1,
+      "message": "Yep, this simplifies the implementation on V8 side.\n\nlgtm!",
+      "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
