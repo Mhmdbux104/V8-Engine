@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112b7702_12b5701e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-01-28T15:57:39Z",
+      "side": 1,
+      "message": "As discussed offline, we can live with the repetition for now and refactor in the future.",
+      "revId": "299b44e6abaa30fe78f130fe9ffc9bf0f840afc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
