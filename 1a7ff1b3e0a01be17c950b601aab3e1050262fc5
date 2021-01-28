@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e085035_78e39880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T19:51:13Z",
+      "side": 1,
+      "message": "Thanks!\n\nI added one more fix (nullptr) and test.",
+      "revId": "1a7ff1b3e0a01be17c950b601aab3e1050262fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
