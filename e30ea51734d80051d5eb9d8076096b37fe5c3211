@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a619c500_86a5f170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T15:52:42Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42013fec_d2869ae3",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T15:52:42Z",
+      "side": 1,
+      "message": "I am intentionally keeping this as DCHECK that is opportunistic.\n\nThe out of line allocation and actual GC calls have a CHECK.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
