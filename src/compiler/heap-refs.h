@@ -84,6 +84,8 @@ enum class OddballType : uint8_t {
 // ObjectRef::BackgroundSerialization::kAllowed to the ObjectRef constructor
 // for objects where serialization from the background thread is safe.
 #define HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(V) \
+  /* Subtypes of JSObject */                                      \
+  V(JSRegExp)                                                     \
   /* Subtypes of HeapObject */                                    \
   V(BigInt)                                                       \
   V(HeapNumber)                                                   \
@@ -99,7 +101,6 @@ enum class OddballType : uint8_t {
   V(JSFunction)                               \
   V(JSGlobalObject)                           \
   V(JSGlobalProxy)                            \
-  V(JSRegExp)                                 \
   V(JSTypedArray)                             \
   /* Subtypes of Context */                   \
   V(NativeContext)                            \
@@ -394,6 +395,9 @@ class JSRegExpRef : public JSObjectRef {
 
   Handle<JSRegExp> object() const;
 
+  // Note: These methods may only be used on boilerplate JSRegExp objects,
+  // which are immutable after construction and not exposed to JS. The only
+  // reference lives in the feedback vector, stored with a SynchronizedSet.
   ObjectRef raw_properties_or_hash() const;
   ObjectRef data() const;
   ObjectRef source() const;

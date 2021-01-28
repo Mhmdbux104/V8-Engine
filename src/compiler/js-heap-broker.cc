@@ -343,14 +343,16 @@ class JSObjectField {
 class JSReceiverData : public HeapObjectData {
  public:
   JSReceiverData(JSHeapBroker* broker, ObjectData** storage,
-                 Handle<JSReceiver> object)
-      : HeapObjectData(broker, storage, object) {}
+                 Handle<JSReceiver> object,
+                 ObjectDataKind kind = ObjectDataKind::kSerializedHeapObject)
+      : HeapObjectData(broker, storage, object, kind) {}
 };
 
 class JSObjectData : public JSReceiverData {
  public:
   JSObjectData(JSHeapBroker* broker, ObjectData** storage,
-               Handle<JSObject> object);
+               Handle<JSObject> object,
+               ObjectDataKind kind = ObjectDataKind::kSerializedHeapObject);
 
   // Recursive serialization of all reachable JSObjects.
   void SerializeAsBoilerplate(JSHeapBroker* broker);
@@ -670,15 +672,31 @@ class JSRegExpData : public JSObjectData {
  public:
   JSRegExpData(JSHeapBroker* broker, ObjectData** storage,
                Handle<JSRegExp> object)
-      : JSObjectData(broker, storage, object) {}
+      : JSObjectData(broker, storage, object,
+                     kPossiblyBackgroundSerializedHeapObject) {}
 
   void SerializeAsRegExpBoilerplate(JSHeapBroker* broker);
 
-  ObjectData* raw_properties_or_hash() const { return raw_properties_or_hash_; }
-  ObjectData* data() const { return data_; }
-  ObjectData* source() const { return source_; }
-  ObjectData* flags() const { return flags_; }
-  ObjectData* last_index() const { return last_index_; }
+  ObjectData* raw_properties_or_hash() const {
+    DCHECK(serialized_as_reg_exp_boilerplate_);
+    return raw_properties_or_hash_;
+  }
+  ObjectData* data() const {
+    DCHECK(serialized_as_reg_exp_boilerplate_);
+    return data_;
+  }
+  ObjectData* source() const {
+    DCHECK(serialized_as_reg_exp_boilerplate_);
+    return source_;
+  }
+  ObjectData* flags() const {
+    DCHECK(serialized_as_reg_exp_boilerplate_);
+    return flags_;
+  }
+  ObjectData* last_index() const {
+    DCHECK(serialized_as_reg_exp_boilerplate_);
+    return last_index_;
+  }
 
  private:
   bool serialized_as_reg_exp_boilerplate_ = false;
@@ -1605,8 +1623,8 @@ bool JSBoundFunctionData::Serialize(JSHeapBroker* broker) {
 }
 
 JSObjectData::JSObjectData(JSHeapBroker* broker, ObjectData** storage,
-                           Handle<JSObject> object)
-    : JSReceiverData(broker, storage, object),
+                           Handle<JSObject> object, ObjectDataKind kind)
+    : JSReceiverData(broker, storage, object, kind),
       inobject_fields_(broker->zone()),
       own_constant_elements_(broker->zone()),
       own_properties_(broker->zone()) {}

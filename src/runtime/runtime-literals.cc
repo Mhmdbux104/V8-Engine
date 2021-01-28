@@ -671,13 +671,8 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
     vector = Handle<FeedbackVector>::cast(maybe_vector);
   } else {
     DCHECK(maybe_vector->IsUndefined());
-  }
-  if (vector.is_null()) {
-    Handle<JSRegExp> new_regexp;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, new_regexp,
-        JSRegExp::New(isolate, pattern, JSRegExp::Flags(flags)));
-    return *new_regexp;
+    RETURN_RESULT_OR_FAILURE(
+        isolate, JSRegExp::New(isolate, pattern, JSRegExp::Flags(flags)));
   }
 
   // This function assumes that the boilerplate does not yet exist.
