@@ -1,0 +1,311 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff2ab32_b714954c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "I feel like I\u0027m still missing invariants for this CL. Right now it\u0027s not clear to me when an argc is expected to contain the receiver and when it doesn\u0027t. We add/subtract 1 in many spots here, and I cannot tell a system behind these places yet. I\u0027m concerned we will miss spots that don\u0027t have test coverage, and these off-by-ones will be painful to find.\n\nIs it at all possible to split this up into isolated sections? One suggestion could be to first introduce helper functions in all these places without actually changing behavior, and then flipping helper function behavior in one simple CL.\n\nThat\u0027s one general comment, the other is that I find the constant name nonintuitive. I think a set of functions for various use-cases could help.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90276ddc_448c4bbc",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "Non-blocking comment: since this isn\u0027t actually an option, a gn flag is a bit of a non-obvious choice. IIUC x64 must include the receiver !\u003d x64 must not include the receiver. For something like this you could just use a define in globals.h or so.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a760137_c5354b20",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "You probably saw this but ArrayShift is also called from js-call-reducer, does that spot need to be updated?\n\nAlso, ArrayShift is a CPP builtin, not CSA. Do you mean \u0027js linkage builtins\u0027?\n\nSame in similar spots.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220c3dfe_a5e4bd61",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "I\u0027m confused.. We add +1 at callsites (like array-shift.tq) and now we -1 here?",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095673b1_334ffd78",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "So GetLength subtracts 1, and here we add 1. I\u0027d suggest having a triple of functions on CSArguments instead:\n\n GetLength returns argc_ unmodified\n GetLengthWithReceiver\n GetLengthWithoutReceiver\n\nGetLength can then be removed once all platforms are consistent in behavior.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d79918b_506adb24",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "Similar here.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1302fc_8daa8970",
+        "filename": "src/builtins/frames.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "nit: just `return LoadIntptrFromFrame(..) - kArgcAdditionForReceiver` would also work.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3701cc4c_a83ea28c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "nit: argc_without_receiver.",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea62669_5f4ec3d4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "would a constant for these 0\u0027s be useful?",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8f98e4_4aca3e47",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "Here too, and below.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b628fac2_ef4690d0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "I think Ross commented on the previous CL that an #ifdef style would be clearer, and I think I agree. With the constant that\u0027s 0 on some platforms, 1 on others, it\u0027s hard to understand what\u0027s going on. Again, if this is going away very soon I\u0027m okay with it.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4e4258_05a4ab35",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "nit: static assert?",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d11848_ef4b91a5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "q: do we even need rcx? Or could we pass in rax below?",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5985beee_ae2f7bd2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "argc_without_receiver",
+      "range": {
+        "startLine": 1385,
+        "startChar": 10,
+        "endLine": 1385,
+        "endChar": 13
+      },
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecf88f8_75a3804c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "Did you consider adding helper functions for all these argc mutations? For example, masm could use helper functions based on an arch-independent interface defined in turbo-assembler.h. Functions could be e.g.\n\n SubReceiverFromArgc(Register dst, Register argc)\n AddReceiverToArgc(Register dst, Register argc)\n \nand likewise helper functions for operands and other usecases. That would make the code easier to read and future refactors easier too.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aee0413_859fb61e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 13074,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "nit: to make this more explicit I\u0027d suggest renaming this to GetLengthWithoutReceiver.",
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854b358b_22762643",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 13137,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-01-28T12:21:54Z",
+      "side": 1,
+      "message": "Is this the receiver?",
+      "range": {
+        "startLine": 13137,
+        "startChar": 68,
+        "endLine": 13137,
+        "endChar": 69
+      },
+      "revId": "0c078c5f5a9a0ab90eb4c0e1060da320463a8a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
