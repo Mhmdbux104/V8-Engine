@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5383cb7_ee0b6eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-28T11:14:28Z",
+      "side": 1,
+      "message": "That\u0027s fine, I managed to verify the fixes locally, I\u0027ll try to submit.\nThe change should not affect simulator builds. It does look like the bot times out often so I\u0027m hoping that this is unrelated.",
+      "parentUuid": "4a765cc3_32ce6ae9",
+      "revId": "302d46ecfd92b899400092effafc0b4122675d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b56afe8_d5dd2ff2",
