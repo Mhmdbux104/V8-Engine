@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be659e34_ca26fd5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-28T21:22:16Z",
+      "side": 1,
+      "message": "Add a bug before this line?\n\nBug: v8:11002",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "7230241ba16b8358ea9921f6742e14948ecfadff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaac03cd_85864364",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-28T21:22:16Z",
+      "side": 1,
+      "message": "nit: sort 0x33 before 0x55. same of the other files.",
+      "range": {
+        "startLine": 121,
+        "startChar": 39,
+        "endLine": 121,
+        "endChar": 60
+      },
+      "revId": "7230241ba16b8358ea9921f6742e14948ecfadff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e263743_991c396a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3951,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-28T21:22:16Z",
+      "side": 1,
+      "message": "this will use vmovaps if AVX is supported. Maybe we do our own dst !\u003d src check here?",
+      "range": {
+        "startLine": 3951,
+        "startChar": 11,
+        "endLine": 3951,
+        "endChar": 15
+      },
+      "revId": "7230241ba16b8358ea9921f6742e14948ecfadff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

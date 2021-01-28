@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2641921f_4a11466d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-28T21:22:16Z",
+      "side": 0,
+      "message": "is this intentional?",
+      "range": {
+        "startLine": 3958,
+        "startChar": 11,
+        "endLine": 3958,
+        "endChar": 16
+      },
+      "revId": "6f973ba8def4da5f95ce717dfd3563f0c67cdade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
