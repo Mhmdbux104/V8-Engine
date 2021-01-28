@@ -54,6 +54,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0623e18a_e42ffcea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T20:17:35Z",
+      "side": 1,
+      "message": "\u003e The name indicates that the scope only disallows GCs, but in practice it is also used to disallow allocations\n\nDisallowing GC implies disallowing allocations by design (as you said, they can trigger GC). That\u0027s also an invariant that will not change and is relatively well known. (It\u0027s the one reliable GC trigger that has always existed.)\n\nI agree that naming could be a little more exact but since it\u0027s covered by the scope and will nicely crash, I don\u0027t think we need to change it. If we follow that thought, we would also have to include \"disallow heap modifying\"  as we also don\u0027t want that to happen and that\u0027s actually missing as safety net right now.\n\nI guess I am pragmatic here in the sense that it covers all side effects and is what users should care about (disallow GC).\n\n(There\u0027s probably other things like e.g. Sweeping, which we could name SweepingAndFinalization as it is two separate things that are only related because it\u0027s convenient to finalize during sweeping.)",
+      "parentUuid": "7f9a39d5_5945c74b",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38b7032_7e94d5ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T20:17:35Z",
+      "side": 1,
+      "message": "Thanks for the looks",
+      "revId": "e30ea51734d80051d5eb9d8076096b37fe5c3211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42013fec_d2869ae3",
         "filename": "src/heap/cppgc/object-allocator.h",
         "patchSetId": 1
