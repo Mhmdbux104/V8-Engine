@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd64308_4ece645a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2021-01-28T11:23:18Z",
+      "side": 1,
+      "message": "This looks fine, but we could equally just provide a manifest fragment directly in the v8 repo, to avoid the extra dependnecy.",
+      "revId": "0a3b63ac7ad429448f864229f322206947117e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b20e47_8a498629",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2021-01-28T11:23:18Z",
+      "side": 1,
+      "message": "Do we know why these don\u0027t just use test()?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "0a3b63ac7ad429448f864229f322206947117e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
