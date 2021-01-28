@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee44eda0_7f1ee679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-01-28T10:41:02Z",
+      "side": 1,
+      "message": "LGTM.\n\nThe presubmit check puzzles me too. This check would never have passed, without RegisterState being affected by this change.\n\nCan you log a comment to crbug/v8/8616 to make relevant folks aware of this?",
+      "revId": "29e24b6180e3db761fe77651be5b3d70ab96bbb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac5928cb_5a945f4c",
