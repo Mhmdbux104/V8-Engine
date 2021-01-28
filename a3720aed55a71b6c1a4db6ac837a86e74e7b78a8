@@ -52,6 +52,24 @@
       "parentUuid": "cc0faab8_144cacdf",
       "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34aae93f_0a3791b0",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-28T12:55:02Z",
+      "side": 1,
+      "message": "Nice!. I also ran csuite benchmarks and did not measure any regression.",
+      "parentUuid": "c5d650d2_b7ca1401",
+      "revId": "a3720aed55a71b6c1a4db6ac837a86e74e7b78a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

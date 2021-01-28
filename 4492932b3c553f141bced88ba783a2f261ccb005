@@ -52,6 +52,24 @@
       "parentUuid": "1754c383_0382e9de",
       "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e099fe_544f9119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-01-28T12:55:02Z",
+      "side": 1,
+      "message": "Thank you, now I understand well the issue. Fortunately, indeed, this is not a problem given the current implementation.",
+      "parentUuid": "f19ba5e2_0dda4674",
+      "revId": "4492932b3c553f141bced88ba783a2f261ccb005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
