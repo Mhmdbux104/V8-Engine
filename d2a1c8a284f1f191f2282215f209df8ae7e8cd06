@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fa827e_b00da095",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-28T12:08:52Z",
+      "side": 1,
+      "message": "nit: Is / or \\ really required? I.e. the above seems to work as well... If we needed backslashes, the files_to_check wouldn\u0027t match in the first place...",
+      "range": {
+        "startLine": 486,
+        "startChar": 28,
+        "endLine": 486,
+        "endChar": 34
+      },
+      "revId": "d2a1c8a284f1f191f2282215f209df8ae7e8cd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
