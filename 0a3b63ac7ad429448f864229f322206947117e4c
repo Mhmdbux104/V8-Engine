@@ -39,6 +39,30 @@
       },
       "revId": "0a3b63ac7ad429448f864229f322206947117e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d855687_acbfd7d7",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-01-28T12:05:27Z",
+      "side": 1,
+      "message": "No idea, sorry. Didn\u0027t look into this since a while.",
+      "parentUuid": "c0b20e47_8a498629",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "0a3b63ac7ad429448f864229f322206947117e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
