@@ -22,6 +22,30 @@
       },
       "revId": "d2a1c8a284f1f191f2282215f209df8ae7e8cd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4708148f_07ecb516",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-28T12:12:05Z",
+      "side": 1,
+      "message": "Good point. We should actually use the same pattern in files_to_check above, to match the style of all other regexs in this file. Fixed that.",
+      "parentUuid": "96fa827e_b00da095",
+      "range": {
+        "startLine": 486,
+        "startChar": 28,
+        "endLine": 486,
+        "endChar": 34
+      },
+      "revId": "d2a1c8a284f1f191f2282215f209df8ae7e8cd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
