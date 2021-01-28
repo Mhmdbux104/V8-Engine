@@ -16,6 +16,23 @@
       "message": "Michael, ptal.\nUlan, fyi.",
       "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535774ec_acc64f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-01-28T11:12:42Z",
+      "side": 1,
+      "message": "lgtm, thanks for aligning\n\nUlan, since you are likely plumbing the values here through: does that make sense?",
+      "revId": "ef68c226efcdbfb395b376da7e14eb620c26de59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
