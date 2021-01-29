@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35e9869_ed513dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T19:06:32Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "6ad75b9e8c06eb34d34fd763f5ae84435154fb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a9edda_c4af4e27",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T19:06:32Z",
+      "side": 1,
+      "message": "Indentation looks strange. Is this from the formatter?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 0
+      },
+      "revId": "6ad75b9e8c06eb34d34fd763f5ae84435154fb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
