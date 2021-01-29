@@ -16,6 +16,24 @@
       "message": "Hi Zhi,\n\nGot a question. First I don\u0027t think \"wasm-linkage.cc\" mentioned in the comments above exists, \"wasm-linkage.h\" does. \n\nLooking at the header file, kGpParamRegisters seems a bit different from what is defined here under gp_regs on both arm and arm64. Is this done on purpose?\n\nkNumberOfSavedGpParamRegs would reflect this list or wasm-linkage.h?",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0eb224_2957b01c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-29T20:02:09Z",
+      "side": 1,
+      "message": "\u003e Got a question. First I don\u0027t think \"wasm-linkage.cc\" mentioned in the comments above exists, \"wasm-linkage.h\" does. \n\nThanks, I can fix up the comments in a future cleanup.\n\n\u003e kGpParamRegisters seems a bit different from what is defined here under gp_regs on both arm and arm64. Is this done on purpose?\n\nClemens, please chime in if I\u0027m wrong. I believe we do that here because of ARM64\u0027s 16-byte alignment. kGpParamRegisters only has 7 registers, so if we push that, we get a misaligned sp (and will hit this check https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm64/macro-assembler-arm64-inl.h;l\u003d1238;drc\u003dee229d9e9653714efa6d5e30c00729d81d7ba6fc).\n\n\u003e kNumberOfSavedGpParamRegs would reflect this list or wasm-linkage.\n\nkNumberOfSavedGpParamRegs should match the number of registers we actually push here, since this is what counts towards the frame size.",
+      "parentUuid": "3d63693d_346f103d",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
