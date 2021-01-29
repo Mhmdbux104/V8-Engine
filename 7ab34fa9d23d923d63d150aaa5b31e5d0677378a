@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e36a1f8_eedba1e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-01-29T08:37:40Z",
+      "side": 1,
+      "message": "Great find, Georg, thanks! My bad for introducing the bug for the fallback flag. I\u0027m not sure why existing tests didn\u0027t catch that.\nGus, do you want to do a follow-up CL with a fix (and a test, ideally) for the fallback flag or should I do that?",
+      "parentUuid": "1dafdf66_00be3beb",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a75b920_5ea32cd2",
