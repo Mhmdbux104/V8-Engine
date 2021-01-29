@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dafdf66_00be3beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-29T08:27:06Z",
+      "side": 1,
+      "message": "The issue is that ChangeBitToTagged on the call result means that everything but 0x00000000 turns to true, while sizeof(bool) is typically 1 and thus only one byte matters (0x12345600 represents false). One easy way to fix this would be to AND with 0xFF before doing ChangeBitToTagged.\n\nThe code that checks the fallback flag has the same issue and we should fix it in a separate CL.",
+      "parentUuid": "a3c25e97_0057bf69",
+      "revId": "7ab34fa9d23d923d63d150aaa5b31e5d0677378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a75b920_5ea32cd2",
