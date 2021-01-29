@@ -56,6 +56,30 @@
       },
       "revId": "045b7085b2549b4769cf23dad6b3441978ea223d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc8bd8f_63d12c0c",
+        "filename": "test/inspector/debugger/wasm-step-a-lot.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-01-29T15:29:57Z",
+      "side": 1,
+      "message": "Oh, totally. That\u0027s a leftover from a previous approach to trigger garbage collection by calling a JS function. But then I understood that this does not solve the actual problem :)",
+      "parentUuid": "6e39d29f_10faa79a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 67
+      },
+      "revId": "045b7085b2549b4769cf23dad6b3441978ea223d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
