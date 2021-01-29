@@ -34,6 +34,24 @@
       "parentUuid": "3d63693d_346f103d",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1369348_7d8986c5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-01-29T20:07:56Z",
+      "side": 1,
+      "message": "I see, so adding an extra register even though it might not be needed, How about arm? kGpParamRegisters includes an r6 in the header which isn\u0027t being pushed in the bultins (it\u0027s pushing r1 instead).",
+      "parentUuid": "bb0eb224_2957b01c",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
