@@ -2905,7 +2905,7 @@ class WasmModuleCustomSectionTest : public TestWithIsolateAndZone {
     std::vector<CustomSectionOffset> custom_sections =
         DecodeCustomSections(module_start, module_end);
 
-    CHECK_EQ(num_expected, custom_sections.size());
+    EXPECT_EQ(num_expected, custom_sections.size());
 
     for (size_t i = 0; i < num_expected; i++) {
       EXPECT_EQ(expected[i].section.offset(),
@@ -3311,8 +3311,6 @@ TEST_F(WasmModuleVerifyTest, Memory64DataSegment) {
 #undef NOP_BODY
 #undef SIG_ENTRY_i_i
 #undef UNKNOWN_SECTION
-#undef COUNT_ARGS
-#undef CHECK_LEB1
 #undef ADD_COUNT
 #undef SECTION
 #undef TYPE_SECTION
