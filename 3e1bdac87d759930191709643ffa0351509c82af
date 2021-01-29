@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3505aa8f_a8cba752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-29T10:56:41Z",
+      "side": 1,
+      "message": "Thanks Sathya!",
+      "revId": "3e1bdac87d759930191709643ffa0351509c82af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580e1b34_8209bcc9",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-01-29T10:48:03Z",
       "side": 1,
       "message": "should this be using active_tier_is_turboprop?",
+      "range": {
+        "startLine": 254,
+        "startChar": 6,
+        "endLine": 254,
+        "endChar": 20
+      },
+      "revId": "3e1bdac87d759930191709643ffa0351509c82af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68553d71_68e6634d",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-29T10:56:41Z",
+      "side": 1,
+      "message": "Earlier we were disabling this heuristic only from Ignition -\u003e TP tier up and hence checking active_tier_is_turboprop. Now, we want to disable it for TP -\u003e TF tierup too, because we are already running reasonably optimized code and we could wait the regular 3 ticks for any function. So we basically disable this heuristic with TP.",
+      "parentUuid": "580e1b34_8209bcc9",
       "range": {
         "startLine": 254,
         "startChar": 6,
