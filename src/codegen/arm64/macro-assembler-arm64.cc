@@ -2232,21 +2232,25 @@ void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,
                                              Register actual_parameter_count) {
   // Load receiver to pass it later to DebugOnFunctionCall hook.
   Peek(x4, ReceiverOperand(actual_parameter_count));
-  FrameScope frame(this, has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
+  {
+    FrameScope frame(this,
+                     has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
 
-  if (!new_target.is_valid()) new_target = padreg;
+    if (!new_target.is_valid()) new_target = padreg;
 
-  // Save values on stack.
-  SmiTag(expected_parameter_count);
-  SmiTag(actual_parameter_count);
-  Push(expected_parameter_count, actual_parameter_count, new_target, fun);
-  Push(fun, x4);
-  CallRuntime(Runtime::kDebugOnFunctionCall);
+    // Save values on stack.
+    SmiTag(expected_parameter_count);
+    SmiTag(actual_parameter_count);
+    Push(expected_parameter_count, actual_parameter_count, new_target, fun);
+    Push(fun, x4);
+    CallRuntime(Runtime::kDebugOnFunctionCall);
 
-  // Restore values from stack.
-  Pop(fun, new_target, actual_parameter_count, expected_parameter_count);
-  SmiUntag(actual_parameter_count);
-  SmiUntag(expected_parameter_count);
+    // Restore values from stack.
+    Pop(fun, new_target, actual_parameter_count, expected_parameter_count);
+    SmiUntag(actual_parameter_count);
+    SmiUntag(expected_parameter_count);
+  }
+  if (!has_frame()) CheckValidAddress(lr);
 }
 
 void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
@@ -3011,6 +3015,7 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
   CallRecordWriteStub(object, offset, remembered_set_action, fp_mode);
   if (lr_status == kLRHasNotBeenSaved) {
     Pop<TurboAssembler::kAuthLR>(lr, padreg);
+    CheckValidAddress(lr);
   }
 
   Bind(&done);
@@ -3386,6 +3391,7 @@ void TurboAssembler::RestoreFPAndLR() {
   Add(x16, fp, StandardFrameConstants::kCallerSPOffset);
   Ldp(fp, x17, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
   Autib1716();
+  CheckValidAddress(x17);
   Mov(lr, x17);
 #else
   Ldp(fp, lr, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));

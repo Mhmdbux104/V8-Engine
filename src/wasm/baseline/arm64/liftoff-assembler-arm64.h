@@ -255,6 +255,7 @@ void LiftoffAssembler::PrepareTailCall(int num_callee_stack_params,
   Ldp(fp, x17, MemOperand(fp));
   Autib1716();
   Mov(lr, x17);
+  CheckValidAddress(lr);
 #else
   Ldp(fp, lr, MemOperand(fp));
 #endif

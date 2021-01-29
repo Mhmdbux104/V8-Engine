@@ -634,6 +634,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   inline void ExceptionHandler();
   // Define an exception handler and bind a label.
   inline void BindExceptionHandler(Label* label);
+  // Check if an address is valid (by loading it).
+  inline void CheckValidAddress(const Register& addr);
 
   // Control-flow integrity:
 

@@ -69,6 +69,7 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
   }
 
   static_assert(kJavaScriptCallCodeStartRegister == x2, "ABI mismatch");
+  __ CheckValidAddress(lr);
   __ JumpCodeObject(x2);
 }
 
@@ -550,6 +551,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ LoadTaggedPointerField(
         x4, FieldMemOperand(x1, JSGeneratorObject::kFunctionOffset));
   }
+  __ CheckValidAddress(lr);
   __ B(&stepping_prepared);
 
   __ Bind(&prepare_step_in_suspended_generator);
@@ -561,6 +563,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ LoadTaggedPointerField(
         x4, FieldMemOperand(x1, JSGeneratorObject::kFunctionOffset));
   }
+  __ CheckValidAddress(lr);
   __ B(&stepping_prepared);
 
   __ bind(&stack_overflow);
@@ -1750,6 +1753,7 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   // Restore fp, lr.
   __ Mov(sp, fp);
   __ Pop<TurboAssembler::kAuthLR>(fp, lr);
+  __ CheckValidAddress(lr);
 
   __ LoadEntryFromBuiltinIndex(builtin);
   __ Jump(builtin);
@@ -2337,6 +2341,9 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
         __ Pop(cp, x1, x0, padreg);
         __ SmiUntag(x0);
       }
+      // For frame created above.
+      __ CheckValidAddress(lr);
+
       __ LoadTaggedPointerField(
           x2, FieldMemOperand(x1, JSFunction::kSharedFunctionInfoOffset));
       __ Bind(&convert_receiver);
@@ -2721,6 +2728,8 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     __ PopDRegList(fp_regs);
     __ PopXRegList(gp_regs);
   }
+
+  __ CheckValidAddress(lr);
   // Finally, jump to the entrypoint.
   __ Jump(x17);
 }
@@ -3161,6 +3170,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 
   // Re-throw by promoting a scheduled exception.
   __ Bind(&promote_scheduled_exception);
+  __ CheckValidAddress(lr);
   __ TailCallRuntime(Runtime::kPromoteScheduledException);
 
   // HandleScope limit has changed. Delete allocated extensions.
@@ -3663,6 +3673,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   __ Ldr(lr, MemOperand(last_output_frame, FrameDescription::pc_offset()));
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
   __ Autibsp();
+  __ CheckValidAddress(lr);
 #endif
   __ Br(continuation);
 }

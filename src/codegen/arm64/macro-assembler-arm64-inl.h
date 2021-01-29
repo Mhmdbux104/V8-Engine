@@ -334,6 +334,14 @@ void TurboAssembler::BindExceptionHandler(Label* label) {
   BindJumpTarget(label);
 }
 
+void TurboAssembler::CheckValidAddress(const Register& addr) {
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+  // Trigger an exception on authentication failure, which will have
+  // corrupted the extension bits of `addr`.
+  Ldr(xzr, MemOperand(addr));
+#endif
+}
+
 void TurboAssembler::JumpTarget() {
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
   bti(BranchTargetIdentifier::kBtiJump);
