@@ -1040,6 +1040,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<RawPtrT> LoadJSTypedArrayExternalPointerPtr(
       TNode<JSTypedArray> holder) {
+    // FIXME: RABs that can move - beware!
     return LoadExternalPointerFromObject(holder,
                                          JSTypedArray::kExternalPointerOffset,
                                          kTypedArrayExternalPointerTag);

@@ -2139,6 +2139,7 @@ TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
   TNode<RawPtrT> external_pointer =
       LoadJSTypedArrayExternalPointerPtr(typed_array);
 
+  // FIXME: RABs that can move - beware!
   TNode<IntPtrT> base_pointer;
   if (COMPRESS_POINTERS_BOOL) {
     TNode<Int32T> compressed_base =
@@ -13000,6 +13001,7 @@ TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferViewByteOffset(
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSTypedArrayLength(
     TNode<JSTypedArray> typed_array) {
+  // FIXME: this needs to change  for rab / gsab
   return LoadObjectField<UintPtrT>(typed_array, JSTypedArray::kLengthOffset);
 }
 

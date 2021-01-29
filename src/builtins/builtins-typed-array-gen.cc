@@ -387,6 +387,7 @@ void TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
 
 void TypedArrayBuiltinsAssembler::SetJSTypedArrayOffHeapDataPtr(
     TNode<JSTypedArray> holder, TNode<RawPtrT> base, TNode<UintPtrT> offset) {
+  // FIXME: RABs that can move - beware!
   StoreObjectFieldNoWriteBarrier(holder, JSTypedArray::kBasePointerOffset,
                                  SmiConstant(0));
 

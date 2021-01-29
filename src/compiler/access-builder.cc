@@ -407,6 +407,8 @@ FieldAccess AccessBuilder::ForJSTypedArrayLength() {
 
 // static
 FieldAccess AccessBuilder::ForJSTypedArrayBasePointer() {
+  // FIXME: RABs that can move - beware! (Can this result in embedding the
+  // pointer?)
   FieldAccess access = {kTaggedBase,           JSTypedArray::kBasePointerOffset,
                         MaybeHandle<Name>(),   MaybeHandle<Map>(),
                         Type::OtherInternal(), MachineType::AnyTagged(),
@@ -416,6 +418,8 @@ FieldAccess AccessBuilder::ForJSTypedArrayBasePointer() {
 
 // static
 FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
+  // FIXME: RABs that can move - beware! (Can this result in embedding the
+  // pointer?)
   FieldAccess access = {kTaggedBase,
                         JSTypedArray::kExternalPointerOffset,
                         MaybeHandle<Name>(),

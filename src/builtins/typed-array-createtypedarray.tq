@@ -24,6 +24,7 @@ transitioning macro AllocateTypedArray(implicit context: Context)(
     byteOffset: uintptr, byteLength: uintptr, length: uintptr): JSTypedArray {
   let elements: ByteArray;
   if constexpr (isOnHeap) {
+    // FIXME: assert not length tracking, backing buffer something something?
     elements = AllocateByteArray(byteLength);
   } else {
     elements = kEmptyByteArray;
@@ -226,6 +227,7 @@ transitioning macro ConstructByArrayBuffer(implicit context: Context)(
     }
 
     // 10. Let bufferByteLength be buffer.[[ArrayBufferByteLength]].
+    // FIXME: this is wrong for gsab
     const bufferByteLength: uintptr = buffer.byte_length;
 
     // 11. If length is either not present or undefined, then

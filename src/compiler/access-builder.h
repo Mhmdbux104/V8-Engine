@@ -147,6 +147,7 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static FieldAccess ForJSTypedArrayBasePointer();
 
   // Provides access to JSTypedArray::external_pointer() field.
+  // FIXME: audit the usages of this
   static FieldAccess ForJSTypedArrayExternalPointer();
 
   // Provides access to JSDataView::data_pointer() field.
