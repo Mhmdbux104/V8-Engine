@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be44d22_0c20df0e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-29T14:52:23Z",
+      "side": 1,
+      "message": "This is the test that I wanted to use the RCS counts for, to test that no IC miss happens when overwriting a constant with the same value, but no the same identity (i.e., a value for which BranchIfSameValue uses the \"true\" case, but TaggedEqual would have returned \"false\").\n\nAfter some discussion, we decided offline that it is simpler to do this tests in the follow-up CL that adds Turbofan support, where we can create a test that checks if a deopt happened, rather than relying on the RCS.",
+      "parentUuid": "af9155d5_727beca6",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62954a20_77fe90b0",
@@ -235,6 +253,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Same here: BranchIfSameValue",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d680931e_4a1498a8",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-29T14:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9cc947_6100e31d",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1024,6 +1060,24 @@
       "writtenOn": "2020-12-02T18:39:11Z",
       "side": 1,
       "message": "Same here. \nBTW, why does this test fail? How did we manage to construct a builtin object with dictionary properties?",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190891b1_3811ffb5",
+        "filename": "test/mjsunit/regress/regress-5902.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-01-29T14:52:23Z",
+      "side": 1,
+      "message": "This happens for example for Function.prototype.\nThe builtin is originally created and serialized as a fast mode object, but LoadIC::Load calls JSObject::MakePrototypesFast which then migrates the object to being a dictionary mode prototype.",
+      "parentUuid": "ad2662ab_d2cea09a",
       "revId": "81566300729eb561d5d14eddfa6123af5283845a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
