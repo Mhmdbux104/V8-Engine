@@ -16,6 +16,138 @@
       "message": "PTAL.",
       "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fd9179_7b33460b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "Thanks for cleaning up tests! I think the s/CHECK/EXPECT/ replacements could benefit from some more context awareness, though. LGTM otherwise.",
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac298f16_de0bbce4",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "I guess this was a CHECK because the code below can be expected to crash if the assertion here doesn\u0027t hold.\n\nMore generally: my understanding is that there is a meaningful difference between CHECK and EXPECT, and both have their place in tests: CHECK for potential bugs in the test framework itself and cases where continuing execution in case of error would make no sense, EXPECT for the specific outcomes that individual tests want to verify, where in case of error it does make sense to continue and report possible other failures. It seems that this CL is a bit over-eager with its replacements :-)",
+      "range": {
+        "startLine": 2908,
+        "startChar": 4,
+        "endLine": 2908,
+        "endChar": 13
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f378b75_1a54bcdb",
+        "filename": "test/unittests/wasm/trap-handler-win-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "If setting up the handler failed for whatever reason, then it makes no sense to even try to continue running the test, so I\u0027d say CHECK was appropriate here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5ace9d_dc02909c",
+        "filename": "test/unittests/wasm/trap-handler-win-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446ff1cc_97aa51fd",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "Another case where you could have kept the CHECK, because the next line will crash otherwise anyway (and even if it didn\u0027t; the rest of the test doesn\u0027t stand a chance to succeed without having memory to run in).",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac9909c_949c2a78",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-01-29T16:50:25Z",
+      "side": 1,
+      "message": "more critical setup here",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
