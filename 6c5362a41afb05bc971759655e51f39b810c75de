@@ -16,6 +16,41 @@
       "message": "Do we ever cast JSRegExp to JSObjects or similar in TurboFan? I\u0027m worried that we are safe to do this on a background for all JSRegExp operations, but it is unsafe if we every rely on something related to it being a JSObject?",
       "revId": "6c5362a41afb05bc971759655e51f39b810c75de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6a74e5_15715002",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-29T11:04:10Z",
+      "side": 1,
+      "message": "Not sure if I got your question but I think the key is that we still serialize JSRegExp objects as before as far as their JSObject part is concerned.",
+      "parentUuid": "efeb1556_9c1c75f3",
+      "revId": "6c5362a41afb05bc971759655e51f39b810c75de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da7abfe_e3af35b3",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-01-29T11:04:10Z",
+      "side": 1,
+      "message": "In this case I think it makes perfect sense to bypass the JSRegExpData and make these methods read the object directly. Following the existing pattern, that amounts to changing the methods from\n\nObjectRef JSRegExpRef::source() const {\n  IF_ACCESS_FROM_HEAP(Object, source);\n  return ObjectRef(broker(), ObjectRef::data()-\u003eAsJSRegExp()-\u003esource());\n}\n\nto\n\nObjectRef JSRegExpRef::source() const {\n  IF_ACCESS_FROM_HEAP_WITH_FLAG(Object, source);\n  return ObjectRef(broker(), ObjectRef::data()-\u003eAsJSRegExp()-\u003esource());\n}\n\netc.\n\nThat basically means we need the JSRegExpData only for the inherited JSObjectData part.\n\nWe can discuss further on Monday.",
+      "revId": "6c5362a41afb05bc971759655e51f39b810c75de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
