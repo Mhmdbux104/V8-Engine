@@ -39,6 +39,30 @@
       },
       "revId": "6ad75b9e8c06eb34d34fd763f5ae84435154fb45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9af9fa0_17fa7056",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-29T19:57:10Z",
+      "side": 1,
+      "message": "Yea unfortunately, you can see line 949-974 has the same weird formatting too...",
+      "parentUuid": "d9a9edda_c4af4e27",
+      "range": {
+        "startLine": 1463,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 0
+      },
+      "revId": "6ad75b9e8c06eb34d34fd763f5ae84435154fb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
