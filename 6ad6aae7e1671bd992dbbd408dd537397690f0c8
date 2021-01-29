@@ -16,6 +16,23 @@
       "message": "Next little optimization. Should be another 10-20%.",
       "revId": "6ad6aae7e1671bd992dbbd408dd537397690f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022074c6_ab2ec134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-01-29T10:20:57Z",
+      "side": 1,
+      "message": "LGTM, very nice!",
+      "revId": "6ad6aae7e1671bd992dbbd408dd537397690f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
