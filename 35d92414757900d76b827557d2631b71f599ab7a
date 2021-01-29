@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a798cc30_c4a24937",
+        "filename": "src/compiler/frame.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "I think it\u0027s better this way - we wouldn\u0027t want to allow values like 24 here. If alignment is a power of 2, then alignment_in_slots will be too (just a divide by kSystemPointerSize).",
+      "parentUuid": "d0257975_bd3e03b2",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08770fbb_ca861e7c",
         "filename": "src/compiler/frame.h",
         "patchSetId": 9
@@ -71,6 +95,24 @@
       "writtenOn": "2021-01-25T11:18:01Z",
       "side": 1,
       "message": "You could consider allocating this field in an #if DEBUG block, as it is used only for debugging.",
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036fc54d_712c9ce0",
+        "filename": "src/compiler/frame.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done, and to make it cleaner, switched constructor initialization to inline form.",
+      "parentUuid": "08770fbb_ca861e7c",
       "revId": "35d92414757900d76b827557d2631b71f599ab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478cb636_5b897fa2",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909dd1dd_bb999cc9",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08612813_3ea365c4",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-01-25T11:18:01Z",
       "side": 1,
       "message": "Would it makes sense to use a different constant here, that is not the same as kFixed3?",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07cfd8ff_4a3c764e",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "I reworked this to make the reservations !\u003d 3 and also to be for an even/odd # of slots.",
+      "parentUuid": "08612813_3ea365c4",
       "range": {
         "startLine": 75,
         "startChar": 30,
@@ -190,6 +280,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032dc72e_00df0741",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67eec8d8_8da4cf6a",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7992639_3e6eaa77",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5920052f_c253da61",
+      "range": {
+        "startLine": 116,
+        "startChar": 60,
+        "endLine": 116,
+        "endChar": 65
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eca8310_3295338e",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb91a2f_6327ce9c",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45544c88_c6e00abf",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-01-25T11:18:01Z",
       "side": 1,
       "message": "Could you add a comment where exactly the 6 is coming from? Isn\u0027t it a 4 + 4 - 1? Maybe you could add a comment to AllocateSpillSlot explaining what the return value is.",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227aeef2_d16d8d6b",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "It\u0027s kFixed1 + 3 + 4 - 1 (fixed, 3 slots padding, 4 slots and return last slot). I\u0027ve reworked the code to make this clearer. Done.",
+      "parentUuid": "45544c88_c6e00abf",
       "range": {
         "startLine": 118,
         "startChar": 22,
@@ -236,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8941869c_9832749d",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bef9882_f68b3250",
+      "range": {
+        "startLine": 146,
+        "startChar": 5,
+        "endLine": 146,
+        "endChar": 15
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf0d9ec2_9c4b33c1",
@@ -259,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cb127c_79330e3f",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0d9ec2_9c4b33c1",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd0be5a_ab2a6075",
@@ -272,6 +506,24 @@
       "writtenOn": "2021-01-25T09:09:37Z",
       "side": 1,
       "message": "This comment doesn\u0027t match the code.",
+      "revId": "35d92414757900d76b827557d2631b71f599ab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70400e33_fa03a698",
+        "filename": "test/unittests/compiler/frame-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-01-29T18:18:57Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "acd0be5a_ab2a6075",
       "revId": "35d92414757900d76b827557d2631b71f599ab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
