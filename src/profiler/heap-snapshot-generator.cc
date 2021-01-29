@@ -1209,7 +1209,7 @@ void V8HeapExplorer::ExtractFeedbackCellReferences(HeapEntry* entry,
 
 void V8HeapExplorer::ExtractPropertyCellReferences(HeapEntry* entry,
                                                    PropertyCell cell) {
-  SetInternalReference(entry, "value", cell.value(),
+  SetInternalReference(entry, "value", cell.value(kAcquireLoad),
                        PropertyCell::kValueOffset);
   TagObject(cell.dependent_code(), "(dependent code)");
   SetInternalReference(entry, "dependent_code", cell.dependent_code(),
@@ -1372,8 +1372,8 @@ void V8HeapExplorer::ExtractPropertyReferences(JSObject js_obj,
       if (!dictionary.IsKey(roots, dictionary.KeyAt(i))) continue;
       PropertyCell cell = dictionary.CellAt(i);
       Name name = cell.name();
-      Object value = cell.value();
-      PropertyDetails details = cell.property_details();
+      Object value = cell.value(kAcquireLoad);
+      PropertyDetails details = cell.property_details(kAcquireLoad);
       SetDataOrAccessorPropertyReference(details.kind(), entry, name, value);
     }
   } else if (V8_DICT_MODE_PROTOTYPES_BOOL) {

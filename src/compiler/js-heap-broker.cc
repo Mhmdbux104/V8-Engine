@@ -32,6 +32,7 @@
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/property-details.h"
 #include "src/objects/template-objects-inl.h"
 #include "src/objects/templates.h"
 #include "src/utils/utils.h"
@@ -185,15 +186,23 @@ class PropertyCellData : public HeapObjectData {
   PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
                    Handle<PropertyCell> object);
 
-  PropertyDetails property_details() const { return property_details_; }
+  bool Serialize(JSHeapBroker* broker);
 
-  void Serialize(JSHeapBroker* broker);
-  ObjectData* value() const { return value_; }
+  PropertyDetails property_details() const {
+    CHECK(serialized());
+    return property_details_;
+  }
+
+  ObjectData* value() const {
+    DCHECK(serialized());
+    return value_;
+  }
 
  private:
-  PropertyDetails const property_details_;
-
+  PropertyDetails property_details_ = PropertyDetails::Empty();
   ObjectData* value_ = nullptr;
+
+  bool serialized() const { return value_ != nullptr; }
 };
 
 // TODO(mslekova): Once we have real-world usage data, we might want to
@@ -277,15 +286,55 @@ void JSHeapBroker::DecrementTracingIndentation() { --trace_indentation_; }
 
 PropertyCellData::PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<PropertyCell> object)
-    : HeapObjectData(broker, storage, object),
-      property_details_(object->property_details()) {}
+    : HeapObjectData(broker, storage, object,
+                     kPossiblyBackgroundSerializedHeapObject) {}
 
-void PropertyCellData::Serialize(JSHeapBroker* broker) {
-  if (value_ != nullptr) return;
+bool JSHeapBroker::ObjectMayBeUninitialized(Handle<Object> object) const {
+  return !IsMainThread() && object->IsHeapObject() &&
+         isolate()->heap()->IsPendingAllocation(HeapObject::cast(*object));
+}
+
+bool PropertyCellData::Serialize(JSHeapBroker* broker) {
+  if (serialized()) return true;
 
   TraceScope tracer(broker, this, "PropertyCellData::Serialize");
   auto cell = Handle<PropertyCell>::cast(object());
-  value_ = broker->GetOrCreateData(cell->value());
+
+  // While this code runs on a background thread, the property cell might
+  // undergo a state transition via PropertyCell::Transition. That code follows
+  // a certain protocol on which we rely here to ensure that we only report
+  // success when we can guarantee consistent data.
+
+  PropertyDetails property_details = cell->property_details(kAcquireLoad);
+  if (property_details.IsInTransition()) {
+    DCHECK(!broker->IsMainThread());
+    return false;
+  }
+
+  Handle<Object> value =
+      broker->CanonicalPersistentHandle(cell->value(kAcquireLoad));
+  if (broker->ObjectMayBeUninitialized(value)) {
+    DCHECK(!broker->IsMainThread());
+    return false;
+  }
+
+  PropertyDetails property_details_again = cell->property_details(kAcquireLoad);
+  if (property_details != property_details_again) {
+    DCHECK(!broker->IsMainThread());
+    return false;
+  }
+
+  ObjectData* value_data = broker->TryGetOrCreateData(value, false);
+  if (value_data == nullptr) {
+    DCHECK(!broker->IsMainThread());
+    return false;
+  }
+
+  DCHECK(!serialized());
+  property_details_ = property_details;
+  value_ = value_data;
+  DCHECK(serialized());
+  return true;
 }
 
 void FunctionTemplateInfoData::SerializeCallCode(JSHeapBroker* broker) {
@@ -2755,25 +2804,16 @@ void JSHeapBroker::InitializeAndStartSerializing(
 
   Factory* const f = isolate()->factory();
   {
-    ObjectData* data;
-    data = GetOrCreateData(f->array_buffer_detaching_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->array_constructor_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->array_iterator_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->array_species_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->no_elements_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->promise_hook_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->promise_species_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->promise_then_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
-    data = GetOrCreateData(f->string_length_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    // XXX
+    GetOrCreateData(f->array_buffer_detaching_protector());
+    GetOrCreateData(f->array_constructor_protector());
+    GetOrCreateData(f->array_iterator_protector());
+    GetOrCreateData(f->array_species_protector());
+    GetOrCreateData(f->no_elements_protector());
+    GetOrCreateData(f->promise_hook_protector());
+    GetOrCreateData(f->promise_species_protector());
+    GetOrCreateData(f->promise_then_protector());
+    GetOrCreateData(f->string_length_protector());
   }
   GetOrCreateData(f->many_closures_cell());
   GetOrCreateData(
@@ -3332,11 +3372,20 @@ int BytecodeArrayRef::handler_table_size() const {
   if (data_->should_access_heap()) { \
     return object()->name();         \
   }
+#define IF_ACCESS_FROM_HEAP_C_ACQUIRE(name) \
+  if (data_->should_access_heap()) {        \
+    return object()->name(kAcquireLoad);    \
+  }
 
 #define IF_ACCESS_FROM_HEAP(result, name)                                      \
   if (data_->should_access_heap()) {                                           \
     return result##Ref(broker(),                                               \
                        broker()->CanonicalPersistentHandle(object()->name())); \
+  }
+#define IF_ACCESS_FROM_HEAP_ACQUIRE(result, name)                     \
+  if (data_->should_access_heap()) {                                  \
+    return result##Ref(broker(), broker()->CanonicalPersistentHandle( \
+                                     object()->name(kAcquireLoad)));  \
   }
 
 // Macros for definining a const getter that, depending on the data kind,
@@ -3346,12 +3395,22 @@ int BytecodeArrayRef::handler_table_size() const {
     IF_ACCESS_FROM_HEAP(result, name);                                     \
     return result##Ref(broker(), ObjectRef::data()->As##holder()->name()); \
   }
+#define BIMODAL_ACCESSOR_ACQUIRE(holder, result, name)                     \
+  result##Ref holder##Ref::name() const {                                  \
+    IF_ACCESS_FROM_HEAP_ACQUIRE(result, name);                             \
+    return result##Ref(broker(), ObjectRef::data()->As##holder()->name()); \
+  }
 
 // Like above except that the result type is not an XYZRef.
 #define BIMODAL_ACCESSOR_C(holder, result, name)    \
   result holder##Ref::name() const {                \
     IF_ACCESS_FROM_HEAP_C(name);                    \
     return ObjectRef::data()->As##holder()->name(); \
+  }
+#define BIMODAL_ACCESSOR_C_ACQUIRE(holder, result, name) \
+  result holder##Ref::name() const {                     \
+    IF_ACCESS_FROM_HEAP_C_ACQUIRE(name);                 \
+    return ObjectRef::data()->As##holder()->name();      \
   }
 
 // Like above but for BitFields.
@@ -3480,8 +3539,8 @@ BROKER_NATIVE_CONTEXT_FIELDS(DEF_NATIVE_CONTEXT_ACCESSOR)
 
 BIMODAL_ACCESSOR_C(ObjectBoilerplateDescription, int, size)
 
-BIMODAL_ACCESSOR(PropertyCell, Object, value)
-BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
+BIMODAL_ACCESSOR_ACQUIRE(PropertyCell, Object, value)
+BIMODAL_ACCESSOR_C_ACQUIRE(PropertyCell, PropertyDetails, property_details)
 
 base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
   if (data_->should_access_heap()) {
@@ -4397,10 +4456,11 @@ bool JSBoundFunctionRef::Serialize() {
   return data()->AsJSBoundFunction()->Serialize(broker());
 }
 
-void PropertyCellRef::Serialize() {
-  if (data_->should_access_heap()) return;
-  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsPropertyCell()->Serialize(broker());
+bool PropertyCellRef::Serialize() const {
+  if (data_->should_access_heap()) return true;  // == should-not-serialize
+  CHECK(broker()->mode() == JSHeapBroker::kSerializing ||
+        broker()->mode() == JSHeapBroker::kSerialized);
+  return data()->AsPropertyCell()->Serialize(broker());
 }
 
 void FunctionTemplateInfoRef::SerializeCallCode() {
@@ -4540,6 +4600,7 @@ bool GlobalAccessFeedback::immutable() const {
 
 base::Optional<ObjectRef> GlobalAccessFeedback::GetConstantHint() const {
   if (IsPropertyCell()) {
+    CHECK(property_cell().Serialize());
     return property_cell().value();
   } else if (IsScriptContextSlot() && immutable()) {
     return script_context().get(slot_index());
@@ -4862,7 +4923,10 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
   // The wanted name belongs (or did belong) to a property on the global
   // object and the feedback is the cell holding its value.
   PropertyCellRef cell(this, Handle<PropertyCell>::cast(feedback_value));
-  cell.Serialize();
+  ObjectRef(
+      this,
+      CanonicalPersistentHandle(
+          Handle<PropertyCell>::cast(feedback_value)->value(kAcquireLoad)));
   return *zone()->New<GlobalAccessFeedback>(cell, nexus.kind());
 }
 

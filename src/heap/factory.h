@@ -394,6 +394,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<PropertyCell> NewPropertyCell(
       Handle<Name> name, AllocationType allocation = AllocationType::kOld);
+  Handle<PropertyCell> NewPropertyCell(
+      Handle<Name> name, PropertyDetails details, Handle<Object> value,
+      AllocationType allocation = AllocationType::kOld);
+  Handle<PropertyCell> NewProtector();
 
   Handle<FeedbackCell> NewNoClosuresCell(Handle<HeapObject> value);
   Handle<FeedbackCell> NewOneClosureCell(Handle<HeapObject> value);

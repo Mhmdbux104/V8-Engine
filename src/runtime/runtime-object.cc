@@ -366,7 +366,7 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
 
   DCHECK(name->IsUniqueName());
 
-  PropertyDetails property_details(kData, NONE, PropertyCellType::kNoCell);
+  PropertyDetails property_details = PropertyDetails::Empty();
   if (V8_DICT_MODE_PROTOTYPES_BOOL) {
     Handle<OrderedNameDictionary> dictionary(
         receiver->property_dictionary_ordered(), isolate);
@@ -639,8 +639,8 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
         InternalIndex entry = dictionary.FindEntry(isolate, key);
         if (entry.is_found()) {
           PropertyCell cell = dictionary.CellAt(entry);
-          if (cell.property_details().kind() == kData) {
-            Object value = cell.value();
+          if (cell.property_details(kAcquireLoad).kind() == kData) {
+            Object value = cell.value(kAcquireLoad);
             if (!value.IsTheHole(isolate)) return value;
             // If value is the hole (meaning, absent) do the general lookup.
           }

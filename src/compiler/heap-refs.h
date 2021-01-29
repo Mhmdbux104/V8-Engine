@@ -87,7 +87,8 @@ enum class OddballType : uint8_t {
   /* Subtypes of HeapObject */                                    \
   V(BigInt)                                                       \
   V(HeapNumber)                                                   \
-  V(Map)
+  V(Map)                                                          \
+  V(PropertyCell)
 
 // This list is sorted such that subtypes appear before their supertypes.
 // DO NOT VIOLATE THIS PROPERTY!
@@ -122,7 +123,6 @@ enum class OddballType : uint8_t {
   V(FunctionTemplateInfo)                     \
   V(JSReceiver)                               \
   V(Name)                                     \
-  V(PropertyCell)                             \
   V(SourceTextModule)                         \
   /* Subtypes of Object */                    \
   V(HeapObject)
@@ -294,9 +294,8 @@ class PropertyCellRef : public HeapObjectRef {
 
   Handle<PropertyCell> object() const;
 
+  bool Serialize() const;  // Can be called from a background thread.
   PropertyDetails property_details() const;
-
-  void Serialize();
   ObjectRef value() const;
 };
 

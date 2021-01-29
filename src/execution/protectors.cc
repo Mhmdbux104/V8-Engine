@@ -47,15 +47,13 @@ DECLARED_PROTECTORS_ON_ISOLATE(V)
 
 #define INVALIDATE_PROTECTOR_ON_ISOLATE_DEFINITION(name, unused_index, cell) \
   void Protectors::Invalidate##name(Isolate* isolate) {                      \
-    DCHECK(isolate->factory()->cell()->value().IsSmi());                     \
+    DCHECK(isolate->factory()->cell()->value(kAcquireLoad).IsSmi());         \
     DCHECK(Is##name##Intact(isolate));                                       \
     if (FLAG_trace_protector_invalidation) {                                 \
       TraceProtectorInvalidation(#name);                                     \
     }                                                                        \
     isolate->CountUsage(v8::Isolate::kInvalidated##name##Protector);         \
-    PropertyCell::SetValueWithInvalidation(                                  \
-        isolate, #cell, isolate->factory()->cell(),                          \
-        handle(Smi::FromInt(kProtectorInvalid), isolate));                   \
+    isolate->factory()->cell()->InvalidateProtector();                       \
     DCHECK(!Is##name##Intact(isolate));                                      \
   }
 DECLARED_PROTECTORS_ON_ISOLATE(INVALIDATE_PROTECTOR_ON_ISOLATE_DEFINITION)

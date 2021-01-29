@@ -2657,12 +2657,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_regexp_last_match_info(*last_match_info);
 
     // Install the species protector cell.
-    {
-      Handle<PropertyCell> cell =
-          factory->NewPropertyCell(factory->empty_string());
-      cell->set_value(Smi::FromInt(Protectors::kProtectorValid));
-      native_context()->set_regexp_species_protector(*cell);
-    }
+    native_context()->set_regexp_species_protector(*factory->NewProtector());
 
     DCHECK(regexp_fun->HasFastProperties());
   }
@@ -5247,9 +5242,9 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       // If the property is already there we skip it.
       if (PropertyAlreadyExists(isolate(), to, key)) continue;
       // Set the property.
-      Handle<Object> value(cell->value(), isolate());
+      Handle<Object> value(cell->value(kAcquireLoad), isolate());
       if (value->IsTheHole(isolate())) continue;
-      PropertyDetails details = cell->property_details();
+      PropertyDetails details = cell->property_details(kAcquireLoad);
       if (details.kind() != kData) continue;
       JSObject::AddProperty(isolate(), to, key, value, details.attributes());
     }
