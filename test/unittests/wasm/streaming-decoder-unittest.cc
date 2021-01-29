@@ -80,7 +80,7 @@ class MockStreamingProcessor : public StreamingProcessor {
   // Report an error detected in the StreamingDecoder.
   void OnError(const WasmError& error) override {
     result_->error = error;
-    CHECK(!result_->ok());
+    EXPECT_FALSE(result_->ok());
   }
 
   void OnAbort() override {}
