@@ -52,6 +52,24 @@
       "parentUuid": "bb0eb224_2957b01c",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eed882_9d166b7e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-01-29T20:30:30Z",
+      "side": 1,
+      "message": "Oh huh. That\u0027s weird, and looks like a bug. wasm-linkage was changed form r1 to r6 in https://crrev.com/c/1268237.\nClemens, do you have an idea of what\u0027s going on here?",
+      "parentUuid": "c1369348_7d8986c5",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
