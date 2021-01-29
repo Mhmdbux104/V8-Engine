@@ -478,7 +478,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunction(
 
   // Make the JSFunction's prototype object fast.
   JSObject::MakePrototypesFast(handle(result->prototype(), isolate),
-                               kStartAtReceiver, isolate);
+                                   kStartAtReceiver, isolate);
 
   // Make the resulting JSFunction object fast.
   JSObject::MakePrototypesFast(result, kStartAtReceiver, isolate);
