@@ -16,6 +16,23 @@
       "message": "As discussed during the V8 sync meeting today, this removes the filtering of import assertions for dynamic import() that was included in https://chromium-review.googlesource.com/c/v8/v8/+/2620578.\nThanks!",
       "revId": "37e733c395f8bb0780bbc223cb1477cfcd780390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d213ec84_2ccbfc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-01-29T18:39:33Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "37e733c395f8bb0780bbc223cb1477cfcd780390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
