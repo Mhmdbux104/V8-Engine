@@ -1783,8 +1783,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kIA32PushFloat32: {
-      // 1 slot values are never padded.
-      DCHECK_EQ(i.InputInt32(0), kFloatSize);
       if (instr->InputAt(1)->IsFPRegister()) {
         __ AllocateStackSpace(kFloatSize);
         __ Movss(Operand(esp, 0), i.InputDoubleRegister(1));
@@ -1803,8 +1801,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kIA32PushFloat64: {
       int stack_decrement = i.InputInt32(0);
-      // 2 slot values have up to 1 slot of padding.
-      DCHECK_GE(stack_decrement, kDoubleSize);
       if (instr->InputAt(1)->IsFPRegister()) {
         __ AllocateStackSpace(stack_decrement);
         __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
@@ -1823,8 +1819,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kIA32PushSimd128: {
       int stack_decrement = i.InputInt32(0);
-      // 4 slot values have up to 3 slots of padding.
-      DCHECK_GE(stack_decrement, kSimd128Size);
       if (instr->InputAt(1)->IsFPRegister()) {
         __ AllocateStackSpace(stack_decrement);
         __ Movups(Operand(esp, 0), i.InputSimd128Register(1));
@@ -1839,21 +1833,33 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kIA32Push: {
       // TODO(bbudge) Merge the push opcodes into a single one, as on x64.
-      // 1 slot values are never padded.
-      DCHECK_EQ(i.InputInt32(0), kSystemPointerSize);
+      int stack_decrement = i.InputInt32(0);
       if (HasAddressingMode(instr)) {
         size_t index = 1;
         Operand operand = i.MemoryOperand(&index);
+        if (stack_decrement > kSystemPointerSize) {
+          // Make space for any extra padding.
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        }
         __ push(operand);
       } else if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(kSystemPointerSize);
+        __ AllocateStackSpace(stack_decrement);
         __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
       } else if (HasImmediateInput(instr, 1)) {
+        if (stack_decrement > kSystemPointerSize) {
+          // Make space for any extra padding.
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        }
         __ push(i.InputImmediate(1));
       } else {
+        if (stack_decrement > kSystemPointerSize) {
+          // Make space for any extra padding.
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        }
         __ push(i.InputOperand(1));
       }
-      frame_access_state()->IncreaseSPDelta(1);
+      int slots = stack_decrement / kSystemPointerSize;
+      frame_access_state()->IncreaseSPDelta(slots);
       break;
     }
     case kIA32Poke: {
