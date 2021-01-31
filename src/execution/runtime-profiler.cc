@@ -274,16 +274,17 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
-  if (FLAG_turboprop && !active_tier_is_turboprop) {
+  if (FLAG_turboprop) {
     DCHECK_EQ(function.NextTier(), CodeKind::TURBOPROP);
     int global_ticks_diff =
         (current_global_ticks_ -
          function.feedback_vector()
              .global_ticks_at_last_runtime_profiler_interrupt());
+    int scale_factor =
+        active_tier_is_turboprop ? 10 : kMidTierGlobalTicksScaleFactor;
     ticks_for_optimization =
-        ticks_for_optimization +
-        std::min(global_ticks_diff / kMidTierGlobalTicksScaleFactor,
-                 kMaxAdditionalMidTierGlobalTicks);
+        ticks_for_optimization + std::min(global_ticks_diff / scale_factor,
+                                          kMaxAdditionalMidTierGlobalTicks);
   }
   ticks_for_optimization *= scale_factor;
   if (ticks >= ticks_for_optimization) {
