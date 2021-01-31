@@ -194,12 +194,12 @@ transitioning builtin RegExpReplace(implicit context: Context)(
         // ToString(replaceValue) could potentially change the shape of the
         // RegExp object. Recheck that we are still on the fast path and bail
         // to runtime otherwise.
-        const fastRegexp = Cast<FastJSRegExp>(stableRegexp) otherwise Runtime;
         if (StringIndexOf(
                 replaceString, SingleCharacterStringConstant('$'), 0) != -1) {
           goto Runtime;
         }
 
+        const fastRegexp = Cast<FastJSRegExp>(stableRegexp) otherwise Runtime;
         return RegExpReplaceFastString(fastRegexp, string, replaceString);
       } label Runtime deferred {
         return RegExpReplaceRT(context, stableRegexp, string, replaceString);
