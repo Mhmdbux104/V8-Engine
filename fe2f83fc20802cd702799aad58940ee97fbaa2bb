@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c44ec32_5d03a9e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-01T07:04:31Z",
+      "side": 1,
+      "message": "Hey Jakob,\n\nSaw the 2021 OKRs (\"Improve Torque and increase adoption\") and hope this helps. Wasn\u0027t sure the right reviewers (Tobias left?), please add whoever is best to review torque ports.\n\nThanks!",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4339dc_4ba573d1",
+        "filename": "src/builtins/builtins-string-gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-01T07:04:31Z",
+      "side": 1,
+      "message": "1. I\u0027m not sure if there\u0027s a better way to do this.\n\n    I initially attempted to define CallSearchStringRaw as an extern macro with generics in torque, but got a torque build error suggesting it\u0027s not supported yet.\n\n    I also tried defining overloaded versions of CallSearchString...\n\n    ```\n    CallSearchStringRaw(RawPtr\u003cchar8\u003e, intptr, RawPtr\u003cchar8\u003e, intptr, intptr): intptr;\n    ```\n\n    ... which torque successfully compiles, but unfortunately generates function/method call arguments like `RawPtr\u003cchar8\u003e` to `TNode\u003cRawPtr\u003e` (instead of `TNode\u003cRawPtr\u003cUint8T\u003e\u003e`) causing other downstream build errors.\n\n2. I welcome any suggestions on naming. Maybe something closer to CallSearchStringRaw, like `CallSearchStringRaw{OneByte/TwoByte}{OneByte/TwoByte}`, would be better?",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83033620_dadbd4fe",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-01T07:04:31Z",
+      "side": 1,
+      "message": "This may not be clear in the diff, let me explain:\n\n1. Moving AbstractStringIndexOf and AbstractStringIndexOfFunctor from string-replaceall.tq to be used (via StringIndexOf) in string-includes and string-indexof.\n2. Fix `TODO(turbofan): This could be replaced with a fast C-call to StringSearchRaw.`\n  - I originally just did #1, but noticed a significant regression (50%) in String#indexOf\u0027s js-perf-test micro benchmarks.\n  - This also yields a code size reduction (~500 bytes).\n\nI\u0027m happy to break off #2 as a separate CL if needed.",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
