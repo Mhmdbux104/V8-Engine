@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4cd77f_5b7963ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-01T07:15:24Z",
+      "side": 1,
+      "message": "Welcome back, lgtm.",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c856ad_e227d64d",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-01T07:15:24Z",
+      "side": 1,
+      "message": "nit: spurious change",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4339dc_4ba573d1",
@@ -48,6 +82,24 @@
       "writtenOn": "2021-02-01T07:04:31Z",
       "side": 1,
       "message": "This may not be clear in the diff, let me explain:\n\n1. Moving AbstractStringIndexOf and AbstractStringIndexOfFunctor from string-replaceall.tq to be used (via StringIndexOf) in string-includes and string-indexof.\n2. Fix `TODO(turbofan): This could be replaced with a fast C-call to StringSearchRaw.`\n  - I originally just did #1, but noticed a significant regression (50%) in String#indexOf\u0027s js-perf-test micro benchmarks.\n  - This also yields a code size reduction (~500 bytes).\n\nI\u0027m happy to break off #2 as a separate CL if needed.",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2723f4_97982d58",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-01T07:15:24Z",
+      "side": 1,
+      "message": "Ack (I agree a separate CL would be nicer to read but I\u0027m fine with landing as-is).",
+      "parentUuid": "83033620_dadbd4fe",
       "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
