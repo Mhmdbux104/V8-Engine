@@ -94,6 +94,13 @@ Bytecodes::kOperandKindSizes[3][BytecodeOperands::kOperandTypeCount] = {
 };
 // clang-format on
 
+// Make sure kFirstShortStar and kLastShortStar are set correctly.
+#define ASSERT_SHORT_STAR_RANGE(n)                                 \
+  STATIC_ASSERT(Bytecode::kStar##n >= Bytecode::kFirstShortStar && \
+                Bytecode::kStar##n <= Bytecode::kLastShortStar);
+SHORT_STAR_REGISTERS(ASSERT_SHORT_STAR_RANGE)
+#undef ASSERT_SHORT_STAR_RANGE
+
 // static
 const char* Bytecodes::ToString(Bytecode bytecode) {
   switch (bytecode) {

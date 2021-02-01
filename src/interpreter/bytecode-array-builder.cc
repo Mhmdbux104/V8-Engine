@@ -30,7 +30,9 @@ class RegisterTransferWriter final
 
   void EmitLdar(Register input) override { builder_->OutputLdarRaw(input); }
 
-  void EmitStar(Register output) override { builder_->OutputStarRaw(output); }
+  void EmitStar(Register output) override {
+    builder_->OutputStarOrShortStarRaw(output);
+  }
 
   void EmitMov(Register input, Register output) override {
     builder_->OutputMovRaw(input, output);
@@ -195,9 +197,12 @@ void BytecodeArrayBuilder::OutputLdarRaw(Register reg) {
   Write(&node);
 }
 
-void BytecodeArrayBuilder::OutputStarRaw(Register reg) {
+void BytecodeArrayBuilder::OutputStarOrShortStarRaw(Register reg) {
   uint32_t operand = static_cast<uint32_t>(reg.ToOperand());
   BytecodeNode node(BytecodeNode::Star(BytecodeSourceInfo(), operand));
+  if (base::Optional<Bytecode> bytecode = reg.TryToShortStar()) {
+    node = BytecodeNode(*bytecode);
+  }
   Write(&node);
 }
 
@@ -707,7 +712,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreAccumulatorInRegister(
     SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kStar));
     register_optimizer_->DoStar(reg);
   } else {
-    OutputStar(reg);
+    OutputStarOrShortStarRaw(reg);
   }
   return *this;
 }

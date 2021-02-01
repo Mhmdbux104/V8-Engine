@@ -557,7 +557,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Outputs raw register transfer bytecodes without going through the register
   // optimizer.
   void OutputLdarRaw(Register reg);
-  void OutputStarRaw(Register reg);
+  void OutputStarOrShortStarRaw(Register reg);
   void OutputMovRaw(Register src, Register dest);
 
   void EmitFunctionStartSourcePosition(int position);

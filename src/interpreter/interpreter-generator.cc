@@ -145,6 +145,22 @@ IGNITION_HANDLER(Star, InterpreterAssembler) {
   Dispatch();
 }
 
+// It's easiest to compile when there is an IGNITION_HANDLER entry for every
+// bytecode, but all of the short star entries in the jump table will point to
+// a single handler. So here we define handler-generation logic for every short
+// star code, but include a check that will cause mksnapshot to crash if any but
+// the first is actually generated.
+#define SHORT_STAR_HANDLER(n)                               \
+  IGNITION_HANDLER(Star##n, InterpreterAssembler) {         \
+    CHECK(Bytecode::kStar##n == Bytecode::kFirstShortStar); \
+    TNode<Object> accumulator = GetAccumulator();           \
+    TNode<WordT> opcode = LoadBytecode(BytecodeOffset());   \
+    StoreRegisterForShortStar(accumulator, opcode);         \
+    Dispatch();                                             \
+  }
+SHORT_STAR_REGISTERS(SHORT_STAR_HANDLER)
+#undef SHORT_STAR_HANDLER
+
 // Mov <src> <dst>
 //
 // Stores the value of register <src> to register <dst>.
