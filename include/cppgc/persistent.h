@@ -92,13 +92,12 @@ class BasicPersistent final : public PersistentBase,
 
   // Heterogeneous ctor.
   template <typename U, typename OtherWeaknessPolicy,
-            typename OtherLocationPolicy, typename OtherCheckingPolicy,
-            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+            typename OtherLocationPolicy, typename OtherCheckingPolicy>
   BasicPersistent(  // NOLINT
       const BasicPersistent<U, OtherWeaknessPolicy, OtherLocationPolicy,
                             OtherCheckingPolicy>& other,
       const SourceLocation& loc = SourceLocation::Current())
-      : BasicPersistent(other.Get(), loc) {}
+      : BasicPersistent(static_cast<T*>(other.Get()), loc) {}
 
   // Move ctor. The heterogeneous move ctor is not supported since e.g.
   // persistent can't reuse persistent node from weak persistent.
@@ -131,12 +130,11 @@ class BasicPersistent final : public PersistentBase,
   }
 
   template <typename U, typename OtherWeaknessPolicy,
-            typename OtherLocationPolicy, typename OtherCheckingPolicy,
-            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+            typename OtherLocationPolicy, typename OtherCheckingPolicy>
   BasicPersistent& operator=(
       const BasicPersistent<U, OtherWeaknessPolicy, OtherLocationPolicy,
                             OtherCheckingPolicy>& other) {
-    return operator=(other.Get());
+    return operator=(static_cast<T*>(other.Get()));
   }
 
   // Move assignment.

@@ -74,8 +74,7 @@ class BasicCrossThreadPersistent final : public PersistentBase,
 
   // Heterogeneous ctor.
   template <typename U, typename OtherWeaknessPolicy,
-            typename OtherLocationPolicy, typename OtherCheckingPolicy,
-            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+            typename OtherLocationPolicy, typename OtherCheckingPolicy>
   BasicCrossThreadPersistent(  // NOLINT
       const BasicCrossThreadPersistent<U, OtherWeaknessPolicy,
                                        OtherLocationPolicy,
@@ -100,14 +99,13 @@ class BasicCrossThreadPersistent final : public PersistentBase,
   }
 
   template <typename U, typename OtherWeaknessPolicy,
-            typename OtherLocationPolicy, typename OtherCheckingPolicy,
-            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+            typename OtherLocationPolicy, typename OtherCheckingPolicy>
   BasicCrossThreadPersistent& operator=(
       const BasicCrossThreadPersistent<U, OtherWeaknessPolicy,
                                        OtherLocationPolicy,
                                        OtherCheckingPolicy>& other) {
     PersistentRegionLock guard;
-    AssignUnsafe(other.Get());
+    AssignUnsafe(static_cast<T*>(other.Get()));
     return *this;
   }
 
@@ -219,6 +217,15 @@ class BasicCrossThreadPersistent final : public PersistentBase,
    */
   T* operator->() const { return Get(); }
   T& operator*() const { return *Get(); }
+
+  template <typename U = T,
+            typename = typename std::enable_if<!BasicCrossThreadPersistent<
+                U, WeaknessPolicy>::IsStrongPersistent::value>::type>
+  BasicCrossThreadPersistent<U, internal::StrongCrossThreadPersistentPolicy>
+  Lock() {
+    return BasicCrossThreadPersistent<
+        U, internal::StrongCrossThreadPersistentPolicy>(*this);
+  }
 
  private:
   static bool IsValid(const void* ptr) {

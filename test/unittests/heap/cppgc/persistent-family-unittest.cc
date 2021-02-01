@@ -637,6 +637,44 @@ TEST_F(PersistentTest, HeterogeneousConversion) {
   HeterogeneousConversion<WeakPersistent, Persistent>(heap);
 }
 
+namespace {
+
+class Parent : public GarbageCollected<Parent> {
+ public:
+  virtual void Trace(Visitor*) const {}
+};
+class Child : public Parent {};
+
+template <template <typename> class PersistentType>
+void Upcast(cppgc::Heap* heap) {
+  PersistentType<Child> child;
+  PersistentType<Parent> parent = child;
+}
+
+template <template <typename> class PersistentType>
+void Downcast(cppgc::Heap* heap) {
+  PersistentType<Parent> parent;
+  PersistentType<Child> child = parent;
+}
+
+}  // namespace
+
+TEST_F(PersistentTest, Upcast) {
+  auto* heap = GetHeap();
+  Upcast<Persistent>(heap);
+  Upcast<WeakPersistent>(heap);
+  Upcast<subtle::CrossThreadPersistent>(heap);
+  Upcast<subtle::WeakCrossThreadPersistent>(heap);
+}
+
+TEST_F(PersistentTest, Downcast) {
+  auto* heap = GetHeap();
+  Downcast<Persistent>(heap);
+  Downcast<WeakPersistent>(heap);
+  Downcast<subtle::CrossThreadPersistent>(heap);
+  Downcast<subtle::WeakCrossThreadPersistent>(heap);
+}
+
 TEST_F(PersistentTest, TraceStrong) {
   auto* heap = GetHeap();
   static constexpr size_t kItems = 512;
@@ -875,6 +913,11 @@ TEST_F(PersistentTest, EmptyPersistentConstructDestructWithoutCompleteType) {
   WeakPersistent<IncompleteType> p2;
   subtle::CrossThreadPersistent<IncompleteType> p3;
   subtle::WeakCrossThreadPersistent<IncompleteType> p4;
+}
+
+TEST_F(PersistentTest, Lock) {
+  subtle::WeakCrossThreadPersistent<GCed> weak;
+  auto strong = weak.Lock();
 }
 
 }  // namespace internal
