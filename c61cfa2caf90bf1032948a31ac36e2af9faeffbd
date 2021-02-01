@@ -39,6 +39,30 @@
       },
       "revId": "c61cfa2caf90bf1032948a31ac36e2af9faeffbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe7a6d6_f401f633",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T22:52:04Z",
+      "side": 1,
+      "message": "It is part of BasicCTP as well. I also added it to BasicPersistent because there\u0027s no reason this should work for one but not the other. lmk if you meant something different.",
+      "parentUuid": "080cfdd6_6626a988",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 4
+      },
+      "revId": "c61cfa2caf90bf1032948a31ac36e2af9faeffbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
