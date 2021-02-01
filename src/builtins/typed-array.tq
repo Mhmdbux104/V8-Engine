@@ -89,6 +89,7 @@ type StoreJSAnyFn = builtin(Context, JSTypedArray, uintptr, JSAny) => Smi;
 const kStoreSucceded: Smi = 0;
 const kStoreFailureArrayDetached: Smi = 1;
 
+// FIXME: do these need to change?
 struct TypedArrayAccessor {
   macro LoadNumeric(array: JSTypedArray, index: uintptr): Numeric {
     const loadfn: LoadNumericFn = this.loadNumericFn;

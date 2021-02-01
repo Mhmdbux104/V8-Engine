@@ -8,11 +8,13 @@ bitfield struct JSArrayBufferFlags extends uint32 {
   was_detached: bool: 1 bit;
   is_asm_js_memory: bool: 1 bit;
   is_shared: bool: 1 bit;
+  is_resizable: bool: 1 bit;
 }
 
 @generateCppClass
 extern class JSArrayBuffer extends JSObject {
   byte_length: uintptr;
+  reserved_byte_length: uintptr;
   backing_store: ExternalPointer;
   extension: RawPtr;
   bit_field: JSArrayBufferFlags;
@@ -24,6 +26,8 @@ extern class JSArrayBuffer extends JSObject {
 extern operator '.backing_store_ptr' macro LoadJSArrayBufferBackingStorePtr(
     JSArrayBuffer): RawPtr;
 
+// FIXME: go through the usages of IsDetachedBuffer; those need to change.
+// Sadly, too deep to change here, since we've lost the TA.
 @export
 macro IsDetachedBuffer(buffer: JSArrayBuffer): bool {
   return buffer.bit_field.was_detached;
@@ -31,6 +35,18 @@ macro IsDetachedBuffer(buffer: JSArrayBuffer): bool {
 
 macro IsSharedArrayBuffer(buffer: JSArrayBuffer): bool {
   return buffer.bit_field.is_shared;
+}
+
+macro IsResizableArrayBuffer(buffer: JSArrayBuffer): bool {
+  return buffer.bit_field.is_resizable;
+}
+
+@export
+macro IsVariableLengthTypedArray(array: JSTypedArray): bool {
+  // FIXME: add the is_length_tracking bit (but this func won't return true if
+  // it's length tracking...)
+  const buffer = array.buffer;
+  return buffer.bit_field.is_resizable;
 }
 
 @abstract
@@ -47,6 +63,7 @@ extern class JSTypedArray extends JSArrayBufferView {
   external_pointer: ExternalPointer;
   // [base_pointer]: TODO(v8:4153)
   base_pointer: ByteArray|Smi;
+  // FIXME: add: length_tracking
 }
 
 extern operator '.external_pointer_ptr' macro

@@ -5375,6 +5375,7 @@ void EffectControlLinearizer::LowerStoreDataViewElement(Node* node) {
 // is the effective data pointer (i.e. the {base} is Smi zero).
 Node* EffectControlLinearizer::BuildTypedArrayDataPointer(Node* base,
                                                           Node* external) {
+  // FIXME: RABs that can move - beware!
   if (IntPtrMatcher(base).Is(0)) {
     return external;
   } else {

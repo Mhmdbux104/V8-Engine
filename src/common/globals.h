@@ -1485,6 +1485,7 @@ enum class DataPropertyInLiteralFlag {
 using DataPropertyInLiteralFlags = base::Flags<DataPropertyInLiteralFlag>;
 DEFINE_OPERATORS_FOR_FLAGS(DataPropertyInLiteralFlags)
 
+// FIXME: not sure if this should be extended
 enum ExternalArrayType {
   kExternalInt8Array = 1,
   kExternalUint8Array,
