@@ -988,7 +988,11 @@ class WasmGraphBuildingInterface {
     StaticKnowledge result;
     result.object_can_be_null = object_type.is_nullable();
     DCHECK(object_type.is_object_reference_type());  // Checked by validation.
-    result.object_must_be_data_ref = is_data_ref_type(object_type, module);
+    result.reference_kind =
+        IsSubtypeOf(object_type, ValueType::Ref(HeapType::kData, kNullable),
+                    module)
+            ? compiler::WasmGraphBuilder::kArrayOrStruct
+            : compiler::WasmGraphBuilder::kFunction,
     result.rtt_depth = rtt_type.has_depth() ? rtt_type.depth() : -1;
     return result;
   }
