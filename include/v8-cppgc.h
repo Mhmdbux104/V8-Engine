@@ -10,6 +10,7 @@
 
 #include "cppgc/custom-space.h"
 #include "cppgc/internal/write-barrier.h"
+#include "cppgc/type-traits.h"
 #include "cppgc/visitor.h"
 #include "v8-internal.h"  // NOLINT(build/include_directory)
 #include "v8.h"           // NOLINT(build/include_directory)
@@ -37,6 +38,18 @@ class V8_EXPORT CppHeap {
   virtual ~CppHeap() = default;
 
   /**
+   * Returns whether this particular heap contains a specific garbage-collected
+   * object.
+   *
+   * \param object A reference to a `GarbageCollected` or
+   *   `GarbageCollectedMixin` object.
+   * \returns True if `object` is contained within this particular heap, and
+   *   false otherwise.
+   */
+  template <typename T>
+  inline bool Contains(const T& object);
+
+  /**
    * \returns the opaque handle for allocating objects using
    * `MakeGarbageCollected()`.
    */
@@ -58,6 +71,8 @@ class V8_EXPORT CppHeap {
 
  private:
   CppHeap() = default;
+
+  bool ContainsGarbageCollectedObject(const void*);
 
   friend class internal::CppHeap;
 };
@@ -176,6 +191,14 @@ class V8_EXPORT JSHeapConsistency final {
   static void DijkstraMarkingBarrierSlow(cppgc::HeapHandle&,
                                          const TracedReferenceBase& ref);
 };
+
+template <typename T>
+bool CppHeap::Contains(const T& object) {
+  // TODO(chromium:1056170): Provide fast check for caged heaps.
+  static_assert(cppgc::IsGarbageCollectedOrMixinTypeV<T>,
+                "T must be a GarbageCollected or Mixin object.");
+  return ContainsGarbageCollectedObject(&object);
+}
 
 }  // namespace v8
 

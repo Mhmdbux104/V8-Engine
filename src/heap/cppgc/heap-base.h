@@ -13,9 +13,11 @@
 #include "include/cppgc/macros.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/compactor.h"
+#include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
@@ -65,6 +67,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   static const HeapBase& From(const cppgc::HeapHandle& heap_handle) {
     return static_cast<const HeapBase&>(heap_handle);
   }
+
+  inline bool ContainsGarbageCollectedObject(const void* object);
 
   HeapBase(std::shared_ptr<cppgc::Platform> platform,
            const std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces,
@@ -198,6 +202,10 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   friend class cppgc::subtle::DisallowGarbageCollectionScope;
   friend class cppgc::subtle::NoGarbageCollectionScope;
 };
+
+bool HeapBase::ContainsGarbageCollectedObject(const void* object) {
+  return this == BasePage::FromPayload(object)->heap();
+}
 
 }  // namespace internal
 }  // namespace cppgc

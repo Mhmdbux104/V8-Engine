@@ -11,6 +11,7 @@
 #include "cppgc/common.h"
 #include "cppgc/custom-space.h"
 #include "cppgc/platform.h"
+#include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 /**
@@ -164,6 +165,18 @@ class V8_EXPORT Heap {
   virtual ~Heap() = default;
 
   /**
+   * Returns whether this particular heap contains a specific garbage-collected
+   * object.
+   *
+   * \param object A reference to a `GarbageCollected` or
+   *   `GarbageCollectedMixin` object.
+   * \returns True if `object` is contained within this particular heap, and
+   *   false otherwise.
+   */
+  template <typename T>
+  inline bool Contains(const T& object);
+
+  /**
    * Forces garbage collection.
    *
    * \param source String specifying the source (or caller) triggering a
@@ -191,8 +204,18 @@ class V8_EXPORT Heap {
  private:
   Heap() = default;
 
+  bool ContainsGarbageCollectedObject(const void*);
+
   friend class internal::Heap;
 };
+
+template <typename T>
+bool Heap::Contains(const T& object) {
+  // TODO(chromium:1056170): Provide fast check for caged heaps.
+  static_assert(IsGarbageCollectedOrMixinTypeV<T>,
+                "T must be a GarbageCollected or Mixin object.");
+  return ContainsGarbageCollectedObject(&object);
+}
 
 }  // namespace cppgc
 

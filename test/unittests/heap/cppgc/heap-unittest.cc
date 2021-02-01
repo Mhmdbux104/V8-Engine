@@ -248,6 +248,15 @@ TEST_F(GCHeapTest, IsInAtomicPause) {
   EXPECT_FALSE(subtle::HeapState::IsInAtomicPause(*heap));
 }
 
+TEST_F(GCHeapTest, Contains) {
+  Foo* object = MakeGarbageCollected<Foo>(GetAllocationHandle());
+  EXPECT_TRUE(GetHeap()->Contains(*object));
+  {
+    auto temporary_heap = Heap::Create(platform_);
+    EXPECT_FALSE(temporary_heap->Contains(*object));
+  }
+}
+
 TEST_F(GCHeapTest, TerminateEmptyHeap) { Heap::From(GetHeap())->Terminate(); }
 
 TEST_F(GCHeapTest, TerminateClearsPersistent) {

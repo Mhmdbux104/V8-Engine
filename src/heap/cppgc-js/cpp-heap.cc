@@ -45,6 +45,11 @@ cppgc::HeapHandle& CppHeap::GetHeapHandle() {
 
 void CppHeap::Terminate() { internal::CppHeap::From(this)->Terminate(); }
 
+bool CppHeap::ContainsGarbageCollectedObject(const void* object) {
+  return internal::CppHeap::From(this)
+      ->HeapBase::ContainsGarbageCollectedObject(object);
+}
+
 void JSHeapConsistency::DijkstraMarkingBarrierSlow(
     cppgc::HeapHandle& heap_handle, const TracedReferenceBase& ref) {
   auto& heap_base = cppgc::internal::HeapBase::From(heap_handle);

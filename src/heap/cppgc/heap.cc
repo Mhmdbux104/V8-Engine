@@ -54,6 +54,11 @@ AllocationHandle& Heap::GetAllocationHandle() {
 
 HeapHandle& Heap::GetHeapHandle() { return *internal::Heap::From(this); }
 
+bool Heap::ContainsGarbageCollectedObject(const void* object) {
+  return internal::Heap::From(this)->HeapBase::ContainsGarbageCollectedObject(
+      object);
+}
+
 namespace internal {
 
 namespace {
