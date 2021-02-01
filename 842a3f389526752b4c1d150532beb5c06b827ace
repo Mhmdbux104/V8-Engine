@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57de2c6c_89e2f1b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T17:28:51Z",
+      "side": 1,
+      "message": "Sorry,\n    CrossThreadPersistent strong \u003d weak;\n\nis actually safe in our implementation but the Blink implementation does not provide that mechanism to force going through ::Lock() (inspired by std::weak_ptr::lock).",
+      "parentUuid": "27f7921c_3891114e",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "162f0ec4_1ff3ff4b",
         "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
         "patchSetId": 1
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "How many use sites of upcasting in CrossThreadPersistent do we currently have? Do you think these can be refactored to avoid the upcast entirely?",
       "parentUuid": "cfac253d_3a52b9c9",
+      "range": {
+        "startLine": 649,
+        "startChar": 5,
+        "endLine": 649,
+        "endChar": 11
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9f2011_6c22a8cb",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T17:28:51Z",
+      "side": 1,
+      "message": "It\u0027s a few in WebAudio. I suggest we stick to what we have as API in Blink.",
+      "parentUuid": "b6558430_88497809",
       "range": {
         "startLine": 649,
         "startChar": 5,
