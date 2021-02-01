@@ -18,6 +18,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d3d2b8_92002d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-01T15:31:01Z",
+      "side": 1,
+      "message": "Looks good overall. Next time please split into two CLs though.",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d6b743_5dcf5c28",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-01T15:31:01Z",
+      "side": 1,
+      "message": "Please move this up, as it\u0027s availability doesn\u0027t depend on Serialize.",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6130a25c_8f99c943",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-01T15:31:01Z",
+      "side": 1,
+      "message": "Please add back the serialized_ member and CHECK(serialized_) in the flags() getter to make sure that we don\u0027t accidentally call this without calling Serialize first. (For the others it doesn\u0027t matter because they will fail a different CHECK when used anyways).\n\nAlternatively define private serialized() as data_ !\u003d nullptr.",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ecc905_a6e72033",
@@ -60,6 +111,23 @@
         "endLine": 3485,
         "endChar": 28
       },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a393bc9_880aa702",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-01T15:31:01Z",
+      "side": 1,
+      "message": "Without WITH_FLAG.",
       "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
