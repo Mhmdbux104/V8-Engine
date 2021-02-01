@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89baaee7_f77536f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-01T19:06:22Z",
+      "side": 1,
+      "message": "PTAL. I am struggling to write a test for this, since with or without this fix I get the same error for something like: (__v_40?.m)(). Since registers are initialized to undefined it doesn\u0027t matter whether we store to register or not. That code actually throws \"TypeError: (intermediate value) is not a function\". Is that the right error? somehow intermediate value didn\u0027t sound correct to me. Maybe I am still missing something? Please see: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1171954#c14 for more detailed explanation.",
+      "revId": "78d2aa79ec9d46175b6721b89719481fcc771d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
