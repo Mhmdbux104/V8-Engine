@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b398ced2_1b6d9077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T15:37:02Z",
+      "side": 1,
+      "message": "We could add one but it\u0027s not necessary because it\u0027s valid to do the following\n  Persistent strong \u003d weak;\n\nIn the case of cross-thread usage it\u0027s not valid because we need to guard creating the handle with a lock. (Same API as in Blink right now.)",
+      "parentUuid": "cc9d2a13_9848ed4d",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "162f0ec4_1ff3ff4b",
         "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-01T15:19:22Z",
       "side": 1,
       "message": "I don\u0027t think implicit upcasting should be supported. You can\u0027t know for sure that the parent type was originally initialized as a child. If upcasting is needed, it\u0027s validity is context dependent and thus I think there should be an explicit cast at the use site.",
+      "range": {
+        "startLine": 649,
+        "startChar": 5,
+        "endLine": 649,
+        "endChar": 11
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfac253d_3a52b9c9",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T15:37:02Z",
+      "side": 1,
+      "message": "We cannot go through explicit casts with CrossThreadPersistent because we require the whole operation to be locked.",
+      "parentUuid": "162f0ec4_1ff3ff4b",
       "range": {
         "startLine": 649,
         "startChar": 5,

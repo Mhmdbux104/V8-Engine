@@ -22,6 +22,30 @@
       },
       "revId": "e76dc8c923a98dcaead348df6c66de9b90b546ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23dc7172_065285d1",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T15:37:02Z",
+      "side": 0,
+      "message": "is_base_of\u003cT,U\u003e only covers `struct T : U {}` and not `struct U : T {}`.",
+      "parentUuid": "23c2a769_a0c204f9",
+      "range": {
+        "startLine": 96,
+        "startChar": 40,
+        "endLine": 96,
+        "endChar": 68
+      },
+      "revId": "e76dc8c923a98dcaead348df6c66de9b90b546ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
