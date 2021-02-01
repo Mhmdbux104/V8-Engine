@@ -16,6 +16,121 @@
       "message": "PTAL, I changed the approach to introduce a new non-user-visible RegExpBoilerplateDescription type for the boilerplate. This new type is never-serialized. All other seen JSRegExps are serialized as JSObjects.",
       "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ecc905_a6e72033",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T15:16:37Z",
+      "side": 1,
+      "message": "nit: auto",
+      "range": {
+        "startLine": 2370,
+        "startChar": 2,
+        "endLine": 2370,
+        "endChar": 38
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916c965a_4116c5db",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T15:16:37Z",
+      "side": 1,
+      "message": "kNeverSerialized objects should use BIMODAL_ACCESSOR (without the _WITH_FLAG part). The WITH_FLAG version is used by serialized objects where some fields can be read directy (depending on the flag).",
+      "range": {
+        "startLine": 3482,
+        "startChar": 0,
+        "endLine": 3485,
+        "endChar": 28
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de37a51f_72f508fd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T15:16:37Z",
+      "side": 1,
+      "message": "nit: Add the concurrency tracking bug (v8:7790) to your comments.",
+      "range": {
+        "startLine": 4093,
+        "startChar": 7,
+        "endLine": 4093,
+        "endChar": 20
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df90be56_be1fd45e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T15:16:37Z",
+      "side": 1,
+      "message": "Did you consider checking for should_access_heap of these objects? This could remove the need for the additional static field.",
+      "range": {
+        "startLine": 4094,
+        "startChar": 4,
+        "endLine": 4099,
+        "endChar": 75
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c9db64_5bccfcb9",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T15:16:37Z",
+      "side": 1,
+      "message": "nit: auto",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 38
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
