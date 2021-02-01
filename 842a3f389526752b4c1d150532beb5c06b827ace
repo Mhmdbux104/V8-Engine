@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9d2a13_9848ed4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T15:19:22Z",
+      "side": 1,
+      "message": "WeakPersistent doesn\u0027t need a Lock method?",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162f0ec4_1ff3ff4b",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T15:19:22Z",
+      "side": 1,
+      "message": "I don\u0027t think implicit upcasting should be supported. You can\u0027t know for sure that the parent type was originally initialized as a child. If upcasting is needed, it\u0027s validity is context dependent and thus I think there should be an explicit cast at the use site.",
+      "range": {
+        "startLine": 649,
+        "startChar": 5,
+        "endLine": 649,
+        "endChar": 11
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
