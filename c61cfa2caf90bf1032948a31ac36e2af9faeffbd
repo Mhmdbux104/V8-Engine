@@ -16,6 +16,29 @@
       "message": "lgtm.\nThanks for making downcast implicit.",
       "revId": "c61cfa2caf90bf1032948a31ac36e2af9faeffbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080cfdd6_6626a988",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T22:08:14Z",
+      "side": 1,
+      "message": "nit: I think To is only truly needed for the CrossThread* case. if that\u0027s true, we could move this method to BasicCrossThreadPersistent. Wdyt?\nWe can also do that in a followup.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 4
+      },
+      "revId": "c61cfa2caf90bf1032948a31ac36e2af9faeffbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
