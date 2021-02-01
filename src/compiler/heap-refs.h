@@ -27,7 +27,6 @@ class InternalizedString;
 class JSBoundFunction;
 class JSDataView;
 class JSGlobalProxy;
-class JSRegExp;
 class JSTypedArray;
 class NativeContext;
 class ScriptContextTable;
@@ -88,7 +87,8 @@ enum class OddballType : uint8_t {
   /* Subtypes of HeapObject */                                    \
   V(BigInt)                                                       \
   V(HeapNumber)                                                   \
-  V(Map)
+  V(Map)                                                          \
+  V(RegExpBoilerplateDescription)
 
 // This list is sorted such that subtypes appear before their supertypes.
 // DO NOT VIOLATE THIS PROPERTY!
@@ -100,7 +100,6 @@ enum class OddballType : uint8_t {
   V(JSFunction)                               \
   V(JSGlobalObject)                           \
   V(JSGlobalProxy)                            \
-  V(JSRegExp)                                 \
   V(JSTypedArray)                             \
   /* Subtypes of Context */                   \
   V(NativeContext)                            \
@@ -392,19 +391,17 @@ class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
   CodeRef code() const;
 };
 
-class JSRegExpRef : public JSObjectRef {
+class RegExpBoilerplateDescriptionRef : public HeapObjectRef {
  public:
-  DEFINE_REF_CONSTRUCTOR(JSRegExp, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(RegExpBoilerplateDescription, HeapObjectRef)
 
-  Handle<JSRegExp> object() const;
+  void Serialize();
 
-  ObjectRef raw_properties_or_hash() const;
+  Handle<RegExpBoilerplateDescription> object() const;
+
   ObjectRef data() const;
   ObjectRef source() const;
-  ObjectRef flags() const;
-  ObjectRef last_index() const;
-
-  void SerializeAsRegExpBoilerplate();
+  int flags() const;
 };
 
 class HeapNumberRef : public HeapObjectRef {
