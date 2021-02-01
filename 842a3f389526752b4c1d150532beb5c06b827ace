@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e41b18e_65b0f63f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T20:42:31Z",
+      "side": 1,
+      "message": "Let me add here: There\u0027s also some unsafe APIs still exposed on CrossThreadWeakPersistent (e.g. Get()).\n\nWe can do that later though.",
+      "parentUuid": "57de2c6c_89e2f1b6",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "162f0ec4_1ff3ff4b",
         "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
         "patchSetId": 1
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "It\u0027s a few in WebAudio. I suggest we stick to what we have as API in Blink.",
       "parentUuid": "b6558430_88497809",
+      "range": {
+        "startLine": 649,
+        "startChar": 5,
+        "endLine": 649,
+        "endChar": 11
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77b7170_b8d78298",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T20:42:31Z",
+      "side": 1,
+      "message": "As discussed offline: Made the downcast implicit. Since there\u0027s only one (or very few) uses in Blink, we can adjust those.",
+      "parentUuid": "ea9f2011_6c22a8cb",
       "range": {
         "startLine": 649,
         "startChar": 5,

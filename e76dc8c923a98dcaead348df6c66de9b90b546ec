@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b8497c0_9b4f465e",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-01T20:42:31Z",
+      "side": 0,
+      "message": "fyi: Construction is never concurrency safe as holding T* is generally unsafe.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "e76dc8c923a98dcaead348df6c66de9b90b546ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23c2a769_a0c204f9",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 1
