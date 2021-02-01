@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17787a22_c0d59932",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-01T06:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac298f16_de0bbce4",
+      "range": {
+        "startLine": 2908,
+        "startChar": 4,
+        "endLine": 2908,
+        "endChar": 13
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f378b75_1a54bcdb",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-29T16:50:25Z",
       "side": 1,
       "message": "If setting up the handler failed for whatever reason, then it makes no sense to even try to continue running the test, so I\u0027d say CHECK was appropriate here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5299a261_5457978e",
+        "filename": "test/unittests/wasm/trap-handler-win-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-01T06:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f378b75_1a54bcdb",
       "range": {
         "startLine": 30,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b327ea_44d64461",
+        "filename": "test/unittests/wasm/trap-handler-win-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-01T06:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5ace9d_dc02909c",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446ff1cc_97aa51fd",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80973f1_22f2878e",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-01T06:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446ff1cc_97aa51fd",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fac9909c_949c2a78",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-01-29T16:50:25Z",
       "side": 1,
       "message": "more critical setup here",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "6ddcb32d6fabbf6605dc92d2c25affecc78b0fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51848125_de044b7c",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-01T06:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac9909c_949c2a78",
       "range": {
         "startLine": 206,
         "startChar": 4,
