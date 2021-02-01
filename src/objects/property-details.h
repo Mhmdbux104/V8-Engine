@@ -249,6 +249,19 @@ class PropertyDetails {
     return PropertyDetails(kData, NONE, cell_type);
   }
 
+  // Sentinel used to indicate an ongoing transition of a PropertyCell.
+  static PropertyDetails InTransitionMarker() {
+    return PropertyDetails(InTransitionField::encode(true), 0);
+  }
+
+  bool operator==(PropertyDetails const& other) {
+    return value_ == other.value_;
+  }
+
+  bool operator!=(PropertyDetails const& other) {
+    return value_ != other.value_;
+  }
+
   int pointer() const { return DescriptorPointer::decode(value_); }
 
   PropertyDetails set_pointer(int i) const {
@@ -290,6 +303,8 @@ class PropertyDetails {
   static Representation DecodeRepresentation(uint32_t bits) {
     return Representation::FromKind(static_cast<Representation::Kind>(bits));
   }
+
+  bool IsInTransition() const { return InTransitionField::decode(value_); }
 
   PropertyKind kind() const { return KindField::decode(value_); }
   PropertyLocation location() const { return LocationField::decode(value_); }
@@ -333,7 +348,8 @@ class PropertyDetails {
   using KindField = base::BitField<PropertyKind, 0, 1>;
   using LocationField = KindField::Next<PropertyLocation, 1>;
   using ConstnessField = LocationField::Next<PropertyConstness, 1>;
-  using AttributesField = ConstnessField::Next<PropertyAttributes, 3>;
+  using InTransitionField = ConstnessField::Next<bool, 1>;
+  using AttributesField = InTransitionField::Next<PropertyAttributes, 3>;
   static const int kAttributesReadOnlyMask =
       (READ_ONLY << AttributesField::kShift);
   static const int kAttributesDontDeleteMask =
@@ -343,7 +359,7 @@ class PropertyDetails {
 
   // Bit fields for normalized objects.
   using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 2>;
-  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 23>;
+  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 22>;
 
   // Bit fields for fast objects.
   using RepresentationField = AttributesField::Next<uint32_t, 3>;

@@ -579,6 +579,10 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
 
   // Lower to string addition if both inputs are known to be strings.
   if (r.BothInputsAre(Type::String())) {
+    PropertyCellRef string_length_protector(
+        broker(), factory()->string_length_protector());
+    if (!string_length_protector.Serialize()) return NoChange();
+
     Node* context = NodeProperties::GetContextInput(node);
     Node* frame_state = NodeProperties::GetFrameStateInput(node);
     Node* effect = NodeProperties::GetEffectInput(node);
@@ -592,8 +596,6 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
     Node* length =
         graph()->NewNode(simplified()->NumberAdd(), left_length, right_length);
 
-    PropertyCellRef string_length_protector(
-        broker(), factory()->string_length_protector());
     if (string_length_protector.value().AsSmi() ==
         Protectors::kProtectorValid) {
       // We can just deoptimize if the {length} is out-of-bounds. Besides

@@ -20,16 +20,19 @@ class PropertyCell : public HeapObject {
   DECL_GETTER(name, Name)
 
   // [property_details]: details of the global property.
-  DECL_ACCESSORS(property_details_raw, Smi)
+  DECL_ACQUIRE_GETTER(property_details_raw, Smi)
+  inline void UpdatePropertyDetailsExceptCellType(PropertyDetails details);
 
   // [value]: value of the global property.
-  DECL_ACCESSORS(value, Object)
+  DECL_ACQUIRE_GETTER(value, Object)
 
   // [dependent_code]: code that depends on the type of the global property.
   DECL_ACCESSORS(dependent_code, DependentCode)
 
-  inline PropertyDetails property_details() const;
-  inline void set_property_details(PropertyDetails details);
+  // inline void Transition(PropertyDetails new_details);
+  inline void Transition(PropertyDetails new_details, Handle<Object> new_value);
+
+  inline PropertyDetails property_details(AcquireLoadTag tag) const;
 
   static PropertyCellType InitialType(Isolate* isolate, Handle<Object> value);
 
@@ -52,9 +55,7 @@ class PropertyCell : public HeapObject {
       Isolate* isolate, Handle<GlobalDictionary> dictionary,
       InternalIndex entry);
 
-  static void SetValueWithInvalidation(Isolate* isolate, const char* cell_name,
-                                       Handle<PropertyCell> cell,
-                                       Handle<Object> new_value);
+  void InvalidateProtector();
 
   DECL_CAST(PropertyCell)
   DECL_PRINTER(PropertyCell)
@@ -71,6 +72,8 @@ class PropertyCell : public HeapObject {
   friend class Factory;
 
   DECL_SETTER(name, Name)
+  DECL_RELEASE_SETTER(value, Object)
+  DECL_RELEASE_SETTER(property_details_raw, Smi)
 };
 
 }  // namespace internal

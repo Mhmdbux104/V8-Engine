@@ -2150,7 +2150,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       os << " value=";
       HeapStringAllocator allocator;
       StringStream accumulator(&allocator);
-      cell.value().ShortPrint(&accumulator);
+      cell.value(kAcquireLoad).ShortPrint(&accumulator);
       os << accumulator.ToCString().get();
       os << '>';
       break;
@@ -6350,11 +6350,10 @@ Handle<JSArray> JSWeakCollection::GetEntries(Handle<JSWeakCollection> holder,
 }
 
 void PropertyCell::ClearAndInvalidate(ReadOnlyRoots roots) {
-  DCHECK(!value().IsTheHole(roots));
-  PropertyDetails details = property_details();
+  DCHECK(!value(kAcquireLoad).IsTheHole(roots));
+  PropertyDetails details = property_details(kAcquireLoad);
   details = details.set_cell_type(PropertyCellType::kConstant);
-  set_value(roots.the_hole_value());
-  set_property_details(details);
+  Transition(details, roots.the_hole_value_handle());
   dependent_code().DeoptimizeDependentCodeGroup(
       DependentCode::kPropertyCellChangedGroup);
 }
@@ -6365,16 +6364,16 @@ Handle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
     InternalIndex entry) {
   Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
   Handle<Name> name(cell->name(), isolate);
-  PropertyDetails details = cell->property_details();
-  DCHECK(details.IsConfigurable());
-  DCHECK(!cell->value().IsTheHole(isolate));
+  PropertyDetails details = cell->property_details(kAcquireLoad);
+  Handle<Object> value(cell->value(kAcquireLoad), isolate);
 
-  // Swap with a copy.
-  Handle<PropertyCell> new_cell = isolate->factory()->NewPropertyCell(name);
-  new_cell->set_value(cell->value());
-  // Cell is officially mutable henceforth.
+  DCHECK(details.IsConfigurable());
+  DCHECK(!value->IsTheHole(isolate));
+
+  // Swap with a copy of type kMutable.
   details = details.set_cell_type(PropertyCellType::kMutable);
-  new_cell->set_property_details(details);
+  Handle<PropertyCell> new_cell =
+      isolate->factory()->NewPropertyCell(name, details, value);
   dictionary->ValueAtPut(entry, *new_cell);
 
   cell->ClearAndInvalidate(ReadOnlyRoots(isolate));
@@ -6384,10 +6383,11 @@ Handle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
 static bool RemainsConstantType(Handle<PropertyCell> cell,
                                 Handle<Object> value) {
   // TODO(dcarney): double->smi and smi->double transition from kConstant
-  if (cell->value().IsSmi() && value->IsSmi()) {
+  if (cell->value(kAcquireLoad).IsSmi() && value->IsSmi()) {
     return true;
-  } else if (cell->value().IsHeapObject() && value->IsHeapObject()) {
-    return HeapObject::cast(cell->value()).map() ==
+  } else if (cell->value(kAcquireLoad).IsHeapObject() &&
+             value->IsHeapObject()) {
+    return HeapObject::cast(cell->value(kAcquireLoad)).map() ==
                HeapObject::cast(*value).map() &&
            HeapObject::cast(*value).map().is_stable();
   }
@@ -6407,12 +6407,13 @@ PropertyCellType PropertyCell::UpdatedType(Isolate* isolate,
                                            Handle<Object> value,
                                            PropertyDetails details) {
   DCHECK(!value->IsTheHole(isolate));
-  DCHECK(!cell->value().IsTheHole(isolate));
+  DCHECK(!cell->value(kAcquireLoad).IsTheHole(isolate));
   switch (details.cell_type()) {
     case PropertyCellType::kUndefined:
       return PropertyCellType::kConstant;
     case PropertyCellType::kConstant:
-      if (*value == cell->value()) return PropertyCellType::kConstant;
+      if (*value == cell->value(kAcquireLoad))
+        return PropertyCellType::kConstant;
       V8_FALLTHROUGH;
     case PropertyCellType::kConstantType:
       if (RemainsConstantType(cell, value)) {
@@ -6430,8 +6431,8 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
     Handle<Object> value, PropertyDetails details) {
   DCHECK(!value->IsTheHole(isolate));
   Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
-  CHECK(!cell->value().IsTheHole(isolate));
-  const PropertyDetails original_details = cell->property_details();
+  CHECK(!cell->value(kAcquireLoad).IsTheHole(isolate));
+  const PropertyDetails original_details = cell->property_details(kAcquireLoad);
   // Data accesses could be cached in ics or optimized code.
   bool invalidate =
       original_details.kind() == kData && details.kind() == kAccessor;
@@ -6445,17 +6446,18 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
     cell = PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry);
   }
 
-  // Install new property details.
   details = details.set_cell_type(new_type);
-  cell->set_property_details(details);
 
-  if (new_type == PropertyCellType::kConstant ||
-      new_type == PropertyCellType::kConstantType) {
-    // Store the value now to ensure that the cell contains the constant or
-    // type information. Otherwise subsequent store operation will turn
-    // the cell to mutable.
-    cell->set_value(*value);
-  }
+  // if (new_type == PropertyCellType::kConstant ||
+  //    new_type == PropertyCellType::kConstantType) {
+  // Store the value now to ensure that the cell contains the constant or
+  // type information. Otherwise subsequent store operation will turn
+  // the cell to mutable.
+  cell->Transition(details, value);
+  //} else {
+  //  DCHECK_EQ(new_type, PropertyCellType::kMutable);
+  //  cell->Transition(details);
+  //}
 
   // Deopt when transitioning from a constant type or when making a writable
   // property read-only. Making a read-only property writable again is not
@@ -6472,13 +6474,12 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
 }
 
 // static
-void PropertyCell::SetValueWithInvalidation(Isolate* isolate,
-                                            const char* cell_name,
-                                            Handle<PropertyCell> cell,
-                                            Handle<Object> new_value) {
-  if (cell->value() != *new_value) {
-    cell->set_value(*new_value);
-    cell->dependent_code().DeoptimizeDependentCodeGroup(
+void PropertyCell::InvalidateProtector() {
+  Object current_value = value(kAcquireLoad);
+  if (current_value != Smi::FromInt(Protectors::kProtectorInvalid)) {
+    DCHECK_EQ(current_value, Smi::FromInt(Protectors::kProtectorValid));
+    set_value(Smi::FromInt(Protectors::kProtectorInvalid), kReleaseStore);
+    dependent_code().DeoptimizeDependentCodeGroup(
         DependentCode::kPropertyCellChangedGroup);
   }
 }
