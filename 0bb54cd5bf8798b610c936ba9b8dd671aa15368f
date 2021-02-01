@@ -637,6 +637,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95cabcec_f1c4b525",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-01T08:26:27Z",
+      "side": 1,
+      "message": "BitcastWordToTaggedSigned is okay there since a packed map word looks like a Smi.",
+      "parentUuid": "0ef2cd6c_583c4082",
+      "revId": "0bb54cd5bf8798b610c936ba9b8dd671aa15368f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3f0ecc1_9a39b0cb",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 30
