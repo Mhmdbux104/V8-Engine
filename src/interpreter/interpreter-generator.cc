@@ -145,6 +145,22 @@ IGNITION_HANDLER(Star, InterpreterAssembler) {
   Dispatch();
 }
 
+// It's easiest to compile when there is an IGNITION_HANDLER entry for every
+// bytecode, but all of the short star entries in the jump table will point to
+// a single handler. So here we define handler-generation logic for every short
+// star code, but include a check that will cause mksnapshot to crash if any but
+// the first is actually generated.
+#define SHORT_STAR_HANDLER(n)                               \
+  IGNITION_HANDLER(Star##n, InterpreterAssembler) {         \
+    CHECK(Bytecode::kStar##n == Bytecode::kFirstShortStar); \
+    TNode<Object> accumulator = GetAccumulator();           \
+    TNode<WordT> opcode = LoadBytecode(BytecodeOffset());   \
+    StoreRegisterForShortStar(accumulator, opcode);         \
+    Dispatch();                                             \
+  }
+SHORT_STAR_REGISTERS(SHORT_STAR_HANDLER)
+#undef SHORT_STAR_HANDLER
+
 // Mov <src> <dst>
 //
 // Stores the value of register <src> to register <dst>.
@@ -2774,17 +2790,23 @@ IGNITION_HANDLER(Debugger, InterpreterAssembler) {
 // DebugBreak
 //
 // Call runtime to handle a debug break.
-#define DEBUG_BREAK(Name, ...)                                               \
-  IGNITION_HANDLER(Name, InterpreterAssembler) {                             \
-    TNode<Context> context = GetContext();                                   \
-    TNode<Object> accumulator = GetAccumulator();                            \
-    TNode<PairT<Object, Smi>> result_pair = CallRuntime<PairT<Object, Smi>>( \
-        Runtime::kDebugBreakOnBytecode, context, accumulator);               \
-    TNode<Object> return_value = Projection<0>(result_pair);                 \
-    TNode<IntPtrT> original_bytecode = SmiUntag(Projection<1>(result_pair)); \
-    MaybeDropFrames(context);                                                \
-    SetAccumulator(return_value);                                            \
-    DispatchToBytecode(original_bytecode, BytecodeOffset());                 \
+#define DEBUG_BREAK(Name, ...)                                                 \
+  IGNITION_HANDLER(Name, InterpreterAssembler) {                               \
+    TNode<Context> context = GetContext();                                     \
+    TNode<Object> accumulator = GetAccumulator();                              \
+    TNode<PairT<Object, Smi>> result_pair = CallRuntime<PairT<Object, Smi>>(   \
+        Runtime::kDebugBreakOnBytecode, context, accumulator);                 \
+    TNode<Object> return_value = Projection<0>(result_pair);                   \
+    TNode<IntPtrT> original_bytecode = SmiUntag(Projection<1>(result_pair));   \
+    MaybeDropFrames(context);                                                  \
+    SetAccumulator(return_value);                                              \
+    /* Short-star lookahead is required for correctness. The handler for */    \
+    /* all short-star codes re-reads the opcode from the bytecode array and */ \
+    /* would not work correctly if it instead read kDebugBreak0. */            \
+    if (Bytecode::k##Name == Bytecode::kDebugBreak0) {                         \
+      StarDispatchLookahead(original_bytecode);                                \
+    }                                                                          \
+    DispatchToBytecode(original_bytecode, BytecodeOffset());                   \
   }
 DEBUG_BREAK_BYTECODE_LIST(DEBUG_BREAK)
 #undef DEBUG_BREAK
