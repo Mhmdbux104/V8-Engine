@@ -2395,6 +2395,66 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Addp(i.OutputSimd128Register().V4S(), tmp1, tmp2);
       break;
     }
+    case kArm64I32x4WidenI8x16S: {
+      VRegister dst = i.OutputSimd128Register();
+      VRegister src = i.InputSimd128Register(0);
+      uint8_t laneidx = i.InputUint8(1);
+      switch (laneidx) {
+        case 0: {
+          __ Sshll(dst.V8H(), src.V8B(), 0);
+          __ Sshll(dst.V4S(), src.V4H(), 0);
+          break;
+        }
+        case 1: {
+          __ Sshll(dst.V8H(), src.V8B(), 0);
+          __ Sshll2(dst.V4S(), src.V8H(), 0);
+          break;
+        }
+        case 2: {
+          __ Sshll2(dst.V8H(), src.V16B(), 0);
+          __ Sshll(dst.V4S(), src.V4H(), 0);
+          break;
+        }
+        case 3: {
+          __ Sshll2(dst.V8H(), src.V16B(), 0);
+          __ Sshll2(dst.V4S(), src.V8H(), 0);
+          break;
+        }
+        default:
+          UNREACHABLE();
+      }
+      break;
+    }
+    case kArm64I32x4WidenI8x16U: {
+      VRegister dst = i.OutputSimd128Register();
+      VRegister src = i.InputSimd128Register(0);
+      uint8_t laneidx = i.InputUint8(1);
+      switch (laneidx) {
+        case 0: {
+          __ Ushll(dst.V8H(), src.V8B(), 0);
+          __ Ushll(dst.V4S(), src.V4H(), 0);
+          break;
+        }
+        case 1: {
+          __ Ushll(dst.V8H(), src.V8B(), 0);
+          __ Ushll2(dst.V4S(), src.V8H(), 0);
+          break;
+        }
+        case 2: {
+          __ Ushll2(dst.V8H(), src.V16B(), 0);
+          __ Ushll(dst.V4S(), src.V4H(), 0);
+          break;
+        }
+        case 3: {
+          __ Ushll2(dst.V8H(), src.V16B(), 0);
+          __ Ushll2(dst.V4S(), src.V8H(), 0);
+          break;
+        }
+        default:
+          UNREACHABLE();
+      }
+      break;
+    }
     case kArm64I16x8Splat: {
       __ Dup(i.OutputSimd128Register().V8H(), i.InputRegister32(0));
       break;
