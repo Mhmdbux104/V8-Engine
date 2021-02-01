@@ -75,13 +75,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                  Label* if_one_one, Label* if_one_two,
                                  Label* if_two_one, Label* if_two_two);
 
-  template <typename SubjectChar, typename PatternChar>
-  TNode<IntPtrT> CallSearchStringRaw(const TNode<RawPtrT> subject_ptr,
-                                     const TNode<IntPtrT> subject_length,
-                                     const TNode<RawPtrT> search_ptr,
-                                     const TNode<IntPtrT> search_length,
-                                     const TNode<IntPtrT> start_position);
-
   TNode<RawPtrT> PointerToStringDataAtIndex(TNode<RawPtrT> string_data,
                                             TNode<IntPtrT> index,
                                             String::Encoding encoding);
@@ -92,11 +85,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
 
   using StringAtAccessor = std::function<TNode<Object>(
       TNode<String> receiver, TNode<IntPtrT> length, TNode<IntPtrT> index)>;
-
-  void StringIndexOf(const TNode<String> subject_string,
-                     const TNode<String> search_string,
-                     const TNode<Smi> position,
-                     const std::function<void(TNode<Smi>)>& f_return);
 
   const TNode<Smi> IndexOfDollarChar(const TNode<Context> context,
                                      const TNode<String> string);
@@ -170,18 +158,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                              TNode<Int32T> from_instance_type,
                                              TNode<IntPtrT> from_index,
                                              TNode<IntPtrT> character_count);
-};
-
-class StringIncludesIndexOfAssembler : public StringBuiltinsAssembler {
- public:
-  explicit StringIncludesIndexOfAssembler(compiler::CodeAssemblerState* state)
-      : StringBuiltinsAssembler(state) {}
-
- protected:
-  enum SearchVariant { kIncludes, kIndexOf };
-
-  void Generate(SearchVariant variant, TNode<IntPtrT> argc,
-                TNode<Context> context);
 };
 
 }  // namespace internal
