@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f49cd13_80355b9e",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to have CHECK statements free of mandatory logic, so I\u0027d rather write this as\n\nbool serialized \u003d array_constructor_protector.Serialize();\nCHECK(serialized);\n\nor something similar. I prefer it for two reasons:\n1.) When reading the code, you can ignore CHECKs as there are just checks and don\u0027t have effects.\n2.) You can change CHECK to DCHECK at any time without chaning program behavior.\n\nWDYT?",
+      "range": {
+        "startLine": 656,
+        "startChar": 4,
+        "endLine": 656,
+        "endChar": 51
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35c4da1_9f2dcb45",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "nit: Move this out of the PropertyCellData stuff.",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 1
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f6c0de_72a6271b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Should we do the following protocol only on background thread and have a fast path for main thread here?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 51
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003e7982_81167e3e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Are we safe from ABA-problems here?",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de648395_92029c95",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "So even if we get here during serialization on the main thread we construct the object with kBackgroundSerializedHeapObject?\n\nIs the intention to call Serialize on the background thread?",
+      "range": {
+        "startLine": 2924,
+        "startChar": 0,
+        "endLine": 2927,
+        "endChar": 41
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7420df_5d8223c1",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "nit: Same here",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 47
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cbfd90_0a069d72",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Why not use the Ref\u0027s value here?",
+      "range": {
+        "startLine": 2995,
+        "startChar": 23,
+        "endLine": 2995,
+        "endChar": 52
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098cc9d6_cc6bad9c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "How is synchronization guaranteed here? Does this always happen-before the cell can be seen on background thread?",
+      "range": {
+        "startLine": 2062,
+        "startChar": 0,
+        "endLine": 2064,
+        "endChar": 69
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d79772_b2cdfa45",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Same question regarding synchronization here",
+      "range": {
+        "startLine": 2456,
+        "startChar": 0,
+        "endLine": 2458,
+        "endChar": 74
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a34eb0f_01216b6e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6377,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Are the dictionary methods like ValueAtPut synchronization points?",
+      "range": {
+        "startLine": 6377,
+        "startChar": 2,
+        "endLine": 6377,
+        "endChar": 43
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd467a3c_23bc20d8",
+        "filename": "src/objects/property-cell-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb8b672_626a9d01",
+        "filename": "src/objects/property-cell-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-01T17:55:47Z",
+      "side": 1,
+      "message": "Cannot convince myself yet that this is safe. Will have a closer look at this part.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
