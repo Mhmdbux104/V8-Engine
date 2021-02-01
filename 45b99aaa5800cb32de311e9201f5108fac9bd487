@@ -70,6 +70,24 @@
       "parentUuid": "c1369348_7d8986c5",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860cb322_794bbed9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-01T15:35:31Z",
+      "side": 1,
+      "message": "Oh, that\u0027s interesting. I would expect crashes with lazy compilation on arm then. Maybe we are extremely lucky and r6 is never used for doing the runtime call? It seems like the standard calling convention says that registers r4-r11 must be preserved, so maybe it\u0027s correct as long as we don\u0027t use the register for making the runtime call?\nAnyway, I think this should be fixed, just to be on the safe side.\nI opened https://crbug.com/v8/11377 to track that.",
+      "parentUuid": "e2eed882_9d166b7e",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
