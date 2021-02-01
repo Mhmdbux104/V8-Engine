@@ -46,9 +46,8 @@ namespace compiler {
 
 #define FORWARD_DECL(Name) class Name##Data;
 HEAP_BROKER_SERIALIZED_OBJECT_LIST(FORWARD_DECL)
-// TODO(solanes, v8:10866): Remove once FLAG_turbo_direct_heap_access is
-// removed.
 HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(FORWARD_DECL)
+HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(FORWARD_DECL)
 HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(FORWARD_DECL)
 #undef FORWARD_DECL
 
@@ -85,6 +84,7 @@ enum ObjectDataKind {
   kSmi,
   kSerializedHeapObject,
   kPossiblyBackgroundSerializedHeapObject,
+  kBackgroundSerializedHeapObject,
   kUnserializedHeapObject,
   kNeverSerializedHeapObject,
   kUnserializedReadOnlyHeapObject
@@ -125,7 +125,8 @@ class ObjectData : public ZoneObject {
     CHECK_IMPLIES(broker->mode() == JSHeapBroker::kSerialized,
                   kind == kUnserializedReadOnlyHeapObject || kind == kSmi ||
                       kind == kNeverSerializedHeapObject ||
-                      kind == kPossiblyBackgroundSerializedHeapObject);
+                      kind == kPossiblyBackgroundSerializedHeapObject ||
+                      kind == kBackgroundSerializedHeapObject);
     CHECK_IMPLIES(kind == kUnserializedReadOnlyHeapObject,
                   IsReadOnlyHeapObject(*object));
   }
@@ -133,14 +134,14 @@ class ObjectData : public ZoneObject {
 #define DECLARE_IS(Name) bool Is##Name() const;
   HEAP_BROKER_SERIALIZED_OBJECT_LIST(DECLARE_IS)
   HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DECLARE_IS)
+  HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DECLARE_IS)
   HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(DECLARE_IS)
 #undef DECLARE_IS
 
 #define DECLARE_AS(Name) Name##Data* As##Name();
   HEAP_BROKER_SERIALIZED_OBJECT_LIST(DECLARE_AS)
-  // TODO(solanes, v8:10866): Remove once FLAG_turbo_direct_heap_access is
-  // removed.
   HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DECLARE_AS)
+  HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DECLARE_AS)
   HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(DECLARE_AS)
 #undef DECLARE_AS
 
@@ -286,8 +287,8 @@ void JSHeapBroker::DecrementTracingIndentation() { --trace_indentation_; }
 
 PropertyCellData::PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<PropertyCell> object)
-    : HeapObjectData(broker, storage, object,
-                     kPossiblyBackgroundSerializedHeapObject) {}
+    : HeapObjectData(broker, storage, object, kBackgroundSerializedHeapObject) {
+}
 
 bool JSHeapBroker::ObjectMayBeUninitialized(Handle<Object> object) const {
   return !IsMainThread() && object->IsHeapObject() &&
@@ -1249,7 +1250,8 @@ HeapObjectData::HeapObjectData(JSHeapBroker* broker, ObjectData** storage,
   CHECK_IMPLIES(kind == kSerializedHeapObject,
                 broker->mode() == JSHeapBroker::kSerializing);
   CHECK_IMPLIES(broker->mode() == JSHeapBroker::kSerialized,
-                kind == kPossiblyBackgroundSerializedHeapObject);
+                kind == kPossiblyBackgroundSerializedHeapObject ||
+                    kind == kBackgroundSerializedHeapObject);
 }
 
 InstanceType HeapObjectData::GetMapInstanceType() const {
@@ -2159,15 +2161,17 @@ class CodeData : public HeapObjectData {
   }
 HEAP_BROKER_SERIALIZED_OBJECT_LIST(DEFINE_IS)
 HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_IS)
+HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_IS)
 HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(DEFINE_IS)
 #undef DEFINE_IS
 
-#define DEFINE_AS(Name)                                      \
-  Name##Data* ObjectData::As##Name() {                       \
-    CHECK(Is##Name());                                       \
-    CHECK(kind_ == kSerializedHeapObject ||                  \
-          kind_ == kPossiblyBackgroundSerializedHeapObject); \
-    return static_cast<Name##Data*>(this);                   \
+#define DEFINE_AS(Name)                                       \
+  Name##Data* ObjectData::As##Name() {                        \
+    CHECK(Is##Name());                                        \
+    CHECK(kind_ == kSerializedHeapObject ||                   \
+          kind_ == kPossiblyBackgroundSerializedHeapObject || \
+          kind_ == kBackgroundSerializedHeapObject);          \
+    return static_cast<Name##Data*>(this);                    \
   }
 HEAP_BROKER_SERIALIZED_OBJECT_LIST(DEFINE_AS)
 #undef DEFINE_AS
@@ -2178,6 +2182,14 @@ HEAP_BROKER_SERIALIZED_OBJECT_LIST(DEFINE_AS)
     return static_cast<Name##Data*>(this);                    \
   }
 HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_AS)
+#undef DEFINE_AS
+#define DEFINE_AS(Name)                               \
+  Name##Data* ObjectData::As##Name() {                \
+    CHECK(Is##Name());                                \
+    CHECK_EQ(kind_, kBackgroundSerializedHeapObject); \
+    return static_cast<Name##Data*>(this);            \
+  }
+HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_AS)
 #undef DEFINE_AS
 
 // TODO(solanes, v8:10866): Remove once FLAG_turbo_direct_heap_access is
@@ -2803,18 +2815,6 @@ void JSHeapBroker::InitializeAndStartSerializing(
   CollectArrayAndObjectPrototypes();
 
   Factory* const f = isolate()->factory();
-  {
-    // XXX
-    GetOrCreateData(f->array_buffer_detaching_protector());
-    GetOrCreateData(f->array_constructor_protector());
-    GetOrCreateData(f->array_iterator_protector());
-    GetOrCreateData(f->array_species_protector());
-    GetOrCreateData(f->no_elements_protector());
-    GetOrCreateData(f->promise_hook_protector());
-    GetOrCreateData(f->promise_species_protector());
-    GetOrCreateData(f->promise_then_protector());
-    GetOrCreateData(f->string_length_protector());
-  }
   GetOrCreateData(f->many_closures_cell());
   GetOrCreateData(
       CodeFactory::CEntry(isolate(), 1, kDontSaveFPRegs, kArgvOnStack, true));
@@ -2888,8 +2888,21 @@ ObjectData* JSHeapBroker::TryGetOrCreateData(Handle<Object> object,
       object_data = zone()->New<name##Data>(this, &(entry->value),        \
                                               Handle<name>::cast(object));
     HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(
-      CREATE_DATA_FOR_POSSIBLE_SERIALIZATION)
+        CREATE_DATA_FOR_POSSIBLE_SERIALIZATION)
 #undef CREATE_DATA_FOR_POSSIBLE_SERIALIZATION
+#define CREATE_DATA_FOR_BACKGROUND_SERIALIZATION(name)                    \
+  } else if (object->Is##name()) {                                        \
+    if (mode() == kSerializing || mode() == kSerialized) {                \
+      entry = refs_->LookupOrInsert(object.address());                    \
+      object_data = zone()->New<name##Data>(this, &(entry->value),        \
+                                            Handle<name>::cast(object));  \
+    } else {                                                              \
+      CHECK(!crash_on_error);                                             \
+      return nullptr;                                                     \
+    }
+  HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(
+      CREATE_DATA_FOR_BACKGROUND_SERIALIZATION)
+#undef CREATE_DATA_FOR_SERIALIZATION
 #define CREATE_DATA_FOR_SERIALIZATION(name)                               \
   } else if (object->Is##name()) {                                        \
     if (mode() == kSerializing) {                                         \
@@ -2928,6 +2941,7 @@ ObjectData* JSHeapBroker::GetOrCreateData(
   }
 HEAP_BROKER_SERIALIZED_OBJECT_LIST(DEFINE_IS_AND_AS)
 HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_IS_AND_AS)
+HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DEFINE_IS_AND_AS)
 HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(DEFINE_IS_AND_AS)
 #undef DEFINE_IS_AND_AS
 
@@ -4203,6 +4217,7 @@ Handle<Object> ObjectRef::object() const {
 
 HEAP_BROKER_SERIALIZED_OBJECT_LIST(DEF_OBJECT_GETTER)
 HEAP_BROKER_POSSIBLY_BACKGROUND_SERIALIZED_OBJECT_LIST(DEF_OBJECT_GETTER)
+HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST(DEF_OBJECT_GETTER)
 HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(DEF_OBJECT_GETTER)
 #undef DEF_OBJECT_GETTER
 
