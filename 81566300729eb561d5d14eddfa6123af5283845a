@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "269bdaad_e12d1112",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Sounds good.\nFYI, I just realized that you could have used %HasOwnConstDataProperty() for checking correctness.",
+      "parentUuid": "0be44d22_0c20df0e",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62954a20_77fe90b0",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2

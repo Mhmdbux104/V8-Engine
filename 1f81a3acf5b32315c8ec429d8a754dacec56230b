@@ -1,0 +1,311 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92e2153_3e332cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Looks good, mostly nits and suggestions about tests.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724561ed_cf8be23f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Please change this too\n  PropertyDetails d(...);",
+      "range": {
+        "startLine": 8067,
+        "startChar": 19,
+        "endLine": 8067,
+        "endChar": 37
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a17f9e0_396634a1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Please define if_const and done labels here...",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2749b0a1_c45f5ee3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "... and move this whole block inside the block above (after Return at line 1085).",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc32cc92_e9505dc8",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "I think you can jump directly to \n  exit_point-\u003eReturn(p-\u003evalue()); \nhere instead of full overwrite block.\nPlease consider restructuring the code in a way you did it in HandleStoreICHandlerCase().",
+      "range": {
+        "startLine": 870,
+        "startChar": 52,
+        "endLine": 870,
+        "endChar": 62
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf04f98_1e650271",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "It looks like we can just return here to avoid calling holder-\u003eHasFastProperties() second time on this path.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b236847d_49d05e6e",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02633122_d0f0c8b6",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Please \n  PropertyDetails details(...);\nand add a comment\n// We are not tracking constness for private symbols added to JSProxy objects.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6512e955_29a36244",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f419102_b477a488",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac81102_b1285b42",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "See comments to your changes in test/mjsunit/dictionary-properties.js",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54baba63_3d19afb3",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Maybe also \n  assertTrue(%HasOwnConstDataProperty(proto, \"z\"));\nto ensure that the state property is constant as we expect.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a4661f_e143aaa3",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "You could have checked the BranchIfSameValue() logic if you had a similar test with heap number constants, for example 1.5 and 2.5 instead of 1 and 2.\nSuch a test will cover changes in IC code.\nIn order to cover changes in KeyedStoreGeneric you\u0027ll need to have a update_z() that does a store via keyed store IC in megamorphic mode.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fb979f_7b16becb",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Please remove this extra empty line.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea19956_26fa67ef",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "I think you can simplify the test by checking\n1) once we set the proto object as a prototype for the first time it gets a new map (you can create another dictionary object the same way and check that the %HaveSameMap() returns false).\n2) the proto.z is const after that\n\nThe rest will be checked by all the other tests where we start from a dictionary prototype with const property. Basically, the order of creation/initialization of Load/StoreICs doesn\u0027t matter, the only thing that matters is whether the property was const before updates and stayed const after the updates with the same value.",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab2bbe2_cf271a8e",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "I think we need a variation of this test when we had a fast proto object and check that once we set it as a prototype of something else it turned to dictionary mode and its properties are const. From this point on the rest should be checked by other tests.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c835e6a_355cbc1b",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-01T10:22:56Z",
+      "side": 1,
+      "message": "Here and in all the tests you had to update. I think we can make these tests stricter by changing such asserts to\n  assertEquals(!%IsDictPropertyConstTrackingEnabled(), %HasFastProperties(...));\n\nBasically, all prototypes must already be in slow mode except some of them deserialized from the snapshot.\n\nI think we can leave the comments about staying fast as is until we remove V8_DICT_PROPERTY_CONST_TRACKING_BOOL stuff.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
