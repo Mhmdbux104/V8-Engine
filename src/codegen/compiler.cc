@@ -717,10 +717,14 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         Compiler::GetSharedFunctionInfo(literal, script, isolate);
     if (shared_info->is_compiled()) continue;
 
+    isolate->Safepoint();
+
     std::unique_ptr<UnoptimizedCompilationJob> job =
         ExecuteSingleUnoptimizedCompilationJob(parse_info, literal, allocator,
                                                &functions_to_compile);
     if (!job) return false;
+
+    isolate->Safepoint();
 
     UpdateSharedFunctionFlagsAfterCompilation(literal, *shared_info);
 

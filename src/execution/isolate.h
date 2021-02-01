@@ -612,6 +612,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // at the same time, this should be prevented using external locking.
   void Exit();
 
+  void Safepoint() {
+    DCHECK(AllowSafepoints::IsAllowed());
+    heap()->CheckCollectionRequested();
+  }
+
   // Find the PerThread for this particular (isolate, thread) combination.
   // If one does not yet exist, allocate a new one.
   PerIsolateThreadData* FindOrAllocatePerThreadDataForThisThread();
