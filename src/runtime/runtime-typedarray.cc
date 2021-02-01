@@ -52,6 +52,24 @@ RUNTIME_FUNCTION(Runtime_TypedArrayGetBuffer) {
   return *holder->GetBuffer();
 }
 
+// FIXME: don't make the whole thing a runtime func.
+RUNTIME_FUNCTION(Runtime_GSABBackedTypedArrayByteLength) {
+  // Get byte_length for TypedArrays backed by RAB / GSAB.
+  DCHECK(FLAG_harmony_rab_gsab);
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSTypedArray, array, 0);
+  Handle<JSArrayBuffer> buffer(array->buffer(), isolate);
+  CHECK(buffer->is_resizable());
+  CHECK(buffer->is_shared());
+  size_t backing_byte_length = buffer->GetBackingStore()->byte_length();
+  // FIXME: can this overflow?
+  if (backing_byte_length >= array->byte_offset() + array->byte_length()) {
+    return *isolate->factory()->NewNumberFromSize(array->byte_length());
+  } else {
+    return Smi::zero();
+  }
+}
 
 namespace {
 

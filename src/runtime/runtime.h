@@ -566,7 +566,8 @@ namespace internal {
   F(TypedArrayCopyElements, 3, 1)           \
   F(TypedArrayGetBuffer, 1, 1)              \
   F(TypedArraySet, 2, 1)                    \
-  F(TypedArraySortFast, 1, 1)
+  F(TypedArraySortFast, 1, 1)               \
+  F(GSABBackedTypedArrayByteLength, 1, 1)
 
 #define FOR_EACH_INTRINSIC_WASM(F, I) \
   F(ThrowWasmError, 1, 1)             \
