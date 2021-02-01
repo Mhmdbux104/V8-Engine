@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d550e266_083953da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-01T16:56:48Z",
+      "side": 1,
+      "message": "Ross, PTAL; I realised that the simulator debugging and gdb debugging almost kinda work together, but could be integrated more smoothly.",
+      "revId": "26a6871063e6f9677d649e3000de562822aece2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
