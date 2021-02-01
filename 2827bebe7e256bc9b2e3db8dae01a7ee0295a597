@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d751f5_a8a345db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T17:05:18Z",
+      "side": 1,
+      "message": "My concern with the implicit upcast is that we enable the library to perform unsafe implicit operations. I think that should be avoided.\nFor example, if you have a base class A and 2 sub-classes B and C, such that C adds additional fields (which do not exist in B), you could allocate B, cast it to A and then recast it to C. Accessing the additional fields of C could then access unallocated memory.\nIf the user chooses to explicitly make the casts there\u0027s nothing we can do, but I don\u0027t think we should easily facilitate it.\n\nFor Persistents, I don\u0027t think upcast should be needed and you could always explicitly cast where needed.\nIf upcast is only needed for CrossThreadPersistents, can we at least only implement it in CrossThreadPersistent and thus limit it to the subtle namespace?",
+      "revId": "2827bebe7e256bc9b2e3db8dae01a7ee0295a597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

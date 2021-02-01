@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27f7921c_3891114e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T17:05:18Z",
+      "side": 1,
+      "message": "I think the code currently allows \n  CrossThreadPersistent strong \u003d weak;\n\nIf that\u0027s not safe, I think we should forbid that in the code as well.\nOtherwise there are no guarantees that Lock is used.",
+      "parentUuid": "b398ced2_1b6d9077",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "162f0ec4_1ff3ff4b",
         "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "We cannot go through explicit casts with CrossThreadPersistent because we require the whole operation to be locked.",
       "parentUuid": "162f0ec4_1ff3ff4b",
+      "range": {
+        "startLine": 649,
+        "startChar": 5,
+        "endLine": 649,
+        "endChar": 11
+      },
+      "revId": "842a3f389526752b4c1d150532beb5c06b827ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6558430_88497809",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-01T17:05:18Z",
+      "side": 1,
+      "message": "How many use sites of upcasting in CrossThreadPersistent do we currently have? Do you think these can be refactored to avoid the upcast entirely?",
+      "parentUuid": "cfac253d_3a52b9c9",
       "range": {
         "startLine": 649,
         "startChar": 5,
