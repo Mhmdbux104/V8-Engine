@@ -118,6 +118,9 @@ static V8_INLINE void DestroyNativeHandle(pthread_mutex_t* mutex) {
 
 static V8_INLINE void LockNativeHandle(pthread_mutex_t* mutex) {
   int result = pthread_mutex_lock(mutex);
+  if (result != 0) {
+    perror("mutex");
+  }
   DCHECK_EQ(0, result);
   USE(result);
 }
