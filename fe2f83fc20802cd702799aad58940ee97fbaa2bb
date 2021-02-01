@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85477d6f_477493d2",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-01T07:39:47Z",
+      "side": 1,
+      "message": "This was added (and keeps getting added back) by `git cl format`. I\u0027m a bit baffled. The comment below it, was added recently (12 days ago with https://chromium-review.googlesource.com/c/v8/v8/+/2639956), I would have thought a presubmit or something would have caught this before landing. \n\nLatest PS, I\u0027ve removed the whitespace change and uploaded w/ignoring presubmit warning.",
+      "parentUuid": "27c856ad_e227d64d",
+      "revId": "fe2f83fc20802cd702799aad58940ee97fbaa2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4339dc_4ba573d1",
