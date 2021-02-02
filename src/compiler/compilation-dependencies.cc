@@ -256,8 +256,6 @@ class FieldConstnessDependency final : public CompilationDependency {
 
 class GlobalPropertyDependency final : public CompilationDependency {
  public:
-  // TODO(neis): Once the concurrent compiler frontend is always-on, we no
-  // longer need to explicitly store the type and the read_only flag.
   GlobalPropertyDependency(const PropertyCellRef& cell, PropertyCellType type,
                            bool read_only)
       : cell_(cell), type_(type), read_only_(read_only) {
@@ -269,11 +267,12 @@ class GlobalPropertyDependency final : public CompilationDependency {
     Handle<PropertyCell> cell = cell_.object();
     // The dependency is never valid if the cell is 'invalidated'. This is
     // marked by setting the value to the hole.
-    if (cell->value() == *(cell_.isolate()->factory()->the_hole_value())) {
+    if (cell->value(kAcquireLoad) ==
+        *(cell_.isolate()->factory()->the_hole_value())) {
       return false;
     }
-    return type_ == cell->property_details().cell_type() &&
-           read_only_ == cell->property_details().IsReadOnly();
+    return type_ == cell->property_details(kAcquireLoad).cell_type() &&
+           read_only_ == cell->property_details(kAcquireLoad).IsReadOnly();
   }
 
   void Install(const MaybeObjectHandle& code) const override {
@@ -296,7 +295,8 @@ class ProtectorDependency final : public CompilationDependency {
 
   bool IsValid() const override {
     Handle<PropertyCell> cell = cell_.object();
-    return cell->value() == Smi::FromInt(Protectors::kProtectorValid);
+    return cell->value(kAcquireLoad) ==
+           Smi::FromInt(Protectors::kProtectorValid);
   }
 
   void Install(const MaybeObjectHandle& code) const override {
@@ -453,14 +453,13 @@ void CompilationDependencies::DependOnFieldType(const MapRef& map,
 
 void CompilationDependencies::DependOnGlobalProperty(
     const PropertyCellRef& cell) {
-  DCHECK(!cell.IsNeverSerializedHeapObject());
   PropertyCellType type = cell.property_details().cell_type();
   bool read_only = cell.property_details().IsReadOnly();
   RecordDependency(zone_->New<GlobalPropertyDependency>(cell, type, read_only));
 }
 
 bool CompilationDependencies::DependOnProtector(const PropertyCellRef& cell) {
-  DCHECK(!cell.IsNeverSerializedHeapObject());
+  CHECK(cell.Serialize());
   if (cell.value().AsSmi() != Protectors::kProtectorValid) return false;
   RecordDependency(zone_->New<ProtectorDependency>(cell));
   return true;
