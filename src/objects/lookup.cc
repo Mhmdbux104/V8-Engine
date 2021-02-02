@@ -360,7 +360,7 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
         isolate());
     Handle<PropertyCell> cell(dictionary->CellAt(isolate_, dictionary_entry()),
                               isolate());
-    property_details_ = cell->property_details();
+    property_details_ = cell->property_details(kAcquireLoad);
     PropertyCell::PrepareForValue(isolate(), dictionary, dictionary_entry(),
                                   value, property_details_);
     return;
@@ -459,8 +459,8 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
 
       Handle<PropertyCell> cell = PropertyCell::PrepareForValue(
           isolate(), dictionary, dictionary_entry(), value, details);
-      cell->set_value(*value);
-      property_details_ = cell->property_details();
+      property_details_ = cell->property_details(kAcquireLoad);
+      DCHECK_EQ(cell->value(kAcquireLoad), *value);
     } else {
       if (V8_DICT_MODE_PROTOTYPES_BOOL) {
         Handle<OrderedNameDictionary> dictionary(
@@ -518,13 +518,12 @@ void LookupIterator::PrepareTransitionToDataProperty(
   if (map->is_dictionary_map()) {
     state_ = TRANSITION;
     if (map->IsJSGlobalObjectMap()) {
-      Handle<PropertyCell> cell = isolate_->factory()->NewPropertyCell(name());
-      DCHECK(cell->value(isolate_).IsTheHole(isolate_));
       DCHECK(!value->IsTheHole(isolate_));
       // Don't set enumeration index (it will be set during value store).
       property_details_ = PropertyDetails(
           kData, attributes, PropertyCell::InitialType(isolate_, value));
-      transition_ = cell;
+      transition_ = isolate_->factory()->NewPropertyCell(
+          name(), property_details_, value);
       has_property_ = true;
     } else {
       // Don't set enumeration index (it will be set during value store).
@@ -572,7 +571,7 @@ void LookupIterator::ApplyTransitionToDataProperty(
     global->set_global_dictionary(*dictionary, kReleaseStore);
 
     // Reload details containing proper enumeration index value.
-    property_details_ = transition_cell()->property_details();
+    property_details_ = transition_cell()->property_details(kAcquireLoad);
     has_property_ = true;
     state_ = DATA;
     return;
@@ -970,9 +969,13 @@ void LookupIterator::WriteDataValue(Handle<Object> value,
       DCHECK_EQ(PropertyConstness::kConst, property_details_.constness());
     }
   } else if (holder->IsJSGlobalObject(isolate_)) {
+    // PropertyCell::PrepareForValue already wrote the value into the cell.
+#ifdef DEBUG
     GlobalDictionary dictionary =
         JSGlobalObject::cast(*holder).global_dictionary(isolate_, kAcquireLoad);
-    dictionary.CellAt(isolate_, dictionary_entry()).set_value(*value);
+    PropertyCell cell = dictionary.CellAt(isolate_, dictionary_entry());
+    DCHECK_EQ(cell.value(kAcquireLoad), *value);
+#endif  // DEBUG
   } else {
     DCHECK_IMPLIES(holder->IsJSProxy(isolate_), name()->IsPrivate(isolate_));
     if (V8_DICT_MODE_PROTOTYPES_BOOL) {
@@ -1071,8 +1074,10 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
         number_ = dict.FindEntry(isolate(), name_);
         if (number_.is_not_found()) return NOT_FOUND;
         PropertyCell cell = dict.CellAt(isolate_, number_);
-        if (cell.value(isolate_).IsTheHole(isolate_)) return NOT_FOUND;
-        property_details_ = cell.property_details();
+        if (cell.value(isolate_, kAcquireLoad).IsTheHole(isolate_)) {
+          return NOT_FOUND;
+        }
+        property_details_ = cell.property_details(kAcquireLoad);
         has_property_ = true;
         switch (property_details_.kind()) {
           case v8::internal::kData:
