@@ -469,6 +469,7 @@ bool Map::is_abandoned_prototype_map() const {
 }
 
 bool Map::should_be_fast_prototype_map() const {
+  if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) return false;
   if (!prototype_info().IsPrototypeInfo()) return false;
   return PrototypeInfo::cast(prototype_info()).should_be_fast_map();
 }
