@@ -34,6 +34,24 @@
       "parentUuid": "88780abe_d550f718",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22801e9_e07791cc",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T14:30:53Z",
+      "side": 1,
+      "message": "Saw this fly by, could you please clarify what will happen? \"Modified\" regexps mean very large slowdowns, so regexps must remain \"unmodified\" on the default V8 config.\n\nSame for other objects that depend on similar prototype checks for fast paths.",
+      "parentUuid": "042f5e22_d60b7574",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
