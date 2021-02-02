@@ -50,6 +50,24 @@
       "message": "It seems simpler to me to remove this one field from the macro list and initialize/create accessors manually. Unless we anticipate many more like this in the future?",
       "revId": "1fd0439a80dda47fe6aa7af02dc4f984d8c0d226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa80dcb_0dd951ca",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T15:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0477b628_4ea1e08a",
+      "revId": "1fd0439a80dda47fe6aa7af02dc4f984d8c0d226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
