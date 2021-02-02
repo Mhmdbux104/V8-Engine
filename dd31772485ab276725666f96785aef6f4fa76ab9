@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be40b866_036ae172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-02T10:37:56Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be68fcf_ae53989e",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-02T10:37:56Z",
+      "side": 1,
+      "message": "Note: All this information can actually be extracted from the WasmCode pointer, so I am working on a follow-up to change the interface of this function to only get that pointer. That requires some changes to tests though, so I will do it as a follow-up.",
+      "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
