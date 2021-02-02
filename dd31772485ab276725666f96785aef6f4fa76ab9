@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95cb3445_625414ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-02T12:06:07Z",
+      "side": 1,
+      "message": "LGTM with a minor suggestion, feel free to ignore or postpone.",
+      "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33f8c3c_149ea419",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5196,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-02T12:06:07Z",
+      "side": 1,
+      "message": "We expect that {for_debugging !\u003d kWithBreakpoints} here, right? Maybe it would be good to DCHECK that this is the case, it seems less obvious now that we have a mix of eagerly and lazily generated tables.",
+      "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3be68fcf_ae53989e",
         "filename": "src/wasm/baseline/liftoff-compiler.h",
         "patchSetId": 1
@@ -31,6 +65,24 @@
       "writtenOn": "2021-02-02T10:37:56Z",
       "side": 1,
       "message": "Note: All this information can actually be extracted from the WasmCode pointer, so I am working on a follow-up to change the interface of this function to only get that pointer. That requires some changes to tests though, so I will do it as a follow-up.",
+      "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2917c872_873a559a",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-02T12:06:07Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "3be68fcf_ae53989e",
       "revId": "dd31772485ab276725666f96785aef6f4fa76ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
