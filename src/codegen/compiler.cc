@@ -30,6 +30,7 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/maybe-handles.h"
@@ -722,6 +723,11 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
                                                &functions_to_compile);
     if (!job) return false;
 
+    // Background compilation only requires heap access during finalization.
+    base::Optional<UnparkedScope> unparked_scope;
+    if (!isolate->AsLocalIsolate()->is_main_thread())
+      unparked_scope.emplace(isolate->AsLocalIsolate());
+
     UpdateSharedFunctionFlagsAfterCompilation(literal, *shared_info);
 
     auto finalization_status = FinalizeSingleUnoptimizedCompilationJob(
@@ -745,8 +751,8 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         DCHECK((!std::is_same<LocalIsolate, Isolate>::value));
         DCHECK_NOT_NULL(jobs_to_retry_finalization_on_main_thread);
 
-        // Clear the literal and ParseInfo to prevent further attempts to access
-        // them.
+        // Clear the literal and ParseInfo to prevent further attempts to
+        // access them.
         job->compilation_info()->ClearLiteral();
         job->ClearParseInfo();
         jobs_to_retry_finalization_on_main_thread->emplace_back(
@@ -1589,7 +1595,6 @@ void BackgroundCompileTask::Run() {
     DCHECK(info_->flags().is_toplevel());
 
     LocalIsolate isolate(isolate_for_local_isolate_, ThreadKind::kBackground);
-    UnparkedScope unparked_scope(isolate.heap());
     LocalHandleScope handle_scope(&isolate);
 
     info_->ast_value_factory()->Internalize(&isolate);
