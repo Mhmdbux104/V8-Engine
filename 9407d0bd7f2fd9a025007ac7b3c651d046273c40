@@ -52,6 +52,24 @@
       "parentUuid": "042f5e22_d60b7574",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf62744b_e5a42d48",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-02T15:05:02Z",
+      "side": 1,
+      "message": "Thanks for the note!\nFrank is adding support for constness tracking for dictionary mode prototypes.\nAt this stage all prototypes created outside of snapshot are be created with dictionary backing stores and in constness tracking works in jitless mode. \nNext stage is to teach TurboFan to use constness info for dictionary mode prototypes, and then the next stage is ensure that all prototypes we create in mksnapshot are created with dictionary properties and fast paths in builtins work correctly.",
+      "parentUuid": "b22801e9_e07791cc",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
