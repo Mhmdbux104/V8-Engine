@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f86b54_81284086",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T08:28:49Z",
+      "side": 1,
+      "message": "Ack, changed to CHECK. FWIW in the rest of the V8 codebase, the guideline has been to use CHECK for \"very-important-security\" invariants, and DCHECKs for everything else. +1 on making compiler/ consistent with that once concurrency is in a shipping state.",
+      "parentUuid": "13d859bf_711989f5",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ecc905_a6e72033",
