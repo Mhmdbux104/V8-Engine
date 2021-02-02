@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d859bf_711989f5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T07:29:03Z",
+      "side": 1,
+      "message": "We have used CHECKs extensively in the broker code and it served us well (e.g. on chrome crash). Once this is no longer a construction site we can consider a broader change to DCHECKs but when I measured performance difference a few years ago there was none. In any case for now please use CHECK, at least for flags().",
+      "parentUuid": "677eb257_5f3abac2",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ecc905_a6e72033",
