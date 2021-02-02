@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbb4fd8_1ddc4a38",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724561ed_cf8be23f",
+      "range": {
+        "startLine": 8067,
+        "startChar": 19,
+        "endLine": 8067,
+        "endChar": 37
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a17f9e0_396634a1",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f980e7be_59e859f0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a17f9e0_396634a1",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2749b0a1_c45f5ee3",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "... and move this whole block inside the block above (after Return at line 1085).",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0d6fe4_6e048f2f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2749b0a1_c45f5ee3",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfda5a1f_add82716",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc32cc92_e9505dc8",
+      "range": {
+        "startLine": 870,
+        "startChar": 52,
+        "endLine": 870,
+        "endChar": 62
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caf04f98_1e650271",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "It looks like we can just return here to avoid calling holder-\u003eHasFastProperties() second time on this path.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b807307f_a2fa77d0",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caf04f98_1e650271",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9e3962_cc384f6d",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b236847d_49d05e6e",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02633122_d0f0c8b6",
@@ -145,6 +265,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "Please \n  PropertyDetails details(...);\nand add a comment\n// We are not tracking constness for private symbols added to JSProxy objects.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff8994e_a345a17f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02633122_d0f0c8b6",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d8b4e5_badd5a23",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6512e955_29a36244",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f419102_b477a488",
@@ -179,6 +335,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f355719_b27dda9f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f419102_b477a488",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "233b2adc_d85bc40f",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac81102_b1285b42",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54baba63_3d19afb3",
@@ -213,6 +405,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "Maybe also \n  assertTrue(%HasOwnConstDataProperty(proto, \"z\"));\nto ensure that the state property is constant as we expect.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0fe57a2_81e74289",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54baba63_3d19afb3",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +444,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67358feb_d8a6ece5",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52a4661f_e143aaa3",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fb979f_7b16becb",
@@ -247,6 +475,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "Please remove this extra empty line.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab50309c_d2a15e7c",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39fb979f_7b16becb",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +520,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bdf9ca_9cf09545",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea19956_26fa67ef",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab2bbe2_cf271a8e",
@@ -291,6 +561,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0900904c_ddd06862",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab2bbe2_cf271a8e",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c835e6a_355cbc1b",
@@ -304,6 +592,24 @@
       "writtenOn": "2021-02-01T10:22:56Z",
       "side": 1,
       "message": "Here and in all the tests you had to update. I think we can make these tests stricter by changing such asserts to\n  assertEquals(!%IsDictPropertyConstTrackingEnabled(), %HasFastProperties(...));\n\nBasically, all prototypes must already be in slow mode except some of them deserialized from the snapshot.\n\nI think we can leave the comments about staying fast as is until we remove V8_DICT_PROPERTY_CONST_TRACKING_BOOL stuff.",
+      "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209ec563_336e66ed",
+        "filename": "test/mjsunit/dictionary-properties.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c835e6a_355cbc1b",
       "revId": "1f81a3acf5b32315c8ec429d8a754dacec56230b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

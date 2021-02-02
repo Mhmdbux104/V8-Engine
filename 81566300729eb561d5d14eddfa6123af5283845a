@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051ca9ed_598e409b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T11:54:23Z",
+      "side": 1,
+      "message": "As discussed elsewhere, just using %HasOwnConstDataProperty() doesn\u0027t quite work:\n\nIf we only check TaggedEquals instead of doing BranchIfSameValue, then the CSA code will bailout to the runtime in certain cases where the values are identical but don\u0027t have the same identity. However, the runtime code will detect that the values are indeed identical and not change the constness to mutable. So just by looking at %HasOwnConstDataProperty I can\u0027t check if the bailout happened or not.\n\nTherefore, waiting to test this until the Turbofan CL where we can just check if a deopt happened.",
+      "parentUuid": "269bdaad_e12d1112",
+      "revId": "81566300729eb561d5d14eddfa6123af5283845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62954a20_77fe90b0",
