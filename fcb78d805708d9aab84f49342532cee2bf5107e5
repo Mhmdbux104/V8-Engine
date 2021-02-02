@@ -16,6 +16,24 @@
       "message": "Toon, ptal at execution/ and objects/. In particular: is it fine to steal 1 bit from PropertyDetails\u0027s DictionaryStorageField?\n\nUlan, ptal at heap/ and profiler/ as well as the synchronization between PropertyCell::Transition and PropertyCellData::Serialize.",
       "revId": "fcb78d805708d9aab84f49342532cee2bf5107e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0298c181_84aae0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T14:40:21Z",
+      "side": 1,
+      "message": "As Nico pointed out to me, the synchronization is still not quite right, so perhaps ignore that for the time being.",
+      "parentUuid": "1aaa27a5_c253cb35",
+      "revId": "fcb78d805708d9aab84f49342532cee2bf5107e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
