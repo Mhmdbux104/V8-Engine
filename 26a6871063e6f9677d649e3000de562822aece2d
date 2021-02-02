@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526e49a8_abafd52c",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-02T10:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0aed87d_20b84ae3",
+      "range": {
+        "startLine": 3327,
+        "startChar": 2,
+        "endLine": 3327,
+        "endChar": 10
+      },
+      "revId": "26a6871063e6f9677d649e3000de562822aece2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab20e08_b66ece2c",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-02-02T09:52:44Z",
       "side": 1,
       "message": "nit: add a comment about ownership? E.g. that ExecDebugCommand will take ownership and destroy it? Ideally unique_ptr but then you\u0027d have to rewrite ReadLine and all its users:(\nAlso that return value means whether the debugger is done.",
+      "range": {
+        "startLine": 733,
+        "startChar": 24,
+        "endLine": 733,
+        "endChar": 38
+      },
+      "revId": "26a6871063e6f9677d649e3000de562822aece2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b8d9d6_72b91f02",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-02T10:19:19Z",
+      "side": 1,
+      "message": "I like the idea of using unique_ptr, we can just wrap the output of ReadLine/NewArray with it. Done and commented.",
+      "parentUuid": "3ab20e08_b66ece2c",
       "range": {
         "startLine": 733,
         "startChar": 24,
