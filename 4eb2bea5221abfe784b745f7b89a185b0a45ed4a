@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fc9ee8_ba8e6dfe",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-02T22:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a62c6a2_3a0f3f5c",
+      "revId": "4eb2bea5221abfe784b745f7b89a185b0a45ed4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b45c6f3_4349f20d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-02T19:15:18Z",
       "side": 1,
       "message": "Same macro comment here as well.",
+      "revId": "4eb2bea5221abfe784b745f7b89a185b0a45ed4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64bd0c3_d973568d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-02T22:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b45c6f3_4349f20d",
       "revId": "4eb2bea5221abfe784b745f7b89a185b0a45ed4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
