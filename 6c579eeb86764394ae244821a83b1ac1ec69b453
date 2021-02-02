@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c15e00_46a76f68",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b3eb664_d4f8cdb9",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 51
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "003e7982_81167e3e",
@@ -239,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3044d75a_fb948e5c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "71d1c17b_7d09522d",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de648395_92029c95",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 7
@@ -274,6 +322,30 @@
       "side": 1,
       "message": "The ObjectRef (and therefore ObjectData) instance can be created during serialization and that is important as long as we have the serializer. The Serialize method could also be called during serialization but I believe we don\u0027t need that.\n\nBTW, I also want to follow up with some name changes to clarify the different meanings of serialization that we now have.",
       "parentUuid": "de648395_92029c95",
+      "range": {
+        "startLine": 2924,
+        "startChar": 0,
+        "endLine": 2927,
+        "endChar": 41
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5789ed_f19bcb18",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5ad53cf_4752f7f3",
       "range": {
         "startLine": 2924,
         "startChar": 0,
@@ -449,6 +521,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff7be32_8f67d8e5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1058428_03983d23",
+      "range": {
+        "startLine": 2062,
+        "startChar": 0,
+        "endLine": 2064,
+        "endChar": 69
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d79772_b2cdfa45",
@@ -496,6 +592,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "582d0f38_b486cd92",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "682b5dbb_91ee8aca",
+      "range": {
+        "startLine": 2456,
+        "startChar": 0,
+        "endLine": 2458,
+        "endChar": 74
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a34eb0f_01216b6e",
@@ -533,6 +653,30 @@
       "side": 1,
       "message": "See other comment.",
       "parentUuid": "2a34eb0f_01216b6e",
+      "range": {
+        "startLine": 6377,
+        "startChar": 2,
+        "endLine": 6377,
+        "endChar": 43
+      },
+      "revId": "6c579eeb86764394ae244821a83b1ac1ec69b453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4712a948_e53e4572",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6377,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-02T14:41:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a26b3847_e11f0142",
       "range": {
         "startLine": 6377,
         "startChar": 2,
