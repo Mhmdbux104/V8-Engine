@@ -16,6 +16,24 @@
       "message": "This seems unfortunate: Once all builtins are created in dict mode, a regexp with a dict mode prototype should still be considered \"unmodified\". But here we just accept that this is not the case, yet.\n\n\nShould we leave this for now and clean this inconsistent naming up at the same time when we take care of the outdated comments in many of the tests currently talking about dict mode objects being expected in certain situations?",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042f5e22_d60b7574",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-02T13:23:52Z",
+      "side": 1,
+      "message": "Right. RegexpIsUnmodified predicate is stronger than just HasFastProperties.\nLet\u0027s leave this for now, but please add a TODO.\nIn order to fix this, we\u0027ll have to create regex prototypes in slow mode in bootstrapper and we\u0027ll have to adapt the RegexpIsUnmodified checks for the dictionary prototype case.",
+      "parentUuid": "88780abe_d550f718",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
