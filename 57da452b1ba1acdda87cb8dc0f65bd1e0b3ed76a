@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca21833_4f481b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T07:01:42Z",
+      "side": 1,
+      "message": "Hi all, I think it makes a lot of sense to add wasm people as owners of these files since they touch them regularly. Let me know if there are other files.\n\nBest,\n Georg",
+      "revId": "57da452b1ba1acdda87cb8dc0f65bd1e0b3ed76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
