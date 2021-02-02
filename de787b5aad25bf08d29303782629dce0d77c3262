@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cd5635_1cfcffa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Happy to split this one still if you prefer, although I don\u0027t think we gain much (essentially only moving from one macro list to the other, and changing accessors to use BIMODAL macros). Let me know.",
+      "parentUuid": "47d3d2b8_92002d6c",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d6b743_5dcf5c28",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-01T15:31:01Z",
       "side": 1,
       "message": "Please move this up, as it\u0027s availability doesn\u0027t depend on Serialize.",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3a3f2b_ccbfc00f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d6b743_5dcf5c28",
       "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "677eb257_5f3abac2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done. Used a DCHECK though, or was there a particular reason to CHECK in this case?",
+      "parentUuid": "6130a25c_8f99c943",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ecc905_a6e72033",
@@ -82,6 +136,30 @@
       "writtenOn": "2021-02-01T15:16:37Z",
       "side": 1,
       "message": "nit: auto",
+      "range": {
+        "startLine": 2370,
+        "startChar": 2,
+        "endLine": 2370,
+        "endChar": 38
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cc880b_6372914c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ecc905_a6e72033",
       "range": {
         "startLine": 2370,
         "startChar": 2,
@@ -132,6 +210,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5f2cc7_7f75c048",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916c965a_4116c5db",
+      "range": {
+        "startLine": 3482,
+        "startChar": 0,
+        "endLine": 3485,
+        "endChar": 28
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e14a244_68577d4a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a393bc9_880aa702",
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de37a51f_72f508fd",
@@ -145,6 +265,30 @@
       "writtenOn": "2021-02-01T15:16:37Z",
       "side": 1,
       "message": "nit: Add the concurrency tracking bug (v8:7790) to your comments.",
+      "range": {
+        "startLine": 4093,
+        "startChar": 7,
+        "endLine": 4093,
+        "endChar": 20
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8faef66_22f11263",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de37a51f_72f508fd",
       "range": {
         "startLine": 4093,
         "startChar": 7,
@@ -180,6 +324,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfe0c864_3c27c402",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Hm I think the mismatch we discussed yesterday (that FooData attached to a FooRef is marked as kSerializedHeapObject) means we cannot do that. I refactored to make this automatic though, through a IsSerializedHeapObject\u003cT\u003e function. Wdyt? These functions should have zero runtime overhead (compile-time asserts and compiled-away).",
+      "parentUuid": "df90be56_be1fd45e",
+      "range": {
+        "startLine": 4094,
+        "startChar": 4,
+        "endLine": 4099,
+        "endChar": 75
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6c9db64_5bccfcb9",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 7
@@ -191,6 +359,30 @@
       "writtenOn": "2021-02-01T15:16:37Z",
       "side": 1,
       "message": "nit: auto",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 38
+      },
+      "revId": "de787b5aad25bf08d29303782629dce0d77c3262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bec2bb5_95f95e00",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T06:35:05Z",
+      "side": 1,
+      "message": "Nothing else in this file uses auto, I\u0027ll keep as-is if you don\u0027t mind.",
+      "parentUuid": "c6c9db64_5bccfcb9",
       "range": {
         "startLine": 392,
         "startChar": 2,
