@@ -219,7 +219,7 @@ Object GlobalDictionary::ValueAt(InternalIndex entry) {
 }
 
 Object GlobalDictionary::ValueAt(IsolateRoot isolate, InternalIndex entry) {
-  return CellAt(isolate, entry).value(isolate);
+  return CellAt(isolate, entry).value(isolate, kAcquireLoad);
 }
 
 void GlobalDictionary::SetEntry(InternalIndex entry, Object key, Object value,
@@ -315,23 +315,14 @@ template <typename Dictionary>
 PropertyDetails GlobalDictionaryShape::DetailsAt(Dictionary dict,
                                                  InternalIndex entry) {
   DCHECK(entry.is_found());
-  return dict.CellAt(entry).property_details();
+  return dict.CellAt(entry).property_details(kAcquireLoad);
 }
 
 template <typename Dictionary>
 void GlobalDictionaryShape::DetailsAtPut(Dictionary dict, InternalIndex entry,
                                          PropertyDetails value) {
   DCHECK(entry.is_found());
-  PropertyCell cell = dict.CellAt(entry);
-  // Deopt when when making a writable property read-only. The reverse direction
-  // is uninteresting because Turbofan does not currently rely on read-only
-  // unless the property is also configurable, in which case it will stay
-  // read-only forever.
-  if (!cell.property_details().IsReadOnly() && value.IsReadOnly()) {
-    cell.dependent_code().DeoptimizeDependentCodeGroup(
-        DependentCode::kPropertyCellChangedGroup);
-  }
-  cell.set_property_details(value);
+  dict.CellAt(entry).UpdatePropertyDetailsExceptCellType(value);
 }
 
 }  // namespace internal
