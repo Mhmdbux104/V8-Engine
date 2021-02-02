@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "143632af_6a7cd05c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-02T12:41:07Z",
+      "side": 1,
+      "message": "The representation is kBit for this operator, not kWord8. I don\u0027t believe this changes the meaning, just makes it more robust.",
+      "parentUuid": "0cee93a6_14895e9e",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbbd1038_240f6fb7",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
