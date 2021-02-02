@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfbb58c_30d21ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-02T15:15:13Z",
+      "side": 1,
+      "message": "Georg PTAL",
+      "revId": "ee93b39d1b4e169f292a3435b4f9ba9c22666918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d11acc_2a41e30e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-02T15:15:13Z",
+      "side": 1,
+      "message": "Getting the key was already safe since we emit a write barrier after the SetKey https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/descriptor-array-inl.h;l\u003d124;drc\u003db6496a2a60ea1712e46c32eb1be8d2e03d99af8b",
+      "range": {
+        "startLine": 4065,
+        "startChar": 43,
+        "endLine": 4065,
+        "endChar": 49
+      },
+      "revId": "ee93b39d1b4e169f292a3435b4f9ba9c22666918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
