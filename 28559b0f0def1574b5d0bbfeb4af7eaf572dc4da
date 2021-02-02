@@ -33,6 +33,24 @@
       "message": "Ah, one comment: can we now change SerializeDescriptor to do\n  d.key \u003d broker-\u003eGetOrCreateData(descriptors-\u003eGetKey(descriptor_index));\nonly when direct heap access is disabled?",
       "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24a04b6_358bcb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-02T17:28:34Z",
+      "side": 1,
+      "message": "I had that in a previous patchset but decided against it (https://chromium-review.googlesource.com/c/v8/v8/+/2653232/4..5) since we are close to moving DescriptorArray as a class and therefore not even calling this method. WDYT?",
+      "parentUuid": "1a0a4bb3_f5477008",
+      "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
