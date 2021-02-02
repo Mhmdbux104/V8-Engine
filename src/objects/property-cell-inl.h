@@ -22,15 +22,40 @@ CAST_ACCESSOR(PropertyCell)
 
 ACCESSORS(PropertyCell, dependent_code, DependentCode, kDependentCodeOffset)
 ACCESSORS(PropertyCell, name, Name, kNameOffset)
-ACCESSORS(PropertyCell, value, Object, kValueOffset)
-ACCESSORS(PropertyCell, property_details_raw, Smi, kPropertyDetailsRawOffset)
+RELEASE_ACQUIRE_ACCESSORS(PropertyCell, property_details_raw, Smi,
+                          kPropertyDetailsRawOffset)
+RELEASE_ACQUIRE_ACCESSORS(PropertyCell, value, Object, kValueOffset)
 
-PropertyDetails PropertyCell::property_details() const {
-  return PropertyDetails(Smi::cast(property_details_raw()));
+PropertyDetails PropertyCell::property_details(AcquireLoadTag tag) const {
+  return PropertyDetails(Smi::cast(property_details_raw(tag)));
 }
 
-void PropertyCell::set_property_details(PropertyDetails details) {
-  set_property_details_raw(details.AsSmi());
+void PropertyCell::UpdatePropertyDetailsExceptCellType(
+    PropertyDetails details) {
+  PropertyDetails old_details = property_details(kAcquireLoad);
+  CHECK_EQ(old_details.cell_type(), details.cell_type());
+  set_property_details_raw(details.AsSmi(), kReleaseStore);
+  // Deopt when making a writable property read-only. The reverse direction
+  // is uninteresting because Turbofan does not currently rely on read-only
+  // unless the property is also configurable, in which case it will stay
+  // read-only forever.
+  if (!old_details.IsReadOnly() && details.IsReadOnly()) {
+    dependent_code().DeoptimizeDependentCodeGroup(
+        DependentCode::kPropertyCellChangedGroup);
+  }
+}
+
+void PropertyCell::Transition(PropertyDetails new_details,
+                              Handle<Object> new_value) {
+  DCHECK_EQ(new_details.cell_type() == PropertyCellType::kInvalidated,
+            new_value->IsTheHole());
+  // This code must be in sync with its counterpart in
+  // PropertyCellData::Serialize.
+  PropertyDetails transition_marker =
+      new_details.set_cell_type(PropertyCellType::kInTransition);
+  set_property_details_raw(transition_marker.AsSmi(), kReleaseStore);
+  set_value(*new_value, kReleaseStore);
+  set_property_details_raw(new_details.AsSmi(), kReleaseStore);
 }
 
 }  // namespace internal
