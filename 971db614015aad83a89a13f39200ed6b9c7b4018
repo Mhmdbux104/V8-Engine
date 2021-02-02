@@ -33,6 +33,23 @@
       "message": "Hi Mythria, with Ross OOO ptal at this too.",
       "revId": "971db614015aad83a89a13f39200ed6b9c7b4018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507198b9_32d63047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-02T10:23:56Z",
+      "side": 1,
+      "message": "Thanks Jakob! lgtm.",
+      "revId": "971db614015aad83a89a13f39200ed6b9c7b4018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
