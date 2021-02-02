@@ -2979,8 +2979,11 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
 
 #define ISOLATE_INIT_EXECUTE(type, name, initial_value) \
   name##_ = (initial_value);
-  ISOLATE_INIT_LIST(ISOLATE_INIT_EXECUTE)
+#define ATOMIC_ISOLATE_INIT_EXECUTE(type, name, initial_value) \
+  name##_.store((initial_value), std::memory_order_relaxed);
+  ISOLATE_INIT_LIST(ISOLATE_INIT_EXECUTE, ATOMIC_ISOLATE_INIT_EXECUTE)
 #undef ISOLATE_INIT_EXECUTE
+#undef ATOMIC_ISOLATE_INIT_EXECUTE
 
 #define ISOLATE_INIT_ARRAY_EXECUTE(type, name, length) \
   memset(name##_, 0, sizeof(type) * length);
@@ -4031,7 +4034,7 @@ Code Isolate::FindCodeObject(Address a) {
 #ifdef DEBUG
 #define ISOLATE_FIELD_OFFSET(type, name, ignored) \
   const intptr_t Isolate::name##_debug_offset_ = OFFSET_OF(Isolate, name##_);
-ISOLATE_INIT_LIST(ISOLATE_FIELD_OFFSET)
+ISOLATE_INIT_LIST(ISOLATE_FIELD_OFFSET, ISOLATE_FIELD_OFFSET)
 ISOLATE_INIT_ARRAY_LIST(ISOLATE_FIELD_OFFSET)
 #undef ISOLATE_FIELD_OFFSET
 #endif

@@ -416,7 +416,9 @@ V8_EXPORT_PRIVATE void FreeCurrentEmbeddedBlob();
 
 using DebugObjectCache = std::vector<Handle<HeapObject>>;
 
-#define ISOLATE_INIT_LIST(V)                                                   \
+// V: Generates a non-atomic field and accessors.
+// A: Generates an atomic field with relaxed accessors.
+#define ISOLATE_INIT_LIST(V, A)                                                \
   /* Assembler state. */                                                       \
   V(FatalErrorCallback, exception_behavior, nullptr)                           \
   V(OOMErrorCallback, oom_behavior, nullptr)                                   \
@@ -456,7 +458,7 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
   /* Perform side effect checks on function call and API callbacks. */         \
   V(DebugInfo::ExecutionMode, debug_execution_mode, DebugInfo::kBreakpoints)   \
   /* Current code coverage mode */                                             \
-  V(debug::CoverageMode, code_coverage_mode, debug::CoverageMode::kBestEffort) \
+  A(debug::CoverageMode, code_coverage_mode, debug::CoverageMode::kBestEffort) \
   V(debug::TypeProfileMode, type_profile_mode, debug::TypeProfileMode::kNone)  \
   V(bool, disable_bytecode_flushing, false)                                    \
   V(int, last_console_context_id, 0)                                           \
@@ -963,8 +965,18 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
     name##_ = value;                                             \
   }
-  ISOLATE_INIT_LIST(GLOBAL_ACCESSOR)
+#define ATOMIC_GLOBAL_ACCESSOR(type, name, initialvalue)         \
+  inline type name() const {                                     \
+    DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
+    return name##_.load(std::memory_order_relaxed);              \
+  }                                                              \
+  inline void set_##name(type value) {                           \
+    DCHECK(OFFSET_OF(Isolate, name##_) == name##_debug_offset_); \
+    name##_.store(value, std::memory_order_relaxed);             \
+  }
+  ISOLATE_INIT_LIST(GLOBAL_ACCESSOR, ATOMIC_GLOBAL_ACCESSOR)
 #undef GLOBAL_ACCESSOR
+#undef ATOMIC_GLOBAL_ACCESSOR
 
 #define GLOBAL_ARRAY_ACCESSOR(type, name, length)                \
   inline type* name() {                                          \
@@ -1921,8 +1933,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::queue<InterruptEntry> api_interrupts_queue_;
 
 #define GLOBAL_BACKING_STORE(type, name, initialvalue) type name##_;
-  ISOLATE_INIT_LIST(GLOBAL_BACKING_STORE)
+#define ATOMIC_GLOBAL_BACKING_STORE(type, name, initial_value) \
+  std::atomic<type> name##_;
+  ISOLATE_INIT_LIST(GLOBAL_BACKING_STORE, ATOMIC_GLOBAL_BACKING_STORE)
 #undef GLOBAL_BACKING_STORE
+#undef ATOMIC_GLOBAL_BACKING_STORE
 
 #define GLOBAL_ARRAY_BACKING_STORE(type, name, length) type name##_[length];
   ISOLATE_INIT_ARRAY_LIST(GLOBAL_ARRAY_BACKING_STORE)
@@ -1934,7 +1949,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // between compilation units.
 #define ISOLATE_FIELD_OFFSET(type, name, ignored) \
   static const intptr_t name##_debug_offset_;
-  ISOLATE_INIT_LIST(ISOLATE_FIELD_OFFSET)
+  ISOLATE_INIT_LIST(ISOLATE_FIELD_OFFSET, ISOLATE_FIELD_OFFSET)
   ISOLATE_INIT_ARRAY_LIST(ISOLATE_FIELD_OFFSET)
 #undef ISOLATE_FIELD_OFFSET
 #endif
