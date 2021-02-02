@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9e668d_1e70b583",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-02T10:25:58Z",
+      "side": 1,
+      "message": "I think now you\u0027ve got ArrayUniquePtr, a lot of these char*s can become const char*",
+      "range": {
+        "startLine": 3327,
+        "startChar": 2,
+        "endLine": 3327,
+        "endChar": 6
+      },
+      "revId": "8d24eff1edaa158c1c3513bb61b8c06ee12787bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
