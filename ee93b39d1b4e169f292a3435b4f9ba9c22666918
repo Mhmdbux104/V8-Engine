@@ -39,6 +39,30 @@
       },
       "revId": "ee93b39d1b4e169f292a3435b4f9ba9c22666918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c118209_f637a1b3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-02T16:27:38Z",
+      "side": 1,
+      "message": "After offline talk, this write barrier is only for the GC. The reason it is safe is that we release store the descriptor array inside of the map. Then, since we get the descriptor array from a map, we are sure that the slot has been filled previously.",
+      "parentUuid": "79d11acc_2a41e30e",
+      "range": {
+        "startLine": 4065,
+        "startChar": 43,
+        "endLine": 4065,
+        "endChar": 49
+      },
+      "revId": "ee93b39d1b4e169f292a3435b4f9ba9c22666918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
