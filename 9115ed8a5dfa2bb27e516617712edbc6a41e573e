@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "add97e44_53465d47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T09:40:59Z",
+      "side": 1,
+      "message": "Please update.",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1d04d30_e8100051",
@@ -31,6 +48,40 @@
       "writtenOn": "2021-02-01T14:44:26Z",
       "side": 1,
       "message": "this needs reviews again for it to land",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cee93a6_14895e9e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T09:40:59Z",
+      "side": 1,
+      "message": "Please don\u0027t change the meaning of the existing ChangeBitToTagged operator. Instead do the AND in LowerFastApiCall before caling ChangeBitToTagged.\n\nRegarding the AND, I intentionally used 0xFF since as far as a I know, zero means false and anything else means true.",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbd1038_240f6fb7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5039,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T09:40:59Z",
+      "side": 1,
+      "message": "Can you define FastApiCallNode::OptionsInputCount() and use that here and in similar places? Also FastApiCallNode::FastCallExtraInputCount() instead of two constants.",
       "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
