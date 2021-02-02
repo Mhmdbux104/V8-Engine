@@ -546,14 +546,15 @@ void CallPrinter::VisitGetTemplateObject(GetTemplateObject* node) {}
 
 void CallPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
   for (Expression* substitution : *node->substitutions()) {
-    Find(substitution, true);
+    Find(substitution);
   }
 }
 
 void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
-  Print("ImportCall(");
+  Print("import(");
   Find(node->specifier(), true);
   if (node->import_assertions()) {
+    Print(", ");
     Find(node->import_assertions(), true);
   }
   Print(")");
@@ -562,7 +563,6 @@ void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
 void CallPrinter::VisitThisExpression(ThisExpression* node) { Print("this"); }
 
 void CallPrinter::VisitSuperPropertyReference(SuperPropertyReference* node) {}
-
 
 void CallPrinter::VisitSuperCallReference(SuperCallReference* node) {
   Print("super");
