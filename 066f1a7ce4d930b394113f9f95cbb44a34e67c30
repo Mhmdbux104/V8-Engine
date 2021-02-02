@@ -33,6 +33,24 @@
       "message": "I don\u0027t see what would go wrong if we omit these checks. Wouldn\u0027t validation fail anyway since Try already checks for EH being enabled? So if it isn\u0027t enabled we can\u0027t be in a try block, and validation fails with the existing checks, right?\n\nSo is this just to make error messages nicer?\nLGTM anyway because those checks definitely don\u0027t hurt. But if you agree that it\u0027s not needed I also wouldn\u0027t mind leaving the code as-is.",
       "revId": "066f1a7ce4d930b394113f9f95cbb44a34e67c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f7fe16_d644a54c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-02T17:33:31Z",
+      "side": 1,
+      "message": "Yes, this was mostly for the error message, but also because I think it is better to not rely on any part of the experimental EH feature when EH is not enabled, even if just the validation part. This is also more consistent with {Catch} which currently has the check.\n\nNone of these are very strong reasons, but taken together I thought they made a good case.",
+      "parentUuid": "1465c34b_f0b57818",
+      "revId": "066f1a7ce4d930b394113f9f95cbb44a34e67c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
