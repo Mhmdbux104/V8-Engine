@@ -164,6 +164,8 @@
 
   // The new fields installed on the regexp prototype map shouldn't make
   // unmodified regexps slow.
-  assertTrue(%RegexpIsUnmodified(/asdf/));
-  assertTrue(%RegexpIsUnmodified(/asdf/d));
+  assertEquals(!%IsDictPropertyConstTrackingEnabled(),
+               %RegexpIsUnmodified(/asdf/));
+  assertEquals(!%IsDictPropertyConstTrackingEnabled(),
+               %RegexpIsUnmodified(/asdf/d));
 }
