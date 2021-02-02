@@ -70,6 +70,24 @@
       "parentUuid": "b22801e9_e07791cc",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fd11a6_489220ac",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-02T15:32:15Z",
+      "side": 1,
+      "message": "Some more details on why the %RegexpIsUnmodified check fails here:\n\nThis CL is an intermediate step where enabling v8_dict_property_const_tracking means that builtin prototypes are created as fast mode objects during bootstrapping, but converted to dictionary mode prototypes later on.\n\nThis fast -\u003e dict mode transformation happening in this CL means that RegexpIsUnmodified sees that the map changed and returns false.\n\nI will ensure in a follow up CL that if v8_dict_property_const_tracking enabled, the builtin prototypes are created in dictionary mode. Once the bootstrapping respects v8_dict_property_const_tracking correctly, unmodified regexes will use a dictionary mode prototype (if the flag is enabled) and we can revert the changes to this test because the RegexpIsUnmodified checks here will succeed again.\n\nOf course, we can only enable v8_dict_property_const_tracking by default once we have taken care of all performance regressions that currently result from using dictionary mode prototypes (lack of inlining support in TF, ...).",
+      "parentUuid": "cf62744b_e5a42d48",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
