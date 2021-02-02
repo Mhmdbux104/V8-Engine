@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a62c6a2_3a0f3f5c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-02T19:15:18Z",
+      "side": 1,
+      "message": "Perhaps remove the macros as well as this CL is already touching it, and we\u0027ve voted to include in the current proposal?",
+      "revId": "4eb2bea5221abfe784b745f7b89a185b0a45ed4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b45c6f3_4349f20d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-02T19:15:18Z",
+      "side": 1,
+      "message": "Same macro comment here as well.",
+      "revId": "4eb2bea5221abfe784b745f7b89a185b0a45ed4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
