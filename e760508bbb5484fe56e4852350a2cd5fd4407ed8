@@ -122,6 +122,24 @@
       "parentUuid": "c80145d6_eba6af75",
       "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fafef6_3671bb93",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-02T13:33:33Z",
+      "side": 1,
+      "message": "This is resolved in patch set 13.",
+      "parentUuid": "bf65902f_974da812",
+      "revId": "e760508bbb5484fe56e4852350a2cd5fd4407ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
