@@ -16,6 +16,23 @@
       "message": "Added the CHECKs",
       "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0a4bb3_f5477008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-02T16:37:27Z",
+      "side": 1,
+      "message": "Ah, one comment: can we now change SerializeDescriptor to do\n  d.key \u003d broker-\u003eGetOrCreateData(descriptors-\u003eGetKey(descriptor_index));\nonly when direct heap access is disabled?",
+      "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
