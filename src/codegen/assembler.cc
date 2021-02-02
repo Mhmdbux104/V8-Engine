@@ -122,10 +122,36 @@ class ExternalAssemblerBufferImpl : public AssemblerBuffer {
     FATAL("Cannot grow external assembler buffer");
   }
 
+  void* operator new(std::size_t count);
+  void operator delete(void* ptr) noexcept;
+
  private:
   byte* const start_;
   const int size_;
 };
+
+static thread_local std::aligned_storage_t<sizeof(ExternalAssemblerBufferImpl),
+                                           alignof(ExternalAssemblerBufferImpl)>
+    tls_singleton_storage;
+
+#ifdef DEBUG
+// To check that not more than one external assembler buffer is in use at a
+// time.
+static thread_local bool tls_singleton_taken{false};
+#endif
+
+void* ExternalAssemblerBufferImpl::operator new(std::size_t count) {
+  // Assemblers are never nested, so we can use a single thread-local storage
+  // for the assembler buffer and avoid dynamic memory allocations.
+  DCHECK_EQ(true, tls_singleton_taken ^= true);
+  DCHECK_EQ(count, sizeof(ExternalAssemblerBufferImpl));
+  return &tls_singleton_storage;
+}
+
+void ExternalAssemblerBufferImpl::operator delete(void* ptr) noexcept {
+  DCHECK_EQ(ptr, &tls_singleton_storage);
+  DCHECK_EQ(false, tls_singleton_taken ^= true);
+}
 
 }  // namespace
 
