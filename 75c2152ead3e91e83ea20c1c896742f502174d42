@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495ae1a1_4ab3619a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-02T14:29:49Z",
+      "side": 1,
+      "message": "Optionally you could raise the number of shards from 3 to maybe 6 for the two riscv builders in https://source.chromium.org/chromium/chromium/src/+/master:v8/infra/testing/builders.pyl;l\u003d550?q\u003driscv\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2Finfra%2Ftesting%2F\n3 might not be enough since there are some purple shards.\n\nThere are also tests timing out. To get the bot green, those could be skipped in the status file for now, e.g. add a new section for riscv similar to mipsel in:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/test/mjsunit/mjsunit.status;l\u003d1324\n\nE.g. skip https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8856421860659820992/+/steps/Check/0/logs/externref-globals-liftoff/0\nfor now.\n\nThis is all optional. You can postpone this test hygiene to a follow up CL since the builders are experimental.\n",
+      "revId": "75c2152ead3e91e83ea20c1c896742f502174d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
