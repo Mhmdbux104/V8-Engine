@@ -3043,8 +3043,10 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
                                                    JavaScriptFrame* osr_frame) {
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
-  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
-                          CodeKindForTopTier(), osr_offset, osr_frame);
+  return GetOptimizedCode(
+      function, ConcurrencyMode::kNotConcurrent,
+      FLAG_turboprop ? CodeKind::TURBOPROP : CodeKindForTopTier(), osr_offset,
+      osr_frame);
 }
 
 // static
