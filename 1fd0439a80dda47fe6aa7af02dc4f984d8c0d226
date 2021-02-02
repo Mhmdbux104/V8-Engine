@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64836fdc_4327c18c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T11:50:08Z",
+      "side": 1,
+      "message": "Please extend, why is it being added and how does it fix the bug?",
+      "revId": "1fd0439a80dda47fe6aa7af02dc4f984d8c0d226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a6424d14_bdac6710",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-02-02T10:29:29Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "1fd0439a80dda47fe6aa7af02dc4f984d8c0d226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0477b628_4ea1e08a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-02T11:50:08Z",
+      "side": 1,
+      "message": "It seems simpler to me to remove this one field from the macro list and initialize/create accessors manually. Unless we anticipate many more like this in the future?",
       "revId": "1fd0439a80dda47fe6aa7af02dc4f984d8c0d226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
