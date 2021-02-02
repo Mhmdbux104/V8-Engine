@@ -205,9 +205,18 @@ void RuntimeProfiler::MaybeOptimizeFrame(JSFunction function,
   if (reason != OptimizationReason::kDoNotOptimize) {
     Optimize(function, reason, code_kind);
   }
-  function.feedback_vector()
-      .set_global_ticks_at_last_runtime_profiler_interrupt(
-          current_global_ticks_);
+  int current_ticks = function.feedback_vector().profiler_ticks();
+  if (function.ActiveTierIsMidtierTurboprop()) {
+    if (current_ticks % 8 == 0) {
+      function.feedback_vector()
+          .set_global_ticks_at_last_runtime_profiler_interrupt(
+              current_global_ticks_);
+    }
+  } else {
+    function.feedback_vector()
+        .set_global_ticks_at_last_runtime_profiler_interrupt(
+            current_global_ticks_);
+  }
 }
 
 bool RuntimeProfiler::MaybeOSR(JSFunction function, InterpretedFrame* frame) {
@@ -274,16 +283,17 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   int ticks_for_optimization =
       kProfilerTicksBeforeOptimization +
       (bytecode.length() / kBytecodeSizeAllowancePerTick);
-  if (FLAG_turboprop && !active_tier_is_turboprop) {
+  if (FLAG_turboprop) {
     DCHECK_EQ(function.NextTier(), CodeKind::TURBOPROP);
     int global_ticks_diff =
         (current_global_ticks_ -
          function.feedback_vector()
              .global_ticks_at_last_runtime_profiler_interrupt());
+    int scale_factor =
+        active_tier_is_turboprop ? 100 : kMidTierGlobalTicksScaleFactor;
     ticks_for_optimization =
-        ticks_for_optimization +
-        std::min(global_ticks_diff / kMidTierGlobalTicksScaleFactor,
-                 kMaxAdditionalMidTierGlobalTicks);
+        ticks_for_optimization + std::min(global_ticks_diff / scale_factor,
+                                          kMaxAdditionalMidTierGlobalTicks);
   }
   ticks_for_optimization *= scale_factor;
   if (ticks >= ticks_for_optimization) {
