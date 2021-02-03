@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb19b9c6_b149ed77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-03T15:32:23Z",
+      "side": 1,
+      "message": "Georg PTAL. Value gets set in a similar way[1] as Key from yesterday\u0027s CL. It has one other call (in GeneralizeAllFields()) but it is always on new descriptor arrays and it doesn\u0027t modify existing slots.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/descriptor-array-inl.h;l\u003d155;drc\u003d8ffe0a431f557f8f0b99820374fd9cfddab4af53",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
