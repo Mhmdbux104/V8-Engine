@@ -16,4 +16,7 @@
 #include "torque-generated/csa-types.h"
 #include "torque-generated/field-offsets.h"
 
+// FIXME: this is to make debug-macros.cc happy:
+#include "src/objects/swiss-name-dictionary.h"
+
 #endif  // V8_BUILTINS_TORQUE_CSA_HEADER_INCLUDES_H_
