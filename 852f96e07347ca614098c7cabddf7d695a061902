@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76116ce0_88ed0a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-03T11:17:45Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "852f96e07347ca614098c7cabddf7d695a061902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46b5293_62e43682",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-03T11:17:45Z",
+      "side": 1,
+      "message": "nit: instance method \u003d\u003e mark const",
+      "revId": "852f96e07347ca614098c7cabddf7d695a061902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
