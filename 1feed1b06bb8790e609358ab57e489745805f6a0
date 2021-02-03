@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3ff683e_022d1259",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "Is there any way we could make short star bytecodes appear to have a kRegOut for their \u0027virtual\u0027 operand to avoid special casing?",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c683d6af_d78f92b3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 7
@@ -83,6 +100,109 @@
       "side": 1,
       "message": "I\u0027m not entirely sure this change was necessary. I know that resetting both this and kBytecodeSizeAllowancePerTick to their initial values harms Octane, but I didn\u0027t try one at a time. Regardless, I like the consistency of updating this value even if it\u0027s no longer a nice multiple of KB. If you\u0027d prefer to leave it alone, I can undo this line and test the result.",
       "parentUuid": "c683d6af_d78f92b3",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f9a534_2e43cec3",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "I think we can drop the \"OrShortStar\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa16d89_1012004b",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "I\u0027d rather we just had a check on whether the register is within short-start range or not and choose the correct bytecode initially, rather than overwriting the BytecodeNode as is done here.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f7b046_51d9247f",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "Do we need these extra macros? Could we just directly list them in BYTECODE_LIST instead?  The only other use of them I see is for the STATIC_ASSERT, which I think could be done with kShortStarCount instead.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7552cbe8_72d2a67f",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "As below, I think it would be better to avoid changing this function, and just do the offset adjustment directly in StoreRegisterForShortStar",
+      "range": {
+        "startLine": 248,
+        "startChar": 57,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c168e5b0_ca011597",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "Let\u0027s avoid adding the index_offset to this function since I don\u0027t think we should ever use it other than for StoreRegisterForShortStar, just inline what we need directly there.",
+      "range": {
+        "startLine": 335,
+        "startChar": 45,
+        "endLine": 335,
+        "endChar": 57
+      },
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +244,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c75532e2_cb1ecbe7",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "Can we move the CSA_ASSERT into InlineShortStar",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "204fb769_b2c7bd0b",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 7
@@ -153,6 +290,92 @@
       "side": 1,
       "message": "No, I thought it probably wasn\u0027t worth the extra code size and branches, since short Star instructions are several times more common than normal Star. Once I got Octane --noopt running at least as fast as the baseline version, I stopped looking for other optimizations, but if you think adding back the check for normal Star might be helpful, I\u0027m happy to add it in and try.",
       "parentUuid": "204fb769_b2c7bd0b",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1727fa21_b7885379",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "Why do we need to read the opcode when we are generating an individual handler for each short-star bytecode? I figure we only need to do that if we are generating a single bytecode handler used by all short star handlers. Avoiding this would also mean we don\u0027t need to add the star lookahead to DebugBreak0.",
+      "range": {
+        "startLine": 157,
+        "startChar": 26,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc70076_10567186",
+        "filename": "test/unittests/interpreter/bytecode-array-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "eligible",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9500dd68_dd4e3e0e",
+        "filename": "test/unittests/interpreter/bytecode-array-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "fullstop",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7d1afe_9d6472cf",
+        "filename": "test/unittests/interpreter/bytecode-array-random-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T17:44:57Z",
+      "side": 1,
+      "message": "ditto (and below)",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 256,
+        "endChar": 64
+      },
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
