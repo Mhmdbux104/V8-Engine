@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de54996_30f73593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-03T11:58:23Z",
+      "side": 1,
+      "message": "I think the initial pinpoint jobs had some problem. I verified locally and from traces that only fb and sheets actually OSR. when I re-ran jobs the JS:duration regression seems to be within noise with a minor improvement on mac-low-end which could be noise too. I want to land this and if we see something unexpected on dashboard will take another look at it. ",
+      "revId": "19b4a0f88c21d16c47faf485bf5bb1148050e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
