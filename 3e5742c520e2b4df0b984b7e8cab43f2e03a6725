@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed9072b_b47396a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-03T16:11:48Z",
+      "side": 1,
+      "message": "Infra LGTM with some comments. I looked at all .(gn|gni|py|status) files.",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26aa2165_513a0a49",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 14
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-03T16:11:48Z",
+      "side": 1,
+      "message": "Out of interest: Which issue tracker is this referring to? Other issue numbers in this file refer to the V8 tracker. We are above ~10000, so it\u0027s not getting ambiguous.",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb0e83a_3462684d",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-03T16:11:48Z",
+      "side": 1,
+      "message": "I suggest to drop that - not sure if V8 team wants that. I think this lists only the officially shipped architectures.",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
