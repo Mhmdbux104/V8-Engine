@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9d62de_ec593597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-03T04:38:17Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\n\nI am looking at string-flatten (specifically ToDirectStringAssembler usage in SubString), but had this CL mostly done by the time we chatted about it. \n\nThanks. ",
+      "revId": "ff96834d1d1e8badc6e367a6f24a52c070fafe2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8b68dc_36cd0774",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-03T04:38:17Z",
+      "side": 1,
+      "message": "Note: I did consider porting this to torque, but there\u0027s enough to it I decided not to pursue it for this CL.\n- JSRegExp::kSymbol*FunctionDescriptorIndex, Constant::REGEXP_*_FUNCTION_INDEX constants not available in torque\n- BranchIfFastRegExp and PrototypeCheckAssembler would need to be ported",
+      "revId": "ff96834d1d1e8badc6e367a6f24a52c070fafe2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
