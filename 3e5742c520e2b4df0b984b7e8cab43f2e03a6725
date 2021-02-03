@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba80e37_f355d971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T18:57:11Z",
+      "side": 1,
+      "message": "Fixed in patch 15.",
+      "parentUuid": "c0035f2d_012c16ee",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26aa2165_513a0a49",
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "Got it. I\u0027ll remove that.",
       "parentUuid": "dfb0e83a_3462684d",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e30b47_1fdb286f",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T18:57:11Z",
+      "side": 1,
+      "message": "Fixed in patch set 15.",
+      "parentUuid": "21a49670_6bf82c63",
       "range": {
         "startLine": 47,
         "startChar": 47,
