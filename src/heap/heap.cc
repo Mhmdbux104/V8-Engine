@@ -4728,10 +4728,11 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
   configured_ = true;
 }
 
-void Heap::ConfigureCppHeap(std::shared_ptr<CppHeapCreateParams> params) {
-  cpp_heap_ = std::make_unique<CppHeap>(
-      reinterpret_cast<v8::Isolate*>(isolate()), params->custom_spaces);
-  SetEmbedderHeapTracer(CppHeap::From(cpp_heap_.get()));
+void Heap::ConfigureCppHeap(v8::CppHeap* cpp_heap) {
+  cpp_heap_.reset(cpp_heap);
+  auto* internal_cpp_heap = CppHeap::From(cpp_heap_.get());
+  internal_cpp_heap->AttachIsolate(isolate());
+  SetEmbedderHeapTracer(internal_cpp_heap);
 }
 
 void Heap::AddToRingBuffer(const char* string) {

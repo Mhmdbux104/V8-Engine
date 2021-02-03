@@ -15,7 +15,8 @@ namespace v8 {
 namespace internal {
 
 UnifiedHeapTest::UnifiedHeapTest() {
-  isolate()->heap()->ConfigureCppHeap(std::make_unique<CppHeapCreateParams>());
+  auto heap = v8::CppHeap::Create(CppHeapCreateParams{});
+  isolate()->heap()->ConfigureCppHeap(heap.release());
 }
 
 void UnifiedHeapTest::CollectGarbageWithEmbedderStack(
