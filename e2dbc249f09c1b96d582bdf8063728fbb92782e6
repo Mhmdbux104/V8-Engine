@@ -16,6 +16,23 @@
       "message": "leszeks, ishell, ptal\n\nleszkes: interpreter\nishell: ic\n\nAlthough, looking at both parts is needed for this to make sense.",
       "revId": "e2dbc249f09c1b96d582bdf8063728fbb92782e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121184a0_cad0f2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-03T15:58:40Z",
+      "side": 1,
+      "message": "hesitant interpreter lgtm; I like the unification and the bug fix, but I think we may want to (in the future) port all the \"BuildInvalidPropertyAccess\" to throw in the IC and use the call printer for printing the error message, to reduce the bytecode size impact of doing this check.",
+      "revId": "e2dbc249f09c1b96d582bdf8063728fbb92782e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
