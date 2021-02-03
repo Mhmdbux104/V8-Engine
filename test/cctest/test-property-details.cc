@@ -58,13 +58,15 @@ TEST(ExceedMaxEnumerationIndex) {
 #endif
 
 TEST(AsByte) {
-  for (PropertyDetails original : make_details()) {
-    if (original.cell_type() != PropertyCellType::kNoCell) continue;
+  for (PropertyDetails d : make_details()) {
+    if (d.cell_type() != PropertyCellType::kNoCell) continue;
 
-    uint8_t as_byte = original.ToByte();
+    uint8_t as_byte = d.ToByte();
     PropertyDetails from_byte = PropertyDetails::FromByte(as_byte);
 
-    CHECK_EQ(original, from_byte);
+    CHECK_EQ(d, from_byte);
+    CHECK_EQ(PropertyCellType::kNoCell, from_byte.cell_type());
+    CHECK_EQ(0, from_byte.dictionary_index());
   }
 }
 
