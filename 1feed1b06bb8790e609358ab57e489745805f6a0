@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d31e5f3_7b1cabe6",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "I looked briefly into adding a new OperandType, but it seemed pretty complicated and I thought it would be strangely inconsistent to declare an operand in the BYTECODE_LIST when there\u0027s not actually an operand. My other idea was to rename AccumulatorUse to ImplicitAccess and expand its scope to include describing implicit register writes (it would have flags kReadAccumulator, kWriteAccumulator, kWriteReg0, kWriteReg1, etc.). Then BYTECODE_LIST could once again represent everything that bytecode-analysis needs to know about creating and consuming values. Of course, there would still be extra code here to deal with those new flags. What do you think of that option?",
+      "parentUuid": "b3ff683e_022d1259",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c683d6af_d78f92b3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 7
@@ -127,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5f670f_4a8a46b3",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f9a534_2e43cec3",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa16d89_1012004b",
@@ -144,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2c00f7_1aef17df",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Good point, updated.",
+      "parentUuid": "7aa16d89_1012004b",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f7b046_51d9247f",
@@ -157,6 +217,24 @@
       "writtenOn": "2021-02-03T17:44:57Z",
       "side": 1,
       "message": "Do we need these extra macros? Could we just directly list them in BYTECODE_LIST instead?  The only other use of them I see is for the STATIC_ASSERT, which I think could be done with kShortStarCount instead.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130cc8a3_b7e32988",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "This is a pattern I copied from STRUCT_LIST. There are basically two \"outputs\" here:\n\nSHORT_STAR_REGISTERS, a list of just numbers, which is used in bytecode-graph-builder.cc to generate functions that need to use those numbers.\n\nSHORT_STAR_BYTECODE_LIST, a list in the format of BYTECODE_LIST.\n\nAre you aware of better ways that we can generate both of those things? I agree this is rather a lot of macro magic and I\u0027d love to reduce it if there\u0027s a prettier solution.",
+      "parentUuid": "95f7b046_51d9247f",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0b0d10_41fcddbb",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "7552cbe8_72d2a67f",
+      "range": {
+        "startLine": 248,
+        "startChar": 57,
+        "endLine": 248,
+        "endChar": 73
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c168e5b0_ca011597",
@@ -197,6 +299,30 @@
       "writtenOn": "2021-02-03T17:44:57Z",
       "side": 1,
       "message": "Let\u0027s avoid adding the index_offset to this function since I don\u0027t think we should ever use it other than for StoreRegisterForShortStar, just inline what we need directly there.",
+      "range": {
+        "startLine": 335,
+        "startChar": 45,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9695db6b_7e6a9d38",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c168e5b0_ca011597",
       "range": {
         "startLine": 335,
         "startChar": 45,
@@ -259,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c309a88a_09d2952b",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Good point. I think we can just remove this one entirely, because InlineShortStar calls StoreRegisterForShortStar, which does the same assertion again.",
+      "parentUuid": "c75532e2_cb1ecbe7",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204fb769_b2c7bd0b",
@@ -317,6 +461,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c0e42f_83937f82",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Agreed, this is not very clear. I was trying to avoid splitting up BYTECODE_LIST, but this workaround is ugly. Here I defined IGNITION_HANDLERs for all of the short star codes, but only one of them actually got generated, and then it\u0027s placed in multiple entries in the jump table.\n\nI\u0027ve updated to make this easier to read.",
+      "parentUuid": "1727fa21_b7885379",
+      "range": {
+        "startLine": 157,
+        "startChar": 26,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc70076_10567186",
@@ -357,6 +525,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "845bb725_638505c5",
+        "filename": "test/unittests/interpreter/bytecode-array-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9500dd68_dd4e3e0e",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f231fb9a_16d0f7c8",
+        "filename": "test/unittests/interpreter/bytecode-array-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc70076_10567186",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f7d1afe_9d6472cf",
@@ -370,6 +580,30 @@
       "writtenOn": "2021-02-03T17:44:57Z",
       "side": 1,
       "message": "ditto (and below)",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 256,
+        "endChar": 64
+      },
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e05810_f72179da",
+        "filename": "test/unittests/interpreter/bytecode-array-random-iterator-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T23:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f7d1afe_9d6472cf",
       "range": {
         "startLine": 256,
         "startChar": 24,
