@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb0cead_2def7618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T15:00:20Z",
+      "side": 1,
+      "message": "Thanks for the review, and I look forward to hearing what the pinpoint jobs find.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c683d6af_d78f92b3",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-02-03T10:23:37Z",
       "side": 1,
       "message": "Just curious, was this needed for some benchmarks or is just to keep it inline with other constant changes.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea35d90_e6985334",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T15:00:20Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure this change was necessary. I know that resetting both this and kBytecodeSizeAllowancePerTick to their initial values harms Octane, but I didn\u0027t try one at a time. Regardless, I like the consistency of updating this value even if it\u0027s no longer a nice multiple of KB. If you\u0027d prefer to leave it alone, I can undo this line and test the result.",
+      "parentUuid": "c683d6af_d78f92b3",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f507f3c1_22cca58d",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T15:00:20Z",
+      "side": 1,
+      "message": "I tried that, but the multiply-then-add ended up generating nicer code than add-then-multiply. This made a small but measurable difference (about 0.3%) on Octane --noopt.",
+      "parentUuid": "d3791f16_40ed4876",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204fb769_b2c7bd0b",
@@ -82,6 +135,24 @@
       "writtenOn": "2021-02-03T10:23:37Z",
       "side": 1,
       "message": "Don\u0027t we do lookahead for Star anymore then?",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdb1b75_18831ae2",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-03T15:00:20Z",
+      "side": 1,
+      "message": "No, I thought it probably wasn\u0027t worth the extra code size and branches, since short Star instructions are several times more common than normal Star. Once I got Octane --noopt running at least as fast as the baseline version, I stopped looking for other optimizations, but if you think adding back the check for normal Star might be helpful, I\u0027m happy to add it in and try.",
+      "parentUuid": "204fb769_b2c7bd0b",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
