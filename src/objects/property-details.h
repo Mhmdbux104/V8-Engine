@@ -214,6 +214,9 @@ enum class PropertyCellType {
   kConstant,      // Cell has been assigned only once.
   kConstantType,  // Cell has been assigned only one type.
   kMutable,       // Cell will no longer be tracked as constant.
+  kInvalidated,   // Cell is no longer valid.
+  // Sentinel used temporarily to indicate an ongoing transition.
+  kInTransition,
   // Arbitrary choice for dictionaries not holding cells.
   kNoCell = kMutable,
 };
@@ -247,6 +250,14 @@ class PropertyDetails {
   static PropertyDetails Empty(
       PropertyCellType cell_type = PropertyCellType::kNoCell) {
     return PropertyDetails(kData, NONE, cell_type);
+  }
+
+  bool operator==(PropertyDetails const& other) {
+    return value_ == other.value_;
+  }
+
+  bool operator!=(PropertyDetails const& other) {
+    return value_ != other.value_;
   }
 
   int pointer() const { return DescriptorPointer::decode(value_); }
@@ -342,8 +353,8 @@ class PropertyDetails {
       (DONT_ENUM << AttributesField::kShift);
 
   // Bit fields for normalized objects.
-  using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 2>;
-  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 23>;
+  using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 3>;
+  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 22>;
 
   // Bit fields for fast objects.
   using RepresentationField = AttributesField::Next<uint32_t, 3>;
