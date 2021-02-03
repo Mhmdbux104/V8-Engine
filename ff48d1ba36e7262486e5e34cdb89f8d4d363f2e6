@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c03264c_c5c182f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-03T23:11:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t fix any test failure I know of, but there will be a problem once the fuzzers start generating SIMD operands. I\u0027ll look at adding a test.",
+      "parentUuid": "8d8d5ae6_262e5997",
+      "revId": "ff48d1ba36e7262486e5e34cdb89f8d4d363f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257efe22_664e71dd",
