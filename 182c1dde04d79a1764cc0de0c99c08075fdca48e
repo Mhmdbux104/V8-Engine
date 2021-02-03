@@ -34,6 +34,24 @@
       "parentUuid": "fb19b9c6_b149ed77",
       "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368dc640_464935b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-03T17:17:06Z",
+      "side": 1,
+      "message": "We can work around that by only returning something that the broker has already seen, i.e. by changing\n\n  return ObjectRef(broker(),\n                       broker()-\u003eCanonicalPersistentHandle(heap_object)\n\nto something like\n\n  ObjectData* data \u003d broker()-\u003eTryGetOrCreateData(heap_object);\n  if (data \u003d\u003d nullptr) {\n    TRACE_BROKER_MISSING(...);\n    return base::nullopt;\n  }\n  return ObjectRef(data);",
+      "parentUuid": "6aae3637_c3f19608",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
