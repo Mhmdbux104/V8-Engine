@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f59dc2d_4c3ec397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-03T14:53:39Z",
+      "side": 1,
+      "message": "PTAL. This avoids duplication the register lists, and adds a bunch of CHECKs. Note that those are only executed at mksnapshot time. Also, the compiler might be able to optimize most of them away.",
+      "revId": "76443be5f6a0854448879e22c642b4f023db3559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
