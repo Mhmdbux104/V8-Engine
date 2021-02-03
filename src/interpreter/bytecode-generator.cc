@@ -4836,6 +4836,18 @@ void BytecodeGenerator::BuildPrivateBrandCheck(Property* property,
     builder()->SetExpressionPosition(property);
     builder()->LoadKeyedProperty(
         object, feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+    BytecodeLabel done;
+    builder()->JumpIfNotUndefined(&done);
+    const AstRawString* name = property->key()->AsVariableProxy()->raw_name();
+    RegisterList args = register_allocator()->NewRegisterList(2);
+    builder()
+        ->LoadLiteral(Smi::FromEnum(tmpl))
+        .StoreAccumulatorInRegister(args[0])
+        .LoadLiteral(name)
+        .StoreAccumulatorInRegister(args[1])
+        .CallRuntime(Runtime::kNewTypeError, args)
+        .Throw();
+    builder()->Bind(&done);
   }
 }
 

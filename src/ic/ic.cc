@@ -433,18 +433,12 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
 
   if (name->IsPrivate()) {
     if (name->IsPrivateName() && !it.IsFound()) {
-      Handle<String> name_string(
-          String::cast(Symbol::cast(*name).description()), isolate());
-      if (name->IsPrivateBrand()) {
-        Handle<String> class_name =
-            (name_string->length() == 0)
-                ? isolate()->factory()->anonymous_string()
-                : name_string;
-        return TypeError(MessageTemplate::kInvalidPrivateBrand, object,
-                         class_name);
+      if (!name->IsPrivateBrand()) {
+        Handle<String> name_string(
+            String::cast(Symbol::cast(*name).description()), isolate());
+        return TypeError(MessageTemplate::kInvalidPrivateMemberRead, object,
+                         name_string);
       }
-      return TypeError(MessageTemplate::kInvalidPrivateMemberRead, object,
-                       name_string);
     }
 
     // IC handling of private symbols/fields lookup on JSProxy is not

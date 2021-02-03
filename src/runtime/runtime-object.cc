@@ -51,19 +51,12 @@ MaybeHandle<Object> Runtime::GetObjectProperty(Isolate* isolate,
     Handle<Object> name(sym->description(), isolate);
     DCHECK(name->IsString());
     Handle<String> name_string = Handle<String>::cast(name);
-    if (sym->IsPrivateBrand()) {
-      Handle<String> class_name = (name_string->length() == 0)
-                                      ? isolate->factory()->anonymous_string()
-                                      : name_string;
+    if (!sym->IsPrivateBrand()) {
       THROW_NEW_ERROR(isolate,
-                      NewTypeError(MessageTemplate::kInvalidPrivateBrand,
-                                   class_name, holder),
+                      NewTypeError(MessageTemplate::kInvalidPrivateMemberRead,
+                                   name_string, holder),
                       Object);
     }
-    THROW_NEW_ERROR(isolate,
-                    NewTypeError(MessageTemplate::kInvalidPrivateMemberRead,
-                                 name_string, holder),
-                    Object);
   }
   return result;
 }
