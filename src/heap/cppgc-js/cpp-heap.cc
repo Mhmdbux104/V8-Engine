@@ -35,6 +35,11 @@
 
 namespace v8 {
 
+// static
+std::unique_ptr<CppHeap> CppHeap::Create(const CppHeapCreateParams& params) {
+  return std::make_unique<internal::CppHeap>(nullptr, params.custom_spaces);
+}
+
 cppgc::AllocationHandle& CppHeap::GetAllocationHandle() {
   return internal::CppHeap::From(this)->object_allocator();
 }
@@ -63,8 +68,7 @@ namespace {
 
 class CppgcPlatformAdapter final : public cppgc::Platform {
  public:
-  explicit CppgcPlatformAdapter(v8::Isolate* isolate)
-      : platform_(V8::GetCurrentPlatform()), isolate_(isolate) {}
+  CppgcPlatformAdapter() : platform_(V8::GetCurrentPlatform()) {}
 
   CppgcPlatformAdapter(const CppgcPlatformAdapter&) = delete;
   CppgcPlatformAdapter& operator=(const CppgcPlatformAdapter&) = delete;
@@ -90,9 +94,11 @@ class CppgcPlatformAdapter final : public cppgc::Platform {
     return platform_->GetTracingController();
   }
 
+  void SetIsolate(v8::Isolate* isolate) { isolate_ = isolate; }
+
  private:
   v8::Platform* platform_;
-  v8::Isolate* isolate_;
+  v8::Isolate* isolate_ = nullptr;
 };
 
 class UnifiedHeapConcurrentMarker
@@ -172,33 +178,44 @@ CppHeap::CppHeap(
     v8::Isolate* isolate,
     const std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>& custom_spaces,
     std::unique_ptr<cppgc::internal::MetricRecorder> metric_recorder)
-    : cppgc::internal::HeapBase(std::make_shared<CppgcPlatformAdapter>(isolate),
+    : cppgc::internal::HeapBase(std::make_shared<CppgcPlatformAdapter>(),
                                 custom_spaces,
                                 cppgc::internal::HeapBase::StackSupport::
                                     kSupportsConservativeStackScan,
-                                std::move(metric_recorder)),
-      isolate_(*reinterpret_cast<Isolate*>(isolate)) {
-  if (isolate_.heap_profiler()) {
-    isolate_.heap_profiler()->AddBuildEmbedderGraphCallback(
-        &CppGraphBuilder::Run, this);
-  }
+                                std::move(metric_recorder)) {
+  // AttachIsolate() will remove the scope and thus allow triggering garbage
+  // collections.
+  no_gc_scope_++;
   stats_collector()->RegisterObserver(this);
 }
 
 CppHeap::~CppHeap() {
-  if (isolate_.heap_profiler()) {
-    isolate_.heap_profiler()->RemoveBuildEmbedderGraphCallback(
+  if (isolate_ && isolate_->heap_profiler()) {
+    isolate_->heap_profiler()->RemoveBuildEmbedderGraphCallback(
         &CppGraphBuilder::Run, this);
   }
 }
 
 void CppHeap::Terminate() {
+  CHECK(isolate_);
   FinalizeIncrementalGarbageCollectionIfNeeded(
       cppgc::Heap::StackState::kNoHeapPointers);
   // Any future garbage collections will ignore the V8->C++ references.
   isolate()->SetEmbedderHeapTracer(nullptr);
   // Gracefully terminate the C++ heap invoking destructors.
   HeapBase::Terminate();
+}
+
+void CppHeap::AttachIsolate(Isolate* isolate) {
+  CHECK_NULL(isolate_);
+  isolate_ = isolate;
+  static_cast<CppgcPlatformAdapter*>(platform())
+      ->SetIsolate(reinterpret_cast<v8::Isolate*>(isolate_));
+  if (isolate_->heap_profiler()) {
+    isolate_->heap_profiler()->AddBuildEmbedderGraphCallback(
+        &CppGraphBuilder::Run, this);
+  }
+  no_gc_scope_--;
 }
 
 void CppHeap::RegisterV8References(
@@ -231,7 +248,7 @@ void CppHeap::TracePrologue(TraceFlags flags) {
   }
   marker_ =
       cppgc::internal::MarkerFactory::CreateAndStartMarking<UnifiedHeapMarker>(
-          *isolate_.heap(), AsBase(), platform_.get(), marking_config);
+          *isolate_->heap(), AsBase(), platform_.get(), marking_config);
   marking_done_ = false;
 }
 

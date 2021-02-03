@@ -8470,14 +8470,14 @@ class V8_EXPORT Isolate {
     int embedder_wrapper_object_index = -1;
 
     /**
-     * If parameters are set, V8 creates a managed C++ heap as extension to its
-     * JavaScript heap.
+     * Adds a managed C++ heap as an extension to the JavaScript Heap. The
+     * Isolate tales over ownership of the CppHeap.
      *
      * See v8::Isolate::GetCppHeap() for working with the heap.
      *
      * This is an experimental feature and may still change significantly.
      */
-    std::shared_ptr<CppHeapCreateParams> cpp_heap_params;
+    CppHeap* cpp_heap = nullptr;
 
     V8_DEPRECATED(
         "Setting this has no effect. Embedders should ignore import assertions "
@@ -9100,7 +9100,7 @@ class V8_EXPORT Isolate {
 
   /**
    * \returns the C++ heap managed by V8. Only available if the Isolate was
-   *   created with proper CreatePrams::cpp_heap_params option.
+   *   created with proper CreatePrams::cpp_heap option.
    */
   CppHeap* GetCppHeap() const;
 
