@@ -44,6 +44,8 @@ class V8_EXPORT_PRIVATE CppHeap final
   HeapBase& AsBase() { return *this; }
   const HeapBase& AsBase() const { return *this; }
 
+  void AttachIsolate(Isolate* isolate);
+
   void Terminate();
 
   // v8::EmbedderHeapTracer interface.
@@ -69,7 +71,7 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   void ReportBufferedAllocationSizeIfPossible();
 
-  Isolate& isolate_;
+  Isolate* isolate_ = nullptr;
   bool marking_done_ = false;
 
   // Buffered allocated bytes. Reporting allocated bytes to V8 can trigger a GC

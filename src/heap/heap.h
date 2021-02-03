@@ -1137,8 +1137,7 @@ class Heap {
   // Unified heap (C++) support. ===============================================
   // ===========================================================================
 
-  V8_EXPORT_PRIVATE void ConfigureCppHeap(
-      std::shared_ptr<CppHeapCreateParams> params);
+  V8_EXPORT_PRIVATE void ConfigureCppHeap(v8::CppHeap* cpp_heap);
 
   v8::CppHeap* cpp_heap() const { return cpp_heap_.get(); }
 
