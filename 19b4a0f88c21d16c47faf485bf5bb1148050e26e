@@ -16,6 +16,46 @@
       "message": "I think the initial pinpoint jobs had some problem. I verified locally and from traces that only fb and sheets actually OSR. when I re-ran jobs the JS:duration regression seems to be within noise with a minor improvement on mac-low-end which could be noise too. I want to land this and if we see something unexpected on dashboard will take another look at it. ",
       "revId": "19b4a0f88c21d16c47faf485bf5bb1148050e26e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081367ae_5adf14b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T14:53:44Z",
+      "side": 1,
+      "message": "LGTM with a suggestion.",
+      "revId": "19b4a0f88c21d16c47faf485bf5bb1148050e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a571a9_ee63373f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T14:53:44Z",
+      "side": 1,
+      "message": "Can we have a function called CodeKindForOSR and make the decision there instead?",
+      "range": {
+        "startLine": 3048,
+        "startChar": 45,
+        "endLine": 3048,
+        "endChar": 63
+      },
+      "revId": "19b4a0f88c21d16c47faf485bf5bb1148050e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
