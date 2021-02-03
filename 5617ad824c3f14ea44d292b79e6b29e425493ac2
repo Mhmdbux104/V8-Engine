@@ -16,6 +16,24 @@
       "message": "Hi Bill, is it possible to add a regression test for this?",
       "revId": "5617ad824c3f14ea44d292b79e6b29e425493ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b0d258_d6edf71c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-03T00:26:46Z",
+      "side": 1,
+      "message": "I added a test in cctest/test-code-generator. I verified it does hit a DCHECK on ia32 and arm with my Slot Allocator patch and the old code generators.",
+      "parentUuid": "683b32d8_aca3eab9",
+      "revId": "5617ad824c3f14ea44d292b79e6b29e425493ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
