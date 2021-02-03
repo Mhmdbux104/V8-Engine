@@ -33,6 +33,24 @@
       "message": "It is looking good and I give an LGTM. I\u0027ll add machenbach@ as a reviewer for infra/build.",
       "revId": "75c2152ead3e91e83ea20c1c896742f502174d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a96e47_2d87a492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T15:45:10Z",
+      "side": 1,
+      "message": "Thanks. Patch set 14 skips that failing test now.",
+      "parentUuid": "495ae1a1_4ab3619a",
+      "revId": "75c2152ead3e91e83ea20c1c896742f502174d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
