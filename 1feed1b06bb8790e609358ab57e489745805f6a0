@@ -16,6 +16,74 @@
       "message": "Hello, would you please take a look at this change?\n\nMythri: would you please review the changes in src/execution and src/flags? It took a while, but I finally managed to find a set of constants that keeps Octane, Kraken, and Sunspider all happy. (At least on my machine...)\n\nThanks!",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9f9fed_9a0af3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-03T10:23:37Z",
+      "side": 1,
+      "message": "Thanks! The changes on adjusting constants look good to me. I will trigger a couple of pinpoint jobs for TP threshold change to see if everything is OK. I also added a couple of comments on interpreter and the changes look good mostly but I will defer the actual review to Ross.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c683d6af_d78f92b3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-03T10:23:37Z",
+      "side": 1,
+      "message": "Just curious, was this needed for some benchmarks or is just to keep it inline with other constant changes.",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3791f16_40ed4876",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-03T10:23:37Z",
+      "side": 1,
+      "message": "IIUC, Star0 corresponds to Reg0, Star1 to Reg1 and so on and here we are trying to get\nRegister index from bytecode by doing Reg0 + (current_bytecode - Star0) right? How about we\njust compute register index here and pass in to the StoreRegister without adding index_offset? \nDo we do it this way for efficiency?",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204fb769_b2c7bd0b",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-03T10:23:37Z",
+      "side": 1,
+      "message": "Don\u0027t we do lookahead for Star anymore then?",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
