@@ -51,6 +51,24 @@
       "parentUuid": "1a0a4bb3_f5477008",
       "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965e8293_7f8cb89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-03T14:32:56Z",
+      "side": 1,
+      "message": "Moving to kNeverSerializedHeapObject you mean? We still have to keep the method call as long as we support --no-turbo-direct-heap-access.",
+      "parentUuid": "c24a04b6_358bcb75",
+      "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
