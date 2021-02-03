@@ -1782,83 +1782,53 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
-    case kIA32PushFloat32: {
+    case kIA32Push: {
       int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), i.InputDoubleRegister(1));
-      } else if (HasImmediateInput(instr, 1)) {
-        __ Move(kScratchDoubleReg, i.InputFloat32(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), kScratchDoubleReg);
-      } else {
-        __ Movss(kScratchDoubleReg, i.InputOperand(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), kScratchDoubleReg);
-      }
       int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
-    case kIA32PushFloat64: {
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
+      LocationOperand* op = LocationOperand::cast(instr->InputAt(1));
+      MachineRepresentation rep = op->representation();
+      int pushed_slots = ElementSizeInPointers(rep);
+      // Slot-sized arguments are never padded but there may be a gap if
+      // the slot allocator reclaimed other padding slots. Adjust the stack
+      // here to skip any gap.
+      if (slots > pushed_slots) {
+        __ AllocateStackSpace(slots - pushed_slots);
+      }
+      if (HasAddressingMode(instr)) {
+        size_t index = 1;
+        Operand operand = i.MemoryOperand(&index);
+        __ push(operand);
+      } else if (HasImmediateInput(instr, 1)) {
+        __ push(i.InputImmediate(1));
+      } else if (HasRegisterInput(instr, 1)) {
+        __ push(i.InputRegister(1));
+      } else if (instr->InputAt(1)->IsFloatRegister()) {
+        __ AllocateStackSpace(stack_decrement);
+        __ Movss(Operand(rsp, 0), i.InputFloatRegister(1));
+      } else if (instr->InputAt(1)->IsDoubleRegister()) {
         __ AllocateStackSpace(stack_decrement);
         __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
-      } else if (HasImmediateInput(instr, 1)) {
-        __ Move(kScratchDoubleReg, i.InputDouble(1));
+      } else if (instr->InputAt(1)->IsSimd128Register()) {
         __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), kScratchDoubleReg);
-      } else {
+        // TODO(bbudge) Use Movaps when slots are aligned.
+        __ Movups(Operand(rsp, 0), i.InputSimd128Register(1));
+      } else if (instr->InputAt(1)->IsStackSlot() ||
+                 instr->InputAt(1)->IsFloatStackSlot()) {
+        __ push(i.InputOperand(1));
+      } else if (instr->InputAt(1)->IsDoubleStackSlot()) {
         __ Movsd(kScratchDoubleReg, i.InputOperand(1));
         __ AllocateStackSpace(stack_decrement);
         __ Movsd(Operand(esp, 0), kScratchDoubleReg);
-      }
-      int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
-    case kIA32PushSimd128: {
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(Operand(esp, 0), i.InputSimd128Register(1));
       } else {
+        DCHECK(instr->InputAt(1)->IsSimd128StackSlot());
+        // TODO(bbudge) Use Movaps when slots are aligned.
         __ Movups(kScratchDoubleReg, i.InputOperand(1));
         __ AllocateStackSpace(stack_decrement);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(Operand(esp, 0), kScratchDoubleReg);
+        __ Movups(Operand(rsp, 0), kScratchDoubleReg);
       }
-      int slots = stack_decrement / kSystemPointerSize;
       frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
-    case kIA32Push: {
-      // TODO(bbudge) Merge the push opcodes into a single one, as on x64.
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
-      } else {
-        // Slot-sized arguments are never padded but there may be a gap if
-        // the slot allocator reclaimed other padding slots. Adjust the stack
-        // here to skip any gap.
-        if (stack_decrement > kSystemPointerSize) {
-          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
-        }
-        if (HasAddressingMode(instr)) {
-          size_t index = 1;
-          Operand operand = i.MemoryOperand(&index);
-          __ push(operand);
-        } else if (HasImmediateInput(instr, 1)) {
-          __ push(i.InputImmediate(1));
-        } else {
-          __ push(i.InputOperand(1));
-        }
-      }
-      int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
+      unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                       stack_decrement);
       break;
     }
     case kIA32Poke: {
