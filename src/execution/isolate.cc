@@ -211,7 +211,7 @@ uint32_t sticky_embedded_blob_code_size_ = 0;
 const uint8_t* sticky_embedded_blob_data_ = nullptr;
 uint32_t sticky_embedded_blob_data_size_ = 0;
 
-bool enable_embedded_blob_refcounting_ = true;
+bool foo_enable_embedded_blob_refcounting_ = true;
 int current_embedded_blob_refs_ = 0;
 
 const uint8_t* StickyEmbeddedBlobCode() { return sticky_embedded_blob_code_; }
