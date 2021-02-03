@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8d5ae6_262e5997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-03T22:23:14Z",
+      "side": 1,
+      "message": "A comment on making this logic a bit clearer to unfamiliar readers like me.\nAlso is there a test failure that this is fixing?",
+      "revId": "ff48d1ba36e7262486e5e34cdb89f8d4d363f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257efe22_664e71dd",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-03T22:23:14Z",
+      "side": 1,
+      "message": "Checking my understanding, this !HasImmediateInput has to run for all non-immediate inputs (covering HasRegisterInput, IsFloatRegsiterInput etc, below).\n\nI see in the HasImmediateInput below, we also need to check for gaps.\n\nIt seems like there is a chance here to factor out the logic such that we account for gaps and adjust the stack accordingly for all inputs (immediate or not). This might make it clearer that we handle all gaps first, then handle the input.\n\nSomething like in pseudo code:\n\nneeds_adjustment, bytes \u003d adjust_stack_to_handle_gap(instr-\u003eInputAt(1), stack_decrement, slots)\n\nwhere adjust_stack_to_handle_gap \u003d\n\n  if (IsImmediate(input)) {\n    adjustment \u003d stack_decrement - kSystemPointerSize\n    return (adjustment, adjustment)\n  } else {\n    slots \u003d stack_decrement/kSystemPointerSize\n    if slots \u003e pushed_slots {\n      return true, (slots - pushed_slots) * kSystemPointerSize;\n    } else {\n      return false, 0\n    }\n  }\n\nOr something like that? This is totally a nit hoping to make this more understandable, if you think this will make the code more confusing, ignore me :)",
+      "range": {
+        "startLine": 2280,
+        "startChar": 6,
+        "endLine": 2280,
+        "endChar": 8
+      },
+      "revId": "ff48d1ba36e7262486e5e34cdb89f8d4d363f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
