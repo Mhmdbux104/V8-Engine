@@ -46,6 +46,30 @@
       },
       "revId": "d19dcaac473d7f30c7f67292a243ae62366b4898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b7bff9_82067c97",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T12:08:49Z",
+      "side": 0,
+      "message": "Better safe than sorry IMO",
+      "parentUuid": "992ed2f2_73151347",
+      "range": {
+        "startLine": 3983,
+        "startChar": 2,
+        "endLine": 3983,
+        "endChar": 27
+      },
+      "revId": "d19dcaac473d7f30c7f67292a243ae62366b4898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
