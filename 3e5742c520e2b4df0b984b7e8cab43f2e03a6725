@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0035f2d_012c16ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T16:15:54Z",
+      "side": 1,
+      "message": "It seems there is a new upstream change that broke the RISC-V build again. I will fix this and push a patch shortly.",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26aa2165_513a0a49",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a0f0d1c_233f44d0",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 14
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T16:15:54Z",
+      "side": 1,
+      "message": "All of the issues there are referring to issues in our repo - https://github.com/v8-riscv/v8/issues",
+      "parentUuid": "26aa2165_513a0a49",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfb0e83a_3462684d",
         "filename": "tools/dev/gm.py",
         "patchSetId": 14
@@ -54,6 +95,30 @@
       "writtenOn": "2021-02-03T16:11:48Z",
       "side": 1,
       "message": "I suggest to drop that - not sure if V8 team wants that. I think this lists only the officially shipped architectures.",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a49670_6bf82c63",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-03T16:15:54Z",
+      "side": 1,
+      "message": "Got it. I\u0027ll remove that.",
+      "parentUuid": "dfb0e83a_3462684d",
       "range": {
         "startLine": 47,
         "startChar": 47,
