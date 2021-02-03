@@ -52,6 +52,24 @@
       "parentUuid": "6aae3637_c3f19608",
       "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f70bdb_817186e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-03T20:08:02Z",
+      "side": 1,
+      "message": "Argh, this means that DescriptorArrays are not append only as we previously thought since we might change in-place a descriptor. The good news is that we are always guaranteed to read inside of the object (since we are merely replacing an existing descriptor) and at most we would be reading old data.\n\nThe bad news is that we might need to do the same with GetPropertyDetails. I see that the constness or representation might change when constructing the DataField https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/property.cc;l\u003d71;drc\u003d6ba5e52941b711d4cc68ad0c928b0b407f9e4610.",
+      "parentUuid": "368dc640_464935b3",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
