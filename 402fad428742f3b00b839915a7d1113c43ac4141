@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721f4fa1_31be34b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-03T16:46:10Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "402fad428742f3b00b839915a7d1113c43ac4141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85bb2d2_174960f3",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8479,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-03T16:46:10Z",
+      "side": 1,
+      "message": "We cannot really use unique_ptr\u003c\u003e here as parameters are passed down as const. The last time I checked this was pretty baked into Blink.\n\nshared_ptr\u003c\u003e is misleading as Isolate takes over ownership completely.",
+      "range": {
+        "startLine": 8479,
+        "startChar": 4,
+        "endLine": 8479,
+        "endChar": 11
+      },
+      "revId": "402fad428742f3b00b839915a7d1113c43ac4141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
