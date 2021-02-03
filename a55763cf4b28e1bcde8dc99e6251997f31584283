@@ -16,6 +16,115 @@
       "message": "Should be good now.",
       "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ca83d2_17a97077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-03T13:23:51Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2171d7ea_fa727071",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-03T13:23:51Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s keep non-atomic accessors for functions that are only called from the main thread. This would give us more TSAN coverage.",
+      "range": {
+        "startLine": 266,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 14
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c6c08f_356a286a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-03T13:23:51Z",
+      "side": 1,
+      "message": "As discussed offline, it may be worthwhile to turn this into an IsConsistent predicate and add more conditions (if possible).",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 31
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11832a84_739f0a52",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-03T13:23:51Z",
+      "side": 1,
+      "message": "Nit: please add a comment why this is guaranteed to hold.",
+      "range": {
+        "startLine": 4670,
+        "startChar": 4,
+        "endLine": 4670,
+        "endChar": 27
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49ab94c_6bd02435",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-03T13:23:51Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 585,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 32
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
