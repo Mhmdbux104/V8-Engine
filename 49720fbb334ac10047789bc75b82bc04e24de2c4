@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadb8049_77e9ff1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-03T16:51:02Z",
+      "side": 1,
+      "message": "Is there any way we can add checks to ensure this invariant continues to hold? It seems like something that would easily be missed as future code is added? ",
+      "revId": "49720fbb334ac10047789bc75b82bc04e24de2c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
