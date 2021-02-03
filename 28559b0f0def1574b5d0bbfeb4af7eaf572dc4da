@@ -69,6 +69,24 @@
       "parentUuid": "c24a04b6_358bcb75",
       "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ba4563_0f50ecd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-03T14:38:47Z",
+      "side": 1,
+      "message": "Yes. I\u0027m proposing keeping the method but not adding the `if direct heap access is disabled` check inside of the method, but rather outside of it. Specifically, here https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d2232;drc\u003d8ffe0a431f557f8f0b99820374fd9cfddab4af53. Should access heap would do the check for us when DescriptorArrayRef is kNeverSerialized.",
+      "parentUuid": "965e8293_7f8cb89a",
+      "revId": "28559b0f0def1574b5d0bbfeb4af7eaf572dc4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
