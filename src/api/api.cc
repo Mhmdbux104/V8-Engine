@@ -8335,8 +8335,8 @@ void Isolate::Initialize(Isolate* isolate,
   i_isolate->set_allow_atomics_wait(params.allow_atomics_wait);
 
   i_isolate->heap()->ConfigureHeap(params.constraints);
-  if (params.cpp_heap_params) {
-    i_isolate->heap()->ConfigureCppHeap(params.cpp_heap_params);
+  if (params.cpp_heap) {
+    i_isolate->heap()->ConfigureCppHeap(params.cpp_heap);
   }
   if (params.constraints.stack_limit() != nullptr) {
     uintptr_t limit =
