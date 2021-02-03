@@ -39,6 +39,30 @@
       },
       "revId": "ff48d1ba36e7262486e5e34cdb89f8d4d363f2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96aa570_037ea192",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-03T22:42:55Z",
+      "side": 1,
+      "message": "I\u0027m glad you suggested this, as reworking it I see that is a bug for the larger operand sizes, where extra stack space is allocated, which would break programs horribly.\n\nI\u0027ve reworked this and changed the comment.",
+      "parentUuid": "257efe22_664e71dd",
+      "range": {
+        "startLine": 2280,
+        "startChar": 6,
+        "endLine": 2280,
+        "endChar": 8
+      },
+      "revId": "ff48d1ba36e7262486e5e34cdb89f8d4d363f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
