@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4cffb0_1729e75c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T14:30:27Z",
+      "side": 1,
+      "message": "Reworked the code a bit. See the diff between patchsets 7 and 9.",
+      "revId": "d658001681abe52ca66bc44f82938a99bf7d23c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

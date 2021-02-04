@@ -16,6 +16,24 @@
       "message": "This cleanup comes at the expense of making the InstructionSequence bigger, because of the additional size operand. However, if it does not cause problems with additional OOMs, then it\u0027s a good cleanup.",
       "revId": "ebdc5219904e60574993d73aac0002c837910241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931b3277_70491d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T14:30:27Z",
+      "side": 1,
+      "message": "The extra parameter is only needed for the Immediate case, and there is a workaround, so I\u0027ve removed it.\n\nI also cleaned up the many calls to InputAt(1) in the code.",
+      "parentUuid": "5d4fb923_afece1b8",
+      "revId": "ebdc5219904e60574993d73aac0002c837910241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
