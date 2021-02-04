@@ -9,6 +9,16 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+
+// Encodes the return type of a Wasm function as the integer value of
+// wasm::ValueType::Kind, or -1 if the function returns void.
+int EncodeWasmReturnType(base::Optional<wasm::ValueType::Kind> return_type) {
+  return return_type ? static_cast<int>(return_type.value()) : -1;
+}
+
+}  // namespace
+
 TranslationArrayIterator::TranslationArrayIterator(TranslationArray buffer,
                                                    int index)
     : buffer_(buffer), index_(index) {
@@ -67,6 +77,18 @@ void TranslationArrayBuilder::BeginBuiltinContinuationFrame(
   Add(literal_id);
   Add(height);
   DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
+}
+
+void TranslationArrayBuilder::BeginJSToWasmBuiltinContinuationFrame(
+    BytecodeOffset bytecode_offset, int literal_id, unsigned height,
+    base::Optional<wasm::ValueType::Kind> return_type) {
+  auto opcode = TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME;
+  Add(opcode);
+  Add(bytecode_offset.ToInt());
+  Add(literal_id);
+  Add(height);
+  Add(EncodeWasmReturnType(return_type));
+  DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 4);
 }
 
 void TranslationArrayBuilder::BeginJavaScriptBuiltinContinuationFrame(
