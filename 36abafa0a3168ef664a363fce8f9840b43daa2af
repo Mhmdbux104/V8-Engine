@@ -34,6 +34,24 @@
       "parentUuid": "6af9c060_9f506bcc",
       "revId": "36abafa0a3168ef664a363fce8f9840b43daa2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455b5853_73dd13da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-04T04:46:37Z",
+      "side": 1,
+      "message": "IIRC V8 doesn\u0027t support trybot runs for merge CLs, hence the `No-Try: true`. Can confirm that the two bot failures should not affect the release. The node failure is unrelated and as zhin@ said, the mac64 bot has been timing out for an unrelated reason for other CLs as well.",
+      "parentUuid": "8314e1e6_884bdd19",
+      "revId": "36abafa0a3168ef664a363fce8f9840b43daa2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
