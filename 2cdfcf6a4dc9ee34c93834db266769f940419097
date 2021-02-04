@@ -136,6 +136,24 @@
       "message": "Not sure I understand. From the above it looks like `has_tagged_params` applies to the the current Code object, i.e. `pc`. Here you now look at `callee_pc`. Isn\u0027t this mixing in the next frame?",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1173d3ed_44eeaa1e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-04T08:10:56Z",
+      "side": 1,
+      "message": "The {has_tagged_params()} function of a code object is mostly just a check whether the code object is a js-to-wasm wrapper. For a js-to-wasm wrapper, the parameters passed to the callee are not tagged, and should therefore not be scanned. All other js functions always pass parameters as tagged. With js-to-wasm wrapper inlining, js functions can call wasm functions directly. In that case, parameters are passed as untagged, and should therefore not be scanned. The code here checks if the callee is a wasm function, so that parameters passed to the callee don\u0027t get scanned.\n\nIt could be that with this change, we could remove the {has_tagged_params()} function from the Code object. However, I think we should do that as a separate cleanup, and not in this CL.",
+      "parentUuid": "be3202bf_6e560497",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
