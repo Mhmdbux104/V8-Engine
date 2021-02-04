@@ -33,6 +33,24 @@
       "message": "nit: the default value is \u0027debug::CoverageMode::kBestEffort\u0027",
       "revId": "46f09ade75fea9644cd61cc3c2f8fe765856e9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4883aa8_a47d0158",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-04T12:41:37Z",
+      "side": 1,
+      "message": "Had the initialization in the cpp file. Moved it to header.",
+      "parentUuid": "d475071c_1c06391b",
+      "revId": "46f09ade75fea9644cd61cc3c2f8fe765856e9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
