@@ -33,6 +33,57 @@
       "message": "I like it! Thanks so much!",
       "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3162b386_a0c9a7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-02-04T19:24:52Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3e9615_933d22c0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-02-04T19:24:52Z",
+      "side": 1,
+      "message": "I guess a background thread would update the pointers by loading the new address again? The GC isn\u0027t supposed to update anything?\n\nWould it make sense to use StrongRoots here? Then the GC would even automatically update those references.",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f13fee_a88b262a",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-02-04T19:24:52Z",
+      "side": 1,
+      "message": "Is something missing here? That line doesn\u0027t do much, does it? I would have expected e.g. DCHECK_NE(it, gc_epilogue_callbacks_.end()).",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
