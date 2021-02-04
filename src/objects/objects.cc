@@ -194,6 +194,10 @@ std::ostream& operator<<(std::ostream& os, PropertyCellType type) {
       return os << "ConstantType";
     case PropertyCellType::kMutable:
       return os << "Mutable";
+    case PropertyCellType::kInvalidated:
+      return os << "Invalidated";
+    case PropertyCellType::kInTransition:
+      return os << "InTransition";
   }
   UNREACHABLE();
 }
@@ -2150,7 +2154,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       os << " value=";
       HeapStringAllocator allocator;
       StringStream accumulator(&allocator);
-      cell.value().ShortPrint(&accumulator);
+      cell.value(kAcquireLoad).ShortPrint(&accumulator);
       os << accumulator.ToCString().get();
       os << '>';
       break;
@@ -6350,9 +6354,8 @@ Handle<JSArray> JSWeakCollection::GetEntries(Handle<JSWeakCollection> holder,
 void PropertyCell::ClearAndInvalidate(ReadOnlyRoots roots) {
   DCHECK(!value().IsTheHole(roots));
   PropertyDetails details = property_details();
-  details = details.set_cell_type(PropertyCellType::kConstant);
-  set_value(roots.the_hole_value());
-  set_property_details(details);
+  details = details.set_cell_type(PropertyCellType::kInvalidated);
+  Transition(details, roots.the_hole_value_handle());
   dependent_code().DeoptimizeDependentCodeGroup(
       DependentCode::kPropertyCellChangedGroup);
 }
@@ -6364,15 +6367,15 @@ Handle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
   Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
   Handle<Name> name(cell->name(), isolate);
   PropertyDetails details = cell->property_details();
-  DCHECK(details.IsConfigurable());
-  DCHECK(!cell->value().IsTheHole(isolate));
+  Handle<Object> value(cell->value(), isolate);
 
-  // Swap with a copy.
-  Handle<PropertyCell> new_cell = isolate->factory()->NewPropertyCell(name);
-  new_cell->set_value(cell->value());
-  // Cell is officially mutable henceforth.
+  DCHECK(details.IsConfigurable());
+  DCHECK(!value->IsTheHole(isolate));
+
+  // Swap with a copy of type kMutable.
   details = details.set_cell_type(PropertyCellType::kMutable);
-  new_cell->set_property_details(details);
+  Handle<PropertyCell> new_cell =
+      isolate->factory()->NewPropertyCell(name, details, value);
   dictionary->ValueAtPut(entry, *new_cell);
 
   cell->ClearAndInvalidate(ReadOnlyRoots(isolate));
@@ -6419,8 +6422,10 @@ PropertyCellType PropertyCell::UpdatedType(Isolate* isolate,
       V8_FALLTHROUGH;
     case PropertyCellType::kMutable:
       return PropertyCellType::kMutable;
+    case PropertyCellType::kInvalidated:
+    case PropertyCellType::kInTransition:
+      UNREACHABLE();
   }
-  UNREACHABLE();
 }
 
 Handle<PropertyCell> PropertyCell::PrepareForValue(
@@ -6443,17 +6448,8 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
     cell = PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry);
   }
 
-  // Install new property details.
   details = details.set_cell_type(new_type);
-  cell->set_property_details(details);
-
-  if (new_type == PropertyCellType::kConstant ||
-      new_type == PropertyCellType::kConstantType) {
-    // Store the value now to ensure that the cell contains the constant or
-    // type information. Otherwise subsequent store operation will turn
-    // the cell to mutable.
-    cell->set_value(*value);
-  }
+  cell->Transition(details, value);
 
   // Deopt when transitioning from a constant type or when making a writable
   // property read-only. Making a read-only property writable again is not
@@ -6470,15 +6466,31 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
 }
 
 // static
-void PropertyCell::SetValueWithInvalidation(Isolate* isolate,
-                                            const char* cell_name,
-                                            Handle<PropertyCell> cell,
-                                            Handle<Object> new_value) {
-  if (cell->value() != *new_value) {
-    cell->set_value(*new_value);
-    cell->dependent_code().DeoptimizeDependentCodeGroup(
+void PropertyCell::InvalidateProtector() {
+  if (value() != Smi::FromInt(Protectors::kProtectorInvalid)) {
+    DCHECK_EQ(value(), Smi::FromInt(Protectors::kProtectorValid));
+    set_value(Smi::FromInt(Protectors::kProtectorInvalid), kReleaseStore);
+    dependent_code().DeoptimizeDependentCodeGroup(
         DependentCode::kPropertyCellChangedGroup);
   }
+}
+
+// static
+bool PropertyCell::CheckDataIsCompatible(PropertyDetails details,
+                                         Object value) {
+  DisallowGarbageCollection no_gc;
+  PropertyCellType cell_type = details.cell_type();
+  if (cell_type == PropertyCellType::kInvalidated) {
+    CHECK(value.IsTheHole());
+  } else {
+    CHECK_NE(cell_type, PropertyCellType::kInTransition);
+    CHECK(!value.IsTheHole());
+    CHECK_EQ(value.IsAccessorInfo() || value.IsAccessorPair(),
+             details.kind() == kAccessor);
+    DCHECK_IMPLIES(cell_type == PropertyCellType::kUndefined,
+                   value.IsUndefined());
+  }
+  return true;
 }
 
 int JSGeneratorObject::source_position() const {
