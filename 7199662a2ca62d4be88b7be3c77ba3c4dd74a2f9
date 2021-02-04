@@ -34,6 +34,29 @@
       "parentUuid": "ad227183_292a9f60",
       "revId": "7199662a2ca62d4be88b7be3c77ba3c4dd74a2f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb6218a_8ba2ac95",
+        "filename": "src/deoptimizer/translation-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:07:04Z",
+      "side": 1,
+      "message": "nit: a kNoWasmReturnType constant would nicely tie this and the decode use together.",
+      "range": {
+        "startLine": 17,
+        "startChar": 63,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "7199662a2ca62d4be88b7be3c77ba3c4dd74a2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
