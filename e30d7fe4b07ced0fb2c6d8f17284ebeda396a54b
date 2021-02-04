@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3777e14a_281be31c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-04T16:36:18Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e30d7fe4b07ced0fb2c6d8f17284ebeda396a54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56822eed_0de01b16",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-04T16:36:18Z",
+      "side": 1,
+      "message": "This is the actual requirement of the method. In Blink this type of barrier is unfortunately necessary for the following use case\n\n  HeapVector\u003cCompositeType, kInlineCapacity\u003e on_stack_vector;\n\nWhile this is generally a HeapVector, the slot can live on the stack due to inline capacity. Furthermore, we cannot deref slot because it is a composite type.",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "e30d7fe4b07ced0fb2c6d8f17284ebeda396a54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b6d36a_9f884ea7",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-04T16:36:18Z",
+      "side": 1,
+      "message": "This is pretty much reflected in Blink here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/impl/marking_visitor.h;l\u003d241?q\u003dmarkingvisitor::generationalbarrier\u0026ss\u003dchromium\n\nIn practice, this results in a TLS check when running with young generation.\n\nIn future we can do:\n1. special case this barrier to only affect HeapVector with inline capacity.\n2. work on removing the inline capacity\n3. only support out-of-line backings for cppgc containers\n\n2. and 3. are long term, 1. is doable short term and will improve young generation performance.",
+      "range": {
+        "startLine": 182,
+        "startChar": 40,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "e30d7fe4b07ced0fb2c6d8f17284ebeda396a54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
