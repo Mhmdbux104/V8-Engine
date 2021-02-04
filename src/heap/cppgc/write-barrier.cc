@@ -115,6 +115,13 @@ void WriteBarrier::SteeleMarkingBarrierSlow(const void* value) {
 }
 
 #if defined(CPPGC_YOUNG_GENERATION)
+
+// static
+void* WriteBarrier::GetCageBase(HeapHandle& heap_handle) {
+  auto& heap_base = HeapBase::From(heap_handle);
+  return heap_base.caged_heap().base();
+}
+
 // static
 void WriteBarrier::GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
                                            const AgeTable& age_table,
