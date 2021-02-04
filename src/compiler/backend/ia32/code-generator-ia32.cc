@@ -29,7 +29,7 @@ namespace compiler {
 
 #define kScratchDoubleReg xmm0
 
-// Adds IA-32 specific methods for decoding operands.
+// Adds IA-32 specific methods for decoding operands. blah2.
 class IA32OperandConverter : public InstructionOperandConverter {
  public:
   IA32OperandConverter(CodeGenerator* gen, Instruction* instr)
