@@ -39,6 +39,30 @@
       },
       "revId": "333018a5c1d7e16f2009360b4be05a129cfff6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047a6bc9_9dd12924",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T19:24:55Z",
+      "side": 1,
+      "message": "It\u0027s not a guarantee, but it\u0027s the only kind of memory operand push that ia32 has supported so far. Memory operands appear to be rare (spill slots are different).",
+      "parentUuid": "5149660b_da20a783",
+      "range": {
+        "startLine": 1811,
+        "startChar": 8,
+        "endLine": 1811,
+        "endChar": 61
+      },
+      "revId": "333018a5c1d7e16f2009360b4be05a129cfff6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

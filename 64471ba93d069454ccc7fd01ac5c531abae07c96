@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc6ad18_b7b60204",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T19:24:55Z",
+      "side": 0,
+      "message": "This never seems to execute. I did an experiment to check:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2676020\n\nThere are some larger tests (e.g. Box2d) that do generate Constants that are marked as Float64, but in the instruction selector, only a single slot is specified. Everything seems to work if we just push(Immediate) but I wanted to call this out. See also below.",
+      "range": {
+        "startLine": 1791,
+        "startChar": 8,
+        "endLine": 1793,
+        "endChar": 53
+      },
+      "revId": "64471ba93d069454ccc7fd01ac5c531abae07c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c50fd2d_2c84509c",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T19:24:55Z",
+      "side": 0,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 8,
+        "endLine": 1811,
+        "endChar": 53
+      },
+      "revId": "64471ba93d069454ccc7fd01ac5c531abae07c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
