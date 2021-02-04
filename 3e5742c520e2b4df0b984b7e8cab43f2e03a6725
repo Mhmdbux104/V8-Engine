@@ -55,6 +55,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a43d9c05_ff21c50c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:27:38Z",
+      "side": 1,
+      "message": "About these FIXME\u0027s in general: in V8-terms these are all TODOs. If we keep them in, I\u0027d personally prefer changing them to TODO(RISCV). Also, is this something that will actually happen soon? If not, consider removing these notes. Same in related spots. Finally, I\u0027d advocate for ending comments with a period ;)",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760cf868_934f5cfa",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:27:38Z",
+      "side": 1,
+      "message": "Easy to find out: does V8 crash when you remove it? (Please try and remove the FIXME).",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce4d32d_03a69974",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:27:38Z",
+      "side": 1,
+      "message": "Also here TODO(RISCV)",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26aa2165_513a0a49",
         "filename": "test/cctest/cctest.status",
         "patchSetId": 14
