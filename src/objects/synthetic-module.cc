@@ -116,6 +116,17 @@ MaybeHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
   }
 
   module->SetStatus(kEvaluated);
+
+  if (FLAG_harmony_top_level_await) {
+    // Stash the promise capability returned from the host's evaluation
+    // steps so that if this module is re-evaluated, the
+    // capability can be reused without re-running
+    // the host's evaluation steps.
+    Handle<JSPromise> capability =
+        Handle<JSPromise>::cast(Utils::OpenHandle(*result));
+    module->set_top_level_capability(*capability);
+  }
+
   return Utils::OpenHandle(*result);
 }
 
