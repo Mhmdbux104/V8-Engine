@@ -172,6 +172,24 @@
       "parentUuid": "1173d3ed_44eeaa1e",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c0a1b5_ec265022",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-04T08:39:15Z",
+      "side": 1,
+      "message": "\u003e \u003e whether the code object is a js-to-wasm wrapper\n\u003e \n\u003e Can\u0027t we check that explicitly on the code object?\n\u003e \nMaybe I misunderstand you here, but isn\u0027t this what is done in {has_tagged_params()}? It checks whether the kind is a js-to-wasm wrapper.\n\n\u003e \u003e code here checks if the callee is a wasm function, so that parameters passed to the callee don\u0027t get scanned\n\u003e \n\u003e Sure but IIUC the parameters that are being scanned here are the parameters of the *caller*, not the *callee*. That\u0027s why we look at the caller in other spots related to has_tagged_params.\n\nThe {has_tagged_parameters} flag here guards the scanning of the parameters passed from this function to the callee. You can see it by the range that is scanned below. It\u0027s the range starting at the SP of this function, until the end of the spilling area of this function.\n\nNote that there is also the {tagged_parameter_slots} variable, which indeed stores the number of tagged parameters that were passed to this function. This variable is only needed for WebAssembly functions to take care of references there.\n\u003e \n\u003e My understanding: \u0027parameters\u0027 are the parameters passed to the optimized frame, i.e. tagged. The untagged parameters passed to an inlined wasm function are just locals. Is that not the case?\n\nThis CL does not add inlining of wasm functions, just the inlining of js-to-wasm wrappers. The parameters passed to the js-to-wasm wrappers are just locals after the inlining here. The wasm function itself gets called normally though.",
+      "parentUuid": "6f741d75_30fa6d3b",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
