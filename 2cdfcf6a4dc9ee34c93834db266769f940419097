@@ -298,6 +298,24 @@
       "parentUuid": "49c0a1b5_ec265022",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6fdd81_9c284b6f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T14:52:58Z",
+      "side": 1,
+      "message": "Thanks, just chatted offline with ahaas, what confused me was `has_tagged_params` - this actually refers to outgoing parameters, not incoming parameters (huh?). Let\u0027s please rename this to `has_tagged_outgoing_params` or such, a separate CL is fine.",
+      "parentUuid": "aa87ccd7_e59bac3d",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
