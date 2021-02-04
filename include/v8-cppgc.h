@@ -11,6 +11,7 @@
 #include "cppgc/custom-space.h"
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/visitor.h"
+#include "include/cppgc/internal/process-heap.h"
 #include "v8-internal.h"  // NOLINT(build/include_directory)
 #include "v8.h"           // NOLINT(build/include_directory)
 
@@ -99,10 +100,25 @@ class V8_EXPORT JSHeapConsistency final {
    *   contents of the `params` are an implementation detail.
    * \returns whether a write barrier is needed and which barrier to invoke.
    */
-  static V8_INLINE WriteBarrierType GetWriteBarrierType(
-      const TracedReferenceBase& ref, WriteBarrierParams& params) {
+  template <typename HeapHandleCallback>
+  static V8_INLINE WriteBarrierType
+  GetWriteBarrierType(const TracedReferenceBase& ref,
+                      WriteBarrierParams& params, HeapHandleCallback callback) {
     if (ref.IsEmpty()) return WriteBarrierType::kNone;
-    return cppgc::internal::WriteBarrier::GetWriteBarrierType(&ref, params);
+
+    if (V8_LIKELY(!cppgc::internal::ProcessHeap::
+                      IsAnyIncrementalOrConcurrentMarking())) {
+      return cppgc::internal::WriteBarrier::Type::kNone;
+    }
+    cppgc::HeapHandle& handle = callback();
+    if (V8_UNLIKELY(!cppgc::subtle::HeapState::IsMarking(handle))) {
+      return cppgc::internal::WriteBarrier::Type::kNone;
+    }
+    params.heap = &handle;
+#if V8_ENABLE_CHECKS
+    params.type = cppgc::internal::WriteBarrier::Type::kMarking;
+#endif  // !V8_ENABLE_CHECKS
+    return cppgc::internal::WriteBarrier::Type::kMarking;
   }
 
   /**

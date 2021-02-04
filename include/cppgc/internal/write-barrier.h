@@ -5,6 +5,7 @@
 #ifndef INCLUDE_CPPGC_INTERNAL_WRITE_BARRIER_H_
 #define INCLUDE_CPPGC_INTERNAL_WRITE_BARRIER_H_
 
+#include "cppgc/heap-state.h"
 #include "cppgc/internal/api-constants.h"
 #include "cppgc/internal/process-heap.h"
 #include "cppgc/trace-trait.h"
@@ -32,17 +33,17 @@ class V8_EXPORT WriteBarrier final {
   };
 
   struct Params {
+    HeapHandle* heap = nullptr;
 #if V8_ENABLE_CHECKS
     Type type = Type::kNone;
 #endif  // !V8_ENABLE_CHECKS
 #if defined(CPPGC_CAGED_HEAP)
-    uintptr_t start;
-
+    uintptr_t start = 0;
     CagedHeapLocalData& caged_heap() const {
       return *reinterpret_cast<CagedHeapLocalData*>(start);
     }
-    uintptr_t slot_offset;
-    uintptr_t value_offset;
+    uintptr_t slot_offset = 0;
+    uintptr_t value_offset = 0;
 #endif  // CPPGC_CAGED_HEAP
   };
 
@@ -55,7 +56,9 @@ class V8_EXPORT WriteBarrier final {
   static V8_INLINE Type GetWriteBarrierType(const void* slot, const void* value,
                                             Params& params);
   // Returns the required write barrier for a given `slot`.
-  static V8_INLINE Type GetWriteBarrierType(const void* slot, Params& params);
+  template <typename HeapHandleCallback>
+  static V8_INLINE Type GetWriteBarrierType(const void* slot, Params& params,
+                                            HeapHandleCallback callback);
 
   static V8_INLINE Type GetWriteBarrierTypeForExternallyReferencedObject(
       const void* value, Params& params);
@@ -63,9 +66,8 @@ class V8_EXPORT WriteBarrier final {
   static V8_INLINE void DijkstraMarkingBarrier(const Params& params,
                                                const void* object);
   static V8_INLINE void DijkstraMarkingBarrierRange(
-      const Params& params, HeapHandle& heap, const void* first_element,
-      size_t element_size, size_t number_of_elements,
-      TraceCallback trace_callback);
+      const Params& params, const void* first_element, size_t element_size,
+      size_t number_of_elements, TraceCallback trace_callback);
   static V8_INLINE void SteeleMarkingBarrier(const Params& params,
                                              const void* object);
 #if defined(CPPGC_YOUNG_GENERATION)
@@ -102,6 +104,7 @@ class V8_EXPORT WriteBarrier final {
   static void SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
 
 #if defined(CPPGC_YOUNG_GENERATION)
+  static CagedHeapLocalData& GetLocalData(HeapHandle&);
   static void GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
                                       const AgeTable& ageTable,
                                       const void* slot, uintptr_t value_offset);
@@ -111,36 +114,11 @@ class V8_EXPORT WriteBarrier final {
 #if defined(CPPGC_CAGED_HEAP)
 class WriteBarrierTypeForCagedHeapPolicy final {
  public:
-  template <WriteBarrier::ValueMode value_mode>
+  template <WriteBarrier::ValueMode value_mode, typename HeapHandleCallback>
   static V8_INLINE WriteBarrier::Type Get(const void* slot, const void* value,
-                                          WriteBarrier::Params& params) {
-    const bool have_caged_heap =
-        value_mode == WriteBarrier::ValueMode::kValuePresent
-            ? TryGetCagedHeap(slot, value, params)
-            : TryGetCagedHeap(slot, slot, params);
-    if (!have_caged_heap) {
-      return WriteBarrier::Type::kNone;
-    }
-    if (V8_UNLIKELY(params.caged_heap().is_marking_in_progress)) {
-#if V8_ENABLE_CHECKS
-      params.type = WriteBarrier::Type::kMarking;
-#endif  // !V8_ENABLE_CHECKS
-      return WriteBarrier::Type::kMarking;
-    }
-#if defined(CPPGC_YOUNG_GENERATION)
-    params.slot_offset = reinterpret_cast<uintptr_t>(slot) - params.start;
-    if (value_mode == WriteBarrier::ValueMode::kValuePresent) {
-      params.value_offset = reinterpret_cast<uintptr_t>(value) - params.start;
-    } else {
-      params.value_offset = 0;
-    }
-#if V8_ENABLE_CHECKS
-    params.type = WriteBarrier::Type::kGenerational;
-#endif  // !V8_ENABLE_CHECKS
-    return WriteBarrier::Type::kGenerational;
-#else   // !CPPGC_YOUNG_GENERATION
-    return WriteBarrier::Type::kNone;
-#endif  // !CPPGC_YOUNG_GENERATION
+                                          WriteBarrier::Params& params,
+                                          HeapHandleCallback callback) {
+    return ValueModeDispatch<value_mode>::Get(slot, value, params, callback);
   }
 
   static V8_INLINE WriteBarrier::Type GetForExternallyReferenced(
@@ -160,6 +138,76 @@ class WriteBarrierTypeForCagedHeapPolicy final {
  private:
   WriteBarrierTypeForCagedHeapPolicy() = delete;
 
+  template <WriteBarrier::ValueMode value_mode>
+  struct ValueModeDispatch;
+
+  template <>
+  struct ValueModeDispatch<WriteBarrier::ValueMode::kValuePresent> {
+    template <typename HeapHandleCallback>
+    static V8_INLINE WriteBarrier::Type Get(const void* slot, const void* value,
+                                            WriteBarrier::Params& params,
+                                            HeapHandleCallback) {
+      bool within_cage = TryGetCagedHeap(slot, value, params);
+      if (!within_cage) {
+        return WriteBarrier::Type::kNone;
+      }
+      if (V8_UNLIKELY(params.caged_heap().is_marking_in_progress)) {
+        params.heap = reinterpret_cast<HeapHandle*>(params.start);
+#if V8_ENABLE_CHECKS
+        params.type = WriteBarrier::Type::kMarking;
+#endif  // !V8_ENABLE_CHECKS
+        return WriteBarrier::Type::kMarking;
+      }
+#if defined(CPPGC_YOUNG_GENERATION)
+      params.heap = reinterpret_cast<HeapHandle*>(params.start);
+      params.slot_offset = reinterpret_cast<uintptr_t>(slot) - params.start;
+      if (value_mode == WriteBarrier::ValueMode::kValuePresent) {
+        params.value_offset = reinterpret_cast<uintptr_t>(value) - params.start;
+      } else {
+        params.value_offset = 0;
+      }
+#if V8_ENABLE_CHECKS
+    params.type = WriteBarrier::Type::kGenerational;
+#endif  // !V8_ENABLE_CHECKS
+    return WriteBarrier::Type::kGenerational;
+#else   // !CPPGC_YOUNG_GENERATION
+    return WriteBarrier::Type::kNone;
+#endif  // !CPPGC_YOUNG_GENERATION
+    }
+  };
+
+  template <>
+  struct ValueModeDispatch<WriteBarrier::ValueMode::kNoValuePresent> {
+    template <typename HeapHandleCallback>
+    static V8_INLINE WriteBarrier::Type Get(const void* slot, const void*,
+                                            WriteBarrier::Params& params,
+                                            HeapHandleCallback callback) {
+#if defined(CPPGC_YOUNG_GENERATION)
+      HeapHandle& handle = callback();
+      if (V8_LIKELY(!subtle::HeapState::IsMarking(handle))) {
+        params.heap = &handle;
+#if V8_ENABLE_CHECKS
+        params.type = WriteBarrier::Type::kGenerational;
+#endif  // !V8_ENABLE_CHECKS
+        return WriteBarrier::Type::kGenerational;
+      }
+#else   // !CPPGC_YOUNG_GENERATION
+      if (V8_LIKELY(!ProcessHeap::IsAnyIncrementalOrConcurrentMarking())) {
+        return WriteBarrier::Type::kNone;
+      }
+      HeapHandle& handle = callback();
+      if (V8_UNLIKELY(!subtle::HeapState::IsMarking(handle))) {
+        return WriteBarrier::Type::kNone;
+      }
+#endif  // !CPPGC_YOUNG_GENERATION
+      params.heap = &handle;
+#if V8_ENABLE_CHECKS
+      params.type = WriteBarrier::Type::kMarking;
+#endif  // !V8_ENABLE_CHECKS
+      return WriteBarrier::Type::kMarking;
+    }
+  };
+
   static V8_INLINE bool TryGetCagedHeap(const void* slot, const void* value,
                                         WriteBarrier::Params& params) {
     params.start = reinterpret_cast<uintptr_t>(value) &
@@ -178,28 +226,33 @@ class WriteBarrierTypeForCagedHeapPolicy final {
 
 class WriteBarrierTypeForNonCagedHeapPolicy final {
  public:
-  template <WriteBarrier::ValueMode value_mode>
+  template <WriteBarrier::ValueMode value_mode, typename HeapHandleCallback>
   static V8_INLINE WriteBarrier::Type Get(const void* slot, const void* value,
-                                          WriteBarrier::Params& params) {
-    return GetInternal(params);
+                                          WriteBarrier::Params& params,
+                                          HeapHandleCallback callback) {
+    return GetInternal(params, callback);
   }
 
+  template <typename HeapHandleCallback>
   static V8_INLINE WriteBarrier::Type GetForExternallyReferenced(
-      const void* value, WriteBarrier::Params& params) {
-    return GetInternal(params);
+      const void* value, WriteBarrier::Params& params,
+      HeapHandleCallback callback) {
+    return GetInternal(params, callback);
   }
 
  private:
-  static V8_INLINE WriteBarrier::Type GetInternal(
-      WriteBarrier::Params& params) {
-    WriteBarrier::Type type =
-        V8_LIKELY(!ProcessHeap::IsAnyIncrementalOrConcurrentMarking())
-            ? WriteBarrier::Type::kNone
-            : WriteBarrier::Type::kMarking;
+  template <typename HeapHandleCallback>
+  static V8_INLINE WriteBarrier::Type GetInternal(WriteBarrier::Params& params,
+                                                  HeapHandleCallback callback) {
+    if (V8_LIKELY(ProcessHeap::IsAnyIncrementalOrConcurrentMarking()) &&
+        subtle::HeapState::IsMarking(callback())) {
+      params.heap = &callback();
 #if V8_ENABLE_CHECKS
-    params.type = type;
+      params.type = WriteBarrier::Type::kMarking;
 #endif  // !V8_ENABLE_CHECKS
-    return type;
+      return WriteBarrier::Type::kMarking;
+    }
+    return WriteBarrier::Type::kNone;
   }
 
   WriteBarrierTypeForNonCagedHeapPolicy() = delete;
@@ -209,14 +262,16 @@ class WriteBarrierTypeForNonCagedHeapPolicy final {
 WriteBarrier::Type WriteBarrier::GetWriteBarrierType(
     const void* slot, const void* value, WriteBarrier::Params& params) {
   return WriteBarrierTypePolicy::Get<ValueMode::kValuePresent>(slot, value,
-                                                               params);
+                                                               params, []() {});
 }
 
 // static
+template <typename HeapHandleCallback>
 WriteBarrier::Type WriteBarrier::GetWriteBarrierType(
-    const void* slot, WriteBarrier::Params& params) {
-  return WriteBarrierTypePolicy::Get<ValueMode::kNoValuePresent>(slot, nullptr,
-                                                                 params);
+    const void* slot, WriteBarrier::Params& params,
+    HeapHandleCallback callback) {
+  return WriteBarrierTypePolicy::Get<ValueMode::kNoValuePresent>(
+      slot, nullptr, params, callback);
 }
 
 // static
@@ -240,13 +295,12 @@ void WriteBarrier::DijkstraMarkingBarrier(const Params& params,
 
 // static
 void WriteBarrier::DijkstraMarkingBarrierRange(const Params& params,
-                                               HeapHandle& heap,
                                                const void* first_element,
                                                size_t element_size,
                                                size_t number_of_elements,
                                                TraceCallback trace_callback) {
   CheckParams(Type::kMarking, params);
-  DijkstraMarkingBarrierRangeSlow(heap, first_element, element_size,
+  DijkstraMarkingBarrierRangeSlow(*params.heap, first_element, element_size,
                                   number_of_elements, trace_callback);
 }
 
@@ -267,13 +321,24 @@ void WriteBarrier::SteeleMarkingBarrier(const Params& params,
 void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
   CheckParams(Type::kGenerational, params);
 
+  if (params.start == 0) {
+    // Couldn't get heap initially because of missing value for write barrier.
+    params.start = reinterpret_cast<uintptr_t>(GetCageBase(*params.heap));
+    params.slot_offset = reinterpret_cast<uintptr_t>(slot) - params.start;
+    if (params.slot_offset > api_constants::kCagedHeapReservationSize) {
+      // Check if slot is on stack or value is sentinel or nullptr. This relies
+      // on the fact that kSentinelPointer is encoded as 0x1.
+      return false;
+    }
+  }
+
   const CagedHeapLocalData& local_data = params.caged_heap();
-  const AgeTable& age_table = local_data.age_table;
+  const AgeTable& age_table = local_data->age_table;
 
   // Bail out if the slot is in young generation.
   if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
 
-  GenerationalBarrierSlow(local_data, age_table, slot, params.value_offset);
+  GenerationalBarrierSlow(*local_data, age_table, slot, params.value_offset);
 }
 
 #endif  // !CPPGC_YOUNG_GENERATION
