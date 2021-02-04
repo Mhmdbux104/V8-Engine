@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "098b52b1_e5046d7d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T15:25:43Z",
+      "side": 1,
+      "message": "I like that. Done.",
+      "parentUuid": "068d55a3_8b6504b8",
+      "revId": "a3ca00844b8573d45ffd8da879cfd3adc0025826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759ee799_c6b4796a",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Yes please, also above.",
       "parentUuid": "759ee799_c6b4796a",
+      "range": {
+        "startLine": 2288,
+        "startChar": 12,
+        "endLine": 2288,
+        "endChar": 29
+      },
+      "revId": "a3ca00844b8573d45ffd8da879cfd3adc0025826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b39cca2_9e533621",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-04T15:25:43Z",
+      "side": 1,
+      "message": "I moved the DCHECK into AllocateStackSpace. The \u0027bytes\u0027 parameter seems like it should never be \u003c 0.",
+      "parentUuid": "4302a80d_793dd1fd",
       "range": {
         "startLine": 2288,
         "startChar": 12,
