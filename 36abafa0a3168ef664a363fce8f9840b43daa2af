@@ -16,6 +16,24 @@
       "message": "Is it ok that two bots failed in CQ? we plan to release this tomorrow for desktop platforms",
       "revId": "36abafa0a3168ef664a363fce8f9840b43daa2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8314e1e6_884bdd19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-04T04:41:35Z",
+      "side": 1,
+      "message": "IMO it\u0027s okay, node is usually failing, and mac64 has been acting weird recently.",
+      "parentUuid": "6af9c060_9f506bcc",
+      "revId": "36abafa0a3168ef664a363fce8f9840b43daa2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
