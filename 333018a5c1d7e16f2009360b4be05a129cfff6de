@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044fe710_f660ec4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-04T17:40:50Z",
+      "side": 1,
+      "message": "LGTM, I have a question about one of the comments in the code.",
+      "revId": "333018a5c1d7e16f2009360b4be05a129cfff6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5149660b_da20a783",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-04T17:40:50Z",
+      "side": 1,
+      "message": "Is this a guarantee that the instruction-selector/linkage allocate makes?",
+      "range": {
+        "startLine": 1811,
+        "startChar": 8,
+        "endLine": 1811,
+        "endChar": 61
+      },
+      "revId": "333018a5c1d7e16f2009360b4be05a129cfff6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
