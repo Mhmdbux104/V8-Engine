@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4fb923_afece1b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-04T07:12:43Z",
+      "side": 1,
+      "message": "This cleanup comes at the expense of making the InstructionSequence bigger, because of the additional size operand. However, if it does not cause problems with additional OOMs, then it\u0027s a good cleanup.",
+      "revId": "ebdc5219904e60574993d73aac0002c837910241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
