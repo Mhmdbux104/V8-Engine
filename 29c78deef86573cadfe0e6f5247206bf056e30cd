@@ -16,6 +16,24 @@
       "message": "Srinivas reached out to MTV sheriff (me on duty) to help land this. Sending this in.",
       "revId": "29c78deef86573cadfe0e6f5247206bf056e30cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74e3c16_5c5f38ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-04T00:15:26Z",
+      "side": 1,
+      "message": "Sgtm, thanks,",
+      "parentUuid": "9a8c5057_058817f9",
+      "revId": "29c78deef86573cadfe0e6f5247206bf056e30cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
