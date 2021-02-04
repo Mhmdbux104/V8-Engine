@@ -1,0 +1,419 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be432bc_4cdafbea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "property",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da71d1cd_a2b2c50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f066c6e_abb73ba8",
+        "filename": "src/builtins/torque-csa-header-includes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "This include doesn\u0027t seem to belong here. Please try to find a better fix.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8d2706_83cc0ea2",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "SwissNameDictionary",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d10a0b_584150bc",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "?",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb8c11f_bddf8597",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Please add an empty line between methods.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4014d682_306d31bc",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "I think it\u0027ll be better to use Torque-generated offset constants.\nThe xxxOffset() methods should be helpful once we start abstracting away SwissHashTable implementation.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c18bf9_ec94cc1a",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "I wonder if Torque generates any Offset/Size implementations for these array fields too. If it does please use them.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d9c584_a744a6b7",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Empty line.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d370b8_98c32778",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Having helper methods like DataTableSize(int capacity) and CtrlTableSize(int capacity) might make the code easier to read.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a76c63a_113abaac",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Please follow current practice and define the Verify method in objects-debug.cc.\nIf you are planning to add more stuff to this file in a follow-up CLs, I\u0027d be fine if you keep it in this CL.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8414114d_70df8714",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Please turn this comment to a // one and move it down to the class definition. We use /* */ style comments rarely, mostly inside macro definitions.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6043e2_f090b6b7",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Please add a comment that Prefix part is a potentially empty part which is supposed to contain HashTable-specific data. For example, in case of SwissNameDictionary it contains JSObject\u0027s identity hash value.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d5dbf7_5990a101",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Side note/TODO.\nWe could have a canonical empty meta table object instead. This would allow us to avoid Smi check on the way to meta table entries when we add/remove elements.\nNote that even in .tq file you defined this field as ByteArray.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3455e97c_7dada2bf",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "How about PropertyDetails table?",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65740aa_52552dee",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Fits one line.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a68eafb_db65aa68",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "This comment is confusing. Maybe add a TODO to add comment.\nAnd please add dots at the end of comments.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8306d82d_92332d89",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Maybe \n  Defines ... values are ... data table.",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d2922b_d4194ab6",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Maybe ...Size? In a sense that one entry is a group/pair of values.",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7635bdbf_dadbc480",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "I think we can remove this typedef.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6169ae6_cd5f2e44",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "Side note/TODO.\nI\u0027m not sure we need Offset typedef and capacity-independent methods, but let\u0027s cleanup this later.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed45d308_90c15486",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "This #if is not required for using DECL_VERIFIER.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63adbe5a_0cc3f97e",
+        "filename": "test/cctest/test-property-details.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T09:40:50Z",
+      "side": 1,
+      "message": "This could have been a part of ToByte()/FromByte() CL.",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
