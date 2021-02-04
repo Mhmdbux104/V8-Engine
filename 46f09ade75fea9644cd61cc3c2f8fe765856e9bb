@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2131d6bf_11c2dd9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:13:18Z",
+      "side": 1,
+      "message": "thanks, lgtm with a final comment",
+      "revId": "46f09ade75fea9644cd61cc3c2f8fe765856e9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d475071c_1c06391b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:13:18Z",
+      "side": 1,
+      "message": "nit: the default value is \u0027debug::CoverageMode::kBestEffort\u0027",
+      "revId": "46f09ade75fea9644cd61cc3c2f8fe765856e9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
