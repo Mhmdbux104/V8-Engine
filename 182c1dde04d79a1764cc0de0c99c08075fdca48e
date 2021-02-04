@@ -142,6 +142,24 @@
       "parentUuid": "8a9fd0e0_20f65c17",
       "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6988233c_3662060a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T17:37:13Z",
+      "side": 1,
+      "message": "We already (without concurrent inlining) have the problem that the property details (and, say, field type) can change after the compiler reads them. We use compilation dependencies to deal with that. Indeed we normally use e.g. a FieldRepresentationDependency.\n\nI assume the code for AllocateFastLiteral relies on the fact that these things never change for boilerplate objects. Otherwise the code would already imply a bug.\n\nThe one thing we have to be careful about is that the compilation dependencies still work correctly with your change. Not long ago I added a DCHECK(!IsNeverSerialized) or similar to many Dependency functions to indicate that they may need changes once certain reads are direct. Perhaps we are getting into the same situation now with those still-serialized-but-some-methods-do-direct-reads. I will take a close look tomorrow.",
+      "parentUuid": "8d643f1d_d20d7357",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
