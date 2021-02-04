@@ -42,6 +42,8 @@ class CagedHeap final {
            (kCagedHeapReservationAlignment - 1);
   }
 
+  void* base() const { return reserved_area_.address(); }
+
  private:
   VirtualMemory reserved_area_;
   std::unique_ptr<AllocatorType> bounded_allocator_;
