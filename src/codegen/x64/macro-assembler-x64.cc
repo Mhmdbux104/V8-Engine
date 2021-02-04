@@ -2804,7 +2804,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   if (flag == CALL_FUNCTION) {
     CallCodeObject(rcx);
   } else {
-    DCHECK(flag == JUMP_FUNCTION);
+    DCHECK(flag == JUMP_FUNCTION || flag == JUMP_FUNCTION_DONT_ADAPT);
     JumpCodeObject(rcx);
   }
   jmp(&done, Label::kNear);
@@ -2859,7 +2859,8 @@ void MacroAssembler::StackOverflowCheck(
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeFlag flag) {
-  if (expected_parameter_count != actual_parameter_count) {
+  if (expected_parameter_count != actual_parameter_count &&
+      flag != JUMP_FUNCTION_DONT_ADAPT) {
     Label regular_invoke;
     // If the expected parameter count is equal to the adaptor sentinel, no need
     // to push undefined value as arguments.
