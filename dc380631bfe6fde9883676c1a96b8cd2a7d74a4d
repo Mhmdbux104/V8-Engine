@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ffc158_91a3906d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-04T08:27:36Z",
+      "side": 1,
+      "message": "Hi Leszek!\n\nThanks for the VC about the SharedFunctionInfos the other day!\n\n1. I wrote an inspector test for v8, but it doesn\u0027t catch the problem (the shared function\ninfo on top level function persists after calling GC). Talking to Benedikt it seems as if\nv8 makes a difference whether or not the top level function comes from html. Therefore I didn\u0027t\nadd any additional test here, but let me know if you think a different test would be good to have.\n\n2. I looked at Compiler::Compile and I do not find any check against using it for top-level functions.\nSo I added one in debug.cc, but let me know if you want me to move it into Compiler::Compile or\nsimilar.\n\nPTAL!",
+      "revId": "dc380631bfe6fde9883676c1a96b8cd2a7d74a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
