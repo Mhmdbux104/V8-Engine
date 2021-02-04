@@ -124,6 +124,24 @@
       "parentUuid": "94a83883_0e0bbfc3",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d588e4_7767c174",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-04T10:45:20Z",
+      "side": 1,
+      "message": "I followed your suggestion, ishell@, but added a more detailed comment.",
+      "parentUuid": "c71a6685_b1dcd576",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
