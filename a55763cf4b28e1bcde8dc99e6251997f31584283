@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8662a330_22602e87",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T15:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2171d7ea_fa727071",
+      "range": {
+        "startLine": 266,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 14
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c6c08f_356a286a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-03T13:23:51Z",
       "side": 1,
       "message": "As discussed offline, it may be worthwhile to turn this into an IsConsistent predicate and add more conditions (if possible).",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 31
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db346ea1_edf782a2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T15:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c6c08f_356a286a",
       "range": {
         "startLine": 330,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a394d6bf_c91f1402",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T15:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11832a84_739f0a52",
+      "range": {
+        "startLine": 4670,
+        "startChar": 4,
+        "endLine": 4670,
+        "endChar": 27
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d49ab94c_6bd02435",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-02-03T13:23:51Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 585,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 32
+      },
+      "revId": "a55763cf4b28e1bcde8dc99e6251997f31584283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcde985b_9f7980e0",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T15:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49ab94c_6bd02435",
       "range": {
         "startLine": 585,
         "startChar": 4,
