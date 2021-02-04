@@ -559,14 +559,14 @@ DEFINE_BOOL(
     turboprop_as_toptier, false,
     "enable experimental turboprop compiler without further tierup to turbofan")
 DEFINE_IMPLICATION(turboprop_as_toptier, turboprop)
-DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 15 * KB)
+DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 20 * KB)
 DEFINE_VALUE_IMPLICATION(turboprop, reuse_opt_code_count, 2)
 DEFINE_UINT_READONLY(max_minimorphic_map_checks, 4,
                      "max number of map checks to perform in minimorphic state")
 // Since Turboprop uses much lower value for interrupt budget, we need to wait
 // for a higher number of ticks to tierup to Turbofan roughly match the default.
 // The default of 10 is approximately the ration of TP to TF interrupt budget.
-DEFINE_INT(ticks_scale_factor_for_top_tier, 10,
+DEFINE_INT(ticks_scale_factor_for_top_tier, 7,
            "scale factor for profiler ticks when tiering up from midtier")
 
 // Flags for concurrent recompilation.
