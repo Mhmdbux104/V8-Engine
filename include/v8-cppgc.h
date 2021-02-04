@@ -119,14 +119,16 @@ class V8_EXPORT JSHeapConsistency final {
    *   contents of the `params` are an implementation detail.
    * \returns whether a write barrier is needed and which barrier to invoke.
    */
-  static V8_INLINE WriteBarrierType
-  GetWriteBarrierType(v8::Local<v8::Object>& wrapper, int wrapper_index,
-                      const void* wrappable, WriteBarrierParams& params) {
+  template <typename HeapHandleCallback>
+  static V8_INLINE WriteBarrierType GetWriteBarrierType(
+      v8::Local<v8::Object>& wrapper, int wrapper_index, const void* wrappable,
+      WriteBarrierParams& params, HeapHandleCallback callback) {
 #if V8_ENABLE_CHECKS
     CheckWrapper(wrapper, wrapper_index, wrappable);
 #endif  // V8_ENABLE_CHECKS
     return cppgc::internal::WriteBarrier::
-        GetWriteBarrierTypeForExternallyReferencedObject(wrappable, params);
+        GetWriteBarrierTypeForExternallyReferencedObject(wrappable, params,
+                                                         callback);
   }
 
   /**
