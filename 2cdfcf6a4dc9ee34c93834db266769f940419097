@@ -51,6 +51,91 @@
       "parentUuid": "45dfe455_50b185e9",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a23604d_52ecbbe5",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:44:18Z",
+      "side": 1,
+      "message": "alpha-sort please",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c48cac_0933b7c5",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:44:18Z",
+      "side": 1,
+      "message": "q: why not add a new dedicated method for the new wasm frame state? Seems a bit more obvious than reusing the same method and checking `signature \u003d\u003d nullptr`",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e240f64_2f9660f2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:44:18Z",
+      "side": 1,
+      "message": "Thanks for these :)",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd5bdc9_38d59316",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:44:18Z",
+      "side": 1,
+      "message": "Do you need this? What happens if you pass kNullAddress into LookupCode?",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3202bf_6e560497",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:44:18Z",
+      "side": 1,
+      "message": "Not sure I understand. From the above it looks like `has_tagged_params` applies to the the current Code object, i.e. `pc`. Here you now look at `callee_pc`. Isn\u0027t this mixing in the next frame?",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
