@@ -50,6 +50,46 @@
       "message": "+Jakob for src/execution LGTM.",
       "revId": "76443be5f6a0854448879e22c642b4f023db3559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9898cd_2908a0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-04T16:02:43Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "76443be5f6a0854448879e22c642b4f023db3559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5595f667_64bdf973",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-04T16:02:43Z",
+      "side": 1,
+      "message": "Maybe add an explaining comment why 1 is the correct value, since it\u0027s fairly non-obvious? Roughly:\n\n// The instance is pushed as part of the saved registers. Being in {r3},\n// it is at position 1 in the list [r0, r2, r3, r6] (kGpParamRegisters\n// sorted by number and indexed zero-based from the back).",
+      "range": {
+        "startLine": 64,
+        "startChar": 77,
+        "endLine": 64,
+        "endChar": 78
+      },
+      "revId": "76443be5f6a0854448879e22c642b4f023db3559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
