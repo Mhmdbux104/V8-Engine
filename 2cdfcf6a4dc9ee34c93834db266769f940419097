@@ -70,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd95cfc_0ae32807",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a23604d_52ecbbe5",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0d804a_9393732b",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a23604d_52ecbbe5",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c48cac_0933b7c5",
@@ -83,6 +119,42 @@
       "writtenOn": "2021-02-04T07:44:18Z",
       "side": 1,
       "message": "q: why not add a new dedicated method for the new wasm frame state? Seems a bit more obvious than reusing the same method and checking `signature \u003d\u003d nullptr`",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdeda08_b6b3ab6c",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "If might be wrong, but I think that was the initial idea but somebody made the opposite comment.",
+      "parentUuid": "a1c48cac_0933b7c5",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04bace7_b5ca175b",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c48cac_0933b7c5",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +189,24 @@
       "writtenOn": "2021-02-04T07:44:18Z",
       "side": 1,
       "message": "Do you need this? What happens if you pass kNullAddress into LookupCode?",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094628f_67243298",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd5bdc9_38d59316",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +278,24 @@
       "side": 1,
       "message": "\u003e \u003e whether the code object is a js-to-wasm wrapper\n\u003e \n\u003e Can\u0027t we check that explicitly on the code object?\n\u003e \nMaybe I misunderstand you here, but isn\u0027t this what is done in {has_tagged_params()}? It checks whether the kind is a js-to-wasm wrapper.\n\n\u003e \u003e code here checks if the callee is a wasm function, so that parameters passed to the callee don\u0027t get scanned\n\u003e \n\u003e Sure but IIUC the parameters that are being scanned here are the parameters of the *caller*, not the *callee*. That\u0027s why we look at the caller in other spots related to has_tagged_params.\n\nThe {has_tagged_parameters} flag here guards the scanning of the parameters passed from this function to the callee. You can see it by the range that is scanned below. It\u0027s the range starting at the SP of this function, until the end of the spilling area of this function.\n\nNote that there is also the {tagged_parameter_slots} variable, which indeed stores the number of tagged parameters that were passed to this function. This variable is only needed for WebAssembly functions to take care of references there.\n\u003e \n\u003e My understanding: \u0027parameters\u0027 are the parameters passed to the optimized frame, i.e. tagged. The untagged parameters passed to an inlined wasm function are just locals. Is that not the case?\n\nThis CL does not add inlining of wasm functions, just the inlining of js-to-wasm wrappers. The parameters passed to the js-to-wasm wrappers are just locals after the inlining here. The wasm function itself gets called normally though.",
       "parentUuid": "6f741d75_30fa6d3b",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa87ccd7_e59bac3d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-02-04T14:25:21Z",
+      "side": 1,
+      "message": "I also understood that the parameters scanned here are those passed to the callee. That\u0027s why code.has_tagged_params() checks whether the code object is a js-to-wasm wrapper, because in that specific case the parameters passed to the callee are of Wasm untagged types.\n\nIndeed, we are inlining the js-to-wasm wrapper, not the actual Wasm function, and the inlined wrapper makes a normal call to the Wasm function. So the problem we are trying to solve is that once the wrapper is inlined in the JS compiled function, we cannot rely on code.has_tagged_params() but we need to decide at each call site whether we are calling a Wasm function or not.",
+      "parentUuid": "49c0a1b5_ec265022",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
