@@ -154,6 +154,24 @@
       "parentUuid": "be3202bf_6e560497",
       "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f741d75_30fa6d3b",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T08:20:05Z",
+      "side": 1,
+      "message": "\u003e whether the code object is a js-to-wasm wrapper\n\nCan\u0027t we check that explicitly on the code object?\n\n\u003e code here checks if the callee is a wasm function, so that parameters passed to the callee don\u0027t get scanned\n\nSure but IIUC the parameters that are being scanned here are the parameters of the *caller*, not the *callee*. That\u0027s why we look at the caller in other spots related to has_tagged_params. \n\nMy understanding: \u0027parameters\u0027 are the parameters passed to the optimized frame, i.e. tagged. The untagged parameters passed to an inlined wasm function are just locals. Is that not the case?",
+      "parentUuid": "1173d3ed_44eeaa1e",
+      "revId": "2cdfcf6a4dc9ee34c93834db266769f940419097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
