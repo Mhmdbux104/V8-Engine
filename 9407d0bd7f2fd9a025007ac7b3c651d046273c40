@@ -106,6 +106,24 @@
       "parentUuid": "68fd11a6_489220ac",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71a6685_b1dcd576",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-04T06:40:46Z",
+      "side": 1,
+      "message": "Another option might be to say\n  // TODO(...): update RegexpIsUnmodified for dict mode prototypes\n  if (!%IsDictPropertyConstTrackingEnabled()) {\n    assertTrue(%RegexpIsUnmodified(/asdf/));\n    assertTrue(%RegexpIsUnmodified(/asdf/d));\n  }",
+      "parentUuid": "94a83883_0e0bbfc3",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
