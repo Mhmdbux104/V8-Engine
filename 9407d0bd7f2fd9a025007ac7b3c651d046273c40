@@ -88,6 +88,24 @@
       "parentUuid": "cf62744b_e5a42d48",
       "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a83883_0e0bbfc3",
+        "filename": "test/mjsunit/harmony/regexp-match-indices.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:12:05Z",
+      "side": 1,
+      "message": "Ack, thank you. Personally I would instead skip these tests when your mode is enabled. It\u0027s not like we want the regexp to be modified when your mode is on.\n\nAnyways, not a big deal if you make sure to remove all %IsDictPropertyConstTrackingEnabled() mentions soon.",
+      "parentUuid": "68fd11a6_489220ac",
+      "revId": "9407d0bd7f2fd9a025007ac7b3c651d046273c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
