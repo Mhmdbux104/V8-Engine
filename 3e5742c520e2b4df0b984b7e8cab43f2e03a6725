@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71283dc2_e428ab50",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 14
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T06:15:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest using full URLs to clarify. Indeed \u0027issues\u0027 mentioned in V8 code are expected to be on crbug.com.",
+      "parentUuid": "6a0f0d1c_233f44d0",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfb0e83a_3462684d",
         "filename": "tools/dev/gm.py",
         "patchSetId": 14
