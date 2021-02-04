@@ -70,6 +70,24 @@
       "parentUuid": "368dc640_464935b3",
       "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2df09a_1c2288bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-04T08:03:33Z",
+      "side": 1,
+      "message": "GetPropertyDetails reads a Smi, so GetOrCreateData is guaranteed to succeed.",
+      "parentUuid": "55f70bdb_817186e0",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
