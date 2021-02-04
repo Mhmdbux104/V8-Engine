@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b41ddb_064a27f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-04T21:49:35Z",
+      "side": 1,
+      "message": "This is now ready. It\u0027s unfortunately a little bite more complicated but it reflects what we need in Blink right now.",
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
