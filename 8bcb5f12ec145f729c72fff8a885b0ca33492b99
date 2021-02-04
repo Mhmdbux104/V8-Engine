@@ -16,6 +16,23 @@
       "message": "Thanks for all the great feedback!",
       "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac9a7b8_0a4375ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-04T12:46:23Z",
+      "side": 1,
+      "message": "Thanks! just checked results from pinpoint jobs. I ran speedometer and Octane on default config and Speedometer and v8.browsing on Turboprop. Speedometer and Octane are actually showing an improvement with the cl. V8.browsing (on Turboprop) has a bit of regressions. Not sure if it is noise or real regression. There is no real change in optimize:duration which makes regressions on JavaScript:duration hard to explain. I will re-run the job with a higher pageset-repeat, but that need not block this cl. \n\nHere are the jobs if you want to take a look.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/17baf56ad20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13ba3036d20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13ba3036d20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13aa43a1d20000\n",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
