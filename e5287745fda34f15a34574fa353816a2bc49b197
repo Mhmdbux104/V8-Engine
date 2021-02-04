@@ -46,6 +46,30 @@
       },
       "revId": "e5287745fda34f15a34574fa353816a2bc49b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94922dde_4e24f244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-04T07:57:31Z",
+      "side": 1,
+      "message": "Don\u0027t know.. but since the ZCL is a memory optimization imo we should also look at used zone memory. I\u0027d expect growths of ~sizeof(produced Code object).\n\nHuh, looking at the ZCL impl, the max chunk size is 256*sizeof(T), in this case 256 bytes. That does seem unreasonably small. In that case, LGTM for switching to an established, non-homegrown data structure.\n\nPlease do update the commit message though - the ZCL was in fact designed exactly for this use-case of push_back.",
+      "parentUuid": "2368123f_ef8d2fa4",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "e5287745fda34f15a34574fa353816a2bc49b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
