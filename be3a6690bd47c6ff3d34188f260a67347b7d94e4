@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14a751b_8da4f970",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-04T20:03:08Z",
+      "side": 0,
+      "message": "Moved these comments below (sans `Record`)",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "be3a6690bd47c6ff3d34188f260a67347b7d94e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
