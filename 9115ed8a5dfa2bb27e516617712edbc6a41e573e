@@ -155,6 +155,24 @@
       "message": "Hmm what happened to this code?",
       "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dd22d3_03580fc0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27710,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-05T16:14:41Z",
+      "side": 1,
+      "message": "i think it was moved to a header file? this diff is just me rebasing due to merge conflicts.",
+      "parentUuid": "4f79d5d0_3cac52ba",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
