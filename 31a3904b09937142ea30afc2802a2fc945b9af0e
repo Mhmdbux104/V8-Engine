@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "177f35a7_b55c3e96",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "Please add that the callback cannot allocate/GC",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c68922b_c52fb17a",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 15
@@ -67,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7f0e1fc_7d42c4e9",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "Can we make this version more consistent with the other one by inverting this condition?",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 66
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b7fe159_e291d65f",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 15
@@ -107,6 +153,52 @@
         "startChar": 6,
         "endLine": 174,
         "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f16a990_f55cce90",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "value_mode is not defined",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fe4037_762157e9",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "also set  params.value_offset \u003d 0; ?",
+      "range": {
+        "startLine": 208,
+        "startChar": 27,
+        "endLine": 208,
+        "endChar": 28
       },
       "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -208,6 +300,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5345568d_14eda23a",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "Can we initialize start together with params.heap? (I am probably missing something here)",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 23
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e4e310c_cdce9741",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 15
@@ -248,6 +363,29 @@
         "startChar": 40,
         "endLine": 382,
         "endChar": 42
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfe15f4_d77efc47",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "Callback cannot allocate and GC",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 20
       },
       "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -342,6 +480,29 @@
         "startChar": 8,
         "endLine": 116,
         "endChar": 19
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b10570_f7a6360d",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 20
       },
       "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

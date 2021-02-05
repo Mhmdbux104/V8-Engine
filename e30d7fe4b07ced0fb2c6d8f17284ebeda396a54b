@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bc2e43_721e49ee",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T12:45:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56822eed_0de01b16",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "e30d7fe4b07ced0fb2c6d8f17284ebeda396a54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b6d36a_9f884ea7",
