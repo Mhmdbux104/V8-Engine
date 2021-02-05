@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61f0015_c3409a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-05T16:22:28Z",
+      "side": 1,
+      "message": "Reviewing again, thanks for reworking this!",
+      "revId": "3877083ca54b5eec9077cf89affd11688c828399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2d742f_73a74c95",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-02-05T16:06:59Z",
       "side": 1,
       "message": "Maya, why is there no\n  CHECK(checker.DidCallSlow())\nhere, analogous to line 27830?",
+      "revId": "3877083ca54b5eec9077cf89affd11688c828399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b9858c_49a28d54",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27825,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-05T16:22:28Z",
+      "side": 1,
+      "message": "Looks like an omission on my side when writing this function.\n@Gus please feel free to add it, it would make sense.",
+      "parentUuid": "0e2d742f_73a74c95",
       "revId": "3877083ca54b5eec9077cf89affd11688c828399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
