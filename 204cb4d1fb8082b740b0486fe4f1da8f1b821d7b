@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d21c6f_c6267e7d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T13:16:08Z",
+      "side": 1,
+      "message": "That\u0027s an excellent point!\n\nToon: would RegisterStrongRoots(start_address, end_address) work for your use case?\n\nIf you have a raw pointer ptr, you would register it with\ntoken \u003d RegisterStrongRoots(\u0026ptr, \u0026ptr + 1) and GC would update that properly.\nOnce done, you would need to unregister using the the token.",
+      "parentUuid": "1c3e9615_933d22c0",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f13fee_a88b262a",
         "filename": "src/heap/local-heap.cc",
         "patchSetId": 1
@@ -82,6 +100,24 @@
       "writtenOn": "2021-02-04T19:24:52Z",
       "side": 1,
       "message": "Is something missing here? That line doesn\u0027t do much, does it? I would have expected e.g. DCHECK_NE(it, gc_epilogue_callbacks_.end()).",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb5510d_e802447c",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T13:16:08Z",
+      "side": 1,
+      "message": "Done. It was a leftover from copy-paste.",
+      "parentUuid": "38f13fee_a88b262a",
       "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
