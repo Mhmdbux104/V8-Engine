@@ -2397,13 +2397,6 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
 
     TrimEnumCache(map, descriptors);
     descriptors.Sort();
-
-    if (FLAG_unbox_double_fields) {
-      LayoutDescriptor layout_descriptor = map.layout_descriptor(kAcquireLoad);
-      layout_descriptor = layout_descriptor.Trim(heap_, map, descriptors,
-                                                 number_of_own_descriptors);
-      SLOW_DCHECK(layout_descriptor.IsConsistentWithMap(map, true));
-    }
   }
   DCHECK(descriptors.number_of_descriptors() == number_of_own_descriptors);
   map.set_owns_descriptors(true);
@@ -3952,6 +3945,9 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
   }
 
   {
+    // TODO(solanes, ulan): LayoutDescriptors were only used with double field
+    // unboxing. Is this comment relevant? Can we (should we?) change anything
+    // now that LayoutDescriptors are not a thing anymore?
     // - Update pointers in map space in a separate phase to avoid data races
     //   with Map->LayoutDescriptor edge.
     // - Update array buffer trackers in the second phase to have access to

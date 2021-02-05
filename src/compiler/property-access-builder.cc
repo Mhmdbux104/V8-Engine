@@ -199,8 +199,6 @@ Node* PropertyAccessBuilder::BuildLoadDataField(NameRef const& name,
   }
   if (field_access.machine_type.representation() ==
       MachineRepresentation::kFloat64) {
-    bool const is_heapnumber = !is_inobject || !FLAG_unbox_double_fields;
-    if (is_heapnumber) {
       if (dependencies() == nullptr) {
         FieldAccess const storage_access = {kTaggedBase,
                                             field_access.offset,
@@ -246,7 +244,6 @@ Node* PropertyAccessBuilder::BuildLoadDataField(NameRef const& name,
       }
       field_access.offset = HeapNumber::kValueOffset;
       field_access.name = MaybeHandle<Name>();
-    }
   }
   Node* value = *effect = graph()->NewNode(
       simplified()->LoadField(field_access), storage, *effect, *control);
