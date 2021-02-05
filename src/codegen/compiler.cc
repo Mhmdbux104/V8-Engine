@@ -1133,7 +1133,7 @@ MaybeHandle<Code> GetOptimizedCode(
   }
 
   if (isolate->has_pending_exception()) isolate->clear_pending_exception();
-  return {};
+  return ContinuationForConcurrentOptimization(isolate, function);
 }
 
 bool FailAndClearPendingException(Isolate* isolate) {
