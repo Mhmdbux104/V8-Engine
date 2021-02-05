@@ -50,6 +50,23 @@
       "message": "mvstanton: ping",
       "revId": "57da452b1ba1acdda87cb8dc0f65bd1e0b3ed76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39b8f2d_1c16e087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-05T11:01:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "57da452b1ba1acdda87cb8dc0f65bd1e0b3ed76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
