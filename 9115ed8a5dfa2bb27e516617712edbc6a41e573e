@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226ce441_34b1bcda",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-05T16:55:51Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO to c-linkage to support using the correct registers (e.g. use al instead of eax when the return type is \u003c\u003d 8 bits) so we don\u0027t have to sprinkle bitwise ANDs around the codebase.",
+      "parentUuid": "7ea9a9aa_4194ea99",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbd1038_240f6fb7",
