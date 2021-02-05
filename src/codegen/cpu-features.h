@@ -133,6 +133,7 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
   static unsigned icache_line_size_;
   static unsigned dcache_line_size_;
   static bool initialized_;
+  static bool supports_wasm_simd_128_;
 };
 
 }  // namespace internal
