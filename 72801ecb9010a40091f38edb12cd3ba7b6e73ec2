@@ -16,6 +16,46 @@
       "message": "awesome. thanks! lgtm.",
       "revId": "72801ecb9010a40091f38edb12cd3ba7b6e73ec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fecb709_b60678d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-05T11:49:29Z",
+      "side": 1,
+      "message": "lgtm, but I defer the review to Jakob, as I don\u0027t feel 100% comfortable reviewing this CL :)",
+      "revId": "72801ecb9010a40091f38edb12cd3ba7b6e73ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa0f64d_9fa484ec",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-05T11:49:29Z",
+      "side": 1,
+      "message": "q: As I am no longer that familiar with V8 stuff, is `inferred_name.length()` guaranteed to be equal to both the length of one byte, as well as two byte vector?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 40
+      },
+      "revId": "72801ecb9010a40091f38edb12cd3ba7b6e73ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
