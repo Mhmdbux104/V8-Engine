@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693843a3_73f7ba7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-05T01:56:05Z",
+      "side": 1,
+      "message": "Hello Igor and Nico,\n\nWould you please take a look at this change? It is the simpler and nicer format of generated struct accessors that Igor recommended.\n\nThanks!",
+      "revId": "293e22489f8f2cd5a50d3cdc10668e1433b4b0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
