@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8521ad_d49ce995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-05T19:39:50Z",
+      "side": 1,
+      "message": "nit: too long for the line so it wraps around",
+      "range": {
+        "startLine": 12,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 75
+      },
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a65a282e_ac9bf7e3",
@@ -38,6 +61,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab6cb340_7acb1ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-05T19:39:50Z",
+      "side": 1,
+      "message": "Is this because Relaxed means \"I know what I am doing\" so TSAN does not alert? If so, should we only keep the acquire/release and the regular ones (and not the Relaxed ones)?\n\nThe criteria in the first message sounds reasonable to me, changing \"relaxed stores\" for \"normal stores\" per Georg\u0027s comment.",
+      "parentUuid": "b749873a_a2b6397a",
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f969014_66a970ee",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-05T19:39:50Z",
+      "side": 1,
+      "message": "Could we store this to a local variable and return\n`handle(local_var, isolate);`\n? We could save the acquire load that we do immediately afterwards",
+      "range": {
+        "startLine": 1030,
+        "startChar": 25,
+        "endLine": 1030,
+        "endChar": 69
+      },
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc490539_681fc4cc",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 3
@@ -49,6 +113,29 @@
       "writtenOn": "2021-02-05T13:18:56Z",
       "side": 1,
       "message": "Please keep sorting.",
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043d60a3_f4489821",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-05T19:39:50Z",
+      "side": 1,
+      "message": "Would the compiler do copy elision here? I am asking since these are acquire loads.\nIf not, we could wrap it around an #if DEBUG like\n\n\u003e #if DEBUG\n\u003e   Code code \u003d code(kAcquireLoad)\n\u003e   DCHECK_IMPLIES(...using code...);\n\u003e #endif",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 24
+      },
       "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
