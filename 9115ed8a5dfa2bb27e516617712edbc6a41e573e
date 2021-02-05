@@ -173,6 +173,24 @@
       "parentUuid": "4f79d5d0_3cac52ba",
       "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43a3d92_587b1589",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27710,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-05T16:37:40Z",
+      "side": 1,
+      "message": "Right, it was moved to test-api.h in this CL, which got reverted and relanded a couple of times: https://chromium-review.googlesource.com/c/v8/v8/+/2649777 (might have been a good idea to submit the move to the header file separately).",
+      "parentUuid": "98dd22d3_03580fc0",
+      "revId": "9115ed8a5dfa2bb27e516617712edbc6a41e573e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

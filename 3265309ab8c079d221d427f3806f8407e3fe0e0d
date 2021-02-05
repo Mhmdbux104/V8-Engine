@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfec305_861a5973",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4963,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-05T16:37:40Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 4963,
+        "startChar": 19,
+        "endLine": 4963,
+        "endChar": 41
+      },
+      "revId": "3265309ab8c079d221d427f3806f8407e3fe0e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
