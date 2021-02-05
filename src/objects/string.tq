@@ -243,19 +243,33 @@ macro Flatten(cons: ConsString): String {
   return StringSlowFlatten(cons);
 }
 
+struct StringSlice<T: type> {
+  parentString: String;
+  parentOffset: intptr;
+  slice: ConstSlice<T>;
+}
+
 // Get a slice to the string data, flatten only if unavoidable for this.
-macro StringToSlice(string: String): never labels OneByte(ConstSlice<char8>),
-    TwoByte(ConstSlice<char16>) {
+macro StringToStringSlice(string: String):
+    never labels OneByte(StringSlice<char8>), TwoByte(StringSlice<char16>) {
   let string = string;
   let offset: intptr = 0;
-  const length = Convert<intptr>(string.length);
+  const length = string.length_intptr;
   while (true) {
     typeswitch (string) {
       case (s: SeqOneByteString): {
-        goto OneByte(Subslice(&s.chars, offset, length) otherwise unreachable);
+        goto OneByte(StringSlice{
+          parentString: s,
+          parentOffset: offset,
+          slice: Subslice(&s.chars, offset, length) otherwise unreachable
+        });
       }
       case (s: SeqTwoByteString): {
-        goto TwoByte(Subslice(&s.chars, offset, length) otherwise unreachable);
+        goto TwoByte(StringSlice{
+          parentString: s,
+          parentOffset: offset,
+          slice: Subslice(&s.chars, offset, length) otherwise unreachable
+        });
       }
       case (s: ThinString): {
         string = s.actual;
@@ -270,12 +284,20 @@ macro StringToSlice(string: String): never labels OneByte(ConstSlice<char8>),
       case (s: ExternalOneByteString): {
         const data = torque_internal::unsafe::NewOffHeapConstSlice(
             s.GetChars(), Convert<intptr>(s.length));
-        goto OneByte(Subslice(data, offset, length) otherwise unreachable);
+        goto OneByte(StringSlice{
+          parentString: s,
+          parentOffset: offset,
+          slice: Subslice(data, offset, length) otherwise unreachable
+        });
       }
       case (s: ExternalTwoByteString): {
         const data = torque_internal::unsafe::NewOffHeapConstSlice(
             s.GetChars(), Convert<intptr>(s.length));
-        goto TwoByte(Subslice(data, offset, length) otherwise unreachable);
+        goto TwoByte(StringSlice{
+          parentString: s,
+          parentOffset: offset,
+          slice: Subslice(data, offset, length) otherwise unreachable
+        });
       }
       case (String): {
         unreachable;
@@ -289,22 +311,22 @@ macro StringToSlice(string: String): never labels OneByte(ConstSlice<char8>),
 macro TwoStringsToSlices<Result: type, Functor: type>(
     s1: String, s2: String, f: Functor): Result {
   try {
-    StringToSlice(s1) otherwise FirstOneByte, FirstTwoByte;
-  } label FirstOneByte(s1Slice: ConstSlice<char8>) {
+    StringToStringSlice(s1) otherwise FirstOneByte, FirstTwoByte;
+  } label FirstOneByte(s1: StringSlice<char8>) {
     try {
-      StringToSlice(s2) otherwise SecondOneByte, SecondTwoByte;
-    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
-      return Call(f, s1Slice, s2Slice);
-    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
-      return Call(f, s1Slice, s2Slice);
+      StringToStringSlice(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2: StringSlice<char8>) {
+      return Call(f, s1.slice, s2.slice);
+    } label SecondTwoByte(s2: StringSlice<char16>) {
+      return Call(f, s1.slice, s2.slice);
     }
-  } label FirstTwoByte(s1Slice: ConstSlice<char16>) {
+  } label FirstTwoByte(s1: StringSlice<char16>) {
     try {
-      StringToSlice(s2) otherwise SecondOneByte, SecondTwoByte;
-    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
-      return Call(f, s1Slice, s2Slice);
-    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
-      return Call(f, s1Slice, s2Slice);
+      StringToStringSlice(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2: StringSlice<char8>) {
+      return Call(f, s1.slice, s2.slice);
+    } label SecondTwoByte(s2: StringSlice<char16>) {
+      return Call(f, s1.slice, s2.slice);
     }
   }
 }

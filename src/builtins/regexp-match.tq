@@ -70,8 +70,9 @@ transitioning macro RegExpPrototypeMatchBody(implicit context: Context)(
               matchIndices, kRegExpMatchInfoFirstCaptureIndex);
           const matchTo = UnsafeLoadFixedArrayElement(
               matchIndices, kRegExpMatchInfoFirstCaptureIndex + 1);
-          match = SubString(
-              string, UnsafeCast<Smi>(matchFrom), UnsafeCast<Smi>(matchTo));
+          match = string::StringSubstring(
+              string, Convert<intptr>(UnsafeCast<Smi>(matchFrom)),
+              Convert<intptr>(UnsafeCast<Smi>(matchTo)));
         }
       } else {
         assert(!isFastPath);
