@@ -115,6 +115,13 @@ void WriteBarrier::SteeleMarkingBarrierSlow(const void* value) {
 }
 
 #if defined(CPPGC_YOUNG_GENERATION)
+
+// static
+void* WriteBarrier::GetCageBase(HeapHandle& heap_handle) {
+  auto& heap_base = HeapBase::From(heap_handle);
+  return heap_base.caged_heap().base();
+}
+
 // static
 void WriteBarrier::GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
                                            const AgeTable& age_table,
@@ -133,6 +140,16 @@ void WriteBarrier::CheckParams(Type expected_type, const Params& params) {
   CHECK_EQ(expected_type, params.type);
 }
 #endif  // V8_ENABLE_CHECKS
+
+// static
+bool WriteBarrierTypeForNonCagedHeapPolicy::IsMarking(const void* object,
+                                                      HeapHandle** handle) {
+  // Large objects cannot have mixins, so we are guaranteed to always have
+  // a pointer on the same page.
+  const auto* page = BasePage::FromPayload(object);
+  *handle = page->heap();
+  return page->heap()->marker();
+}
 
 }  // namespace internal
 }  // namespace cppgc
