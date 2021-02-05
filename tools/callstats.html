@@ -1130,13 +1130,18 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
     function handleLoadText(text, append, fileName) {
       console.log(text.length);
       try {
-        handleLoadJSON(JSON.parse(text), append, fileName);
-      } catch(e) {
-        if (!fileName.endsWith('.txt')) {
+        if (fileName.endsWith('.json')) {
+          handleLoadJSON(JSON.parse(text), append, fileName);
+        } else if (fileName.endsWith('.txt')) {
+          handleLoadTXT(text, append, fileName);
+        } else if (fileName.endsWith('.csv')) {
+          handleLoadCSV(text, append, fileName);
+        } else {
           alert(`Error parsing "${fileName}"`);
           console.error(e);
         }
-        handleLoadTXT(text, append, fileName);
+      } catch(e) {
+        console.error(e)
       }
     }
 
@@ -1152,10 +1157,10 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
     }
 
     function handleLoadJSON(json, append, fileName) {
-      let isFirstLoad = pages === undefined;
       json = fixClusterTelemetryResults(json);
       json = fixTraceImportJSON(json);
       json = fixSingleVersionJSON(json, fileName);
+      let isFirstLoad = pages === undefined;
       if (append && !isFirstLoad) {
         json = createUniqueVersions(json)
       }
@@ -1164,6 +1169,50 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         versions = Versions.fromJSON(json);
       } else {
         Versions.fromJSON(json).forEach(e => versions.add(e))
+      }
+      displayResultsAfterLoading(isFirstLoad)
+    }
+
+    function handleLoadCSV(csv, append, fileName) {
+      let isFirstLoad = pages === undefined;
+      if (!append || isFirstLoad) {
+        pages = new Pages();
+        versions = new Versions();
+      }
+      const lines = csv.split('\n');
+      // The first line contains only the field names.
+      const fields = new Map();
+      lines[0].split(',').forEach((name, index) => {
+        fields.set(name, index);
+      });
+
+      const version_i = fields.get('displayLabel');
+      const page_i = fields.get('stories');
+      const category_i = fields.get('name');
+      const value_i = fields.get('avg');
+      // Ignore the following categories as they are aggregated values and are
+      // created by callstats.html on the fly.
+      const skip_categories = new Set([
+          'V8-Only', 'V8-Only-Main-Thread', 'Total-Main-Thread', 'Blink_Total'])
+      for (let i=1; i<lines.length; i++) {
+        const line = lines[i].split(',');
+        const raw_category = line[category_i];
+        if (!raw_category.endsWith(':duration') && !raw_category.endsWith(':count')) {
+          continue;
+        }
+        let [category, type] = raw_category.split(':');
+        if (skip_categories.has(category)) continue;
+        const version = versions.getOrCreate(line[version_i]);
+        const page = version.getOrCreate(line[page_i]);
+        const value = Number.parseFloat(line[value_i]);
+        let count = 0;
+        let duration = 0;
+        if (type == 'duration') {
+          duration = value;
+        } else {
+          count = value;
+        }
+        page.add(new Entry(0, category, duration, 0, 0, count, 0, 0))
       }
       displayResultsAfterLoading(isFirstLoad)
     }
@@ -1216,7 +1265,7 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
           let count = entry.count;
           let time = entry.time;
           entries.push([name, time, 0, 0, count, 0, 0]);
-        } 
+        }
         let domain = file_name.split("/").slice(-1)[0];
         result[domain] = entries;
       }
@@ -1259,7 +1308,7 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
             let total = page_data['Total'];
             total.duration.average += metric_duration * kMicroToMilli;
             total.count.average += metric_count;
-          } 
+          }
         }
         version_data[page_name] = page_data;
       }
@@ -1302,7 +1351,7 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       return result
     }
 
-    function handleCopyToClipboard(event) {        
+    function handleCopyToClipboard(event) {
       const names =[ "Group", ...versions.versions.map(e=>e.name)];
       let result = [ names.join("\t") ];
       let groups = Array.from(Group.groups.values());
@@ -1438,7 +1487,8 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         this.versions = [];
       }
       add(version) {
-        this.versions.push(version)
+        this.versions.push(version);
+        return version;
       }
       getPageVersions(page) {
         let result = [];
@@ -1457,6 +1507,9 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       }
       getByName(name) {
         return this.versions.find((each) => each.name == name);
+      }
+      getOrCreate(name) {
+        return this.getByName(name) ?? this.add(new Version(name))
       }
       forEach(f) {
         this.versions.forEach(f);
@@ -1491,6 +1544,7 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       }
       add(page) {
         this.pages.push(page);
+        return page;
       }
       indexOf(name) {
         for (let i = 0; i < this.pages.length; i++) {
@@ -1506,6 +1560,9 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         let index = this.indexOf(name);
         if (0 <= index) return this.pages[index];
         return undefined
+      }
+      getOrCreate(name) {
+        return this.get(name) ?? this.add(new PageVersion(this, pages.getOrCreate(name)));
       }
       get length() {
         return this.pages.length
@@ -1618,6 +1675,9 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         }
         return super.get(name);
       }
+      getOrCreate(name) {
+        return this.get(name);
+      }
     }
 
     class Page {
@@ -1626,8 +1686,9 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         this.enabled = true;
         this.versions = [];
       }
-      add(page) {
-        this.versions.push(page);
+      add(pageVersion) {
+        this.versions.push(pageVersion);
+        return pageVersion;
       }
     }
 
@@ -1650,6 +1711,8 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
           Group.groups.get('blink').entry(),
           Group.groups.get('callback').entry(),
           Group.groups.get('api').entry(),
+          Group.groups.get('gc-custom').entry(),
+          Group.groups.get('gc-background').entry(),
           Group.groups.get('gc').entry(),
           Group.groups.get('javascript').entry(),
           Group.groups.get('runtime').entry(),
@@ -1676,13 +1739,13 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
           // Duplicate entries happen when multipe runs are combined into a
           // single file.
           existingEntry.add(entry);
-          for (let group of this.groups) { 
+          for (let group of this.groups) {
             if (group.addTimeAndCount(entry)) return;
           }
         } else {
           entry.page = this;
           this.entryDict.set(entry.name, entry);
-          for (let group of this.groups) { 
+          for (let group of this.groups) {
             if (group.add(entry)) return;
           }
         }
@@ -1903,7 +1966,7 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
         this.regexp = regexp;
         this.color = color;
         this.enabled = enabled;
-        this.addsToTotal = addsToTotal; 
+        this.addsToTotal = addsToTotal;
       }
       entry() { return new GroupedEntry(this) };
     }
@@ -1913,25 +1976,25 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       return group;
     }
     Group.add('total', new Group('Total', /.*Total.*/, '#BBB', true, false));
-    Group.add('ic', new Group('IC', /.*IC_.*/, "#3366CC"));
+    Group.add('ic', new Group('IC', /(.*IC_.*)|IC/, "#3366CC"));
     Group.add('optimize-background', new Group('Optimize-Background',
-        /(.*OptimizeBackground.*)/, "#702000"));
+        /(.*Optimize-?Background.*)/, "#702000"));
     Group.add('optimize', new Group('Optimize',
         /StackGuard|.*Optimize.*|.*Deoptimize.*|Recompile.*/, "#DC3912"));
     Group.add('compile-background', new Group('Compile-Background',
-        /(.*CompileBackground.*)/, "#b08000"));
+        /(.*Compile-?Background.*)/, "#b08000"));
     Group.add('compile', new Group('Compile',
         /(^Compile.*)|(.*_Compile.*)/, "#FFAA00"));
     Group.add('parse-background',
-        new Group('Parse-Background', /.*ParseBackground.*/, "#c05000"));
+        new Group('Parse-Background', /.*Parse-?Background.*/, "#c05000"));
     Group.add('parse', new Group('Parse', /.*Parse.*/, "#FF6600"));
-    Group.add('callback', new Group('Blink C++', /.*Callback*/, "#109618"));
+    Group.add('callback', new Group('Blink C++', /.*(Callback)|(Blink C\+\+).*/, "#109618"));
     Group.add('api', new Group('API', /.*API.*/, "#990099"));
     Group.add('gc-custom', new Group('GC-Custom', /GC_Custom_.*/, "#0099C6"));
     Group.add('gc-background',
-        new Group('GC-Background', /.*GC.*BACKGROUND.*/, "#00597c"));
-    Group.add('gc', new Group('GC', /GC_.*|AllocateInTargetSpace/, "#00799c"));
-    Group.add('javascript', new Group('JavaScript', /JS_Execution/, "#DD4477"));
+        new Group('GC-Background', /.*GC.*(BACKGROUND|Background).*/, "#00597c"));
+    Group.add('gc', new Group('GC', /GC_.*|AllocateInTargetSpace|GC/, "#00799c"));
+    Group.add('javascript', new Group('JavaScript', /JS_Execution|JavaScript/, "#DD4477"));
     Group.add('runtime', new Group('V8 C++', /.*/, "#88BB00"));
     Group.add('blink', new Group('Blink RCS', /.*Blink_.*/, "#006600", false, false));
     Group.add('unclassified', new Group('Unclassified', /.*/, "#000", false));
@@ -1963,7 +2026,8 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       _initializeMissingEntries() {
         let dummyEntryNames = new Set();
         versions.forEach((version) => {
-          let groupEntry = version.getEntry(this);
+          let page = version.getOrCreate(this.page.name);
+          let groupEntry = page.get(this.name);
           if (groupEntry != this) {
             for (let entry of groupEntry.entries) {
               if (this.page.get(entry.name) == undefined) {
@@ -2236,7 +2300,13 @@ code is governed by a BSD-style license that can be found in the LICENSE file.
       </li>
       <li>Load the generated <code>out.json</code></li>
     </ol>
-    <h3>Raw approach</h3>
+    <h3>Merged CSV from results.html</h3>
+    <ol>
+      <li>Open a results.html page for RCS-enabled benchmarks</li>
+      <li>Select "Export merged CSV" in the toolbar</li>
+      <li>Load the downloading .csv file normally in callstats.html</li>
+    </ol>
+    <h3>Aggregated raw txt output</h3>
     <ol>
       <li>Install scipy, e.g. <code>sudo aptitude install python-scipy</code>
       <li>Check out a known working version of webpagereply:
