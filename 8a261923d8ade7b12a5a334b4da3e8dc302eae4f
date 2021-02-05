@@ -16,6 +16,41 @@
       "message": "Hi Georg, hi Santiago:\nHere is the move of CodeRef to never serialized. Many files are touched because JSFunction::code/set_code() is so popular.\n\nI followed this ruleset:\n* Use acquire loads if I don\u0027t know if the function will be called on the background or main thread.\n* Use relaxed loads if it\u0027s clear that it\u0027s called on the main thread.\n* Prefer release stores\n* Use relaxed stores if I know something about what is being stored (ie, it\u0027s a builtin or is being loaded from the feedback vector, where I ensured optimized code is always release stored into).\n\nthanks for the look,\n--Michael",
       "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b749873a_a2b6397a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-05T13:18:56Z",
+      "side": 1,
+      "message": "We should use the original accessors (not always-relaxed ones) in code that\u0027s only called from the main thread. That way we are likely to get TSAN complaints when someone starts using that code from the background and we can then check if that code would even be safe to run on the background. (I had misunderstood that until recently.)",
+      "parentUuid": "a65a282e_ac9bf7e3",
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc490539_681fc4cc",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-05T13:18:56Z",
+      "side": 1,
+      "message": "Please keep sorting.",
+      "revId": "8a261923d8ade7b12a5a334b4da3e8dc302eae4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
