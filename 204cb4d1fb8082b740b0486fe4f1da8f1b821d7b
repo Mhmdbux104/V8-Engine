@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "052ebed2_abcbe828",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-05T13:48:55Z",
+      "side": 1,
+      "message": "Discussed this with Toon offline. Strong roots do not help with Toon\u0027s use case because we need to track and fix an interior pointer.\n\nI\u0027ll go ahead with this CL.",
+      "parentUuid": "b3d21c6f_c6267e7d",
+      "revId": "204cb4d1fb8082b740b0486fe4f1da8f1b821d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f13fee_a88b262a",
