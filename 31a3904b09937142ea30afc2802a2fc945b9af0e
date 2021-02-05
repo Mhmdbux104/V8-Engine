@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89286c82_301480ff",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Everything is inlined in the header, so we don\u0027t need the export.",
+      "parentUuid": "0c68922b_c52fb17a",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b7fe159_e291d65f",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 15
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-05T12:20:38Z",
       "side": 1,
       "message": "nit: Move before if branch? you need to set the param anyway.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dc4fd0_8c692924",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "It\u0027s unfortunately not easily visible, but without young generation, we fall through to kNone which doesn\u0027t require the heap to be set.",
+      "parentUuid": "5b7fe159_e291d65f",
       "range": {
         "startLine": 174,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1134a4_9162498b",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e71a76c_9b49b041",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bad1fe0_3ca781ad",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e436e36_556b3191",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bad1fe0_3ca781ad",
+      "range": {
+        "startLine": 257,
+        "startChar": 37,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4e310c_cdce9741",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-02-05T12:20:38Z",
       "side": 1,
       "message": "local_data is a reference. Why treat it like a pointer?",
+      "range": {
+        "startLine": 382,
+        "startChar": 40,
+        "endLine": 382,
+        "endChar": 42
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a1a149_b3a74a06",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Done... Because I didn\u0027t compile YG for the last version I uploaded.",
+      "parentUuid": "2e4e310c_cdce9741",
       "range": {
         "startLine": 382,
         "startChar": 40,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f0febca_d32c40dc",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "We actually don\u0027t have an implementation in cppgc because it\u0027s a JS reference. We want the version for slot that is not on heap but do not want to emit a YG barrier.\n\nWe should actually use V8 JS primitives here but it is more convenient to use the cppgc helpers as the GCs are aligned.",
+      "parentUuid": "667cd2e5_83954bd7",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8356b48d_ba68f351",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 15
@@ -169,6 +313,30 @@
       "writtenOn": "2021-02-05T12:20:38Z",
       "side": 1,
       "message": "Should this be V8_LIKELY or did you mean that if got past the global check above then we are likely marking?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b625d549_c034221c",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Removed this one. The idea was that it\u0027s likely that we are marking because we don\u0027t have many threads/Isolates. That\u0027s not future proof though.",
+      "parentUuid": "8356b48d_ba68f351",
       "range": {
         "startLine": 116,
         "startChar": 8,
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fba0067_c69cf2c1",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bc0c97ef_b17b2205",
+      "range": {
+        "startLine": 147,
+        "startChar": 43,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04de1b3_ad68986a",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-02-05T12:20:38Z",
       "side": 1,
       "message": "nit: Why is this change needed?",
+      "range": {
+        "startLine": 457,
+        "startChar": 18,
+        "endLine": 457,
+        "endChar": 38
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9f4c66_fb7ca720",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T12:37:39Z",
+      "side": 1,
+      "message": "Because we have an exact barrier here: We know slot and have a value, so we don\u0027t need a callback.",
+      "parentUuid": "e04de1b3_ad68986a",
       "range": {
         "startLine": 457,
         "startChar": 18,
