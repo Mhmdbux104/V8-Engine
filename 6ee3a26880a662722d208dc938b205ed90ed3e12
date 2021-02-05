@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10fc8efe_de21464d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-05T13:57:35Z",
+      "side": 1,
+      "message": "Nico didn\u0027t like that. At least now it\u0027s encapsulated in this method.",
+      "parentUuid": "440e1826_ba81a045",
+      "range": {
+        "startLine": 308,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "6ee3a26880a662722d208dc938b205ed90ed3e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5e4ed4d_db7a6f73",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 18
@@ -94,6 +118,30 @@
       "writtenOn": "2021-02-05T13:50:55Z",
       "side": 1,
       "message": "Can we add a comment explaining kBackgroundSerializedHeapObject? Fine to do in a follow-up when removing kPossiblyBackgroundSerializedHeapObject if that\u0027s happening soon.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "6ee3a26880a662722d208dc938b205ed90ed3e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9161578_ef2c0b38",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-05T13:57:35Z",
+      "side": 1,
+      "message": "Yes that\u0027s my plan. Will update this whole comment then.",
+      "parentUuid": "b5e722d6_7fb69ffe",
       "range": {
         "startLine": 68,
         "startChar": 0,
