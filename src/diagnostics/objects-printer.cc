@@ -1389,7 +1389,7 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {  // NOLINT
   os << "\n - name: " << Brief(shared().Name());
 
   // Print Builtin name for builtin functions
-  int builtin_index = code().builtin_index();
+  int builtin_index = code(kRelaxedLoad).builtin_index();
   if (Builtins::IsBuiltinId(builtin_index)) {
     os << "\n - builtin: " << isolate->builtins()->name(builtin_index);
   }
@@ -1398,8 +1398,8 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {  // NOLINT
      << shared().internal_formal_parameter_count();
   os << "\n - kind: " << shared().kind();
   os << "\n - context: " << Brief(context());
-  os << "\n - code: " << Brief(code());
-  if (code().kind() == CodeKind::FOR_TESTING) {
+  os << "\n - code: " << Brief(code(kRelaxedLoad));
+  if (code(kRelaxedLoad).kind() == CodeKind::FOR_TESTING) {
     os << "\n - FOR_TESTING";
   } else if (ActiveTierIsIgnition()) {
     os << "\n - interpreted";

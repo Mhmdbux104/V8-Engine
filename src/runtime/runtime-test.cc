@@ -328,7 +328,8 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   // function has.
   if (!function->is_compiled()) {
     DCHECK(function->shared().IsInterpreted());
-    function->set_code(*BUILTIN_CODE(isolate, InterpreterEntryTrampoline));
+    function->set_code(*BUILTIN_CODE(isolate, InterpreterEntryTrampoline),
+                       kRelaxedStore);
   }
 
   JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
@@ -558,12 +559,12 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
   }
 
   if (function->HasAttachedOptimizedCode()) {
-    if (function->code().marked_for_deoptimization()) {
+    if (function->code(kRelaxedLoad).marked_for_deoptimization()) {
       status |= static_cast<int>(OptimizationStatus::kMarkedForDeoptimization);
     } else {
       status |= static_cast<int>(OptimizationStatus::kOptimized);
     }
-    if (function->code().is_turbofanned()) {
+    if (function->code(kRelaxedLoad).is_turbofanned()) {
       status |= static_cast<int>(OptimizationStatus::kTurboFanned);
     }
   }
@@ -945,7 +946,7 @@ RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
   CHECK(func->is_compiled() ||
         Compiler::Compile(func, Compiler::KEEP_EXCEPTION, &is_compiled_scope));
   StdoutStream os;
-  func->code().Print(os);
+  func->code(kRelaxedLoad).Print(os);
   os << std::endl;
 #endif  // DEBUG
   return ReadOnlyRoots(isolate).undefined_value();
@@ -1183,9 +1184,10 @@ RUNTIME_FUNCTION(Runtime_IsWasmCode) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(JSFunction, function, 0);
   bool is_js_to_wasm =
-      function.code().kind() == CodeKind::JS_TO_WASM_FUNCTION ||
-      (function.code().is_builtin() &&
-       function.code().builtin_index() == Builtins::kGenericJSToWasmWrapper);
+      function.code(kRelaxedLoad).kind() == CodeKind::JS_TO_WASM_FUNCTION ||
+      (function.code(kRelaxedLoad).is_builtin() &&
+       function.code(kRelaxedLoad).builtin_index() ==
+           Builtins::kGenericJSToWasmWrapper);
   return isolate->heap()->ToBoolean(is_js_to_wasm);
 }
 

@@ -418,7 +418,7 @@ TEST(OptimizedCodeSharing1) {
           !CcTest::i_isolate()->use_optimizer());
     CHECK(fun2->HasAttachedOptimizedCode() ||
           !CcTest::i_isolate()->use_optimizer());
-    CHECK_EQ(fun1->code(), fun2->code());
+    CHECK_EQ(fun1->code(kRelaxedLoad), fun2->code(kRelaxedLoad));
   }
 }
 
