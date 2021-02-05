@@ -56,6 +56,30 @@
       },
       "revId": "497b5d1d007a10c53a4e499ec204c9ef7d789561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f059c5b2_15bc42a0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-05T01:07:11Z",
+      "side": 1,
+      "message": "History, as there was some common setup code for all these cases. It\u0027s not needed, but I forgot to merge a cleanup I did for ia32, where I define a \u0027input\u0027 local to reduce all the calls to instr-\u003eInputAt(1), so I will keep the if-else structure. WDYT?",
+      "parentUuid": "c273d614_4465ba31",
+      "range": {
+        "startLine": 2279,
+        "startChar": 8,
+        "endLine": 2279,
+        "endChar": 41
+      },
+      "revId": "497b5d1d007a10c53a4e499ec204c9ef7d789561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
