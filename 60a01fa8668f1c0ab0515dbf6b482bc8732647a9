@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c1c644_53ed826a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Thanks a lot. I ran the tests now locally with young generation as well. I refactored the code a bit and introduced `SetAndReturnType()` which should reduce clutter even further.",
+      "revId": "60a01fa8668f1c0ab0515dbf6b482bc8732647a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

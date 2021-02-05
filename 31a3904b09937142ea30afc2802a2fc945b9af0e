@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc4e14f_7e598104",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Not possible as DisallowGarbageCollectionScope requires a HeapHandle which is what this callback returns :)",
+      "parentUuid": "33271ba2_52ef771f",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c68922b_c52fb17a",
@@ -149,6 +173,30 @@
       "writtenOn": "2021-02-05T12:45:58Z",
       "side": 1,
       "message": "Can we make this version more consistent with the other one by inverting this condition?",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 66
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6d7719_d9004677",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f0e1fc_7d42c4e9",
       "range": {
         "startLine": 173,
         "startChar": 4,
@@ -253,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6023cf_88100222",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f16a990_f55cce90",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8fe4037_762157e9",
@@ -266,6 +338,30 @@
       "writtenOn": "2021-02-05T12:45:58Z",
       "side": 1,
       "message": "also set  params.value_offset \u003d 0; ?",
+      "range": {
+        "startLine": 208,
+        "startChar": 27,
+        "endLine": 208,
+        "endChar": 28
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a742b3_1eded3db",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "params are 0 initialized, added a comment.",
+      "parentUuid": "f8fe4037_762157e9",
       "range": {
         "startLine": 208,
         "startChar": 27,
@@ -394,6 +490,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab6b7fc_6a444fb9",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "The callback() return value tells us whether we are marking or not, so we cannot avoid calling the callback. Using the assignment return value makes this harder to read.",
+      "parentUuid": "d45bedf6_a943dad4",
+      "range": {
+        "startLine": 257,
+        "startChar": 37,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5345568d_14eda23a",
@@ -407,6 +527,30 @@
       "writtenOn": "2021-02-05T12:45:58Z",
       "side": 1,
       "message": "Can we initialize start together with params.heap? (I am probably missing something here)",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 23
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4408c6d7_e538a232",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5345568d_14eda23a",
       "range": {
         "startLine": 370,
         "startChar": 6,
@@ -477,6 +621,30 @@
       "writtenOn": "2021-02-05T12:45:58Z",
       "side": 1,
       "message": "Callback cannot allocate and GC",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57508f00_11350b1d",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edfe15f4_d77efc47",
       "range": {
         "startLine": 101,
         "startChar": 12,
@@ -618,6 +786,30 @@
       "writtenOn": "2021-02-05T12:45:58Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b83258_59ff6fe4",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-05T14:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b10570_f7a6360d",
       "range": {
         "startLine": 138,
         "startChar": 12,
