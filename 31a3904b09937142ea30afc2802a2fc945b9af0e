@@ -16,6 +16,213 @@
       "message": "This is now ready. It\u0027s unfortunately a little bite more complicated but it reflects what we need in Blink right now.",
       "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c68922b_c52fb17a",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "nit: This will probably need V8_EXPORT (same as WriteBarrierTypeForNonCagedHeapPolicy) when we try to build with young generation.",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7fe159_e291d65f",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "nit: Move before if branch? you need to set the param anyway.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e71a76c_9b49b041",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "V8_UNLIKELY?",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bad1fe0_3ca781ad",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "nit: callback could go through TLS. Call it once and remember the result?\ne.g. \"subtle::HeapState::IsMarking(params.heap \u003d callback())\"",
+      "range": {
+        "startLine": 257,
+        "startChar": 37,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4e310c_cdce9741",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "local_data is a reference. Why treat it like a pointer?",
+      "range": {
+        "startLine": 382,
+        "startChar": 40,
+        "endLine": 382,
+        "endChar": 42
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667cd2e5_83954bd7",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "Why can we no longer use the implementation in WriteBarrier?\nThe implementation here seems equivalent to the ones there.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8356b48d_ba68f351",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "Should this be V8_LIKELY or did you mean that if got past the global check above then we are likely marking?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0c97ef_b17b2205",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "nit: Please add comment that this works because object should point to GCed object and large objects can\u0027t have mixins (otherwise an interior pointer to a large object could break this).",
+      "range": {
+        "startLine": 147,
+        "startChar": 43,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04de1b3_ad68986a",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:20:38Z",
+      "side": 1,
+      "message": "nit: Why is this change needed?",
+      "range": {
+        "startLine": 457,
+        "startChar": 18,
+        "endLine": 457,
+        "endChar": 38
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
