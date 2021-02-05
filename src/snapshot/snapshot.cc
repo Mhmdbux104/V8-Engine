@@ -252,7 +252,7 @@ void Snapshot::ClearReconstructableDataForSerialization(
 
     // Also, clear out feedback vectors and recompilable code.
     if (fun.CanDiscardCompiled()) {
-      fun.set_code(*BUILTIN_CODE(isolate, CompileLazy));
+      fun.set_code(*BUILTIN_CODE(isolate, CompileLazy), kRelaxedStore);
     }
     if (!fun.raw_feedback_cell().value().IsUndefined()) {
       fun.raw_feedback_cell().set_value(

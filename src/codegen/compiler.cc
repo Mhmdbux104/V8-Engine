@@ -1058,9 +1058,10 @@ Handle<Code> ContinuationForConcurrentOptimization(
     // code.
     if (!function->HasAttachedOptimizedCode()) {
       DCHECK(function->feedback_vector().has_optimized_code());
-      function->set_code(function->feedback_vector().optimized_code());
+      function->set_code(function->feedback_vector().optimized_code(),
+                         kRelaxedStore);
     }
-    return handle(function->code(), isolate);
+    return handle(function->code(kRelaxedLoad), isolate);
   }
   return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
 }
@@ -1862,7 +1863,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
   }
 
   // Install code on closure.
-  function->set_code(*code);
+  function->set_code(*code, kReleaseStore);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -1933,7 +1934,7 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
   }
 
   if (!IsForNativeContextIndependentCachingOnly(code_kind)) {
-    function->set_code(*code);
+    function->set_code(*code, kReleaseStore);
   }
 
   // Check postconditions on success.
@@ -3081,7 +3082,8 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
       InsertCodeIntoCompilationCache(isolate, compilation_info);
       CompilerTracer::TraceCompletedJob(isolate, compilation_info);
       if (should_install_code_on_function) {
-        compilation_info->closure()->set_code(*compilation_info->code());
+        compilation_info->closure()->set_code(*compilation_info->code(),
+                                              kReleaseStore);
       }
       return CompilationJob::SUCCEEDED;
     }
@@ -3089,7 +3091,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
 
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
-  compilation_info->closure()->set_code(shared->GetCode());
+  compilation_info->closure()->set_code(shared->GetCode(), kRelaxedStore);
   // Clear the InOptimizationQueue marker, if it exists.
   if (UsesOptimizationMarker(code_kind) &&
       compilation_info->closure()->IsInOptimizationQueue()) {
@@ -3121,7 +3123,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
         // Caching of optimized code enabled and optimized code found.
         DCHECK(!code.marked_for_deoptimization());
         DCHECK(function->shared().is_compiled());
-        function->set_code(code);
+        function->set_code(code, kRelaxedStore);
       }
     }
 

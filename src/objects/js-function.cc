@@ -24,13 +24,13 @@ CodeKinds JSFunction::GetAttachedCodeKinds() const {
   // Note: There's a special case when bytecode has been aged away. After
   // flushing the bytecode, the JSFunction will still have the interpreter
   // entry trampoline attached, but the bytecode is no longer available.
-  if (code().is_interpreter_trampoline_builtin()) {
+  if (code(kRelaxedLoad).is_interpreter_trampoline_builtin()) {
     result |= CodeKindFlag::INTERPRETED_FUNCTION;
   }
 
-  const CodeKind kind = code().kind();
+  const CodeKind kind = code(kRelaxedLoad).kind();
   if (!CodeKindIsOptimizedJSFunction(kind) ||
-      code().marked_for_deoptimization()) {
+      code(kRelaxedLoad).marked_for_deoptimization()) {
     DCHECK_EQ((result & ~kJSFunctionCodeKindsMask), 0);
     return result;
   }
@@ -107,12 +107,13 @@ bool HighestTierOf(CodeKinds kinds, CodeKind* highest_tier) {
 bool JSFunction::ActiveTierIsIgnition() const {
   if (!shared().HasBytecodeArray()) return false;
   bool result = (GetActiveTier() == CodeKind::INTERPRETED_FUNCTION);
-  DCHECK_IMPLIES(result,
-                 code().is_interpreter_trampoline_builtin() ||
-                     (CodeKindIsOptimizedJSFunction(code().kind()) &&
-                      code().marked_for_deoptimization()) ||
-                     (code().builtin_index() == Builtins::kCompileLazy &&
-                      shared().IsInterpreted()));
+  DCHECK_IMPLIES(
+      result,
+      code(kRelaxedLoad).is_interpreter_trampoline_builtin() ||
+          (CodeKindIsOptimizedJSFunction(code(kRelaxedLoad).kind()) &&
+           code(kRelaxedLoad).marked_for_deoptimization()) ||
+          (code(kRelaxedLoad).builtin_index() == Builtins::kCompileLazy &&
+           shared().IsInterpreted()));
   return result;
 }
 
@@ -171,7 +172,7 @@ bool JSFunction::CanDiscardCompiled() const {
   //
   // Note that when the function has not yet been compiled we also return
   // false; that's fine, since nothing must be discarded in that case.
-  if (CodeKindIsOptimizedJSFunction(code().kind())) return true;
+  if (CodeKindIsOptimizedJSFunction(code(kRelaxedLoad).kind())) return true;
   CodeKinds result = GetAvailableCodeKinds();
   return (result & kJSFunctionCodeKindsMask) != 0;
 }

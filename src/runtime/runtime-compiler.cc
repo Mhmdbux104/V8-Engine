@@ -68,7 +68,7 @@ Object CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   // As a post-condition of CompileOptimized, the function *must* be compiled,
   // i.e. the installed Code object must not be the CompileLazy builtin.
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->code(kRelaxedLoad);
 }
 
 void TryInstallNCICode(Isolate* isolate, Handle<JSFunction> function,
@@ -81,7 +81,9 @@ void TryInstallNCICode(Isolate* isolate, Handle<JSFunction> function,
 
   Handle<Code> code;
   if (sfi->TryGetCachedCode(isolate).ToHandle(&code)) {
-    function->set_code(*code);
+    // TODO(mvstanton): Ensure that code stored into the cache has been
+    // release stored.
+    function->set_code(*code, kRelaxedStore);
     JSFunction::EnsureFeedbackVector(function, is_compiled_scope);
     if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);
   }
@@ -117,7 +119,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     TryInstallNCICode(isolate, function, sfi, &is_compiled_scope);
   }
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->code(kRelaxedLoad);
 }
 
 RUNTIME_FUNCTION(Runtime_TryInstallNCICode) {
@@ -129,7 +131,7 @@ RUNTIME_FUNCTION(Runtime_TryInstallNCICode) {
   IsCompiledScope is_compiled_scope(*sfi, isolate);
   TryInstallNCICode(isolate, function, sfi, &is_compiled_scope);
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->code(kRelaxedLoad);
 }
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized_Concurrent) {
@@ -163,7 +165,7 @@ RUNTIME_FUNCTION(Runtime_FunctionFirstExecution) {
   function->feedback_vector().ClearOptimizationMarker();
   // Return the code to continue execution, we don't care at this point whether
   // this is for lazy compilation or has been eagerly complied.
-  return function->code();
+  return function->code(kRelaxedLoad);
 }
 
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
@@ -175,7 +177,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
 
   function->feedback_vector().EvictOptimizedCodeMarkedForDeoptimization(
       function->shared(), "Runtime_HealOptimizedCodeSlot");
-  return function->code();
+  return function->code(kRelaxedLoad);
 }
 
 RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
@@ -206,9 +208,10 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
     SharedFunctionInfo::DiscardCompiled(isolate, shared);
   }
   shared->set_is_asm_wasm_broken(true);
-  DCHECK(function->code() ==
+  DCHECK(function->code(kRelaxedLoad) ==
          isolate->builtins()->builtin(Builtins::kInstantiateAsmJs));
-  function->set_code(isolate->builtins()->builtin(Builtins::kCompileLazy));
+  function->set_code(isolate->builtins()->builtin(Builtins::kCompileLazy),
+                     kRelaxedStore);
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }
@@ -408,7 +411,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
   }
 
   if (!function->HasAttachedOptimizedCode()) {
-    function->set_code(function->shared().GetCode());
+    function->set_code(function->shared().GetCode(), kRelaxedStore);
   }
   return Object();
 }
