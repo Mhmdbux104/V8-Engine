@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54591ec9_647ee3d6",
+        "filename": "src/builtins/torque-csa-header-includes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd243dd2_48194dbb",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8d2706_83cc0ea2",
@@ -428,6 +446,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c64218_33f218b4",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "moved things to objects-debug.cc",
+      "parentUuid": "5d1162ea_81317d2e",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8414114d_70df8714",
@@ -547,6 +583,24 @@
       "side": 1,
       "message": "That\u0027s totally ok - we do have such canonical objects which are \"logically empty\"  \n but properly formed otherwise: empty_property_array, empty_property_dictionary, etc.\nYou can add it in a follow-up CL where you\u0027ll start using it.",
       "parentUuid": "3edcd781_1283d933",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c268cbf5_fc6e9bf9",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa3dc2a6_5d589507",
       "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -888,6 +942,24 @@
       "side": 1,
       "message": "AFAICT in 99.9% cases int xxxOffset means the offset in bytes from the object start address (untagged).\nI\u0027m fine with landing this as is and discuss/cleanup this in a follow-up CLs.",
       "parentUuid": "6d57bb80_d69886a6",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39ffc3d_ab29c1a9",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3c5766a_1af08b09",
       "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

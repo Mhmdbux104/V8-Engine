@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fe7929_cee5dfc7",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960bc5d0_730654b0",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "9baf8214607b05096c1ed4c0c4e0b77b2478fa61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e70c7f9_c8e376fc",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-05T08:35:03Z",
       "side": 1,
       "message": "Please move this whole comment down to the class definition.",
+      "revId": "9baf8214607b05096c1ed4c0c4e0b77b2478fa61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8330b6_280d48c0",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-05T12:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e70c7f9_c8e376fc",
       "revId": "9baf8214607b05096c1ed4c0c4e0b77b2478fa61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
