@@ -1734,7 +1734,6 @@ void TranslatedState::EnsurePropertiesAllocatedAndMarked(
     Representation representation = descriptors->GetDetails(i).representation();
     if (!index.is_inobject() &&
         (representation.IsDouble() || representation.IsHeapObject())) {
-      CHECK(!map->IsUnboxedDoubleField(index));
       int outobject_index = index.outobject_array_index();
       int array_index = outobject_index * kTaggedSize;
       object_storage->set(array_index, kStoreHeapObject);
@@ -1772,9 +1771,7 @@ void TranslatedState::EnsureJSObjectAllocated(TranslatedValue* slot,
         (representation.IsDouble() || representation.IsHeapObject())) {
       CHECK_GE(index.index(), FixedArray::kHeaderSize / kTaggedSize);
       int array_index = index.index() * kTaggedSize - FixedArray::kHeaderSize;
-      uint8_t marker = map->IsUnboxedDoubleField(index) ? kStoreUnboxedDouble
-                                                        : kStoreHeapObject;
-      object_storage->set(array_index, marker);
+      object_storage->set(array_index, kStoreHeapObject);
     }
   }
   slot->set_storage(object_storage);

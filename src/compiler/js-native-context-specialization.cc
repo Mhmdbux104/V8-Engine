@@ -2469,7 +2469,6 @@ JSNativeContextSpecialization::BuildPropertyStore(
         value = effect =
             graph()->NewNode(simplified()->CheckNumber(FeedbackSource()), value,
                              effect, control);
-        if (!field_index.is_inobject() || !FLAG_unbox_double_fields) {
           if (access_info.HasTransitionMap()) {
             // Allocate a HeapNumber for the new property.
             AllocationBuilder a(jsgraph(), effect, control);
@@ -2506,7 +2505,6 @@ JSNativeContextSpecialization::BuildPropertyStore(
             field_access.name = MaybeHandle<Name>();
             field_access.machine_type = MachineType::Float64();
           }
-        }
         if (store_to_existing_constant_field) {
           DCHECK(!access_info.HasTransitionMap());
           // If the field is constant check that the value we are going
