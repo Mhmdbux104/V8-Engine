@@ -87,6 +87,13 @@ void VisitRR(InstructionSelector* selector, InstructionCode opcode,
                  g.UseRegister(node->InputAt(0)));
 }
 
+void VisitRRUnique(InstructionSelector* selector, InstructionCode opcode,
+                   Node* node) {
+  ArmOperandGenerator g(selector);
+  selector->Emit(opcode, g.DefineAsRegister(node),
+                 g.UseUniqueRegister(node->InputAt(0)));
+}
+
 void VisitRRR(InstructionSelector* selector, InstructionCode opcode,
               Node* node) {
   ArmOperandGenerator g(selector);
@@ -2700,6 +2707,14 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(S128Xor, kArmS128Xor)                             \
   V(S128AndNot, kArmS128AndNot)
 
+#define SIMD_DOUBLE_PRECISION_CONVERSION(V) \
+  V(F64x2ConvertLowI32x4S)                  \
+  V(F64x2ConvertLowI32x4U)                  \
+  V(I32x4TruncSatF64x2SZero)                \
+  V(I32x4TruncSatF64x2UZero)                \
+  V(F32x4DemoteF64x2Zero)                   \
+  V(F64x2PromoteLowF32x4)
+
 void InstructionSelector::VisitI32x4DotI16x8S(Node* node) {
   ArmOperandGenerator g(this);
   InstructionOperand temps[] = {g.TempSimd128Register()};
@@ -3148,6 +3163,17 @@ void InstructionSelector::VisitTruncateFloat32ToUint32(Node* node) {
 
   Emit(opcode, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
 }
+
+// These double precision conversion instructions require that the source be
+// unique because we overwrite the low D/S register twice.
+#define SIMD_VISIT_DOUBLE_PRECISION_CONVERSION(OP)  \
+  void InstructionSelector::Visit##OP(Node* node) { \
+    VisitRRUnique(this, kArm##OP, node);            \
+  }
+
+SIMD_DOUBLE_PRECISION_CONVERSION(SIMD_VISIT_DOUBLE_PRECISION_CONVERSION)
+#undef SIMD_VISIT_DOUBLE_PRECISION_CONVERSION
+#undef SIMD_DOUBLE_PRECISION_CONVERSION
 
 // static
 MachineOperatorBuilder::Flags

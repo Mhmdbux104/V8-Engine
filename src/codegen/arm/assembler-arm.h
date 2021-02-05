@@ -1415,6 +1415,50 @@ class LoadStoreLaneParams {
       : low_op(laneidx < lanes), sz(sz), laneidx(laneidx % lanes) {}
 };
 
+// Helper that provides a src/dst register that is a low Q register. It uses a
+// scratch register to guarantee this if the passed in |reg| is not a low Q.
+// Depending on the register is used as a src or dst, it will copy to/from the
+// scratch in the constructor/desctructor, respectively. This is useful for code
+// sequences that need Q registers that map to S registers.
+// Use the UseLowQForDst or UseLowQForSrc defined below.
+template <bool is_dst>
+class V8_NODISCARD UseLowQ {
+ public:
+  explicit UseLowQ(Assembler* assm, QwNeonRegister reg, QwNeonRegister scratch)
+      : assm_(assm), dst_(reg), scratch_(scratch) {
+    DCHECK_GT(8, scratch.code());
+    use_scratch_ = reg.code() > 7;
+    if (use_scratch_ && !is_dst) {
+      assm_->vmov(scratch_, reg);
+    }
+  }
+
+  ~UseLowQ() {
+    if (use_scratch_ && is_dst) {
+      assm_->vmov(dst_, scratch_);
+    }
+  }
+
+  QwNeonRegister reg() { return use_scratch_ ? scratch_ : dst_; }
+
+  LowDwVfpRegister low() {
+    return LowDwVfpRegister::from_code(reg().code() * 2);
+  }
+
+  LowDwVfpRegister high() {
+    return LowDwVfpRegister::from_code(reg().code() * 2 + 1);
+  }
+
+ private:
+  Assembler* assm_;
+  QwNeonRegister dst_;
+  QwNeonRegister scratch_;
+  bool use_scratch_;
+};
+
+using UseLowQForDst = UseLowQ</*is_dst=*/true>;
+using UseLowQForSrc = UseLowQ</*is_dst=*/false>;
+
 }  // namespace internal
 }  // namespace v8
 
