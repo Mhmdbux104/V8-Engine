@@ -514,6 +514,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1915e6a5_67435fab",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T14:23:57Z",
+      "side": 1,
+      "message": "I missed that this was already within the branch for IsAnyIncrementalOrConcurrentMarking. I thought calling the callback happened before checking the global flag. It\u0027s fine as it is.",
+      "parentUuid": "eab6b7fc_6a444fb9",
+      "range": {
+        "startLine": 257,
+        "startChar": 37,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5345568d_14eda23a",
