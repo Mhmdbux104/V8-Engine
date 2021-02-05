@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd243dd2_48194dbb",
+        "filename": "src/builtins/torque-csa-header-includes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "Indeed, a lot of object definitions are included indirectly.\nOk, please ignore my comment and remove FIXME.",
+      "parentUuid": "0059bba4_00d88816",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a8d2706_83cc0ea2",
         "filename": "src/handles/handles.h",
         "patchSetId": 2
@@ -394,6 +412,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d1162ea_81317d2e",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "I\u0027d say it depends on what will that main implementation do. I looked at the big CL and I think your verifier fits objects-debug.cc.\n\nBTW, you might consider using FLAG_enable_slow_asserts machinery (or SLOW_DCHECKs) instead of slow_checks flag. Another option would be to extract some slow checks into a separate predicate, like DescriptorArray::IsSortedNoDuplicates().",
+      "parentUuid": "79d67af1_cc344d16",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8414114d_70df8714",
         "filename": "src/objects/swiss-name-dictionary.h",
         "patchSetId": 2
@@ -499,6 +535,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa3dc2a6_5d589507",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "That\u0027s totally ok - we do have such canonical objects which are \"logically empty\"  \n but properly formed otherwise: empty_property_array, empty_property_dictionary, etc.\nYou can add it in a follow-up CL where you\u0027ll start using it.",
+      "parentUuid": "3edcd781_1283d933",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20a90f4c_9a9d518c",
         "filename": "src/objects/swiss-name-dictionary.h",
         "patchSetId": 2
@@ -575,6 +629,24 @@
       "side": 1,
       "message": "Done. I\u0027ve also clarified what memory is uninitialized in the PropertyDetails and meta table.",
       "parentUuid": "3455e97c_7dada2bf",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d087b79_a3132253",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5db26ee1_ee33eb3c",
       "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -743,6 +815,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba435e24_9ebb4286",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b97f5224_3d2eddaf",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7635bdbf_dadbc480",
@@ -780,6 +876,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3c5766a_1af08b09",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "AFAICT in 99.9% cases int xxxOffset means the offset in bytes from the object start address (untagged).\nI\u0027m fine with landing this as is and discuss/cleanup this in a follow-up CLs.",
+      "parentUuid": "6d57bb80_d69886a6",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6169ae6_cd5f2e44",
         "filename": "src/objects/swiss-name-dictionary.h",
         "patchSetId": 2
@@ -809,6 +923,24 @@
       "side": 1,
       "message": "I don\u0027t quite understand. Why wouldn\u0027t we need the capacity-independent methods? Because they should be constants rather than methods, or because we should be using the Torque-generated ones? The capacity-independent offset constants generated by Torque seem to be correct (as opposed to the context-dependent ones, as discussed in chat). But I didn\u0027t want to mix the Torque-generated ones with the ones custom-defined by me.",
       "parentUuid": "e6169ae6_cd5f2e44",
+      "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d1025b_1c0fb10e",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "I think I forgot to remove this comment after we discussed this offline.\nSo originally I meant the former - because the constant offsets should be defined via Torque class definitions, but then I realized that having these methods will help us adapt the implementation for other hash table shapes.",
+      "parentUuid": "b024e294_3c19d74d",
       "revId": "b401e2e5d26839daa8bd5b001ae863f71d386ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

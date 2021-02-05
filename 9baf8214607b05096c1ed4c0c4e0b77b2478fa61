@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960bc5d0_730654b0",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "Let\u0027s think of/discuss a better way of describing the object shape. Currently it\u0027s a bit confusing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "9baf8214607b05096c1ed4c0c4e0b77b2478fa61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e70c7f9_c8e376fc",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-05T08:35:03Z",
+      "side": 1,
+      "message": "Please move this whole comment down to the class definition.",
+      "revId": "9baf8214607b05096c1ed4c0c4e0b77b2478fa61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
