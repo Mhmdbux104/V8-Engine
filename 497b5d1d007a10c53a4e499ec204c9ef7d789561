@@ -16,6 +16,46 @@
       "message": "As I\u0027ve made a lot of changes since the last review, I will hold off on landing this until tomorrow AM PST.",
       "revId": "497b5d1d007a10c53a4e499ec204c9ef7d789561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcfc17a_c00b5489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-05T00:10:38Z",
+      "side": 1,
+      "message": "still LGTM, have a small question on the nested if/else, not blocking. Please wait for Georg+Andreas to take a look again :) ",
+      "revId": "497b5d1d007a10c53a4e499ec204c9ef7d789561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c273d614_4465ba31",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-05T00:10:38Z",
+      "side": 1,
+      "message": "I might be missing something, why did you decide to nest this entire section inside the else clause?\nThe previous single-level if/else works similarly, right?",
+      "range": {
+        "startLine": 2279,
+        "startChar": 8,
+        "endLine": 2279,
+        "endChar": 41
+      },
+      "revId": "497b5d1d007a10c53a4e499ec204c9ef7d789561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
