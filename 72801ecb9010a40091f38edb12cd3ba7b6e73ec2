@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdd4f0b_6b7b5676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-05T12:00:52Z",
+      "side": 1,
+      "message": "Already added Yang for the underlying bits :-)",
+      "parentUuid": "3fecb709_b60678d9",
+      "revId": "72801ecb9010a40091f38edb12cd3ba7b6e73ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa0f64d_9fa484ec",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-05T11:49:29Z",
       "side": 1,
       "message": "q: As I am no longer that familiar with V8 stuff, is `inferred_name.length()` guaranteed to be equal to both the length of one byte, as well as two byte vector?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 40
+      },
+      "revId": "72801ecb9010a40091f38edb12cd3ba7b6e73ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fd2b89_7c056161",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-05T12:00:52Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "9aa0f64d_9fa484ec",
       "range": {
         "startLine": 523,
         "startChar": 0,
