@@ -6,6 +6,10 @@
 
 namespace string {
 
+const kFlagStringSlices: constexpr bool generates 'FLAG_string_slices';
+const kSlicedStringMinLength:
+    constexpr uintptr generates 'SlicedString::kMinLength';
+
 namespace runtime {
 extern transitioning runtime ToString(Context, JSAny): String;
 }
@@ -42,9 +46,6 @@ transitioning macro ToStringImpl(context: Context, o: JSAny): String {
 transitioning builtin ToString(context: Context, o: JSAny): String {
   return ToStringImpl(context, o);
 }
-
-extern macro StringBuiltinsAssembler::SubString(
-    String, uintptr, uintptr): String;
 
 // ES6 #sec-string.prototype.tostring
 transitioning javascript builtin

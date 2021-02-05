@@ -4,6 +4,75 @@
 
 namespace string {
 
+extern macro AllocateSlicedOneByteString(uint32, String, Smi): String;
+extern macro AllocateSlicedTwoByteString(uint32, String, Smi): String;
+
+macro AllocateSlicedString(
+    _slice: ConstSlice<char8>, sliceParent: String, sliceParentOffset: intptr,
+    length: uintptr, offset: uintptr): String {
+  return AllocateSlicedOneByteString(
+      Convert<uint32>(length), sliceParent,
+      Convert<Smi>(sliceParentOffset + Signed(offset)));
+}
+
+macro AllocateSlicedString(
+    _slice: ConstSlice<char16>, sliceParent: String, sliceParentOffset: intptr,
+    length: uintptr, offset: uintptr): String {
+  return AllocateSlicedTwoByteString(
+      Convert<uint32>(length), sliceParent,
+      Convert<Smi>(sliceParentOffset + Signed(offset)));
+}
+
+macro AllocAndCopyStringCharacters(
+    slice: ConstSlice<char8>, start: uintptr, length: uintptr): String {
+  return AllocateSeqOneByteString(
+      Convert<uint32>(length),
+      slice.Iterator(Signed(start), Signed(start + length)));
+}
+
+macro AllocAndCopyStringCharacters(
+    slice: ConstSlice<char16>, start: uintptr, length: uintptr): String {
+  return AllocateSeqTwoByteString(
+      Convert<uint32>(length),
+      slice.Iterator(Signed(start), Signed(start + length)));
+}
+
+macro SubStringInlineImpl<T: type>(
+    s: StringSlice<T>, start: uintptr, end: uintptr): String {
+  assert(start <= end && end <= Convert<uintptr>(s.slice.length));
+
+  const substrLength = end - start;
+  if (substrLength == 0) return kEmptyString;
+  if (substrLength == 1)
+    return StringFromSingleCharCode(*s.slice.AtIndex(start));
+
+  if constexpr (kFlagStringSlices) {
+    // Allocate new sliced string.
+    if (substrLength >= kSlicedStringMinLength) {
+      return AllocateSlicedString(
+          s.slice, s.parentString, s.parentOffset, substrLength, start);
+    }
+  }
+
+  return AllocAndCopyStringCharacters(s.slice, start, substrLength);
+}
+
+macro SubStringInline(s: String, start: uintptr, end: uintptr): String {
+  if (start == 0 && s.length_uintptr == end) return s;
+  try {
+    StringToStringSlice(s) otherwise OneByte, TwoByte;
+  } label OneByte(s: StringSlice<char8>) {
+    return SubStringInlineImpl(s, start, end);
+  } label TwoByte(s: StringSlice<char16>) {
+    return SubStringInlineImpl(s, start, end);
+  }
+}
+
+builtin StringSubstring(implicit context: Context)(
+    s: String, from: intptr, to: intptr): String {
+  return SubStringInline(s, Unsigned(from), Unsigned(to));
+}
+
 // ES6 #sec-string.prototype.substring
 transitioning javascript builtin StringPrototypeSubstring(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
@@ -24,6 +93,6 @@ transitioning javascript builtin StringPrototypeSubstring(
     end = start;
     start = tmp;
   }
-  return SubString(string, start, end);
+  return SubStringInline(string, start, end);
 }
 }
