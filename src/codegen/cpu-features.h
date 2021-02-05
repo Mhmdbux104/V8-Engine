@@ -99,6 +99,8 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
     return supported_;
   }
 
+  static bool supports_wasm_simd_128_;
+
   static bool IsSupported(CpuFeature f) {
     return (supported_ & (1u << f)) != 0;
   }
