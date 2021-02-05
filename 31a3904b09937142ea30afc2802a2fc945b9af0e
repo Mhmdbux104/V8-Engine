@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33271ba2_52ef771f",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:59:31Z",
+      "side": 1,
+      "message": "+1.\nShould we wrap calling the callback with a DisallowGarbageCollectionScope in debug builds to enforce that the callback doesn\u0027t allocate/GC?",
+      "parentUuid": "177f35a7_b55c3e96",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c68922b_c52fb17a",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 15
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Everything is inlined in the header, so we don\u0027t need the export.",
       "parentUuid": "0c68922b_c52fb17a",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53555ea3_4081c9c4",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:59:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89286c82_301480ff",
       "range": {
         "startLine": 117,
         "startChar": 6,
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "It\u0027s unfortunately not easily visible, but without young generation, we fall through to kNone which doesn\u0027t require the heap to be set.",
       "parentUuid": "5b7fe159_e291d65f",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41a049b_6f56bda2",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:59:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54dc4fd0_8c692924",
       "range": {
         "startLine": 174,
         "startChar": 6,
@@ -298,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45bedf6_a943dad4",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:59:31Z",
+      "side": 1,
+      "message": "nit: If we keep the call within the branch condition and move the assignment into the condition as well we can avoid calling the callback when not marking.",
+      "parentUuid": "7e436e36_556b3191",
+      "range": {
+        "startLine": 257,
+        "startChar": 37,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5345568d_14eda23a",
@@ -428,6 +524,30 @@
       "side": 1,
       "message": "We actually don\u0027t have an implementation in cppgc because it\u0027s a JS reference. We want the version for slot that is not on heap but do not want to emit a YG barrier.\n\nWe should actually use V8 JS primitives here but it is more convenient to use the cppgc helpers as the GCs are aligned.",
       "parentUuid": "667cd2e5_83954bd7",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "31a3904b09937142ea30afc2802a2fc945b9af0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eba267f_950433b1",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-05T12:59:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f0febca_d32c40dc",
       "range": {
         "startLine": 107,
         "startChar": 2,
