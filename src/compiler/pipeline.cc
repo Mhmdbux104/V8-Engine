@@ -56,6 +56,7 @@
 #include "src/compiler/load-elimination.h"
 #include "src/compiler/loop-analysis.h"
 #include "src/compiler/loop-peeling.h"
+#include "src/compiler/loop-unrolling.h"
 #include "src/compiler/loop-variable-optimizer.h"
 #include "src/compiler/machine-graph-verifier.h"
 #include "src/compiler/machine-operator-reducer.h"
@@ -1733,6 +1734,18 @@ struct LoopPeelingPhase {
   }
 };
 
+struct WasmLoopUnrollingPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(WasmLoopUnrolling)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    LoopTree* loop_tree = LoopFinder::BuildLoopTree(
+        data->graph(), &data->info()->tick_counter(), temp_zone);
+    LoopUnroller(data->graph(), data->common(), loop_tree, temp_zone,
+                 data->source_positions(), data->node_origins())
+        .Unroll();
+  }
+};
+
 struct LoopExitEliminationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(LoopExitElimination)
 
@@ -3187,6 +3200,10 @@ void Pipeline::GenerateCodeForWasmFunction(
   pipeline.RunPrintAndVerify("V8.WasmMachineCode", true);
 
   if (FLAG_wasm_loop_unrolling) {
+    pipeline.Run<LateGraphTrimmingPhase>();
+    pipeline.RunPrintAndVerify(LateGraphTrimmingPhase::phase_name(), true);
+    pipeline.Run<WasmLoopUnrollingPhase>();
+    pipeline.RunPrintAndVerify("V8.WasmLoopUnrolling", true);
     pipeline.Run<LoopExitEliminationPhase>();
     pipeline.RunPrintAndVerify("V8.LoopExitEliminationPhase", true);
   }
