@@ -16,6 +16,69 @@
       "message": "Hello,\n\nThis is an initial implementation of using a global variable to check Simd support in builtins.\nAre the changes acceptable?",
       "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d83df7e_60d28093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-05T23:39:20Z",
+      "side": 1,
+      "message": "LGTM with a nit on adding a comment, and also using `NumRegs`. Please wait for Clemens to take a look, thanks!",
+      "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c30970_3a643864",
+        "filename": "src/builtins/s390/builtins-s390.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-05T23:39:20Z",
+      "side": 1,
+      "message": "nit: Could use `NumRegs` (same implementation but slightly clearer and shorter).",
+      "range": {
+        "startLine": 2481,
+        "startChar": 25,
+        "endLine": 2481,
+        "endChar": 52
+      },
+      "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f4ec38_09085ebe",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-05T23:39:20Z",
+      "side": 1,
+      "message": "I think this should have some sort of comment indicating that it is only used for certain archs to query at runtime in builtins. Other callers should use CpuFeatures::SupportWasmSimd128()",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
