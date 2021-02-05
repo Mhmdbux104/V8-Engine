@@ -4199,10 +4199,6 @@ void NativeContextData::Serialize(JSHeapBroker* broker) {
   DCHECK_NULL(name##_);                                                       \
   name##_ = broker->GetOrCreateData(context->name());                         \
   if (!name##_->should_access_heap()) {                                       \
-    if (name##_->IsMap() &&                                                   \
-        !InstanceTypeChecker::IsContext(name##_->AsMap()->instance_type())) { \
-      name##_->AsMap()->SerializeConstructor(broker);                         \
-    }                                                                         \
     if (name##_->IsJSFunction()) {                                            \
       name##_->AsJSFunction()->Serialize(broker);                             \
     }                                                                         \
