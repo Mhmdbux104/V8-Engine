@@ -160,6 +160,24 @@
       "parentUuid": "8d643f1d_d20d7357",
       "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0d79c5_51acc196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-05T13:15:41Z",
+      "side": 1,
+      "message": "Uploaded patchset following the offline discussion.",
+      "parentUuid": "6988233c_3662060a",
+      "revId": "182c1dde04d79a1764cc0de0c99c08075fdca48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
