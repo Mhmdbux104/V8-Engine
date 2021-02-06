@@ -45,19 +45,6 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, FixedArrayBase> {
   DECL_PRINTER(ScopeInfo)
   DECL_VERIFIER(ScopeInfo)
 
-  // For refactoring, clone some FixedArray member functions. Eventually this
-  // class will stop pretending to be a FixedArray, but we're not quite there.
-  inline Object get(int index) const;
-  inline Object get(IsolateRoot isolate, int index) const;
-  // Setter that doesn't need write barrier.
-  inline void set(int index, Smi value);
-  // Setter with explicit barrier mode.
-  inline void set(int index, Object value,
-                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void CopyElements(Isolate* isolate, int dst_index, ScopeInfo src,
-                           int src_index, int len, WriteBarrierMode mode);
-  inline ObjectSlot RawFieldOfElementAt(int index);
-
   class BodyDescriptor;
 
   // Return the type of this scope.
@@ -284,27 +271,16 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, FixedArrayBase> {
   bool IsEmpty() const;
 
  private:
-  int ContextLocalNamesIndex() const;
-  int ContextLocalInfosIndex() const;
-  int SavedClassVariableInfoIndex() const;
-  int ReceiverInfoIndex() const;
-  int FunctionNameInfoIndex() const;
-  int InferredFunctionNameIndex() const;
-  int PositionInfoIndex() const;
-  int OuterScopeInfoIndex() const;
-  V8_EXPORT_PRIVATE int LocalsBlockListIndex() const;
-  int ModuleInfoIndex() const;
-  int ModuleVariableCountIndex() const;
-  int ModuleVariablesIndex() const;
-
   static bool NeedsPositionInfo(ScopeType type);
 
-  // Converts byte offsets within the object to FixedArray-style indices.
-  static constexpr int ConvertOffsetToIndex(int offset) {
-    int index = (offset - FixedArray::kHeaderSize) / kTaggedSize;
-    CONSTEXPR_DCHECK(FixedArray::OffsetOfElementAt(index) == offset);
-    return index;
-  }
+  // Raw access by offset, used during initialization.
+  int GetSmi(int offset) const;
+  void SetSmi(int offset, int value);
+  void SetObject(int offset, Object value,
+                 WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  void CopyElements(Isolate* isolate, int dst_offset, ScopeInfo src,
+                    int src_offset, int len_bytes);
 
   enum class BootstrappingType { kScript, kFunction, kNative };
   static Handle<ScopeInfo> CreateForBootstrapping(Isolate* isolate,
@@ -322,8 +298,12 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, FixedArrayBase> {
                       InitializationFlag* init_flag = nullptr,
                       MaybeAssignedFlag* maybe_assigned_flag = nullptr);
 
-  static const int kFunctionNameEntries = 2;
-  static const int kPositionInfoEntries = 2;
+  static const int kFunctionNameEntries =
+      TorqueGeneratedFunctionNameInfoOffsets::kSize / kTaggedSize;
+  static const int kPositionInfoEntries =
+      TorqueGeneratedPositionInfoOffsets::kSize / kTaggedSize;
+  static const int kModuleVariableEntryLength =
+      TorqueGeneratedModuleVariableOffsets::kSize / kTaggedSize;
 
   // Properties of variables.
   DEFINE_TORQUE_GENERATED_VARIABLE_PROPERTIES()

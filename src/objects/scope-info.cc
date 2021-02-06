@@ -15,23 +15,19 @@
 #include "src/objects/string-set-inl.h"
 #include "src/roots/roots.h"
 
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 namespace v8 {
 namespace internal {
 
-// An entry in ModuleVariableEntries consists of several slots:
-enum ModuleVariableEntryOffset {
-  kModuleVariableNameOffset,
-  kModuleVariableIndexOffset,
-  kModuleVariablePropertiesOffset,
-  kModuleVariableEntryLength  // Sentinel value.
-};
-
 #ifdef DEBUG
 bool ScopeInfo::Equals(ScopeInfo other) const {
-  if (length() != other.length()) return false;
-  for (int index = 0; index < length(); ++index) {
-    Object entry = get(index);
-    Object other_entry = other.get(index);
+  if (AllocatedSize() != other.AllocatedSize()) return false;
+  for (int offset = HeapObject::kHeaderSize; offset < AllocatedSize();
+       offset += kTaggedSize) {
+    Object entry = TaggedField<Object>::load(*this, offset);
+    Object other_entry = TaggedField<Object>::load(other, offset);
     if (entry.IsSmi()) {
       if (entry != other_entry) return false;
     } else {
@@ -164,6 +160,7 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
                                             scope->AsModuleScope()->module());
   }
 
+  // Length in number of tagged slots.
   const int length = kVariablePartIndex + 2 * context_local_count +
                      (should_save_class_variable_index ? 1 : 0) +
                      (has_receiver ? 1 : 0) +
@@ -177,7 +174,6 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
 
   Handle<ScopeInfo> scope_info_handle =
       isolate->factory()->NewScopeInfo(length);
-  int index = kVariablePartIndex;
   {
     DisallowGarbageCollection no_gc;
     ScopeInfo scope_info = *scope_info_handle;
@@ -228,11 +224,21 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
     scope_info.set_parameter_count(parameter_count);
     scope_info.set_context_local_count(context_local_count);
 
+    // Jump ahead to set the number of module variables so that we can use range
+    // DCHECKs when setting module variables.
+    if (scope->is_module_scope()) {
+      scope_info.set_module_variable_count(0, module_vars_count);
+    }
+
+    // For the rest of this function, we manually count the current offset and
+    // store raw values to avoid the cost of repeatedly computing offsets from
+    // flags and context_local_count. DCHECKs help ensure that the offsets stay
+    // properly lined up.
+
     // Add context locals' names and info, module variables' names and info.
     // Context locals are added using their index.
-    int context_local_base = index;
-    int context_local_info_base = context_local_base + context_local_count;
-    int module_var_entry = scope_info.ModuleVariableCountIndex() + 1;
+    int context_local_info_base_offset = scope_info.ContextLocalInfosOffset();
+    int module_var_offset = scope_info.ModuleVariablesOffset();
 
     for (Variable* var : *scope->locals()) {
       switch (var->location()) {
@@ -249,25 +255,35 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
               IsStaticFlagBit::encode(var->is_static_flag());
-          scope_info.set(context_local_base + local_index, *var->name(), mode);
-          scope_info.set(context_local_info_base + local_index,
-                         Smi::FromInt(info));
+
+          // It's okay to use this setter; context_local_names is the first
+          // variable-size field so its offset is constant.
+          scope_info.set_context_local_names(local_index, *var->name(), mode);
+
+          scope_info.SetSmi(
+              context_local_info_base_offset + local_index * kTaggedSize, info);
           break;
         }
         case VariableLocation::MODULE: {
-          scope_info.set(module_var_entry + kModuleVariableNameOffset,
-                         *var->name(), mode);
-          scope_info.set(module_var_entry + kModuleVariableIndexOffset,
-                         Smi::FromInt(var->index()));
+          scope_info.SetObject(
+              module_var_offset +
+                  TorqueGeneratedModuleVariableOffsets::kNameOffset,
+              *var->name());
+          scope_info.SetSmi(
+              module_var_offset +
+                  TorqueGeneratedModuleVariableOffsets::kIndexOffset,
+              var->index());
           uint32_t properties =
               VariableModeBits::encode(var->mode()) |
               InitFlagBit::encode(var->initialization_flag()) |
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
               IsStaticFlagBit::encode(var->is_static_flag());
-          scope_info.set(module_var_entry + kModuleVariablePropertiesOffset,
-                         Smi::FromInt(properties));
-          module_var_entry += kModuleVariableEntryLength;
+          scope_info.SetSmi(
+              module_var_offset +
+                  TorqueGeneratedModuleVariableOffsets::kPropertiesOffset,
+              properties);
+          module_var_offset += TorqueGeneratedModuleVariableOffsets::kSize;
           break;
         }
         default:
@@ -287,10 +303,10 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
         Variable* parameter = scope->AsDeclarationScope()->parameter(i);
         if (parameter->location() != VariableLocation::CONTEXT) continue;
         int index = parameter->index() - scope->ContextHeaderLength();
-        int info_index = context_local_info_base + index;
-        int info = Smi::ToInt(scope_info.get(info_index));
+        int info_offset = context_local_info_base_offset + index * kTaggedSize;
+        int info = scope_info.GetSmi(info_offset);
         info = ParameterNumberBits::update(info, i);
-        scope_info.set(info_index, Smi::FromInt(info));
+        scope_info.SetSmi(info_offset, info);
       }
 
       // TODO(verwaest): Remove this unnecessary entry.
@@ -304,36 +320,43 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
               IsStaticFlagBit::encode(var->is_static_flag());
-          scope_info.set(context_local_base + local_index, *var->name(), mode);
-          scope_info.set(context_local_info_base + local_index,
-                         Smi::FromInt(info));
+
+          // It's okay to use this setter; context_local_names is the first
+          // variable-size field so its offset is constant.
+          scope_info.set_context_local_names(local_index, *var->name(), mode);
+
+          scope_info.SetSmi(
+              context_local_info_base_offset + local_index * kTaggedSize, info);
         }
       }
     }
 
-    index += 2 * context_local_count;
+    int offset =
+        kContextLocalNamesOffset + 2 * context_local_count * kTaggedSize;
 
-    DCHECK_EQ(index, scope_info.SavedClassVariableInfoIndex());
+    DCHECK_EQ(offset, scope_info.SavedClassVariableInfoOffset());
     // If the scope is a class scope and has used static private methods, save
     // the context slot index of the class variable.
     // Store the class variable index.
     if (should_save_class_variable_index) {
       Variable* class_variable = scope->AsClassScope()->class_variable();
       DCHECK_EQ(class_variable->location(), VariableLocation::CONTEXT);
-      scope_info.set(index++, Smi::FromInt(class_variable->index()));
+      scope_info.SetSmi(offset, class_variable->index());
+      offset += kTaggedSize;
     }
 
     // If the receiver is allocated, add its index.
-    DCHECK_EQ(index, scope_info.ReceiverInfoIndex());
+    DCHECK_EQ(offset, scope_info.ReceiverInfoOffset());
     if (has_receiver) {
       int var_index = scope->AsDeclarationScope()->receiver()->index();
-      scope_info.set(index++, Smi::FromInt(var_index));
+      scope_info.SetSmi(offset, var_index);
+      offset += kTaggedSize;
       // ?? DCHECK(receiver_info != CONTEXT || var_index ==
       // scope_info->ContextLength() - 1);
     }
 
     // If present, add the function variable name and its index.
-    DCHECK_EQ(index, scope_info.FunctionNameInfoIndex());
+    DCHECK_EQ(offset, scope_info.FunctionNameInfoOffset());
     if (has_function_name) {
       Variable* var = scope->AsDeclarationScope()->function_var();
       int var_index = -1;
@@ -342,43 +365,57 @@ Handle<ScopeInfo> ScopeInfo::Create(LocalIsolate* isolate, Zone* zone,
         var_index = var->index();
         name = *var->name();
       }
-      scope_info.set(index++, name, mode);
-      scope_info.set(index++, Smi::FromInt(var_index));
+      scope_info.SetObject(offset + TorqueGeneratedFunctionNameInfoOffsets::
+                                        kFunctionVariableNameOffset,
+                           name, mode);
+      scope_info.SetSmi(offset +
+                            TorqueGeneratedFunctionNameInfoOffsets::
+                                kFunctionVariableContextOrStackSlotIndexOffset,
+                        var_index);
+      offset += TorqueGeneratedFunctionNameInfoOffsets::kSize;
       DCHECK(function_name_info != VariableAllocationInfo::CONTEXT ||
              var_index == scope_info.ContextLength() - 1);
     }
 
-    DCHECK_EQ(index, scope_info.InferredFunctionNameIndex());
+    DCHECK_EQ(offset, scope_info.InferredFunctionNameOffset());
     if (has_inferred_function_name) {
       // The inferred function name is taken from the SFI.
-      index++;
+      offset += kTaggedSize;
     }
 
-    DCHECK_EQ(index, scope_info.PositionInfoIndex());
+    DCHECK_EQ(offset, scope_info.PositionInfoOffset());
     if (has_position_info) {
-      scope_info.set(index++, Smi::FromInt(scope->start_position()));
-      scope_info.set(index++, Smi::FromInt(scope->end_position()));
+      scope_info.SetSmi(
+          offset + TorqueGeneratedPositionInfoOffsets::kStartOffset,
+          scope->start_position());
+      scope_info.SetSmi(offset + TorqueGeneratedPositionInfoOffsets::kEndOffset,
+                        scope->end_position());
+      offset += TorqueGeneratedPositionInfoOffsets::kSize;
     }
 
     // If present, add the outer scope info.
-    DCHECK(index == scope_info.OuterScopeInfoIndex());
+    DCHECK_EQ(offset, scope_info.OuterScopeInfoOffset());
     if (has_outer_scope_info) {
-      scope_info.set(index++, *outer_scope.ToHandleChecked(), mode);
+      scope_info.SetObject(offset, *outer_scope.ToHandleChecked(), mode);
+      offset += kTaggedSize;
     }
 
     // Module-specific information (only for module scopes).
     if (scope->is_module_scope()) {
-      DCHECK_EQ(index, scope_info.ModuleInfoIndex());
-      scope_info.set(index++, *module_info);
-      DCHECK_EQ(index, scope_info.ModuleVariableCountIndex());
-      scope_info.set(index++, Smi::FromInt(module_vars_count));
-      DCHECK_EQ(index, scope_info.ModuleVariablesIndex());
+      DCHECK_EQ(offset, scope_info.ModuleInfoOffset());
+      scope_info.SetObject(offset, *module_info);
+      offset += kTaggedSize;
+      DCHECK_EQ(offset, scope_info.ModuleVariableCountOffset());
+      // Module variable count was already written above.
+      offset += kTaggedSize;
+      DCHECK_EQ(offset, scope_info.ModuleVariablesOffset());
       // The variable entries themselves have already been written above.
-      index += kModuleVariableEntryLength * module_vars_count;
+      offset += TorqueGeneratedModuleVariableOffsets::kSize * module_vars_count;
     }
+
+    DCHECK_EQ(offset, scope_info.AllocatedSize());
   }
 
-  DCHECK_EQ(index, scope_info_handle->length());
   DCHECK_EQ(parameter_count, scope_info_handle->ParameterCount());
   DCHECK_EQ(scope->num_heap_slots(), scope_info_handle->ContextLength());
   return scope_info_handle;
@@ -426,16 +463,17 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
   scope_info->set_parameter_count(0);
   scope_info->set_context_local_count(0);
 
-  int index = kVariablePartIndex;
-  DCHECK_EQ(index, scope_info->ReceiverInfoIndex());
-  DCHECK_EQ(index, scope_info->FunctionNameInfoIndex());
-  DCHECK_EQ(index, scope_info->InferredFunctionNameIndex());
-  DCHECK_EQ(index, scope_info->PositionInfoIndex());
-  DCHECK(index == scope_info->OuterScopeInfoIndex());
+  int offset = kContextLocalNamesOffset;
+  DCHECK_EQ(offset, scope_info->ReceiverInfoOffset());
+  DCHECK_EQ(offset, scope_info->FunctionNameInfoOffset());
+  DCHECK_EQ(offset, scope_info->InferredFunctionNameOffset());
+  DCHECK_EQ(offset, scope_info->PositionInfoOffset());
+  DCHECK_EQ(offset, scope_info->OuterScopeInfoOffset());
   if (has_outer_scope_info) {
-    scope_info->set(index++, *outer_scope.ToHandleChecked());
+    scope_info->SetObject(offset, *outer_scope.ToHandleChecked());
+    offset += kTaggedSize;
   }
-  DCHECK_EQ(index, scope_info->length());
+  DCHECK_EQ(offset, scope_info->AllocatedSize());
   DCHECK_EQ(0, scope_info->ParameterCount());
   DCHECK_EQ(scope_info->ContextHeaderLength(), scope_info->ContextLength());
   return scope_info;
@@ -505,14 +543,16 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   scope_info->set_parameter_count(parameter_count);
   scope_info->set_context_local_count(context_local_count);
 
-  int index = kVariablePartIndex;
+  int offset = kContextLocalNamesOffset;
 
   // Here we add info for context-allocated "this".
-  DCHECK_EQ(index, scope_info->ContextLocalNamesIndex());
+  DCHECK_EQ(offset, scope_info->ContextLocalNamesOffset());
   if (context_local_count) {
-    scope_info->set(index++, ReadOnlyRoots(isolate).this_string());
+    scope_info->set_context_local_names(0,
+                                        ReadOnlyRoots(isolate).this_string());
+    offset += kTaggedSize;
   }
-  DCHECK_EQ(index, scope_info->ContextLocalInfosIndex());
+  DCHECK_EQ(offset, scope_info->ContextLocalInfosOffset());
   if (context_local_count > 0) {
     const uint32_t value =
         VariableModeBits::encode(VariableMode::kConst) |
@@ -520,31 +560,44 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
         MaybeAssignedFlagBit::encode(kNotAssigned) |
         ParameterNumberBits::encode(ParameterNumberBits::kMax) |
         IsStaticFlagBit::encode(IsStaticFlag::kNotStatic);
-    scope_info->set(index++, Smi::FromInt(value));
+    scope_info->SetSmi(offset, value);
+    offset += kTaggedSize;
   }
 
   // And here we record that this scopeinfo binds a receiver.
-  DCHECK_EQ(index, scope_info->ReceiverInfoIndex());
+  DCHECK_EQ(offset, scope_info->ReceiverInfoOffset());
   if (has_receiver) {
     const int receiver_index = scope_info->ContextHeaderLength();
-    scope_info->set(index++, Smi::FromInt(receiver_index));
+    scope_info->SetSmi(offset, receiver_index);
+    offset += kTaggedSize;
   }
 
-  DCHECK_EQ(index, scope_info->FunctionNameInfoIndex());
+  DCHECK_EQ(offset, scope_info->FunctionNameInfoOffset());
   if (is_empty_function) {
-    scope_info->set(index++, *isolate->factory()->empty_string());
-    scope_info->set(index++, Smi::zero());
+    scope_info->SetObject(
+        offset +
+            TorqueGeneratedFunctionNameInfoOffsets::kFunctionVariableNameOffset,
+        *isolate->factory()->empty_string());
+    scope_info->SetSmi(offset +
+                           TorqueGeneratedFunctionNameInfoOffsets::
+                               kFunctionVariableContextOrStackSlotIndexOffset,
+                       0);
+    offset += TorqueGeneratedFunctionNameInfoOffsets::kSize;
   }
-  DCHECK_EQ(index, scope_info->InferredFunctionNameIndex());
+  DCHECK_EQ(offset, scope_info->InferredFunctionNameOffset());
   if (has_inferred_function_name) {
-    scope_info->set(index++, *isolate->factory()->empty_string());
+    scope_info->SetObject(offset, *isolate->factory()->empty_string());
+    offset += kTaggedSize;
   }
-  DCHECK_EQ(index, scope_info->PositionInfoIndex());
+  DCHECK_EQ(offset, scope_info->PositionInfoOffset());
   // Store dummy position to be in sync with the {scope_type}.
-  scope_info->set(index++, Smi::zero());
-  scope_info->set(index++, Smi::zero());
-  DCHECK_EQ(index, scope_info->OuterScopeInfoIndex());
-  DCHECK_EQ(index, scope_info->length());
+  scope_info->SetSmi(offset + TorqueGeneratedPositionInfoOffsets::kStartOffset,
+                     0);
+  scope_info->SetSmi(offset + TorqueGeneratedPositionInfoOffsets::kEndOffset,
+                     0);
+  offset += TorqueGeneratedPositionInfoOffsets::kSize;
+  DCHECK_EQ(offset, scope_info->OuterScopeInfoOffset());
+  DCHECK_EQ(offset, scope_info->AllocatedSize());
   DCHECK_EQ(scope_info->ParameterCount(), parameter_count);
   if (is_empty_function || is_native_context) {
     DCHECK_EQ(scope_info->ContextLength(), 0);
@@ -554,6 +607,39 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
   }
 
   return scope_info;
+}
+
+int ScopeInfo::GetSmi(int offset) const {
+  DCHECK_LT(static_cast<unsigned>(offset),
+            static_cast<unsigned>(AllocatedSize()));
+  return TaggedField<Smi>::Relaxed_Load(*this, offset).value();
+}
+
+void ScopeInfo::SetSmi(int offset, int value) {
+  DCHECK_LT(static_cast<unsigned>(offset),
+            static_cast<unsigned>(AllocatedSize()));
+  RELAXED_WRITE_FIELD(*this, offset, Smi::FromInt(value));
+}
+
+void ScopeInfo::SetObject(int offset, Object value, WriteBarrierMode mode) {
+  DCHECK_LT(static_cast<unsigned>(offset),
+            static_cast<unsigned>(AllocatedSize()));
+  RELAXED_WRITE_FIELD(*this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+}
+
+void ScopeInfo::CopyElements(Isolate* isolate, int dst_offset, ScopeInfo src,
+                             int src_offset, int len_bytes) {
+  if (len_bytes == 0) return;
+  DCHECK_LE(dst_offset + len_bytes, AllocatedSize());
+  DCHECK_LE(src_offset + len_bytes, src.AllocatedSize());
+  DCHECK(IsAligned(len_bytes, kTaggedSize));
+  DisallowGarbageCollection no_gc;
+
+  ObjectSlot dst_slot(RawField(dst_offset));
+  ObjectSlot src_slot(src.RawField(src_offset));
+  isolate->heap()->CopyRange(*this, dst_slot, src_slot, len_bytes / kTaggedSize,
+                             WriteBarrierMode::UPDATE_WRITE_BARRIER);
 }
 
 // static
@@ -566,26 +652,24 @@ Handle<ScopeInfo> ScopeInfo::RecreateWithBlockList(
       isolate->factory()->NewScopeInfo(original->length() + 1);
 
   // Copy the static part first and update the flags to include the
-  // blocklist field, so {LocalsBlockListIndex} returns the correct value.
-  scope_info->CopyElements(isolate, 0, *original, 0, kVariablePartIndex,
-                           WriteBarrierMode::UPDATE_WRITE_BARRIER);
-  scope_info->set_flags(
-      HasLocalsBlockListBit::update(scope_info->Flags(), true));
+  // blocklist field, so {LocalsBlockListOffset} returns the correct value.
+  scope_info->set_flags(HasLocalsBlockListBit::update(original->Flags(), true));
+  scope_info->set_parameter_count(original->parameter_count());
+  scope_info->set_context_local_count(original->context_local_count());
 
   // Copy the dynamic part including the provided blocklist:
   //   1) copy all the fields up to the blocklist index
   //   2) add the blocklist
   //   3) copy the remaining fields
   scope_info->CopyElements(
-      isolate, kVariablePartIndex, *original, kVariablePartIndex,
-      scope_info->LocalsBlockListIndex() - kVariablePartIndex,
-      WriteBarrierMode::UPDATE_WRITE_BARRIER);
+      isolate, kContextLocalNamesOffset, *original, kContextLocalNamesOffset,
+      scope_info->LocalsBlockListOffset() - kContextLocalNamesOffset);
   scope_info->set_locals_block_list(0, *blocklist);
   scope_info->CopyElements(
-      isolate, scope_info->LocalsBlockListIndex() + 1, *original,
-      scope_info->LocalsBlockListIndex(),
-      scope_info->length() - scope_info->LocalsBlockListIndex() - 1,
-      WriteBarrierMode::UPDATE_WRITE_BARRIER);
+      isolate, scope_info->LocalsBlockListOffset() + kTaggedSize, *original,
+      scope_info->LocalsBlockListOffset(),
+      scope_info->AllocatedSize() - scope_info->LocalsBlockListOffset() -
+          kTaggedSize);
   return scope_info;
 }
 
@@ -847,15 +931,13 @@ int ScopeInfo::ModuleIndex(String name, VariableMode* mode,
   DCHECK_NOT_NULL(maybe_assigned_flag);
 
   int module_vars_count = module_variable_count(0);
-  int entry = ModuleVariablesIndex();
   for (int i = 0; i < module_vars_count; ++i) {
-    String var_name = String::cast(get(entry + kModuleVariableNameOffset));
+    String var_name = module_variables_name(i);
     if (name.Equals(var_name)) {
       int index;
       ModuleVariable(i, nullptr, &index, mode, init_flag, maybe_assigned_flag);
       return index;
     }
-    entry += kModuleVariableEntryLength;
   }
 
   return 0;
@@ -875,11 +957,11 @@ int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
 
   if (scope_info.IsEmpty()) return -1;
 
-  int start = scope_info.ContextLocalNamesIndex();
-  int end = start + scope_info.context_local_count();
-  for (int i = start; i < end; ++i) {
-    if (name != scope_info.get(i)) continue;
-    int var = i - start;
+  int context_local_count = scope_info.context_local_count();
+  for (int var = 0; var < context_local_count; ++var) {
+    if (name != scope_info.context_local_names(var)) {
+      continue;
+    }
     *mode = scope_info.ContextLocalMode(var);
     *is_static_flag = scope_info.ContextLocalIsStaticFlag(var);
     *init_flag = scope_info.ContextLocalInitFlag(var);
@@ -921,54 +1003,6 @@ int ScopeInfo::FunctionContextSlotIndex(String name) const {
 
 FunctionKind ScopeInfo::function_kind() const {
   return FunctionKindBits::decode(Flags());
-}
-
-int ScopeInfo::ContextLocalNamesIndex() const {
-  return ConvertOffsetToIndex(kContextLocalNamesOffset);
-}
-
-int ScopeInfo::ContextLocalInfosIndex() const {
-  return ConvertOffsetToIndex(ContextLocalInfosOffset());
-}
-
-int ScopeInfo::SavedClassVariableInfoIndex() const {
-  return ConvertOffsetToIndex(SavedClassVariableInfoOffset());
-}
-
-int ScopeInfo::ReceiverInfoIndex() const {
-  return ConvertOffsetToIndex(ReceiverInfoOffset());
-}
-
-int ScopeInfo::FunctionNameInfoIndex() const {
-  return ConvertOffsetToIndex(FunctionNameInfoOffset());
-}
-
-int ScopeInfo::InferredFunctionNameIndex() const {
-  return ConvertOffsetToIndex(InferredFunctionNameOffset());
-}
-
-int ScopeInfo::PositionInfoIndex() const {
-  return ConvertOffsetToIndex(PositionInfoOffset());
-}
-
-int ScopeInfo::OuterScopeInfoIndex() const {
-  return ConvertOffsetToIndex(OuterScopeInfoOffset());
-}
-
-int ScopeInfo::LocalsBlockListIndex() const {
-  return ConvertOffsetToIndex(LocalsBlockListOffset());
-}
-
-int ScopeInfo::ModuleInfoIndex() const {
-  return ConvertOffsetToIndex(ModuleInfoOffset());
-}
-
-int ScopeInfo::ModuleVariableCountIndex() const {
-  return ConvertOffsetToIndex(ModuleVariableCountOffset());
-}
-
-int ScopeInfo::ModuleVariablesIndex() const {
-  return ConvertOffsetToIndex(ModuleVariablesOffset());
 }
 
 void ScopeInfo::ModuleVariable(int i, String* name, int* index,
@@ -1147,3 +1181,5 @@ FixedArray SourceTextModuleInfo::RegularExportExportNames(int i) const {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
