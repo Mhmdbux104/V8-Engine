@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89caa77c_12ec67a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-06T08:53:17Z",
+      "side": 1,
+      "message": "lgtm for non-src/torque/ changes\nthanks!",
+      "revId": "1fab07348fe618e4046d78b7b1f703398f8b1bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa1e610_20025d23",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-06T08:53:17Z",
+      "side": 1,
+      "message": "Wow, what a name! ))\nIt looks like since we now have support for Torque structs we can remove some redundancy from struct fields\u0027 names.",
+      "range": {
+        "startLine": 917,
+        "startChar": 11,
+        "endLine": 917,
+        "endChar": 75
+      },
+      "revId": "1fab07348fe618e4046d78b7b1f703398f8b1bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
