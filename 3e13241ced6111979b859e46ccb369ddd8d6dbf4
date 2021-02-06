@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb0d67f_6d9d6b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Thanks for all the comments. All have been addressed in patch 16.",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

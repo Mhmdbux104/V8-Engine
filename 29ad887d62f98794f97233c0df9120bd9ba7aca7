@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1853f692_263f72b4",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "9a2c6860_9bd9b83c",
+      "range": {
+        "startLine": 517,
+        "startChar": 27,
+        "endLine": 517,
+        "endChar": 48
+      },
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32f0f92_3a581454",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0753f51b_4ca2d0e7",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "f32f0f92_3a581454",
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0980658a_a07ed29b",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-02-04T08:36:07Z",
       "side": 1,
       "message": "Please remove this leftover.",
+      "range": {
+        "startLine": 438,
+        "startChar": 26,
+        "endLine": 438,
+        "endChar": 48
+      },
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86d927d_e9059f94",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "0980658a_a07ed29b",
       "range": {
         "startLine": 438,
         "startChar": 26,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06a5195_f03a2b5b",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "997a3224_af685782",
+      "range": {
+        "startLine": 373,
+        "startChar": 30,
+        "endLine": 373,
+        "endChar": 52
+      },
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20600b02_ba1f1533",
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102d1cd9_9c1c6efb",
+        "filename": "test/cctest/test-helper-riscv.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Changed the names as recommended in patch 16.",
+      "parentUuid": "20600b02_ba1f1533",
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70fd6d7b_9be02014",
@@ -134,6 +242,24 @@
       "writtenOn": "2021-02-04T08:36:07Z",
       "side": 1,
       "message": "When referring to issues that are not in the v8 tracker, please just paste the whole URL.",
+      "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c66e3d_587eb8f7",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 15
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Resolved in patch 16.",
+      "parentUuid": "70fd6d7b_9be02014",
       "revId": "29ad887d62f98794f97233c0df9120bd9ba7aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

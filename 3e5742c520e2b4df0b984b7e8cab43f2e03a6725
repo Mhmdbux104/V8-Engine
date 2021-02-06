@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d942e3bd_175c5fb2",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "a43d9c05_ff21c50c",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760cf868_934f5cfa",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759bb84b_7f55e406",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Yes, it works. I removed RISCV from that case in patch 16.",
+      "parentUuid": "760cf868_934f5cfa",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fce4d32d_03a69974",
@@ -100,6 +136,24 @@
       "writtenOn": "2021-02-04T06:27:38Z",
       "side": 1,
       "message": "Also here TODO(RISCV)",
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b088e3_3afd1afb",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Removed in patch 16.",
+      "parentUuid": "fce4d32d_03a69974",
       "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -165,6 +219,30 @@
       "side": 1,
       "message": "I\u0027d suggest using full URLs to clarify. Indeed \u0027issues\u0027 mentioned in V8 code are expected to be on crbug.com.",
       "parentUuid": "6a0f0d1c_233f44d0",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "3e5742c520e2b4df0b984b7e8cab43f2e03a6725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae52861_a226050a",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 14
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-06T00:56:41Z",
+      "side": 1,
+      "message": "Addressed in patch 16.",
+      "parentUuid": "71283dc2_e428ab50",
       "range": {
         "startLine": 373,
         "startChar": 4,
