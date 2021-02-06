@@ -618,28 +618,47 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
   Jump(code, RelocInfo::CODE_TARGET);
 }
 
-static constexpr Register saved_regs[] = {rax, rcx, rdx, rbx, rbp, rsi,
-                                          rdi, r8,  r9,  r10, r11};
+namespace {
+static constexpr RegList kSavedRegs =
+    rax.code() | rcx.code() | rdx.code() | rbx.code() | rbp.code() |
+    rsi.code() | rdi.code() | r8.code() | r9.code() | r10.code() | r11.code();
 
-static constexpr int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
+// static constexpr int kNumberOfSavedRegs =
+// base::bits::CountPopulation(kSavedRegs); static constexpr int kStackAlignment
+// = 16; static constexpr int kStackAlignmentMask = kStackAlignment - 1;
+
+RegList SavedRegsWithExclusion(Register exclusion1, Register exclusion2,
+                               Register exclusion3) {
+  RegList regs = kSavedRegs;
+  if (exclusion1.is_valid()) {
+    regs &= ~exclusion1.code();
+    if (exclusion2.is_valid()) {
+      regs &= ~exclusion2.code();
+      if (exclusion3.is_valid()) {
+        regs &= ~exclusion3.code();
+      }
+    }
+  }
+  return regs;
+}
+
+}  // namespace
 
 int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion1,
                                                     Register exclusion2,
                                                     Register exclusion3) const {
-  int bytes = 0;
-  for (int i = 0; i < kNumberOfSavedRegs; i++) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      bytes += kSystemPointerSize;
-    }
-  }
+  RegList saved_regs =
+      SavedRegsWithExclusion(exclusion1, exclusion2, exclusion3);
+  int bytes = kSystemPointerSize * base::bits::CountPopulation(saved_regs);
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == kSaveFPRegs) {
     bytes += kDoubleSize * XMMRegister::kNumRegisters;
   }
 
+  // // Round up to a multiple of 16 bytes.
+  // return (bytes + kStackAlignmentMask) & -kStackAlignment;
   return bytes;
 }
 
@@ -648,14 +667,14 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   // We don't allow a GC during a store buffer overflow so there is no need to
   // store the registers in any particular way, but we do have to store and
   // restore them.
-  int bytes = 0;
-  for (int i = 0; i < kNumberOfSavedRegs; i++) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      pushq(reg);
-      bytes += kSystemPointerSize;
+  RegList saved_regs =
+      SavedRegsWithExclusion(exclusion1, exclusion2, exclusion3);
+  for (int i = 0; i < Register::kNumRegisters; i++) {
+    if (((1 << i) & saved_regs)) {
+      pushq(Register::from_code(i));
     }
   }
+  int bytes = kSystemPointerSize * base::bits::CountPopulation(saved_regs);
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == kSaveFPRegs) {
@@ -668,6 +687,10 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
     bytes += delta;
   }
 
+  // if ((bytes & kStackAlignmentMask) != 0) {
+  //   pushq(Immediate(0));
+  //   bytes += kSystemPointerSize;
+  // }
   return bytes;
 }
 
@@ -684,13 +707,14 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
     bytes += delta;
   }
 
-  for (int i = kNumberOfSavedRegs - 1; i >= 0; i--) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      popq(reg);
-      bytes += kSystemPointerSize;
+  RegList saved_regs =
+      SavedRegsWithExclusion(exclusion1, exclusion2, exclusion3);
+  for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
+    if (((1 << i) & saved_regs)) {
+      popq(Register::from_code(i));
     }
   }
+  bytes += kSystemPointerSize * base::bits::CountPopulation(saved_regs);
 
   return bytes;
 }
