@@ -618,29 +618,50 @@ void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
   Jump(code, RelocInfo::CODE_TARGET);
 }
 
-static constexpr Register saved_regs[] = {rax, rcx, rdx, rbx, rbp, rsi,
-                                          rdi, r8,  r9,  r10, r11};
+namespace {
 
-static constexpr int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
+// R12 to r15 are callee-saved on all platforms.
+static constexpr RegList kSavedRegs =
+    rax.bit() | rcx.bit() | rdx.bit() | rbx.bit() | rbp.bit() | rsi.bit() |
+    rdi.bit() | r8.bit() | r9.bit() | r10.bit() | r11.bit();
+
+RegList SavedRegsWithExclusions(Register exclusion1, Register exclusion2,
+                                Register exclusion3) {
+  RegList regs = kSavedRegs;
+  if (exclusion1.is_valid()) {
+    regs &= ~exclusion1.bit();
+    if (exclusion2.is_valid()) {
+      regs &= ~exclusion2.bit();
+      if (exclusion3.is_valid()) {
+        regs &= ~exclusion3.bit();
+      }
+    }
+  }
+  return regs;
+}
+
+int CountRegisterSlots(RegList saved_regs, SaveFPRegsMode fp_mode) {
+  int slots = base::bits::CountPopulation(saved_regs);
+
+  if (fp_mode == kSaveFPRegs) {
+    slots += XMMRegister::kNumRegisters;
+  }
+  return slots;
+}
+
+}  // namespace
 
 int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion1,
                                                     Register exclusion2,
                                                     Register exclusion3) const {
-  int bytes = 0;
-  for (int i = 0; i < kNumberOfSavedRegs; i++) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      bytes += kSystemPointerSize;
-    }
-  }
+  RegList saved_regs =
+      SavedRegsWithExclusions(exclusion1, exclusion2, exclusion3);
+  int slots = CountRegisterSlots(saved_regs, fp_mode);
 
-  // R12 to r15 are callee save on all platforms.
-  if (fp_mode == kSaveFPRegs) {
-    bytes += kDoubleSize * XMMRegister::kNumRegisters;
-  }
-
-  return bytes;
+  // Round up to a multiple of 2 slots.
+  slots = (slots + 1) & -2;
+  return slots * kSystemPointerSize;
 }
 
 int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
@@ -648,16 +669,20 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   // We don't allow a GC during a store buffer overflow so there is no need to
   // store the registers in any particular way, but we do have to store and
   // restore them.
-  int bytes = 0;
-  for (int i = 0; i < kNumberOfSavedRegs; i++) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      pushq(reg);
-      bytes += kSystemPointerSize;
+  RegList saved_regs =
+      SavedRegsWithExclusions(exclusion1, exclusion2, exclusion3);
+  int slots = CountRegisterSlots(saved_regs, fp_mode);
+  if (slots & 1) {
+    pushq(Immediate(0));
+    slots++;
+  }
+
+  for (int i = 0; i < Register::kNumRegisters; i++) {
+    if (((1 << i) & saved_regs)) {
+      pushq(Register::from_code(i));
     }
   }
 
-  // R12 to r15 are callee save on all platforms.
   if (fp_mode == kSaveFPRegs) {
     int delta = kDoubleSize * XMMRegister::kNumRegisters;
     AllocateStackSpace(delta);
@@ -665,34 +690,38 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
       XMMRegister reg = XMMRegister::from_code(i);
       Movsd(Operand(rsp, i * kDoubleSize), reg);
     }
-    bytes += delta;
   }
 
-  return bytes;
+  return slots * kSystemPointerSize;
 }
 
 int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                    Register exclusion2, Register exclusion3) {
-  int bytes = 0;
+  RegList saved_regs =
+      SavedRegsWithExclusions(exclusion1, exclusion2, exclusion3);
+  int slots = CountRegisterSlots(saved_regs, fp_mode);
+
   if (fp_mode == kSaveFPRegs) {
     for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
       XMMRegister reg = XMMRegister::from_code(i);
       Movsd(reg, Operand(rsp, i * kDoubleSize));
     }
-    int delta = kDoubleSize * XMMRegister::kNumRegisters;
     addq(rsp, Immediate(kDoubleSize * XMMRegister::kNumRegisters));
-    bytes += delta;
   }
 
-  for (int i = kNumberOfSavedRegs - 1; i >= 0; i--) {
-    Register reg = saved_regs[i];
-    if (reg != exclusion1 && reg != exclusion2 && reg != exclusion3) {
-      popq(reg);
-      bytes += kSystemPointerSize;
+  for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
+    if (((1 << i) & saved_regs)) {
+      popq(Register::from_code(i));
     }
   }
 
-  return bytes;
+  if (slots & 1) {
+    // Pop padding slot.
+    addq(rsp, Immediate(kSystemPointerSize));
+    slots++;
+  }
+
+  return slots * kSystemPointerSize;
 }
 
 void TurboAssembler::Movdqa(XMMRegister dst, Operand src) {
