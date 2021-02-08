@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8226e538_9a1447b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-02-08T12:19:26Z",
+      "side": 1,
+      "message": "AFAICT this CL implements the first alternative where we fix the src/dst register right? The second alternative sounds nice though, it would be a good future optimisation :-)",
+      "revId": "67e6487b7b6c3ecddfac0211c37d51af1e11625e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a79f87_730f3aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-02-08T12:19:26Z",
+      "side": 1,
+      "message": "LGTM!\n\nThanks,\nPierre",
+      "revId": "67e6487b7b6c3ecddfac0211c37d51af1e11625e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
