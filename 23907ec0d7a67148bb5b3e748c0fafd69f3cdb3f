@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fbe2a6_22415d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-08T21:00:43Z",
+      "side": 1,
+      "message": "Georg PTAL",
+      "revId": "23907ec0d7a67148bb5b3e748c0fafd69f3cdb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd63bda9_d04bcc48",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-08T21:00:43Z",
+      "side": 1,
+      "message": "This ends up calling ForPropertyIndex (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/field-index-inl.h;l\u003d22;drc\u003d2ac64302ae161cd6b5e4b1254497bdf5fd6d3415)",
+      "range": {
+        "startLine": 3155,
+        "startChar": 11,
+        "endLine": 3155,
+        "endChar": 36
+      },
+      "revId": "23907ec0d7a67148bb5b3e748c0fafd69f3cdb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
