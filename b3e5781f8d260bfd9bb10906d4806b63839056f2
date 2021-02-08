@@ -22,6 +22,30 @@
       },
       "revId": "b3e5781f8d260bfd9bb10906d4806b63839056f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336bd005_d70d761e",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-08T21:45:27Z",
+      "side": 1,
+      "message": "Good point. I forgot to add the initialization to the unittest and cctest runners. This is the unfortunate side-effect.",
+      "parentUuid": "78b9e148_cb8de55a",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "b3e5781f8d260bfd9bb10906d4806b63839056f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
