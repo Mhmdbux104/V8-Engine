@@ -69,6 +69,230 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8a250b_6ef98749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "Thank you all for the hard work! Exciting to add RISC-V to V8. LGTM!",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3543c27c_76faca16",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ab729a_1f779d8e",
+        "filename": "src/codegen/riscv64/constants-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5d25e5_a1b9d3d2",
+        "filename": "src/codegen/riscv64/constants-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f102a7cc_a1d2352a",
+        "filename": "src/codegen/riscv64/interface-descriptors-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4931120_9ff1b48d",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc78463d_706da400",
+        "filename": "src/codegen/riscv64/register-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a27ab74_c6f7e8c4",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3224d603_1c1e2a5e",
+        "filename": "src/compiler/backend/riscv64/instruction-codes-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d0686b_daaa2e63",
+        "filename": "src/compiler/backend/riscv64/instruction-scheduler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6148cde_4a26346c",
@@ -88,6 +312,351 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28f5f418_e5cba4f0",
+        "filename": "src/compiler/backend/riscv64/instruction-selector-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f685d5_3047ff07",
+        "filename": "src/debug/riscv64/debug-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323e29b2_037539e2",
+        "filename": "src/deoptimizer/riscv64/deoptimizer-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079ccaaa_832ab84f",
+        "filename": "src/diagnostics/riscv64/disasm-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f09fca1_026f0ea1",
+        "filename": "src/execution/riscv64/frame-constants-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e30e81f_87a684ef",
+        "filename": "src/execution/riscv64/frame-constants-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfcca16_d487b952",
+        "filename": "src/regexp/riscv64/regexp-macro-assembler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d0eb23_1205579a",
+        "filename": "src/regexp/riscv64/regexp-macro-assembler-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490f89a1_8a888140",
+        "filename": "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6e4602_a97fca0c",
+        "filename": "test/cctest/test-assembler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392c9813_6df4f6ca",
+        "filename": "test/cctest/test-disasm-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08d584c_515bae1d",
+        "filename": "test/cctest/test-helper-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e73aef0_13aa28d8",
+        "filename": "test/cctest/test-helper-riscv64.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc848b3_c1bb1f1a",
+        "filename": "test/cctest/test-macro-assembler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b924b1_363d1483",
+        "filename": "test/cctest/test-simple-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1a7bb9a_efa8a36d",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 16
@@ -99,6 +668,52 @@
       "writtenOn": "2021-02-08T07:03:29Z",
       "side": 1,
       "message": "presubmit complains about this:\n/b/s/w/ir/cache/builder/v8/./test/mjsunit/mjsunit.status has trailing whitespaces in line 851.\n\nPlease also wrap lines at 80, i.e. put your comments in this file on a separate line.",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801046d6_3adba188",
+        "filename": "test/unittests/assembler/turbo-assembler-riscv64-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00688e32_7617a3c6",
+        "filename": "test/unittests/compiler/riscv64/instruction-selector-riscv64-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-02-08T12:48:13Z",
+      "side": 1,
+      "message": "2020 or 2021 for new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
       "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
