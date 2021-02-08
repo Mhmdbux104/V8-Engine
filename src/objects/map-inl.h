@@ -252,11 +252,11 @@ void Map::set_visitor_id(VisitorId id) {
 }
 
 int Map::instance_size_in_words() const {
-  return RELAXED_READ_BYTE_FIELD(*this, kInstanceSizeInWordsOffset);
+  return ACQUIRE_READ_BYTE_FIELD(*this, kInstanceSizeInWordsOffset);
 }
 
 void Map::set_instance_size_in_words(int value) {
-  RELAXED_WRITE_BYTE_FIELD(*this, kInstanceSizeInWordsOffset,
+  RELEASE_WRITE_BYTE_FIELD(*this, kInstanceSizeInWordsOffset,
                            static_cast<byte>(value));
 }
 
