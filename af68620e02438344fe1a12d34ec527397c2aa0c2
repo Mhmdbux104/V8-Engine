@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c01cb5_6dd99772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-08T11:37:27Z",
+      "side": 1,
+      "message": "ptal, thanks for the suggestion around Marker reset which makes this cleaner",
+      "revId": "af68620e02438344fe1a12d34ec527397c2aa0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
