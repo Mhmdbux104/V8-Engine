@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd193161_e532d366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:14:44Z",
+      "side": 1,
+      "message": "Thanks Georgia for reviewing the comments carefully, addressed all except one, ptal.",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23ff453_e75e1a7b",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-02-08T16:50:42Z",
       "side": 1,
       "message": "I think the comments are a little confusing here.\nShould this be `src \u003d ...`?",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839a6d88_0a146864",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d23ff453_e75e1a7b",
       "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fbc17c_ea8066ba",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a9c994d_408434c0",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bfd0586_4c66a821",
@@ -69,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3736b2c_968a2eee",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfd0586_4c66a821",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd9f7ec_2a0531e1",
@@ -82,6 +153,24 @@
       "writtenOn": "2021-02-08T16:50:42Z",
       "side": 1,
       "message": "The || in this line should be \u0026\u0026.",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80141ed5_8a4a2055",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:14:44Z",
+      "side": 1,
+      "message": "Don\u0027t think so, we don\u0027t need both a *and* b to be non-zero, e.g. if a \u003d 1 \u0026\u0026 b \u003d 0, overall |a|b| is non-zero, thus the lane is true.",
+      "parentUuid": "3bd9f7ec_2a0531e1",
       "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
