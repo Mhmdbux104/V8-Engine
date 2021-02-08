@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b9e148_cb8de55a",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-08T21:36:22Z",
+      "side": 1,
+      "message": "Do you need to call InitializeProcess from UnifiedHeapTest?",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "b3e5781f8d260bfd9bb10906d4806b63839056f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
