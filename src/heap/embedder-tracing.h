@@ -32,7 +32,7 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
     // Direct pointer to an instance described by type_info().
     void* instance() const { return raw_info.second; }
 
-    bool is_valid() const { return type_info(); }
+    bool is_valid() const { return type_info() && instance(); }
 
     const WrapperInfo& raw_info;
   };
