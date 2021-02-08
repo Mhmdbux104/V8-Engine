@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0709ea04_bc272edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-08T15:17:49Z",
+      "side": 1,
+      "message": "Please take another look. I adjusted the CL to work with Attach/Detach, as that is currently the way forward for embedding in Blink. ",
+      "revId": "13b5aba7593b08dd4e111a29b8d4e1ec0a48aa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
