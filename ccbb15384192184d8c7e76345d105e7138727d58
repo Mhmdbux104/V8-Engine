@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a987767e_be0e2cac",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-08T14:17:53Z",
+      "side": 1,
+      "message": "Please make these CHECKs.",
+      "revId": "ccbb15384192184d8c7e76345d105e7138727d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bdfecf_37c7dda3",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-08T14:17:53Z",
+      "side": 1,
+      "message": "Why do we declare length here and then again in js-array-buffer.h in the JSTypedArray class?\n\nI was going to suggest to make JSTypedArray::set_length and others private (friend Factory), but I\u0027m not sure about Torque.",
+      "revId": "ccbb15384192184d8c7e76345d105e7138727d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
