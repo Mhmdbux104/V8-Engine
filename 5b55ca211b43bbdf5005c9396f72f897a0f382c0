@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ada036_b8bb69be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-08T11:40:24Z",
+      "side": 1,
+      "message": "Michael: PTAL.\n\nClemens: FYI.\n\nI\u0027ve confirmed on M1 hardware that this fixes the problem.",
+      "revId": "5b55ca211b43bbdf5005c9396f72f897a0f382c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
