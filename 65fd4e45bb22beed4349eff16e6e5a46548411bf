@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645f9d37_2c6e3e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T16:50:42Z",
+      "side": 1,
+      "message": "LGTM, some nits about the comments.",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23ff453_e75e1a7b",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T16:50:42Z",
+      "side": 1,
+      "message": "I think the comments are a little confusing here.\nShould this be `src \u003d ...`?",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9c994d_408434c0",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T16:50:42Z",
+      "side": 1,
+      "message": "Then here `tmp` should have two elements for the low part only? Maybe something like:\n\ntmp \u003d | ... | ... | max(a,b) | max(c,d) |\n\n(I prefer the low part on the right, but it\u0027s OK to show it the other way around as long as it is consistent.)",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfd0586_4c66a821",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T16:50:42Z",
+      "side": 1,
+      "message": "\"-1 \u003e 1\" should be \"-1 -\u003e 0\"",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd9f7ec_2a0531e1",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T16:50:42Z",
+      "side": 1,
+      "message": "The || in this line should be \u0026\u0026.",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
