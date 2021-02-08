@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "74924c4c271c7db740e6020b5740dbea9e4b83b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75db294_06d44a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2021-02-08T18:35:18Z",
+      "side": 1,
+      "message": "Hi Nico, friendly ping to PTAL.\nThanks. ",
+      "revId": "74924c4c271c7db740e6020b5740dbea9e4b83b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
