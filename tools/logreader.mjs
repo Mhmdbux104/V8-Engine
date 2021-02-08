@@ -46,7 +46,7 @@ export const parseVarArgs = 'parse-var-args';
  * @constructor
  */
 export class LogReader {
-  constructor (dispatchTable, timedRange, pairwiseTimedRange) {
+  constructor(dispatchTable, timedRange, pairwiseTimedRange) {
     /**
      * @type {Array.<Object>}
      */
