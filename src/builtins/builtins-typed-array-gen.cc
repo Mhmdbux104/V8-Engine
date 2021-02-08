@@ -124,9 +124,17 @@ TF_BUILTIN(TypedArrayPrototypeByteLength, TypedArrayBuiltinsAssembler) {
   // Check if the {receiver} is actually a JSTypedArray.
   ThrowIfNotInstanceType(context, receiver, JS_TYPED_ARRAY_TYPE, kMethodName);
 
-  // Default to zero if the {receiver}s buffer was detached.
+  Label is_variable_length(this), normal(this);
+
   TNode<JSArrayBuffer> receiver_buffer =
       LoadJSArrayBufferViewBuffer(CAST(receiver));
+  Branch(IsResizableArrayBuffer(receiver_buffer), &is_variable_length, &normal);
+  Bind(&is_variable_length);
+  Return(LoadVariableLengthJSTypedArrayByteLength(context, CAST(receiver),
+                                                  receiver_buffer));
+
+  Bind(&normal);
+  // Default to zero if the {receiver}s buffer was detached.
   TNode<UintPtrT> byte_length = Select<UintPtrT>(
       IsDetachedBuffer(receiver_buffer), [=] { return UintPtrConstant(0); },
       [=] { return LoadJSArrayBufferViewByteLength(CAST(receiver)); });
@@ -387,6 +395,7 @@ void TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
 
 void TypedArrayBuiltinsAssembler::SetJSTypedArrayOffHeapDataPtr(
     TNode<JSTypedArray> holder, TNode<RawPtrT> base, TNode<UintPtrT> offset) {
+  // FIXME: RABs that can move - beware!
   StoreObjectFieldNoWriteBarrier(holder, JSTypedArray::kBasePointerOffset,
                                  SmiConstant(0));
 
