@@ -22,6 +22,30 @@
       },
       "revId": "d57124092b6e728356bbde08e9329dfac96e6a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8604b77_ed676165",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-08T12:26:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46b8d87e_0d79cf62",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "d57124092b6e728356bbde08e9329dfac96e6a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
