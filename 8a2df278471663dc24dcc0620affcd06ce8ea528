@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54e1e79_9a77d649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-08T15:47:17Z",
+      "side": 1,
+      "message": "Hey Yang, Philip,\n\nHere\u0027s the V8 side change of exposing the additional type information for every WasmValue (and making it possible to easily extend the information revealed about values in the future this way). Philip already prepared the DWARF extension for this.\n\nPlease take a look.\n\ncheers,\nBenedikt\n\nP.S.: Zhi, this is what we discussed last month. Took a while to get here. Mostly FYI for you. :-)",
+      "revId": "8a2df278471663dc24dcc0620affcd06ce8ea528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

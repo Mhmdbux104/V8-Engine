@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130896d3_293bd2a1",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-08T15:47:17Z",
+      "side": 0,
+      "message": "Drive by cleanup.",
+      "revId": "c61832985a0d77ff5d86ce4f93e8ce72ca09f143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
