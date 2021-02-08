@@ -16,6 +16,24 @@
       "message": "Please remove kApiObject here.",
       "revId": "687366a2be0f7fbcba27e05631e17ba6b5a65dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f224dbf_ea0f9a5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-08T07:27:45Z",
+      "side": 1,
+      "message": "+1. Please also update the comment with the list of supported types in the API header.",
+      "parentUuid": "af2406e2_a222cc22",
+      "revId": "687366a2be0f7fbcba27e05631e17ba6b5a65dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
