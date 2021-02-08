@@ -16,6 +16,23 @@
       "message": "PTAL. This is so that the infra change has an effect on stable.\n\n",
       "revId": "fab88b9ba35aa0654ac77e6d04b94eb0ed6e469c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a19ba6_fe043f2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-08T12:27:22Z",
+      "side": 1,
+      "message": "s/stable/beta",
+      "revId": "fab88b9ba35aa0654ac77e6d04b94eb0ed6e469c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
