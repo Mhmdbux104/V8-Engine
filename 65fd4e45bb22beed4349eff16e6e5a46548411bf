@@ -173,6 +173,24 @@
       "parentUuid": "3bd9f7ec_2a0531e1",
       "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b5efbe_56fa68ea",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-02-08T17:30:05Z",
+      "side": 1,
+      "message": "Yes, of course, I kept forgetting that this is a 64x2 operation as I was reading it!",
+      "parentUuid": "80141ed5_8a4a2055",
+      "revId": "65fd4e45bb22beed4349eff16e6e5a46548411bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
