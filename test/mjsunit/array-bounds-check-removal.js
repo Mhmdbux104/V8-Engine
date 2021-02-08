@@ -88,6 +88,13 @@ function check_test_base(a, base, condition) {
 }
 
 %PrepareFunctionForOptimization(test_base);
+if (%IsMidTierTurboprop()) {
+  // Tier up to TP first
+  test_base(a, 1, true);
+  %OptimizeFunctionOnNextCall(test_base);
+  test_base(a, 1, true);
+  %PrepareFunctionForOptimization(test_base);
+}
 test_base(a, 1, true);
 test_base(a, 2, true);
 test_base(a, 1, false);
