@@ -79,6 +79,30 @@
       },
       "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85592951_9151794f",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-08T11:32:21Z",
+      "side": 1,
+      "message": "+1 for a comment. Also, if this field (and the extern ref) is available on all architectures, we should also initialize it on all architectures.",
+      "parentUuid": "45f4ec38_09085ebe",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "87e0986d05a47aafb90767df5ab3c6cb5f9c6bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
