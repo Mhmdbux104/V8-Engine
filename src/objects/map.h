@@ -147,8 +147,7 @@ using MapHandles = std::vector<Handle<Map>>;
 //      | Byte     | [bit_field2]                                   |
 //      |          |   - new_target_is_base (bit 0)                 |
 //      |          |   - is_immutable_proto (bit 1)                 |
-//      |          |   - unused bit (bit 2)                         |
-//      |          |   - elements_kind (bits 3..7)                  |
+//      |          |   - elements_kind (bits 2..7)                  |
 // +----+----------+------------------------------------------------+
 // | Int           | [bit_field3]                                   |
 // |               |   - enum_length (bit 0..9)                     |

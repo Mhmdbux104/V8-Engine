@@ -24,7 +24,9 @@ transitioning macro AllocateTypedArray(implicit context: Context)(
     byteOffset: uintptr, byteLength: uintptr, length: uintptr): JSTypedArray {
   let elements: ByteArray;
   if constexpr (isOnHeap) {
+    // FIXME: assert not length tracking, backing buffer something something?
     elements = AllocateByteArray(byteLength);
+    assert(!IsResizableArrayBuffer(buffer));
   } else {
     elements = kEmptyByteArray;
 
@@ -204,8 +206,42 @@ transitioning macro ConstructByTypedArray(implicit context: Context)(
 // 22.2.4.5 TypedArray ( buffer, byteOffset, length )
 // ES #sec-typedarray-buffer-byteoffset-length
 transitioning macro ConstructByArrayBuffer(implicit context: Context)(
-    map: Map, buffer: JSArrayBuffer, byteOffset: JSAny, length: JSAny,
-    elementsInfo: typed_array::TypedArrayElementsInfo): JSTypedArray {
+    target: JSFunction, newTarget: JSReceiver, buffer: JSArrayBuffer,
+    byteOffset: JSAny, length: JSAny): JSTypedArray {
+  const nativeContext = LoadNativeContext(context);
+  let map: Map;
+  if (IsResizableArrayBuffer(buffer)) {
+    if (newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT8_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT8_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::INT8_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_INT8_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT16_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT16_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::INT16_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_INT16_ARRAY_MAP_INDEX);
+    } else {
+      // FIXME: add others here. Also, what's a more efficient way for this?
+      unreachable;
+    }
+  } else {
+    map = GetDerivedMap(target, newTarget);
+  }
+
+  // 5. Let elementSize be the Number value of the Element Size value in Table
+  // 56 for constructorName.
+  const elementsInfo = GetTypedArrayElementsInfo(map);
+
   try {
     // 6. Let offset be ? ToIndex(byteOffset).
     const offset: uintptr = ToIndex(byteOffset) otherwise IfInvalidOffset;
@@ -226,6 +262,7 @@ transitioning macro ConstructByArrayBuffer(implicit context: Context)(
     }
 
     // 10. Let bufferByteLength be buffer.[[ArrayBufferByteLength]].
+    // FIXME: this is wrong for gsab
     const bufferByteLength: uintptr = buffer.byte_length;
 
     // 11. If length is either not present or undefined, then
@@ -337,10 +374,12 @@ transitioning builtin CreateTypedArray(
   // 4. Let O be ? AllocateTypedArray(constructorName, NewTarget,
   // "%TypedArrayPrototype%").
   const map = GetDerivedMap(target, newTarget);
+  // FIXME: got to change the map.. can the buffer change on the fly btw?
 
   // 5. Let elementSize be the Number value of the Element Size value in Table
   // 56 for constructorName.
   const elementsInfo = GetTypedArrayElementsInfo(map);
+  // FIXME: got to change here
 
   try {
     typeswitch (arg1) {
@@ -348,9 +387,10 @@ transitioning builtin CreateTypedArray(
         goto IfConstructByLength(length);
       }
       case (buffer: JSArrayBuffer): {
-        return ConstructByArrayBuffer(map, buffer, arg2, arg3, elementsInfo);
+        return ConstructByArrayBuffer(target, newTarget, buffer, arg2, arg3);
       }
       case (typedArray: JSTypedArray): {
+        // FIXME: that has to change too
         ConstructByTypedArray(typedArray) otherwise IfConstructByArrayLike;
       }
       case (obj: JSReceiver): {

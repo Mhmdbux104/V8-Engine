@@ -2131,7 +2131,8 @@ void AccessorAssembler::EmitElementLoad(
 
   BIND(&if_nonfast);
   {
-    STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
+    // FIXME: implement
+    //STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
     GotoIf(Int32GreaterThanOrEqual(
                elements_kind,
                Int32Constant(FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
@@ -2160,6 +2161,7 @@ void AccessorAssembler::EmitElementLoad(
 
     BIND(&if_typed_array);
     {
+      // FIXME: this needs to change; and here we shouldn't maybe regress the existing code?
       Comment("typed elements");
       // Check if buffer has been detached.
       TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(CAST(object));
