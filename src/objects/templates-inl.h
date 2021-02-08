@@ -38,7 +38,8 @@ BOOL_ACCESSORS(FunctionTemplateInfo, flag, do_not_cache, DoNotCacheBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
                AcceptAnyReceiverBit::kShift)
 
-RELEASE_ACQUIRE_ACCESSORS(FunctionTemplateInfo, call_code, HeapObject,
+RELEASE_ACQUIRE_ACCESSORS(FunctionTemplateInfo, call_code,
+                          CallHandlerInfo,  // HeapObject,
                           kCallCodeOffset)
 
 // static

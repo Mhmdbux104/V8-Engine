@@ -3508,6 +3508,7 @@ BIMODAL_ACCESSOR_C(RegExpBoilerplateDescription, int, flags)
 
 base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
   if (data_->should_access_heap()) {
+    CHECK(has_call_code());
     return CallHandlerInfoRef(broker(), broker()->CanonicalPersistentHandle(
                                             object()->call_code(kAcquireLoad)));
   }
