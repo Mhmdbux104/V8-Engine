@@ -28,7 +28,7 @@ void ProcessMarkValue(HeapObjectHeader& header, MarkerBase* marker,
   DCHECK(reinterpret_cast<CagedHeapLocalData*>(
              reinterpret_cast<uintptr_t>(value) &
              ~(kCagedHeapReservationAlignment - 1))
-             ->is_marking_in_progress);
+             ->is_incremental_marking_in_progress);
 #endif
   DCHECK(header.IsMarked<AccessMode::kAtomic>());
   DCHECK(marker);
@@ -61,9 +61,9 @@ void WriteBarrier::DijkstraMarkingBarrierSlow(const void* value) {
   const BasePage* page = BasePage::FromPayload(value);
   const auto* heap = page->heap();
 
-  // Marker being not set up means that no incremental/concurrent marking is in
-  // progress.
-  if (!heap->marker()) return;
+  // GetWriteBarrierType() checks marking state.
+  DCHECK(heap->marker());
+  DCHECK(!heap->in_atomic_pause());
 
   auto& header =
       const_cast<HeapObjectHeader&>(page->ObjectHeaderFromInnerAddress(value));
@@ -78,9 +78,10 @@ void WriteBarrier::DijkstraMarkingBarrierRangeSlow(
     size_t number_of_elements, TraceCallback trace_callback) {
   auto& heap_base = HeapBase::From(heap_handle);
   MarkerBase* marker = heap_base.marker();
-  if (!marker) {
-    return;
-  }
+
+  // GetWriteBarrierType() checks marking state.
+  DCHECK(marker);
+  DCHECK(!heap_base.in_atomic_pause());
 
   cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(heap_base);
   const char* array = static_cast<const char*>(first_element);
@@ -103,9 +104,9 @@ void WriteBarrier::SteeleMarkingBarrierSlow(const void* value) {
   const BasePage* page = BasePage::FromPayload(value);
   const auto* heap = page->heap();
 
-  // Marker being not set up means that no incremental/concurrent marking is in
-  // progress.
-  if (!heap->marker()) return;
+  // GetWriteBarrierType() checks marking state.
+  DCHECK(heap->marker());
+  DCHECK(!heap->in_atomic_pause());
 
   auto& header =
       const_cast<HeapObjectHeader&>(page->ObjectHeaderFromInnerAddress(value));
@@ -120,6 +121,10 @@ void WriteBarrier::GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
                                            const AgeTable& age_table,
                                            const void* slot,
                                            uintptr_t value_offset) {
+  // A write during atomic pause (e.g. pre-finalizer) may trigger the slow path
+  // of the barrier.
+  if (local_data.heap_base->in_atomic_pause()) return;
+
   if (value_offset > 0 && age_table[value_offset] == AgeTable::Age::kOld)
     return;
   // Record slot.
@@ -135,19 +140,26 @@ void WriteBarrier::CheckParams(Type expected_type, const Params& params) {
 #endif  // V8_ENABLE_CHECKS
 
 // static
-bool WriteBarrierTypeForNonCagedHeapPolicy::IsMarking(const void* object,
-                                                      HeapHandle** handle) {
+bool WriteBarrierTypeForNonCagedHeapPolicy::IsIncrementalMarking(
+    const void* object, HeapHandle** handle) {
   // Large objects cannot have mixins, so we are guaranteed to always have
   // a pointer on the same page.
   const auto* page = BasePage::FromPayload(object);
   *handle = page->heap();
-  return page->heap()->marker();
+  return page->heap()->marker() && !page->heap()->in_atomic_pause();
+}
+
+// static
+bool WriteBarrierTypeForNonCagedHeapPolicy::IsIncrementalMarking(
+    HeapHandle& heap_handle) {
+  const auto& heap_base = internal::HeapBase::From(heap_handle);
+  return heap_base.marker() && !heap_base.in_atomic_pause();
 }
 
 #if defined(CPPGC_CAGED_HEAP)
 
 // static
-bool WriteBarrierTypeForCagedHeapPolicy::IsMarking(
+bool WriteBarrierTypeForCagedHeapPolicy::IsIncrementalMarking(
     const HeapHandle& heap_handle, WriteBarrier::Params& params) {
   const auto& heap_base = internal::HeapBase::From(heap_handle);
   if (heap_base.marker()) {
