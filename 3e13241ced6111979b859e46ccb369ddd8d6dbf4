@@ -16,6 +16,57 @@
       "message": "Thanks for all the comments. All have been addressed in patch 16.",
       "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708bfc2e_7392dce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-08T07:03:29Z",
+      "side": 1,
+      "message": "cpp lint presubmit error:\n/b/s/w/ir/cache/builder/v8_presubmit/v8/src/codegen/riscv64/macro-assembler-riscv64.cc:1123:  If an else has a brace on one side, it should have it on both  [readability/braces] [5]\n",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6148cde_4a26346c",
+        "filename": "src/compiler/backend/riscv64/instruction-scheduler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-08T07:03:29Z",
+      "side": 1,
+      "message": "BTW: you don\u0027t need to implement the instruction scheduler for riscv, it\u0027s optional. (Just make InstructionScheduler::SchedulerSupported return false.)",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a7bb9a_efa8a36d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-08T07:03:29Z",
+      "side": 1,
+      "message": "presubmit complains about this:\n/b/s/w/ir/cache/builder/v8/./test/mjsunit/mjsunit.status has trailing whitespaces in line 851.\n\nPlease also wrap lines at 80, i.e. put your comments in this file on a separate line.",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
