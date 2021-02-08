@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f950476f_6dcb5cc1",
+        "filename": "samples/cppgc/cppgc-sample.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-08T20:47:24Z",
+      "side": 0,
+      "message": "Omer: I remember this was a pain point. I would\u0027ve liked to initialize through V8 but since Blink forces us to be able to use CppHeap before V8 is nicely initialized, we may as well separate it out.",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "c5b9cae05b2a1b63bce1929f06b2e1b585dc7424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
