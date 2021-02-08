@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8f73c48_7dcb28a6",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "I quite like the second idea but would prefer we don\u0027t list each individual shortstar bytecode individually in the enum. Could we name this as something like AccumulatorAndImplicitRegisterUse and then have {kReadAccumulator, kWriteAccumulator, kReadAccumulatorWriteShortStar } or similar, and have logic in bytecode-analysis to decode the actual implicit register being read by the bytecode if the type is kReadAccumulatorWriteShortStar. WDYT?",
+      "parentUuid": "7d31e5f3_7b1cabe6",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c683d6af_d78f92b3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 7
@@ -235,6 +253,24 @@
       "side": 1,
       "message": "This is a pattern I copied from STRUCT_LIST. There are basically two \"outputs\" here:\n\nSHORT_STAR_REGISTERS, a list of just numbers, which is used in bytecode-graph-builder.cc to generate functions that need to use those numbers.\n\nSHORT_STAR_BYTECODE_LIST, a list in the format of BYTECODE_LIST.\n\nAre you aware of better ways that we can generate both of those things? I agree this is rather a lot of macro magic and I\u0027d love to reduce it if there\u0027s a prettier solution.",
       "parentUuid": "95f7b046_51d9247f",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3255d62a_9d9a8bb1",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "Personally I\u0027d rather we just remove the extra macro magic here. The amount of lines of code to add these macro lists is probably similar to the number of lines it would take to simply write each of the VisitStarX functions directly (which would also make codesearch work better). WDYT?",
+      "parentUuid": "130cc8a3_b7e32988",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -33,6 +33,80 @@
       "message": "Thanks! just checked results from pinpoint jobs. I ran speedometer and Octane on default config and Speedometer and v8.browsing on Turboprop. Speedometer and Octane are actually showing an improvement with the cl. V8.browsing (on Turboprop) has a bit of regressions. Not sure if it is noise or real regression. There is no real change in optimize:duration which makes regressions on JavaScript:duration hard to explain. I will re-run the job with a higher pageset-repeat, but that need not block this cl. \n\nHere are the jobs if you want to take a look.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/17baf56ad20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13ba3036d20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13ba3036d20000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/13aa43a1d20000\n",
       "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b67c40_7e7f0403",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "Let\u0027s move this logic into the if above, similar to the Bytecodes::BytecodeHasHandler check, with the non-first short start bytecode handlers getting their handler similar to kIllegalBytecodeHandler.",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8d5fcc_f47eba9b",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "Please check the specific number expected here",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165accd1_6162c22e",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "Could we move StarDispatchLookahead into DispatchToBytecode, and make kDebugBreak0 return true for IsStarLookahead? Then we don\u0027t need to special case change the kDebugBreak0 bytecode handler generation.",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc8653a_db811ca0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-08T15:28:37Z",
+      "side": 1,
+      "message": "Let\u0027s use Star0 throughout instead of FirstShortStar when dealing with the bytcodes / bytecode handlers so that it identifies a real bytecode (with comments stating this applies to all the ShortStart bytecodes if necessary).",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
