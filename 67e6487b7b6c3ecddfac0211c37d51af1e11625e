@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f3855b_dc958bc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-08T17:17:04Z",
+      "side": 1,
+      "message": "Yes you are right, I forgot to update the commit message, if you look at PS1, I implemented this check for src/dst to be a low Q. Bill gave some feedback saying that seemed a bit too complicated, and so I went with this fixed to q0 plan.",
+      "parentUuid": "8226e538_9a1447b3",
+      "revId": "67e6487b7b6c3ecddfac0211c37d51af1e11625e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "28a79f87_730f3aa8",
