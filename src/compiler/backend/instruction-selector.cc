@@ -1061,8 +1061,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
 
     LinkageLocation location = buffer->descriptor->GetInputLocation(index);
     if (call_tail) {
-      location = LinkageLocation::ConvertToTailCallerLocation(
-          location, stack_param_delta);
+      location = LinkageLocation::OffsetStackSlot(location, stack_param_delta);
     }
     InstructionOperand op = g.UseLocation(*iter, location);
     UnallocatedOperand unallocated = UnallocatedOperand::cast(op);
@@ -1106,7 +1105,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
     LinkageLocation saved_return_location =
         LinkageLocation::ForSavedCallerReturnAddress();
     InstructionOperand return_address =
-        g.UsePointerLocation(LinkageLocation::ConvertToTailCallerLocation(
+        g.UsePointerLocation(LinkageLocation::OffsetStackSlot(
                                  saved_return_location, stack_param_delta),
                              saved_return_location);
     buffer->instruction_args.push_back(return_address);

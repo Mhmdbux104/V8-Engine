@@ -115,11 +115,12 @@ class LinkageLocation {
                               MachineType::AnyTagged());
   }
 
-  static LinkageLocation ConvertToTailCallerLocation(
-      LinkageLocation caller_location, int stack_param_delta) {
+  // Offsets a stack location by |stack_delta|.
+  static LinkageLocation OffsetStackSlot(LinkageLocation caller_location,
+                                         int stack_delta) {
     if (!caller_location.IsRegister()) {
       return LinkageLocation(STACK_SLOT,
-                             caller_location.GetLocation() + stack_param_delta,
+                             caller_location.GetLocation() + stack_delta,
                              caller_location.GetType());
     }
     return caller_location;

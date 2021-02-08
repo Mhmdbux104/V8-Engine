@@ -8239,12 +8239,13 @@ CallDescriptor* GetWasmCallDescriptor(
   int parameter_slots = params.NumStackSlots();
   if (ShouldPadArguments(parameter_slots)) parameter_slots++;
 
-  rets.SetStackOffset(parameter_slots);
-
+  // Returns exist on the caller frame, not this frame, so allocate from 0 but
+  // bias by |parameter_slots| to get the actual slot.
   const int return_count = static_cast<int>(locations.return_count_);
   for (int i = 0; i < return_count; i++) {
     MachineRepresentation ret = fsig->GetReturn(i).machine_representation();
     auto l = rets.Next(ret);
+    l = LinkageLocation::OffsetStackSlot(l, -parameter_slots);
     locations.AddReturn(l);
   }
 
