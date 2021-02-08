@@ -35,6 +35,8 @@ struct V8_EXPORT CppHeapCreateParams {
  */
 class V8_EXPORT CppHeap {
  public:
+  static std::unique_ptr<CppHeap> Create(const CppHeapCreateParams& params);
+
   virtual ~CppHeap() = default;
 
   /**
