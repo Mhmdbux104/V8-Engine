@@ -31,7 +31,7 @@ function formatNumber(value) {
   return numberFormat.format(value);
 }
 
-function BYTES(bytes, total) {
+export function BYTES(bytes, total) {
   let units = ['B ', 'kB', 'mB', 'gB'];
   let unitIndex = 0;
   let value = bytes;
@@ -46,7 +46,7 @@ function BYTES(bytes, total) {
   return result;
 }
 
-function PERCENT(value, total) {
+export function PERCENT(value, total) {
   return Math.round(value / total * 100) + "%";
 }
 
@@ -79,6 +79,7 @@ class CompilationUnit {
     this.compileTimestamp = -1;
     this.lazyCompileTimestamp = -1;
     this.executionTimestamp = -1;
+    this.compileSparkplugTimestamp = -1;
     this.optimizationTimestamp = -1;
 
     this.deserializationDuration = -0.0;
@@ -89,6 +90,7 @@ class CompilationUnit {
     this.scopeResolutionDuration = -0.0;
     this.lazyCompileDuration = -0.0;
     this.compileDuration = -0.0;
+    this.compileSparkplugDuration = -0.0;
     this.optimizeDuration = -0.0;
 
     this.ownBytes = -1;

@@ -1562,7 +1562,7 @@ namespace {
 void AppendFunctionMessage(
     Log::MessageBuilder& msg,  // NOLINT(runtime/references)
     const char* reason, int script_id, double time_delta, int start_position,
-    int end_position, uint64_t time) {
+    int end_position, uint64_t time, CodeKind kind) {
   msg << "function" << Logger::kNext << reason << Logger::kNext << script_id
       << Logger::kNext << start_position << Logger::kNext << end_position
       << Logger::kNext;
@@ -1571,17 +1571,18 @@ void AppendFunctionMessage(
   } else {
     msg << time_delta;
   }
-  msg << Logger::kNext << time << Logger::kNext;
+  msg << Logger::kNext << time << Logger::kNext << CodeKindToMarker(kind);
 }
 }  // namespace
 
 void Logger::FunctionEvent(const char* reason, int script_id, double time_delta,
-                           int start_position, int end_position,
-                           String function_name) {
+                           SharedFunctionInfo sfi,String function_name) {
+  DisallowGarbageCollection no_gc;
   if (!FLAG_log_function_events) return;
   MSG_BUILDER();
-  AppendFunctionMessage(msg, reason, script_id, time_delta, start_position,
-                        end_position, Time());
+  AppendFunctionMessage(msg, reason, script_id, time_delta, sfi.StartPosition(),
+                        sfi.EndPosition(), Time(),
+                        sfi.code().kind());
   if (!function_name.is_null()) msg << function_name;
   msg.WriteToLogFile();
 }
