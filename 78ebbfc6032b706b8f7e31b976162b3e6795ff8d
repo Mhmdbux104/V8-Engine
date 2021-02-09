@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced8e460_2375b63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T14:51:43Z",
+      "side": 1,
+      "message": "I found the use of closures in ECL counter-intuitive. Also Gus didn\u0027t make a change I suggested regarding HasOptions, which I\u0027m now doing here. Let me know what you think.",
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
