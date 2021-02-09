@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a1fdd5_d6768a6a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T18:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d8fae56_807793d1",
+      "range": {
+        "startLine": 281,
+        "startChar": 37,
+        "endLine": 281,
+        "endChar": 71
+      },
+      "revId": "d3875de8d8bd06e77206667d88a18f93e88dcefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54962c4_ab8985c6",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T18:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78dc358d_828b112e",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 36
+      },
+      "revId": "d3875de8d8bd06e77206667d88a18f93e88dcefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856cdf56_e6aa52c3",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-09T18:24:47Z",
       "side": 1,
       "message": "Inline into AdvanceMarkingWithLimits. We no longer need 2 methods here.\nIf not inilining, we should at least rename the methods since AdvanceMarkingWithDeadline no longer takes just a deadline.",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 43
+      },
+      "revId": "d3875de8d8bd06e77206667d88a18f93e88dcefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e0ba03_51f991dc",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T18:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856cdf56_e6aa52c3",
       "range": {
         "startLine": 376,
         "startChar": 17,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc7a8ec_bd773094",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T18:35:08Z",
+      "side": 1,
+      "message": "That, or the limits were generous enough in our setups. It\u0027s definitely not the case in Blink :)",
+      "parentUuid": "e3d4de3d_729fd6d6",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 13
+      },
+      "revId": "d3875de8d8bd06e77206667d88a18f93e88dcefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397a43e0_4f83cc77",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-02-09T18:24:47Z",
       "side": 1,
       "message": "Move this comment to AdvanceMarkingWithLimits since that is the method that is called externally to Marker.",
+      "range": {
+        "startLine": 150,
+        "startChar": 29,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "d3875de8d8bd06e77206667d88a18f93e88dcefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48573f3c_716d5672",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T18:35:08Z",
+      "side": 1,
+      "message": "Done, this was my initial intention.",
+      "parentUuid": "397a43e0_4f83cc77",
       "range": {
         "startLine": 150,
         "startChar": 29,
