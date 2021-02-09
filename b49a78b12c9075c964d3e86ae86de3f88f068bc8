@@ -16,6 +16,46 @@
       "message": "lgtm",
       "revId": "b49a78b12c9075c964d3e86ae86de3f88f068bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a11021a_407e35ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T08:56:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b49a78b12c9075c964d3e86ae86de3f88f068bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33f7f52_3c46e2c2",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T08:56:13Z",
+      "side": 1,
+      "message": "Nit: can this be a CHECK to be symmetric with AttachIsolate?\nFeel free to ignore if there are too many callers of DetachIsolate to enforce it.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "b49a78b12c9075c964d3e86ae86de3f88f068bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
