@@ -63,6 +63,30 @@
       },
       "revId": "51bd856a0ace378c56b5bad4b8e9710144b5fff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88934af_5707d8e2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-09T14:36:19Z",
+      "side": 1,
+      "message": "I believe this is only called on a BG thread anyway, so DCHECK_NULL(LocalHeap::Current()) sgtm.",
+      "parentUuid": "c332a132_f06df5fd",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 42
+      },
+      "revId": "51bd856a0ace378c56b5bad4b8e9710144b5fff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
