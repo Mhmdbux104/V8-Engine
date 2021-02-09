@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b6526b_57c748cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-09T01:09:58Z",
+      "side": 1,
+      "message": "LGTM, looks like we need to add some more tests to skip (scalar lowering), thanks Deepti!",
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9ce6f3_6d12f5ef",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-09T01:09:58Z",
+      "side": 1,
+      "message": "also skip cctest/test-run-wasm-simd-scalar-lowering",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 24
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
