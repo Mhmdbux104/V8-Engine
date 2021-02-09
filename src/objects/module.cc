@@ -259,6 +259,12 @@ MaybeHandle<Object> Module::InnerEvaluate(Isolate* isolate,
     isolate->Throw(module->GetException());
     return MaybeHandle<Object>();
   } else if (module->status() == kEvaluated) {
+    if (FLAG_harmony_top_level_await) {
+      Handle<JSPromise> result = isolate->factory()->NewJSPromise();
+      JSPromise::Resolve(result, isolate->factory()->undefined_value())
+          .ToHandleChecked();
+      return result;
+    }
     return isolate->factory()->undefined_value();
   }
 
