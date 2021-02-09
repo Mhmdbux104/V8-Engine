@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bd373c_21a8e4ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T06:10:50Z",
+      "side": 1,
+      "message": "Something went wrong in PS17, I see lots of unrelated changes.",
+      "revId": "e3b30ba5af7e4d78da982bb73c0fe33888913149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
