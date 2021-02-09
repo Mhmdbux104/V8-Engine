@@ -12,15 +12,16 @@ namespace interpreter {
 
 namespace {
 
-const char* AccumulatorUseToString(AccumulatorUse accumulator_use) {
-  switch (accumulator_use) {
-    case AccumulatorUse::kNone:
+const char* AccumulatorAndImplicitRegisterUseToString(
+    AccumulatorAndImplicitRegisterUse accumulator_and_implicit_register_use) {
+  switch (accumulator_and_implicit_register_use) {
+    case AccumulatorAndImplicitRegisterUse::kNone:
       return "None";
-    case AccumulatorUse::kRead:
+    case AccumulatorAndImplicitRegisterUse::kReadAccumulator:
       return "Read";
-    case AccumulatorUse::kWrite:
+    case AccumulatorAndImplicitRegisterUse::kWriteAccumulator:
       return "Write";
-    case AccumulatorUse::kReadWrite:
+    case AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator:
       return "ReadWrite";
   }
   UNREACHABLE();
@@ -64,8 +65,9 @@ const char* OperandSizeToString(OperandSize operand_size) {
 
 }  // namespace
 
-std::ostream& operator<<(std::ostream& os, const AccumulatorUse& use) {
-  return os << AccumulatorUseToString(use);
+std::ostream& operator<<(std::ostream& os,
+                         const AccumulatorAndImplicitRegisterUse& use) {
+  return os << AccumulatorAndImplicitRegisterUseToString(use);
 }
 
 std::ostream& operator<<(std::ostream& os, const OperandSize& operand_size) {

@@ -109,27 +109,29 @@ enum class OperandType : uint8_t {
 #undef COUNT_OPERAND_TYPES
 };
 
-enum class AccumulatorUse : uint8_t {
+enum class AccumulatorAndImplicitRegisterUse : uint8_t {
   kNone = 0,
-  kRead = 1 << 0,
-  kWrite = 1 << 1,
-  kReadWrite = kRead | kWrite
+  kReadAccumulator = 1 << 0,
+  kWriteAccumulator = 1 << 1,
+  kReadWriteAccumulator = kReadAccumulator | kWriteAccumulator
 };
 
-constexpr inline AccumulatorUse operator&(AccumulatorUse lhs,
-                                          AccumulatorUse rhs) {
-  return static_cast<AccumulatorUse>(static_cast<int>(lhs) &
-                                     static_cast<int>(rhs));
+constexpr inline AccumulatorAndImplicitRegisterUse operator&(
+    AccumulatorAndImplicitRegisterUse lhs,
+    AccumulatorAndImplicitRegisterUse rhs) {
+  return static_cast<AccumulatorAndImplicitRegisterUse>(static_cast<int>(lhs) &
+                                                        static_cast<int>(rhs));
 }
 
-constexpr inline AccumulatorUse operator|(AccumulatorUse lhs,
-                                          AccumulatorUse rhs) {
-  return static_cast<AccumulatorUse>(static_cast<int>(lhs) |
-                                     static_cast<int>(rhs));
+constexpr inline AccumulatorAndImplicitRegisterUse operator|(
+    AccumulatorAndImplicitRegisterUse lhs,
+    AccumulatorAndImplicitRegisterUse rhs) {
+  return static_cast<AccumulatorAndImplicitRegisterUse>(static_cast<int>(lhs) |
+                                                        static_cast<int>(rhs));
 }
 
-V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
-                                           const AccumulatorUse& use);
+V8_EXPORT_PRIVATE std::ostream& operator<<(
+    std::ostream& os, const AccumulatorAndImplicitRegisterUse& use);
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            const OperandScale& operand_scale);
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -170,14 +172,22 @@ class BytecodeOperands : public AllStatic {
     return static_cast<int>(operand_scale) >> 1;
   }
 
-  // Returns true if |accumulator_use| reads the accumulator.
-  static constexpr bool ReadsAccumulator(AccumulatorUse accumulator_use) {
-    return (accumulator_use & AccumulatorUse::kRead) == AccumulatorUse::kRead;
+  // Returns true if |accumulator_and_implicit_register_use| reads the
+  // accumulator.
+  static constexpr bool ReadsAccumulator(
+      AccumulatorAndImplicitRegisterUse accumulator_and_implicit_register_use) {
+    return (accumulator_and_implicit_register_use &
+            AccumulatorAndImplicitRegisterUse::kReadAccumulator) ==
+           AccumulatorAndImplicitRegisterUse::kReadAccumulator;
   }
 
-  // Returns true if |accumulator_use| writes the accumulator.
-  static constexpr bool WritesAccumulator(AccumulatorUse accumulator_use) {
-    return (accumulator_use & AccumulatorUse::kWrite) == AccumulatorUse::kWrite;
+  // Returns true if |accumulator_and_implicit_register_use| writes the
+  // accumulator.
+  static constexpr bool WritesAccumulator(
+      AccumulatorAndImplicitRegisterUse accumulator_and_implicit_register_use) {
+    return (accumulator_and_implicit_register_use &
+            AccumulatorAndImplicitRegisterUse::kWriteAccumulator) ==
+           AccumulatorAndImplicitRegisterUse::kWriteAccumulator;
   }
 
   // Returns true if |operand_type| is a scalable signed byte.

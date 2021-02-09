@@ -81,7 +81,9 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForJump) {
   Register temp = NewTemporary();
   optimizer()->DoStar(temp);
   CHECK_EQ(write_count(), 0u);
-  optimizer()->PrepareForBytecode<Bytecode::kJump, AccumulatorUse::kNone>();
+  optimizer()
+      ->PrepareForBytecode<Bytecode::kJump,
+                           AccumulatorAndImplicitRegisterUse::kNone>();
   CHECK_EQ(write_count(), 1u);
   CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
   CHECK_EQ(output()->at(0).output.index(), temp.index());
@@ -98,19 +100,28 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryNotEmitted) {
   optimizer()->DoStar(temp);
   ReleaseTemporaries(temp);
   CHECK_EQ(write_count(), 0u);
-  optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kReturn,
+          AccumulatorAndImplicitRegisterUse::kReadAccumulator>();
   CHECK_EQ(output()->at(0).bytecode, Bytecode::kLdar);
   CHECK_EQ(output()->at(0).input.index(), parameter.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
   Initialize(3, 1);
-  optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kLdaSmi,
+          AccumulatorAndImplicitRegisterUse::kWriteAccumulator>();
   Register temp0 = NewTemporary();
   Register temp1 = NewTemporary();
   optimizer()->DoStar(temp1);
   CHECK_EQ(write_count(), 0u);
-  optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kLdaSmi,
+          AccumulatorAndImplicitRegisterUse::kWriteAccumulator>();
   CHECK_EQ(write_count(), 1u);
   CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
   CHECK_EQ(output()->at(0).output.index(), temp1.index());
@@ -120,7 +131,10 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
   CHECK_EQ(write_count(), 1u);
   optimizer()->DoLdar(temp0);
   CHECK_EQ(write_count(), 1u);
-  optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kReturn,
+          AccumulatorAndImplicitRegisterUse::kReadAccumulator>();
   CHECK_EQ(write_count(), 2u);
   CHECK_EQ(output()->at(1).bytecode, Bytecode::kLdar);
   CHECK_EQ(output()->at(1).input.index(), temp1.index());
@@ -128,7 +142,10 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
 
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterNotFlushed) {
   Initialize(3, 1);
-  optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kLdaSmi,
+          AccumulatorAndImplicitRegisterUse::kWriteAccumulator>();
   Register temp0 = NewTemporary();
   Register temp1 = NewTemporary();
   optimizer()->DoStar(temp0);
@@ -154,7 +171,10 @@ TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
   CHECK_EQ(output()->at(0).input.index(), parameter.index());
   CHECK_EQ(output()->at(0).output.index(), local.index());
 
-  optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kReturn,
+          AccumulatorAndImplicitRegisterUse::kReadAccumulator>();
   CHECK_EQ(write_count(), 2u);
   CHECK_EQ(output()->at(1).bytecode, Bytecode::kLdar);
   CHECK_EQ(output()->at(1).input.index(), local.index());
@@ -183,13 +203,18 @@ TEST_F(BytecodeRegisterOptimizerTest, RangeOfTemporariesMaterializedForInput) {
   Register parameter = Register::FromParameterIndex(1, 3);
   Register temp0 = NewTemporary();
   Register temp1 = NewTemporary();
-  optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
+  optimizer()
+      ->PrepareForBytecode<
+          Bytecode::kLdaSmi,
+          AccumulatorAndImplicitRegisterUse::kWriteAccumulator>();
   optimizer()->DoStar(temp0);
   optimizer()->DoMov(parameter, temp1);
   CHECK_EQ(write_count(), 0u);
 
   optimizer()
-      ->PrepareForBytecode<Bytecode::kCallJSRuntime, AccumulatorUse::kWrite>();
+      ->PrepareForBytecode<
+          Bytecode::kCallJSRuntime,
+          AccumulatorAndImplicitRegisterUse::kWriteAccumulator>();
   RegisterList reg_list = optimizer()->GetInputRegisterList(
       BytecodeUtils::NewRegisterList(temp0.index(), 2));
   CHECK_EQ(temp0.index(), reg_list.first_register().index());

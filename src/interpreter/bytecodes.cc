@@ -32,8 +32,10 @@ const int Bytecodes::kOperandCount[] = {
 #undef ENTRY
 };
 
-const AccumulatorUse Bytecodes::kAccumulatorUse[] = {
-#define ENTRY(Name, ...) BytecodeTraits<__VA_ARGS__>::kAccumulatorUse,
+const AccumulatorAndImplicitRegisterUse
+Bytecodes::kAccumulatorAndImplicitRegisterUse[] = {
+#define ENTRY(Name, ...) \
+  BytecodeTraits<__VA_ARGS__>::kAccumulatorAndImplicitRegisterUse,
   BYTECODE_LIST(ENTRY)
 #undef ENTRY
 };

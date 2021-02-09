@@ -333,30 +333,34 @@ TEST(OperandScale, PrefixesRequired) {
            Bytecode::kExtraWide);
 }
 
-TEST(AccumulatorUse, LogicalOperators) {
-  CHECK_EQ(AccumulatorUse::kNone | AccumulatorUse::kRead,
-           AccumulatorUse::kRead);
-  CHECK_EQ(AccumulatorUse::kRead | AccumulatorUse::kWrite,
-           AccumulatorUse::kReadWrite);
-  CHECK_EQ(AccumulatorUse::kRead & AccumulatorUse::kReadWrite,
-           AccumulatorUse::kRead);
-  CHECK_EQ(AccumulatorUse::kRead & AccumulatorUse::kWrite,
-           AccumulatorUse::kNone);
+TEST(AccumulatorAndImplicitRegisterUse, LogicalOperators) {
+  CHECK_EQ(AccumulatorAndImplicitRegisterUse::kNone |
+               AccumulatorAndImplicitRegisterUse::kReadAccumulator,
+           AccumulatorAndImplicitRegisterUse::kReadAccumulator);
+  CHECK_EQ(AccumulatorAndImplicitRegisterUse::kReadAccumulator |
+               AccumulatorAndImplicitRegisterUse::kWriteAccumulator,
+           AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator);
+  CHECK_EQ(AccumulatorAndImplicitRegisterUse::kReadAccumulator &
+               AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator,
+           AccumulatorAndImplicitRegisterUse::kReadAccumulator);
+  CHECK_EQ(AccumulatorAndImplicitRegisterUse::kReadAccumulator &
+               AccumulatorAndImplicitRegisterUse::kWriteAccumulator,
+           AccumulatorAndImplicitRegisterUse::kNone);
 }
 
-TEST(AccumulatorUse, SampleBytecodes) {
+TEST(AccumulatorAndImplicitRegisterUse, SampleBytecodes) {
   CHECK(Bytecodes::ReadsAccumulator(Bytecode::kStar));
   CHECK(!Bytecodes::WritesAccumulator(Bytecode::kStar));
-  CHECK_EQ(Bytecodes::GetAccumulatorUse(Bytecode::kStar),
-           AccumulatorUse::kRead);
+  CHECK_EQ(Bytecodes::GetAccumulatorAndImplicitRegisterUse(Bytecode::kStar),
+           AccumulatorAndImplicitRegisterUse::kReadAccumulator);
   CHECK(!Bytecodes::ReadsAccumulator(Bytecode::kLdar));
   CHECK(Bytecodes::WritesAccumulator(Bytecode::kLdar));
-  CHECK_EQ(Bytecodes::GetAccumulatorUse(Bytecode::kLdar),
-           AccumulatorUse::kWrite);
+  CHECK_EQ(Bytecodes::GetAccumulatorAndImplicitRegisterUse(Bytecode::kLdar),
+           AccumulatorAndImplicitRegisterUse::kWriteAccumulator);
   CHECK(Bytecodes::ReadsAccumulator(Bytecode::kAdd));
   CHECK(Bytecodes::WritesAccumulator(Bytecode::kAdd));
-  CHECK_EQ(Bytecodes::GetAccumulatorUse(Bytecode::kAdd),
-           AccumulatorUse::kReadWrite);
+  CHECK_EQ(Bytecodes::GetAccumulatorAndImplicitRegisterUse(Bytecode::kAdd),
+           AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator);
 }
 
 }  // namespace interpreter
