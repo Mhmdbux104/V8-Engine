@@ -219,9 +219,8 @@ void LogFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
 
   Handle<String> debug_name = SharedFunctionInfo::DebugName(shared);
   DisallowGarbageCollection no_gc;
-  LOG(isolate, FunctionEvent(name.c_str(), script->id(), time_taken_ms,
-                             shared->StartPosition(), shared->EndPosition(),
-                             *debug_name));
+  LOG(isolate,
+      FunctionEvent(name.c_str(), time_taken_ms, *shared, *debug_name));
 }
 
 ScriptOriginOptions OriginOptionsForEval(Object script) {

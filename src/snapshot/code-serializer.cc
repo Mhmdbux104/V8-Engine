@@ -364,9 +364,8 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
 
     if (FLAG_log_function_events) {
       LOG(isolate,
-          FunctionEvent("deserialize", script->id(),
-                        timer.Elapsed().InMillisecondsF(),
-                        result->StartPosition(), result->EndPosition(), *name));
+          FunctionEvent("deserialize", timer.Elapsed().InMillisecondsF(),
+                        *result, *name));
     }
     if (log_code_creation) {
       Script::InitLineEnds(isolate, script);

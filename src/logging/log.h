@@ -159,11 +159,10 @@ class Logger : public CodeEventListener {
   void SuspectReadEvent(Name name, Object obj);
 
   // ==== Events logged by --log-function-events ====
+  void FunctionEvent(const char* reason, double time_delta_ms,
+                     SharedFunctionInfo sfi, String function_name);
   void FunctionEvent(const char* reason, int script_id, double time_delta_ms,
-                     int start_position, int end_position,
-                     String function_name);
-  void FunctionEvent(const char* reason, int script_id, double time_delta_ms,
-                     int start_position, int end_position,
+                    int start_position, int end_position,
                      const char* function_name = nullptr,
                      size_t function_name_length = 0, bool is_one_byte = true);
 
