@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a652840_f10305e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:38:13Z",
+      "side": 1,
+      "message": "The new protocol looks good",
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56490add_1807cb2a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:38:13Z",
+      "side": 1,
+      "message": "Are there DCHECKs that ensure this protocol?\nWould it make sense to add a comment to those DCHECKs that any changes should be also reflected in this function?",
+      "range": {
+        "startLine": 316,
+        "startChar": 24,
+        "endLine": 316,
+        "endChar": 42
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ca8344_b12dc6a6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:38:13Z",
+      "side": 1,
+      "message": "Mention that this is a terminal state?",
+      "range": {
+        "startLine": 319,
+        "startChar": 50,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd39351_2f53d0bc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:38:13Z",
+      "side": 1,
+      "message": "As discussed offline this is not guaranteed to hold.",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 38
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
