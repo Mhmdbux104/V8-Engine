@@ -567,8 +567,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
  private:
   friend class BytecodeRegisterAllocator;
-  template <Bytecode bytecode, AccumulatorUse accumulator_use,
-            OperandType... operand_types>
+  template <
+      Bytecode bytecode,
+      AccumulatorAndImplicitRegisterUse accumulator_and_implicit_register_use,
+      OperandType... operand_types>
   friend class BytecodeNodeBuilder;
 
   const FeedbackVectorSpec* feedback_vector_spec() const {
@@ -613,7 +615,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // during bytecode generation.
   BytecodeArrayBuilder& Illegal();
 
-  template <Bytecode bytecode, AccumulatorUse accumulator_use>
+  template <Bytecode bytecode, AccumulatorAndImplicitRegisterUse
+                                   accumulator_and_implicit_register_use>
   void PrepareToOutputBytecode();
 
   BytecodeArrayWriter* bytecode_array_writer() {
