@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1cb325_dc21d05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:09:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a25de5efedc2d600b1308baa4a41488636b14d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd27c1e_c648c435",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T12:09:56Z",
+      "side": 1,
+      "message": "Nit: please comment why we are passing nullptr here",
+      "range": {
+        "startLine": 656,
+        "startChar": 68,
+        "endLine": 656,
+        "endChar": 75
+      },
+      "revId": "a25de5efedc2d600b1308baa4a41488636b14d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
