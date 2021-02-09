@@ -56,6 +56,30 @@
       },
       "revId": "d899e8d16b9632e36f71583d49362d0c2995894a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f26124_78cbdc70",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-09T15:30:10Z",
+      "side": 1,
+      "message": "No, it does not.",
+      "parentUuid": "9c180792_09c58f6f",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 11
+      },
+      "revId": "d899e8d16b9632e36f71583d49362d0c2995894a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
