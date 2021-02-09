@@ -56,6 +56,30 @@
       },
       "revId": "b49a78b12c9075c964d3e86ae86de3f88f068bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dc2f1c_623b1bc1",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T09:03:52Z",
+      "side": 1,
+      "message": "I left a TODO there to revisit this. At this point I would like to avoid looking at all the various setups that we use.",
+      "parentUuid": "b33f7f52_3c46e2c2",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "b49a78b12c9075c964d3e86ae86de3f88f068bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
