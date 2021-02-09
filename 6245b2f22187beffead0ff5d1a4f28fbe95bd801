@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "6245b2f22187beffead0ff5d1a4f28fbe95bd801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ec62fb_5e6848ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T13:55:58Z",
+      "side": 1,
+      "message": "PS 24 lgtm",
+      "revId": "6245b2f22187beffead0ff5d1a4f28fbe95bd801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
