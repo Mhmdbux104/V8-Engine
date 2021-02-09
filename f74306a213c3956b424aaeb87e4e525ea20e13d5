@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430ce32c_fe07563a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T20:50:14Z",
+      "side": 1,
+      "message": "Left as is for now. I realize it\u0027s not super elegant but setting an incremental start time when we don\u0027t mark incrementally is also not great :)",
+      "parentUuid": "45ce3e36_c0f12c99",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 21
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78345d3_7599845d",
@@ -84,6 +108,30 @@
       "writtenOn": "2021-02-09T20:44:27Z",
       "side": 1,
       "message": "Can you rename this method to Set*MainThread*MarkingDisabledForTesting (and the flag as well)?\nSince FinishMarking now also calls AdvanceMarkingWithLimits, the flag doesn\u0027t disable just incremental marking anymore.\nI\u0027m also fine with deciding that the flag is just for the next GC and resetting it whenever we enter the atomic pause.",
+      "range": {
+        "startLine": 519,
+        "startChar": 17,
+        "endLine": 519,
+        "endChar": 56
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e181a915_75f21dd8",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T20:50:14Z",
+      "side": 1,
+      "message": "Renamed to SetMainThreadMarkingDisabledForTesting() (and the flag). We should not have to flip a test flag back during production.",
+      "parentUuid": "c78345d3_7599845d",
       "range": {
         "startLine": 519,
         "startChar": 17,
