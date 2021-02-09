@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b663f0e0_835471a9",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "b4b67c40_7e7f0403",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8d5fcc_f47eba9b",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-08T15:28:37Z",
       "side": 1,
       "message": "Please check the specific number expected here",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5482c0_888290a4",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8d5fcc_f47eba9b",
       "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1ae36e_035f9253",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Not directly, because StarDispatchLookahead ends by calling DispatchToBytecode (which at that point is expected to not include another copy of lookahead), but I can introduce a new function for this. Thanks for the advice!",
+      "parentUuid": "165accd1_6162c22e",
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adc8653a_db811ca0",
@@ -99,6 +153,30 @@
       "writtenOn": "2021-02-08T15:28:37Z",
       "side": 1,
       "message": "Let\u0027s use Star0 throughout instead of FirstShortStar when dealing with the bytcodes / bytecode handlers so that it identifies a real bytecode (with comments stating this applies to all the ShortStart bytecodes if necessary).",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "8bcb5f12ec145f729c72fff8a885b0ca33492b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d13859_dd29471f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Good idea, that will be easier to read.",
+      "parentUuid": "adc8653a_db811ca0",
       "range": {
         "startLine": 155,
         "startChar": 17,

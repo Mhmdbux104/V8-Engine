@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7c9288_ab844d22",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Sounds good to me, thanks. Renaming AccumulatorUse is a very large amount of very boring churn, so I\u0027ve created a new CL for just the renaming, and made this CL a successor.",
+      "parentUuid": "e8f73c48_7dcb28a6",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c683d6af_d78f92b3",
@@ -271,6 +289,24 @@
       "side": 1,
       "message": "Personally I\u0027d rather we just remove the extra macro magic here. The amount of lines of code to add these macro lists is probably similar to the number of lines it would take to simply write each of the VisitStarX functions directly (which would also make codesearch work better). WDYT?",
       "parentUuid": "130cc8a3_b7e32988",
+      "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb46649_ddc775c5",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-09T21:54:39Z",
+      "side": 1,
+      "message": "Great points, thanks. This file looks much nicer without the big pile of extra macros.",
+      "parentUuid": "3255d62a_9d9a8bb1",
       "revId": "1feed1b06bb8790e609358ab57e489745805f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
