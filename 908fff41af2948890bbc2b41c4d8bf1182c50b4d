@@ -16,6 +16,23 @@
       "message": "Ulan, ptal at include/",
       "revId": "908fff41af2948890bbc2b41c4d8bf1182c50b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0838f67c_b80853ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-09T08:26:03Z",
+      "side": 1,
+      "message": "include lgtm",
+      "revId": "908fff41af2948890bbc2b41c4d8bf1182c50b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
