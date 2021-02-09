@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1fc760c_b74eaf25",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-09T20:44:27Z",
+      "side": 1,
+      "message": "Sorry, I missed that my suggestion to call AdvanceMarkingWithLimits here would cause so many failures.",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 32
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "32826982_eaf19240",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 4
@@ -19,6 +42,53 @@
         "startChar": 8,
         "endLine": 386,
         "endChar": 21
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ce3e36_c0f12c99",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-09T20:44:27Z",
+      "side": 1,
+      "message": "Yeah, I noticed. The problem is not that the schedule is not available, but that it wasn\u0027t initialized (in this context that means setting the marking start time) since we only initialize for incremental marking. We could also fix this by always setting a start time.",
+      "parentUuid": "32826982_eaf19240",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 21
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78345d3_7599845d",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-09T20:44:27Z",
+      "side": 1,
+      "message": "Can you rename this method to Set*MainThread*MarkingDisabledForTesting (and the flag as well)?\nSince FinishMarking now also calls AdvanceMarkingWithLimits, the flag doesn\u0027t disable just incremental marking anymore.\nI\u0027m also fine with deciding that the flag is just for the next GC and resetting it whenever we enter the atomic pause.",
+      "range": {
+        "startLine": 519,
+        "startChar": 17,
+        "endLine": 519,
+        "endChar": 56
       },
       "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
