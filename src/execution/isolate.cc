@@ -1652,6 +1652,10 @@ Object Isolate::ThrowInternal(Object raw_exception, MessageLocation* location) {
 
   thread_local_top()->rethrowing_message_ = false;
 
+  if (trap_handler::IsThreadInWasm()) {
+    wasm_engine()->SampleThrowEvent(this);
+  }
+
   // Notify debugger of exception.
   if (is_catchable_by_javascript(raw_exception)) {
     base::Optional<Object> maybe_exception = debug()->OnThrow(exception);
@@ -1685,6 +1689,10 @@ Object Isolate::ThrowInternal(Object raw_exception, MessageLocation* location) {
 
 Object Isolate::ReThrow(Object exception) {
   DCHECK(!has_pending_exception());
+
+  if (trap_handler::IsThreadInWasm()) {
+    wasm_engine()->SampleRethrowEvent(this);
+  }
 
   // Set the exception being re-thrown.
   set_pending_exception(exception);
@@ -1792,6 +1800,7 @@ Object Isolate::UnwindAndFindHandler() {
         // again. It was cleared above assuming the frame would be unwound.
         trap_handler::SetThreadInWasm();
 
+        wasm_engine()->SampleCatchEvent(this);
         return FoundHandler(Context(), wasm_code->instruction_start(), offset,
                             wasm_code->constant_pool(), return_sp, frame->fp());
       }
