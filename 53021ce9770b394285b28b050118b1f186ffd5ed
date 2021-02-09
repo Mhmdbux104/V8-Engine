@@ -16,6 +16,23 @@
       "message": "Hi Leszek,\n\ncould you please take a look at this fix?",
       "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b850f7b_4cd71144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-09T12:48:30Z",
+      "side": 1,
+      "message": "This seems reasonable to me, I\u0027d like Camillo to double check though.",
+      "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
