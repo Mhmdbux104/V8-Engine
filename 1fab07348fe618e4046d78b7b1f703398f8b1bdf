@@ -39,6 +39,29 @@
       },
       "revId": "1fab07348fe618e4046d78b7b1f703398f8b1bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295455cd_10ae81f1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-09T08:55:06Z",
+      "side": 1,
+      "message": "What if some of the nested struct types also have indexed fields?",
+      "range": {
+        "startLine": 4105,
+        "startChar": 2,
+        "endLine": 4105,
+        "endChar": 47
+      },
+      "revId": "1fab07348fe618e4046d78b7b1f703398f8b1bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
