@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b99065b_d0abd05b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-09T06:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a987767e_be0e2cac",
+      "revId": "ccbb15384192184d8c7e76345d105e7138727d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35bdfecf_37c7dda3",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-08T14:17:53Z",
       "side": 1,
       "message": "Why do we declare length here and then again in js-array-buffer.h in the JSTypedArray class?\n\nI was going to suggest to make JSTypedArray::set_length and others private (friend Factory), but I\u0027m not sure about Torque.",
+      "revId": "ccbb15384192184d8c7e76345d105e7138727d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a63794_d08a4ab3",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-09T06:56:09Z",
+      "side": 1,
+      "message": "Good q, it\u0027s an artifact of torque class defs. The atomic accessors currently still need a definition in the C++ file (this will no longer be needed with Nico\u0027s CL afaik). And after defining the atomic accessors, one also needs to define the non-atomic overloads to satisfy the C++ compiler. \n\nA private set_length is a good idea indeed, and I initially thought about it and later abandoned it due to Torque. Thinking again though, it\u0027s be possible, the definitions in the C++ file simply hide the torque definitions. Done in the latest PS.\n\n(This is another reason I vote to move class defs back to C++.)",
+      "parentUuid": "35bdfecf_37c7dda3",
       "revId": "ccbb15384192184d8c7e76345d105e7138727d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
