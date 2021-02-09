@@ -9,6 +9,12 @@
     return String.prototype.indexOf.call(a, b, c);
   }
   %PrepareFunctionForOptimization(f);
+  if (%IsMidTierTurboprop() && %DynamicCheckMapsEnabled()) {
+    f("abc", "de", 1);
+    %OptimizeFunctionOnNextCall(f);
+    f("abc", "de", 1);
+    %PrepareFunctionForOptimization(f);
+  }
   f("abc", "de", 1);
   f("abc", "de", 1);
   %OptimizeFunctionOnNextCall(f);
