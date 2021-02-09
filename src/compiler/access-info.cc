@@ -434,7 +434,8 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
   if (details.IsReadOnly() && !details.IsConfigurable()) {
     constness = PropertyConstness::kConst;
   } else if (broker()->is_turboprop() && !map->is_prototype_map() &&
-             !IsAnyStore(access_mode)) {
+             access_mode != AccessMode::kStore &&
+             access_mode != AccessMode::kStoreInLiteral) {
     // The constness feedback is too unstable for the aggresive compilation
     // of turboprop.
     constness = PropertyConstness::kMutable;

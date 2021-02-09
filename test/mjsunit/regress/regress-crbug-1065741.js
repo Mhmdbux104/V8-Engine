@@ -11,6 +11,13 @@ function bar() {
 %PrepareFunctionForOptimization(bar);
 assertThrows(bar, TypeError);
 assertThrows(bar, TypeError);
+if (%IsMidTierTurboprop()) {
+  // Tier up to Turboprop first
+  %OptimizeFunctionOnNextCall(bar);
+  assertThrows(bar, TypeError);
+  %PrepareFunctionForOptimization(bar);
+}
+// Tier up to TurboFan.
 %OptimizeFunctionOnNextCall(bar);
 assertThrows(bar, TypeError);
 %PrepareFunctionForOptimization(bar);
