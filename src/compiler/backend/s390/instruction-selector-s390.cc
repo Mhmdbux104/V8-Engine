@@ -680,7 +680,7 @@ void VisitBinOp(InstructionSelector* selector, Node* node,
 
 void InstructionSelector::VisitStackSlot(Node* node) {
   StackSlotRepresentation rep = StackSlotRepresentationOf(node->op());
-  int slot = frame_->AllocateSpillSlot(rep.size());
+  int slot = frame_->AllocateSpillSlot(rep.size(), rep.alignment());
   OperandGenerator g(this);
 
   Emit(kArchStackSlot, g.DefineAsRegister(node),
@@ -2533,6 +2533,7 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I16x8UConvertI8x16High) \
   V(I8x16Neg)               \
   V(I8x16Abs)               \
+  V(I8x16Popcnt)            \
   V(S128Not)
 
 #define SIMD_SHIFT_LIST(V) \

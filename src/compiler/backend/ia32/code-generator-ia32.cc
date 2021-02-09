@@ -1782,82 +1782,55 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
-    case kIA32PushFloat32: {
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), i.InputDoubleRegister(1));
-      } else if (HasImmediateInput(instr, 1)) {
-        __ Move(kScratchDoubleReg, i.InputFloat32(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), kScratchDoubleReg);
-      } else {
-        __ Movss(kScratchDoubleReg, i.InputOperand(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movss(Operand(esp, 0), kScratchDoubleReg);
-      }
-      int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
-    case kIA32PushFloat64: {
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
-      } else if (HasImmediateInput(instr, 1)) {
-        __ Move(kScratchDoubleReg, i.InputDouble(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), kScratchDoubleReg);
-      } else {
-        __ Movsd(kScratchDoubleReg, i.InputOperand(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), kScratchDoubleReg);
-      }
-      int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
-    case kIA32PushSimd128: {
-      int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(Operand(esp, 0), i.InputSimd128Register(1));
-      } else {
-        __ Movups(kScratchDoubleReg, i.InputOperand(1));
-        __ AllocateStackSpace(stack_decrement);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(Operand(esp, 0), kScratchDoubleReg);
-      }
-      int slots = stack_decrement / kSystemPointerSize;
-      frame_access_state()->IncreaseSPDelta(slots);
-      break;
-    }
     case kIA32Push: {
-      // TODO(bbudge) Merge the push opcodes into a single one, as on x64.
       int stack_decrement = i.InputInt32(0);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ AllocateStackSpace(stack_decrement);
-        __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
+      int slots = stack_decrement / kSystemPointerSize;
+      // Whenever codegen uses push, we need to check if stack_decrement
+      // contains any extra padding and adjust the stack before the push.
+      if (HasImmediateInput(instr, 1)) {
+        __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        __ push(i.InputImmediate(1));
+      } else if (HasAddressingMode(instr)) {
+        // Only single slot pushes from memory are supported.
+        __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        size_t index = 1;
+        Operand operand = i.MemoryOperand(&index);
+        __ push(operand);
       } else {
-        // Slot-sized arguments are never padded but there may be a gap if
-        // the slot allocator reclaimed other padding slots. Adjust the stack
-        // here to skip any gap.
-        if (stack_decrement > kSystemPointerSize) {
+        InstructionOperand* input = instr->InputAt(1);
+        if (input->IsRegister()) {
           __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
-        }
-        if (HasAddressingMode(instr)) {
-          size_t index = 1;
-          Operand operand = i.MemoryOperand(&index);
-          __ push(operand);
-        } else if (HasImmediateInput(instr, 1)) {
-          __ push(i.InputImmediate(1));
-        } else {
+          __ push(i.InputRegister(1));
+        } else if (input->IsFloatRegister()) {
+          DCHECK_GE(stack_decrement, kFloatSize);
+          __ AllocateStackSpace(stack_decrement);
+          __ Movss(Operand(esp, 0), i.InputDoubleRegister(1));
+        } else if (input->IsDoubleRegister()) {
+          DCHECK_GE(stack_decrement, kDoubleSize);
+          __ AllocateStackSpace(stack_decrement);
+          __ Movsd(Operand(esp, 0), i.InputDoubleRegister(1));
+        } else if (input->IsSimd128Register()) {
+          DCHECK_GE(stack_decrement, kSimd128Size);
+          __ AllocateStackSpace(stack_decrement);
+          // TODO(bbudge) Use Movaps when slots are aligned.
+          __ Movups(Operand(esp, 0), i.InputSimd128Register(1));
+        } else if (input->IsStackSlot() || input->IsFloatStackSlot()) {
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
           __ push(i.InputOperand(1));
+        } else if (input->IsDoubleStackSlot()) {
+          DCHECK_GE(stack_decrement, kDoubleSize);
+          __ Movsd(kScratchDoubleReg, i.InputOperand(1));
+          __ AllocateStackSpace(stack_decrement);
+          __ Movsd(Operand(esp, 0), kScratchDoubleReg);
+        } else {
+          DCHECK(input->IsSimd128StackSlot());
+          DCHECK_GE(stack_decrement, kSimd128Size);
+          // TODO(bbudge) Use Movaps when slots are aligned.
+          __ Movups(kScratchDoubleReg, i.InputOperand(1));
+          __ AllocateStackSpace(stack_decrement);
+          __ Movups(Operand(esp, 0), kScratchDoubleReg);
         }
       }
-      int slots = stack_decrement / kSystemPointerSize;
       frame_access_state()->IncreaseSPDelta(slots);
       break;
     }
@@ -2066,6 +2039,114 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Roundpd(i.OutputSimd128Register(), i.InputDoubleRegister(0), mode);
       break;
     }
+    case kIA32F64x2PromoteLowF32x4: {
+      __ Cvtps2pd(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      break;
+    }
+    case kIA32F32x4DemoteF64x2Zero: {
+      __ Cvtpd2ps(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      break;
+    }
+    case kIA32I32x4TruncSatF64x2SZero: {
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      Register tmp = i.TempRegister(0);
+
+      if (CpuFeatures::IsSupported(AVX)) {
+        CpuFeatureScope avx_scope(tasm(), AVX);
+        DCHECK_NE(dst, src);
+        // dst = 0 if src == NaN, else all ones.
+        __ vcmpeqpd(dst, src, src);
+        // dst = 0 if src == NaN, else INT32_MAX as double.
+        __ vandpd(
+            dst, dst,
+            __ ExternalReferenceAsOperand(
+                ExternalReference::address_of_wasm_int32_max_as_double(), tmp));
+        // dst = 0 if src == NaN, src is saturated to INT32_MAX as double.
+        __ vminpd(dst, src, dst);
+        // Values > INT32_MAX already saturated, values < INT32_MIN raises an
+        // exception, which is masked and returns 0x80000000.
+        __ vcvttpd2dq(dst, dst);
+      } else {
+        DCHECK_EQ(dst, src);
+        __ movaps(kScratchDoubleReg, src);
+        __ cmpeqpd(kScratchDoubleReg, src);
+        __ andps(
+            kScratchDoubleReg,
+            __ ExternalReferenceAsOperand(
+                ExternalReference::address_of_wasm_int32_max_as_double(), tmp));
+        __ minpd(dst, kScratchDoubleReg);
+        __ cvttpd2dq(dst, dst);
+      }
+      break;
+    }
+    case kIA32I32x4TruncSatF64x2UZero: {
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      Register tmp = i.TempRegister(0);
+
+      if (CpuFeatures::IsSupported(AVX)) {
+        CpuFeatureScope avx_scope(tasm(), AVX);
+        __ vxorpd(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg);
+        // Saturate to 0.
+        __ vmaxpd(dst, src, kScratchDoubleReg);
+        // Saturate to UINT32_MAX.
+        __ vminpd(dst, dst,
+                  __ ExternalReferenceAsOperand(
+                      ExternalReference::address_of_wasm_uint32_max_as_double(),
+                      tmp));
+        // Truncate.
+        __ vroundpd(dst, dst, kRoundToZero);
+        // Add to special double where significant bits == uint32.
+        __ vaddpd(
+            dst, dst,
+            __ ExternalReferenceAsOperand(
+                ExternalReference::address_of_wasm_double_2_power_52(), tmp));
+        // Extract low 32 bits of each double's significand, zero top lanes.
+        // dst = [dst[0], dst[2], 0, 0]
+        __ vshufps(dst, dst, kScratchDoubleReg, 0x88);
+        break;
+      } else {
+        CpuFeatureScope scope(tasm(), SSE4_1);
+        DCHECK_EQ(dst, src);
+        __ xorps(kScratchDoubleReg, kScratchDoubleReg);
+        __ maxpd(dst, kScratchDoubleReg);
+        __ minpd(dst,
+                 __ ExternalReferenceAsOperand(
+                     ExternalReference::address_of_wasm_uint32_max_as_double(),
+                     tmp));
+        __ roundpd(dst, dst, kRoundToZero);
+        __ addpd(
+            dst,
+            __ ExternalReferenceAsOperand(
+                ExternalReference::address_of_wasm_double_2_power_52(), tmp));
+        __ shufps(dst, kScratchDoubleReg, 0x88);
+        break;
+      }
+      break;
+    }
+    case kIA32F64x2ConvertLowI32x4S: {
+      __ Cvtdq2pd(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      break;
+    }
+    case kIA32F64x2ConvertLowI32x4U: {
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      Register tmp = i.TempRegister(0);
+      // dst = [ src_low, 0x43300000, src_high, 0x4330000 ];
+      // 0x43300000'00000000 is a special double where the significand bits
+      // precisely represents all uint32 numbers.
+      __ Unpcklps(dst, src,
+                  __ ExternalReferenceAsOperand(
+                      ExternalReference::
+                          address_of_wasm_f64x2_convert_low_i32x4_u_int_mask(),
+                      tmp));
+      __ Subpd(
+          dst, dst,
+          __ ExternalReferenceAsOperand(
+              ExternalReference::address_of_wasm_double_2_power_52(), tmp));
+      break;
+    }
     case kIA32I64x2ExtMulLowI32x4S: {
       __ I64x2ExtMul(i.OutputSimd128Register(), i.InputSimd128Register(0),
                      i.InputSimd128Register(1), kScratchDoubleReg,
@@ -2229,6 +2310,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kIA32I64x2Eq: {
       __ Pcmpeqq(i.OutputSimd128Register(), i.InputSimd128Register(0),
                  i.InputSimd128Register(1));
+      break;
+    }
+    case kIA32I64x2Ne: {
+      __ Pcmpeqq(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                 i.InputOperand(1));
+      __ Pcmpeqq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg);
+      __ Pxor(i.OutputSimd128Register(), kScratchDoubleReg);
       break;
     }
     case kIA32I64x2SConvertI32x4Low: {
@@ -4274,6 +4362,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     // comparison instruction used matters, e.g. given 0xff00, pcmpeqb returns
     // 0x0011, pcmpeqw returns 0x0000, ptest will set ZF to 0 and 1
     // respectively.
+    case kIA32V64x2AllTrue:
+      ASSEMBLE_SIMD_ALL_TRUE(Pcmpeqq);
+      break;
     case kIA32V32x4AllTrue:
       ASSEMBLE_SIMD_ALL_TRUE(Pcmpeqd);
       break;

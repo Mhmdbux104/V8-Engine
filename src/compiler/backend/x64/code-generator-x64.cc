@@ -2264,48 +2264,44 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kX64Push: {
       int stack_decrement = i.InputInt32(0);
-      if (HasAddressingMode(instr)) {
-        // 1 slot values are never padded.
-        DCHECK_EQ(stack_decrement, kSystemPointerSize);
+      int slots = stack_decrement / kSystemPointerSize;
+      // Whenever codegen uses pushq, we need to check if stack_decrement
+      // contains any extra padding and adjust the stack before the pushq.
+      if (HasImmediateInput(instr, 1)) {
+        __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+        __ pushq(i.InputImmediate(1));
+      } else if (HasAddressingMode(instr)) {
+        __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
         size_t index = 1;
         Operand operand = i.MemoryOperand(&index);
         __ pushq(operand);
-      } else if (HasImmediateInput(instr, 1)) {
-        // 1 slot values are never padded.
-        DCHECK_EQ(stack_decrement, kSystemPointerSize);
-        __ pushq(i.InputImmediate(1));
-      } else if (HasRegisterInput(instr, 1)) {
-        // 1 slot values are never padded.
-        DCHECK_EQ(stack_decrement, kSystemPointerSize);
-        __ pushq(i.InputRegister(1));
-      } else if (instr->InputAt(1)->IsFloatRegister() ||
-                 instr->InputAt(1)->IsDoubleRegister()) {
-        // 1 slot values are never padded.
-        DCHECK_EQ(stack_decrement, kSystemPointerSize);
-        __ AllocateStackSpace(kSystemPointerSize);
-        __ Movsd(Operand(rsp, 0), i.InputDoubleRegister(1));
-      } else if (instr->InputAt(1)->IsSimd128Register()) {
-        // 2 slot values have up to 1 slot of padding.
-        DCHECK_GE(stack_decrement, kSimd128Size);
-        __ AllocateStackSpace(stack_decrement);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(Operand(rsp, 0), i.InputSimd128Register(1));
-      } else if (instr->InputAt(1)->IsStackSlot() ||
-                 instr->InputAt(1)->IsFloatStackSlot() ||
-                 instr->InputAt(1)->IsDoubleStackSlot()) {
-        // 1 slot values are never padded.
-        DCHECK_EQ(stack_decrement, kSystemPointerSize);
-        __ pushq(i.InputOperand(1));
       } else {
-        DCHECK(instr->InputAt(1)->IsSimd128StackSlot());
-        // 2 slot values have up to 1 slot of padding.
-        DCHECK_GE(stack_decrement, kSimd128Size);
-        // TODO(bbudge) Use Movaps when slots are aligned.
-        __ Movups(kScratchDoubleReg, i.InputOperand(1));
-        __ AllocateStackSpace(stack_decrement);
-        __ Movups(Operand(rsp, 0), kScratchDoubleReg);
+        InstructionOperand* input = instr->InputAt(1);
+        if (input->IsRegister()) {
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+          __ pushq(i.InputRegister(1));
+        } else if (input->IsFloatRegister() || input->IsDoubleRegister()) {
+          DCHECK_GE(stack_decrement, kSystemPointerSize);
+          __ AllocateStackSpace(stack_decrement);
+          __ Movsd(Operand(rsp, 0), i.InputDoubleRegister(1));
+        } else if (input->IsSimd128Register()) {
+          DCHECK_GE(stack_decrement, kSimd128Size);
+          __ AllocateStackSpace(stack_decrement);
+          // TODO(bbudge) Use Movaps when slots are aligned.
+          __ Movups(Operand(rsp, 0), i.InputSimd128Register(1));
+        } else if (input->IsStackSlot() || input->IsFloatStackSlot() ||
+                   input->IsDoubleStackSlot()) {
+          __ AllocateStackSpace(stack_decrement - kSystemPointerSize);
+          __ pushq(i.InputOperand(1));
+        } else {
+          DCHECK(input->IsSimd128StackSlot());
+          DCHECK_GE(stack_decrement, kSimd128Size);
+          // TODO(bbudge) Use Movaps when slots are aligned.
+          __ Movups(kScratchDoubleReg, i.InputOperand(1));
+          __ AllocateStackSpace(stack_decrement);
+          __ Movups(Operand(rsp, 0), kScratchDoubleReg);
+        }
       }
-      int slots = stack_decrement / kSystemPointerSize;
       frame_access_state()->IncreaseSPDelta(slots);
       unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
                                                        stack_decrement);
@@ -2483,13 +2479,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kX64F64x2ConvertLowI32x4U: {
       XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
       // dst = [ src_low, 0x43300000, src_high, 0x4330000 ];
       // 0x43300000'00000000 is a special double where the significand bits
       // precisely represents all uint32 numbers.
       __ Unpcklps(
-          dst, __ ExternalReferenceAsOperand(
-                   ExternalReference::
-                       address_of_wasm_f64x2_convert_low_i32x4_u_int_mask()));
+          dst, src,
+          __ ExternalReferenceAsOperand(
+              ExternalReference::
+                  address_of_wasm_f64x2_convert_low_i32x4_u_int_mask()));
       __ Subpd(dst,
                __ ExternalReferenceAsOperand(
                    ExternalReference::address_of_wasm_double_2_power_52()));
@@ -2558,6 +2556,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ vshufps(dst, dst, kScratchDoubleReg, 0x88);
         break;
       } else {
+        CpuFeatureScope scope(tasm(), SSE4_1);
         DCHECK_EQ(dst, src);
         __ xorps(kScratchDoubleReg, kScratchDoubleReg);
         __ maxpd(dst, kScratchDoubleReg);

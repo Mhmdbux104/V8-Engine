@@ -566,7 +566,7 @@ int32_t LeftShiftForReducedMultiply(Matcher* m) {
 
 void InstructionSelector::VisitStackSlot(Node* node) {
   StackSlotRepresentation rep = StackSlotRepresentationOf(node->op());
-  int slot = frame_->AllocateSpillSlot(rep.size());
+  int slot = frame_->AllocateSpillSlot(rep.size(), rep.alignment());
   OperandGenerator g(this);
 
   Emit(kArchStackSlot, g.DefineAsRegister(node),
@@ -3961,6 +3961,24 @@ void InstructionSelector::VisitI8x16Popcnt(Node* node) {
   InstructionCode code = kArm64Cnt;
   code |= LaneSizeField::encode(8);
   VisitRR(this, code, node);
+}
+
+void InstructionSelector::VisitI32x4WidenI8x16S(Node* node) {
+  InstructionCode opcode = kArm64I32x4WidenI8x16S;
+  uint8_t laneidx = OpParameter<uint8_t>(node->op());
+  DCHECK_GT(4, laneidx);
+  opcode |= LaneSizeField::encode(laneidx);
+  Arm64OperandGenerator g(this);
+  Emit(opcode, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitI32x4WidenI8x16U(Node* node) {
+  InstructionCode opcode = kArm64I32x4WidenI8x16U;
+  uint8_t laneidx = OpParameter<uint8_t>(node->op());
+  DCHECK_GT(4, laneidx);
+  opcode |= LaneSizeField::encode(laneidx);
+  Arm64OperandGenerator g(this);
+  Emit(opcode, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
 }
 
 // static
