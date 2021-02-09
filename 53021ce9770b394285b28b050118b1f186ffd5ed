@@ -33,6 +33,40 @@
       "message": "This seems reasonable to me, I\u0027d like Camillo to double check though.",
       "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c784bd_45a9817f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-09T20:38:18Z",
+      "side": 1,
+      "message": "LGTM with minor nit.",
+      "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df2cbbe_7ebd3772",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-09T20:38:18Z",
+      "side": 1,
+      "message": "nit: can we document that we only reach this for synthetic modules?\n\n  DCHECK(!module-\u003eIsSourceTextModule());",
+      "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
