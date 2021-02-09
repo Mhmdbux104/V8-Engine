@@ -24102,6 +24102,17 @@ v8::MaybeLocal<Value> SyntheticModuleEvaluationStepsCallback(
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(context->GetIsolate()));
 }
 
+v8::MaybeLocal<Value> SyntheticModuleEvaluationStepsTopLevelAwaitCallback(
+    Local<Context> context, Local<Module> module) {
+  synthetic_module_callback_count++;
+  v8::Local<v8::Promise::Resolver> top_level_promise_resolver =
+      v8::Promise::Resolver::New(context).ToLocalChecked();
+  top_level_promise_resolver
+      ->Resolve(context, v8::Undefined(context->GetIsolate()))
+      .ToChecked();
+  return top_level_promise_resolver->GetPromise();
+}
+
 v8::MaybeLocal<Value> SyntheticModuleEvaluationStepsCallbackFail(
     Local<Context> context, Local<Module> module) {
   synthetic_module_callback_count++;
@@ -24505,6 +24516,51 @@ TEST(SyntheticModuleEvaluationStepsSetExport) {
   CHECK(completion_value->IsUndefined());
   CHECK_EQ(42, test_export_cell->value().Number());
   CHECK_EQ(module->GetStatus(), Module::kEvaluated);
+}
+
+TEST(SyntheticModuleEvaluateTwice) {
+  bool prev_top_level_await = i::FLAG_harmony_top_level_await;
+
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::Isolate::Scope iscope(isolate);
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Context> context = v8::Context::New(isolate);
+  v8::Context::Scope cscope(context);
+
+  for (bool top_level_await : {false, true}) {
+    i::FLAG_harmony_top_level_await = top_level_await;
+    synthetic_module_callback_count = 0;
+
+    std::vector<v8::Local<v8::String>> export_names{v8_str("default")};
+    v8::Module::SyntheticModuleEvaluationSteps evaluation_steps =
+        top_level_await ? &SyntheticModuleEvaluationStepsTopLevelAwaitCallback
+                        : &SyntheticModuleEvaluationStepsCallback;
+
+    v8::Local<v8::Module> module = CreateAndInstantiateSyntheticModule(
+        isolate, v8_str("SyntheticModuleEvaluateTwice-TestSyntheticModule"),
+        context, export_names, evaluation_steps);
+
+    CHECK_EQ(synthetic_module_callback_count, 0);
+
+    for (int i = 0; i < 3; ++i) {
+      v8::Local<v8::Value> completion_value =
+          module->Evaluate(context).ToLocalChecked();
+      CHECK_EQ(synthetic_module_callback_count, 1);
+      CHECK_EQ(module->GetStatus(), Module::kEvaluated);
+      if (top_level_await) {
+        CHECK(completion_value->IsPromise());
+        v8::Local<v8::Promise> completion_promise =
+            v8::Local<v8::Promise>::Cast(completion_value);
+        CHECK_EQ(completion_promise->State(), v8::Promise::kFulfilled);
+        CHECK(completion_promise->Result()->IsUndefined());
+      } else {
+        CHECK(completion_value->IsUndefined());
+      }
+    }
+  }
+
+  i::FLAG_harmony_top_level_await = prev_top_level_await;
 }
 
 TEST(ImportFromSyntheticModule) {
