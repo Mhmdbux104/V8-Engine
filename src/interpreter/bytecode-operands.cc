@@ -18,11 +18,15 @@ const char* AccumulatorAndImplicitRegisterUseToString(
     case AccumulatorAndImplicitRegisterUse::kNone:
       return "None";
     case AccumulatorAndImplicitRegisterUse::kReadAccumulator:
-      return "Read";
+      return "ReadAccumulator";
     case AccumulatorAndImplicitRegisterUse::kWriteAccumulator:
-      return "Write";
+      return "WriteAccumulator";
+    case AccumulatorAndImplicitRegisterUse::kWriteShortStar:
+      return "WriteShortStar";
     case AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator:
-      return "ReadWrite";
+      return "ReadWriteAccumulator";
+    case AccumulatorAndImplicitRegisterUse::kReadAccumulatorWriteShortStar:
+      return "ReadAccumulatorWriteShortStar";
   }
   UNREACHABLE();
 }
