@@ -617,6 +617,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3ae96d6_838fcb2f",
+        "filename": "src/compiler/backend/riscv64/instruction-scheduler-riscv64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T06:12:31Z",
+      "side": 1,
+      "message": "It\u0027s okay to keep it as is if you plan to implement it properly.",
+      "parentUuid": "e5e5ce4e_a3f82c46",
+      "revId": "3e13241ced6111979b859e46ccb369ddd8d6dbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28f5f418_e5cba4f0",
         "filename": "src/compiler/backend/riscv64/instruction-selector-riscv64.cc",
         "patchSetId": 16
