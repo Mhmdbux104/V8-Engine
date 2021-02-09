@@ -16,6 +16,24 @@
       "message": "Was there a recent change that made them obsolete?",
       "revId": "f0bb4ea91e2015448cba83308a6235a6c19c7783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64250593_c3c138a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T13:25:05Z",
+      "side": 1,
+      "message": "No, I think that is due Leszek\u0027s changes a while ago.",
+      "parentUuid": "06b56084_7a158c3c",
+      "revId": "f0bb4ea91e2015448cba83308a6235a6c19c7783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
