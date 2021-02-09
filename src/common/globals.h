@@ -1497,6 +1497,17 @@ enum ExternalArrayType {
   kExternalUint8ClampedArray,
   kExternalBigInt64Array,
   kExternalBigUint64Array,
+  kExternalRabGsabInt8Array = 1,
+  kExternalRabGsabUint8Array,
+  kExternalRabGsabInt16Array,
+  kExternalRabGsabUint16Array,
+  kExternalRabGsabInt32Array,
+  kExternalRabGsabUint32Array,
+  kExternalRabGsabFloat32Array,
+  kExternalRabGsabFloat64Array,
+  kExternalRabGsabUint8ClampedArray,
+  kExternalRabGsabBigInt64Array,
+  kExternalRabGsabBigUint64Array,
 };
 
 struct AssemblerDebugInfo {

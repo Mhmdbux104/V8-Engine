@@ -2139,6 +2139,7 @@ TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
   TNode<RawPtrT> external_pointer =
       LoadJSTypedArrayExternalPointerPtr(typed_array);
 
+  // FIXME: RABs that can move - beware!
   TNode<IntPtrT> base_pointer;
   if (COMPRESS_POINTERS_BOOL) {
     TNode<Int32T> compressed_base =
@@ -9204,6 +9205,7 @@ void CodeStubAssembler::TryLookupElement(
   }
   BIND(&if_typedarray);
   {
+    // FIXME: this needs to change
     TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(CAST(object));
     GotoIf(IsDetachedBuffer(buffer), if_absent);
 
@@ -9307,6 +9309,7 @@ void CodeStubAssembler::TryPrototypeChainLookup(
         GotoIfNot(InstanceTypeEqual(holder_instance_type, JS_TYPED_ARRAY_TYPE),
                   &next_proto);
         GotoIfNot(IsString(var_unique.value()), &next_proto);
+        // FIXME: rab/gsab
         BranchIfMaybeSpecialIndex(CAST(var_unique.value()), if_bailout,
                                   &next_proto);
       }
@@ -12982,14 +12985,56 @@ TNode<RawPtrT> CodeStubAssembler::LoadJSArrayBufferBackingStorePtr(
 
 TNode<JSArrayBuffer> CodeStubAssembler::LoadJSArrayBufferViewBuffer(
     TNode<JSArrayBufferView> array_buffer_view) {
+  // FIXME: assert it's not rab/gsab backed and length tracking
   return LoadObjectField<JSArrayBuffer>(array_buffer_view,
                                         JSArrayBufferView::kBufferOffset);
 }
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferViewByteLength(
     TNode<JSArrayBufferView> array_buffer_view) {
+  // FIXME: assert it's not rab/gsab backed and length tracking
   return LoadObjectField<UintPtrT>(array_buffer_view,
                                    JSArrayBufferView::kByteLengthOffset);
+}
+
+TNode<Object> CodeStubAssembler::LoadVariableLengthJSTypedArrayByteLength(
+    TNode<Context> context, TNode<JSTypedArray> array,
+    TNode<JSArrayBuffer> buffer) {
+  Label is_gsab(this), is_rab(this), is_detached(this), not_detached(this),
+      end(this);
+  TVARIABLE(Object, result);
+
+  Branch(IsSharedArrayBuffer(buffer), &is_gsab, &is_rab);
+  Bind(&is_gsab);
+  // Need to read the byte length from the backing store.
+  result =
+      CallRuntime(Runtime::kGSABBackedTypedArrayByteLength, context, array);
+  Goto(&end);
+
+  Bind(&is_rab);
+  Branch(IsDetachedBuffer(buffer), &is_detached, &not_detached);
+  Bind(&not_detached);
+  {
+    TNode<UintPtrT> buffer_byte_length = LoadJSArrayBufferByteLength(buffer);
+    TNode<UintPtrT> array_byte_length = LoadJSArrayBufferViewByteLength(array);
+    TNode<UintPtrT> array_byte_offset = LoadJSArrayBufferViewByteOffset(array);
+
+    // FIXME: overflow?
+    TNode<UintPtrT> byte_length = Select<UintPtrT>(
+        UintPtrGreaterThanOrEqual(
+            buffer_byte_length,
+            UintPtrAdd(array_byte_offset, array_byte_length)),
+        [=] { return array_byte_length; }, [=] { return UintPtrConstant(0); });
+    result = ChangeUintPtrToTagged(byte_length);
+    Goto(&end);
+  }
+
+  Bind(&is_detached);
+  result = ChangeUintPtrToTagged(UintPtrConstant(0));
+  Goto(&end);
+
+  Bind(&end);
+  return result.value();
 }
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferViewByteOffset(
@@ -13000,6 +13045,7 @@ TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferViewByteOffset(
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSTypedArrayLength(
     TNode<JSTypedArray> typed_array) {
+  // FIXME: this needs to change  for rab / gsab
   return LoadObjectField<UintPtrT>(typed_array, JSTypedArray::kLengthOffset);
 }
 
