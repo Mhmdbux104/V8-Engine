@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a167399_d9cfc39e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-09T20:43:53Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ve been slow reviewing these days.\nLet\u0027s abandon this CL and favour the solution in https://chromium-review.googlesource.com/c/v8/v8/+/2673794",
+      "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9df2cbbe_7ebd3772",
