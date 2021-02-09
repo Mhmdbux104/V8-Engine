@@ -16,6 +16,92 @@
       "message": "I found the use of closures in ECL counter-intuitive. Also Gus didn\u0027t make a change I suggested regarding HasOptions, which I\u0027m now doing here. Let me know what you think.",
       "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23278e51_6a6268f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-09T18:38:04Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nI think the code in ECL is easier to read this way, as we avoid some levels of nesting.",
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df1b6e5_79d973ce",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5095,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-09T18:38:04Z",
+      "side": 1,
+      "message": "Nice, this makes the assumption explicit!",
+      "range": {
+        "startLine": 5095,
+        "startChar": 6,
+        "endLine": 5095,
+        "endChar": 19
+      },
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c0ec87_3541491d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5111,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-09T18:38:04Z",
+      "side": 1,
+      "message": "How about adding a\n  DCHECK_NOT_NULL(fast_call_result)\nafter the switch to make sure all cases produce a non-null value?",
+      "range": {
+        "startLine": 5111,
+        "startChar": 2,
+        "endLine": 5111,
+        "endChar": 3
+      },
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65118b2_545cb955",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-09T18:38:04Z",
+      "side": 1,
+      "message": "Nice, I like this simplification.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 6,
+        "endLine": 1141,
+        "endChar": 29
+      },
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
