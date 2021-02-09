@@ -39,6 +39,29 @@
       },
       "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cd818c_9fc8e451",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-09T04:06:28Z",
+      "side": 1,
+      "message": "I was thinking, if eventually we want to lower the support to SSSE3, then this list should not have `--noenable-sse4-1`, otherwise we will skip (and not test) systems with SSSE3.",
+      "range": {
+        "startLine": 637,
+        "startChar": 45,
+        "endLine": 637,
+        "endChar": 61
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
