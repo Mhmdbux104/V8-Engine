@@ -16,6 +16,24 @@
       "message": "nit: this newline here would have kept the test-utils.h include at the top and not reorder it with the other includes. I think it is intentional that this include is the first.",
       "revId": "2b2d50d98115959aafb96dba1505ded61b447c4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630d1810_e8c75c4c",
+        "filename": "test/unittests/wasm/wasm-compiler-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-09T14:21:34Z",
+      "side": 0,
+      "message": "This is the formatter\u0027s doing. It insists on putting wasm-compiler.h first, and on its own line, no matter how I format these.",
+      "parentUuid": "fd8e12ca_0e80c548",
+      "revId": "2b2d50d98115959aafb96dba1505ded61b447c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

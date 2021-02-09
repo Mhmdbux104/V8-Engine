@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "867eaa7b_da60d545",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8157,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-09T14:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b7b927_ec0f1dde",
+      "range": {
+        "startLine": 8157,
+        "startChar": 52,
+        "endLine": 8157,
+        "endChar": 56
+      },
+      "revId": "71569870d26f1e88c03fabaa5e1b46144d19f88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d9aac494_ff76456a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-09T06:42:50Z",
       "side": 1,
       "message": "I like this comment, it makes the code easier to read. Thanks",
+      "range": {
+        "startLine": 8200,
+        "startChar": 56,
+        "endLine": 8200,
+        "endChar": 78
+      },
+      "revId": "71569870d26f1e88c03fabaa5e1b46144d19f88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cde3323_9ff31e1e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8200,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-09T14:21:34Z",
+      "side": 1,
+      "message": "I forgot to add comments about why we allocate params and returns separately. I\u0027ve added those to the allocator class.",
+      "parentUuid": "d9aac494_ff76456a",
       "range": {
         "startLine": 8200,
         "startChar": 56,
