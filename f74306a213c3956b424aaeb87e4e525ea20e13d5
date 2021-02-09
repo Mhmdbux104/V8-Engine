@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32826982_eaf19240",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-09T20:36:01Z",
+      "side": 1,
+      "message": "Had to apply this fix to avoid calling into the schedule when it would not be available (purely atomic GCs). This is triggered by the change in FinishMarking() which you brought up and still makes sense to me.",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 21
+      },
+      "revId": "f74306a213c3956b424aaeb87e4e525ea20e13d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
