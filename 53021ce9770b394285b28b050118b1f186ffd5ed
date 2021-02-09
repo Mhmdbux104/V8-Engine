@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75eaa645_a4039c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246263
+      },
+      "writtenOn": "2021-02-09T12:44:06Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\ncould you please take a look at this fix?",
+      "revId": "53021ce9770b394285b28b050118b1f186ffd5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
