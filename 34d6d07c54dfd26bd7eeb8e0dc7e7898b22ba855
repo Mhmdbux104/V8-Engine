@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abccf603_a06dbf9e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T13:29:18Z",
+      "side": 1,
+      "message": "Added a PropertyCell::CanTransitionTo method and used it in a DCHECK in PropertyCell::Transition, plus a comment.",
+      "parentUuid": "56490add_1807cb2a",
+      "range": {
+        "startLine": 316,
+        "startChar": 24,
+        "endLine": 316,
+        "endChar": 42
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ca8344_b12dc6a6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1beedd_cf64148f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T13:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85ca8344_b12dc6a6",
+      "range": {
+        "startLine": 319,
+        "startChar": 50,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd39351_2f53d0bc",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-09T12:38:13Z",
       "side": 1,
       "message": "As discussed offline this is not guaranteed to hold.",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 38
+      },
+      "revId": "34d6d07c54dfd26bd7eeb8e0dc7e7898b22ba855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fa7e3f_577cca96",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-09T13:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd39351_2f53d0bc",
       "range": {
         "startLine": 345,
         "startChar": 6,
