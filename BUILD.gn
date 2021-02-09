@@ -569,12 +569,10 @@ disabled_external_v8_defines = external_v8_defines - enabled_external_v8_defines
 config("v8_header_features") {
   visibility = [ ":*" ]
 
-  # TODO(v8:11292): Set defines as well as including the header. This is a short
-  # term change to check that the header doesn't get stale and fail to get
-  # updated.
-  defines = enabled_external_v8_defines
   if (v8_generate_external_defines_header) {
-    defines += [ "V8_GN_HEADER" ]
+    defines = [ "V8_GN_HEADER" ]
+  } else {
+    defines = enabled_external_v8_defines
   }
 }
 
@@ -604,12 +602,10 @@ disabled_external_cppgc_defines =
 config("cppgc_header_features") {
   visibility = [ ":*" ]
 
-  # TODO(v8:11292): Set defines as well as including the header. This is a short
-  # term change to check that the header doesn't get stale and fail to get
-  # updated.
-  defines = enabled_external_cppgc_defines
   if (v8_generate_external_defines_header) {
-    defines += [ "V8_GN_HEADER" ]
+    defines = [ "V8_GN_HEADER" ]
+  } else {
+    defines = enabled_external_cppgc_defines
   }
 }
 
@@ -4419,6 +4415,7 @@ v8_component("v8_libbase") {
 
   if (is_tsan && !build_with_chromium) {
     data += [ "tools/sanitizers/tsan_suppressions.txt" ]
+
     # llvm-symbolizer uses libstdc++ from the clang package.
     data += [ "//third_party/llvm-build/Release+Asserts/lib/libstdc++.so.6" ]
   }
