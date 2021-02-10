@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5f53bb_12315bbf",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-10T18:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6f675b_34416780",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 24
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6cd818c_9fc8e451",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "So my original intent was to add separate flags for SSSE3 and SSE4_1 so we can skip them separately, but as they are not immediately used I didn\u0027t add them separately to avoid unused flags. It should be straightforward to split them as I start adding enabling for SSSE3.",
       "parentUuid": "c6cd818c_9fc8e451",
+      "range": {
+        "startLine": 637,
+        "startChar": 45,
+        "endLine": 637,
+        "endChar": 61
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2587b3fb_ac7c8af2",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-10T18:39:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71dbbd47_772e6285",
       "range": {
         "startLine": 637,
         "startChar": 45,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0d5e68_9223a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-10T18:39:21Z",
+      "side": 1,
+      "message": "LGTM, seems like there are more regression tests to skip. I don\u0027t know if we want to add all those tests to status file, or add some check to the regression test itself to do a check if SIMD is supported, and return early if not. Either way there is some bit of manual work to do, so I\u0027ll leave the choice to you.",
+      "revId": "fb4498caeea2488c5b051f00dfd0940f20a9cfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
