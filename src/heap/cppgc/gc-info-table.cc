@@ -29,14 +29,7 @@ static_assert(v8::base::bits::IsPowerOfTwo(kEntrySize),
               "GCInfoTable entries size must be power of "
               "two");
 
-}  // namespace
-
-GCInfoTable* GlobalGCInfoTable::global_table_ = nullptr;
-constexpr GCInfoIndex GCInfoTable::kMaxIndex;
-constexpr GCInfoIndex GCInfoTable::kMinIndex;
-constexpr GCInfoIndex GCInfoTable::kInitialWantedLimit;
-
-void GlobalGCInfoTable::Create(PageAllocator* page_allocator) {
+PageAllocator* GetAllocator(PageAllocator* page_allocator) {
   if (!page_allocator) {
     static v8::base::LeakyObject<v8::base::PageAllocator>
         default_page_allocator;
@@ -44,10 +37,30 @@ void GlobalGCInfoTable::Create(PageAllocator* page_allocator) {
   }
   // TODO(chromium:1056170): Wrap page_allocator into LsanPageAllocator when
   // running with LEAK_SANITIZER.
-  static v8::base::LeakyObject<GCInfoTable> table(page_allocator);
+  return page_allocator;
+}
+
+}  // namespace
+
+GCInfoTable* GlobalGCInfoTable::global_table_ = nullptr;
+constexpr GCInfoIndex GCInfoTable::kMaxIndex;
+constexpr GCInfoIndex GCInfoTable::kMinIndex;
+constexpr GCInfoIndex GCInfoTable::kInitialWantedLimit;
+
+// static
+void GlobalGCInfoTable::InitializeWithAllocator(PageAllocator* page_allocator) {
+  static v8::base::LeakyObject<GCInfoTable> table(GetAllocator(page_allocator));
   if (!global_table_) {
     global_table_ = table.get();
+  } else {
+    global_table_->ReplaceAllocator(GetAllocator(page_allocator));
   }
+}
+
+// static
+void GlobalGCInfoTable::DetachProvidedAllocator() {
+  CHECK(global_table_);
+  global_table_->ReplaceAllocator(GetAllocator(nullptr));
 }
 
 GCInfoTable::GCInfoTable(PageAllocator* page_allocator)
@@ -116,6 +129,10 @@ void GCInfoTable::CheckMemoryIsZeroed(uintptr_t* base, size_t len) {
     DCHECK(!base[i]);
   }
 #endif  // DEBUG
+}
+
+void GCInfoTable::ReplaceAllocator(PageAllocator* page_allocator) {
+  page_allocator_ = page_allocator;
 }
 
 GCInfoIndex GCInfoTable::RegisterNewGCInfo(const GCInfo& info) {
