@@ -33,6 +33,23 @@
       "message": "Camillo please see my previous comment here.",
       "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffe5331_87cd7839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-10T14:38:14Z",
+      "side": 1,
+      "message": "rubber-stamping heap since there are no changes",
+      "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
