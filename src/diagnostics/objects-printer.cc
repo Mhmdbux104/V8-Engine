@@ -2284,24 +2284,23 @@ void ScopeInfo::ScopeInfoPrint(std::ostream& os) {  // NOLINT
   os << "\n";
 }
 
-void StackTraceFrame::StackTraceFramePrint(std::ostream& os) {  // NOLINT
-  PrintHeader(os, "StackTraceFrame");
-  os << "\n - frame_index: " << frame_index();
-  os << "\n - frame_info: " << Brief(frame_info());
-  os << "\n";
-}
-
 void StackFrameInfo::StackFrameInfoPrint(std::ostream& os) {  // NOLINT
-  PrintHeader(os, "StackFrame");
-  os << "\n - line_number: " << line_number();
-  os << "\n - column_number: " << column_number();
-  os << "\n - script_id: " << script_id();
-  os << "\n - script_name: " << Brief(script_name());
-  os << "\n - script_name_or_source_url: "
-     << Brief(script_name_or_source_url());
-  os << "\n - function_name: " << Brief(function_name());
-  os << "\n - is_eval: " << (is_eval() ? "true" : "false");
-  os << "\n - is_constructor: " << (is_constructor() ? "true" : "false");
+  PrintHeader(os, "StackFrameInfo");
+  os << "\n - receiver_or_instance: " << Brief(receiver_or_instance());
+  os << "\n - function: " << Brief(function());
+  os << "\n - code_object: " << Brief(code_object());
+  os << "\n - offset: " << offset();
+  os << "\n - flags: " << flags();
+  os << "\n   - is_wasm: " << (is_wasm() ? "true" : "false");
+  os << "\n   - is_asm_js_wasm: " << (is_asm_js_wasm() ? "true" : "false");
+  os << "\n   - is_strict: " << (is_strict() ? "true" : "false");
+  os << "\n   - is_constructor: " << (is_constructor() ? "true" : "false");
+  os << "\n   - is_asm_js_at_number_conversion: "
+     << (is_asm_js_at_number_conversion() ? "true" : "false");
+  os << "\n   - is_async: " << (is_async() ? "true" : "false");
+  os << "\n   - is_promise_all: " << (is_promise_all() ? "true" : "false");
+  os << "\n   - is_promise_any: " << (is_promise_any() ? "true" : "false");
+  os << "\n - parameters: " << Brief(parameters());
   os << "\n";
 }
 
