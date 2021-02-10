@@ -22,6 +22,30 @@
       },
       "revId": "d5d7e709cac3e0b7b5ce8a7d8ba4a193ed56c837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2490ecbc_1083dc35",
+        "filename": "src/heap/cppgc/gc-info-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-10T16:05:58Z",
+      "side": 1,
+      "message": "Mhm, I am a bit torn on this one but implemented your suggestion of checking the allocator.\n\nThis was what I tried to avoid initially because it\u0027s not super intuitive. GCInfoTable is never destroyed in production, but I agree that it\u0027s worthwhile to avoid mixin allocators when managing the table reservations.",
+      "parentUuid": "63bf2d2d_ac4fcac6",
+      "range": {
+        "startLine": 134,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "d5d7e709cac3e0b7b5ce8a7d8ba4a193ed56c837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
