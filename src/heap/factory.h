@@ -60,7 +60,6 @@ class RegExpMatchInfo;
 class ScriptContextTable;
 class SourceTextModule;
 class StackFrameInfo;
-class StackTraceFrame;
 class StringSet;
 class StoreHandler;
 class SyntheticModule;
@@ -366,8 +365,12 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<BreakPointInfo> NewBreakPointInfo(int source_position);
   Handle<BreakPoint> NewBreakPoint(int id, Handle<String> condition);
-  Handle<StackTraceFrame> NewStackTraceFrame(Handle<FrameArray> frame_array,
-                                             int index);
+
+  Handle<StackFrameInfo> NewStackFrameInfo(Handle<Object> receiver_or_instance,
+                                           Handle<Object> function,
+                                           Handle<HeapObject> code_object,
+                                           int offset, int flags,
+                                           Handle<FixedArray> parameters);
   Handle<StackFrameInfo> NewStackFrameInfo(Handle<FrameArray> frame_array,
                                            int index);
 

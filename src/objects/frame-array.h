@@ -42,8 +42,6 @@ class FrameArray : public FixedArray {
   inline bool IsAnyWasmFrame(int frame_ix) const;
   inline int FrameCount() const;
 
-  void ShrinkToFit(Isolate* isolate);
-
   // Flags.
   enum Flag {
     kIsWasmFrame = 1 << 0,
@@ -55,16 +53,6 @@ class FrameArray : public FixedArray {
     kIsPromiseAll = 1 << 6,
     kIsPromiseAny = 1 << 7
   };
-
-  static Handle<FrameArray> AppendJSFrame(Handle<FrameArray> in,
-                                          Handle<Object> receiver,
-                                          Handle<JSFunction> function,
-                                          Handle<AbstractCode> code, int offset,
-                                          int flags,
-                                          Handle<FixedArray> parameters);
-  static Handle<FrameArray> AppendWasmFrame(
-      Handle<FrameArray> in, Handle<WasmInstanceObject> wasm_instance,
-      int wasm_function_index, wasm::WasmCode* code, int offset, int flags);
 
   DECL_CAST(FrameArray)
 
@@ -100,9 +88,6 @@ class FrameArray : public FixedArray {
   static int LengthFor(int frame_count) {
     return kFirstIndex + frame_count * kElementsPerFrame;
   }
-
-  static Handle<FrameArray> EnsureSpace(Isolate* isolate,
-                                        Handle<FrameArray> array, int length);
 
   friend class Factory;
   OBJECT_CONSTRUCTORS(FrameArray, FixedArray);

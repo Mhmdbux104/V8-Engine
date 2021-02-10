@@ -1662,6 +1662,14 @@ void PreparseData::PreparseDataVerify(Isolate* isolate) {
 
 USE_TORQUE_VERIFIER(InterpreterData)
 
+void StackFrameInfo::StackFrameInfoVerify(Isolate* isolate) {
+  TorqueGeneratedClassVerifiers::StackFrameInfoVerify(*this, isolate);
+  CHECK_IMPLIES(is_asm_js_wasm(), is_wasm());
+  CHECK_IMPLIES(is_wasm(), receiver_or_instance().IsWasmInstanceObject());
+  CHECK_IMPLIES(is_wasm(), function().IsSmi());
+  CHECK_IMPLIES(!is_wasm(), function().IsJSFunction());
+}
+
 #endif  // VERIFY_HEAP
 
 #ifdef DEBUG
