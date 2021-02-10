@@ -26,8 +26,34 @@ namespace internal {
 class CppHeap;
 }  // namespace internal
 
+/**
+ * TODO
+ */
+struct WrapperDescriptor {
+  static constexpr uint16_t kUnknownEmbedderId = uint16_t{-1};
+
+  constexpr WrapperDescriptor(size_t embedder_index_wrappable_type,
+                              size_t embedder_index_wrappable_instance,
+                              uint16_t embedder_id_for_garbage_collected,
+                              bool filter_non_garbage_collected_wrappers)
+      : embedder_index_wrappable_type(embedder_index_wrappable_type),
+        embedder_index_wrappable_instance(embedder_index_wrappable_instance),
+        embedder_id_for_garbage_collected(embedder_id_for_garbage_collected) {}
+
+  constexpr WrapperDescriptor(size_t embedder_index_wrappable_type,
+                              size_t embedder_index_wrappable_instance)
+      : embedder_index_wrappable_type(embedder_index_wrappable_type),
+        embedder_index_wrappable_instance(embedder_index_wrappable_instance),
+        embedder_id_for_garbage_collected(kUnknownEmbedderId) {}
+
+  size_t embedder_index_wrappable_type;
+  size_t embedder_index_wrappable_instance;
+  uint16_t embedder_id_for_garbage_collected;
+};
+
 struct V8_EXPORT CppHeapCreateParams {
   std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces;
+  WrapperDescriptor wrapper_descriptor;
 };
 
 /**
