@@ -125,12 +125,16 @@ class V8_EXPORT Platform {
 
 /**
  * Process-global initialization of the garbage collector. Must be called before
- * creating a Heap. Must only be called once per process.
+ * creating a Heap.
+ *
+ * Can be called multiple times when paired with `ShutdownProcess()`.
  */
 V8_EXPORT void InitializeProcess(PageAllocator*);
 
 /**
- * Must be called after destroying the last used heap.
+ * Must be called after destroying the last used heap. Some process-global
+ * metadata may not be returned and reused upon a subsequent
+ * `InitializeProcess()` call.
  */
 V8_EXPORT void ShutdownProcess();
 

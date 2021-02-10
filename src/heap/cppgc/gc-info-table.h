@@ -54,6 +54,8 @@ class V8_EXPORT GCInfoTable final {
   GCInfoTable(const GCInfoTable&) = delete;
   GCInfoTable& operator=(const GCInfoTable&) = delete;
 
+  void ReplaceAllocator(PageAllocator*);
+
   GCInfoIndex RegisterNewGCInfo(const GCInfo& info);
 
   const GCInfo& GCInfoFromIndex(GCInfoIndex index) const {
@@ -93,8 +95,12 @@ class V8_EXPORT GlobalGCInfoTable final {
   GlobalGCInfoTable(const GlobalGCInfoTable&) = delete;
   GlobalGCInfoTable& operator=(const GlobalGCInfoTable&) = delete;
 
-  // Sets up a singleton table that can be acquired using Get().
-  static void Create(PageAllocator* page_allocator);
+  // Sets up the table with the provided `page_allocator`. Will use an internal
+  // allocator in case no PageAllocator is provided.
+  static void InitializeWithAllocator(PageAllocator* page_allocator);
+  // Detaches the allocator that was provided with `InitializeWithAllocator()`.
+  // The table remains usable with an internal allocator.
+  static void DetachProvidedAllocator();
 
   // Accessors for the singleton table.
   static GCInfoTable& GetMutable() { return *global_table_; }
