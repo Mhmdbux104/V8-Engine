@@ -58,7 +58,8 @@ class PropertyCell : public HeapObject {
   void ClearAndInvalidate(ReadOnlyRoots roots);
   static Handle<PropertyCell> InvalidateAndReplaceEntry(
       Isolate* isolate, Handle<GlobalDictionary> dictionary,
-      InternalIndex entry);
+      InternalIndex entry, PropertyDetails new_details,
+      Handle<Object> new_value);
 
   // Whether or not the {details} and {value} fit together. This is an
   // approximation with false positives.

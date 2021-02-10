@@ -2601,6 +2601,9 @@ Maybe<bool> Object::SetProperty(LookupIterator* it, Handle<Object> value,
   if (it->GetReceiver()->IsJSGlobalObject() &&
       (GetShouldThrow(it->isolate(), should_throw) ==
        ShouldThrow::kThrowOnError)) {
+    if (it->state() == LookupIterator::TRANSITION) {
+      it->transition_cell()->ClearAndInvalidate(ReadOnlyRoots(it->isolate()));
+    }
     it->isolate()->Throw(*it->isolate()->factory()->NewReferenceError(
         MessageTemplate::kNotDefined, it->GetName()));
     return Nothing<bool>();
@@ -6362,20 +6365,16 @@ void PropertyCell::ClearAndInvalidate(ReadOnlyRoots roots) {
 
 // static
 Handle<PropertyCell> PropertyCell::InvalidateAndReplaceEntry(
-    Isolate* isolate, Handle<GlobalDictionary> dictionary,
-    InternalIndex entry) {
+    Isolate* isolate, Handle<GlobalDictionary> dictionary, InternalIndex entry,
+    PropertyDetails new_details, Handle<Object> new_value) {
   Handle<PropertyCell> cell(dictionary->CellAt(entry), isolate);
   Handle<Name> name(cell->name(), isolate);
-  PropertyDetails details = cell->property_details();
-  Handle<Object> value(cell->value(), isolate);
+  DCHECK(cell->property_details().IsConfigurable());
+  DCHECK(!cell->value().IsTheHole(isolate));
 
-  DCHECK(details.IsConfigurable());
-  DCHECK(!value->IsTheHole(isolate));
-
-  // Swap with a copy of type kMutable.
-  details = details.set_cell_type(PropertyCellType::kMutable);
+  // Swap with a new property cell.
   Handle<PropertyCell> new_cell =
-      isolate->factory()->NewPropertyCell(name, details, value);
+      isolate->factory()->NewPropertyCell(name, new_details, new_value);
   dictionary->ValueAtPut(entry, *new_cell);
 
   cell->ClearAndInvalidate(ReadOnlyRoots(isolate));
@@ -6441,12 +6440,14 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
 
   PropertyCellType new_type =
       UpdatedType(isolate, cell, value, original_details);
-  if (invalidate) {
-    cell = PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry);
-  }
-
   details = details.set_cell_type(new_type);
-  cell->Transition(details, value);
+
+  if (invalidate) {
+    cell = PropertyCell::InvalidateAndReplaceEntry(isolate, dictionary, entry,
+                                                   details, value);
+  } else {
+    cell->Transition(details, value);
+  }
 
   // Deopt when transitioning from a constant type or when making a writable
   // property read-only. Making a read-only property writable again is not

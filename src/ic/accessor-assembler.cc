@@ -3533,11 +3533,10 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
 
   Label constant(this), store(this), not_smi(this);
 
-  GotoIf(Word32Equal(type, Int32Constant(
-                               static_cast<int>(PropertyCellType::kConstant))),
-         &constant);
-
-  GotoIf(IsTheHole(cell_contents), miss);
+  TNode<BoolT> type_is_constant = Word32Equal(
+      type, Int32Constant(static_cast<int>(PropertyCellType::kConstant)));
+  GotoIf(type_is_constant, &constant);
+  CSA_ASSERT(this, Word32BinaryNot(IsTheHole(cell_contents)));
 
   GotoIf(Word32Equal(
              type, Int32Constant(static_cast<int>(PropertyCellType::kMutable))),
@@ -3569,6 +3568,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
 
   BIND(&constant);
   {
+    CSA_ASSERT(this, Word32BinaryNot(IsTheHole(value)));
     GotoIfNot(TaggedEqual(cell_contents, value), miss);
     exit_point->Return(value);
   }
