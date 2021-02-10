@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1cd2e736_a4dafb7d",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-10T19:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a6222b_5b3bb7f2",
+      "range": {
+        "startLine": 394,
+        "startChar": 69,
+        "endLine": 394,
+        "endChar": 70
+      },
+      "revId": "cd2e88b3ed7a9050b03cc5042e53cea6c553719d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b84217e8_126f090d",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2021-02-10T14:26:13Z",
       "side": 1,
       "message": "Since this register is valid only when FP_RETURN_REGISTER is defined, how about moving some logic in the #ifdef above and avoiding using no_reg?\n\nI\u0027m not sure in case we have e.g. 2 return locations, one of which is float and one - non-float, whether assigning the kReturnRegister1 for the latter is the correct behaviour by the x64 calling convention. If we don\u0027t want to allow this mixed case (for which we don\u0027t have tests anyway), it\u0027s better to make the two cases mutually exclusive.",
+      "range": {
+        "startLine": 266,
+        "startChar": 14,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "cd2e88b3ed7a9050b03cc5042e53cea6c553719d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c01ff45_7f02bf51",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-10T19:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fe1585_cc313a85",
       "range": {
         "startLine": 266,
         "startChar": 14,
