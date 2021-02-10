@@ -4712,6 +4712,51 @@ void TurboAssembler::CountLeadingZerosU64(Register dst, Register src,
   mov(dst, scratch_pair);
 }
 
+void TurboAssembler::CountTrailingZerosU32(Register dst, Register src,
+                                           Register scratch_pair) {
+  Register scratch0 = scratch_pair;
+  Register scratch1 = Register::from_code(scratch_pair.code() + 1);
+
+  Label cont;
+  Label done;
+  // Check if src is all zeros.
+  ltr(scratch1, src);
+  bne(&cont);
+  mov(dst, Operand(32));
+  b(&done);
+
+  bind(&cont);
+  llgfr(scratch1, scratch1);
+  lcgr(scratch0, scratch1);
+  ngr(scratch1, scratch0);
+  flogr(scratch0, scratch1);
+  mov(dst, Operand(63));
+  SubS64(dst, scratch0);
+  bind(&done);
+}
+
+void TurboAssembler::CountTrailingZerosU64(Register dst, Register src,
+                                           Register scratch_pair) {
+  Register scratch0 = scratch_pair;
+  Register scratch1 = Register::from_code(scratch_pair.code() + 1);
+
+  Label cont;
+  Label done;
+  // Check if src is all zeros.
+  ltgr(scratch1, src);
+  bne(&cont);
+  mov(dst, Operand(64));
+  b(&done);
+
+  bind(&cont);
+  lcgr(scratch0, scratch1);
+  ngr(scratch0, scratch1);
+  flogr(scratch0, scratch0);
+  mov(dst, Operand(63));
+  SubS64(dst, scratch0);
+  bind(&done);
+}
+
 }  // namespace internal
 }  // namespace v8
 
