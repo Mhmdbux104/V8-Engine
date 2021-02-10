@@ -112,7 +112,12 @@ inline constexpr
     typename std::enable_if<std::is_integral<T>::value && sizeof(T) <= 8,
                             unsigned>::type
     CountTrailingZeros(T value) {
-#if V8_HAS_BUILTIN_CTZ
+#if defined(_MSC_VER) && !defined(__clang__) && defined(_M_X64)
+  STATIC_ASSERT(!V8_HAS_BUILTIN_CTZ);
+  uint32_t result = 0;
+  _BitScanForward64(&result, value);
+  return result;
+#elif V8_HAS_BUILTIN_CTZ
   return value == 0 ? bits
                     : bits == 64 ? __builtin_ctzll(static_cast<uint64_t>(value))
                                  : __builtin_ctz(static_cast<uint32_t>(value));
