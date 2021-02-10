@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b67686b_825618b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "Please add a regression test.",
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c0ce29_bc3d735a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "What\u0027s \u0027restarting a live frame\u0027?",
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff801bb_e1fb807b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "Please explain briefly how it\u0027s fixed in this CL, afaict this paragraph so far only explains what doesn\u0027t work.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b3da32_4648778c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "Maybe link to the AA tracking bug",
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10983223_24b22dc7",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "nit: this no longer applies now there\u0027s 3 values, please just remove it.",
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a61e00_8963a01d",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "did you mean \u0027way\u0027?",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51255720_2388c63e",
+        "filename": "src/debug/x64/debug-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-10T14:00:18Z",
+      "side": 1,
+      "message": "So.. trying to wrap my head around this; from what I can tell, a simpler fix would be to pass rax as both expected and actual args below. Then we don\u0027t need the new _DONT_ADAPT enum value, we can remove the loads in lines 42 and 44. It\u0027s still a hack ofc but we could explain it in an extensive comment.\n\nOr even better: load the kDontAdaptArgumentsSentinel in rbx. The InvokePrologue already supports exactly this mechanism on all platforms.\n\nThe comments in macro-assembler.h can be ignored if we go this way.",
+      "revId": "512346774f835f14dabfab61a9429808a58df148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
