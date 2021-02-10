@@ -204,15 +204,18 @@ TEST_F(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks) {
   EXPECT_EQ(original_scope_info->length() + 1, scope_info->length());
 
   // Check that all variable fields *before* the blocklist stayed the same.
-  for (int i = ScopeInfo::kVariablePartIndex;
-       i < scope_info->LocalsBlockListIndex(); ++i) {
-    EXPECT_EQ(original_scope_info->get(i), scope_info->get(i));
+  for (int offset = ScopeInfo::kContextLocalNamesOffset;
+       offset < scope_info->LocalsBlockListOffset(); offset += kTaggedSize) {
+    EXPECT_EQ(TaggedField<Object>::load(*original_scope_info, offset),
+              TaggedField<Object>::load(*scope_info, offset));
   }
 
   // Check that all variable fields *after* the blocklist stayed the same.
-  for (int i = scope_info->LocalsBlockListIndex() + 1; i < scope_info->length();
-       ++i) {
-    EXPECT_EQ(original_scope_info->get(i - 1), scope_info->get(i));
+  for (int offset = scope_info->LocalsBlockListOffset() + kTaggedSize;
+       offset < scope_info->AllocatedSize(); offset += kTaggedSize) {
+    EXPECT_EQ(
+        TaggedField<Object>::load(*original_scope_info, offset - kTaggedSize),
+        TaggedField<Object>::load(*scope_info, offset));
   }
 }
 
