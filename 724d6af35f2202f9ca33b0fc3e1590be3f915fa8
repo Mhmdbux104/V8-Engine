@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683e84a6_1e56f45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-10T15:40:39Z",
+      "side": 1,
+      "message": "Thanks Jakob. Nice suggestion of using kDontAdaptArgumentsSentinel.",
+      "revId": "724d6af35f2202f9ca33b0fc3e1590be3f915fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
