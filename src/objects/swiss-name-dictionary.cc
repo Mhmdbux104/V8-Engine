@@ -8,5 +8,14 @@
 #include "src/objects/swiss-name-dictionary-inl.h"
 
 namespace v8 {
-namespace internal {}  // namespace internal
+namespace internal {
+
+template void SwissNameDictionary::Initialize(Isolate* isolate,
+                                              ByteArray meta_table,
+                                              int capacity);
+template void SwissNameDictionary::Initialize(LocalIsolate* isolate,
+                                              ByteArray meta_table,
+                                              int capacity);
+
+}  // namespace internal
 }  // namespace v8
