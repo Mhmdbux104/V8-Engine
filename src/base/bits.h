@@ -105,17 +105,21 @@ inline constexpr unsigned CountLeadingZeros64(uint64_t value) {
 }
 
 // CountTrailingZeros(value) returns the number of zero bits preceding the
-// least significant 1 bit in |value| if |value| is non-zero, otherwise it
-// returns {sizeof(T) * 8}.
-template <typename T, unsigned bits = sizeof(T) * 8>
+// least significant 1 bit in |value| if |value| is non-zero.
+// If |value| is 0 and |allow_zero| is true, the function returns {sizeof(T) *
+// 8}. Otherwise, if |value| is 0 and |allow_zero| is false, the behavior is
+// undefined.
+template <typename T, bool allow_zero = true, unsigned bits = sizeof(T) * 8>
 inline constexpr
     typename std::enable_if<std::is_integral<T>::value && sizeof(T) <= 8,
                             unsigned>::type
     CountTrailingZeros(T value) {
+  CONSTEXPR_DCHECK(allow_zero || value != 0);
 #if V8_HAS_BUILTIN_CTZ
-  return value == 0 ? bits
-                    : bits == 64 ? __builtin_ctzll(static_cast<uint64_t>(value))
-                                 : __builtin_ctz(static_cast<uint32_t>(value));
+  return allow_zero && value == 0
+             ? bits
+             : bits == 64 ? __builtin_ctzll(static_cast<uint64_t>(value))
+                          : __builtin_ctz(static_cast<uint32_t>(value));
 #else
   // Fall back to popcount (see "Hacker's Delight" by Henry S. Warren, Jr.),
   // chapter 5-4. On x64, since is faster than counting in a loop and faster
