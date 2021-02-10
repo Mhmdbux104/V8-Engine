@@ -10,7 +10,11 @@
 #include "src/heap/heap.h"
 
 // Helper types to make boolean flag easier to read at call-site.
-enum InvokeFlag { CALL_FUNCTION, JUMP_FUNCTION };
+// JUMP_FUNCTION_DONT_ADAPT is used when restarting a frame with LiveEdit. It
+// invokes a function the same say as in JUMP_FUNCTION, but it does not try to
+// adapt the arguments (in case of over- or under-application), since these were
+// already correctly setup.
+enum InvokeFlag { CALL_FUNCTION, JUMP_FUNCTION, JUMP_FUNCTION_DONT_ADAPT };
 
 // Flags used for the AllocateInNewSpace functions.
 enum AllocationFlags {
