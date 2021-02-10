@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac84bc2_6b7546eb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5111,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-10T14:53:55Z",
+      "side": 1,
+      "message": "That would be good if I had initialized the variable to nullptr. But I left it uninitialized so that we would get an MSAN error if it doesn\u0027t get set on every path.",
+      "parentUuid": "04c0ec87_3541491d",
+      "range": {
+        "startLine": 5111,
+        "startChar": 2,
+        "endLine": 5111,
+        "endChar": 3
+      },
+      "revId": "78ebbfc6032b706b8f7e31b976162b3e6795ff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c65118b2_545cb955",
