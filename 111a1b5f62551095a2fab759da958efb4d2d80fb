@@ -33,6 +33,23 @@
       "message": "LGTM on skipping the test",
       "revId": "111a1b5f62551095a2fab759da958efb4d2d80fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dacefce_0485fce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-10T13:30:47Z",
+      "side": 1,
+      "message": "LGTM as far as I can tell",
+      "revId": "111a1b5f62551095a2fab759da958efb4d2d80fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
