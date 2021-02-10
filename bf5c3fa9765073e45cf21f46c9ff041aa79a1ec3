@@ -16,6 +16,23 @@
       "message": "PTAL. Clusterfuzz had found three issues with the original CL:\n\n1) chromium:1176509\nA few places in JSCallReducer made assumptions (in the form of UNREACHABLE) about\nprotector cell contents that don\u0027t hold anymore when serializing them on the\nbackground.\n\n2) chromium:1176318\nPropertyCell:InvalidateAndClearEntry created the replacement cell in state kMutable,\nwhich might then get overwritten with kConstant. This broke my checks of valid\ntransitions and can easily be avoided by creating the cell directly with the right\ncontents.\n\n3) chromium:1176504\nThe StoreGlobalIC could end up creating a cell but, due to an exception, not storing\nit into the global dictionary. However, it could happen that the cell had already been\nwritten to the feedback vector (not sure if this was intended). Before my CL, that cell\nwas created in a bogus temporary state (the_hole + kMutable) so a later StoreGlobalIC\ninvocation would see the hole in there and treat it as an invalidated cell. With my CL,\nthe cell is created with the actual given content so it won\u0027t contain the_hole and the\nStoreGlobalIC gets confused. The solution is to explicitly invalidate the cell in the\ncase of a throw.\n\nNico, please take a look at the changes for (1) if you haven\u0027t already.\nCamillo, please take a look at the changes for (2) and (3).",
       "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db72e9bb_a31b891e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-10T14:35:12Z",
+      "side": 1,
+      "message": "Camillo please see my previous comment here.",
+      "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
