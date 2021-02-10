@@ -816,8 +816,16 @@ bool ExternalString::is_uncached() const {
 
 void ExternalString::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kResourceOffset, isolate);
-  if (is_uncached()) return;
-  InitExternalPointerField(kResourceDataOffset, isolate);
+  if (is_uncached()) {
+    // if (IsExternalOneByteString()) {
+    //   auto string = ExternalOneByteString::cast(*this);
+    //   InitExternalPointerField(
+    //       reinterpret_cast<Address>(string.resource()->cached_data_),
+    //       isolate);
+    // }
+  } else {
+    InitExternalPointerField(kResourceDataOffset, isolate);
+  }
 }
 
 DEF_GETTER(ExternalString, resource_as_address, Address) {
@@ -844,8 +852,16 @@ uint32_t ExternalString::GetResourceRefForDeserialization() {
 void ExternalString::SetResourceRefForSerialization(uint32_t ref) {
   WriteField<ExternalPointer_t>(kResourceOffset,
                                 static_cast<ExternalPointer_t>(ref));
-  if (is_uncached()) return;
-  WriteField<ExternalPointer_t>(kResourceDataOffset, kNullExternalPointer);
+  if (is_uncached()) {
+    if (IsExternalOneByteString()) {
+      auto string = ExternalOneByteString::cast(*this);
+      WriteField<ExternalPointer_t>(
+          reinterpret_cast<Address>(string.resource()->cached_data_),
+          kNullExternalPointer);
+    }
+  } else {
+    WriteField<ExternalPointer_t>(kResourceDataOffset, kNullExternalPointer);
+  }
 }
 
 void ExternalString::DisposeResource(Isolate* isolate) {
@@ -862,21 +878,26 @@ void ExternalString::DisposeResource(Isolate* isolate) {
   }
 }
 
-DEF_GETTER(ExternalOneByteString, resource,
-           const ExternalOneByteString::Resource*) {
+DEF_GETTER(ExternalOneByteString, resource, ExternalOneByteString::Resource*) {
   return reinterpret_cast<Resource*>(resource_as_address(isolate));
 }
 
 void ExternalOneByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    WriteExternalPointerField(
+        reinterpret_cast<Address>(resource()->cached_data_), isolate,
+        reinterpret_cast<Address>(resource()->data()),
+        kExternalStringResourceDataTag);
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalOneByteString::SetResource(
-    Isolate* isolate, const ExternalOneByteString::Resource* resource) {
+    Isolate* isolate, ExternalOneByteString::Resource* resource) {
   set_resource(isolate, resource);
   size_t new_payload = resource == nullptr ? 0 : resource->length();
   if (new_payload > 0) {
@@ -885,7 +906,7 @@ void ExternalOneByteString::SetResource(
 }
 
 void ExternalOneByteString::set_resource(
-    Isolate* isolate, const ExternalOneByteString::Resource* resource) {
+    Isolate* isolate, ExternalOneByteString::Resource* resource) {
   WriteExternalPointerField(kResourceOffset, isolate,
                             reinterpret_cast<Address>(resource),
                             kExternalStringResourceTag);

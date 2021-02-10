@@ -3359,6 +3359,8 @@ class V8_EXPORT String : public Name {
     virtual const char* data() const = 0;
     /** The number of Latin-1 characters in the string.*/
     virtual size_t length() const = 0;
+    char* cached_data_;
+
    protected:
     ExternalOneByteStringResource() = default;
   };
@@ -7213,9 +7215,7 @@ class V8_EXPORT Extension {  // NOLINT
 
   const char* name() const { return name_; }
   size_t source_length() const { return source_length_; }
-  const String::ExternalOneByteStringResource* source() const {
-    return source_;
-  }
+  String::ExternalOneByteStringResource* source() const { return source_; }
   int dependency_count() const { return dep_count_; }
   const char** dependencies() const { return deps_; }
   void set_auto_enable(bool value) { auto_enable_ = value; }
