@@ -16,6 +16,23 @@
       "message": "PTAL\n\n@Andreas: skipping the compare-exchange tests as discussed in https://crbug.com/v8/11418#c11\n\nI keep running the arm64 simulator on Mac on VMs for now as it\u0027s hopelessly slow on 4-core bots.",
       "revId": "111a1b5f62551095a2fab759da958efb4d2d80fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb1c78f_5ec6d3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-10T12:37:01Z",
+      "side": 1,
+      "message": "LGTM on skipping the test",
+      "revId": "111a1b5f62551095a2fab759da958efb4d2d80fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
