@@ -26,8 +26,38 @@ namespace internal {
 class CppHeap;
 }  // namespace internal
 
+/**
+ * Describes how V8 wrapper objects maintain references to garbage-collected C++
+ * objects.
+ */
+struct WrapperDescriptor {
+  constexpr WrapperDescriptor(size_t embedder_index_wrappable_type,
+                              size_t embedder_index_wrappable_instance,
+                              uint16_t embedder_id_for_garbage_collected)
+      : embedder_index_wrappable_type(embedder_index_wrappable_type),
+        embedder_index_wrappable_instance(embedder_index_wrappable_instance),
+        embedder_id_for_garbage_collected(embedder_id_for_garbage_collected) {}
+
+  /**
+   * Embedder index of the wrappable type.
+   */
+  size_t embedder_index_wrappable_type;
+
+  /**
+   * Embedder index of the wrappable instance.
+   */
+  size_t embedder_index_wrappable_instance;
+
+  /**
+   * Embedder id identifying garbage-collected objects. It is expected that the
+   * first field of the wrappable type is a uint16_t holding the id.
+   */
+  uint16_t embedder_id_for_garbage_collected;
+};
+
 struct V8_EXPORT CppHeapCreateParams {
   std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces;
+  WrapperDescriptor wrapper_descriptor;
 };
 
 /**
