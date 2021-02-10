@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f22cb2_8cd45d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-10T22:19:45Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7b536e_46a16b74",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-10T22:19:45Z",
+      "side": 1,
+      "message": "This filter is what the CL is about. It is currently implemented on the embedder side but we need to pull it into V8 to avoid having a callback for each wrapper object.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/impl/unified_heap_controller.cc;l\u003d119",
+      "range": {
+        "startLine": 106,
+        "startChar": 43,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02437dfe_9fdb1e74",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-10T22:19:45Z",
+      "side": 1,
+      "message": "The tradeoff here is:\na. Indirect call but less loads;\nb. Direct call (that can be inlined) with 3 more loads (that should be cached);\n\nI will measure a. vs b. on TOT V8+Blink configuration before committing.",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c5b1cc_c80ada45",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-10T22:19:45Z",
+      "side": 1,
+      "message": "This is what V8 + Oilpan in Blink will use. It\u0027s not configurable (unchanged) and will filter the non-GCed wrappable types on the embedder side.",
+      "range": {
+        "startLine": 144,
+        "startChar": 37,
+        "endLine": 144,
+        "endChar": 64
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
