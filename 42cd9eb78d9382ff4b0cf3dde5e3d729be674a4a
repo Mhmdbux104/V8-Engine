@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d77210_2bc33e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-10T08:24:51Z",
+      "side": 1,
+      "message": "FYI, this also broke jsfunfuzz:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Fuzzer/40267",
+      "revId": "42cd9eb78d9382ff4b0cf3dde5e3d729be674a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
