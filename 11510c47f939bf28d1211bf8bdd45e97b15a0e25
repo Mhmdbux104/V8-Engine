@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a763122_23e6eaf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-10T05:44:49Z",
+      "side": 1,
+      "message": "PTAL, also added some flag variants for the fuzzer that I missed in my original patch.",
+      "revId": "11510c47f939bf28d1211bf8bdd45e97b15a0e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

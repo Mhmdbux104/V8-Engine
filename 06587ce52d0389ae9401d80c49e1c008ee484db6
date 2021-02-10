@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c5aeb1_a0497ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-10T05:44:49Z",
+      "side": 1,
+      "message": "Skipped now, thanks.",
+      "parentUuid": "03b6526b_57c748cc",
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0457d0fa_eea67f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-10T05:44:49Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "5dea7102_8a903651",
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9ce6f3_6d12f5ef",
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c6f675b_34416780",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-10T05:44:49Z",
+      "side": 1,
+      "message": "Oh, the scalar_lowering suffix tripped me up, for whatever reason I thought the tests failing were of the scalar lowered variant in the test-run-simd file. Thanks, skipped now.",
+      "parentUuid": "cd9ce6f3_6d12f5ef",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 24
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6cd818c_9fc8e451",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 4
@@ -71,6 +131,30 @@
       "writtenOn": "2021-02-09T04:06:28Z",
       "side": 1,
       "message": "I was thinking, if eventually we want to lower the support to SSSE3, then this list should not have `--noenable-sse4-1`, otherwise we will skip (and not test) systems with SSSE3.",
+      "range": {
+        "startLine": 637,
+        "startChar": 45,
+        "endLine": 637,
+        "endChar": 61
+      },
+      "revId": "06587ce52d0389ae9401d80c49e1c008ee484db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dbbd47_772e6285",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-10T05:44:49Z",
+      "side": 1,
+      "message": "So my original intent was to add separate flags for SSSE3 and SSE4_1 so we can skip them separately, but as they are not immediately used I didn\u0027t add them separately to avoid unused flags. It should be straightforward to split them as I start adding enabling for SSSE3.",
+      "parentUuid": "c6cd818c_9fc8e451",
       "range": {
         "startLine": 637,
         "startChar": 45,
