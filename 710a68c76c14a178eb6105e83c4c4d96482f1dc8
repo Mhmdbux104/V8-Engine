@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88eed35_0cb64cb4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-10T16:32:07Z",
+      "side": 1,
+      "message": "I don\u0027t like this check here. Does the thread-in-wasm flag not get reset before? If not, then why does it not get reset earlier? In principle the thread-in-wasm flag should be reset as soon as we leave WebAssembly, to avoid handling the wrong signals.",
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc1b2a3_febfdbe0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-10T16:32:07Z",
+      "side": 1,
+      "message": "At first I thought that also for the first event we should add a sample, with the maximum time.  However, I\u0027m not sure what kind of information we would get from that, other that we sample all events. Maybe it\u0027s okay this way.",
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1630ce04_1a82cd55",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-10T16:32:07Z",
+      "side": 1,
+      "message": "What is the reason why you picked milliseconds here and not microseconds? It seems to me that we are only interested in high frequencies anyways, below 50ms or 100ms. Wouldn\u0027t microseconds be better for that? Maybe if the bucket below 1millisecond is really full, it\u0027s enough of a sign that exceptions should be fast...",
+      "range": {
+        "startLine": 1385,
+        "startChar": 55,
+        "endLine": 1385,
+        "endChar": 69
+      },
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
