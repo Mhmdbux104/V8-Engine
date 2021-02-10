@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76ad3882_f4eb8fd6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-10T18:51:47Z",
+      "side": 1,
+      "message": "For the unwinder at least, it seems to be expected since we even have a DCHECK that the flag is set (l.1811 after the patch). On the other hand it does not seem to be actually needed, we only check it, so I can try and clear the flag and remove the DCHECK.\nRight now the runtime functions are shared between JS and Wasm which is why I needed the check, but I can add separate wasm runtime functions and do the wasm-specific stuff there.",
+      "parentUuid": "b88eed35_0cb64cb4",
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fc1b2a3_febfdbe0",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0564bf34_afc736c7",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-10T18:51:47Z",
+      "side": 1,
+      "message": "Ack, I think it\u0027s easier to interpret if the sample always measures the same thing.",
+      "parentUuid": "5fc1b2a3_febfdbe0",
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1630ce04_1a82cd55",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 3
@@ -48,6 +84,30 @@
       "writtenOn": "2021-02-10T16:32:07Z",
       "side": 1,
       "message": "What is the reason why you picked milliseconds here and not microseconds? It seems to me that we are only interested in high frequencies anyways, below 50ms or 100ms. Wouldn\u0027t microseconds be better for that? Maybe if the bucket below 1millisecond is really full, it\u0027s enough of a sign that exceptions should be fast...",
+      "range": {
+        "startLine": 1385,
+        "startChar": 55,
+        "endLine": 1385,
+        "endChar": 69
+      },
+      "revId": "710a68c76c14a178eb6105e83c4c4d96482f1dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc4b471_cd73da15",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-10T18:51:47Z",
+      "side": 1,
+      "message": "That was my reasoning as well, if most samples are below 1 milliseconds this is already a very strong signal, and it would be quite unexpected IMO.\nIf exceptions are not that frequent (which should be the case if they are actually used for exceptional cases only) milliseconds will give us data up to several minutes.",
+      "parentUuid": "1630ce04_1a82cd55",
       "range": {
         "startLine": 1385,
         "startChar": 55,
