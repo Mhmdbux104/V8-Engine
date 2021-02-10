@@ -833,14 +833,14 @@ class ExternalOneByteString : public ExternalString {
   using Resource = v8::String::ExternalOneByteStringResource;
 
   // The underlying resource.
-  DECL_GETTER(resource, const Resource*)
+  DECL_GETTER(resource, Resource*)
 
   // It is assumed that the previous resource is null. If it is not null, then
   // it is the responsability of the caller the handle the previous resource.
-  inline void SetResource(Isolate* isolate, const Resource* buffer);
+  inline void SetResource(Isolate* isolate, Resource* buffer);
 
   // Used only during serialization.
-  inline void set_resource(Isolate* isolate, const Resource* buffer);
+  inline void set_resource(Isolate* isolate, Resource* buffer);
 
   // Update the pointer cache to the external character array.
   // The cached pointer is always valid, as the external character array does =

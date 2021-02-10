@@ -933,7 +933,7 @@ Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
 }
 
 MaybeHandle<String> Factory::NewExternalStringFromOneByte(
-    const ExternalOneByteString::Resource* resource) {
+    ExternalOneByteString::Resource* resource) {
   size_t length = resource->length();
   if (length > static_cast<size_t>(String::kMaxLength)) {
     THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError(), String);
