@@ -231,6 +231,8 @@ class Genesis {
   enum ArrayBufferKind {
     ARRAY_BUFFER,
     SHARED_ARRAY_BUFFER,
+    RESIZABLE_ARRAY_BUFFER,
+    GROWABLE_SHARED_ARRAY_BUFFER
   };
   Handle<JSFunction> CreateArrayBuffer(Handle<String> name,
                                        ArrayBufferKind array_buffer_kind);
@@ -241,6 +243,7 @@ class Genesis {
   Handle<JSFunction> InstallTypedArray(const char* name,
                                        ElementsKind elements_kind,
                                        InstanceType type);
+  void InstallRabGsabTypedArrayMaps();
   void InitializeNormalizedMapCaches();
 
   enum ExtensionTraversalState { UNVISITED, VISITED, INSTALLED };
@@ -3270,6 +3273,34 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallSpeciesGetter(isolate_, shared_array_buffer_fun);
   }
 
+  {  // ResizableArrayBuffer
+    Handle<String> name = factory->ResizableArrayBuffer_string();
+    Handle<JSFunction> resizable_array_buffer_fun =
+        CreateArrayBuffer(name, RESIZABLE_ARRAY_BUFFER);
+    InstallWithIntrinsicDefaultProto(isolate_, resizable_array_buffer_fun,
+                                     Context::RESIZABLE_ARRAY_BUFFER_FUN_INDEX);
+    InstallSpeciesGetter(isolate_, resizable_array_buffer_fun);
+
+    // FIXME: needed?
+    /*Handle<JSFunction> array_buffer_noinit_fun = SimpleCreateFunction(
+        isolate_,
+        factory->InternalizeUtf8String(
+            "arrayBufferConstructor_DoNotInitialize"),
+        Builtins::kArrayBufferConstructor_DoNotInitialize, 1, false);
+    native_context()->set_array_buffer_noinit_fun(*array_buffer_noinit_fun);
+    */
+  }
+
+  {  // GrowableSharedArrayBuffer
+    Handle<String> name = factory->GrowableSharedArrayBuffer_string();
+    Handle<JSFunction> growable_shared_array_buffer_fun =
+        CreateArrayBuffer(name, GROWABLE_SHARED_ARRAY_BUFFER);
+    InstallWithIntrinsicDefaultProto(
+        isolate_, growable_shared_array_buffer_fun,
+        Context::GROWABLE_SHARED_ARRAY_BUFFER_FUN_INDEX);
+    InstallSpeciesGetter(isolate_, growable_shared_array_buffer_fun);
+  }
+
   {  // -- A t o m i c s
     Handle<JSObject> atomics_object =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
@@ -3407,6 +3438,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   TYPED_ARRAYS(INSTALL_TYPED_ARRAY)
 #undef INSTALL_TYPED_ARRAY
   }
+
+  InstallRabGsabTypedArrayMaps();
 
   {  // -- D a t a V i e w
     Handle<JSFunction> data_view_fun = InstallFunction(
@@ -4018,6 +4051,25 @@ Handle<JSFunction> Genesis::InstallTypedArray(const char* name,
   return result;
 }
 
+void Genesis::InstallRabGsabTypedArrayMaps() {
+  // There are no separate constructors. Only create the initial map and store it in the native context.
+  Handle<JSObject> typed_array_prototype = isolate()->typed_array_prototype();
+
+#define INSTALL_MAP(Type, type, TYPE, ctype) \
+  { \
+    Handle<Map> initial_map = \
+      factory()->NewMap(JS_TYPED_ARRAY_TYPE, \
+                      JSTypedArray::kSizeWithEmbedderFields, \
+                      TYPE##_ELEMENTS, \
+                      0); \
+    native_context()->set_##type##_array_map(*initial_map); \
+    Map::SetPrototype(isolate(), initial_map, typed_array_prototype); \
+  }
+  RAB_GSAB_TYPED_ARRAYS(INSTALL_MAP)
+#undef INSTALL_MAP
+  // FIXME: do we need to set the constructor of the map?
+}
+
 void Genesis::InitializeExperimentalGlobal() {
 #define FEATURE_INITIALIZE_GLOBAL(id, descr) InitializeGlobal_##id();
 
@@ -4528,6 +4580,19 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
   }
 }
 
+void Genesis::InitializeGlobal_harmony_rab_gsab() {
+  if (!FLAG_harmony_rab_gsab) return;
+
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+
+  JSObject::AddProperty(isolate_, global, "ResizableArrayBuffer",
+                        isolate()->resizable_array_buffer_fun(), DONT_ENUM);
+
+  JSObject::AddProperty(isolate_, global, "GrowableSharedArrayBuffer",
+                        isolate()->growable_shared_array_buffer_fun(),
+                        DONT_ENUM);
+}
+
 Handle<JSFunction> Genesis::CreateArrayBuffer(
     Handle<String> name, ArrayBufferKind array_buffer_kind) {
   // Create the %ArrayBufferPrototype%
@@ -4570,6 +4635,26 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
       SimpleInstallFunction(isolate(), prototype, "slice",
                             Builtins::kSharedArrayBufferPrototypeSlice, 2,
                             true);
+      break;
+    case RESIZABLE_ARRAY_BUFFER:
+      SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
+                          Builtins::kResizableArrayBufferPrototypeGetByteLength,
+                          false);
+      SimpleInstallFunction(isolate(), prototype, "resize",
+                            Builtins::kResizableArrayBufferPrototypeResize, 1,
+                            true);
+      // FIXME: slice, transfer.. but why is slice special?
+      break;
+    case GROWABLE_SHARED_ARRAY_BUFFER:
+      SimpleInstallGetter(
+          isolate(), prototype, factory()->byte_length_string(),
+          Builtins::kGrowableSharedArrayBufferPrototypeGetByteLength, true);
+
+      SimpleInstallFunction(isolate(), prototype, "resize",
+                            Builtins::kGrowableSharedArrayBufferPrototypeResize,
+                            1, true);
+
+      // FIXME: slice, transfer..
       break;
   }
 
