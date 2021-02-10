@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bf2d2d_ac4fcac6",
+        "filename": "src/heap/cppgc/gc-info-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-10T14:47:32Z",
+      "side": 1,
+      "message": "I think this will cause problems if we replace the allocator to a different allocator and then try to release table pages when destroying the table (see ~GCInfoTable).\nI think we should require that the same allocator is always used.",
+      "range": {
+        "startLine": 134,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "d5d7e709cac3e0b7b5ce8a7d8ba4a193ed56c837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
