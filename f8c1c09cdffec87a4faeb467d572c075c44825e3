@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad23520f_6534a0c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-10T01:01:15Z",
+      "side": 1,
+      "message": "lgtm with question answered",
+      "revId": "f8c1c09cdffec87a4faeb467d572c075c44825e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60029417_e4a3cd65",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-10T01:01:15Z",
+      "side": 1,
+      "message": "Do I understand correctly that the two RangeError cases are both handled by the if in L138 below?",
+      "revId": "f8c1c09cdffec87a4faeb467d572c075c44825e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44282e5_79182ed1",
+        "filename": "test/intl/displaynames/languagecanonical.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-10T01:01:15Z",
+      "side": 1,
+      "message": "Nit: de-indent this line to match the other lines.",
+      "revId": "f8c1c09cdffec87a4faeb467d572c075c44825e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
