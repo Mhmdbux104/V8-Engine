@@ -67,6 +67,23 @@
       "message": "PS1 is the original CL, see the diff PS1..PS6 for the fixes.\n",
       "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d811996_5a806833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-10T15:04:07Z",
+      "side": 1,
+      "message": "The test failures happen only on jitless, and already without my changes. I will file a bug for that and skip the test on jitless.",
+      "revId": "bf5c3fa9765073e45cf21f46c9ff041aa79a1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
