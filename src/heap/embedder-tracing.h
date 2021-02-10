@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_EMBEDDER_TRACING_H_
 #define V8_HEAP_EMBEDDER_TRACING_H_
 
+#include "include/v8-cppgc.h"
 #include "include/v8.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
@@ -48,15 +49,24 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
     void AddWrapperInfoForTesting(WrapperInfo info);
 
    private:
+    using ExtractFunction = bool (*)(Isolate*, JSObject, WrapperInfo*,
+                                     const WrapperDescriptor&);
+
     static constexpr size_t kWrapperCacheSize = 1000;
+
+    static ExtractFunction GetExtractFunction(const WrapperDescriptor&);
 
     void FlushWrapperCacheIfFull();
 
     LocalEmbedderHeapTracer* const tracer_;
+    const WrapperDescriptor wrapper_descriptor_;
+    const ExtractFunction extract_function_;
     WrapperCache wrapper_cache_;
   };
 
-  static WrapperInfo ExtractWrapperInfo(Isolate* isolate, JSObject js_object);
+  static constexpr size_t kDefaultWrapperTypeEmbedderIndex = 0;
+  static constexpr size_t kDefaultWrapperInstanceEmbedderIndex = 1;
+  static constexpr uint16_t kUnknownEmbedderId = UINT16_MAX;
 
   explicit LocalEmbedderHeapTracer(Isolate* isolate) : isolate_(isolate) {}
 
@@ -122,8 +132,21 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   size_t used_size() const { return remote_stats_.used_size; }
   size_t allocated_size() const { return remote_stats_.allocated_size; }
 
+  WrapperInfo ExtractWrapperInfo(Isolate* isolate, JSObject js_object);
+
+  void SetWrapperDescriptor(const WrapperDescriptor& wrapper_descriptor) {
+    wrapper_descriptor_ = wrapper_descriptor;
+  }
+
  private:
   static constexpr size_t kEmbedderAllocatedThreshold = 128 * KB;
+
+  static constexpr WrapperDescriptor GetDefaultWrapperDescriptor() {
+    // The default descriptor assumes the  indices that known embedders use.
+    return WrapperDescriptor(kDefaultWrapperTypeEmbedderIndex,
+                             kDefaultWrapperInstanceEmbedderIndex,
+                             kUnknownEmbedderId);
+  }
 
   Isolate* const isolate_;
   EmbedderHeapTracer* remote_tracer_ = nullptr;
@@ -147,6 +170,8 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
     // on each increment.
     size_t allocated_size_limit_for_check = 0;
   } remote_stats_;
+
+  WrapperDescriptor wrapper_descriptor_ = GetDefaultWrapperDescriptor();
 
   friend class EmbedderStackStateScope;
 };
