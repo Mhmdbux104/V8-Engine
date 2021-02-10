@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f063950_dc08da0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-10T17:29:53Z",
+      "side": 1,
+      "message": "LGTM with additional check.",
+      "revId": "0a895e7cc7d825f5b2874d7a283357238cac7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdbd942_c02882ab",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-10T17:29:53Z",
+      "side": 1,
+      "message": "I guess we also need `IsSupported(SSSE3)`? Not sure if x64 has that check, we can make the drive-by fix here in the same change (or not).",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "0a895e7cc7d825f5b2874d7a283357238cac7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
