@@ -13,6 +13,7 @@
 #include "include/cppgc/macros.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/compactor.h"
+#include "src/heap/cppgc/heap-statistics.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
@@ -162,6 +163,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   void EnableTestingAPIsForTesting() { testing_enabled_ = true; }
   bool TestingEnabled() const { return testing_enabled_; }
+
+  const HeapStatistics CollectStatistics(HeapStatistics::DetailLevel);
 
  protected:
   virtual void FinalizeIncrementalGarbageCollectionIfNeeded(
