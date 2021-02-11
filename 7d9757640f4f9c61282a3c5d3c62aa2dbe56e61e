@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d77fa7_37f4aac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-11T16:16:42Z",
+      "side": 1,
+      "message": "Hi Ross,\n\nThanks a lot for reviewing the short star change! This change is a mechanical find\u0026replace to prepare for the short star change; could you please review it too?\n\nReplacements:\nAccumulatorUse::kReadWrite -\u003e AccumulatorAndImplicitRegisterUse::kReadWriteAccumulator\nAccumulatorUse::kRead -\u003e AccumulatorAndImplicitRegisterUse::kReadAccumulator\nAccumulatorUse::kWrite -\u003e AccumulatorAndImplicitRegisterUse::kWriteAccumulator\nAccumulatorUse -\u003e AccumulatorAndImplicitRegisterUse\naccumulator_use -\u003e accumulator_and_implicit_register_use\n",
+      "revId": "7d9757640f4f9c61282a3c5d3c62aa2dbe56e61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ac4b4b9_05833656",
