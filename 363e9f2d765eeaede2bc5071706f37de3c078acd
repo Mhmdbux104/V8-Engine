@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48566173_b0173298",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-11T12:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314cd469_984f0c73",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c875e18a_caa64f9c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea968197_eff9fb07",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-11T12:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c875e18a_caa64f9c",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c4d6b6_50d14809",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-11T11:27:06Z",
       "side": 1,
       "message": "This could use a comment. (Not sure how much you want to deviate from abseil, but if you\u0027re adding comments, here we could use one...)",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff46126_51c3f197",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-11T12:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c4d6b6_50d14809",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0676ec39_8a81a7fd",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-11T12:59:34Z",
+      "side": 1,
+      "message": "Not sure if I fully understand the comment. The usages should have been consistent in the version you reviewed:\n\nAll calls to something coutning *trailing* zeros use the version optimized for the case that the argument is always non-zero (originally indicated by the false flag in my code, now indicated by using the new CountTrailingZerosNonZero).\n\nAll calls to functions for counting *leading* zeros do *not* use a version that expects the argument to be non-zero. I\u0027m simply following the original Abseil implementation here, which only calls a *NonZero optimized version when counting trailing zeros, but not for leading ones.",
+      "parentUuid": "a561f3b1_90323d5d",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c497ade6_bf637b5a",
         "filename": "src/objects/swiss-name-dictionary-helpers.h",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2021-02-11T11:27:06Z",
       "side": 1,
       "message": "What does this mean? Does this mean that if there\u0027s a real match in some byte, only then there might be other bytes marked as \"match\"?",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 49
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08018858_22c7dfad",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-11T12:59:34Z",
+      "side": 1,
+      "message": "Yes, I stumbled over the comments in this function, too. I played around with it on pen and paper back then and I\u0027m 99% percent sure that the meaning of \"real match\" in the original comment is \"the actual |hash| we are looking for must occur elsewhere in |ctrl| in order to yield a false positive within |ctrl|\".\nI\u0027ve added this as a comment now, even though the last 1% of certainty is missing. Hope that\u0027s okay?",
+      "parentUuid": "c497ade6_bf637b5a",
       "range": {
         "startLine": 254,
         "startChar": 7,
