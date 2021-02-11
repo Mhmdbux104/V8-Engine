@@ -56,6 +56,30 @@
       },
       "revId": "0a895e7cc7d825f5b2874d7a283357238cac7c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a90b69f_eca151c0",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-11T06:19:35Z",
+      "side": 1,
+      "message": "Not sure how I missed this twice. :/\n\nThanks for catching, added to both.",
+      "parentUuid": "0fdbd942_c02882ab",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "0a895e7cc7d825f5b2874d7a283357238cac7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
