@@ -16,6 +16,24 @@
       "message": "LGTM, seems like there are more regression tests to skip. I don\u0027t know if we want to add all those tests to status file, or add some check to the regression test itself to do a check if SIMD is supported, and return early if not. Either way there is some bit of manual work to do, so I\u0027ll leave the choice to you.",
       "revId": "fb4498caeea2488c5b051f00dfd0940f20a9cfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef57793_1caf863d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-11T22:02:24Z",
+      "side": 1,
+      "message": "Sorry for the churn, I underestimated how many tests there were. I\u0027ve skipped most in the status file as I find this to bed the nicer way to figure out what tests would need to be enabled if/when we decide to lower (in code-gen) to SSE2/3/4. Skipping in the status file means there\u0027s one place where these would need to be touched instead of editing individual files later on. The only test I made an exception for is tracing because it is testing memory tracing more than it is testing any SIMD functionality.",
+      "parentUuid": "ff0d5e68_9223a9f5",
+      "revId": "fb4498caeea2488c5b051f00dfd0940f20a9cfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
