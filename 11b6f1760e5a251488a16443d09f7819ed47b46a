@@ -22,6 +22,30 @@
       },
       "revId": "11b6f1760e5a251488a16443d09f7819ed47b46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ec53c9_76c113f1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 0,
+      "message": "1) We don\u0027t use `ASSERT_NO_SCRIPT_NO_EXCEPTION(isolate)` in other places where we merely call some trivial accessor, so I removed it here as well.\n2) The only handle that we create is the one we return, so it\u0027d pointless to first create it in an inner handle scope and then immediately copy/escape it to the surrounding one 😊",
+      "parentUuid": "3f29a4f1_d57ebbf4",
+      "range": {
+        "startLine": 2938,
+        "startChar": 0,
+        "endLine": 2939,
+        "endChar": 66
+      },
+      "revId": "11b6f1760e5a251488a16443d09f7819ed47b46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

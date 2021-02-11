@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf291eff_6c5be53a",
+        "filename": "src/builtins/builtins-callsite.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "3d86dacc_61db5546",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cbd79d0_439dd05d",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 4
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38fd8b2_32573ce5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "It\u0027s roughly the same size. Before we allocated FixedArray with 10*6+2 elements, now we use 64. 10 frames doesn\u0027t seem appropriate for modern web with all the different layers of frameworks, and 64 roughly matches the size we allocated before.\n\nIt doesn\u0027t have a \"name\", it\u0027s basically just fair dice roll 😊\nAdded a comment.",
+      "parentUuid": "de2d3e0e_1067eaa2",
+      "range": {
+        "startLine": 631,
+        "startChar": 59,
+        "endLine": 631,
+        "endChar": 61
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889a7fbe_c3a14383",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-02-11T12:21:10Z",
       "side": 1,
       "message": "I assume this makes AsmJsWasm frames a bit more consistent so they also have the IsWasm flag set?",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 694,
+        "endChar": 40
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff7ffdb_77f617ca",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "Yes. The IsWasm vs. IsAnyWasm that we had before was mind-blowing, and inconsistent with the fact that AsmJsWasmStackFrame inherited WasmStackFrame.",
+      "parentUuid": "889a7fbe_c3a14383",
       "range": {
         "startLine": 694,
         "startChar": 4,
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5550ceb_f2a0c8d0",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "1 is standardized and not a marker (i.e. unlike kNoLineNumberInfo), so I\u0027d rather keep this explicit.",
+      "parentUuid": "34e1ad17_8107ace8",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "732efce0_0e189006",
@@ -146,6 +242,30 @@
       "writtenOn": "2021-02-11T12:21:10Z",
       "side": 1,
       "message": "Why -1 here? I assumed line numbers are always 1-based now and we can use `kNoLineNumberInfo` here?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072f2a95_21fc260b",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "732efce0_0e189006",
       "range": {
         "startLine": 99,
         "startChar": 9,
@@ -179,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81d85e9_a69424ec",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "ToObject only throws if receiver_or_instance is null or undefined, but in that case it\u0027s not considered a method call, so it\u0027ll always succeed (or there\u0027s a bug, in which case ToHandleChecked will let us know).",
+      "parentUuid": "45fe218f_68b7ebae",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 29
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14fe8d45_0a10d6c6",
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c308ae48_21e4d06d",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fe8d45_0a10d6c6",
+      "range": {
+        "startLine": 501,
+        "startChar": 9,
+        "endLine": 501,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3c4ea7_f7fd90ab",
@@ -215,6 +383,30 @@
       "writtenOn": "2021-02-11T12:21:10Z",
       "side": 1,
       "message": "ultra-nit: kNullMaybeHandle :)",
+      "range": {
+        "startLine": 515,
+        "startChar": 9,
+        "endLine": 515,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c731c1a_8dd5a153",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T13:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3c4ea7_f7fd90ab",
       "range": {
         "startLine": 515,
         "startChar": 9,
