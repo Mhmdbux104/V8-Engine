@@ -16,6 +16,40 @@
       "message": "Thanks! Comments addressed, submitting.",
       "revId": "b90f20d17ae8976037a64f6ea5c720871e086651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e948c321_0fb0c5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-11T13:12:16Z",
+      "side": 1,
+      "message": "Just a little drive-by comment.",
+      "revId": "b90f20d17ae8976037a64f6ea5c720871e086651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fbf5dc_37ae2896",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-11T13:12:16Z",
+      "side": 1,
+      "message": "The access to {isolates_} needs to be protected by {mutex_} (same below).",
+      "revId": "b90f20d17ae8976037a64f6ea5c720871e086651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
