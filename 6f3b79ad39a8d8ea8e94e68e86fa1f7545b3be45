@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f45f3b_f30a6a9f",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T12:10:59Z",
+      "side": 1,
+      "message": "Done, I used\n- using InternalFieldIndex \u003d int; because that matches the embedder field API\n- InternalFieldIndex wrappable_type_index;\n\nI had to rename to InternalFieldIndex because it turns out that the v8.h refactoring of \"internal fields\" -\u003e \"embedder fields\" was never done on v8::Object but only on v8::Context...",
+      "parentUuid": "acf8efc4_ca575c34",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d29addd9_ceb82d03",
@@ -95,6 +119,30 @@
       "writtenOn": "2021-02-11T09:10:23Z",
       "side": 1,
       "message": "Could you please also mention what it is used for?\nAlso that UINT16_MAX is reserved. Maybe we can declare it as a constant here and use it in the implementation?",
+      "range": {
+        "startLine": 53,
+        "startChar": 67,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990b0a07_1351efd8",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T12:10:59Z",
+      "side": 1,
+      "message": "Added a description what it is used for. I also added the unknown id to the API level.\n\nThe unknown id must not be used for CppHeap though as it is purely to preserve backwards compatibility with the existing EmbedderHeapTracer that does not filter anything. I added a CHECK that it\u0027s not used for CppHeap.",
+      "parentUuid": "d29addd9_ceb82d03",
       "range": {
         "startLine": 53,
         "startChar": 67,
@@ -271,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f292d7f_ddafdb80",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T12:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1149c9a2_415d39fe",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e940440_9bba4e1b",
@@ -355,6 +427,30 @@
       "writtenOn": "2021-02-11T11:02:15Z",
       "side": 1,
       "message": "nit: put out params at the end",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9d7cc4_c859b2b3",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T12:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc483e80_16e13501",
       "range": {
         "startLine": 52,
         "startChar": 57,
@@ -496,6 +592,30 @@
       "writtenOn": "2021-02-11T11:02:15Z",
       "side": 1,
       "message": "Who initializes the WrapperDescriptor for CppHeap (which I assume will use a different id)?",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c163eb7_ba1e6ebd",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T12:10:59Z",
+      "side": 1,
+      "message": "It\u0027s part of CppHeapCreateParams and must be passed in by the embedder. Added a comment below.",
+      "parentUuid": "6d9d6fa6_43516bf8",
       "range": {
         "startLine": 148,
         "startChar": 29,
