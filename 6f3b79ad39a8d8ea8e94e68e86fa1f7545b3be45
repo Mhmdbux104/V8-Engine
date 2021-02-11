@@ -249,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1149c9a2_415d39fe",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-11T11:47:40Z",
+      "side": 1,
+      "message": "Thanks for checking. The plan to go with the generic version sgtm.",
+      "parentUuid": "99d54569_fbf3ccbc",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e940440_9bba4e1b",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 5
