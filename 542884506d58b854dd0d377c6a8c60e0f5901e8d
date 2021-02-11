@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd60c17_556712f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-11T11:03:25Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "542884506d58b854dd0d377c6a8c60e0f5901e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb058a70_9e271dac",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-11T11:03:25Z",
+      "side": 1,
+      "message": "Sampling should be before the SetThreadInWasm, to avoid hiding exceptions happening during the sampling.",
+      "revId": "542884506d58b854dd0d377c6a8c60e0f5901e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ea9252_8c1e1f5e",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-11T11:03:25Z",
+      "side": 1,
+      "message": "I think we don\u0027t need such a big range. It does not make a difference for us if an exception is thrown once every second or once every minute. I think a maximum of 1000 is more then enough.",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 192,
+        "endChar": 76
+      },
+      "revId": "542884506d58b854dd0d377c6a8c60e0f5901e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
