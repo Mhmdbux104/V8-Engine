@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314cd469_984f0c73",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-11T11:08:01Z",
+      "side": 1,
+      "message": "Please introduce CountTrailingZerosNonZero() instead.",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a561f3b1_90323d5d",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-11T11:08:01Z",
+      "side": 1,
+      "message": "Why did you use it only here? I guess if it holds then we can use NonZero optimization in other places too, including CountLeadingZeros() calls.",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
