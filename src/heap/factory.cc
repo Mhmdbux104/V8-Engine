@@ -2283,8 +2283,8 @@ Handle<JSModuleNamespace> Factory::NewJSModuleNamespace() {
       Handle<JSModuleNamespace>::cast(NewJSObjectFromMap(map)));
   FieldIndex index = FieldIndex::ForDescriptor(
       *map, InternalIndex(JSModuleNamespace::kToStringTagFieldIndex));
-  module_namespace->FastPropertyAtPut(index,
-                                      ReadOnlyRoots(isolate()).Module_string());
+  module_namespace->RawFastPropertyAtPut(
+      index, ReadOnlyRoots(isolate()).Module_string());
   return module_namespace;
 }
 
