@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888a8d86_cb0e9a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-11T20:27:29Z",
+      "side": 1,
+      "message": "Igor PTAL\nUlan PTAL at src/heap\nNico FYI",
+      "revId": "c9ce4d7bb01783dc90711aad3f1728fc19082b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
