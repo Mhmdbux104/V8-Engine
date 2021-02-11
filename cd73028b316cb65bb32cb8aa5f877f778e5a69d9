@@ -16,6 +16,23 @@
       "message": "src/wasm/ LGTM, didn\u0027t look at the rest.",
       "revId": "cd73028b316cb65bb32cb8aa5f877f778e5a69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf73049e_dd5e4eef",
+        "filename": "test/mjsunit/wasm/stack.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T11:09:46Z",
+      "side": 1,
+      "message": "The changes in here are intended. GetPosition() now consistently returns the script/module relative position for all of JS, asm.js and Wasm.",
+      "revId": "cd73028b316cb65bb32cb8aa5f877f778e5a69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
