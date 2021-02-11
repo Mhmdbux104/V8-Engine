@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99d54569_fbf3ccbc",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T11:32:33Z",
+      "side": 1,
+      "message": "I used 3 runs on CNN. On first look, I compared high level metrics on results2.html and thought I could see a difference. I then resorted to benchmarking just ProcessingScope and the results (sum of time spent in the scope) are:\nTOT: 8.42ms\na) 7.232ms\nb) 7.94ms\nc) 7.255ms\n\nSince TOT even seems slower than the new versions, I assume everything is in noise after all and will just go with the generic version (b). The delta is likely \u003c1ms over 3 benchmarks runs.\n\nIf it regresses on some benchmarks we should see it and have a better test case.",
+      "parentUuid": "ddfd82a9_d36b52f2",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e940440_9bba4e1b",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 5
