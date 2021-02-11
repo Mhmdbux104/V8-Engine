@@ -9866,10 +9866,12 @@ void CodeStubAssembler::StoreElement(TNode<FixedArrayBase> elements,
     TNode<Float64T> value_float64 = UncheckedCast<Float64T>(value);
     StoreFixedDoubleArrayElement(CAST(elements), index, value_float64);
   } else {
+    // TODO(solanes, v8:6949): Remove explicit WriteBarrierMode when value is
+    // TNodified since we do that switch inside StoreFixedArrayElement.
     WriteBarrierMode barrier_mode = IsSmiElementsKind(kind)
                                         ? UNSAFE_SKIP_WRITE_BARRIER
                                         : UPDATE_WRITE_BARRIER;
-    StoreFixedArrayElement(CAST(elements), index, value, barrier_mode, 0);
+    StoreFixedArrayElement(CAST(elements), index, CAST(value), barrier_mode, 0);
   }
 }
 
