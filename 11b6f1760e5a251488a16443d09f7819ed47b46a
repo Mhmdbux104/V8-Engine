@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f29a4f1_d57ebbf4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 0,
+      "message": "Two questions:\n1) Should we keep the assertion (here and below), or why is it safe to remove now?\n2) Why don\u0027t we need a HandleScope for `name` anymore?",
+      "range": {
+        "startLine": 2938,
+        "startChar": 0,
+        "endLine": 2939,
+        "endChar": 66
+      },
+      "revId": "11b6f1760e5a251488a16443d09f7819ed47b46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

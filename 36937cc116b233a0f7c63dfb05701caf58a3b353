@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30e8693_a78b1f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "Some questions/nits inline but lgtm, please wait for Yang though as well",
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d86dacc_61db5546",
+        "filename": "src/builtins/builtins-callsite.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "I assume this is because everything is 1-based now?",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbd79d0_439dd05d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "Nice cleanup!",
+      "range": {
+        "startLine": 628,
+        "startChar": 8,
+        "endLine": 628,
+        "endChar": 44
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2d3e0e_1067eaa2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "Why the increase? Could we give the number a name? (either via const or an inline comment)",
+      "range": {
+        "startLine": 631,
+        "startChar": 59,
+        "endLine": 631,
+        "endChar": 61
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889a7fbe_c3a14383",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "I assume this makes AsmJsWasm frames a bit more consistent so they also have the IsWasm flag set?",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 694,
+        "endChar": 40
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e1ad17_8107ace8",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "Should we give this a name e.g. kDummyLineNumberForWasmFrames? (and use it below for EnclosingLineNumber as well)",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732efce0_0e189006",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "Why -1 here? I assumed line numbers are always 1-based now and we can use `kNoLineNumberInfo` here?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fe218f_68b7ebae",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "The old version could throw here and had a TODO from jakob here. Are both no longer necessary?",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 29
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fe8d45_0a10d6c6",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "nit: base::nullopt, to make it clear its not an empty script.",
+      "range": {
+        "startLine": 501,
+        "startChar": 9,
+        "endLine": 501,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3c4ea7_f7fd90ab",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-02-11T12:21:10Z",
+      "side": 1,
+      "message": "ultra-nit: kNullMaybeHandle :)",
+      "range": {
+        "startLine": 515,
+        "startChar": 9,
+        "endLine": 515,
+        "endChar": 11
+      },
+      "revId": "36937cc116b233a0f7c63dfb05701caf58a3b353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
