@@ -10,6 +10,7 @@
 #include "src/base/macros.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
+#include "src/heap/cppgc/heap-statistics.h"
 
 namespace cppgc {
 namespace internal {
@@ -44,6 +45,8 @@ class V8_EXPORT_PRIVATE FreeList {
   bool IsEmpty() const;
 
   bool Contains(Block) const;
+
+  void CollectStatistics(HeapStatistics::FreeListStatistics&);
 
  private:
   class Entry;
