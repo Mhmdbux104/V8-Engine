@@ -672,6 +672,30 @@
       },
       "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cff3897_a6e89a1a",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T13:27:04Z",
+      "side": 1,
+      "message": "We actually need to pass the embedder id that Blink uses to allocate managed wrappables. In other words, Blink needs to initialize CppHeap with\n\n  WrapperDescriptor(\n    blink::kV8DOMWrapperTypeIndex,\n    blink::kV8DOMWrapperObjectIndex,\n    gin::kEmbedderBlink);\n\nThat way CppHeap will find the wrappable infos at the right slots, and will only consider objects of type gin::kEmbedderBlink which are the only types that use unified heap.",
+      "parentUuid": "30bd702b_bf922c3a",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
