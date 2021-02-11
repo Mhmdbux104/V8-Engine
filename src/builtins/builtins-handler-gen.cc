@@ -204,7 +204,18 @@ TF_BUILTIN(ElementsTransitionAndStore_NoTransitionHandleCOW,
   V(FLOAT64_ELEMENTS)              \
   V(UINT8_CLAMPED_ELEMENTS)        \
   V(BIGUINT64_ELEMENTS)            \
-  V(BIGINT64_ELEMENTS)
+  V(BIGINT64_ELEMENTS) \
+  V(RAB_GSAB_UINT8_ELEMENTS)                \
+  V(RAB_GSAB_INT8_ELEMENTS)                 \
+  V(RAB_GSAB_UINT16_ELEMENTS)               \
+  V(RAB_GSAB_INT16_ELEMENTS)                \
+  V(RAB_GSAB_UINT32_ELEMENTS)               \
+  V(RAB_GSAB_INT32_ELEMENTS)                \
+  V(RAB_GSAB_FLOAT32_ELEMENTS)              \
+  V(RAB_GSAB_FLOAT64_ELEMENTS)              \
+  V(RAB_GSAB_UINT8_CLAMPED_ELEMENTS)        \
+  V(RAB_GSAB_BIGUINT64_ELEMENTS)            \
+  V(RAB_GSAB_BIGINT64_ELEMENTS)
 
 void HandlerBuiltinsAssembler::DispatchByElementsKind(
     TNode<Int32T> elements_kind, const ElementsKindSwitchCase& case_function,
