@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9308fba4_1cccabd7",
+        "filename": "builders/auto.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-02-11T07:27:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the case with the other rollers as well? I am already not liking the 2 emails per day from devtools-internal in my @google.com ...",
+      "parentUuid": "84ce8e9f_a1349272",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "c0ef37e49b8126f9d8de5f3031ad8287201c64f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e98024_9804892c",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-02-09T18:21:01Z",
       "side": 1,
       "message": "nit: b",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "c0ef37e49b8126f9d8de5f3031ad8287201c64f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222cba09_de309695",
+        "filename": "builders/auto.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-02-11T07:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e98024_9804892c",
       "range": {
         "startLine": 123,
         "startChar": 24,
