@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd05442_dd4e77e5",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T16:12:41Z",
+      "side": 0,
+      "message": "This was meant to house other helpers for scheduling/triggering GCs for testing. Do you think we won\u0027t need it anymore?",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "440548267b78294b853a9d207ed29de57f2112df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
