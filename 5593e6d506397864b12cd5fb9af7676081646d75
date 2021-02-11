@@ -16,6 +16,23 @@
       "message": "More JS 😄",
       "revId": "5593e6d506397864b12cd5fb9af7676081646d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4da197_77b85b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:14:00Z",
+      "side": 1,
+      "message": "rubberstamp lgtm",
+      "revId": "5593e6d506397864b12cd5fb9af7676081646d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
