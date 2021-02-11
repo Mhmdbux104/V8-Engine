@@ -213,11 +213,17 @@
 
 #if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK true
+constexpr int kReturnAddressStackSlotCount = 0;
 #else
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK false
+#if defined(V8_TARGET_ARCH_X64)
+constexpr int kReturnAddressStackSlotCount = 0;
+#else
+constexpr int kReturnAddressStackSlotCount = 1;
 #endif
-constexpr int kReturnAddressStackSlotCount =
-    V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK ? 1 : 0;
+#endif
+// constexpr int kReturnAddressStackSlotCount =
+//     V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK ? 1 : 0;
 
 // Number of bits to represent the page size for paged spaces.
 #if defined(V8_TARGET_ARCH_PPC) || defined(V8_TARGET_ARCH_PPC64)
