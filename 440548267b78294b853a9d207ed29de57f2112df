@@ -22,6 +22,30 @@
       },
       "revId": "440548267b78294b853a9d207ed29de57f2112df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18872236_4c3809f0",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T16:15:07Z",
+      "side": 0,
+      "message": "I think we will need to revive it very soon. But without EnableTestingAPIsForTesting() it\u0027s an empty class which is why I removed it.",
+      "parentUuid": "2cd05442_dd4e77e5",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "440548267b78294b853a9d207ed29de57f2112df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
