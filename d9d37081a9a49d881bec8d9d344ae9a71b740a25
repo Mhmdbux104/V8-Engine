@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcce4d26_087b2520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T15:31:23Z",
+      "side": 1,
+      "message": "LGTM once comments are addressed, many thanks!",
+      "revId": "d9d37081a9a49d881bec8d9d344ae9a71b740a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e93c1e_5fe32390",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T15:31:23Z",
+      "side": 1,
+      "message": "newline above",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "d9d37081a9a49d881bec8d9d344ae9a71b740a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b59bdf1_c1c9eb4d",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T15:31:23Z",
+      "side": 1,
+      "message": "Can you push these below kLast since they are \"virtual\" bytecodes.",
+      "revId": "d9d37081a9a49d881bec8d9d344ae9a71b740a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414a0750_b37490b7",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T15:31:23Z",
+      "side": 1,
+      "message": "Why changing this here? I think we should only change this to kWriteShortStar in InlineShortStar handler and leave it be here so that the DCHECKS are correct for kShortStar handlers.",
+      "range": {
+        "startLine": 349,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 57
+      },
+      "revId": "d9d37081a9a49d881bec8d9d344ae9a71b740a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243c978d_a9fc86fc",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T15:31:23Z",
+      "side": 1,
+      "message": "This can be private now",
+      "revId": "d9d37081a9a49d881bec8d9d344ae9a71b740a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
