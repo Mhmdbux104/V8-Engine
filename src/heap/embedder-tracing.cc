@@ -4,6 +4,7 @@
 
 #include "src/heap/embedder-tracing.h"
 
+#include "include/v8-cppgc.h"
 #include "src/base/logging.h"
 #include "src/heap/gc-tracer.h"
 #include "src/objects/embedder-data-slot.h"
@@ -74,9 +75,90 @@ void LocalEmbedderHeapTracer::SetEmbedderStackStateForNextFinalization(
   }
 }
 
+namespace {
+
+bool DefaultExtractWrapperInfoWithoutFilter(
+    Isolate* isolate, JSObject js_object,
+    LocalEmbedderHeapTracer::WrapperInfo* info, const WrapperDescriptor&) {
+  DCHECK_GE(js_object.GetEmbedderFieldCount(), 2);
+  DCHECK(js_object.IsApiWrapper());
+
+  if (EmbedderDataSlot(
+          js_object, LocalEmbedderHeapTracer::kDefaultWrapperTypeEmbedderIndex)
+          .ToAlignedPointerSafe(isolate, &info->first) &&
+      info->first &&
+      EmbedderDataSlot(
+          js_object,
+          LocalEmbedderHeapTracer::kDefaultWrapperInstanceEmbedderIndex)
+          .ToAlignedPointerSafe(isolate, &info->second) &&
+      info->second) {
+    return true;
+  }
+  return false;
+}
+
+bool DefaultExtractWrapperInfoAndFilter(
+    Isolate* isolate, JSObject js_object,
+    LocalEmbedderHeapTracer::WrapperInfo* info,
+    const WrapperDescriptor& wrapper_descriptor) {
+  if (DefaultExtractWrapperInfoWithoutFilter(isolate, js_object, info,
+                                             wrapper_descriptor) &&
+      *static_cast<uint16_t*>(info->first) ==
+          wrapper_descriptor.embedder_id_for_garbage_collected) {
+    return true;
+  }
+  return false;
+}
+
+bool GenericExtractWrapperInfo(Isolate* isolate, JSObject js_object,
+                               LocalEmbedderHeapTracer::WrapperInfo* info,
+                               const WrapperDescriptor& wrapper_descriptor) {
+  DCHECK_GE(js_object.GetEmbedderFieldCount(), 2);
+  DCHECK(js_object.IsApiWrapper());
+
+  if (EmbedderDataSlot(
+          js_object,
+          static_cast<int>(wrapper_descriptor.embedder_index_wrappable_type))
+          .ToAlignedPointerSafe(isolate, &info->first) &&
+      info->first &&
+      EmbedderDataSlot(
+          js_object, static_cast<int>(
+                         wrapper_descriptor.embedder_index_wrappable_instance))
+          .ToAlignedPointerSafe(isolate, &info->second) &&
+      info->second) {
+    return (wrapper_descriptor.embedder_id_for_garbage_collected ==
+            LocalEmbedderHeapTracer::kUnknownEmbedderId) ||
+           (*static_cast<uint16_t*>(info->first) ==
+            wrapper_descriptor.embedder_id_for_garbage_collected);
+  }
+  return false;
+}
+
+}  // namespace
+
+// static
+LocalEmbedderHeapTracer::ProcessingScope::ExtractFunction
+LocalEmbedderHeapTracer::ProcessingScope::GetExtractFunction(
+    const WrapperDescriptor& wrapper_descriptor) {
+  if ((wrapper_descriptor.embedder_index_wrappable_type ==
+       kDefaultWrapperTypeEmbedderIndex) &&
+      (wrapper_descriptor.embedder_index_wrappable_instance ==
+       kDefaultWrapperInstanceEmbedderIndex)) {
+    // The default set of indices is used.
+    if (wrapper_descriptor.embedder_id_for_garbage_collected ==
+        LocalEmbedderHeapTracer::kUnknownEmbedderId) {
+      return DefaultExtractWrapperInfoWithoutFilter;
+    }
+    return DefaultExtractWrapperInfoAndFilter;
+  }
+  return GenericExtractWrapperInfo;
+}
+
 LocalEmbedderHeapTracer::ProcessingScope::ProcessingScope(
     LocalEmbedderHeapTracer* tracer)
-    : tracer_(tracer) {
+    : tracer_(tracer),
+      wrapper_descriptor_(tracer->wrapper_descriptor_),
+      extract_function_(GetExtractFunction(wrapper_descriptor_)) {
   wrapper_cache_.reserve(kWrapperCacheSize);
 }
 
@@ -86,19 +168,12 @@ LocalEmbedderHeapTracer::ProcessingScope::~ProcessingScope() {
   }
 }
 
-// static
 LocalEmbedderHeapTracer::WrapperInfo
 LocalEmbedderHeapTracer::ExtractWrapperInfo(Isolate* isolate,
                                             JSObject js_object) {
-  DCHECK_GE(js_object.GetEmbedderFieldCount(), 2);
-  DCHECK(js_object.IsApiWrapper());
-
   WrapperInfo info;
-  if (EmbedderDataSlot(js_object, 0)
-          .ToAlignedPointerSafe(isolate, &info.first) &&
-      info.first &&
-      EmbedderDataSlot(js_object, 1)
-          .ToAlignedPointerSafe(isolate, &info.second)) {
+  if (GenericExtractWrapperInfo(isolate, js_object, &info,
+                                wrapper_descriptor_)) {
     return info;
   }
   return {nullptr, nullptr};
@@ -109,9 +184,9 @@ void LocalEmbedderHeapTracer::ProcessingScope::TracePossibleWrapper(
   DCHECK(js_object.IsApiWrapper());
   if (js_object.GetEmbedderFieldCount() < 2) return;
 
-  WrapperInfo info =
-      LocalEmbedderHeapTracer::ExtractWrapperInfo(tracer_->isolate_, js_object);
-  if (!VerboseWrapperInfo(info).is_empty()) {
+  WrapperInfo info;
+  if (extract_function_(tracer_->isolate_, js_object, &info,
+                        wrapper_descriptor_)) {
     wrapper_cache_.push_back(std::move(info));
   }
   FlushWrapperCacheIfFull();
