@@ -10,6 +10,7 @@
 
 #include <vector>
 
+#include "include/cppgc/allocation-observer.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/heap/cppgc/garbage-collector.h"
@@ -214,31 +215,6 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   using EnabledScope = InternalScope<kEnabled, kMutatorThread>;
   using DisabledConcurrentScope = InternalScope<kDisabled, kConcurrentThread>;
   using EnabledConcurrentScope = InternalScope<kEnabled, kConcurrentThread>;
-
-  // Observer for allocated object size. May be used to implement heap growing
-  // heuristics.
-  class AllocationObserver {
-   public:
-    // Called after observing at least
-    // StatsCollector::kAllocationThresholdBytes changed bytes through
-    // allocation or explicit free. Reports both, negative and positive
-    // increments, to allow observer to decide whether absolute values or only
-    // the deltas is interesting.
-    //
-    // May trigger GC.
-    virtual void AllocatedObjectSizeIncreased(size_t) = 0;
-    virtual void AllocatedObjectSizeDecreased(size_t) = 0;
-
-    // Called when the exact size of allocated object size is known. In
-    // practice, this is after marking when marked bytes == allocated bytes.
-    //
-    // Must not trigger GC synchronously.
-    virtual void ResetAllocatedObjectSize(size_t) = 0;
-  };
-
-  // Observers are implemented using virtual calls. Avoid notifications below
-  // reasonably interesting sizes.
-  static constexpr size_t kAllocationThresholdBytes = 1024;
 
   explicit StatsCollector(std::unique_ptr<MetricRecorder>);
   StatsCollector(const StatsCollector&) = delete;

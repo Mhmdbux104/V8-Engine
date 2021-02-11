@@ -64,6 +64,15 @@ cppgc::HeapStatistics CppHeap::CollectStatistics(
       detail_level);
 }
 
+void CppHeap::RegisterObserver(::cppgc::AllocationObserver* observer) {
+  internal::CppHeap::From(this)->stats_collector()->RegisterObserver(observer);
+}
+
+void CppHeap::UnregisterObserver(::cppgc::AllocationObserver* observer) {
+  internal::CppHeap::From(this)->stats_collector()->UnregisterObserver(
+      observer);
+}
+
 void JSHeapConsistency::DijkstraMarkingBarrierSlow(
     cppgc::HeapHandle& heap_handle, const TracedReferenceBase& ref) {
   auto& heap_base = cppgc::internal::HeapBase::From(heap_handle);

@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "cppgc/allocation-observer.h"
 #include "cppgc/custom-space.h"
 #include "cppgc/heap-statistics.h"
 #include "cppgc/internal/process-heap.h"
@@ -115,6 +116,18 @@ class V8_EXPORT CppHeap {
    */
   cppgc::HeapStatistics CollectStatistics(
       cppgc::HeapStatistics::DetailLevel detail_level);
+
+  /**
+   * Register as an observer of allocation for the `CppHeap`.
+   * The same observer should never be registered twice on the same `CppHeap`.
+   * \param observer the allocation observer implementation.
+   */
+  void RegisterObserver(::cppgc::AllocationObserver* observer);
+  /**
+   * Unregister as an observer of allocation for the `CppHeap`.
+   * \param observer a previously registered observer.
+   */
+  void UnregisterObserver(::cppgc::AllocationObserver* observer);
 
  private:
   CppHeap() = default;

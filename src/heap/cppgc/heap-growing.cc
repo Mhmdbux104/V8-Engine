@@ -7,6 +7,7 @@
 #include <cmath>
 #include <memory>
 
+#include "include/cppgc/allocation-observer.h"
 #include "include/cppgc/platform.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/globals.h"
@@ -27,8 +28,7 @@ constexpr double kMaximumLimitRatioForIncrementalGC = 0.9;
 constexpr double kMinimumLimitRatioForIncrementalGC = 0.5;
 }  // namespace
 
-class HeapGrowing::HeapGrowingImpl final
-    : public StatsCollector::AllocationObserver {
+class HeapGrowing::HeapGrowingImpl final : public AllocationObserver {
  public:
   HeapGrowingImpl(GarbageCollector*, StatsCollector*,
                   cppgc::Heap::ResourceConstraints, cppgc::Heap::MarkingType,

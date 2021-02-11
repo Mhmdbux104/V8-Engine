@@ -18,11 +18,10 @@ class Isolate;
 namespace internal {
 
 // A C++ heap implementation used with V8 to implement unified heap.
-class V8_EXPORT_PRIVATE CppHeap final
-    : public cppgc::internal::HeapBase,
-      public v8::CppHeap,
-      public v8::EmbedderHeapTracer,
-      public cppgc::internal::StatsCollector::AllocationObserver {
+class V8_EXPORT_PRIVATE CppHeap final : public cppgc::internal::HeapBase,
+                                        public v8::CppHeap,
+                                        public v8::EmbedderHeapTracer,
+                                        public cppgc::AllocationObserver {
  public:
   static CppHeap* From(v8::CppHeap* heap) {
     return static_cast<CppHeap*>(heap);
