@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de40f3d_7279700c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:33:33Z",
+      "side": 1,
+      "message": "What do we currently do for the property backing stores which grow \"too big\" and on which layer is that logic? Maybe this will be handled outside so CHECK is not too bad here.",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 38
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b522fb_f6689482",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:33:33Z",
+      "side": 1,
+      "message": "Nit: DCHECK_EQ",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 8
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
