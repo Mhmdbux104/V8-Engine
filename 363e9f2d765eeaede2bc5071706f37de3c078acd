@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4394dc9_e545ea94",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-11T13:19:24Z",
+      "side": 1,
+      "message": "Ok, I didn\u0027t notice that we shift mask_ in LeadingZeros(), but I thought that we could still apply the same optimization to HighestBitSet() if you add a base::bits::CountLeadingZerosNonZero() function and if mask_!\u003d0 holds.",
+      "parentUuid": "0676ec39_8a81a7fd",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c497ade6_bf637b5a",
