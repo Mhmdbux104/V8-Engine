@@ -16,6 +16,23 @@
       "message": "Splitting off the first bit (the primary performance problem currently is the GetMethodName that we invoke all the time).",
       "revId": "9dc7a0cddce4f5d085c0e1b984b40ec5101bc4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e28df0_944aac67",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-11T09:32:57Z",
+      "side": 1,
+      "message": "Drive-by-fix: The FLAG_detailed_error_stack_trace is already tested in parameters.",
+      "revId": "9dc7a0cddce4f5d085c0e1b984b40ec5101bc4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
