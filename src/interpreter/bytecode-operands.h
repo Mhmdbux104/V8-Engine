@@ -113,7 +113,9 @@ enum class AccumulatorAndImplicitRegisterUse : uint8_t {
   kNone = 0,
   kReadAccumulator = 1 << 0,
   kWriteAccumulator = 1 << 1,
-  kReadWriteAccumulator = kReadAccumulator | kWriteAccumulator
+  kWriteShortStar = 1 << 2,
+  kReadWriteAccumulator = kReadAccumulator | kWriteAccumulator,
+  kReadAccumulatorWriteShortStar = kReadAccumulator | kWriteShortStar
 };
 
 constexpr inline AccumulatorAndImplicitRegisterUse operator&(
@@ -188,6 +190,15 @@ class BytecodeOperands : public AllStatic {
     return (accumulator_and_implicit_register_use &
             AccumulatorAndImplicitRegisterUse::kWriteAccumulator) ==
            AccumulatorAndImplicitRegisterUse::kWriteAccumulator;
+  }
+
+  // Returns true if |accumulator_and_implicit_register_use| writes to a
+  // register not specified by an operand.
+  static constexpr bool WritesImplicitRegister(
+      AccumulatorAndImplicitRegisterUse accumulator_and_implicit_register_use) {
+    return (accumulator_and_implicit_register_use &
+            AccumulatorAndImplicitRegisterUse::kWriteShortStar) ==
+           AccumulatorAndImplicitRegisterUse::kWriteShortStar;
   }
 
   // Returns true if |operand_type| is a scalable signed byte.
