@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac4b4b9_05833656",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-11T14:54:16Z",
+      "side": 1,
+      "message": "How about just ImplicitRegisterUse (seems very long otherwise). Sorry for the rebase pain.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "7d9757640f4f9c61282a3c5d3c62aa2dbe56e61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
