@@ -3044,8 +3044,7 @@ void InstructionSelector::VisitTailCall(Node* node) {
   const int optional_padding_slot = callee->GetFirstUnusedStackSlot();
   buffer.instruction_args.push_back(g.TempImmediate(optional_padding_slot));
 
-  const int first_unused_stack_slot =
-      kReturnAddressStackSlotCount + stack_param_delta;
+  const int first_unused_stack_slot = stack_param_delta;
   buffer.instruction_args.push_back(g.TempImmediate(first_unused_stack_slot));
 
   // Emit the tailcall instruction.
