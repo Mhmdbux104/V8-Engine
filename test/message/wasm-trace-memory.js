@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --no-stress-opt --trace-wasm-memory --no-liftoff
-// Flags: --experimental-wasm-simd
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -23,13 +22,6 @@ builder.addFunction('store', kSig_v_ii)
     .exportFunc();
 builder.addFunction('store8', kSig_v_ii)
     .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI32StoreMem8, 0, 0])
-    .exportFunc();
-builder.addFunction('load128', kSig_v_i)
-    .addBody([kExprLocalGet, 0, kSimdPrefix, kExprS128LoadMem, 0, 0, kExprDrop])
-    .exportFunc();
-// SIMD is not exposed to JS, so use splat to construct a s128 value.
-builder.addFunction('store128', kSig_v_ii)
-    .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kSimdPrefix, kExprI32x4Splat, kSimdPrefix, kExprS128StoreMem, 0, 0])
     .exportFunc();
 // We add functions after, rather than sorting in some order, so as to keep
 // the .out changes small (due to function index).
@@ -53,8 +45,6 @@ module.exports.loadf(2);
 module.exports.store8(4, 0xab);
 module.exports.load(2);
 module.exports.loadf(2);
-module.exports.store128(4, 0xbeef);
-module.exports.load128(2);
 module.exports.load16(4);
 module.exports.load64(2);
 module.exports.loadf64(2);

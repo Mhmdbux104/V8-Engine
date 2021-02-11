@@ -71,4 +71,9 @@
   '*': [SKIP],  # only relevant for mjsunit tests.
 }],
 
+##############################################################################
+['no_simd_sse == True', {
+  'wasm-trace-v128-memory': [SKIP],
+}],  # no_simd_sse == True
+
 ]
