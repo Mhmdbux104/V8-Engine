@@ -33,6 +33,23 @@
       "message": "Ulan, can you rubber-stamp this please?",
       "revId": "7021d483ac810a2e14ae2482e2ec8786796ef63d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2bc6b8_79dc2076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-11T16:20:03Z",
+      "side": 1,
+      "message": "lgtm (rubber-stamp)",
+      "revId": "7021d483ac810a2e14ae2482e2ec8786796ef63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
