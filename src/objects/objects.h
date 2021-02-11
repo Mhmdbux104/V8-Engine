@@ -92,7 +92,6 @@
 //       - ByteArray
 //       - BytecodeArray
 //       - FixedArray
-//         - FrameArray
 //         - HashTable
 //           - Dictionary
 //           - StringTable
@@ -167,7 +166,6 @@
 //       - BreakPointInfo
 //       - CachedTemplateObject
 //       - StackFrameInfo
-//       - StackTraceFrame
 //       - CodeCache
 //       - PropertyDescriptorObject
 //       - PrototypeInfo
