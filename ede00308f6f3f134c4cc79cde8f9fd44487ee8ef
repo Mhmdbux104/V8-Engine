@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b04ff7_f2672121",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-11T13:00:50Z",
+      "side": 1,
+      "message": "Please don\u0027t copy the entire test matrix for a builder unless there\u0027s a specific reason for it, e.g. if the developer asked for particular cross-combinations.\n\nI suggest to remove all but this for now. As soon as it\u0027s green we can look into adding something else.\n\nSame for the trybot.",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 41
+      },
+      "revId": "ede00308f6f3f134c4cc79cde8f9fd44487ee8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
