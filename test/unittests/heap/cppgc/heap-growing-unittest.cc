@@ -152,7 +152,7 @@ TEST(HeapGrowingTest, IncrementalGCFinalized) {
   EXPECT_CALL(gc, CollectGarbage(::testing::_));
   EXPECT_CALL(gc, StartIncrementalGarbageCollection(::testing::_)).Times(0);
   // Allocate the rest needed to trigger atomic gc ().
-  FakeAllocate(&stats_collector, StatsCollector::kAllocationThresholdBytes);
+  FakeAllocate(&stats_collector, AllocationObserver::kAllocationThresholdBytes);
 }
 
 }  // namespace internal

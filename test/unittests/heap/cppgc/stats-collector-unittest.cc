@@ -14,7 +14,8 @@ namespace {
 
 constexpr size_t kNoMarkedBytes = 0;
 
-constexpr size_t kMinReportedSize = StatsCollector::kAllocationThresholdBytes;
+constexpr size_t kMinReportedSize =
+    AllocationObserver::kAllocationThresholdBytes;
 
 class StatsCollectorTest : public ::testing::Test {
  public:
@@ -55,14 +56,14 @@ TEST_F(StatsCollectorTest, EventPrevGCMarkedObjectSize) {
 
 TEST_F(StatsCollectorTest, AllocationNoReportBelowAllocationThresholdBytes) {
   constexpr size_t kObjectSize = 17;
-  EXPECT_LT(kObjectSize, StatsCollector::kAllocationThresholdBytes);
+  EXPECT_LT(kObjectSize, AllocationObserver::kAllocationThresholdBytes);
   FakeAllocate(kObjectSize);
   EXPECT_EQ(0u, stats.allocated_object_size());
 }
 
 TEST_F(StatsCollectorTest, AlllocationReportAboveAllocationThresholdBytes) {
-  constexpr size_t kObjectSize = StatsCollector::kAllocationThresholdBytes;
-  EXPECT_GE(kObjectSize, StatsCollector::kAllocationThresholdBytes);
+  constexpr size_t kObjectSize = AllocationObserver::kAllocationThresholdBytes;
+  EXPECT_GE(kObjectSize, AllocationObserver::kAllocationThresholdBytes);
   FakeAllocate(kObjectSize);
   EXPECT_EQ(kObjectSize, stats.allocated_object_size());
 }
@@ -111,7 +112,7 @@ TEST_F(StatsCollectorTest, AllocatedObjectSizeAllocateAfterMarking) {
   EXPECT_EQ(2 * kMinReportedSize, stats.allocated_object_size());
 }
 
-class MockAllocationObserver : public StatsCollector::AllocationObserver {
+class MockAllocationObserver : public AllocationObserver {
  public:
   MOCK_METHOD(void, AllocatedObjectSizeIncreased, (size_t), (override));
   MOCK_METHOD(void, AllocatedObjectSizeDecreased, (size_t), (override));
@@ -157,8 +158,7 @@ TEST_F(StatsCollectorTest, ObserveResetAllocatedObjectSize) {
 
 namespace {
 
-class AllocationObserverTriggeringGC final
-    : public StatsCollector::AllocationObserver {
+class AllocationObserverTriggeringGC final : public AllocationObserver {
  public:
   AllocationObserverTriggeringGC(StatsCollector* stats, double survival_ratio)
       : stats(stats), survival_ratio_(survival_ratio) {}
