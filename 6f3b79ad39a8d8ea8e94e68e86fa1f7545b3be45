@@ -153,6 +153,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79158ea2_98878339",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T09:20:50Z",
+      "side": 1,
+      "message": "The main idea was to avoid the loads of wrapper_descriptor indices and dispatch to a specialized version that uses them as constants. IIUC, then GetWrapperInfoExtraction() would do the loads, so, we may as well always use kGeneric which does the loads as well.",
+      "parentUuid": "026ff765_79ce35f8",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e940440_9bba4e1b",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 5
@@ -164,6 +188,30 @@
       "writtenOn": "2021-02-11T09:10:23Z",
       "side": 1,
       "message": "It is not clear from the name what ExtractFunction does and what it returns. Please add comments.\n\nShould this be named ExtractWrapperInfoFunction?",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b73cf4d_0c0f95f6",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T09:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e940440_9bba4e1b",
       "range": {
         "startLine": 52,
         "startChar": 10,
@@ -223,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77ad03fe_ddecfc22",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T09:20:50Z",
+      "side": 1,
+      "message": "I want to preserve the default behavior for EmbedderHeapTracer which does the filtering on the API side. Only when using CppHeap, we allow eager filtering in V8.",
+      "parentUuid": "9c3e5a22_f8aac951",
+      "range": {
+        "startLine": 144,
+        "startChar": 37,
+        "endLine": 144,
+        "endChar": 64
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22407e1c_ec353eee",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 5
@@ -234,6 +306,30 @@
       "writtenOn": "2021-02-11T09:10:23Z",
       "side": 1,
       "message": "Nit: double space",
+      "range": {
+        "startLine": 145,
+        "startChar": 41,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a26160f_0bae7238",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-11T09:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22407e1c_ec353eee",
       "range": {
         "startLine": 145,
         "startChar": 41,
