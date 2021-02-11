@@ -67,6 +67,24 @@
       "message": "nit: remove this line.",
       "revId": "a7ac6377cbe19d62db3e9cdc947c64291479725a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6653b167_32b42658",
+        "filename": "test/inspector/debugger/wasm-instrumentation-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-11T17:10:41Z",
+      "side": 1,
+      "message": "Oops, no, actually the other way around (i.e. uncomment this line and remove the next). We should always log protocol messages via logMessage instead of logObject, because logMessage filters out fields that are considered \"unstable\", like the message ID and breakpoint ID.",
+      "parentUuid": "0e811010_f6a27b71",
+      "revId": "a7ac6377cbe19d62db3e9cdc947c64291479725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
