@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5b21b6_e6083f27",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-11T12:03:44Z",
+      "side": 1,
+      "message": "Very likely the revision is not the same in the other repo:\nhttps://source.chromium.org/chromium/chromium/src/+/master:DEPS;l\u003d376?q\u003dDEPS",
+      "range": {
+        "startLine": 101,
+        "startChar": 105,
+        "endLine": 101,
+        "endChar": 145
+      },
+      "revId": "f40f69457cae18e104357c4cfab25cedc836fd8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
