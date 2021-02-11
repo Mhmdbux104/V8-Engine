@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed68ae6_1f89230a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T09:49:41Z",
+      "side": 1,
+      "message": "ptal\n\n(context: I was investigating a bug related to this part of the code, and did this as a side product to confirm we match the current spec)",
+      "revId": "fff3c7ccb5a7d73bb6a0ba2b00b972919a4f4b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
