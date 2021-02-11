@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9403d1d7_45d5f7cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-11T15:02:48Z",
+      "side": 1,
+      "message": "Andreas, PTAL. I reverted the handling of the thread_in_wasm flag in the unwinder as discussed offline and will investigate why it is needed in the first place later.",
+      "revId": "d320e364d635e7a68b971fe868ef179ee461de9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

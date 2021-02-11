@@ -50,6 +50,24 @@
       "message": "The access to {isolates_} needs to be protected by {mutex_} (same below).",
       "revId": "b90f20d17ae8976037a64f6ea5c720871e086651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c3757a_bede0478",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-11T15:02:48Z",
+      "side": 1,
+      "message": "Thanks for catching! Fixed.",
+      "parentUuid": "70fbf5dc_37ae2896",
+      "revId": "b90f20d17ae8976037a64f6ea5c720871e086651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
