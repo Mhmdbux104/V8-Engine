@@ -648,6 +648,30 @@
       },
       "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bd702b_bf922c3a",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T13:21:41Z",
+      "side": 1,
+      "message": "Oh yeah, so ThreadState would need to initialize it. We just need to make sure it uses a different Id then the existing blink code.",
+      "parentUuid": "7c163eb7_ba1e6ebd",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
