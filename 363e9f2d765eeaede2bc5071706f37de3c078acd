@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfad1410_48b77a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:27:06Z",
+      "side": 1,
+      "message": "minor comments below",
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314cd469_984f0c73",
@@ -26,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c875e18a_caa64f9c",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:27:06Z",
+      "side": 1,
+      "message": "Would it make sense to Chromium-stylify this class name (-\u003e ProbeSequence)? Curiously, other classes in this file follow the naming convention..",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c4d6b6_50d14809",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:27:06Z",
+      "side": 1,
+      "message": "This could use a comment. (Not sure how much you want to deviate from abseil, but if you\u0027re adding comments, here we could use one...)",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a561f3b1_90323d5d",
         "filename": "src/objects/swiss-name-dictionary-helpers.h",
         "patchSetId": 2
@@ -42,6 +105,29 @@
         "startChar": 11,
         "endLine": 117,
         "endChar": 51
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c497ade6_bf637b5a",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-11T11:27:06Z",
+      "side": 1,
+      "message": "What does this mean? Does this mean that if there\u0027s a real match in some byte, only then there might be other bytes marked as \"match\"?",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 49
       },
       "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
