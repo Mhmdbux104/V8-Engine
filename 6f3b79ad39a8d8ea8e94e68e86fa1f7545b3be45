@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf8efc4_ca575c34",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T11:02:15Z",
+      "side": 1,
+      "message": "+1 to renaming to wrappable_type_embedder_field_index",
+      "parentUuid": "a958e1f7_3e1f1b71",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d29addd9_ceb82d03",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 5
@@ -246,6 +270,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7b91f2_66adf733",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T11:02:15Z",
+      "side": 1,
+      "message": "+1 to renaming to ExtractWrapperInfoFunction",
+      "parentUuid": "7b73cf4d_0c0f95f6",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc483e80_16e13501",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T11:02:15Z",
+      "side": 1,
+      "message": "nit: put out params at the end",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c5b1cc_c80ada45",
@@ -359,6 +430,29 @@
         "startChar": 41,
         "endLine": 145,
         "endChar": 42
+      },
+      "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9d6fa6_43516bf8",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-11T11:02:15Z",
+      "side": 1,
+      "message": "Who initializes the WrapperDescriptor for CppHeap (which I assume will use a different id)?",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 47
       },
       "revId": "6f3b79ad39a8d8ea8e94e68e86fa1f7545b3be45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
