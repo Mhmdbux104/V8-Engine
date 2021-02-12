@@ -1801,6 +1801,13 @@ void InstructionSelector::EmitPrepareArguments(
     Node* node) {
   X64OperandGenerator g(this);
 
+  int paramter_slots = static_cast<int>(arguments->size());
+  if (paramter_slots % 2 != 0) {
+    // Push 0 as padding.
+    Emit(kX64Push, g.NoOutput(), g.UseImmediate(kSystemPointerSize),
+         g.UseImmediate(0));
+  }
+
   // Prepare for C function call.
   if (call_descriptor->IsCFunctionCall()) {
     Emit(kArchPrepareCallCFunction | MiscField::encode(static_cast<int>(
@@ -1808,10 +1815,9 @@ void InstructionSelector::EmitPrepareArguments(
          0, nullptr, 0, nullptr);
 
     // Poke any stack arguments.
-    for (size_t n = 0; n < arguments->size(); ++n) {
-      PushParameter input = (*arguments)[n];
+    for (int slot = 0; slot < paramter_slots; ++slot) {
+      PushParameter input = (*arguments)[slot];
       if (input.node) {
-        int slot = static_cast<int>(n);
         InstructionOperand value = g.CanBeImmediate(input.node)
                                        ? g.UseImmediate(input.node)
                                        : g.UseRegister(input.node);

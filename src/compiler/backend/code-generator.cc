@@ -801,11 +801,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
   if (info()->trace_turbo_json()) {
     instr_starts_[instruction_index].gap_pc_offset = tasm()->pc_offset();
   }
-  int first_unused_stack_slot;
   FlagsMode mode = FlagsModeField::decode(instr->opcode());
   if (mode != kFlags_trap) {
     AssembleSourcePosition(instr);
   }
+  int first_unused_stack_slot;
   bool adjust_stack =
       GetSlotAboveSPBeforeTailCall(instr, &first_unused_stack_slot);
   if (adjust_stack) AssembleTailCallBeforeGap(instr, first_unused_stack_slot);
