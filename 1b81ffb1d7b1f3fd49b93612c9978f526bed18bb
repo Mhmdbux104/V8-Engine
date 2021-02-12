@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd407b51_3d49b7ed",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9869,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-12T02:19:29Z",
+      "side": 0,
+      "message": "The barrier mode is decided automatically inside StoreFixedArrayElement",
+      "range": {
+        "startLine": 9869,
+        "startChar": 21,
+        "endLine": 9869,
+        "endChar": 33
+      },
+      "revId": "1b81ffb1d7b1f3fd49b93612c9978f526bed18bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
