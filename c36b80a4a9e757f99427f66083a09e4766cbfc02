@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d023cf7_99ff8022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T10:05:54Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "d2aa9ecf_b6f96801",
+      "revId": "c36b80a4a9e757f99427f66083a09e4766cbfc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe2c2ab8_305bf492",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-12T09:54:45Z",
       "side": 1,
       "message": "This value should never be returned, right? Should we make it kResult2, to check that we don\u0027t accidentally take this path?",
+      "range": {
+        "startLine": 147,
+        "startChar": 50,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "c36b80a4a9e757f99427f66083a09e4766cbfc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede0c920_9c8ddb71",
+        "filename": "test/cctest/wasm/test-run-wasm-exceptions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T10:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2c2ab8_305bf492",
       "range": {
         "startLine": 147,
         "startChar": 50,
