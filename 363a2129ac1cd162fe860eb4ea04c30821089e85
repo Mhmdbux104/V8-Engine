@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc89d50_3140989b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-12T12:47:36Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nI added a test case, thanks a lot for your help this morning!\n\nPT(Another)L!",
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
