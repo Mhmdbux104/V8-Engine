@@ -16,6 +16,23 @@
       "message": "Igor PTAL\nUlan PTAL at src/heap\nNico FYI",
       "revId": "c9ce4d7bb01783dc90711aad3f1728fc19082b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f75b4c_27ecf629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-12T09:14:15Z",
+      "side": 1,
+      "message": "lgtm, please wait for Igor\u0027s review.",
+      "revId": "c9ce4d7bb01783dc90711aad3f1728fc19082b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
