@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40c4a6e3_a2a53a5b",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-12T13:21:30Z",
+      "side": 1,
+      "message": "I could rename `RawFastInobjectPropertyAtPut` by removing Raw since there is no `FastInobjectPropertyAtPut`. However, there is a `FastPropertyAt` so there would be clashes.",
+      "parentUuid": "d3a1bc44_fa39c776",
+      "range": {
+        "startLine": 308,
+        "startChar": 17,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "7b3648904cd64c1794052c7ed8c55c23c0a2ede4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a90f82c_d6f1f296",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 3
