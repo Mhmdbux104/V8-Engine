@@ -14,10 +14,12 @@ namespace internal {
 size_t BaseObjectSizeTrait::GetObjectSizeForGarbageCollected(
     const void* object) {
   const auto& header = HeapObjectHeader::FromPayload(object);
-  return header.IsLargeObject()
-             ? static_cast<const LargePage*>(BasePage::FromPayload(&header))
-                   ->PayloadSize()
-             : header.GetSize();
+  size_t size =
+      header.IsLargeObject()
+          ? static_cast<const LargePage*>(BasePage::FromPayload(&header))
+                ->PayloadSize()
+          : header.GetSize();
+  return size - sizeof(HeapObjectHeader);
 }
 
 // static
@@ -29,7 +31,7 @@ size_t BaseObjectSizeTrait::GetObjectSizeForGarbageCollectedMixin(
       BasePage::FromPayload(address)
           ->ObjectHeaderFromInnerAddress<AccessMode::kAtomic>(address);
   DCHECK(!header.IsLargeObject());
-  return header.GetSize();
+  return header.GetSize() - sizeof(HeapObjectHeader);
 }
 
 }  // namespace internal
