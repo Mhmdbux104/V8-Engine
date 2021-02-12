@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b1b734_32773d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T08:21:23Z",
+      "side": 1,
+      "message": "PTAL. The histogram scale is completely up for debate.",
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
