@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1fb590_4b2e1d37",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-12T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3345027_06de9a2b",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcc2a2cb_6563489e",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-12T08:41:03Z",
       "side": 1,
       "message": "Let\u0027s only define the register in the #ifdef code and then do AddReturn outside.",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bec2ff_1902e1a3",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-12T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcc2a2cb_6563489e",
       "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31a2b4f_fce541f2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5117,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-12T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77627c84_021b36c9",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2743e430_d291f528",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-02-12T08:41:03Z",
       "side": 1,
       "message": "Please add the\n  CHECK(checker.DidCallFast() || checker.DidCallSlow()) \nthat I had mentioned in the previous CL.",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba84fbf2_31340db7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27881,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-12T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2743e430_d291f528",
       "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
