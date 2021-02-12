@@ -104,6 +104,24 @@
       "parentUuid": "01b3bb57_261b30d2",
       "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c2a238_a642aed1",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T10:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98aa83d_b55f08fb",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
