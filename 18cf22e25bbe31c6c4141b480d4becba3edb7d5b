@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89f7785_081f8d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-12T09:49:41Z",
+      "side": 1,
+      "message": "LGTM for object changes and accessor-assembler. thx for the walk through Georg!",
+      "revId": "18cf22e25bbe31c6c4141b480d4becba3edb7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293c70a5_40bebdc5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6381,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-12T09:49:41Z",
+      "side": 1,
+      "message": "I like that now we\u0027ll begin with a known state {new_details}, {new_value}.",
+      "revId": "18cf22e25bbe31c6c4141b480d4becba3edb7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
