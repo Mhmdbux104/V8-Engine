@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ba45d2_40537574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-12T14:01:49Z",
+      "side": 1,
+      "message": "Hi Georg, here is the change we discussed, thx for the look,\n--Michael\n",
+      "revId": "53910532389e5907563cda0539968060d6e81cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
