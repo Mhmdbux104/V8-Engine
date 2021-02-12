@@ -504,6 +504,7 @@ constexpr bool WasmOpcodes::IsUnconditionalJump(WasmOpcode opcode) {
     case kExprReturn:
     case kExprReturnCall:
     case kExprReturnCallIndirect:
+    case kExprThrow:
       return true;
     default:
       return false;
