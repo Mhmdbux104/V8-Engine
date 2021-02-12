@@ -655,13 +655,13 @@ void CodeGenerator::AssembleTailCallBeforeGap(Instruction* instr,
 
 void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
                                              int first_unused_stack_slot) {
+  DCHECK(instr->IsTailCall());
   DCHECK_EQ(first_unused_stack_slot % 2, 0);
   AdjustStackPointerForTailCall(tasm(), frame_access_state(),
                                 first_unused_stack_slot);
-  DCHECK(instr->IsTailCall());
   InstructionOperandConverter g(this, instr);
   int optional_padding_slot = g.InputInt32(instr->InputCount() - 2);
-  if (optional_padding_slot % 2) {
+  if (optional_padding_slot % 2 != 0) {
     __ Poke(padreg, optional_padding_slot * kSystemPointerSize);
   }
 }

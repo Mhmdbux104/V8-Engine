@@ -721,8 +721,8 @@ void AdjustStackPointerForTailCall(Instruction* instr,
   if (instr->HasCallDescriptorFlag(CallDescriptor::kIsTailCallForTierUp)) {
     // For this special tail-call mode, the callee has the same arguments and
     // linkage as the caller, and arguments adapter frames must be preserved.
-    // Thus we simply have reset the stack pointer register to its original
-    // value before frame construction.
+    // Thus we simply have to reset the stack pointer to its original value
+    // before frame construction.
     // See also: AssembleConstructFrame.
     DCHECK(!info->is_osr());
     DCHECK_EQ(linkage->GetIncomingDescriptor()->CalleeSavedRegisters(), 0);
@@ -738,6 +738,7 @@ void AdjustStackPointerForTailCall(Instruction* instr,
     stack_slot_delta = new_slot_above_sp - current_sp_offset;
   }
 
+  // DCHECK_EQ(stack_slot_delta % 2, 0);
   if (stack_slot_delta > 0) {
     assembler->AllocateStackSpace(stack_slot_delta * kSystemPointerSize);
     state->IncreaseSPDelta(stack_slot_delta);
@@ -796,8 +797,18 @@ void CodeGenerator::AssembleTailCallBeforeGap(Instruction* instr,
 
 void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
                                              int first_unused_stack_slot) {
+  DCHECK(instr->IsTailCall());
+  // DCHECK_EQ(first_unused_stack_slot % 2, 0);
   AdjustStackPointerForTailCall(instr, tasm(), linkage(), info(),
                                 frame_access_state(), first_unused_stack_slot);
+
+  InstructionOperandConverter g(this, instr);
+  int optional_padding_slot = g.InputInt32(instr->InputCount() - 2);
+  if (optional_padding_slot % 2 != 0) {
+    // __ movq(Operand(rsp, optional_padding_slot * kSystemPointerSize),
+    // Immediate(0));
+    // __ Poke(optional_padding_slot * kSystemPointerSize);
+  }
 }
 
 // Check that {kJavaScriptCallCodeStartRegister} is correct.
@@ -4697,26 +4708,22 @@ static const int kQuadWordSize = 16;
 }  // namespace
 
 void CodeGenerator::FinishFrame(Frame* frame) {
+  frame->AlignFrame(16);
+
   CallDescriptor* call_descriptor = linkage()->GetIncomingDescriptor();
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {
-    frame->AlignSavedCalleeRegisterSlots();
-    if (saves_fp != 0) {  // Save callee-saved XMM registers.
-      const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
-      frame->AllocateSavedCalleeRegisterSlots(
-          saves_fp_count * (kQuadWordSize / kSystemPointerSize));
-    }
+    frame->AlignSavedCalleeRegisterSlots(16);
+    // Save callee-saved XMM registers.
+    const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
+    frame->AllocateSavedCalleeRegisterSlots(
+        saves_fp_count * (kQuadWordSize / kSystemPointerSize));
   }
   const RegList saves = call_descriptor->CalleeSavedRegisters();
   if (saves != 0) {  // Save callee-saved registers.
-    int count = 0;
-    for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
-      if (((1 << i) & saves)) {
-        ++count;
-      }
-    }
-    frame->AllocateSavedCalleeRegisterSlots(count);
+    const uint32_t saves_count = base::bits::CountPopulation(saves);
+    frame->AllocateSavedCalleeRegisterSlots(saves_count);
   }
 }
 
