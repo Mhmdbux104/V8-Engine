@@ -16,6 +16,98 @@
       "message": "PTAL. The histogram scale is completely up for debate.",
       "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603b624c_7a921a3c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T09:02:33Z",
+      "side": 1,
+      "message": "rethrow_count?",
+      "range": {
+        "startLine": 1016,
+        "startChar": 61,
+        "endLine": 1016,
+        "endChar": 72
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9588e5_f547d18f",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T09:02:33Z",
+      "side": 1,
+      "message": "catch_count?",
+      "range": {
+        "startLine": 1017,
+        "startChar": 59,
+        "endLine": 1017,
+        "endChar": 70
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8e2a9d_edfd2277",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T09:02:33Z",
+      "side": 1,
+      "message": "I don\u0027t get why you use the std::min here. Will this not just mean that throw_count always stays at 0, because isolate-\u003ecounters()-\u003ewasm_throw_count()-\u003emax() is 0 initially and never changes?\n\nIf you wanted to use std::max, I would still not get it. What is is you actually want to measure? Maybe you can describe that in the CL description.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 6,
+        "endLine": 1402,
+        "endChar": 14
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e64683_4bfb02e4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T09:02:33Z",
+      "side": 1,
+      "message": "Should this +1 not be outside the std::min? Same below.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 27,
+        "endLine": 1402,
+        "endChar": 30
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
