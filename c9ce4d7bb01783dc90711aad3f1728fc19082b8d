@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53408b43_ff08843d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T09:47:11Z",
+      "side": 1,
+      "message": "I think it\u0027s better to do the other way round - to remove \"Raw\" from all RawFastPropertyAt[Put]() names. That Raw prefix was there to attract the attention that the access is unchecked.",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "c9ce4d7bb01783dc90711aad3f1728fc19082b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "888a8d86_cb0e9a47",
