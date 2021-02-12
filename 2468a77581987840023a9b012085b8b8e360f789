@@ -33,6 +33,24 @@
       "message": "Do you think we should retain DCHECK(is_simple_api_call()); here? I guess we aren\u0027t doing anything that should break for others. But may be just to make it clear the context this is used in. I am fine either way. I leave it to you.",
       "revId": "2468a77581987840023a9b012085b8b8e360f789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e2ad7_dbabd82f",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-02-12T12:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcfe969_cb8399bf",
+      "revId": "2468a77581987840023a9b012085b8b8e360f789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
