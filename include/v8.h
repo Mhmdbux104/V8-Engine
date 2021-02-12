@@ -9647,6 +9647,10 @@ class V8_EXPORT Isolate {
 
   void SetWasmStreamingCallback(WasmStreamingCallback callback);
 
+  // Deprecated in M90.
+  V8_DEPRECATED(
+      "WebAssembly threads are enabled by default by now and cannot be enabled "
+      "per context anymore")
   void SetWasmThreadsEnabledCallback(WasmThreadsEnabledCallback callback);
 
   void SetWasmLoadSourceMapCallback(WasmLoadSourceMapCallback callback);
