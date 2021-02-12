@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bc08fc_abe20676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de40f3d_7279700c",
@@ -26,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9c0639a_c79240ee",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "Not used?",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b522fb_f6689482",
         "filename": "src/heap/factory.cc",
         "patchSetId": 3
@@ -43,6 +77,200 @@
         "endLine": 559,
         "endChar": 8
       },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b553612_c08f8708",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "If you allocate ByteArray with two zeros for number of elements/deleted elements here, then you can remove a lot of zero-capacity checks for free:\n  // If Capacity() \u003d\u003d 0, we don\u0027t allocate a meta table.",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71772253_53c100b1",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "How about putting all these special casing behind one branch\n  if (at_least_space_for \u003c\u003d 4)",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1842b52e_f9fbe091",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "load is fine here, but please use ACCESSORS_CHECKED2 with set_condition checking for minimum meaningful ByteArray length.",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a37ff3_1196fd3d",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "Why -1? Is it because you use 0xff, 0xffff as sentitnels?\nIf you drop -1 here then you can replace \u003c\u003d below with \u003c.",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc2339e_0871ec3c",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "Please define constants like kMax1ByteMetatableLength, kMax2ByteMetatableLength and kMax4ByteMetatableLength or something like that.",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a065b389_e7d34ce4",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 41
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f92466_a879c62a",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "\u003cint32_t\u003e",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4bae0c_68353ee2",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "int32_t",
+      "range": {
+        "startLine": 269,
+        "startChar": 51,
+        "endLine": 269,
+        "endChar": 54
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6efab5e_53ec311c",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "You can \"reverse-calculate\" the capacity from the kMaxRegularHeapObjectSize value - that\u0027s how we calculate max FixedArray length.",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7cf5c7_aeff7c02",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T13:59:48Z",
+      "side": 1,
+      "message": "Please use\n  DECL_ACCESSORS(meta_table, ByteArray)\ninstead. Note, that we\u0027ll need to trigger write barrier if we store a new meta table.",
       "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
