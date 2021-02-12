@@ -1741,6 +1741,9 @@ void Debug::ScheduleFrameRestart(StackFrame* frame) {
   // Set a target FP for the FrameDropperTrampoline builtin to drop to once
   // we return from the debugger.
   DCHECK(frame->is_java_script());
+  JavaScriptFrame* js_frame = JavaScriptFrame::cast(frame);
+  DeoptimizeFunction(
+      Handle<SharedFunctionInfo>(js_frame->function().shared(), isolate_));
   // Only reschedule to a frame further below a frame we already scheduled for.
   if (frame->fp() <= thread_local_.restart_fp_) return;
   // If the frame is optimized, trigger a deopt and jump into the
