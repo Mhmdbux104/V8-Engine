@@ -39,6 +39,30 @@
       },
       "revId": "0e667c1e198af7de298ac89926029a95090bebea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e497f6b8_2dff4ee8",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T11:42:58Z",
+      "side": 1,
+      "message": "Yes, it\u0027s independent from the swiss table using it and you\u0027re right that there isn\u0027t really a scenario where it would make much sense to use one Group implementation for one swiss table type and another group for another swiss table. Changed.",
+      "parentUuid": "c2efa2dd_51c15252",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 30
+      },
+      "revId": "0e667c1e198af7de298ac89926029a95090bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
