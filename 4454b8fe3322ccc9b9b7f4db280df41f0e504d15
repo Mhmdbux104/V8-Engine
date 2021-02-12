@@ -33,6 +33,24 @@
       "message": "Another thing that comes to mind: Clusterfuzz might combine the no-sse flags with test cases that cause this crash now. This might produce false positives. Maybe the crash-behavior could be suppressed behind the --fuzzing flag?",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f11ed9_e36c67e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-02-12T16:17:26Z",
+      "side": 1,
+      "message": "Same check also fails on x64 if \"SupportsWasmSimd128()\" is set to false. The lowering phase doesn\u0027t seem to get used anymore if Simd is disabled?",
+      "parentUuid": "0e1cac03_53d639de",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
