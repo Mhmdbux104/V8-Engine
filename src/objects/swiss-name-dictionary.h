@@ -10,6 +10,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/internal-index.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/swiss-hash-table-helpers.h"
 #include "src/roots/roots.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -68,6 +69,8 @@ namespace internal {
 //       corresponding bucket  hasn't been used before.
 class SwissNameDictionary : public HeapObject {
  public:
+  using Group = swiss_table::SwissNameDictionaryGroup;
+
   inline int Capacity();
 
   inline static bool IsValidCapacity(int capacity);
