@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a41b6c8_d1f8f1a0",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2021-02-12T21:24:28Z",
+      "side": 1,
+      "message": "after the fact drive-by: did we mean to remove this line as well?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 27
+      },
+      "revId": "8c99b253af975acf09d8239e1798484d5a8a82fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
