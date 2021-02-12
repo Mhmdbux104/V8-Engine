@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f81654_8372139a",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:59:48Z",
+      "side": 1,
+      "message": "I actually also prefer your suggestion, will update after the other comment is resolved.",
+      "parentUuid": "8977d8e8_1d9ea719",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065637d0_eba18593",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-12T09:45:39Z",
       "side": 1,
       "message": "Isn\u0027t the catch-all always the last registered entry? If so, we could just look it up after the for loop instead of remembering it here.",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b3bb57_261b30d2",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:59:48Z",
+      "side": 1,
+      "message": "We can but it\u0027s not an improvement IMO, because we have to check the index inside the loop anyway so that we don\u0027t call MatchingExcptionTag with \"-1\". So this would actually duplicate this check for the last entry.",
+      "parentUuid": "065637d0_eba18593",
       "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
