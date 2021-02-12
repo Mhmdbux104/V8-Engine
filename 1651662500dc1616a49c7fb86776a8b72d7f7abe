@@ -39,6 +39,29 @@
       },
       "revId": "1651662500dc1616a49c7fb86776a8b72d7f7abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa97061_dbbc207c",
+        "filename": "include/cppgc/allocation-observer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-12T08:32:29Z",
+      "side": 1,
+      "message": "High-level comment: While internally we should definitely use the observer, I think we are better off not exposing the observers externally but rather have e.g. ProcessHeap with getters. As you can see on the description, the callbacks have restrictions and are prone to misuse.\n\nThe use case on the Blink side also doesn\u0027t require observing, but rather wants to query a value every now and then.\n\n(fwiw, subtle::HeapState is similar in that it exposes getters and not an observer with callbacks.)",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "1651662500dc1616a49c7fb86776a8b72d7f7abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
