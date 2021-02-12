@@ -2247,6 +2247,13 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
 
 void SerializerForBackgroundCompilation::ProcessApiCall(
     Handle<SharedFunctionInfo> target, const HintsVector& arguments) {
+  for (const auto b :
+       {Builtins::kCallFunctionTemplate_CheckAccess,
+        Builtins::kCallFunctionTemplate_CheckCompatibleReceiver,
+        Builtins::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver}) {
+    ObjectRef(broker(), broker()->isolate()->builtins()->builtin_handle(b));
+  }
+#if 0
   ObjectRef(broker(), broker()->isolate()->builtins()->builtin_handle(
                           Builtins::kCallFunctionTemplate_CheckAccess));
   ObjectRef(broker(),
@@ -2256,7 +2263,7 @@ void SerializerForBackgroundCompilation::ProcessApiCall(
       broker(),
       broker()->isolate()->builtins()->builtin_handle(
           Builtins::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver));
-
+#endif
   FunctionTemplateInfoRef target_template_info(
       broker(),
       broker()->CanonicalPersistentHandle(target->function_data(kAcquireLoad)));
@@ -2298,6 +2305,8 @@ void SerializerForBackgroundCompilation::ProcessApiCall(
 
 void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
     FunctionTemplateInfoRef target, Handle<Map> receiver) {
+  CHECK_IMPLIES(receiver->is_access_check_needed(),
+                !target.accept_any_receiver());
   if (!receiver->is_access_check_needed()) {
     MapRef receiver_map(broker(), receiver);
     TRACE_BROKER(broker(), "Serializing holder for target: " << target);
