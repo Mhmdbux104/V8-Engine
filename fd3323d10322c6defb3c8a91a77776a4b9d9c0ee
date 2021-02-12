@@ -56,6 +56,30 @@
       },
       "revId": "fd3323d10322c6defb3c8a91a77776a4b9d9c0ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9be3a5_92edf588",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-12T20:43:44Z",
+      "side": 1,
+      "message": "Done.\nThere was actually a bug here because I thought LargePage::PayloadSize also includes the heap object header but it doesn\u0027t. Should be fixed now.",
+      "parentUuid": "d7e501f7_0c07ba4f",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "fd3323d10322c6defb3c8a91a77776a4b9d9c0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
