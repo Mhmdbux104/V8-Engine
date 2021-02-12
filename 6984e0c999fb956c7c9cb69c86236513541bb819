@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deb3a50_73b8ebae",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T12:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0125e6_63e65e0c",
+      "revId": "6984e0c999fb956c7c9cb69c86236513541bb819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a48fa19_e2415688",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824756a3_b6b0df12",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6432,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T12:44:14Z",
+      "side": 1,
+      "message": "Done. Also updated its comment.",
+      "parentUuid": "2a48fa19_e2415688",
+      "range": {
+        "startLine": 6432,
+        "startChar": 35,
+        "endLine": 6432,
+        "endChar": 50
+      },
+      "revId": "6984e0c999fb956c7c9cb69c86236513541bb819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02341cf8_6baf9d34",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-02-12T12:24:12Z",
       "side": 1,
       "message": "I think it\u0027ll be nicer to put this code into the else above after the call to Transition().",
+      "revId": "6984e0c999fb956c7c9cb69c86236513541bb819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d54f01_f143c7ab",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6462,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T12:44:14Z",
+      "side": 1,
+      "message": "Agreed, done.",
+      "parentUuid": "02341cf8_6baf9d34",
       "revId": "6984e0c999fb956c7c9cb69c86236513541bb819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
