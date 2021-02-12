@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0018537e_955cc5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-12T09:45:39Z",
+      "side": 1,
+      "message": "LGTM with two comments.",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8977d8e8_1d9ea719",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-12T09:45:39Z",
+      "side": 1,
+      "message": "It took me a while to understand why we have this condition. Maybe better say \"Only pop the exception stack if not catch block popped it before.\"?",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065637d0_eba18593",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-12T09:45:39Z",
+      "side": 1,
+      "message": "Isn\u0027t the catch-all always the last registered entry? If so, we could just look it up after the for loop instead of remembering it here.",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
