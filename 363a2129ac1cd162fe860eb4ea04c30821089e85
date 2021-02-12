@@ -16,6 +16,115 @@
       "message": "Hi Leszek,\n\nI added a test case, thanks a lot for your help this morning!\n\nPT(Another)L!",
       "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623b2a2b_8f3b5df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T13:59:46Z",
+      "side": 1,
+      "message": "A couple of comments, but otherwise lgtm.",
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f63d934_aa7630a3",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T13:59:46Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to call this if you `continue`, it\u0027ll get called on the next iteration anyway.",
+      "range": {
+        "startLine": 1586,
+        "startChar": 8,
+        "endLine": 1586,
+        "endChar": 77
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f068a9c3_cfd72c1b",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T13:59:46Z",
+      "side": 1,
+      "message": "I don\u0027t want to block this CL on this comment, but this could be done slightly tidier by making this (and onExecutionContextCreated) an async function, e.g.\n\n```\nasync function onExecutionContextCreated(messageObject) {\n  executionContextId \u003d messageObject.params.context.id;\n  await testSetBreakpoint(executionContextId, topLevelFunction, \u0027topLevel.js\u0027);\n  await testSetBreakpoint(executionContextId, moduleFunction, \u0027moduleFunc.js\u0027);\n  InspectorTest.completeTest();\n}\n\nasync function testSetBreakpoint(executionContextId, func, url) {\n  const obj \u003d await Protocol.Runtime.compileScript(...);\n  const scriptId \u003d obj.result.scriptId;\n  await Protocol.Runtime.runScript({scriptId})\n  await Protocol.Runtime.evaluate(expression: `${callGarbageCollector}`}\n  ...\n}\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba58cb7e_3021c4bf",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T13:59:46Z",
+      "side": 1,
+      "message": "this is subtle, but this is actually writing to a global \"scriptId\" variable. It\u0027s safe in this particular case, but if there had been a microtask between this and the read in runScript you\u0027d have a race condition for the two tests. Making onExecutionContextCreated async and await the tests would be an easy way to resolve this.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb6ce12_a2810816",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T13:59:46Z",
+      "side": 1,
+      "message": "I think you can only call this when both `testSetBreakpoint` functions have completed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
