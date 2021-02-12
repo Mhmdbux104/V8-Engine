@@ -275,6 +275,30 @@
       },
       "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e0f29e_babc662d",
+        "filename": "src/objects/swiss-name-dictionary-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T11:23:25Z",
+      "side": 1,
+      "message": "(marking as resolved after offline discussion)",
+      "parentUuid": "08018858_22c7dfad",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 49
+      },
+      "revId": "363e9f2d765eeaede2bc5071706f37de3c078acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
