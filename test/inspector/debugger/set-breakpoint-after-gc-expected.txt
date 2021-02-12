@@ -1,0 +1,5 @@
+Checks if we keep alive breakpoint information for top-level functions.
+Result of setting breakpoint in topLevel.js
+{"id":9,"result":{"breakpointId":"1:0:0:topLevel.js","locations":[{"scriptId":"3","lineNumber":0,"columnNumber":0}]}}
+Result of setting breakpoint in moduleFunc.js
+{"id":10,"result":{"breakpointId":"1:0:0:moduleFunc.js","locations":[{"scriptId":"4","lineNumber":0,"columnNumber":22}]}}
