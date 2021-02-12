@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c20a1ff_617d7beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T08:47:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "15ad98d7b8a9402b3b8c674ee3f2af469837d90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0c1718_5b009bf0",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9651,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-12T08:47:59Z",
+      "side": 1,
+      "message": "Would it be okay to delete the API immediately? The API was introduced solely for the origin trial, and that is over now.",
+      "revId": "15ad98d7b8a9402b3b8c674ee3f2af469837d90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
