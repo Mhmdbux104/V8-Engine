@@ -4853,13 +4853,14 @@ void CodeGenerator::AssembleConstructFrame() {
 void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
 
+  // Drop all return slots.
+  const int returns = frame()->GetReturnSlotCount();
+  if (returns != 0) {
+    __ addq(rsp, Immediate(returns * kSystemPointerSize));
+  }
   // Restore registers.
   const RegList saves = call_descriptor->CalleeSavedRegisters();
   if (saves != 0) {
-    const int returns = frame()->GetReturnSlotCount();
-    if (returns != 0) {
-      __ addq(rsp, Immediate(returns * kSystemPointerSize));
-    }
     for (int i = 0; i < Register::kNumRegisters; i++) {
       if (!((1 << i) & saves)) continue;
       __ popq(Register::from_code(i));
