@@ -16,6 +16,24 @@
       "message": "Thanks, fixed.\nI now first have to fix and reland https://crrev.com/c/2687755, or rewrite the test here to avoid a second scriptParsed event.\nWill first try the former, and do the latter in case I don\u0027t find a nice solution.",
       "revId": "2b3db3f26ef19256a39d1b70c07261c830709120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfec505_22c59ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-12T11:42:02Z",
+      "side": 1,
+      "message": "I didn\u0027t find a fix that makes us report scripts only once within one session, but report again after reload. So I modified the test to reflect the current behaviour.\n\nPTAL.",
+      "parentUuid": "53389445_a8e4575d",
+      "revId": "2b3db3f26ef19256a39d1b70c07261c830709120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
