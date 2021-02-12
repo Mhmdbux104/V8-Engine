@@ -61,7 +61,7 @@ class ImplementationUtilities;
 class Int32;
 class Integer;
 class Isolate;
-class Isolate;
+class Message;
 class MicrotaskQueue;
 class Name;
 class Number;
@@ -1759,6 +1759,14 @@ class V8_EXPORT Module : public Data {
       "the latter will crash with a failed CHECK().")
   void SetSyntheticModuleExport(Local<String> export_name,
                                 Local<Value> export_value);
+
+  /**
+   * Get an error message for an occurance of top-level await which has not yet
+   * resolved. An embedder may call this before exiting to improve error
+   * messages.
+   */
+  static Local<Message> GetStalledTopLevelAwaitMessage(Isolate* isolate,
+                                                       Local<Module> module);
 
   V8_INLINE static Module* Cast(Data* data);
 
