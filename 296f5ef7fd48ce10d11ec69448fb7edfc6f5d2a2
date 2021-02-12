@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6005996e_cd2057c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-12T11:31:36Z",
+      "side": 1,
+      "message": "Ross, PTAL; probably just a stamp if you agree with the commit message, this is otherwise a _very_ mechanical renaming and you have the widest LGTM rights",
+      "revId": "296f5ef7fd48ce10d11ec69448fb7edfc6f5d2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
