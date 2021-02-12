@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705a48f8_361b350e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-12T16:00:18Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "fae98994f1cb22d9decb7d018590cb6a1f97f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e0ab67_62292d0d",
+        "filename": "include/cppgc/ephemeron-pair.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-12T16:00:18Z",
+      "side": 1,
+      "message": "While writing the test I realized that the type will leave around a dangling pointer if Key is not marked. Since the type is exposed on the API it should work :)",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "fae98994f1cb22d9decb7d018590cb6a1f97f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
