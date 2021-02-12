@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b191d11_702b38c5",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:44:58Z",
+      "side": 1,
+      "message": "Oops, thanks! Fixed.",
+      "parentUuid": "603b624c_7a921a3c",
+      "range": {
+        "startLine": 1016,
+        "startChar": 61,
+        "endLine": 1016,
+        "endChar": 72
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb9588e5_f547d18f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-12T09:02:33Z",
       "side": 1,
       "message": "catch_count?",
+      "range": {
+        "startLine": 1017,
+        "startChar": 59,
+        "endLine": 1017,
+        "endChar": 70
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ed27ea_c316c710",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9588e5_f547d18f",
       "range": {
         "startLine": 1017,
         "startChar": 59,
@@ -100,6 +148,54 @@
       "writtenOn": "2021-02-12T09:02:33Z",
       "side": 1,
       "message": "Should this +1 not be outside the std::min? Same below.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 27,
+        "endLine": 1402,
+        "endChar": 30
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfff9bd_d9108cab",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:44:58Z",
+      "side": 1,
+      "message": "Added a comment to clarify. max() is the histogram\u0027s max bucket, so this prevents the count to ever reach INT_MAX and overflow.",
+      "parentUuid": "bd8e2a9d_edfd2277",
+      "range": {
+        "startLine": 1402,
+        "startChar": 6,
+        "endLine": 1402,
+        "endChar": 14
+      },
+      "revId": "ffd01d9ee7a94ccf6b00ca91e7b40190d82ac2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510f1600_b6c80d0c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-12T09:44:58Z",
+      "side": 1,
+      "message": "See other reply.",
+      "parentUuid": "12e64683_4bfb02e4",
       "range": {
         "startLine": 1402,
         "startChar": 27,
