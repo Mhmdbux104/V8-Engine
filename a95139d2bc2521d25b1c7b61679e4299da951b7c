@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cced6f35_56fc2c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-12T15:17:29Z",
+      "side": 1,
+      "message": "PTAL. This is actually dead code from when I was trying to make deopt from SP to Ignition work.",
+      "revId": "a95139d2bc2521d25b1c7b61679e4299da951b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
