@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7571d262_ae53226e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-12T15:29:59Z",
+      "side": 1,
+      "message": "Santiago PTAL thanks.",
+      "revId": "0bf61311598e73812d3c249ae536d2126e9fae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca9b4a7_945b5a00",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-12T15:29:59Z",
+      "side": 1,
+      "message": "drive-by fix",
+      "revId": "0bf61311598e73812d3c249ae536d2126e9fae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
