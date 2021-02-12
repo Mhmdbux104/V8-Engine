@@ -16,6 +16,24 @@
       "message": "Was this an oversight? Or is this intentional? It seems quite wasteful to have a 1:1 correspondence between JSFunction and Map here?",
       "revId": "dd152527d639e494d1b1046e5f88251b27aeedd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d04a551_3e0edb5b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-12T13:10:46Z",
+      "side": 1,
+      "message": "It is intentional. Note that this is only done for wasm functions defined through the JS API. We use map equality to typecheck functions at runtime against a runtime type (rtt) (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;drc\u003db4d75e877dd5883b41fbdcc4ee39e9d9532df784;l\u003d5867). Functions defined in a module are assigned a unique map corresponding to their type\u0027s rtt, but functions defined through the JS API are all assigned unique maps, i.e., they never typecheck against any rtt. This is an intermediate measure until we implement global (cross-module) canonicalization of rtts, at which point we will assign WasmJSFunctions the global rtt corresponding to their type.",
+      "parentUuid": "f42f7cd0_201e024b",
+      "revId": "dd152527d639e494d1b1046e5f88251b27aeedd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
