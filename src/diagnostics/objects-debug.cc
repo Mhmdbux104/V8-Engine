@@ -1250,8 +1250,88 @@ void SmallOrderedNameDictionary::SmallOrderedNameDictionaryVerify(
 }
 
 void SwissNameDictionary::SwissNameDictionaryVerify(Isolate* isolate) {
-  // TODO(v8:11388) Here to satisfy compiler, implemented in follow-up CL.
-  UNREACHABLE();
+  this->SwissNameDictionaryVerify(isolate, false);
+}
+
+void SwissNameDictionary::SwissNameDictionaryVerify(Isolate* isolate,
+                                                    bool slow_checks) {
+  DisallowHeapAllocation no_gc;
+
+  CHECK(IsValidCapacity(Capacity()));
+
+  // FIXME: Nothing to check about the hash?
+
+  if (Capacity() > 0) {
+    ByteArray meta_table = GetMetaTable();
+    meta_table.ByteArrayVerify(isolate);
+  } else {
+    // FIXME: consolidate?
+    Object obj = TaggedField<Object>::Relaxed_Load(isolate, *this,
+                                                   MetaTablePointerOffset());
+    CHECK_EQ(kNoMetaTableSentinel, Smi::ToInt(obj));
+  }
+
+  int seen_deleted = 0;
+  int seen_present = 0;
+
+  for (int i = 0; i < Capacity(); i++) {
+    ctrl_t ctrl = GetCtrl(i);
+
+    if (IsFull(ctrl) || slow_checks) {
+      Object key = KeyAt(i);
+      Object value = ValueAtRaw(i);
+
+      if (IsFull(ctrl)) {
+        ++seen_present;
+
+        Name name = Name::cast(key);
+        if (slow_checks) {
+          CHECK_EQ(H2(name.hash()), ctrl);
+        }
+
+        CHECK(!key.IsTheHole());
+        CHECK(!value.IsTheHole());
+        name.NameVerify(isolate);
+        key.ObjectVerify(isolate);
+      } else if (IsDeleted(ctrl)) {
+        ++seen_deleted;
+        CHECK(key.IsTheHole());
+        CHECK(value.IsTheHole());
+      } else if (IsEmpty(ctrl)) {
+        CHECK(key.IsTheHole());
+        CHECK(value.IsTheHole());
+      } else {
+        // Something unexpected. Note that we don't use kSentinel at the moment.
+        CHECK(false);
+      }
+    }
+  }
+  if (slow_checks) {
+    CHECK_EQ(seen_present, NumberOfElements());
+    CHECK_EQ(seen_deleted, NumberOfDeletedElements());
+
+    // Verify copy of first group at end (= after Capacity() slots) of control
+    // table.
+    for (int i = 0; i < std::min(static_cast<int>(Group::kWidth), Capacity());
+         ++i) {
+      CHECK(CtrlTable()[i] == CtrlTable()[Capacity() + i]);
+    }
+    // If 2 * capacity is smaller than the group width, the slots after that
+    // must be empty.
+    for (int i = 2 * Capacity(); i < Capacity() + kGroupWidth; ++i) {
+      CHECK_EQ(Ctrl::kEmpty, CtrlTable()[i]);
+    }
+  }
+
+  for (int enum_index = 0; slow_checks && enum_index < UsedCapacity();
+       ++enum_index) {
+    int index = BucketForEnumerationIndex(enum_index);
+    CHECK_LT(index, Capacity());
+    ctrl_t ctrl = GetCtrl(index);
+
+    // Enum table must not point to empty slots.
+    CHECK(IsFull(ctrl) || IsDeleted(ctrl));
+  }
 }
 
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
