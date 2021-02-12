@@ -16,6 +16,23 @@
       "message": "Hello,\n\nAs we don\u0027t have Simd enabled yet on PPC, this is causing failure on many Simd tests even when they are lowered. On a debug build this check fails:\nhttps://chromium.googlesource.com/v8/v8.git/+/refs/heads/master/src/wasm/wasm-code-manager.cc#1946\n\nDo we need to skip all Simd tests?",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d10c94_e67a673c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-12T14:44:54Z",
+      "side": 1,
+      "message": "Another thing that comes to mind: Clusterfuzz might combine the no-sse flags with test cases that cause this crash now. This might produce false positives. Maybe the crash-behavior could be suppressed behind the --fuzzing flag?",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
