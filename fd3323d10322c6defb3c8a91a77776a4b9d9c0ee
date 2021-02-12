@@ -16,6 +16,46 @@
       "message": "ptal.\nThis is why we crashed everytime we trace a collection.",
       "revId": "fd3323d10322c6defb3c8a91a77776a4b9d9c0ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3302293_80e7334c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-12T19:04:19Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fd3323d10322c6defb3c8a91a77776a4b9d9c0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e501f7_0c07ba4f",
+        "filename": "src/heap/cppgc/object-size-trait.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-12T19:04:19Z",
+      "side": 1,
+      "message": "nit: Can we add PayloadSize(), similar to LargePage?",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "fd3323d10322c6defb3c8a91a77776a4b9d9c0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
