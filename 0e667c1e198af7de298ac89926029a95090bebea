@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac63d07a_22329a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T11:29:21Z",
+      "side": 1,
+      "message": "lgtm with a last nit",
+      "revId": "0e667c1e198af7de298ac89926029a95090bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2efa2dd_51c15252",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T11:29:21Z",
+      "side": 1,
+      "message": "I guess this could be called Group too. We\u0027ll use it for other dictionaries too, right?",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 30
+      },
+      "revId": "0e667c1e198af7de298ac89926029a95090bebea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
