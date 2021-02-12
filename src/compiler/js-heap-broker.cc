@@ -3508,6 +3508,7 @@ BIMODAL_ACCESSOR_C(RegExpBoilerplateDescription, int, flags)
 
 base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
   if (data_->should_access_heap()) {
+    CHECK(has_call_code());
     return CallHandlerInfoRef(broker(), broker()->CanonicalPersistentHandle(
                                             object()->call_code(kAcquireLoad)));
   }
@@ -3533,22 +3534,50 @@ bool FunctionTemplateInfoRef::has_call_code() const {
 
 BIMODAL_ACCESSOR_C(FunctionTemplateInfo, bool, accept_any_receiver)
 
+JSObjectRef DoLookupHolderOfExpectedType(
+    JSHeapBroker* broker, FunctionTemplateInfoRef function_template_info,
+    MapRef receiver_map, HolderLookupResult* result) {
+  bool is_simple_api_call = false;
+  do {
+    auto call_code_opt = function_template_info.call_code();
+    if (call_code_opt == base::nullopt) break;
+    //      if(call_code_opt.IsUndefined()) break;
+    // if (!function_template_info.is_signature_undefined()) {
+    //}
+    // TODO(nicohartmann@): expected_receiver_type =
+    // FunctionTemplateInfo::cast(signature);
+    is_simple_api_call = true;
+  } while (false);
+
+  DCHECK(is_simple_api_call);
+
+  if (!receiver_map.IsJSObjectMap()) {
+    //      *result = kHolderNotFound;
+    return JSObjectRef(broker, broker->CanonicalPersistentHandle(JSObject()));
+  }
+
+  return JSObjectRef(broker, broker->CanonicalPersistentHandle(JSObject()));
+}
+
 HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
     MapRef receiver_map, SerializationPolicy policy) {
   const HolderLookupResult not_found;
 
   if (data_->should_access_heap()) {
     CallOptimization call_optimization(broker()->isolate(), object());
-    Handle<Map> receiver_map_ref(receiver_map.object());
-    if (!receiver_map_ref->IsJSReceiverMap() ||
-        (receiver_map_ref->is_access_check_needed() &&
+    //    Handle<Map> receiver_map_ref(receiver_map.object());
+    //    if (!receiver_map_ref->IsJSReceiverMap() ||
+    //        (receiver_map_ref->is_access_check_needed() &&
+    if (!receiver_map.IsJSReceiverMap() ||
+        (receiver_map.is_access_check_needed() &&
          !object()->accept_any_receiver())) {
       return not_found;
     }
 
     HolderLookupResult result;
     Handle<JSObject> holder = call_optimization.LookupHolderOfExpectedType(
-        receiver_map_ref, &result.lookup);
+        receiver_map.object(), &result.lookup);
+    //        receiver_map_ref, &result.lookup);
 
     switch (result.lookup) {
       case CallOptimization::kHolderFound:
