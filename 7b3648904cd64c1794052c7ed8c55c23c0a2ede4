@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a1bc44_fa39c776",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T12:56:45Z",
+      "side": 1,
+      "message": "While you are here, could you please rename these three methods too including RawFastInobjectPropertyAtPut?",
+      "range": {
+        "startLine": 308,
+        "startChar": 17,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "7b3648904cd64c1794052c7ed8c55c23c0a2ede4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a90f82c_d6f1f296",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T12:56:45Z",
+      "side": 1,
+      "message": "SKIP_WRITE_BARRIER",
+      "revId": "7b3648904cd64c1794052c7ed8c55c23c0a2ede4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c28169_49950019",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-12T12:56:45Z",
+      "side": 1,
+      "message": "SKIP_WRITE_BARRIER",
+      "revId": "7b3648904cd64c1794052c7ed8c55c23c0a2ede4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
