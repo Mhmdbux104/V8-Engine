@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79a30b4_c224a2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-12T12:38:29Z",
+      "side": 1,
+      "message": "Benedikt has authored 6 out of 10 CLs that changed V8\u0027s CDP definitions, mostly around WebAssembly debugging support. He understands the requirements and limitations of the V8 inspector well, and is already an owner for src/debug and src/inspector. Granting ownership to Benedikt will shorten the turnaround for the work on Wasm and JS debugging.",
+      "revId": "66161ae77e2701d2bbfc356dbc6e208fec74af67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
