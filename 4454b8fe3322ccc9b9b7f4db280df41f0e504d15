@@ -87,6 +87,24 @@
       "parentUuid": "879afa5c_e2e0de8a",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35b6711_c6b71cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-12T19:58:43Z",
+      "side": 1,
+      "message": "Sure, answers below - \n\n\u003e\u003eIs it possible to run Wasm code without Simd? \n\nIt is possible to run Wasm code without SIMD. It is up to LLVM to enable SIMD opcodes, V8 does not run them standalone unless it\u0027s handwritten wasm code that makes use of SIMD opcodes. The usual use case is that applications deploy both a scalar as well as SIMD enabled versions, and depending on feature detection of SIMD either the Scalar or the SIMD version is picked at runtime. \n\n\n\u003e\u003eIs Simd lowering going to be removed from V8 altogether?\nThis was a first pass to see what breaks, if it\u0027s still useful we can keep the pass, but it may not be maintained - i.e. we won\u0027t be adding new operations etc.to the scalar lowering pass. Patches to keep it up to date are very welcome! \n\n\u003e\u003eand if so will machines without Simd still be able to run Wasm code?\nMachines without SIMD will still be able to run Wasm code, please see answer above - they may not be as performant as the SIMD versions but they should still be able to run MVP wasm.\n\n\u003e\u003eWe are actively working on enabling Simd on PPC, it would be really helpful if lowering could be enabled for us until our Simd work is completed.\n\nSounds good, we\u0027ll keep it around for bootstrapping architectures, but as mentioned above there is a low likelihood of ongoing maintenance work.",
+      "parentUuid": "35e09ed1_65428f1b",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
