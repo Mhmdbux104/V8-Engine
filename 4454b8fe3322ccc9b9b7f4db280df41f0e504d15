@@ -69,6 +69,24 @@
       "parentUuid": "e2f11ed9_e36c67e4",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e09ed1_65428f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-02-12T19:39:30Z",
+      "side": 1,
+      "message": "Thanks for the information, I have a few questions on this topic:\n\nIs it possible to run Wasm code without Simd? i.e. is it up to the AOT compiler (like llvm) to use Simd opcode during compilation or V8 uses Simd regardless?\n\nIs Simd lowering going to be removed from V8 altogether?\nand if so will machines without Simd still be able to run Wasm code?\n\nWe are actively working on enabling Simd on PPC, it would be really helpful if lowering could be enabled for us until our Simd work is completed.",
+      "parentUuid": "879afa5c_e2e0de8a",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
