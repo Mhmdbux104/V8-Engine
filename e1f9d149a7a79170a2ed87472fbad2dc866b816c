@@ -16,6 +16,23 @@
       "message": "Ulan PTAL",
       "revId": "e1f9d149a7a79170a2ed87472fbad2dc866b816c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810e15b6_8f626d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-12T09:12:54Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "e1f9d149a7a79170a2ed87472fbad2dc866b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
