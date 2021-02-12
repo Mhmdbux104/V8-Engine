@@ -86,6 +86,24 @@
       "parentUuid": "065637d0_eba18593",
       "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98aa83d_b55f08fb",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-12T10:23:37Z",
+      "side": 1,
+      "message": "I see. But what we could do then is handling the catch-all directly inside the for loop.",
+      "parentUuid": "01b3bb57_261b30d2",
+      "revId": "dad4735b195a5cc0a102ce353407ad6de2e677fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
