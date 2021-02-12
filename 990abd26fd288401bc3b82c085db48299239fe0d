@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f95fd22_52715ab0",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "I guess I left this FIXME here because OrderedHashTable returns a MaybeHandle in all functions that may fail due to growing too large.\nHowever, that was annoying, because at all use sites we were then doing ToHandleChecked on all those MaybeHandles anyway, rather than some proper error handling.\n\nI\u0027ve now replaced this with what NameDictionary does (which returns plain Handles, too): isolate-\u003eFatalProcessOutOfHeapMemory(\"invalid table size\");",
+      "parentUuid": "6de40f3d_7279700c",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 38
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9c0639a_c79240ee",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "Not used?",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50907b3_c9fb5d58",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c0639a_c79240ee",
       "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61bc79_60483e3e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b522fb_f6689482",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 8
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b553612_c08f8708",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "If you allocate ByteArray with two zeros for number of elements/deleted elements here, then you can remove a lot of zero-capacity checks for free:\n  // If Capacity() \u003d\u003d 0, we don\u0027t allocate a meta table.",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c80923_f9d8e4c1",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b553612_c08f8708",
       "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72f3d63_d418768b",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71772253_53c100b1",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1842b52e_f9fbe091",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19302e16_609d724e",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1842b52e_f9fbe091",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a37ff3_1196fd3d",
@@ -145,6 +265,30 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "Why -1? Is it because you use 0xff, 0xffff as sentitnels?\nIf you drop -1 here then you can replace \u003c\u003d below with \u003c.",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e17932_23bdab77",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment explaining the reasoning and a DCHECK here.\n\nWe could indeed drop the - 1 here from Capacity() - 1, then keep the \u003c\u003d, but add 1 to kMax1ByteMetaTableEntrySize and kMax2ByteMetaTableEntrySize each before comparing with \u003c\u003d (these additions would be constant-folded). This would save us one subtraction at runtime, but would make the code a bit more difficult to read (I think).\n\nMaybe I\u0027m misunderstood your suggestion, but I don\u0027t see how we could use \u003c for the comparison instead of \u003c\u003d after dropping the - 1? That would only work if |max_value| appeared on the right-hand-side of the \u003c, which it doesn\u0027t.",
+      "parentUuid": "f1a37ff3_1196fd3d",
       "range": {
         "startLine": 149,
         "startChar": 37,
@@ -178,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7880f6_1c4618c5",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc2339e_0871ec3c",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a065b389_e7d34ce4",
@@ -191,6 +359,30 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 41
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac63249_7c14c90c",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a065b389_e7d34ce4",
       "range": {
         "startLine": 164,
         "startChar": 37,
@@ -218,6 +410,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01d10c5_a3947f98",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f92466_a879c62a",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d4bae0c_68353ee2",
@@ -231,6 +441,30 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "int32_t",
+      "range": {
+        "startLine": 269,
+        "startChar": 51,
+        "endLine": 269,
+        "endChar": 54
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20137994_87f1dc05",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4bae0c_68353ee2",
       "range": {
         "startLine": 269,
         "startChar": 51,
@@ -258,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb54247_63310091",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Using FixedArray::kMaxSize instead, as discussed offline.",
+      "parentUuid": "b6efab5e_53ec311c",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7cf5c7_aeff7c02",
@@ -271,6 +523,24 @@
       "writtenOn": "2021-02-12T13:59:48Z",
       "side": 1,
       "message": "Please use\n  DECL_ACCESSORS(meta_table, ByteArray)\ninstead. Note, that we\u0027ll need to trigger write barrier if we store a new meta table.",
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da085a71_90869137",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-12T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7cf5c7_aeff7c02",
       "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
