@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a2cad5_bd706e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-12T14:55:19Z",
+      "side": 1,
+      "message": "Reverting last patchset (the one regarding SKIP_WRITE_BARRIERs) after offline talk",
+      "revId": "0cd0052c352e02f620c5e257ea22ef252302fbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
