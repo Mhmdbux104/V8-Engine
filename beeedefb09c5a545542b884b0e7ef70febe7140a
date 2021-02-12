@@ -33,6 +33,74 @@
       "message": "include lgtm",
       "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3345027_06de9a2b",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T08:41:03Z",
+      "side": 1,
+      "message": "Please merge that into the other #ifdef below.",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc2a2cb_6563489e",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T08:41:03Z",
+      "side": 1,
+      "message": "Let\u0027s only define the register in the #ifdef code and then do AddReturn outside.",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77627c84_021b36c9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T08:41:03Z",
+      "side": 1,
+      "message": "Please add this operator to the graph assembler so that you can then do\n  __ ChangeFloat32ToFloat64(c_call_result);",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2743e430_d291f528",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27881,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-12T08:41:03Z",
+      "side": 1,
+      "message": "Please add the\n  CHECK(checker.DidCallFast() || checker.DidCallSlow()) \nthat I had mentioned in the previous CL.",
+      "revId": "beeedefb09c5a545542b884b0e7ef70febe7140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
