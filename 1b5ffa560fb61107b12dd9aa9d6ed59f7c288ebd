@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b160df29_eb35e7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-12T15:18:33Z",
+      "side": 1,
+      "message": "PTAL. This is causing some bug flooding as foozzie trips over this when adding the --nosse flags to only one side of the comparison.",
+      "revId": "1b5ffa560fb61107b12dd9aa9d6ed59f7c288ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
