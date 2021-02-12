@@ -51,6 +51,24 @@
       "parentUuid": "0e1cac03_53d639de",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879afa5c_e2e0de8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-12T19:03:03Z",
+      "side": 1,
+      "message": "It depends, is there a plan in the future to enable SIMD on PPC? If not, skipping would make sense to me. The reason for this change is that the scalar lowering performing is not comparable to SIMD performance, and in most cases the scalar version of an App is better than the scalar lowered version of the SIMD app. I see two possibilities here - \n - Skip SIMd tests altogether if there is no plan to enable full SIMD support\n - If SIMD support is in the pipeline, we can enable the scalar lowering pass based for architectures that need it. \n\nWhat would you prefer?",
+      "parentUuid": "e2f11ed9_e36c67e4",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
