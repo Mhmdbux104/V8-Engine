@@ -105,6 +105,24 @@
       "parentUuid": "35e09ed1_65428f1b",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae1bb1b_6f37123e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-02-12T20:31:00Z",
+      "side": 1,
+      "message": "Thanks again for the detailed information.\n\nIf lowering is not going to be maintained anymore and new Simd opcodes will not have lowering implemented then it might be better for us to skip all the Simd tests until our wok is completed.\n\nWe will need to set `no_simd_sse` to true on PowerPC for now.",
+      "parentUuid": "c35b6711_c6b71cb6",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
