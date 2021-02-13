@@ -22,6 +22,30 @@
       },
       "revId": "8c99b253af975acf09d8239e1798484d5a8a82fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadd1614_cbaebc26",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-13T16:49:38Z",
+      "side": 1,
+      "message": "Yes, I unfortunately missed that part here. It\u0027s in\n  https://chromium-review.googlesource.com/c/v8/v8/+/2685171",
+      "parentUuid": "5a41b6c8_d1f8f1a0",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 27
+      },
+      "revId": "8c99b253af975acf09d8239e1798484d5a8a82fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
