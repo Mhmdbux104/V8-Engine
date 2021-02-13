@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "718a40331895ca608d95e0430bb8f402ef9459a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3020509_aaa534eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-02-13T05:53:05Z",
+      "side": 1,
+      "message": "Hi, everyone! \nI think I can review this patch for Yahan.",
+      "revId": "718a40331895ca608d95e0430bb8f402ef9459a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
