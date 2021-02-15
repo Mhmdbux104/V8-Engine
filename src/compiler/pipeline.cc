@@ -56,6 +56,7 @@
 #include "src/compiler/load-elimination.h"
 #include "src/compiler/loop-analysis.h"
 #include "src/compiler/loop-peeling.h"
+#include "src/compiler/loop-unrolling.h"
 #include "src/compiler/loop-variable-optimizer.h"
 #include "src/compiler/machine-graph-verifier.h"
 #include "src/compiler/machine-operator-reducer.h"
@@ -1776,6 +1777,20 @@ struct LoopPeelingPhase {
   }
 };
 
+struct WasmLoopUnrollingPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(WasmLoopUnrolling)
+
+  void Run(PipelineData* data, Zone* temp_zone, InnermostLoops* loop_infos) {
+    LoopUnroller unroller(data->graph(), data->common(), temp_zone,
+                          data->source_positions(), data->node_origins());
+    for (auto& loop_info : *loop_infos) {
+      ZoneUnorderedSet<Node*>* loop =
+          LoopFinder::FindUnnestedLoopFromHeader(loop_info.first, temp_zone);
+      unroller.Unroll(loop_info.first, loop, loop_info.second);
+    }
+  }
+};
+
 struct LoopExitEliminationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(LoopExitElimination)
 
@@ -3209,7 +3224,7 @@ void Pipeline::GenerateCodeForWasmFunction(
     MachineGraph* mcgraph, CallDescriptor* call_descriptor,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     wasm::FunctionBody function_body, const wasm::WasmModule* module,
-    int function_index) {
+    int function_index, InnermostLoops* loop_info) {
   ZoneStats zone_stats(wasm_engine->allocator());
   std::unique_ptr<PipelineStatistics> pipeline_statistics(
       CreatePipelineStatistics(wasm_engine, function_body, module, info,
@@ -3236,6 +3251,8 @@ void Pipeline::GenerateCodeForWasmFunction(
   pipeline.RunPrintAndVerify("V8.WasmMachineCode", true);
 
   if (FLAG_wasm_loop_unrolling) {
+    pipeline.Run<WasmLoopUnrollingPhase>(loop_info);
+    pipeline.RunPrintAndVerify("V8.WasmLoopUnrolling", true);
     pipeline.Run<LoopExitEliminationPhase>();
     pipeline.RunPrintAndVerify("V8.LoopExitEliminationPhase", true);
   }

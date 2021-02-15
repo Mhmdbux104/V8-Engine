@@ -41,6 +41,8 @@ class MachineGraph;
 class NodeOriginTable;
 class Schedule;
 class SourcePositionTable;
+class Node;
+using InnermostLoops = std::vector<std::pair<Node*, uint32_t>>;
 
 class Pipeline : public AllStatic {
  public:
@@ -57,7 +59,7 @@ class Pipeline : public AllStatic {
       MachineGraph* mcgraph, CallDescriptor* call_descriptor,
       SourcePositionTable* source_positions, NodeOriginTable* node_origins,
       wasm::FunctionBody function_body, const wasm::WasmModule* module,
-      int function_index);
+      int function_index, InnermostLoops* loop_info);
 
   // Run the pipeline on a machine graph and generate code.
   static wasm::WasmCompilationResult GenerateCodeForWasmNativeStub(

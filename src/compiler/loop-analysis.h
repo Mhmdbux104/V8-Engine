@@ -27,7 +27,7 @@ static const int kAssumedLoopEntryIndex = 0;  // assume loops are entered here.
 
 class LoopFinderImpl;
 
-using NodeRange = base::iterator_range<Node**>;
+using NodeRange = base::iterator_range<Node* const*>;
 
 // Represents a tree of loops in a graph.
 class LoopTree : public ZoneObject {
@@ -178,6 +178,11 @@ class V8_EXPORT_PRIVATE LoopFinder {
                                  Zone* temp_zone);
 
   static bool HasMarkedExits(LoopTree* loop_tree_, const LoopTree::Loop* loop);
+
+  // Assumes all loop exits are marked with LoopExit* nodes, and this loop does
+  // not contain any nested loops.
+  static ZoneUnorderedSet<Node*>* FindUnnestedLoopFromHeader(Node* loop_header,
+                                                             Zone* zone);
 };
 
 // Copies a range of nodes any number of times.
