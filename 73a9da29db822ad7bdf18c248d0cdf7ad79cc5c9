@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a372058d_285cd8b5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4809,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-15T20:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e4fc7d_83af78a3",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca97f87_f12b3db3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ce4605_bd4a6491",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4818,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-15T20:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca97f87_f12b3db3",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef4dd860_275ae6b4",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-15T17:46:10Z",
       "side": 1,
       "message": "There isn\u0027t really a reason to deopt when index is out ouf bounds, we can just return undefined in that case. You could do something similar to what JSNativeContextSpecialization::BuildIndexedStringLoad does (but here you\u0027d have to handle the negative case as well).",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9ced07_36d85ed2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4839,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-15T20:27:04Z",
+      "side": 1,
+      "message": "I can add in the explicit branches but the type needs to be narrowed to Unsigned32 somehow. How does one do that without the CheckBounds?",
+      "parentUuid": "ef4dd860_275ae6b4",
       "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +137,24 @@
       "side": 1,
       "message": "That\u0027s what string[0] would also use (unless string is known at compile-time).",
       "parentUuid": "daecd94c_cbe74982",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76b2f9c_d645c53f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-15T20:27:04Z",
+      "side": 1,
+      "message": "I opened v8:11342.",
+      "parentUuid": "5f7bf51c_49aa2596",
       "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
