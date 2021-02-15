@@ -19,12 +19,18 @@ extern macro TypedArrayBuiltinsAssembler::SetupTypedArrayEmbedderFields(
 extern runtime ThrowInvalidTypedArrayAlignment(implicit context: Context)(
     Map, String): never;
 
+extern runtime GrowableSharedArrayBufferByteLength(implicit context: Context)(
+    Object): JSAny;
+
 transitioning macro AllocateTypedArray(implicit context: Context)(
     isOnHeap: constexpr bool, map: Map, buffer: JSArrayBuffer,
-    byteOffset: uintptr, byteLength: uintptr, length: uintptr): JSTypedArray {
+    byteOffset: uintptr, byteLength: uintptr, length: uintptr,
+    isLengthTracking: constexpr bool): JSTypedArray {
   let elements: ByteArray;
   if constexpr (isOnHeap) {
+    // FIXME: assert not length tracking, backing buffer something something?
     elements = AllocateByteArray(byteLength);
+    assert(!IsResizableArrayBuffer(buffer));
   } else {
     elements = kEmptyByteArray;
 
@@ -53,6 +59,9 @@ transitioning macro AllocateTypedArray(implicit context: Context)(
   typedArray.byte_offset = byteOffset;
   typedArray.byte_length = byteLength;
   typedArray.length = length;
+  typedArray.bit_field.is_length_tracking = isLengthTracking;
+  typedArray.bit_field.can_go_oob =
+      IsResizableArrayBuffer(buffer) && !IsSharedArrayBuffer(buffer) && !isLengthTracking;
   typed_array::AllocateJSTypedArrayExternalPointerEntry(typedArray);
   if constexpr (isOnHeap) {
     typed_array::SetJSTypedArrayOnHeapDataPtr(typedArray, elements, byteOffset);
@@ -88,8 +97,10 @@ transitioning macro TypedArrayInitialize(implicit context: Context)(
     const buffer = AllocateEmptyOnHeapBuffer(byteLength);
 
     const isOnHeap: constexpr bool = true;
+    const isLengthTracking: constexpr bool = false;  // FIXME
     const typedArray = AllocateTypedArray(
-        isOnHeap, map, buffer, byteOffset, byteLength, length);
+        isOnHeap, map, buffer, byteOffset, byteLength, length,
+        isLengthTracking);
 
     if constexpr (initialize) {
       const backingStore = typedArray.data_ptr;
@@ -107,8 +118,10 @@ transitioning macro TypedArrayInitialize(implicit context: Context)(
   } label AttachOffHeapBuffer(bufferObj: Object) {
     const buffer = Cast<JSArrayBuffer>(bufferObj) otherwise unreachable;
     const isOnHeap: constexpr bool = false;
+    const isLengthTracking: constexpr bool = false;  // FIXME
     return AllocateTypedArray(
-        isOnHeap, map, buffer, byteOffset, byteLength, length);
+        isOnHeap, map, buffer, byteOffset, byteLength, length,
+        isLengthTracking);
   }
 }
 
@@ -204,8 +217,76 @@ transitioning macro ConstructByTypedArray(implicit context: Context)(
 // 22.2.4.5 TypedArray ( buffer, byteOffset, length )
 // ES #sec-typedarray-buffer-byteoffset-length
 transitioning macro ConstructByArrayBuffer(implicit context: Context)(
-    map: Map, buffer: JSArrayBuffer, byteOffset: JSAny, length: JSAny,
-    elementsInfo: typed_array::TypedArrayElementsInfo): JSTypedArray {
+    target: JSFunction, newTarget: JSReceiver, buffer: JSArrayBuffer,
+    byteOffset: JSAny, length: JSAny): JSTypedArray {
+  const nativeContext = LoadNativeContext(context);
+  let map: Map;
+  if (IsResizableArrayBuffer(buffer)) {
+    if (newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT8_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT8_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::INT8_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_INT8_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT16_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT16_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::INT16_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_INT16_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT32_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT32_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::INT32_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_INT32_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::FLOAT32_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_FLOAT32_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::FLOAT64_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_FLOAT64_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::UINT8_CLAMPED_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_UINT8_CLAMPED_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::BIGUINT64_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_BIGUINT64_ARRAY_MAP_INDEX);
+    } else if (
+        newTarget == *NativeContextSlot(
+            nativeContext, ContextSlot::BIGINT64_ARRAY_FUN_INDEX)) {
+      map = *NativeContextSlot(
+          nativeContext, ContextSlot::RAB_GSAB_BIGINT64_ARRAY_MAP_INDEX);
+    } else {
+      unreachable;
+    }
+  } else {
+    map = GetDerivedMap(target, newTarget);
+  }
+
+  // 5. Let elementSize be the Number value of the Element Size value in Table
+  // 56 for constructorName.
+  const elementsInfo = GetTypedArrayElementsInfo(map);
+
   try {
     // 6. Let offset be ? ToIndex(byteOffset).
     const offset: uintptr = ToIndex(byteOffset) otherwise IfInvalidOffset;
@@ -226,7 +307,12 @@ transitioning macro ConstructByArrayBuffer(implicit context: Context)(
     }
 
     // 10. Let bufferByteLength be buffer.[[ArrayBufferByteLength]].
-    const bufferByteLength: uintptr = buffer.byte_length;
+    let bufferByteLength: uintptr;
+    if (IsResizableArrayBuffer(buffer) && IsSharedArrayBuffer(buffer)) {
+      bufferByteLength = ToIndex(GrowableSharedArrayBufferByteLength(buffer)) otherwise unreachable;
+    } else {
+      bufferByteLength = buffer.byte_length;
+    }
 
     // 11. If length is either not present or undefined, then
     if (length == Undefined) {
@@ -260,8 +346,10 @@ transitioning macro ConstructByArrayBuffer(implicit context: Context)(
     }
 
     const isOnHeap: constexpr bool = false;
+    const isLengthTracking: constexpr bool = false;  // FIXME
     return AllocateTypedArray(
-        isOnHeap, map, buffer, offset, newByteLength, newLength);
+        isOnHeap, map, buffer, offset, newByteLength, newLength,
+        isLengthTracking);
   } label IfInvalidAlignment(problemString: String) deferred {
     ThrowInvalidTypedArrayAlignment(map, problemString);
   } label IfInvalidLength deferred {
@@ -337,6 +425,7 @@ transitioning builtin CreateTypedArray(
   // 4. Let O be ? AllocateTypedArray(constructorName, NewTarget,
   // "%TypedArrayPrototype%").
   const map = GetDerivedMap(target, newTarget);
+  // FIXME: got to change the map.. can the buffer change on the fly btw?
 
   // 5. Let elementSize be the Number value of the Element Size value in Table
   // 56 for constructorName.
@@ -348,9 +437,10 @@ transitioning builtin CreateTypedArray(
         goto IfConstructByLength(length);
       }
       case (buffer: JSArrayBuffer): {
-        return ConstructByArrayBuffer(map, buffer, arg2, arg3, elementsInfo);
+        return ConstructByArrayBuffer(target, newTarget, buffer, arg2, arg3);
       }
       case (typedArray: JSTypedArray): {
+        // FIXME: that has to change too
         ConstructByTypedArray(typedArray) otherwise IfConstructByArrayLike;
       }
       case (obj: JSReceiver): {
