@@ -355,7 +355,7 @@ int Code::GetBytecodeOffsetForBaselinePC(Address baseline_pc) {
   ByteArray data = ByteArray::cast(source_position_table());
   Address lookup_pc = 0;
   Address pc = baseline_pc - InstructionStart();
-  int index = 0;
+  int index = 1;  // Index 0 is index to offset after prologue.
   int offset = 0;
   while (pc > lookup_pc) {
     lookup_pc += detail::ReadUint(data, &index);
@@ -371,8 +371,23 @@ uintptr_t Code::GetBaselinePCForBytecodeOffset(int bytecode_offset,
   CHECK_EQ(kind(), CodeKind::BASELINE);
   ByteArray data = ByteArray::cast(source_position_table());
   intptr_t pc = 0;
-  int index = 0;
+  int index = 1;  // Index 0 is index to offset after prologue.
   int offset = 0;
+  // For bytecode offset 0, we want the pc offset after the prologue.
+  if (bytecode_offset == 0) {
+    int index_after_prologue = data.get(0);
+    // Read all the offsets inside the prologue.
+    while (index < index_after_prologue) {
+      pc += detail::ReadUint(data, &index);
+      offset += detail::ReadUint(data, &index);
+    }
+    CHECK_EQ(index, index_after_prologue);
+    // Read offset after prologue.
+    pc += detail::ReadUint(data, &index);
+    offset += detail::ReadUint(data, &index);
+    CHECK_EQ(offset, bytecode_offset);
+    return pc;
+  }
   // TODO(v8:11429,cbruni): clean up
   // Return the offset for the last bytecode that matches
   while (offset < bytecode_offset && index < data.length()) {
@@ -411,6 +426,12 @@ inline bool Code::is_interpreter_trampoline_builtin() const {
          (index == Builtins::kInterpreterEntryTrampoline ||
           index == Builtins::kInterpreterEnterBytecodeAdvance ||
           index == Builtins::kInterpreterEnterBytecodeDispatch);
+}
+
+inline bool Code::is_baseline_trampoline_builtin() const {
+  const int index = builtin_index();
+  return index == Builtins::kBaselineEntryTrampoline ||
+         index == Builtins::kBaselineEnterNextBytecode;
 }
 
 inline bool Code::is_baseline_leave_frame_builtin() const {

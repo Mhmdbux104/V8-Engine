@@ -33,6 +33,17 @@ enum class Condition : uint8_t;
 
 class BytecodeOffsetTableBuilder {
  public:
+  BytecodeOffsetTableBuilder() {
+    // Reserve the first byte for the index to the offset after prologue.
+    bytes_.push_back(ReservedForIndexAfterPrologue);
+  }
+
+  void SetPositionAfterPrologue(size_t pc_offset) {
+    DCHECK_EQ(bytes_[0], ReservedForIndexAfterPrologue);
+    bytes_[0] = bytes_.size();
+    AddPosition(pc_offset, 0);
+  }
+
   void AddPosition(size_t pc_offset, size_t bytecode_offset) {
     WriteUint(pc_offset - previous_pc_);
     WriteUint(bytecode_offset - previous_bytecode_);
@@ -55,6 +66,7 @@ class BytecodeOffsetTableBuilder {
     } while (has_next);
   }
 
+  static constexpr byte ReservedForIndexAfterPrologue = 0x7F;
   size_t previous_pc_ = 0;
   size_t previous_bytecode_ = 0;
   std::vector<byte> bytes_;
@@ -276,6 +288,9 @@ class BaselineCompiler {
   void LoadFeedbackVector(Register output);
   void LoadClosureFeedbackArray(Register output, Register closure);
 
+  // Sets position after prologue for re-entry at the start after
+  // deoptimization.
+  void SetPositionAfterPrologue();
   // Position mapping.
   void AddPosition();
 

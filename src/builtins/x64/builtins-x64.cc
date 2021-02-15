@@ -4343,6 +4343,102 @@ void Builtins::Generate_DeoptimizationEntry_Lazy(MacroAssembler* masm) {
   Generate_DeoptimizationEntry(masm, DeoptimizeKind::kLazy);
 }
 
+namespace {
+
+// Converts an interpreter frame into a baseline frame and continues execution
+// in baseline code (baseline code has to exist on the shared function info),
+// optionally advancing the bytecode beforehand.
+void Generate_BaselineEntry(MacroAssembler* masm, bool advance_bytecode) {
+  // Get bytecode array and bytecode offset from the stack frame.
+  __ movq(kInterpreterBytecodeArrayRegister,
+          MemOperand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
+  __ SmiUntag(
+      kInterpreterBytecodeOffsetRegister,
+      MemOperand(rbp, InterpreterFrameConstants::kBytecodeOffsetFromFp));
+
+  Label bytecode_offset_done;
+  if (advance_bytecode) {
+    // Load the current bytecode.
+    Register bytecode = rbx;
+    __ movzxbq(bytecode,
+               MemOperand(kInterpreterBytecodeArrayRegister,
+                          kInterpreterBytecodeOffsetRegister, times_1, 0));
+
+    // Advance to the next bytecode.
+    Label if_return;
+    Register scratch2 = r11;
+    AdvanceBytecodeOffsetOrReturn(masm, kInterpreterBytecodeArrayRegister,
+                                  kInterpreterBytecodeOffsetRegister, bytecode,
+                                  kScratchRegister, scratch2, &if_return);
+    bytecode = no_reg;
+    scratch2 = no_reg;
+    __ jmp(&bytecode_offset_done);
+
+    // We should never take the if_return path.
+    __ bind(&if_return);
+    __ Abort(AbortReason::kInvalidBytecodeAdvance);
+  }
+  __ bind(&bytecode_offset_done);
+
+  __ subq(kInterpreterBytecodeOffsetRegister,
+          Immediate(BytecodeArray::kHeaderSize - kHeapObjectTag));
+
+  // Get function from the frame.
+  Register closure = rdi;
+  __ movq(closure, MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
+
+  // Replace BytecodeOffset with the feedback vector.
+  Register feedback_vector = rbx;
+  __ LoadTaggedPointerField(
+      feedback_vector, FieldOperand(closure, JSFunction::kFeedbackCellOffset));
+  __ LoadTaggedPointerField(feedback_vector,
+                            FieldOperand(feedback_vector, Cell::kValueOffset));
+  if (__ emit_debug_code()) {
+    __ CmpObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, kScratchRegister);
+    __ Assert(equal, AbortReason::kExpectedFeedbackVector);
+  }
+  __ movq(MemOperand(rbp, InterpreterFrameConstants::kBytecodeOffsetFromFp),
+          feedback_vector);
+  feedback_vector = no_reg;
+
+  // Get the Code object from the shared function info.
+  Register code_obj = rbx;
+  __ LoadTaggedPointerField(
+      code_obj, FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
+  __ LoadTaggedPointerField(
+      code_obj,
+      FieldOperand(code_obj, SharedFunctionInfo::kFunctionDataOffset));
+  __ LoadTaggedPointerField(
+      code_obj, FieldOperand(code_obj, BaselineData::kBaselineCodeOffset));
+  closure = no_reg;
+
+  // Compute sparkplug pc for bytecode offset.
+  __ pushq(kInterpreterAccumulatorRegister);
+  __ PrepareCallCFunction(2);
+  __ movq(arg_reg_1, code_obj);
+  __ movq(arg_reg_2, kInterpreterBytecodeOffsetRegister);
+  {
+    AllowExternalCallThatCantCauseGC scope(masm);
+    __ CallCFunction(ExternalReference::baseline_get_pc_for_bytecode_offset(),
+                     2);
+  }
+  __ leaq(code_obj,
+          FieldOperand(kReturnRegister0, code_obj, times_1, Code::kHeaderSize));
+  __ popq(kInterpreterAccumulatorRegister);
+
+  __ jmp(code_obj);
+}
+
+}  // namespace
+
+void Builtins::Generate_BaselineEntryTrampoline(MacroAssembler* masm) {
+  Generate_BaselineEntry(masm, false);
+}
+
+void Builtins::Generate_BaselineEnterNextBytecode(MacroAssembler* masm) {
+  Generate_BaselineEntry(masm, true);
+}
+
 void Builtins::Generate_DynamicCheckMapsTrampoline(MacroAssembler* masm) {
   FrameScope scope(masm, StackFrame::MANUAL);
   __ EnterFrame(StackFrame::INTERNAL);

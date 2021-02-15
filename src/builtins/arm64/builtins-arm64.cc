@@ -3952,6 +3952,106 @@ void Builtins::Generate_DeoptimizationEntry_Lazy(MacroAssembler* masm) {
   Generate_DeoptimizationEntry(masm, DeoptimizeKind::kLazy);
 }
 
+namespace {
+
+// Converts an interpreter frame into a baseline frame and continues execution
+// in baseline code (baseline code has to exist on the shared function info),
+// optionally advancing the bytecode beforehand.
+void Generate_BaselineEntry(MacroAssembler* masm, bool advance_bytecode) {
+  // Get bytecode array and bytecode offset from the stack frame.
+  __ Ldr(kInterpreterBytecodeArrayRegister,
+         MemOperand(fp, InterpreterFrameConstants::kBytecodeArrayFromFp));
+  __ SmiUntag(kInterpreterBytecodeOffsetRegister,
+              MemOperand(fp, InterpreterFrameConstants::kBytecodeOffsetFromFp));
+
+  Label bytecode_offset_done;
+  if (advance_bytecode) {
+    // Load the current bytecode.
+    Register bytecode = x1;
+    __ Ldrb(bytecode, MemOperand(kInterpreterBytecodeArrayRegister,
+                                 kInterpreterBytecodeOffsetRegister));
+    // Advance to the next bytecode.
+    Label if_return;
+    Register scratch = x2;
+    Register scratch2 = x3;
+    AdvanceBytecodeOffsetOrReturn(masm, kInterpreterBytecodeArrayRegister,
+                                  kInterpreterBytecodeOffsetRegister, bytecode,
+                                  scratch, scratch2, &if_return);
+    bytecode = no_reg;
+    scratch = no_reg;
+    scratch2 = no_reg;
+    __ jmp(&bytecode_offset_done);
+
+    // We should never take the if_return path.
+    __ bind(&if_return);
+    __ Abort(AbortReason::kInvalidBytecodeAdvance);
+  }
+  __ bind(&bytecode_offset_done);
+
+  __ Sub(kInterpreterBytecodeOffsetRegister, kInterpreterBytecodeOffsetRegister,
+         (BytecodeArray::kHeaderSize - kHeapObjectTag));
+
+  // Get function from the frame.
+  Register closure = x1;
+  __ Ldr(closure, MemOperand(fp, StandardFrameConstants::kFunctionOffset));
+
+  // Replace BytecodeOffset with the feedback vector.
+  Register feedback_vector = x2;
+  __ LoadTaggedPointerField(
+      feedback_vector,
+      FieldMemOperand(closure, JSFunction::kFeedbackCellOffset));
+  __ LoadTaggedPointerField(
+      feedback_vector, FieldMemOperand(feedback_vector, Cell::kValueOffset));
+  if (__ emit_debug_code()) {
+    Register scratch = x3;
+    __ CompareObjectType(feedback_vector, scratch, scratch,
+                         FEEDBACK_VECTOR_TYPE);
+    __ Assert(eq, AbortReason::kExpectedFeedbackVector);
+  }
+  __ Str(feedback_vector,
+         MemOperand(fp, InterpreterFrameConstants::kBytecodeOffsetFromFp));
+  feedback_vector = no_reg;
+
+  // Get the Code object from the shared function info.
+  Register code_obj = x22;
+  __ LoadTaggedPointerField(
+      code_obj,
+      FieldMemOperand(closure, JSFunction::kSharedFunctionInfoOffset));
+  __ LoadTaggedPointerField(
+      code_obj,
+      FieldMemOperand(code_obj, SharedFunctionInfo::kFunctionDataOffset));
+  __ LoadTaggedPointerField(
+      code_obj, FieldMemOperand(code_obj, BaselineData::kBaselineCodeOffset));
+  closure = no_reg;
+
+  // Compute sparkplug pc for bytecode offset.
+  __ Push(padreg, kInterpreterAccumulatorRegister);
+  Register arg_reg_1 = x0;
+  Register arg_reg_2 = x1;
+  __ Mov(arg_reg_1, code_obj);
+  __ Mov(arg_reg_2, kInterpreterBytecodeOffsetRegister);
+  {
+    AllowExternalCallThatCantCauseGC scope(masm);
+    __ CallCFunction(ExternalReference::baseline_get_pc_for_bytecode_offset(),
+                     2);
+  }
+  __ Add(code_obj, code_obj, Code::kHeaderSize - kHeapObjectTag);
+  __ Add(code_obj, code_obj, kReturnRegister0);
+  __ Pop(kInterpreterAccumulatorRegister, padreg);
+
+  __ Jump(code_obj);
+}
+
+}  // namespace
+
+void Builtins::Generate_BaselineEntryTrampoline(MacroAssembler* masm) {
+  Generate_BaselineEntry(masm, false);
+}
+
+void Builtins::Generate_BaselineEnterNextBytecode(MacroAssembler* masm) {
+  Generate_BaselineEntry(masm, true);
+}
+
 void Builtins::Generate_DynamicCheckMapsTrampoline(MacroAssembler* masm) {
   FrameScope scope(masm, StackFrame::MANUAL);
   __ EnterFrame(StackFrame::INTERNAL);

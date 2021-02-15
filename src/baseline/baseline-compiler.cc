@@ -43,10 +43,13 @@ namespace v8 {
 namespace internal {
 namespace baseline {
 
+constexpr byte BytecodeOffsetTableBuilder::ReservedForIndexAfterPrologue;
+
 template <typename LocalIsolate>
 Handle<ByteArray> BytecodeOffsetTableBuilder::ToBytecodeOffsetTable(
     LocalIsolate* isolate) {
   if (bytes_.empty()) return isolate->factory()->empty_byte_array();
+  DCHECK_NE(bytes_[0], ReservedForIndexAfterPrologue);
   Handle<ByteArray> table = isolate->factory()->NewByteArray(
       static_cast<int>(bytes_.size()), AllocationType::kOld);
   MemCopy(table->GetDataStartAddress(), bytes_.data(), bytes_.size());
@@ -348,6 +351,7 @@ void BaselineCompiler::GenerateCode() {
     RuntimeCallTimerScope runtimeTimer(
         stats_, RuntimeCallCounterId::kCompileBaselineVisit);
     Prologue();
+    SetPositionAfterPrologue();
     for (; !iterator_.done(); iterator_.Advance()) {
       VisitSingleBytecode();
     }
@@ -455,6 +459,10 @@ void BaselineCompiler::SelectBooleanConstant(
   __ Bind(&done);
 }
 
+void BaselineCompiler::SetPositionAfterPrologue() {
+  bytecode_offset_table_builder_.SetPositionAfterPrologue(__ pc_offset());
+}
+
 void BaselineCompiler::AddPosition() {
   bytecode_offset_table_builder_.AddPosition(__ pc_offset(),
                                              accessor().current_offset());
@@ -486,12 +494,9 @@ void BaselineCompiler::VisitSingleBytecode() {
     __ Bind(unlinked_labels_for_offset->second);
   }
 
-  // Record positions of exception handlers.
-  if (handler_offsets_.find(accessor().current_offset()) !=
-      handler_offsets_.end()) {
-    AddPosition();
-  }
-
+  // Add position for deopt re-entry.
+  // TODO(pthier): Not all bytecodes can deopt. Add positions only when needed.
+  AddPosition();
   if (FLAG_code_comments) {
     std::ostringstream str;
     str << "[ ";

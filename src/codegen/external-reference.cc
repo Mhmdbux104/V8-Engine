@@ -666,6 +666,15 @@ ExternalReference::address_of_enable_experimental_regexp_engine() {
   return ExternalReference(&FLAG_enable_experimental_regexp_engine);
 }
 
+static uintptr_t BaselineGetPCForBytecodeOffset(Address raw_code_obj,
+                                                int bytecode_offset) {
+  Code code_obj = Code::cast(Object(raw_code_obj));
+  return code_obj.GetBaselinePCForBytecodeOffset(bytecode_offset);
+}
+
+FUNCTION_REFERENCE(baseline_get_pc_for_bytecode_offset,
+                   BaselineGetPCForBytecodeOffset)
+
 ExternalReference ExternalReference::thread_in_wasm_flag_address_address(
     Isolate* isolate) {
   return ExternalReference(isolate->thread_in_wasm_flag_address_address());

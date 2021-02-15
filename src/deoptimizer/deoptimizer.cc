@@ -15,6 +15,7 @@
 #include "src/execution/pointer-authentication.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/handles-inl.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/js-function-inl.h"
@@ -984,6 +985,7 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
                                             int frame_index,
                                             bool goto_catch_handler) {
   SharedFunctionInfo shared = translated_frame->raw_shared_info();
+  bool is_baseline = shared.HasBaselineData();
 
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
   const bool is_bottommost = (0 == frame_index);
@@ -1009,15 +1011,10 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   const uint32_t output_frame_size = frame_info.frame_size_in_bytes();
 
   TranslatedFrame::iterator function_iterator = value_iterator++;
-  if (verbose_tracing_enabled()) {
-    PrintF(trace_scope()->file(), "  translating unoptimized frame ");
-    std::unique_ptr<char[]> name = shared.DebugNameCStr();
-    PrintF(trace_scope()->file(), "%s", name.get());
-    PrintF(trace_scope()->file(),
-           " => bytecode_offset=%d, variable_frame_size=%d, frame_size=%d%s\n",
-           real_bytecode_offset, frame_info.frame_size_in_bytes_without_fixed(),
-           output_frame_size, goto_catch_handler ? " (throw)" : "");
-  }
+
+  BytecodeArray bytecode_array =
+      shared.HasBreakInfo() ? shared.GetDebugInfo().DebugBytecodeArray()
+                            : shared.GetBytecodeArray(isolate());
 
   // Allocate and store the output frame description.
   FrameDescription* output_frame = new (output_frame_size)
@@ -1027,6 +1024,74 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   CHECK(frame_index >= 0 && frame_index < output_count_);
   CHECK_NULL(output_[frame_index]);
   output_[frame_index] = output_frame;
+
+  // Compute this frame's PC and state.
+  // For interpreted frames, the PC will be a special builtin that
+  // continues the bytecode dispatch. Note that non-topmost and lazy-style
+  // bailout handlers also advance the bytecode offset before dispatch, hence
+  // simulating what normal handlers do upon completion of the operation.
+  // For baseline frames, the pc will either point directly into baseline code,
+  // or it will be a builtin to convert the interpreter frame to a baseline
+  // frame before continuing execution of baseline code.
+  Builtins* builtins = isolate_->builtins();
+  intptr_t pc;
+  Address constant_pool = kNullAddress;
+  bool output_frame_is_baseline = is_baseline;
+  if (is_baseline) {
+    // For non-topmost frames we can't return to the pc of the next bytecode
+    // directly, because if a frame above this one throws, we could miscalculate
+    // the catch handler offset.
+    // If the function is a materialized object, we can't access it here to get
+    // the feedback vector. The BaselineEntryTrampoline will patch the feedback
+    // vector after the function is materialized.
+    if (!is_topmost || function_iterator->IsMaterializedObject()) {
+      output_frame_is_baseline = false;
+      Code dispatch_builtin =
+          !is_topmost ? builtins->builtin(Builtins::kBaselineEnterNextBytecode)
+                      : builtins->builtin(Builtins::kBaselineEntryTrampoline);
+      pc = static_cast<intptr_t>(dispatch_builtin.InstructionStart());
+      constant_pool = dispatch_builtin.constant_pool();
+    } else {
+      Code code = shared.GetCode();
+      int continuation_bc_offset = bytecode_offset;
+      if (deopt_kind_ == DeoptimizeKind::kLazy && !goto_catch_handler) {
+        HandleScope scope(isolate());
+        continuation_bc_offset +=
+            interpreter::BytecodeArrayAccessor(
+                handle(bytecode_array, isolate()), bytecode_offset)
+                .current_bytecode_size();
+      }
+      intptr_t pc_offset =
+          code.GetBaselinePCForBytecodeOffset(continuation_bc_offset);
+      pc = code.InstructionStart() + pc_offset;
+      constant_pool = code.constant_pool();
+    }
+  } else {
+    Code dispatch_builtin =
+        (!is_topmost || (deopt_kind_ == DeoptimizeKind::kLazy)) &&
+                !goto_catch_handler
+            ? builtins->builtin(Builtins::kInterpreterEnterBytecodeAdvance)
+            : builtins->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
+    pc = static_cast<intptr_t>(dispatch_builtin.InstructionStart());
+    constant_pool = dispatch_builtin.constant_pool();
+  }
+
+  if (verbose_tracing_enabled()) {
+    PrintF(trace_scope()->file(), "  translating %s frame ",
+           is_baseline ? "baseline" : "interpreted");
+    std::unique_ptr<char[]> name = shared.DebugNameCStr();
+    PrintF(trace_scope()->file(), "%s", name.get());
+    PrintF(trace_scope()->file(), " => bytecode_offset=%d, ",
+           real_bytecode_offset);
+    if (output_frame_is_baseline) {
+      PrintF(trace_scope()->file(), "pc=" V8PRIxPTR_FMT " ", pc);
+    }
+    PrintF(trace_scope()->file(), "variable_frame_size=%d, frame_size=%d%s%s\n",
+           frame_info.frame_size_in_bytes_without_fixed(), output_frame_size,
+           (is_baseline && !output_frame_is_baseline) ? " (baseline trampoline)"
+                                                      : "",
+           goto_catch_handler ? " (throw)" : "");
+  }
 
   // The top address of the frame is computed from the previous frame's top and
   // this frame's size.
@@ -1134,16 +1199,20 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   frame_writer.PushRawValue(argc, "actual argument count\n");
 
   // Set the bytecode array pointer.
-  Object bytecode_array = shared.HasBreakInfo()
-                              ? shared.GetDebugInfo().DebugBytecodeArray()
-                              : shared.GetBytecodeArray(isolate());
   frame_writer.PushRawObject(bytecode_array, "bytecode array\n");
 
-  // The bytecode offset was mentioned explicitly in the BEGIN_FRAME.
-  const int raw_bytecode_offset =
-      BytecodeArray::kHeaderSize - kHeapObjectTag + bytecode_offset;
-  Smi smi_bytecode_offset = Smi::FromInt(raw_bytecode_offset);
-  frame_writer.PushRawObject(smi_bytecode_offset, "bytecode offset\n");
+  if (output_frame_is_baseline) {
+    DCHECK(!function_iterator->IsMaterializedObject());
+    JSFunction function = JSFunction::cast(function_iterator->GetRawValue());
+    FeedbackVector feedback_vector = function.feedback_vector();
+    frame_writer.PushRawObject(feedback_vector, "feedback vector\n");
+  } else {
+    // The bytecode offset was mentioned explicitly in the BEGIN_FRAME.
+    const int raw_bytecode_offset =
+        BytecodeArray::kHeaderSize - kHeapObjectTag + bytecode_offset;
+    Smi smi_bytecode_offset = Smi::FromInt(raw_bytecode_offset);
+    frame_writer.PushRawObject(smi_bytecode_offset, "bytecode offset\n");
+  }
 
   if (verbose_tracing_enabled()) {
     PrintF(trace_scope()->file(), "    -------------------------\n");
@@ -1226,32 +1295,19 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   CHECK_EQ(translated_frame->end(), value_iterator);
   CHECK_EQ(0u, frame_writer.top_offset());
 
-  // Compute this frame's PC and state. The PC will be a special builtin that
-  // continues the bytecode dispatch. Note that non-topmost and lazy-style
-  // bailout handlers also advance the bytecode offset before dispatch, hence
-  // simulating what normal handlers do upon completion of the operation.
-  Builtins* builtins = isolate_->builtins();
-  Code dispatch_builtin =
-      (!is_topmost || (deopt_kind_ == DeoptimizeKind::kLazy)) &&
-              !goto_catch_handler
-          ? builtins->builtin(Builtins::kInterpreterEnterBytecodeAdvance)
-          : builtins->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
   if (is_topmost) {
     // Only the pc of the topmost frame needs to be signed since it is
     // authenticated at the end of the DeoptimizationEntry builtin.
     const intptr_t top_most_pc = PointerAuthentication::SignAndCheckPC(
-        static_cast<intptr_t>(dispatch_builtin.InstructionStart()),
-        frame_writer.frame()->GetTop());
+        pc, frame_writer.frame()->GetTop());
     output_frame->SetPc(top_most_pc);
   } else {
-    output_frame->SetPc(
-        static_cast<intptr_t>(dispatch_builtin.InstructionStart()));
+    output_frame->SetPc(pc);
   }
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
-    intptr_t constant_pool_value =
-        static_cast<intptr_t>(dispatch_builtin.constant_pool());
+    intptr_t constant_pool_value = static_cast<intptr_t>(constant_pool);
     output_frame->SetConstantPool(constant_pool_value);
     if (is_topmost) {
       Register constant_pool_reg =

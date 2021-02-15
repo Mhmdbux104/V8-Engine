@@ -250,6 +250,7 @@ class Code : public HeapObject {
   inline bool is_interpreter_trampoline_builtin() const;
 
   // Testers for baseline builtins.
+  inline bool is_baseline_trampoline_builtin() const;
   inline bool is_baseline_prologue_builtin() const;
   inline bool is_baseline_leave_frame_builtin() const;
 
