@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87aba74_6c80a919",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-15T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306ace27_3c2ffd23",
+      "range": {
+        "startLine": 556,
+        "startChar": 43,
+        "endLine": 556,
+        "endChar": 57
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52368c34_b71e802c",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12336184_d0d778c5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-15T11:47:36Z",
+      "side": 1,
+      "message": "This doesn\u0027t make a whole lot of sense, but it\u0027s named to be consistent with the other roots for dictionaries:\n\nWe have \nNameDictionary vs RootIndex::kEmptyPropertyDictionary\nOrderedNameDictionary vs RootIndex::kEmptyOrderedPropertyDictionary\nSwissNameDictionary vs RootIndex::kEmptySwissPropertyDictionary",
+      "parentUuid": "52368c34_b71e802c",
+      "range": {
+        "startLine": 560,
+        "startChar": 42,
+        "endLine": 560,
+        "endChar": 70
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ed4c319_18421067",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-15T11:08:27Z",
       "side": 1,
       "message": ".",
+      "range": {
+        "startLine": 130,
+        "startChar": 30,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf8356f_5aab984a",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-15T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed4c319_18421067",
       "range": {
         "startLine": 130,
         "startChar": 30,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3434c9aa_a8065645",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-15T11:47:36Z",
+      "side": 1,
+      "message": "Yes, your understanding is correct. However, the size of the entries in the meta table of a SwissNameDictionary (i.e., whether to use 1, 2, or 4 bytes per entry in the meta table) stays the same throughout the whole lifetime of a SwissNameDictionary.\nThis means that we never re-write the meta table of an existing table to use larger (or smaller) entry sizes. Instead, this only happens during growing/shrinking when allocate a *new* table with a different capacity and copy the data from the old table to the new one.\n\nAnd yes, this is covered by the test suite coming in a later CL in this series.",
+      "parentUuid": "84271ba5_d49dda35",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc0393f3_79c34537",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 4
@@ -123,6 +219,30 @@
       "writtenOn": "2021-02-15T11:08:27Z",
       "side": 1,
       "message": "It\u0027s not immediately clear what\u0027s the difference between \"control table\" and \"meta table\", as these terms mean somewhat the same thing. Is the meta table the place where we write the enumeration indices? Could it be called enumeration_table or something?",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ac168d_ccc5b10e",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-15T11:47:36Z",
+      "side": 1,
+      "message": "The difference between the ctrl table, meta table and enumeration table is explained in the long comment describing the layout of SwissNameDictionary at the beginning of swiss-name-dictionary.h. Is this sufficient in your opinion?",
+      "parentUuid": "cc0393f3_79c34537",
       "range": {
         "startLine": 255,
         "startChar": 2,
