@@ -585,6 +585,7 @@ class SideTable : public ZoneObject {
  public:
   ControlTransferMap map_;
   int32_t max_stack_height_ = 0;
+  int32_t max_control_stack_height = 0;
 
   SideTable(Zone* zone, const WasmModule* module, InterpreterCode* code)
       : map_(zone) {
@@ -595,9 +596,11 @@ class SideTable : public ZoneObject {
     class CLabel : public ZoneObject {
       friend Zone;
 
-      explicit CLabel(Zone* zone, int32_t target_stack_height, uint32_t arity)
+      explicit CLabel(Zone* zone, int32_t target_stack_height,
+                      int32_t target_control_stack_height, uint32_t arity)
           : catch_targets(zone),
             target_stack_height(target_stack_height),
+            target_control_stack_height(target_control_stack_height),
             arity(arity),
             refs(zone) {
         DCHECK_LE(0, target_stack_height);
@@ -607,16 +610,20 @@ class SideTable : public ZoneObject {
       struct Ref {
         const byte* from_pc;
         const int32_t stack_height;
+        const int32_t control_stack_height;
       };
       const byte* target = nullptr;
       ZoneVector<std::pair<int, const byte*>> catch_targets;
       int32_t target_stack_height;
+      int32_t target_control_stack_height;
       // Arity when branching to this label.
       const uint32_t arity;
       ZoneVector<Ref> refs;
 
-      static CLabel* New(Zone* zone, int32_t stack_height, uint32_t arity) {
-        return zone->New<CLabel>(zone, stack_height, arity);
+      static CLabel* New(Zone* zone, int32_t stack_height,
+                         int32_t control_stack_height, uint32_t arity) {
+        return zone->New<CLabel>(zone, stack_height, control_stack_height,
+                                 arity);
       }
 
       // Bind this label to the given PC.
@@ -630,10 +637,11 @@ class SideTable : public ZoneObject {
       }
 
       // Reference this label from the given location.
-      void Ref(const byte* from_pc, int32_t stack_height) {
+      void Ref(const byte* from_pc, int32_t stack_height,
+               int32_t control_stack_height) {
         // Target being bound before a reference means this is a loop.
         DCHECK_IMPLIES(target, *target == kExprLoop);
-        refs.push_back({from_pc, stack_height});
+        refs.push_back({from_pc, stack_height, control_stack_height});
       }
 
       void Finish(ControlTransferMap* map, const byte* start) {
@@ -643,6 +651,8 @@ class SideTable : public ZoneObject {
           DCHECK_GE(ref.stack_height, target_stack_height);
           spdiff_t spdiff =
               static_cast<spdiff_t>(ref.stack_height - target_stack_height);
+          spdiff_t control_diff = static_cast<spdiff_t>(
+              ref.control_stack_height - target_control_stack_height);
           if (target) {
             auto pcdiff = static_cast<pcdiff_t>(target - ref.from_pc);
             TRACE("control transfer @%zu: Δpc %d, stack %u->%u = -%u\n", offset,
@@ -651,6 +661,7 @@ class SideTable : public ZoneObject {
             entry.pc_diff = pcdiff;
             entry.sp_diff = spdiff;
             entry.target_arity = arity;
+            entry.control_diff = control_diff;
           } else {
             Zone* zone = map->catch_map.get_allocator().zone();
             auto p = map->catch_map.emplace(
@@ -668,6 +679,7 @@ class SideTable : public ZoneObject {
               entry.sp_diff = spdiff;
               entry.target_arity = arity;
               entry.exception_index = p.first;
+              entry.control_diff = control_diff;
               catch_entries.emplace_back(entry);
             }
           }
@@ -709,15 +721,14 @@ class SideTable : public ZoneObject {
     // bytecodes are within the true or false block of an else.
     ZoneVector<Control> control_stack(&control_transfer_zone);
     // It also maintains a stack of all nested {try} blocks to resolve local
-    // handler targets for potentially throwing operations. These exceptional
-    // control transfers are treated just like other branches in the resulting
-    // map. This stack contains indices into the above control stack.
+    // handler targets for potentially throwing operations. This stack contains
+    // indices into the above control stack.
     ZoneVector<size_t> exception_stack(zone);
     int32_t stack_height = 0;
     uint32_t func_arity =
         static_cast<uint32_t>(code->function->sig->return_count());
     CLabel* func_label =
-        CLabel::New(&control_transfer_zone, stack_height, func_arity);
+        CLabel::New(&control_transfer_zone, stack_height, 0, func_arity);
     control_stack.emplace_back(code->start, func_label, func_arity);
     auto control_parent = [&]() -> Control& {
       DCHECK_LE(2, control_stack.size());
@@ -730,6 +741,7 @@ class SideTable : public ZoneObject {
          i.has_next(); i.next()) {
       WasmOpcode opcode = i.current();
       int32_t exceptional_stack_height = 0;
+      int32_t control_stack_height = static_cast<int>(control_stack.size() - 1);
       if (WasmOpcodes::IsPrefixOpcode(opcode)) opcode = i.prefixed_opcode();
       bool unreachable = control_stack.back().unreachable;
       if (unreachable) {
@@ -754,7 +766,9 @@ class SideTable : public ZoneObject {
         // point is assumed to have popped all operands and not pushed any yet.
         DCHECK_GE(control_stack.size() - 1, exception_stack.back());
         const Control* c = &control_stack[exception_stack.back()];
-        if (!unreachable) c->else_label->Ref(i.pc(), exceptional_stack_height);
+        if (!unreachable)
+          c->else_label->Ref(i.pc(), exceptional_stack_height,
+                             control_stack_height);
         if (exceptional_stack_height + kCatchInArity > max_stack_height_) {
           max_stack_height_ = exceptional_stack_height + kCatchInArity;
         }
@@ -762,6 +776,8 @@ class SideTable : public ZoneObject {
               WasmOpcodes::OpcodeName(opcode),
               static_cast<uint32_t>(c->pc - code->start));
       }
+      max_control_stack_height =
+          std::max(max_control_stack_height, control_stack_height);
       switch (opcode) {
         case kExprBlock:
         case kExprLoop: {
@@ -779,9 +795,9 @@ class SideTable : public ZoneObject {
           // The stack may underflow in unreachable code. In this case the
           // stack height is clamped at 0.
           if (V8_UNLIKELY(target_stack_height < 0)) target_stack_height = 0;
-          CLabel* label =
-              CLabel::New(&control_transfer_zone, target_stack_height,
-                          is_loop ? imm.in_arity() : imm.out_arity());
+          CLabel* label = CLabel::New(
+              &control_transfer_zone, target_stack_height, control_stack_height,
+              is_loop ? imm.in_arity() : imm.out_arity());
           control_stack.emplace_back(i.pc(), label, imm.out_arity());
           copy_unreachable();
           if (is_loop) label->Bind(i.pc());
@@ -801,14 +817,16 @@ class SideTable : public ZoneObject {
           // The stack may underflow in unreachable code. In this case the
           // stack height is clamped at 0.
           if (V8_UNLIKELY(target_stack_height < 0)) target_stack_height = 0;
-          CLabel* end_label = CLabel::New(&control_transfer_zone,
-                                          target_stack_height, imm.out_arity());
-          CLabel* else_label =
-              CLabel::New(&control_transfer_zone, stack_height, 0);
+          CLabel* end_label =
+              CLabel::New(&control_transfer_zone, target_stack_height,
+                          control_stack_height, imm.out_arity());
+          CLabel* else_label = CLabel::New(&control_transfer_zone, stack_height,
+                                           control_stack_height + 1, 0);
           control_stack.emplace_back(i.pc(), end_label, else_label,
                                      imm.out_arity());
           copy_unreachable();
-          if (!unreachable) else_label->Ref(i.pc(), stack_height);
+          if (!unreachable)
+            else_label->Ref(i.pc(), stack_height, control_stack_height + 1);
           break;
         }
         case kExprElse: {
@@ -818,7 +836,7 @@ class SideTable : public ZoneObject {
             copy_unreachable();
             TRACE("control @%u: Else\n", i.pc_offset());
             if (!unreachable) {
-              c->end_label->Ref(i.pc(), stack_height);
+              c->end_label->Ref(i.pc(), stack_height, control_stack_height);
             }
             DCHECK_NOT_NULL(c->else_label);
             c->else_label->Bind(i.pc() + 1);
@@ -837,7 +855,7 @@ class SideTable : public ZoneObject {
             copy_unreachable();
             TRACE("control @%u: CatchAll\n", i.pc_offset());
             if (!unreachable) {
-              c->end_label->Ref(i.pc(), stack_height);
+              c->end_label->Ref(i.pc(), stack_height, control_stack_height);
             }
             DCHECK_NOT_NULL(c->else_label);
             c->else_label->Bind(i.pc() + 1, kCatchAllExceptionIndex);
@@ -857,10 +875,12 @@ class SideTable : public ZoneObject {
           }
           TRACE("control @%u: Try, arity %d->%d\n", i.pc_offset(),
                 imm.in_arity(), imm.out_arity());
-          CLabel* end_label = CLabel::New(&control_transfer_zone, stack_height,
-                                          imm.out_arity());
+          CLabel* end_label =
+              CLabel::New(&control_transfer_zone, stack_height,
+                          control_stack_height, imm.out_arity());
           CLabel* catch_label =
-              CLabel::New(&control_transfer_zone, stack_height, 0);
+              CLabel::New(&control_transfer_zone, stack_height,
+                          control_stack_height + 1, 0);
           control_stack.emplace_back(i.pc(), end_label, catch_label,
                                      imm.out_arity());
           exception_stack.push_back(control_stack.size() - 1);
@@ -878,7 +898,7 @@ class SideTable : public ZoneObject {
           copy_unreachable();
           TRACE("control @%u: Catch\n", i.pc_offset());
           if (!unreachable) {
-            c->end_label->Ref(i.pc(), stack_height);
+            c->end_label->Ref(i.pc(), stack_height, control_stack_height);
           }
 
           DCHECK_NOT_NULL(c->else_label);
@@ -910,7 +930,8 @@ class SideTable : public ZoneObject {
                 c->else_label->Bind(i.pc(), kRethrowOrDelegateExceptionIndex);
                 if (!unreachable) {
                   next_try_block->else_label->Ref(
-                      i.pc(), c->else_label->target_stack_height);
+                      i.pc(), c->else_label->target_stack_height,
+                      c->else_label->target_control_stack_height);
                 }
               }
             }
@@ -937,8 +958,9 @@ class SideTable : public ZoneObject {
             DCHECK_EQ(*target->pc, kExprTry);
             DCHECK_NOT_NULL(target->else_label);
             if (!unreachable) {
-              target->else_label->Ref(i.pc(),
-                                      c->end_label->target_stack_height);
+              target->else_label->Ref(
+                  i.pc(), c->end_label->target_stack_height,
+                  c->end_label->target_control_stack_height);
             }
           }
           c->else_label = nullptr;
@@ -956,14 +978,16 @@ class SideTable : public ZoneObject {
           BranchDepthImmediate<Decoder::kNoValidation> imm(&i, i.pc() + 1);
           TRACE("control @%u: Br[depth=%u]\n", i.pc_offset(), imm.depth);
           Control* c = &control_stack[control_stack.size() - imm.depth - 1];
-          if (!unreachable) c->end_label->Ref(i.pc(), stack_height);
+          if (!unreachable)
+            c->end_label->Ref(i.pc(), stack_height, control_stack_height);
           break;
         }
         case kExprBrIf: {
           BranchDepthImmediate<Decoder::kNoValidation> imm(&i, i.pc() + 1);
           TRACE("control @%u: BrIf[depth=%u]\n", i.pc_offset(), imm.depth);
           Control* c = &control_stack[control_stack.size() - imm.depth - 1];
-          if (!unreachable) c->end_label->Ref(i.pc(), stack_height);
+          if (!unreachable)
+            c->end_label->Ref(i.pc(), stack_height, control_stack_height);
           break;
         }
         case kExprBrTable: {
@@ -976,7 +1000,7 @@ class SideTable : public ZoneObject {
               uint32_t j = iterator.cur_index();
               uint32_t target = iterator.next();
               Control* c = &control_stack[control_stack.size() - target - 1];
-              c->end_label->Ref(i.pc() + j, stack_height);
+              c->end_label->Ref(i.pc() + j, stack_height, control_stack_height);
             }
           }
           break;
@@ -1233,9 +1257,12 @@ class WasmInterpreterInternals {
       InterpreterCode* code = frame.code;
       if (catchable && code->side_table->HasCatchEntryAt(frame.pc)) {
         TRACE("----- HANDLE -----\n");
+        HandleScope scope(isolate_);
         Handle<Object> exception =
             handle(isolate->pending_exception(), isolate);
         if (JumpToHandlerDelta(code, exception, &frame.pc)) {
+          frames_.back().caught_exception_stack->set(
+              frames_.back().control_stack_height, *exception);
           isolate->clear_pending_exception();
           TRACE("  => handler #%zu (#%u @%zu)\n", frames_.size() - 1,
                 code->function->func_index, frame.pc);
@@ -1248,6 +1275,8 @@ class WasmInterpreterInternals {
       TRACE("  => drop frame #%zu (#%u @%zu)\n", frames_.size() - 1,
             code->function->func_index, frame.pc);
       ResetStack(frame.sp);
+      isolate_->global_handles()->Destroy(
+          frame.caught_exception_stack.location());
       frames_.pop_back();
     }
     TRACE("----- UNWIND -----\n");
@@ -1267,6 +1296,9 @@ class WasmInterpreterInternals {
     sp_t plimit() { return sp + code->function->sig->parameter_count(); }
     // Limit of locals.
     sp_t llimit() { return plimit() + code->locals.type_list.size(); }
+
+    Handle<FixedArray> caught_exception_stack;
+    int32_t control_stack_height;
   };
 
   // Safety wrapper for values on the operand stack represented as {WasmValue}.
@@ -1350,7 +1382,16 @@ class WasmInterpreterInternals {
     // The parameters will overlap the arguments already on the stack.
     DCHECK_GE(StackHeight(), arity);
 
-    frames_.push_back({code, 0, StackHeight() - arity});
+    HandleScope scope(isolate_);
+    Handle<FixedArray> caught_exception_stack =
+        isolate_->factory()->NewFixedArray(
+            code->side_table->max_control_stack_height + 1);
+    caught_exception_stack->FillWithHoles(
+        0, code->side_table->max_control_stack_height + 1);
+    caught_exception_stack =
+        isolate_->global_handles()->Create(*caught_exception_stack);
+    frames_.push_back(
+        {code, 0, StackHeight() - arity, caught_exception_stack, 0});
     frames_.back().pc = InitLocals(code);
     TRACE("  => PushFrame #%zu (#%u @%zu)\n", frames_.size() - 1,
           code->function->func_index, frames_.back().pc);
@@ -1413,6 +1454,7 @@ class WasmInterpreterInternals {
     for (auto& entry : it->second) {
       if (entry.exception_index < 0) {
         ResetStack(StackHeight() - entry.sp_diff);
+        frames_.back().control_stack_height -= entry.control_diff;
         *pc += entry.pc_diff;
         if (entry.exception_index == kRethrowOrDelegateExceptionIndex) {
           // Recursively try to find a handler in the next enclosing try block
@@ -1430,6 +1472,7 @@ class WasmInterpreterInternals {
         DoUnpackException(exception, exception_object);
         DoStackTransfer(entry.sp_diff + catch_in_arity, catch_in_arity);
         *pc += entry.pc_diff;
+        frames_.back().control_stack_height -= entry.control_diff;
         return true;
       }
     }
@@ -1464,6 +1507,8 @@ class WasmInterpreterInternals {
                 size_t arity) {
     DCHECK_GT(frames_.size(), 0);
     spdiff_t sp_diff = static_cast<spdiff_t>(StackHeight() - frames_.back().sp);
+    isolate_->global_handles()->Destroy(
+        frames_.back().caught_exception_stack.location());
     frames_.pop_back();
     if (frames_.empty()) {
       // A return from the last frame terminates the execution.
@@ -3199,8 +3244,8 @@ class WasmInterpreterInternals {
 
   // Throw a given existing exception. Returns true if the exception is being
   // handled locally by the interpreter, false otherwise (interpreter exits).
-  bool DoRethrowException(WasmValue exception) {
-    isolate_->ReThrow(*exception.to_externref());
+  bool DoRethrowException(Handle<Object> exception) {
+    isolate_->ReThrow(*exception);
     return HandleException(isolate_) == WasmInterpreter::HANDLED;
   }
 
@@ -3373,12 +3418,14 @@ class WasmInterpreterInternals {
         case kExprTry: {
           BlockTypeImmediate<Decoder::kNoValidation> imm(
               WasmFeatures::All(), &decoder, code->at(pc + 1), module());
+          frames_.back().control_stack_height++;
           len = 1 + imm.length;
           break;
         }
         case kExprIf: {
           BlockTypeImmediate<Decoder::kNoValidation> imm(
               WasmFeatures::All(), &decoder, code->at(pc + 1), module());
+          frames_.back().control_stack_height++;
           WasmValue cond = Pop();
           bool is_true = cond.to<uint32_t>() != 0;
           if (is_true) {
@@ -3394,6 +3441,7 @@ class WasmInterpreterInternals {
         case kExprElse:
         case kExprCatch: {
           len = LookupTargetDelta(code, pc);
+          frames_.back().control_stack_height--;
           TRACE("  end => @%zu\n", pc + len);
           break;
         }
@@ -3407,13 +3455,15 @@ class WasmInterpreterInternals {
           continue;  // Do not bump pc.
         }
         case kExprRethrow: {
-          HandleScope handle_scope(isolate_);  // Avoid leaking handles.
-          WasmValue ex = Pop();
-          if (ex.to_externref()->IsNull()) {
-            return DoTrap(kTrapRethrowNull, pc);
-          }
+          BranchDepthImmediate<Decoder::kNoValidation> imm(&decoder,
+                                                           code->at(pc + 1));
+          HandleScope scope(isolate_);
+          int index = frames_.back().control_stack_height - imm.depth;
+          Handle<Object> exception = handle(
+              frames_.back().caught_exception_stack->get(index), isolate_);
+          DCHECK(!exception->IsTheHole());
           CommitPc(pc);  // Needed for local unwinding.
-          if (!DoRethrowException(ex)) return;
+          if (!DoRethrowException(exception)) return;
           ReloadFromFrameOnException(&decoder, &code, &pc, &limit);
           continue;  // Do not bump pc.
         }
@@ -3479,9 +3529,11 @@ class WasmInterpreterInternals {
           BranchDepthImmediate<Decoder::kNoValidation> imm(&decoder,
                                                            code->at(pc + 1));
           len = 1 + imm.length;
+          frames_.back().control_stack_height--;
           break;
         }
         case kExprEnd: {
+          frames_.back().control_stack_height--;
           break;
         }
         case kExprI32Const: {

@@ -35,6 +35,8 @@ struct ControlTransferEntry {
   pcdiff_t pc_diff;
   // Delta by which to decrease the stack height.
   spdiff_t sp_diff;
+  // Delta by which to decrease the control stack height.
+  int32_t control_diff;
   // Arity of the block we jump to.
   uint32_t target_arity;
 };
