@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0659ae4_a27911d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-02-15T15:18:51Z",
+      "side": 1,
+      "message": "ulan, ptal @ heap/",
+      "revId": "00c27ba19c0551d09018675521f737214dbea43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c75f4a_93fc9880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-02-15T15:18:51Z",
+      "side": 1,
+      "message": "\u003e This looks like the right way forward, but did you check whether this will work in Chrome and Node?\n\nNot sure I understand why it wouldn\u0027t? I\u0027m only making the null case more explicit in the API.",
+      "parentUuid": "46dc13ae_1907950d",
+      "revId": "00c27ba19c0551d09018675521f737214dbea43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8786b6c9_1f025b26",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-02-15T13:43:24Z",
       "side": 1,
       "message": "Yeah, that\u0027s what I was looking for in the inspector.",
+      "revId": "00c27ba19c0551d09018675521f737214dbea43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b595b5_8ec814f3",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-02-15T15:18:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8786b6c9_1f025b26",
       "revId": "00c27ba19c0551d09018675521f737214dbea43b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
