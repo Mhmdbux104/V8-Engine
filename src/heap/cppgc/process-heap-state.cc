@@ -2,14 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/heap/cppgc/process-heap.h"
-
-#include "include/cppgc/internal/process-heap.h"
+#include "src/heap/cppgc/process-heap-state.h"
 
 namespace cppgc {
+
+std::atomic_size_t ProcessHeapState::total_allocated_space_{0};
+std::atomic_size_t ProcessHeapState::total_allocated_object_size_{0};
+
 namespace internal {
 
-AtomicEntryFlag ProcessHeap::concurrent_marking_flag_;
+// static
+AtomicEntryFlag ProcessHeapState::concurrent_marking_flag_;
 
 v8::base::LazyMutex g_process_mutex = LAZY_MUTEX_INITIALIZER;
 
