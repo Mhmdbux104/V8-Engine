@@ -8,7 +8,7 @@
 #include <numeric>
 
 #include "include/cppgc/persistent.h"
-#include "src/heap/cppgc/process-heap.h"
+#include "src/heap/cppgc/process-heap-state.h"
 
 namespace cppgc {
 namespace internal {
