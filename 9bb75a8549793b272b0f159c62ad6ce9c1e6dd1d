@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0849697f_1e48832b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-15T14:16:00Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "062f24f7_ae21c69e",
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce1b5080_3175b385",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-15T10:36:58Z",
       "side": 1,
       "message": "Confused... is this the offset or position?",
+      "range": {
+        "startLine": 677,
+        "startChar": 8,
+        "endLine": 677,
+        "endChar": 14
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c8ce21_31cf62bd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-15T14:16:00Z",
+      "side": 1,
+      "message": "This is the promise combinator index, which we store in the code_offset_or_source_position field for async promise.all / promise.any frames. I renamed the variable to promise_index to make this clear.",
+      "parentUuid": "ce1b5080_3175b385",
       "range": {
         "startLine": 677,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdc47b8_f7969158",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-15T14:16:00Z",
+      "side": 1,
+      "message": "Refactored the computation into ComputeSourcePosition() to make this clearer.",
+      "parentUuid": "1fc810a0_b14b830a",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 10
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcafee4a_74f58f3a",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-02-15T10:36:58Z",
       "side": 1,
       "message": "Also here.",
+      "range": {
+        "startLine": 453,
+        "startChar": 9,
+        "endLine": 453,
+        "endChar": 15
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e578592d_2a0a205e",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-15T14:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcafee4a_74f58f3a",
       "range": {
         "startLine": 453,
         "startChar": 9,
