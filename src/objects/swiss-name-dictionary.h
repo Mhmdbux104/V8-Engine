@@ -40,7 +40,6 @@ namespace internal {
 //       identity hash: 4 bytes, raw int32_t
 //   Meta table pointer: kTaggedSize bytes.
 //     See below for explanation of the meta table.
-//     For capacity 0, this contains the Smi |kNoMetaTableSentinel| instead.
 //   Data table:
 //     For each logical bucket of the hash table, contains the corresponding key
 //     and value.
@@ -69,22 +68,145 @@ namespace internal {
 //       contains the number of the bucket representing the i-th entry of the
 //       table in enumeration order. Entries may contain unitialized data if the
 //       corresponding bucket  hasn't been used before.
-class SwissNameDictionary : public HeapObject {
+class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
  public:
   using Group = swiss_table::Group;
 
+  template <typename LocalIsolate>
+  inline static Handle<SwissNameDictionary> Add(
+      LocalIsolate* isolate, Handle<SwissNameDictionary> table,
+      Handle<Name> key, Handle<Object> value, PropertyDetails details,
+      InternalIndex* index_out = nullptr);
+
+  static Handle<SwissNameDictionary> Shrink(Isolate* isolate,
+                                            Handle<SwissNameDictionary> table);
+
+  static Handle<SwissNameDictionary> DeleteEntry(
+      Isolate* isolate, Handle<SwissNameDictionary> table, InternalIndex entry);
+
+  template <typename LocalIsolate>
+  inline InternalIndex FindEntry(LocalIsolate* isolate, Object key);
+
+  // This is to make the interfaces of NameDictionary::FindEntry and
+  // OrderedNameDictionary::FindEntry compatible.
+  // TODO(emrich) clean this up: NameDictionary uses Handle<Object>
+  // for FindEntry keys due to its Key typedef, but that's also used
+  // for adding, where we do need handles.
+  template <typename LocalIsolate>
+  inline InternalIndex FindEntry(LocalIsolate* isolate, Handle<Object> key);
+
+  static inline bool IsKey(ReadOnlyRoots roots, Object key_candidate);
+  inline bool ToKey(ReadOnlyRoots roots, InternalIndex index, Object* out_key);
+
+  inline Object KeyAt(InternalIndex index);
+  inline Name NameAt(InternalIndex index);
+  inline Object ValueAt(InternalIndex index);
+  inline PropertyDetails DetailsAt(InternalIndex index);
+
+  inline void ValueAtPut(InternalIndex entry, Object value);
+  inline void DetailsAtPut(InternalIndex entry, PropertyDetails value);
+
+  inline int NumberOfElements();
+  inline int NumberOfDeletedElements();
+
   inline int Capacity();
+  inline int UsedCapacity();
+
+  // "Strict" in the sense that it guarantees that all used/initialized memory
+  // in the old table is copied as-is to the new table. In particular, no kind
+  // of tidying up is performed.
+  bool DebugEquals(SwissNameDictionary other);
+
+  // Copy operation for debugging purposes. Guarantees that DebugEquals equals
+  // holds for the old table and its copy.
+  static Handle<SwissNameDictionary> DebugShallowCopy(
+      Isolate* isolate, Handle<SwissNameDictionary> table);
+
+  template <typename LocalIsolate>
+  void Initialize(LocalIsolate* isolate, ByteArray meta_table, int capacity);
+
+  template <typename LocalIsolate>
+  static Handle<SwissNameDictionary> Rehash(LocalIsolate* isolate,
+                                            Handle<SwissNameDictionary> table,
+                                            int new_capacity);
+
+  void RehashInplace(Isolate* isolate);
+
+  inline void SetHash(int hash);
+  inline int Hash();
+
+  class index_iterator {
+   public:
+    inline index_iterator(Handle<SwissNameDictionary>& dict, int start);
+
+    inline index_iterator& operator++();
+
+    inline bool operator==(const index_iterator& b) const;
+
+    inline bool operator!=(const index_iterator& b) const;
+
+    inline InternalIndex operator*();
+
+   private:
+    inline int used_capacity() const;
+
+    int enum_index;
+
+    // This may be nullptr, in which case the capacity of the table is 0.
+    Handle<SwissNameDictionary> const& dict;
+  };
+
+  class index_iterable {
+   public:
+    inline explicit index_iterable(Handle<SwissNameDictionary> dict);
+
+    inline index_iterator begin();
+    inline index_iterator end();
+
+   private:
+    // This may be nullptr, in which case the capacity of the table must be  0.
+    Handle<SwissNameDictionary> dict;
+  };
+
+  inline index_iterable IterateEntriesOrdered();
+  inline index_iterable IterateEntries();
+
+  inline int BucketForEnumerationIndex(int enumeration_index);
+
+  inline static uint32_t H1(uint32_t hash);
+  inline static swiss_table::ctrl_t H2(uint32_t hash);
 
   inline static constexpr bool IsValidCapacity(int capacity);
+  inline static int CapacityFor(int at_least_space_for);
+
+  // Given a capacity, how much of it can we fill before resizing?
+  inline static constexpr int MaxUsableCapacity(int capacity);
+
+  // The maximum allowed capacity for any SwissNameDictionary.
+  inline static constexpr int MaxCapacity();
 
   // Returns total size in bytes required for a table of given capacity.
   inline static constexpr int SizeFor(int capacity);
 
-  // TODO(v8:11388) This is a temporary placeholder for the actual value, which
-  // is added here in a follow-up CL.
-  static const int kGroupWidth = 8;
+  inline static constexpr int MetaTableSizePerEntryFor(int capacity);
+  inline static constexpr int MetaTableSizeFor(int capacity);
+
+  inline static constexpr int DataTableSize(int capacity);
+  inline static constexpr int CtrlTableSize(int capacity);
+
+  // Indicates that IterateEntries() returns entries ordered.
+  static constexpr bool kIsOrderedDictionaryType = true;
+
+  // Only used in CSA/Torque, where indices are actual integers. In C++,
+  // InternalIndex::NotFound() is always used instead.
+  static constexpr int kNotFoundSentinel = -1;
+
+  static const int kGroupWidth = Group::kWidth;
 
   class BodyDescriptor;
+
+  // Just for documentation purposes, the implementation relies on this being 7.
+  static constexpr int kH2Bits = 7;
 
   // Note that 0 is also a valid capacity. Changing this value to a smaller one
   // may make some padding necessary in the data layout.
@@ -93,9 +215,19 @@ class SwissNameDictionary : public HeapObject {
   // Defines how many kTaggedSize sized values are associcated which each entry
   // in the data table.
   static constexpr int kDataTableEntryCount = 2;
+  static constexpr int kDataTableKeyEntryIndex = 0;
+  static constexpr int kDataTableValueEntryIndex = kDataTableKeyEntryIndex + 1;
 
-  inline static constexpr int DataTableSize(int capacity);
-  inline static constexpr int CtrlTableSize(int capacity);
+  static constexpr int kMetaTableElementCountOffset = 0;
+  static constexpr int kMetaTableDeletedElementCountOffset = 1;
+  static constexpr int kMetaTableEnumerationTableStartOffset = 2;
+
+  // Maximum value any entry in the meta can have when using 1 byte per entry.
+  static constexpr int kMax1ByteMetaTableEntrySize =
+      std::numeric_limits<uint8_t>::max();
+  // Maximum value any entry in the meta can have when using 2 bytes per entry.
+  static constexpr int kMax2ByteMetaTableEntrySize =
+      std::numeric_limits<uint16_t>::max();
 
   // TODO(v8:11388) We would like to use Torque-generated constants here, but
   // those are currently incorrect.
@@ -110,10 +242,81 @@ class SwissNameDictionary : public HeapObject {
   inline static constexpr Offset CtrlTableStartOffset(int capacity);
   inline static constexpr Offset PropertyDetailsTableStartOffset(int capacity);
 
+#if VERIFY_HEAP
+  void SwissNameDictionaryVerify(Isolate* isolate, bool slow_checks);
+#endif
   DECL_VERIFIER(SwissNameDictionary)
+
   DECL_PRINTER(SwissNameDictionary)
   DECL_CAST(SwissNameDictionary)
   OBJECT_CONSTRUCTORS(SwissNameDictionary, HeapObject);
+
+ private:
+  using ctrl_t = swiss_table::ctrl_t;
+  using Ctrl = swiss_table::Ctrl;
+
+  template <typename LocalIsolate>
+  inline static Handle<SwissNameDictionary> EnsureGrowable(
+      LocalIsolate* isolate, Handle<SwissNameDictionary> table);
+
+  // Returns table of byte-encoded PropertyDetails (without enumeration index
+  // stored)
+  inline uint8_t* PropertyDetailsTable();
+
+  inline void SetKey(int index, Object key);
+  inline void SetValue(int index, Object value);
+
+  inline void DetailsAtPut(int entry, PropertyDetails value);
+  inline void ValueAtPut(int entry, Object value);
+
+  inline PropertyDetails DetailsAt(int index);
+  inline Object ValueAtRaw(int index);
+  inline Object KeyAt(int index);
+
+  inline bool ToKey(ReadOnlyRoots roots, int index, Object* out_key);
+
+  inline int FindFirstEmpty(uint32_t hash);
+
+  // Not intended for modification, use set_ctrl instead to get correct copying
+  // of first group.
+  inline const ctrl_t* CtrlTable();
+
+  inline static bool IsEmpty(ctrl_t c);
+  inline static bool IsFull(ctrl_t c);
+  inline static bool IsDeleted(ctrl_t c);
+  inline static bool IsEmptyOrDeleted(ctrl_t c);
+
+  // Sets the a control byte, taking the necessary copying of the first group
+  // into account.
+  inline void SetCtrl(int index, ctrl_t h);
+  inline ctrl_t GetCtrl(int index);
+
+  inline Object LoadFromDataTable(int index, int data_offset);
+  inline void StoreToDataTable(int index, int data_offset, Object data);
+
+  inline void SetCapacity(int capacity);
+  inline void SetNumberOfElements(int elements);
+  inline void SetNumberOfDeletedElements(int deleted_elements);
+
+  template <typename LocalIsolate>
+  static inline bool CanBePresentKey(LocalIsolate* isolate, Object key,
+                                     uint32_t* hash_out);
+
+  static inline swiss_table::ProbeSequence<Group::kWidth> probe(uint32_t hash,
+                                                                int capacity);
+
+  inline void SetEnumerationTableMapping(int enumeration_index,
+                                         int bucket_index);
+
+  DECL_ACCESSORS(meta_table, ByteArray)
+  inline void SetMetaTableField(int field_index, int value);
+  inline int GetMetaTableField(int field_index);
+
+  template <typename T>
+  inline static void SetMetaTableField(ByteArray meta_table, int field_index,
+                                       int value);
+  template <typename T>
+  inline static int GetMetaTableField(ByteArray meta_table, int field_index);
 };
 
 }  // namespace internal
