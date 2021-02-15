@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b46ed5_8ac59221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-15T10:28:16Z",
+      "side": 1,
+      "message": "Hey Kim, Yang,\n\nThis restores a previous optimization, which ensures that for the purpose of the V8 Inspector (and also Error.stack), we compute the source position only once (which is the expensive bit in line/column number computation).\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
