@@ -2285,7 +2285,7 @@ void StackFrameInfo::StackFrameInfoPrint(std::ostream& os) {  // NOLINT
   os << "\n - receiver_or_instance: " << Brief(receiver_or_instance());
   os << "\n - function: " << Brief(function());
   os << "\n - code_object: " << Brief(code_object());
-  os << "\n - offset: " << offset();
+  os << "\n - offset_or_source_position: " << offset_or_source_position();
   os << "\n - flags: " << flags();
   os << "\n - parameters: " << Brief(parameters());
   os << "\n";

@@ -4,6 +4,7 @@
 
 #include "src/objects/stack-frame-info.h"
 
+#include "src/objects/shared-function-info.h"
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/strings/string-builder-inl.h"
 
@@ -403,7 +404,11 @@ Handle<Object> StackFrameInfo::GetTypeName(Handle<StackFrameInfo> info) {
 }
 
 int StackFrameInfo::GetPromiseCombinatorIndex() const {
-  return (IsPromiseAll() || IsPromiseAny()) ? offset() : kUnknown;
+  if (IsPromiseAll() || IsPromiseAny()) {
+    DCHECK(flags() & kIsSourcePositionComputed);
+    return offset_or_source_position();
+  }
+  return kUnknown;
 }
 
 uint32_t StackFrameInfo::GetWasmFunctionIndex() const {
@@ -419,7 +424,10 @@ WasmInstanceObject StackFrameInfo::GetWasmInstance() const {
 // static
 int StackFrameInfo::GetSourcePosition(Isolate* isolate,
                                       Handle<StackFrameInfo> info) {
-  int offset = info->offset();
+  int offset = info->offset_or_source_position();
+  if (info->flags() & kIsSourcePositionComputed) return offset;
+  DCHECK(!info->IsPromiseAll());
+  DCHECK(!info->IsPromiseAny());
   if (info->IsWasm()) {
     auto code_ref = Managed<wasm::GlobalWasmCodeRef>::cast(info->code_object());
     offset = code_ref.get()->code()->GetSourcePositionBefore(offset);
@@ -432,9 +440,37 @@ int StackFrameInfo::GetSourcePosition(Isolate* isolate,
     SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, shared);
     offset = AbstractCode::cast(info->code_object()).SourcePosition(offset);
   }
-  // A possible optimization here would be to cache the computed position in
-  // the offset slot and somehow mark the StackFrameInfo object appropriately.
+  info->set_offset_or_source_position(offset);
+  info->set_flags(info->flags() | kIsSourcePositionComputed);
   return offset;
+}
+
+// static
+bool StackFrameInfo::ComputeLocation(Handle<StackFrameInfo> info,
+                                     MessageLocation* location) {
+  Isolate* isolate = info->GetIsolate();
+  if (info->IsWasm()) {
+    auto offset = StackFrameInfo::GetSourcePosition(isolate, info);
+    Handle<Script> script(info->GetWasmInstance().module_object().script(),
+                          isolate);
+    *location = MessageLocation(script, offset, offset + 1);
+    return true;
+  }
+
+  Handle<SharedFunctionInfo> shared(info->GetSharedFunctionInfo(), isolate);
+  if (!shared->IsSubjectToDebugging()) return false;
+  Handle<Script> script(Script::cast(shared->script()), isolate);
+  if (script->source().IsUndefined()) return false;
+  if (info->flags() & kIsSourcePositionComputed ||
+      (shared->HasBytecodeArray() &&
+       shared->GetBytecodeArray(isolate).HasSourcePositionTable())) {
+    int pos = GetSourcePosition(isolate, info);
+    *location = MessageLocation(script, pos, pos + 1, shared);
+  } else {
+    int offset_or_source_position = info->offset_or_source_position();
+    *location = MessageLocation(script, shared, offset_or_source_position);
+  }
+  return true;
 }
 
 // static

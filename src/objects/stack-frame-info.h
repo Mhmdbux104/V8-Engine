@@ -14,6 +14,7 @@
 namespace v8 {
 namespace internal {
 
+class MessageLocation;
 class WasmInstanceObject;
 
 #include "torque-generated/src/objects/stack-frame-info-tq.inc"
@@ -72,8 +73,14 @@ class StackFrameInfo
 
   // Returns the 0-based source position, which is the offset into the
   // Script in case of JavaScript and Asm.js, and the bytecode offset
-  // in the module in case of actual Wasm.
+  // in the module in case of actual Wasm. In case of async promise
+  // combinator frames, this returns the index of the promise.
   static int GetSourcePosition(Isolate* isolate, Handle<StackFrameInfo> info);
+
+  // Attempts to fill the |location| based on the |info|, and avoids
+  // triggering source position table building for JavaScript frames.
+  static bool ComputeLocation(Handle<StackFrameInfo> info,
+                              MessageLocation* location);
 
  private:
   // Bit position in the flag, from least significant bit position.
