@@ -16,6 +16,29 @@
       "message": "Thanks again for the comments Leszek!\n\nPTAL!",
       "revId": "6f92cd7051fb7a01e8aaa737acd654b8bce00211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70a5708_3a935c7c",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc-expected.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-15T11:38:25Z",
+      "side": 1,
+      "message": "aren\u0027t the breakpoints now missing?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "6f92cd7051fb7a01e8aaa737acd654b8bce00211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
