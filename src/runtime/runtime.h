@@ -497,6 +497,17 @@ namespace internal {
   F(HasFixedUint32Elements, 1, 1)             \
   F(HasFixedUint8ClampedElements, 1, 1)       \
   F(HasFixedUint8Elements, 1, 1)              \
+  F(HasFixedRabGsabBigInt64Elements, 1, 1)           \
+  F(HasFixedRabGsabBigUint64Elements, 1, 1)          \
+  F(HasFixedRabGsabFloat32Elements, 1, 1)            \
+  F(HasFixedRabGsabFloat64Elements, 1, 1)            \
+  F(HasFixedRabGsabInt16Elements, 1, 1)              \
+  F(HasFixedRabGsabInt32Elements, 1, 1)              \
+  F(HasFixedRabGsabInt8Elements, 1, 1)               \
+  F(HasFixedRabGsabUint16Elements, 1, 1)             \
+  F(HasFixedRabGsabUint32Elements, 1, 1)             \
+  F(HasFixedRabGsabUint8ClampedElements, 1, 1)       \
+  F(HasFixedRabGsabUint8Elements, 1, 1)              \
   F(HasHoleyElements, 1, 1)                   \
   F(HasObjectElements, 1, 1)                  \
   F(HasPackedElements, 1, 1)                  \
@@ -566,7 +577,9 @@ namespace internal {
   F(TypedArrayCopyElements, 3, 1)           \
   F(TypedArrayGetBuffer, 1, 1)              \
   F(TypedArraySet, 2, 1)                    \
-  F(TypedArraySortFast, 1, 1)
+  F(TypedArraySortFast, 1, 1)               \
+  F(GSABBackedTypedArrayByteLength, 1, 1)   \
+  F(GSABBackedTypedArrayLength, 1, 1)
 
 #define FOR_EACH_INTRINSIC_WASM(F, I) \
   F(ThrowWasmError, 1, 1)             \

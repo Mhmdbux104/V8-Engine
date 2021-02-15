@@ -52,6 +52,37 @@ RUNTIME_FUNCTION(Runtime_TypedArrayGetBuffer) {
   return *holder->GetBuffer();
 }
 
+// FIXME: length tracking only
+RUNTIME_FUNCTION(Runtime_GSABBackedTypedArrayByteLength) {
+  // Get byte_length for length-tracking TypedArrays backed by GSAB.
+  DCHECK(FLAG_harmony_rab_gsab);
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSTypedArray, array, 0);
+  // CHECK(array->is_length_tracking()); // FIXME
+  Handle<JSArrayBuffer> buffer(array->buffer(), isolate);
+  CHECK(buffer->is_resizable());
+  CHECK(buffer->is_shared());
+  size_t backing_byte_length = buffer->GetBackingStore()->byte_length();
+  CHECK_GE(backing_byte_length, array->byte_offset());
+  return *isolate->factory()->NewNumberFromSize(backing_byte_length - array->byte_offset());
+}
+
+RUNTIME_FUNCTION(Runtime_GSABBackedTypedArrayLength) {
+  // Get length for length-tracking TypedArrays backed by GSAB.
+  DCHECK(FLAG_harmony_rab_gsab);
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSTypedArray, array, 0);
+  // CHECK(array->is_length_tracking()); // FIXME
+  Handle<JSArrayBuffer> buffer(array->buffer(), isolate);
+  CHECK(buffer->is_resizable());
+  CHECK(buffer->is_shared());
+  size_t backing_byte_length = buffer->GetBackingStore()->byte_length();
+  CHECK_GE(backing_byte_length, array->byte_offset());
+  auto element_byte_size = ElementsKindToByteSize(array->GetElementsKind());
+  return *isolate->factory()->NewNumberFromSize((backing_byte_length - array->byte_offset()) / element_byte_size);
+}
 
 namespace {
 
@@ -113,6 +144,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
 
   DisallowGarbageCollection no_gc;
 
+  // FIXME: support rab/gsab
   switch (array->type()) {
 #define TYPED_ARRAY_SORT(Type, type, TYPE, ctype)                          \
   case kExternal##Type##Array: {                                           \
