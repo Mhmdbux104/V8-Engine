@@ -2224,7 +2224,7 @@ void ExistingCodeLogger::LogExistingFunction(
     // API function.
     Handle<FunctionTemplateInfo> fun_data =
         handle(shared->get_api_func_data(), isolate_);
-    Object raw_call_data = fun_data->call_code(kAcquireLoad);
+    Object raw_call_data = fun_data->call_code();
     if (!raw_call_data.IsUndefined(isolate_)) {
       CallHandlerInfo call_data = CallHandlerInfo::cast(raw_call_data);
       Object callback_obj = call_data.callback();
