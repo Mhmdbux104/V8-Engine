@@ -16,6 +16,41 @@
       "message": "Hi Michael, please take a look at this fix. I\u0027m not adding the regression test because it would create a gigantic graph:\n\n// Flags: --allow-natives-syntax --no-lazy-feedback-allocation\n\nvar foo \u003d ((...rest) \u003d\u003e rest).bind(...new Array(2**16));\nfunction main() { return foo(); }\n\nmain();                                                                                                                                                                      \n%OptimizeFunctionOnNextCall(main);                                                  \nmain();",
       "revId": "5522f5a4370224581388165f173222562c964690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2a7d30_5dd760e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-15T14:36:29Z",
+      "side": 1,
+      "message": "My goodness. Okay thanks!",
+      "parentUuid": "cd72d007_0fa36103",
+      "revId": "5522f5a4370224581388165f173222562c964690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2060eea_ce48c860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-15T14:36:29Z",
+      "side": 1,
+      "message": "LGTM, thanks for the quick fix Georg!",
+      "revId": "5522f5a4370224581388165f173222562c964690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
