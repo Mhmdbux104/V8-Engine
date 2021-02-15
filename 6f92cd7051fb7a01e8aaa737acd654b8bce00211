@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9de8efc_770e74c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T11:45:47Z",
+      "side": 1,
+      "message": "Thanks for the review, will submit!",
+      "revId": "6f92cd7051fb7a01e8aaa737acd654b8bce00211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b70a5708_3a935c7c",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-02-15T11:38:25Z",
       "side": 1,
       "message": "aren\u0027t the breakpoints now missing?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "6f92cd7051fb7a01e8aaa737acd654b8bce00211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3585ad1_b666bb6a",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc-expected.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T11:45:47Z",
+      "side": 1,
+      "message": "This is the extracted location of the breakpoint, if there\u0027s none, this list is empty.",
+      "parentUuid": "b70a5708_3a935c7c",
       "range": {
         "startLine": 3,
         "startChar": 0,
