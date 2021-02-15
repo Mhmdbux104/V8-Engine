@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9363a23_8c08bdc1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T10:57:50Z",
+      "side": 1,
+      "message": "Oh, sorry, I forgot about this call when removing the null check!",
+      "parentUuid": "6f63d934_aa7630a3",
+      "range": {
+        "startLine": 1586,
+        "startChar": 8,
+        "endLine": 1586,
+        "endChar": 77
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f068a9c3_cfd72c1b",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-12T13:59:46Z",
       "side": 1,
       "message": "I don\u0027t want to block this CL on this comment, but this could be done slightly tidier by making this (and onExecutionContextCreated) an async function, e.g.\n\n```\nasync function onExecutionContextCreated(messageObject) {\n  executionContextId \u003d messageObject.params.context.id;\n  await testSetBreakpoint(executionContextId, topLevelFunction, \u0027topLevel.js\u0027);\n  await testSetBreakpoint(executionContextId, moduleFunction, \u0027moduleFunc.js\u0027);\n  InspectorTest.completeTest();\n}\n\nasync function testSetBreakpoint(executionContextId, func, url) {\n  const obj \u003d await Protocol.Runtime.compileScript(...);\n  const scriptId \u003d obj.result.scriptId;\n  await Protocol.Runtime.runScript({scriptId})\n  await Protocol.Runtime.evaluate(expression: `${callGarbageCollector}`}\n  ...\n}\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3c66ce_38df6b57",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T10:57:50Z",
+      "side": 1,
+      "message": "Makes sense, thanks for the suggestion!",
+      "parentUuid": "f068a9c3_cfd72c1b",
       "range": {
         "startLine": 37,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bc3609_4340f641",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T10:57:50Z",
+      "side": 1,
+      "message": "True, changed!",
+      "parentUuid": "ba58cb7e_3021c4bf",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb6ce12_a2810816",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-02-12T13:59:46Z",
       "side": 1,
       "message": "I think you can only call this when both `testSetBreakpoint` functions have completed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "363a2129ac1cd162fe860eb4ea04c30821089e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11dfae91_0def4ef7",
+        "filename": "test/inspector/debugger/set-breakpoint-after-gc.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-15T10:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb6ce12_a2810816",
       "range": {
         "startLine": 58,
         "startChar": 8,
