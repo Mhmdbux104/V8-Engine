@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7c4c1b_b5228e92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T16:08:21Z",
+      "side": 1,
+      "message": "I guess you could still construct cases with huge functions where the table is large, causing costly symbolization?",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "75e1d329164f0d90b5509ef85a5e26ae709e4ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b5724d06_438b4261",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-02-15T15:46:13Z",
       "side": 1,
       "message": "Hey Yang,\n\nLast obvious bit to reduce cost of async stack traces (and also Error.stack as a side-effect).\nPlease take a look.\n\ncheers,\nBenedikt",
+      "revId": "75e1d329164f0d90b5509ef85a5e26ae709e4ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d82025_69ee445b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T16:08:21Z",
+      "side": 1,
+      "message": "LGTM!",
       "revId": "75e1d329164f0d90b5509ef85a5e26ae709e4ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
