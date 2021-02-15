@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264f8044_09abbcb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": "lgtm w/ comments, deferring in-depth review to ishell",
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306ace27_3c2ffd23",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": "Nit: CanonicalEmpty (you also say in the comment: create the canonical empty version)",
+      "range": {
+        "startLine": 556,
+        "startChar": 43,
+        "endLine": 556,
+        "endChar": 57
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52368c34_b71e802c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": "What\u0027s up with the \"swiss name dictionary\" vs \"swiss property dictionary\"?",
+      "range": {
+        "startLine": 560,
+        "startChar": 42,
+        "endLine": 560,
+        "endChar": 70
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed4c319_18421067",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 130,
+        "startChar": 30,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84271ba5_d49dda35",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": "Did I understand correctly; if the table is small, the meta table consists of uint8\u0027s, and at some point you grow the meta table and write all values back as uint16s? (Could you add a test for that case in a suitable future CL?)",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0393f3_79c34537",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-15T11:08:27Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear what\u0027s the difference between \"control table\" and \"meta table\", as these terms mean somewhat the same thing. Is the meta table the place where we write the enumeration indices? Could it be called enumeration_table or something?",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
