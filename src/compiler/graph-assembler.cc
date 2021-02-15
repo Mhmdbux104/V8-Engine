@@ -590,11 +590,22 @@ TNode<Boolean> JSGraphAssembler::NumberLessThanOrEqual(TNode<Number> lhs,
       graph()->NewNode(simplified()->NumberLessThanOrEqual(), lhs, rhs));
 }
 
+TNode<Number> JSGraphAssembler::StringCharCodeAt(TNode<String> string,
+                                                 TNode<Number> index) {
+  return AddNode<Number>(graph()->NewNode(simplified()->StringCharCodeAt(),
+                                          string, index, effect(), control()));
+}
+
 TNode<String> JSGraphAssembler::StringSubstring(TNode<String> string,
                                                 TNode<Number> from,
                                                 TNode<Number> to) {
   return AddNode<String>(graph()->NewNode(
       simplified()->StringSubstring(), string, from, to, effect(), control()));
+}
+
+TNode<String> JSGraphAssembler::StringFromSingleCharCode(TNode<Number> value) {
+  return AddNode<String>(
+      graph()->NewNode(simplified()->StringFromSingleCharCode(), value));
 }
 
 TNode<Boolean> JSGraphAssembler::ObjectIsCallable(TNode<Object> value) {

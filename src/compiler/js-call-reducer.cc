@@ -74,6 +74,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   TNode<Object> ReduceMathUnary(const Operator* op);
   TNode<Object> ReduceMathBinary(const Operator* op);
+  TNode<Object> ReduceStringPrototypeAt();
   TNode<String> ReduceStringPrototypeSubstring();
   TNode<String> ReduceStringPrototypeSlice();
 
@@ -1138,6 +1139,40 @@ TNode<Object> JSCallReducerAssembler::ReduceMathBinary(const Operator* op) {
   TNode<Number> right_number = SpeculativeToNumber(right);
   return TNode<Object>::UncheckedCast(
       graph()->NewNode(op, left_number, right_number));
+}
+
+TNode<Object> JSCallReducerAssembler::ReduceStringPrototypeAt() {
+  TNode<Object> receiver = ReceiverInput();
+  TNode<Object> index = ArgumentOrZero(0);
+
+  TNode<String> receiver_string = CheckString(receiver);
+  TNode<Number> index_smi = CheckSmi(index);
+
+  TNode<Number> length = StringLength(receiver_string);
+
+  TNode<Number> relative_index =
+      SelectIf<Number>(NumberLessThan(index_smi, ZeroConstant()))
+          .Then(_ { return NumberAdd(length, index_smi); })
+          .Else(_ { return index_smi; })
+          .Value();
+
+  return SelectIf<Object>(NumberLessThan(relative_index, ZeroConstant()))
+      .Then(_ { return UndefinedConstant(); })
+      .Else(_ {
+        return SelectIf<Object>(NumberLessThan(relative_index, length))
+            .Then(_ {
+              TNode<Number> masked_index = TNode<Number>::UncheckedCast(
+                  graph()->NewNode(simplified()->PoisonIndex(),
+                                   TypeGuardUnsignedSmall(relative_index)));
+
+              TNode<Number> value =
+                  StringCharCodeAt(receiver_string, masked_index);
+              return StringFromSingleCharCode(value);
+            })
+            .Else(_ { return UndefinedConstant(); })
+            .Value();
+      })
+      .Value();
 }
 
 TNode<String> JSCallReducerAssembler::ReduceStringPrototypeSubstring() {
@@ -4536,6 +4571,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceRegExpPrototypeTest(node);
     case Builtins::kReturnReceiver:
       return ReduceReturnReceiver(node);
+    case Builtins::kStringPrototypeAt:
+      return ReduceStringPrototypeAt(node);
     case Builtins::kStringPrototypeIndexOf:
       return ReduceStringPrototypeIndexOf(node);
     case Builtins::kStringPrototypeCharAt:
@@ -4880,6 +4917,18 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
   }
 
   return NoChange();
+}
+
+Reduction JSCallReducer::ReduceStringPrototypeAt(Node* node) {
+  JSCallNode n(node);
+  CallParameters const& p = n.Parameters();
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  JSCallReducerAssembler a(this, node);
+  Node* subgraph = a.ReduceStringPrototypeAt();
+  return ReplaceWithSubgraph(&a, subgraph);
 }
 
 // ES #sec-string.prototype.indexof
