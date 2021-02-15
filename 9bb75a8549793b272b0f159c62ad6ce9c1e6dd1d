@@ -16,6 +16,92 @@
       "message": "Hey Kim, Yang,\n\nThis restores a previous optimization, which ensures that for the purpose of the V8 Inspector (and also Error.stack), we compute the source position only once (which is the expensive bit in line/column number computation).\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062f24f7_ae21c69e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T10:36:58Z",
+      "side": 1,
+      "message": "I think we need clearer terminology around offset and position. I consider offset to be \"code offset\" and position to be \"source position\". Is that the common understanding?",
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce1b5080_3175b385",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T10:36:58Z",
+      "side": 1,
+      "message": "Confused... is this the offset or position?",
+      "range": {
+        "startLine": 677,
+        "startChar": 8,
+        "endLine": 677,
+        "endChar": 14
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc810a0_b14b830a",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T10:36:58Z",
+      "side": 1,
+      "message": "This is a bit misleading. Can we introduce a new variable for `position`?",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 10
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcafee4a_74f58f3a",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-15T10:36:58Z",
+      "side": 1,
+      "message": "Also here.",
+      "range": {
+        "startLine": 453,
+        "startChar": 9,
+        "endLine": 453,
+        "endChar": 15
+      },
+      "revId": "9bb75a8549793b272b0f159c62ad6ce9c1e6dd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
