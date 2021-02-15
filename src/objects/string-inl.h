@@ -816,8 +816,11 @@ bool ExternalString::is_uncached() const {
 
 void ExternalString::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kResourceOffset, isolate);
-  if (is_uncached()) return;
-  InitExternalPointerField(kResourceDataOffset, isolate);
+  if (is_uncached()) {
+    // TODO(solanes): do something here?
+  } else {
+    InitExternalPointerField(kResourceDataOffset, isolate);
+  }
 }
 
 DEF_GETTER(ExternalString, resource_as_address, Address) {
@@ -844,8 +847,11 @@ uint32_t ExternalString::GetResourceRefForDeserialization() {
 void ExternalString::SetResourceRefForSerialization(uint32_t ref) {
   WriteField<ExternalPointer_t>(kResourceOffset,
                                 static_cast<ExternalPointer_t>(ref));
-  if (is_uncached()) return;
-  WriteField<ExternalPointer_t>(kResourceDataOffset, kNullExternalPointer);
+  if (is_uncached()) {
+    // TODO(solanes): Should we do something here?
+  } else {
+    WriteField<ExternalPointer_t>(kResourceDataOffset, kNullExternalPointer);
+  }
 }
 
 void ExternalString::DisposeResource(Isolate* isolate) {
@@ -862,21 +868,25 @@ void ExternalString::DisposeResource(Isolate* isolate) {
   }
 }
 
-DEF_GETTER(ExternalOneByteString, resource,
-           const ExternalOneByteString::Resource*) {
+DEF_GETTER(ExternalOneByteString, resource, ExternalOneByteString::Resource*) {
   return reinterpret_cast<Resource*>(resource_as_address(isolate));
 }
 
 void ExternalOneByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    // TODO(solanes): This is not a field in ExternalOneByteString but it does
+    // the same work.
+    resource()->cached_data_ = resource()->data();
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalOneByteString::SetResource(
-    Isolate* isolate, const ExternalOneByteString::Resource* resource) {
+    Isolate* isolate, ExternalOneByteString::Resource* resource) {
   set_resource(isolate, resource);
   size_t new_payload = resource == nullptr ? 0 : resource->length();
   if (new_payload > 0) {
@@ -885,7 +895,7 @@ void ExternalOneByteString::SetResource(
 }
 
 void ExternalOneByteString::set_resource(
-    Isolate* isolate, const ExternalOneByteString::Resource* resource) {
+    Isolate* isolate, ExternalOneByteString::Resource* resource) {
   WriteExternalPointerField(kResourceOffset, isolate,
                             reinterpret_cast<Address>(resource),
                             kExternalStringResourceTag);
@@ -894,7 +904,11 @@ void ExternalOneByteString::set_resource(
 
 const uint8_t* ExternalOneByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return reinterpret_cast<const uint8_t*>(resource()->data());
+  if (is_uncached()) {
+    return reinterpret_cast<const uint8_t*>(resource()->cached_data_);
+  } else {
+    return reinterpret_cast<const uint8_t*>(resource()->data());
+  }
 }
 
 uint8_t ExternalOneByteString::Get(int index) {
@@ -902,21 +916,24 @@ uint8_t ExternalOneByteString::Get(int index) {
   return GetChars()[index];
 }
 
-DEF_GETTER(ExternalTwoByteString, resource,
-           const ExternalTwoByteString::Resource*) {
+DEF_GETTER(ExternalTwoByteString, resource, ExternalTwoByteString::Resource*) {
   return reinterpret_cast<Resource*>(resource_as_address(isolate));
 }
 
 void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    resource()->cached_data_ =
+        reinterpret_cast<const char*>(resource()->data());
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalTwoByteString::SetResource(
-    Isolate* isolate, const ExternalTwoByteString::Resource* resource) {
+    Isolate* isolate, ExternalTwoByteString::Resource* resource) {
   set_resource(isolate, resource);
   size_t new_payload = resource == nullptr ? 0 : resource->length() * 2;
   if (new_payload > 0) {
@@ -925,7 +942,7 @@ void ExternalTwoByteString::SetResource(
 }
 
 void ExternalTwoByteString::set_resource(
-    Isolate* isolate, const ExternalTwoByteString::Resource* resource) {
+    Isolate* isolate, ExternalTwoByteString::Resource* resource) {
   WriteExternalPointerField(kResourceOffset, isolate,
                             reinterpret_cast<Address>(resource),
                             kExternalStringResourceTag);
@@ -934,7 +951,11 @@ void ExternalTwoByteString::set_resource(
 
 const uint16_t* ExternalTwoByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return resource()->data();
+  if (is_uncached()) {
+    return reinterpret_cast<const uint16_t*>(resource()->cached_data_);
+  } else {
+    return resource()->data();
+  }
 }
 
 uint16_t ExternalTwoByteString::Get(int index) {

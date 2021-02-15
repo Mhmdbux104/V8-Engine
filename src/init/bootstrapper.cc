@@ -4036,7 +4036,8 @@ bool Genesis::CompileExtension(Isolate* isolate, v8::Extension* extension) {
 
   Handle<String> source =
       isolate->factory()
-          ->NewExternalStringFromOneByte(extension->source())
+          ->NewExternalStringFromOneByte(
+              const_cast<ExternalOneByteString::Resource*>(extension->source()))
           .ToHandleChecked();
   DCHECK(source->IsOneByteRepresentation());
 

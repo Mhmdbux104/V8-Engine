@@ -3272,6 +3272,8 @@ class V8_EXPORT String : public Name {
     ExternalStringResourceBase(const ExternalStringResourceBase&) = delete;
     void operator=(const ExternalStringResourceBase&) = delete;
 
+    const char* cached_data_;
+
    protected:
     ExternalStringResourceBase() = default;
 
