@@ -4730,8 +4730,18 @@ Local<v8::Object> v8::Object::Clone() {
 
 Local<v8::Context> v8::Object::CreationContext() {
   auto self = Utils::OpenHandle(this);
-  i::Handle<i::Context> context = self->GetCreationContext();
+  i::Handle<i::Context> context = self->GetCreationContext().ToHandleChecked();
   return Utils::ToLocal(context);
+}
+
+MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
+  auto self = Utils::OpenHandle(this);
+  i::Handle<i::Context> context;
+  if (self->GetCreationContext().ToHandle(&context)) {
+    return Utils::ToLocal(context);
+  }
+
+  return MaybeLocal<v8::Context>();
 }
 
 int v8::Object::GetIdentityHash() {
