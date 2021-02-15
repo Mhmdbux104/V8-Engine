@@ -518,9 +518,11 @@ void TestCharacterStreams(const char* one_byte_source, unsigned length,
       factory->NewStringFromOneByte(one_byte_vector).ToHandleChecked();
   {
     TestExternalOneByteResource one_byte_resource(one_byte_source, length);
+    one_byte_resource.Lock();
     i::Handle<i::String> ext_one_byte_string(
         factory->NewExternalStringFromOneByte(&one_byte_resource)
             .ToHandleChecked());
+    one_byte_resource.Unlock();
     std::unique_ptr<i::Utf16CharacterStream> one_byte_stream(
         i::ScannerStream::For(isolate, ext_one_byte_string, start, end));
     TestCharacterStream(one_byte_source, one_byte_stream.get(), length, start,
@@ -866,9 +868,11 @@ TEST(CloneCharacterStreams) {
       factory->NewStringFromOneByte(one_byte_vector).ToHandleChecked();
   {
     TestExternalOneByteResource one_byte_resource(one_byte_source, length);
+    one_byte_resource.Lock();
     i::Handle<i::String> ext_one_byte_string(
         factory->NewExternalStringFromOneByte(&one_byte_resource)
             .ToHandleChecked());
+    one_byte_resource.Unlock();
     std::unique_ptr<i::Utf16CharacterStream> one_byte_stream(
         i::ScannerStream::For(isolate, ext_one_byte_string, 0, length));
     TestCloneCharacterStream(one_byte_source, one_byte_stream.get(), length);
