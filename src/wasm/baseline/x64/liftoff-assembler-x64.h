@@ -4242,6 +4242,33 @@ void LiftoffAssembler::RecordSpillsInSafepoint(Safepoint& safepoint,
   RecordOolSpillSpaceSize(spill_space_size);
 }
 
+void LiftoffAssembler::DefineSafepointForDebugBreak(Safepoint& safepoint,
+                                                    ZoneVector<int>* slots,
+                                                    int spill_offset) {
+  LiftoffRegList spills;
+  cache_state()->GetTaggedSlotsForOOLCode(
+      slots, &spills, CacheState::SpillLocation::kTopOfStack);
+  for (int slot : *slots) {
+    safepoint.DefinePointerSlot(slot);
+  }
+
+  // The return address, FP, and frame marker of the DebugBreak builtin.
+  spill_offset += 3;
+  int spill_space_size = 3 * kSystemPointerSize;
+  LiftoffRegList all_spills = kGpCacheRegList;
+  while (!all_spills.is_empty()) {
+    LiftoffRegister reg = all_spills.GetLastRegSet();
+    if (spills.has(reg)) {
+      safepoint.DefinePointerSlot(spill_offset);
+    }
+    all_spills.clear(reg);
+    ++spill_offset;
+    spill_space_size += kSystemPointerSize;
+  }
+  // Record the number of additional spill slots.
+  RecordOolSpillSpaceSize(spill_space_size);
+}
+
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   DCHECK_LT(num_stack_slots,
             (1 << 16) / kSystemPointerSize);  // 16 bit immediate

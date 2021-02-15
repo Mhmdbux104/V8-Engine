@@ -1004,8 +1004,7 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), true);
     __ CallRuntimeStub(WasmCode::kWasmDebugBreak);
-    // TODO(ahaas): Define a proper safepoint here.
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+    DefineSafepointForDebugBreak();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kAllowRegisters);
   }
 
@@ -5373,6 +5372,22 @@ class LiftoffCompiler {
     Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(
         &asm_, Safepoint::kNoLazyDeopt);
     __ cache_state()->DefineSafepoint(safepoint);
+  }
+
+  void DefineSafepointForDebugBreak() {
+    int total_frame_size = __ GetTotalFrameSize();
+    // {total_frame_size} is the highest offset from the FP that is used to
+    // store a value. The offset of the first spill slot should therefore be
+    // {(total_frame_size / kSystemPointerSize) + 1}. However, spill slots
+    // don't start at offset '0' but at offset '-1' (or
+    // {-kSystemPointerSize}). Therefore we have to add another '+ 1' to the
+    // index of the first spill slot.
+    int offset = (total_frame_size / kSystemPointerSize) + 2;
+    Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(
+        &asm_, Safepoint::kNoLazyDeopt);
+    __ DefineSafepointForDebugBreak(
+        safepoint, compilation_zone_->New<ZoneVector<int>>(compilation_zone_),
+        offset);
   }
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);

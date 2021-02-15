@@ -1277,6 +1277,10 @@ class LiftoffAssembler : public TurboAssembler {
                                       LiftoffRegList ref_spills,
                                       int spill_offset);
 
+  inline void DefineSafepointForDebugBreak(Safepoint& safepoint,
+                                           ZoneVector<int>* slots,
+                                           int spill_offset);
+
   inline void DropStackSlotsAndRet(uint32_t num_stack_slots);
 
   // Execute a C call. Arguments are pushed to the stack and a pointer to this
