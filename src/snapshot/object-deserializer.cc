@@ -65,7 +65,12 @@ void ObjectDeserializer::CommitPostProcessedObjects() {
     auto bs = backing_store(store_index);
     SharedFlag shared =
         bs && bs->is_shared() ? SharedFlag::kShared : SharedFlag::kNotShared;
-    buffer->Setup(shared, bs);
+    // FIXME: do resizable buffers end up here?
+    CHECK(!bs || !bs->is_resizable());
+    ResizableFlag resizable = bs && bs->is_resizable()
+                                  ? ResizableFlag::kResizable
+                                  : ResizableFlag::kNotResizable;
+    buffer->Setup(shared, resizable, bs);
   }
 
   for (Handle<Script> script : new_scripts()) {

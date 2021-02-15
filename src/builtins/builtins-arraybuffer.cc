@@ -23,17 +23,54 @@ namespace internal {
                      name));                                                \
   }
 
+#define CHECK_RESIZABLE(expected, name, method)                             \
+  if (name->is_resizable() != expected) {                                   \
+    THROW_NEW_ERROR_RETURN_FAILURE(                                         \
+        isolate,                                                            \
+        NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,          \
+                     isolate->factory()->NewStringFromAsciiChecked(method), \
+                     name));                                                \
+  }
+
 // -----------------------------------------------------------------------------
 // ES#sec-arraybuffer-objects
 
 namespace {
 
+bool RoundUpToPageSize(size_t byte_length, size_t page_size,
+                       size_t max_allowed_byte_length, size_t* pages) {
+  if (byte_length > max_allowed_byte_length) {
+    return false;
+  }
+
+  if (byte_length % page_size == 0) {
+    *pages = byte_length / page_size;
+    return true;
+  }
+
+  // Rounding up to page_size might exceed max_allowed_length.
+  size_t pages_rounded_down = byte_length / page_size;
+  CHECK_GE(max_allowed_byte_length, pages_rounded_down * page_size);
+  if (max_allowed_byte_length - pages_rounded_down * page_size < page_size) {
+    return false;
+  }
+  *pages = pages_rounded_down + 1;
+  return true;
+}
+
 Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
                        Handle<JSReceiver> new_target, Handle<Object> length,
-                       InitializedFlag initialized) {
-  SharedFlag shared = (*target != target->native_context().array_buffer_fun())
-                          ? SharedFlag::kShared
-                          : SharedFlag::kNotShared;
+                       Handle<Object> max_length, InitializedFlag initialized) {
+  SharedFlag shared =
+      (*target != target->native_context().array_buffer_fun() &&
+       *target != target->native_context().resizable_array_buffer_fun())
+          ? SharedFlag::kShared
+          : SharedFlag::kNotShared;
+  ResizableFlag resizable =
+      (*target == target->native_context().resizable_array_buffer_fun() ||
+       *target == target->native_context().growable_shared_array_buffer_fun())
+          ? ResizableFlag::kResizable
+          : ResizableFlag::kNotResizable;
   Handle<JSObject> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
@@ -42,7 +79,7 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
   // Ensure that all fields are initialized because BackingStore::Allocate is
   // allowed to GC. Note that we cannot move the allocation of the ArrayBuffer
   // after BackingStore::Allocate because of the spec.
-  array_buffer->Setup(shared, nullptr);
+  array_buffer->Setup(shared, resizable, nullptr);
 
   size_t byte_length;
   if (!TryNumberToSize(*length, &byte_length) ||
@@ -52,8 +89,45 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
   }
 
-  auto backing_store =
-      BackingStore::Allocate(isolate, byte_length, shared, initialized);
+  std::unique_ptr<BackingStore> backing_store;
+  if (resizable == ResizableFlag::kNotResizable) {
+    backing_store =
+        BackingStore::Allocate(isolate, byte_length, shared, initialized);
+  } else {
+    size_t page_size = AllocatePageSize();
+    size_t initial_pages;
+    if (!RoundUpToPageSize(byte_length, page_size,
+                           JSArrayBuffer::kMaxByteLength, &initial_pages)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+    }
+
+    size_t max_byte_length;
+    if (!TryNumberToSize(*max_length, &max_byte_length)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+    size_t max_pages;
+    if (!RoundUpToPageSize(max_byte_length, page_size,
+                           JSArrayBuffer::kMaxByteLength, &max_pages)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+
+    if (byte_length > max_byte_length) {
+      // FIXME: add a test which asserts the steps are in this order:
+      // convert byte length, convert max byte length, compare.
+      // FIXME: better error message
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+
+    backing_store = BackingStore::AllocateButDontCommitMemory(
+        isolate, byte_length, page_size, initial_pages, max_pages, shared);
+  }
   if (!backing_store) {
     // Allocation of backing store failed.
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -71,7 +145,10 @@ BUILTIN(ArrayBufferConstructor) {
   HandleScope scope(isolate);
   Handle<JSFunction> target = args.target();
   DCHECK(*target == target->native_context().array_buffer_fun() ||
-         *target == target->native_context().shared_array_buffer_fun());
+         *target == target->native_context().shared_array_buffer_fun() ||
+         *target == target->native_context().resizable_array_buffer_fun() ||
+         *target ==
+             target->native_context().growable_shared_array_buffer_fun());
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,
@@ -87,21 +164,35 @@ BUILTIN(ArrayBufferConstructor) {
   if (number_length->Number() < 0.0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
-    }
+  }
 
-    return ConstructBuffer(isolate, target, new_target, number_length,
-                           InitializedFlag::kZeroInitialized);
+  Handle<Object> number_max_length;
+  if (*target == target->native_context().resizable_array_buffer_fun() ||
+      *target == target->native_context().growable_shared_array_buffer_fun()) {
+    Handle<Object> max_length = args.atOrUndefined(isolate, 2);
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_max_length,
+                                       Object::ToInteger(isolate, max_length));
+    if (number_max_length->Number() < 0.0) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
+    }
+  }
+
+  return ConstructBuffer(isolate, target, new_target, number_length,
+                         number_max_length, InitializedFlag::kZeroInitialized);
 }
 
 // This is a helper to construct an ArrayBuffer with uinitialized memory.
 // This means the caller must ensure the buffer is totally initialized in
 // all cases, or we will expose uinitialized memory to user code.
 BUILTIN(ArrayBufferConstructor_DoNotInitialize) {
+  // FIXME: where is this used
   HandleScope scope(isolate);
   Handle<JSFunction> target(isolate->native_context()->array_buffer_fun(),
                             isolate);
   Handle<Object> length = args.atOrUndefined(isolate, 1);
-  return ConstructBuffer(isolate, target, target, length,
+  return ConstructBuffer(isolate, target, target, length, Handle<Object>(),
                          InitializedFlag::kUninitialized);
 }
 
@@ -111,6 +202,7 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
   Handle<Object> start = args.at(1);
   Handle<Object> end = args.atOrUndefined(isolate, 2);
 
+  // FIXME: need to check the resizableness here + test
   // * If Type(O) is not Object, throw a TypeError exception.
   // * If O does not have an [[ArrayBufferData]] internal slot, throw a
   //   TypeError exception.
@@ -118,6 +210,9 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
   // * [AB] If IsSharedArrayBuffer(O) is true, throw a TypeError exception.
   // * [SAB] If IsSharedArrayBuffer(O) is false, throw a TypeError exception.
   CHECK_SHARED(is_shared, array_buffer, kMethodName);
+
+  // FIXME: implement slice
+  CHECK_RESIZABLE(false, array_buffer, kMethodName);
 
   // * [AB] If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
   if (!is_shared && array_buffer->was_detached()) {
@@ -278,6 +373,121 @@ BUILTIN(SharedArrayBufferPrototypeSlice) {
 BUILTIN(ArrayBufferPrototypeSlice) {
   const char* const kMethodName = "ArrayBuffer.prototype.slice";
   return SliceHelper(args, isolate, kMethodName, false);
+}
+
+static Object ResizeHelper(BuiltinArguments args, Isolate* isolate,
+                           const char* kMethodName, bool is_shared) {
+  HandleScope scope(isolate);
+
+  // 1 Let O be the this value.
+  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferMaxByteLength]]).
+  CHECK_RECEIVER(JSArrayBuffer, array_buffer, kMethodName);
+  CHECK_RESIZABLE(true, array_buffer, kMethodName);
+
+  // [RAB] 3. If IsSharedArrayBuffer(O) is true, throw a *TypeError* exception
+  // [GSAB] 3. If IsSharedArrayBuffer(O) is false, throw a *TypeError* exception
+  CHECK_SHARED(is_shared, array_buffer, kMethodName);
+
+  // FIXME: check detached
+
+  // FIXME: check against maxByteLength (if the spec is not changed)
+
+  // FIXME: what if it's not a number? Add tests.
+  // FIXME: calling without args? check that it doesn't crash
+
+  Handle<Object> new_length = args.at(1);
+  Handle<Object> number_new_byte_length;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_new_byte_length,
+                                     Object::ToInteger(isolate, new_length));
+  if (number_new_byte_length->Number() < 0.0) {
+    // FIXME: better error message
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+  }
+
+  size_t new_byte_length;
+  if (!TryNumberToSize(*number_new_byte_length, &new_byte_length)) {
+    // FIXME: better error message
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+  }
+
+  if (is_shared && new_byte_length < array_buffer->byte_length()) {
+    // GrowableSharedArrayBuffer is only allowed to grow.
+    // FIXME: better error message
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+  }
+
+  // FIXME: check against the max reservation or the user provided value?
+  if (new_byte_length > array_buffer->reserved_byte_length()) {
+    // FIXME: better error message
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+  }
+
+  size_t page_size = AllocatePageSize();
+  size_t new_committed_pages;
+  bool round_return_value =
+      RoundUpToPageSize(new_byte_length, page_size,
+                        JSArrayBuffer::kMaxByteLength, &new_committed_pages);
+  CHECK(round_return_value);
+
+  if (!array_buffer->GetBackingStore()->ResizeInPlace(
+          isolate, new_byte_length, new_committed_pages * page_size,
+          !is_shared)) {
+    // FIXME: better error message
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
+  }
+  if (!is_shared) {
+    array_buffer->set_byte_length(new_byte_length);
+  } else {
+    // Invariant: byte_length for a GSAB is 0 (it needs to be read from the
+    // BackingStore).
+    CHECK_EQ(0, array_buffer->byte_length());
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+// ES #sec-get-growablesharedarraybuffer.prototype.bytelength
+// get GrowableSharedArrayBuffer.prototype.byteLength
+BUILTIN(GrowableSharedArrayBufferPrototypeGetByteLength) {
+  const char* const kMethodName =
+      "get GrowableSharedArrayBuffer.prototype.byteLength";
+  HandleScope scope(isolate);
+
+  // 1. Let O be the this value.
+  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferMaxLength]]).
+  CHECK_RECEIVER(JSArrayBuffer, array_buffer, kMethodName);
+  CHECK_RESIZABLE(true, array_buffer, kMethodName);
+  // 3. If IsSharedArrayBuffer(O) is false, throw a TypeError exception.
+  CHECK_SHARED(true, array_buffer, kMethodName);
+
+  // 4. Let length be O.[[ArrayBufferByteLength]].
+
+  // Invariant: byte_length for GSAB is 0 (it needs to be read from the
+  // BackingStore).
+  CHECK_EQ(0, array_buffer->byte_length());
+
+  size_t byte_length = array_buffer->GetBackingStore()->byte_length();
+
+  // 5. Return length.
+  return *isolate->factory()->NewNumberFromSize(byte_length);
+}
+
+// ES #sec-growablesharedarraybuffer.prototype.resize
+// GrowableSharedArrayBuffer.prototype.resize(new_size))
+BUILTIN(GrowableSharedArrayBufferPrototypeResize) {
+  const char* const kMethodName = "GrowableSharedArrayBuffer.prototype.resize";
+  return ResizeHelper(args, isolate, kMethodName, true);
+}
+
+// ES #sec-resizablearraybuffer.prototype.resize
+// ResizableArrayBuffer.prototype.resize(new_size))
+BUILTIN(ResizableArrayBufferPrototypeResize) {
+  const char* const kMethodName = "ResizableArrayBuffer.prototype.resize";
+  return ResizeHelper(args, isolate, kMethodName, false);
 }
 
 }  // namespace internal
