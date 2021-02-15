@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24e4fc7d_83af78a3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4809,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-15T17:46:10Z",
+      "side": 1,
+      "message": "A further optimization would be constant-folding the whole .at operation when the receiver is known (but let\u0027s leave that for another CL, if at all).",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca97f87_f12b3db3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4818,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-15T17:46:10Z",
+      "side": 1,
+      "message": "index could be anything, I don\u0027t think it\u0027s correct to do an operation like NumberLessThan on that. I\u0027d optimize for Smi indices here (i.e. do a CheckSmi).",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4dd860_275ae6b4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4839,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-15T17:46:10Z",
+      "side": 1,
+      "message": "There isn\u0027t really a reason to deopt when index is out ouf bounds, we can just return undefined in that case. You could do something similar to what JSNativeContextSpecialization::BuildIndexedStringLoad does (but here you\u0027d have to handle the negative case as well).",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daecd94c_cbe74982",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -14,6 +65,24 @@
       "writtenOn": "2021-01-24T01:49:35Z",
       "side": 1,
       "message": "is StringCharCodeAt the best op to use here? even after this reduction, `string[0]` is still 2x faster than `string.at(0)`",
+      "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7bf51c_49aa2596",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-15T17:46:10Z",
+      "side": 1,
+      "message": "That\u0027s what string[0] would also use (unless string is known at compile-time).",
+      "parentUuid": "daecd94c_cbe74982",
       "revId": "73a9da29db822ad7bdf18c248d0cdf7ad79cc5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
