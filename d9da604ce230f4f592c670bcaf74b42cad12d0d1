@@ -16,6 +16,125 @@
       "message": "PTAL",
       "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ef579b_ebd2052e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "Thanks for tackling this! Looks more complex than expected.\nSome nits and comments.",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ed1f94_014b57f4",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "nit: this needs braces now.",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2eecb2b_aeed4697",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3b21d3_1a6510b6",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294c1c2a_eee9b053",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12550d67_39400450",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "Tracking the current control stack height seems to not fit in the design of the interpreter. IIUC you only need this to know which entry of the exception stack to take on a rethrow, right? Can you try putting this information in the side table instead?",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54702376_8c7f7f3c",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-15T13:11:01Z",
+      "side": 1,
+      "message": "Allocating a FixedArray *plus* a global handle on every function entry sounds really expensive. Can we try to do this lazily, at the point the first exception is being caught?",
+      "revId": "d9da604ce230f4f592c670bcaf74b42cad12d0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
