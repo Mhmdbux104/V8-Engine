@@ -16,6 +16,24 @@
       "message": "Just a drive-by q, do we still skip the write barrier here and in other spots?",
       "revId": "13747b128a60ab1f09b0ab2770073d55c91c479a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b34a02_c5a90612",
+        "filename": "src/builtins/array-reverse.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-15T10:15:49Z",
+      "side": 1,
+      "message": "Yes, on the methods which have the {value} of type Smi we do a conversion of the value to Object and do an UNSAFE_SKIP_WRITE_BARRIER. This particular one would be the one in csa.h line 1633 in PS2 (https://chromium-review.googlesource.com/c/v8/v8/+/2690591/2/src/codegen/code-stub-assembler.h)",
+      "parentUuid": "52943f2c_dae8255c",
+      "revId": "13747b128a60ab1f09b0ab2770073d55c91c479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
