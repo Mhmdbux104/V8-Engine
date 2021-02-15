@@ -90,6 +90,8 @@ MemOperand BaselineAssembler::RegisterFrameOperand(
   return MemOperand(rbp, interpreter_register.ToOperand() * kSystemPointerSize);
 }
 
+void BaselineAssembler::Bind(Label* label) { __ bind(label); }
+
 void BaselineAssembler::Jump(Label* target, Label::Distance distance) {
   __ jmp(target, distance);
 }
