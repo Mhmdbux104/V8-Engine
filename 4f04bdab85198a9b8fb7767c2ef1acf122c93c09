@@ -104,6 +104,30 @@
       },
       "revId": "4f04bdab85198a9b8fb7767c2ef1acf122c93c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec94fc11_afc0fab9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T10:58:40Z",
+      "side": 1,
+      "message": "Nice, thanks for looking into it.",
+      "parentUuid": "120c653f_5c4b5a94",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 38
+      },
+      "revId": "4f04bdab85198a9b8fb7767c2ef1acf122c93c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
