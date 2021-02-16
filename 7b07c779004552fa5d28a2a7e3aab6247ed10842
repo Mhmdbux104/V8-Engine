@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63446f9_ba0d09c6",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3410,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T11:53:37Z",
+      "side": 0,
+      "message": "nit: I liked this comment, as it documents why we have use a local HandleScope, instead of the surrounding one.",
+      "revId": "7b07c779004552fa5d28a2a7e3aab6247ed10842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
