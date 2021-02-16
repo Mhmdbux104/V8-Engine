@@ -178,6 +178,24 @@ class WasmGraphBuildingInterface {
     ssa_env_->state = SsaEnv::kMerged;
 
     TFNode* loop_node = builder_->Loop(control());
+
+    if (FLAG_wasm_loop_unrolling) {
+      bool is_nested = false;
+      // If this is a nested loop, replace the last encountered loop from the
+      // list of innermost loops with the current loop.
+      for (uint32_t depth = 1; depth < decoder->control_depth(); depth++) {
+        if (decoder->control_at(depth)->is_loop()) {
+          is_nested = true;
+          break;
+        }
+      }
+      if (is_nested) {
+        loop_info_.back().is_innermost = false;
+      }
+      loop_info_.emplace_back(
+          loop_node, is_nested ? loop_info_.back().nesting_depth + 1 : 0, true);
+    }
+
     builder_->SetControl(loop_node);
     decoder->control_at(0)->loop_node = loop_node;
 
@@ -1051,10 +1069,14 @@ class WasmGraphBuildingInterface {
     to->node = from.node;
   }
 
+  std::vector<compiler::WasmLoopInfo> loop_info() { return loop_info_; }
+
  private:
   SsaEnv* ssa_env_ = nullptr;
   compiler::WasmGraphBuilder* builder_;
   uint32_t current_catch_ = kNullCatch;
+  // Tracks loop data for loop unrolling.
+  std::vector<compiler::WasmLoopInfo> loop_info_;
 
   TFNode* effect() { return builder_->effect(); }
 
@@ -1430,6 +1452,9 @@ class WasmGraphBuildingInterface {
       if (wrap_exit_values) {
         WrapLocalsAtLoopExit(decoder, control);
       }
+      // We are only interested in exits from the innermost loop, so we can
+      // break here.
+      break;
     }
   }
 
@@ -1455,6 +1480,7 @@ DecodeResult BuildTFGraph(AccountingAllocator* allocator,
                           const WasmFeatures& enabled, const WasmModule* module,
                           compiler::WasmGraphBuilder* builder,
                           WasmFeatures* detected, const FunctionBody& body,
+                          std::vector<compiler::WasmLoopInfo>* loop_info,
                           compiler::NodeOriginTable* node_origins) {
   Zone zone(allocator, ZONE_NAME);
   WasmFullDecoder<Decoder::kFullValidation, WasmGraphBuildingInterface> decoder(
@@ -1465,6 +1491,9 @@ DecodeResult BuildTFGraph(AccountingAllocator* allocator,
   decoder.Decode();
   if (node_origins) {
     builder->RemoveBytecodePositionDecorator();
+  }
+  if (FLAG_wasm_loop_unrolling) {
+    *loop_info = decoder.interface().loop_info();
   }
   return decoder.toResult(nullptr);
 }
