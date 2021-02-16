@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56557fa8_f452e70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T14:33:01Z",
+      "side": 1,
+      "message": "Generally lgtm, two questions.",
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f40d5d_64bf1946",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T14:33:01Z",
+      "side": 1,
+      "message": "Is dropping and returning the \"better\" stack balanced way of doing this, or was it just simpler to wire through than overwriting the return address?",
+      "range": {
+        "startLine": 1725,
+        "startChar": 4,
+        "endLine": 1725,
+        "endChar": 15
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368bd489_05fd0bf4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T14:33:01Z",
+      "side": 1,
+      "message": "nit: would this be clearer as something like \"PushAndReturn\"? No strong opinion from me tbh.",
+      "range": {
+        "startLine": 1780,
+        "startChar": 19,
+        "endLine": 1780,
+        "endChar": 26
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
