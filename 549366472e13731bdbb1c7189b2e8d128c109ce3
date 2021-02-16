@@ -16,6 +16,46 @@
       "message": "ptal.",
       "revId": "549366472e13731bdbb1c7189b2e8d128c109ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d2fda1_406adf6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-16T09:28:08Z",
+      "side": 1,
+      "message": "lgtm % a suggestion to think through",
+      "revId": "549366472e13731bdbb1c7189b2e8d128c109ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b917f182_5f3ee719",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-16T09:28:08Z",
+      "side": 1,
+      "message": "base_object_payload was always intended to point to the adjusted base of a GCed object.\n\nAlternative way to provide similar functionality:\n1. in Blink return a TraceDescriptor{nullptr, Trace}\n2. Pass the `void* value` along through ephemeron processing\n3. Use `base_object_payload` to determine whether we have a header or not\n\nThe end result is the same: Push when we have a header, and eagerly invoke Trace() when we don\u0027t.\n\nwdyt? (we can easily adjust Blink)",
+      "range": {
+        "startLine": 283,
+        "startChar": 47,
+        "endLine": 283,
+        "endChar": 66
+      },
+      "revId": "549366472e13731bdbb1c7189b2e8d128c109ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
