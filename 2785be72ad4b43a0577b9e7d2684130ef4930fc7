@@ -16,6 +16,91 @@
       "message": "PTAL",
       "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8235ab2_8e5e3240",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T12:09:53Z",
+      "side": 1,
+      "message": "Is this correct? In the block above, we use it to ignore unreachability in one of the catch clauses. If the end of the \"unwind\" block is unreachable though, we don\u0027t need to generate the rethrow, right?",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4421ab07_379a2eb4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4662,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T12:09:53Z",
+      "side": 1,
+      "message": "This looks fishy. \"fall thru\" means an implicit branch to the end label, and the end label of a try-unwind can have an arity.\nThis makes me wonder: A \"br 0\" in the unwind block continues after the try, and needs to provide the respective stack values for the merge, right?",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b4a3e2_a661adb0",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T12:09:53Z",
+      "side": 1,
+      "message": "Why is this not a validation error?",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74d822d_b1914297",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T12:09:53Z",
+      "side": 1,
+      "message": "This looks like an invalid use of \"assertTraps\". The first argument should be a trap index (\"kTrap...\"). I think you meant to use \"assertThrows\". You can also check the message (\u0027My user text\u0027) then.",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d5febc_ba3ef615",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-16T12:09:53Z",
+      "side": 1,
+      "message": "I know that the existing checks also do not do this, but can you add the expected message to these failures? This would make it a lot more clear what is being tested, and makes sure that the test fails for the expected reason.",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
