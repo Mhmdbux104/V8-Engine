@@ -26,7 +26,10 @@ namespace internal {
 
 class IsCompiledScope;
 
-enum class UpdateFeedbackMode { kOptionalFeedback, kGuaranteedFeedback };
+enum class UpdateFeedbackMode : uint8_t {
+  kOptionalFeedback,
+  kGuaranteedFeedback
+};
 
 enum class FeedbackSlotKind : uint8_t {
   // This kind means that the slot points to the middle of other slot
