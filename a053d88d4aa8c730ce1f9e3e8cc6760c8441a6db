@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8120d98_fd1f467d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-16T07:55:18Z",
+      "side": 1,
+      "message": "BTW, test262.status has:\n\n  # https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1159764\n  \u0027built-ins/Array/prototype/at/*\u0027: [FAIL],\n  \u0027built-ins/String/prototype/at/*\u0027: [FAIL],\n  \u0027built-ins/TypedArray/prototype/at/*\u0027: [FAIL],\n\nCan they be enabled now? Or at least those for String? The reference issue is \"Fixed\".",
+      "revId": "a053d88d4aa8c730ce1f9e3e8cc6760c8441a6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f891414_d7d311e8",
