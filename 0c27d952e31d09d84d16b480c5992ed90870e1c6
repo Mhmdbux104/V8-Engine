@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59521961_f54ccf0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6d9933_5cde328c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "Please use read_only_roots() in the code below instead.",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2bc33c_7e9a7b35",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "Just\n  return read_only_roots().empty_swiss_property_dictionary_handle();",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d10b84_4ef818dc",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "You are already \"inside\" either main-thread or local factory. So just\n  impl()-\u003e...",
+      "range": {
+        "startLine": 871,
+        "startChar": 6,
+        "endLine": 871,
+        "endChar": 26
+      },
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a3c7b6_34f66f9b",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "I wonder if we can simplify this type switching to something simpler like\n  if (Capacity() \u003c\u003d kMax1ByteMetaTableCapacity) ...\n\nand define these boundaries via \n  kMax1ByteMetaTableCapacity \u003d MaxUsableCapacity(255) +/- 1;",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec68802_09931f8c",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-16T13:29:59Z",
+      "side": 1,
+      "message": "How about filling them with kZapValue if Heap::ShouldZapGarbage() is true?",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
