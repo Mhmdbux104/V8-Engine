@@ -56,6 +56,30 @@
       },
       "revId": "4f04bdab85198a9b8fb7767c2ef1acf122c93c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1023f2bf_15eeb89d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-16T09:28:22Z",
+      "side": 1,
+      "message": "Interesting... I\u0027ve copied the code from InterpreterEntry without much thinking. I guess you are right. No point in doing this `mov`, the register `optmized_code_entry` will be overwritten in the next instruction. Maybe leftovers?",
+      "parentUuid": "555d9398_4327ef05",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 38
+      },
+      "revId": "4f04bdab85198a9b8fb7767c2ef1acf122c93c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
