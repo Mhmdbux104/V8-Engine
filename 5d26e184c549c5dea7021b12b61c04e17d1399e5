@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb14b30_6409053c",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-16T12:13:55Z",
+      "side": 1,
+      "message": "-\u003e an empty handle",
+      "range": {
+        "startLine": 124,
+        "startChar": 19,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9429f8b_ad8134dd",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-16T12:13:55Z",
+      "side": 1,
+      "message": "From the context, it\u0027s not clear what H2 is. Guessing from above, H1 is hash 1 and H2 is hash 2 - could they be called Hash1 and Hash2?",
+      "range": {
+        "startLine": 177,
+        "startChar": 23,
+        "endLine": 177,
+        "endChar": 30
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
