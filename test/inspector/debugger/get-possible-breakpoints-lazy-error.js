@@ -3,16 +3,30 @@
 // found in the LICENSE file.
 
 let {session, contextGroup, Protocol} = InspectorTest.start('getPossibleBreakpoints should not crash during lazy compilation (crbug.com/715334)');
-  (async function test() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.onScriptFailedToParse(async msg => {
-      InspectorTest.logMessage(msg);
-      const response = await Protocol.Debugger.getPossibleBreakpoints({
-        start: {scriptId: msg.params.scriptId, lineNumber: 0, columnNumber: 0}});
-      InspectorTest.logMessage(response);
-      InspectorTest.completeTest();
+const numExpectedMsgs = 4;
+let messages = [];
+
+function done() {
+  messages.sort();
+  for (var msg of messages) {
+    InspectorTest.logMessage(msg);
+  }
+  InspectorTest.completeTest();
+}
+
+(async function test() {
+  Protocol.Debugger.enable();
+  Protocol.Debugger.onScriptFailedToParse(async msg => {
+    messages.push(msg)
+    const response = await Protocol.Debugger.getPossibleBreakpoints({
+      start: {scriptId: msg.params.scriptId, lineNumber: 0, columnNumber: 0}
     });
-    contextGroup.addScript(`
+    messages.push(response);
+    if (messages.length === numExpectedMsgs) {
+      done();
+    }
+  });
+  contextGroup.addScript(`
   function test() { continue; }
   //# sourceURL=test.js`);
 })();
