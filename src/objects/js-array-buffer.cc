@@ -35,11 +35,12 @@ bool CanonicalNumericIndexString(Isolate* isolate, Handle<Object> s,
 }
 }  // anonymous namespace
 
-void JSArrayBuffer::Setup(SharedFlag shared,
+void JSArrayBuffer::Setup(SharedFlag shared, ResizableFlag resizable,
                           std::shared_ptr<BackingStore> backing_store) {
   clear_padding();
   set_bit_field(0);
   set_is_shared(shared == SharedFlag::kShared);
+  set_is_resizable(resizable == ResizableFlag::kResizable);
   set_is_detachable(shared != SharedFlag::kShared);
   for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
     SetEmbedderField(i, Smi::zero());
@@ -61,10 +62,18 @@ void JSArrayBuffer::Setup(SharedFlag shared,
 void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   DCHECK_NOT_NULL(backing_store);
   DCHECK_EQ(is_shared(), backing_store->is_shared());
+  DCHECK_EQ(is_resizable(), backing_store->is_resizable());
   DCHECK(!was_detached());
   Isolate* isolate = GetIsolate();
   set_backing_store(isolate, backing_store->buffer_start());
-  set_byte_length(backing_store->byte_length());
+  if (is_shared() && is_resizable()) {
+    // GSABs need to read their byte_length from the BackingStore. Maintain the
+    // invariant that their byte_length field is always 0.
+    set_byte_length(0);
+  } else {
+    set_byte_length(backing_store->byte_length());
+  }
+  set_reserved_byte_length(backing_store->byte_capacity());
   if (backing_store->is_wasm_memory()) set_is_detachable(false);
   if (!backing_store->free_on_destruct()) set_is_external(true);
   Heap* heap = isolate->heap();
@@ -149,16 +158,20 @@ void JSArrayBuffer::YoungMarkExtensionPromoted() {
 }
 
 Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
+  // FIXME: when is this called and what does it need to do wrt rab-gsab?
   Isolate* isolate = GetIsolate();
   Handle<JSTypedArray> self(*this, isolate);
-  DCHECK(IsTypedArrayElementsKind(self->GetElementsKind()));
-
   Handle<JSArrayBuffer> array_buffer(JSArrayBuffer::cast(self->buffer()),
                                      isolate);
+
+  DCHECK_IMPLIES(!array_buffer->is_resizable(), IsTypedArrayElementsKind(self->GetElementsKind()));
+  DCHECK_IMPLIES(array_buffer->is_resizable(), IsRabGsabTypedArrayElementsKind(self->GetElementsKind()));
+
   if (!is_on_heap()) {
     // Already is off heap, so return the existing buffer.
     return array_buffer;
   }
+  // FIXME: no rab gsab here, right?
 
   // The existing array buffer should be empty.
   DCHECK_NULL(array_buffer->backing_store());
@@ -179,7 +192,8 @@ Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
   }
 
   // Attach the backing store to the array buffer.
-  array_buffer->Setup(SharedFlag::kNotShared, std::move(backing_store));
+  array_buffer->Setup(SharedFlag::kNotShared, ResizableFlag::kNotResizable,
+                      std::move(backing_store));
 
   // Clear the elements of the typed array.
   self->set_elements(ReadOnlyRoots(isolate).empty_byte_array());
@@ -260,6 +274,7 @@ Maybe<bool> JSTypedArray::DefineOwnProperty(Isolate* isolate,
   return OrdinaryDefineOwnProperty(isolate, o, key, desc, should_throw);
 }
 
+// FIXME: check the usages of this (comment out rab gsab part and see where it crashes)
 ExternalArrayType JSTypedArray::type() {
   switch (map().elements_kind()) {
 #define ELEMENTS_KIND_TO_ARRAY_TYPE(Type, type, TYPE, ctype) \
@@ -267,6 +282,7 @@ ExternalArrayType JSTypedArray::type() {
     return kExternal##Type##Array;
 
     TYPED_ARRAYS(ELEMENTS_KIND_TO_ARRAY_TYPE)
+    RAB_GSAB_TYPED_ARRAYS(ELEMENTS_KIND_TO_ARRAY_TYPE)
 #undef ELEMENTS_KIND_TO_ARRAY_TYPE
 
     default:
@@ -281,6 +297,7 @@ size_t JSTypedArray::element_size() {
     return sizeof(ctype);
 
     TYPED_ARRAYS(ELEMENTS_KIND_TO_ELEMENT_SIZE)
+    RAB_GSAB_TYPED_ARRAYS(ELEMENTS_KIND_TO_ELEMENT_SIZE)
 #undef ELEMENTS_KIND_TO_ELEMENT_SIZE
 
     default:

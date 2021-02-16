@@ -447,6 +447,7 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
 
 uint32_t Serializer::ObjectSerializer::SerializeBackingStore(
     void* backing_store, int32_t byte_length) {
+  // FIXME: RAB / GSAB
   const SerializerReference* reference_ptr =
       serializer_->reference_map()->LookupBackingStore(backing_store);
 
@@ -502,6 +503,8 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
   CHECK_LE(buffer->byte_length(), std::numeric_limits<int32_t>::max());
   int32_t byte_length = static_cast<int32_t>(buffer->byte_length());
   ArrayBufferExtension* extension = buffer->extension();
+
+  CHECK(!buffer->is_resizable());  // FIXME: Unimplemented
 
   // The embedder-allocated backing store only exists for the off-heap case.
 #ifdef V8_HEAP_SANDBOX

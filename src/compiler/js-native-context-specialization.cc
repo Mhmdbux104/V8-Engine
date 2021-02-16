@@ -2690,16 +2690,19 @@ JSNativeContextSpecialization::BuildElementAccess(
       access_info.lookup_start_object_maps();
 
   if (IsTypedArrayElementsKind(elements_kind)) {
+    // FIXME: need to implement this for rab / gsab, oob check
     Node* buffer_or_receiver = receiver;
     Node* length;
     Node* base_pointer;
     Node* external_pointer;
+    // FIXME: how do we know if this is inlined as a constant?
 
     // Check if we can constant-fold information about the {receiver} (e.g.
     // for asm.js-like code patterns).
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
     if (typed_array.has_value()) {
+      // FIXME: && it's not backed by rab / gsab
       length = jsgraph()->Constant(static_cast<double>(typed_array->length()));
 
       DCHECK(!typed_array->is_on_heap());
@@ -2712,6 +2715,7 @@ JSNativeContextSpecialization::BuildElementAccess(
       external_pointer = jsgraph()->PointerConstant(typed_array->data_ptr());
     } else {
       // Load the {receiver}s length.
+      // FIXME: this needs to change for GSAB
       length = effect = graph()->NewNode(
           simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
           receiver, effect, control);
