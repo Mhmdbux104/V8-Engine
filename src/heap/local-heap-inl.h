@@ -27,7 +27,7 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
 #endif
 
   // Each allocation is supposed to be a safepoint.
-  Safepoint();
+  // Safepoint();
 
   bool large_object = size_in_bytes > Heap::MaxRegularHeapObjectSize(type);
   CHECK_EQ(type, AllocationType::kOld);
