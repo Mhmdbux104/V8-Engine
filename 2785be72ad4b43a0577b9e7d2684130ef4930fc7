@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30f9d5a2_58b775e3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-16T16:30:50Z",
+      "side": 1,
+      "message": "Oops, I just copied it from the block above, but it does not make sense here. Thanks, fixed.",
+      "parentUuid": "e8235ab2_8e5e3240",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4421ab07_379a2eb4",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-16T12:09:53Z",
       "side": 1,
       "message": "This looks fishy. \"fall thru\" means an implicit branch to the end label, and the end label of a try-unwind can have an arity.\nThis makes me wonder: A \"br 0\" in the unwind block continues after the try, and needs to provide the respective stack values for the merge, right?",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449ac815_7b5c9f4c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4662,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-16T16:30:50Z",
+      "side": 1,
+      "message": "Just double checked the current discussions in the spec repo, but this is not settled yet actually. I reverted it for now.\nIn any case my assumption was the same, that a \"br 0\" in the unwind block would expect the values on the stack to match the try\u0027s signature. But maybe it should actually branch to the implicit rethrow with void type.\nI\u0027ll try to push for a decision on this before the branch, so that we don\u0027t need to back-merge anything that would change the semantics...",
+      "parentUuid": "4421ab07_379a2eb4",
       "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b47bdcb_ec1c1eee",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-16T16:30:50Z",
+      "side": 1,
+      "message": "It should be... But I reverted the changes that should have made this a validation failure anyway as discussed in the other comment.",
+      "parentUuid": "79b4a3e2_a661adb0",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74d822d_b1914297",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc3352d_1b3ed7ff",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-16T16:30:50Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d74d822d_b1914297",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d5febc_ba3ef615",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-02-16T12:09:53Z",
       "side": 1,
       "message": "I know that the existing checks also do not do this, but can you add the expected message to these failures? This would make it a lot more clear what is being tested, and makes sure that the test fails for the expected reason.",
+      "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dcb1074_d256e7b1",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-16T16:30:50Z",
+      "side": 1,
+      "message": "Done, and this made me realize I forgot the new immediate for some of the existing tests.",
+      "parentUuid": "06d5febc_ba3ef615",
       "revId": "2785be72ad4b43a0577b9e7d2684130ef4930fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
