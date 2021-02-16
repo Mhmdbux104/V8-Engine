@@ -50,6 +50,23 @@
       "message": "Thanks for the reviews!",
       "revId": "c4e5b2595e4f43a427cd43f5514dfe6aae4ce7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a32b581_0cc3cb4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T12:40:46Z",
+      "side": 1,
+      "message": "Ok, so I think the getPossibleBreakpoints function is a bit broken. The code you\u0027re adding will be a partial fix, but I don\u0027t think it\u0027s enough; see example in the comments.",
+      "revId": "c4e5b2595e4f43a427cd43f5514dfe6aae4ce7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

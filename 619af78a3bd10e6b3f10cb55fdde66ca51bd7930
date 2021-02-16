@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6978e976_1cb5dc72",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T12:40:46Z",
+      "side": 1,
+      "message": "hm, I\u0027m not actually sure this predicate is right: on the one hand, we might not have found candidates because there\u0027s just no debuggable functions in that range (e.g. asm.js code); on the other hand we might have found some candidates, yet the top-level SFI has been collected.\n\nIn fact, I think this function might be a bit broken in general, since we don\u0027t recurse upwards through lexical scope? E.g.\n\n    function A() {   // Let\u0027s assume this function has been GCed\n      ...\n      code  // start_position\n      ...\n      function B() {   // This function will be a candidate\n        ...\n      }\n      ...\n      code  // end_position\n      ...\n    }\n\nIn the above code, if A is GCed then this code will find B as a candidate, find breakpoints in B, but it will never recompile A.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 8,
+        "endLine": 1536,
+        "endChar": 30
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fae56d7_d46f2340",
         "filename": "src/debug/debug.cc",
         "patchSetId": 6
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "No, this is not something that I have observed, however, if something goes wrong (either with CompileTopLevel, or otherwise if we for some other reason do not have a SharedFunctionInfo) I wanted to be on the safe side to not enter an infinite loop. WDYT?",
       "parentUuid": "2fae56d7_d46f2340",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 34
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc72a89b_05657e50",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T12:40:46Z",
+      "side": 1,
+      "message": "I think checking this makes sense, but in that case let\u0027s make it a CHECK (full CHECK rather than DCHECK) rather than an if statement.",
+      "parentUuid": "5cc29ee0_2a7fc6e2",
       "range": {
         "startLine": 1541,
         "startChar": 6,
