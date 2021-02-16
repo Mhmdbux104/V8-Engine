@@ -34,8 +34,9 @@ void UnifiedHeapMarkingVisitorBase::VisitWeak(const void* object,
 }
 
 void UnifiedHeapMarkingVisitorBase::VisitEphemeron(const void* key,
-                                                   TraceDescriptor value_desc) {
-  marking_state_.ProcessEphemeron(key, value_desc);
+                                                   TraceDescriptor value_desc,
+                                                   bool value_is_member) {
+  marking_state_.ProcessEphemeron(key, value_desc, *this, value_is_member);
 }
 
 void UnifiedHeapMarkingVisitorBase::VisitWeakContainer(

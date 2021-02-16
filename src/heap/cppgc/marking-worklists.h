@@ -64,6 +64,7 @@ class MarkingWorklists {
   struct EphemeronPairItem {
     const void* key;
     TraceDescriptor value_desc;
+    bool value_is_member;
   };
 
   // Segment size of 512 entries necessary to avoid throughput regressions.

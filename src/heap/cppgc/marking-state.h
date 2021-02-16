@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "include/cppgc/trace-trait.h"
+#include "include/cppgc/visitor.h"
 #include "src/heap/cppgc/compaction-worklists.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -48,7 +49,10 @@ class MarkingStateBase {
   inline void ProcessWeakContainer(const void*, TraceDescriptor, WeakCallback,
                                    const void*);
 
-  inline void ProcessEphemeron(const void*, TraceDescriptor);
+  // Ephemerons can have non-gced traceable types. Such cases require special
+  // treatment. All other cases are held through Members.
+  inline void ProcessEphemeron(const void*, TraceDescriptor, Visitor&,
+                               bool value_is_member);
 
   inline void AccountMarkedBytes(const HeapObjectHeader&);
   inline void AccountMarkedBytes(size_t);
@@ -266,15 +270,20 @@ void MarkingStateBase::ProcessWeakContainer(const void* object,
 }
 
 void MarkingStateBase::ProcessEphemeron(const void* key,
-                                        TraceDescriptor value_desc) {
+                                        TraceDescriptor value_desc,
+                                        Visitor& visitor,
+                                        bool value_is_member) {
   // Filter out already marked keys. The write barrier for WeakMember
   // ensures that any newly set value after this point is kept alive and does
   // not require the callback.
   if (HeapObjectHeader::FromPayload(key).IsMarked<AccessMode::kAtomic>()) {
-    MarkAndPush(value_desc.base_object_payload, value_desc);
+    if (value_is_member)
+      MarkAndPush(value_desc.base_object_payload, value_desc);
+    else
+      value_desc.callback(&visitor, value_desc.base_object_payload);
     return;
   }
-  discovered_ephemeron_pairs_worklist_.Push({key, value_desc});
+  discovered_ephemeron_pairs_worklist_.Push({key, value_desc, value_is_member});
 }
 
 void MarkingStateBase::AccountMarkedBytes(const HeapObjectHeader& header) {

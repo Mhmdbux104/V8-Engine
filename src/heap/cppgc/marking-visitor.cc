@@ -26,8 +26,9 @@ void MarkingVisitorBase::VisitWeak(const void* object, TraceDescriptor desc,
 }
 
 void MarkingVisitorBase::VisitEphemeron(const void* key,
-                                        TraceDescriptor value_desc) {
-  marking_state_.ProcessEphemeron(key, value_desc);
+                                        TraceDescriptor value_desc,
+                                        bool value_is_member) {
+  marking_state_.ProcessEphemeron(key, value_desc, *this, value_is_member);
 }
 
 void MarkingVisitorBase::VisitWeakContainer(const void* object,
