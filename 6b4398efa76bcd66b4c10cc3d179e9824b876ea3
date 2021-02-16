@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20f5d9a_5b19c604",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-16T17:50:01Z",
+      "side": 1,
+      "message": "Great point. I\u0027ve added a new member function to hide that detail. The reason for the zero is that Torque only knows about two kinds of class fields: normal fields and indexed fields. module_variable_count can\u0027t be a normal field because sometimes it isn\u0027t present, so it\u0027s defined in scope-info.tq as an indexed field with length of either zero or one. We could consider adding new Torque syntax for optional fields, which would behave mostly like the current indexed field but not require specifying that you want item 0. However, every piece of new syntax requires more effort from people learning the language, and I\u0027m not entirely convinced that optional fields are common enough to warrant their own syntax. So I think the best solution for now is to expose a clean and simple ModuleVariableCount() function, and keep passing zero within scope-info.cc. Does that sound reasonable to you?",
+      "parentUuid": "a612a415_98907f0d",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f5fd4cf_c0bf677d",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 10
@@ -116,6 +134,24 @@
       "writtenOn": "2021-02-16T12:32:36Z",
       "side": 1,
       "message": "I\u0027m confused what this value is or how it\u0027s computed? I\u0027m guessing this ends up in SizeFor(length) above somehow, but it\u0027s not entirely clear...",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60ae1be_7b917b93",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-16T17:50:01Z",
+      "side": 1,
+      "message": "Thanks for the feedback! I\u0027ve added comments here and near the function declaration in scope-info.h; do those make it more clear?",
+      "parentUuid": "4f5fd4cf_c0bf677d",
       "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
