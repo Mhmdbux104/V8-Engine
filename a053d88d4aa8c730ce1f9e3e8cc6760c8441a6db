@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a6efab_1a6a5fdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-16T07:53:45Z",
+      "side": 1,
+      "message": "I found the tests in relative-indexing-methods.js. They look like they won\u0027t make it through TF in a meaningful way. Can you add TF tests for the current CL? Or rewrite the existing ones so that they provide the coverage.",
+      "revId": "a053d88d4aa8c730ce1f9e3e8cc6760c8441a6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f891414_d7d311e8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-16T07:53:45Z",
+      "side": 1,
+      "message": "Please still do a CheckBounds here on relative_index, with CheckBoundsFlag::kAbortOnOutOfBounds), to make sure that we always end up checking the index before accessing the string, even if the the typer thinks NumberLessThan will be true.",
+      "revId": "a053d88d4aa8c730ce1f9e3e8cc6760c8441a6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
