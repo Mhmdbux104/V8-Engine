@@ -1375,8 +1375,8 @@ class WasmInterpreterInternals {
     // The parameters will overlap the arguments already on the stack.
     DCHECK_GE(StackHeight(), arity);
 
-    frames_.push_back(
-        {code, 0, StackHeight() - arity, Handle<FixedArray>::null()});
+    HandleScope scope(isolate_);
+    frames_.push_back({code, 0, StackHeight() - arity, Handle<FixedArray>()});
     frames_.back().pc = InitLocals(code);
     TRACE("  => PushFrame #%zu (#%u @%zu)\n", frames_.size() - 1,
           code->function->func_index, frames_.back().pc);
@@ -3453,7 +3453,7 @@ class WasmInterpreterInternals {
         case kExprRethrow: {
           BranchDepthImmediate<Decoder::kNoValidation> imm(&decoder,
                                                            code->at(pc + 1));
-          HandleScope scope(isolate_);  // Avoid leaking handles.
+          HandleScope scope(isolate_);
           DCHECK(!frames_.back().caught_exception_stack.is_null());
           int index = code->side_table->rethrow_map_[pc];
           DCHECK_LE(0, index);
