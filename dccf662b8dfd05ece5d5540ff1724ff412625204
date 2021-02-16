@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b179e13_8c516a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-16T13:50:31Z",
+      "side": 1,
+      "message": "PTAL! The reason why I defined the enum in feedback-vector.h instead of CodeStubAssembler is that internal.tq depends on the enum and it will generate \"torque-generated/exported-macros-assembler.h\" that is a dependency for CodeStubAssembler.",
+      "revId": "dccf662b8dfd05ece5d5540ff1724ff412625204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
