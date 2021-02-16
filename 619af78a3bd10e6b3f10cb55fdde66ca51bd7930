@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fae56d7_d46f2340",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T09:07:50Z",
+      "side": 1,
+      "message": "is this block getting re-entered something you actually observed? Seems like it should only happen once by definition.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 34
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "440f4651_148671bf",
         "filename": "src/debug/debug.cc",
         "patchSetId": 6
@@ -14,6 +37,24 @@
       "writtenOn": "2021-02-16T08:49:36Z",
       "side": 1,
       "message": "I added this in order to make sure that we do not repeatedly go into this.",
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b4ce73_b2c6d59e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-16T09:07:50Z",
+      "side": 1,
+      "message": "Similar to the above, possibly this should actually be DCHECK_EQ(iteration, 0)?",
+      "parentUuid": "440f4651_148671bf",
       "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
