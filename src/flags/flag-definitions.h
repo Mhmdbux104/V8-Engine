@@ -572,7 +572,7 @@ DEFINE_UINT_READONLY(max_minimorphic_map_checks, 4,
 // Since Turboprop uses much lower value for interrupt budget, we need to wait
 // for a higher number of ticks to tierup to Turbofan roughly match the default.
 // The default of 10 is approximately the ration of TP to TF interrupt budget.
-DEFINE_INT(ticks_scale_factor_for_top_tier, 10,
+DEFINE_INT(ticks_scale_factor_for_top_tier, 12,
            "scale factor for profiler ticks when tiering up from midtier")
 
 // Flags for Sparkplug

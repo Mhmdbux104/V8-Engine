@@ -434,9 +434,10 @@ void FeedbackVector::InitializeOptimizationState() {
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
-    SharedFunctionInfo shared, const char* reason) {
+    FeedbackCell feedback_cell, SharedFunctionInfo shared, const char* reason) {
   MaybeObject slot = maybe_optimized_code();
   if (slot->IsCleared()) {
+    feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
     ClearOptimizationTier();
     return;
   }
@@ -447,6 +448,7 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     if (!code.deopt_already_counted()) {
       code.set_deopt_already_counted(true);
     }
+    feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
     ClearOptimizedCode();
   }
 }
