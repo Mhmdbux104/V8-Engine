@@ -16,6 +16,24 @@
       "message": "Since A \u003e\u003d B is equal to !(B \u003e A), I think we can save an instruction by doing: VCH with the input operands flipped, followed by a VNO of output with itself to negate the result.",
       "revId": "8dc6805341bcff221843b33bb0e31b3d3c329b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc74fbf_fda23c86",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-02-16T21:57:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f0b0bfe_70e69832",
+      "revId": "8dc6805341bcff221843b33bb0e31b3d3c329b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
