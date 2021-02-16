@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e51a4f5_9e2aaf69",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-16T15:57:51Z",
+      "side": 1,
+      "message": "find will return string::npos if it found nothing, so I think you are falling into the branch because of the opposite case than you think. On \"0x50\", you\u0027ll get:\n\nnumber.find(\"0x\") \u003d\u003d 0\n\nso then you\u0027ll run\n\nnumber.find(\"0X\") \u003d\u003d string::npos  (which is -1 I think)\n\nand that 2nd condition will be what causes you to call strtol.\n\nSo if you fix this, it looks good. (hat tip to nicohartmann@ for noticing)",
+      "revId": "bbb935b11e592cf5caf32ea2855907a9fcd2056d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
