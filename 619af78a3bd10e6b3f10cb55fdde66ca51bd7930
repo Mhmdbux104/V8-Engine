@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cc29ee0_2a7fc6e2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-16T09:56:06Z",
+      "side": 1,
+      "message": "No, this is not something that I have observed, however, if something goes wrong (either with CompileTopLevel, or otherwise if we for some other reason do not have a SharedFunctionInfo) I wanted to be on the safe side to not enter an infinite loop. WDYT?",
+      "parentUuid": "2fae56d7_d46f2340",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 34
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "440f4651_148671bf",
         "filename": "src/debug/debug.cc",
         "patchSetId": 6
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Similar to the above, possibly this should actually be DCHECK_EQ(iteration, 0)?",
       "parentUuid": "440f4651_148671bf",
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c30319_ff513f89",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-16T09:56:06Z",
+      "side": 1,
+      "message": "Yes, can change to a DCHECK_EQ. (Will wait until your response from above)",
+      "parentUuid": "26b4ce73_b2c6d59e",
       "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
