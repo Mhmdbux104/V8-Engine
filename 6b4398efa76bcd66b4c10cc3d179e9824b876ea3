@@ -84,6 +84,40 @@
       "message": "Nice! lgtm on src/codegen and accessor-assembler related changes. Thanks!",
       "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a612a415_98907f0d",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-16T12:32:36Z",
+      "side": 1,
+      "message": "It\u0027s not really clear from the method name why 0 is being passed in here...",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5fd4cf_c0bf677d",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-16T12:32:36Z",
+      "side": 1,
+      "message": "I\u0027m confused what this value is or how it\u0027s computed? I\u0027m guessing this ends up in SizeFor(length) above somehow, but it\u0027s not entirely clear...",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
