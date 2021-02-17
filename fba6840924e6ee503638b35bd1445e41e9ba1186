@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8688d224_9cd41428",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:10:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38d79abf_404b2b3d",
+      "range": {
+        "startLine": 1725,
+        "startChar": 4,
+        "endLine": 1725,
+        "endChar": 15
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6812a840_6253a12c",
