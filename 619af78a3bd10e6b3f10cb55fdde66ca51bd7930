@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62c93206_7941dc4d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-17T08:55:35Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ll look into this (also in general into getPossibleBreakpoints)",
+      "parentUuid": "6978e976_1cb5dc72",
+      "range": {
+        "startLine": 1536,
+        "startChar": 8,
+        "endLine": 1536,
+        "endChar": 30
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fae56d7_d46f2340",
         "filename": "src/debug/debug.cc",
         "patchSetId": 6
