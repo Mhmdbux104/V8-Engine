@@ -50,6 +50,24 @@
       "message": "Now that all this function does is allocate a FixedArray, I think we can replace it with a direct call to the AllocateFixedArray builtin.",
       "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957ed69e_2fdc20ed",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T13:12:28Z",
+      "side": 1,
+      "message": "I fail to find that builtin, I only find a corresponding CSA method. That\u0027s what we could use in wasm-compiler.cc instead of calling this runtime function, but for Liftoff I think we still want to have it in a builtin / runtime function.\nWe could try to introduce a general \"AllocateFixedArray\" builtin instead (which would be cheaper to call), but that would be a separate CL. Should I change the TODO accordingly?",
+      "parentUuid": "b7b73f59_8777dc84",
+      "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
