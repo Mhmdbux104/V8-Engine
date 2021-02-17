@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86015898_029b48ed",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-02-17T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc5f8e6_02482267",
+      "range": {
+        "startLine": 249,
+        "startChar": 12,
+        "endLine": 249,
+        "endChar": 55
+      },
+      "revId": "ec5ee1665709ffc105e0b90d5d5d35ea34e22d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2526f74_2ef3bc6a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-17T13:31:16Z",
       "side": 1,
       "message": "Or Clemens or some wasm group email? Could you ask him?",
+      "range": {
+        "startLine": 255,
+        "startChar": 17,
+        "endLine": 255,
+        "endChar": 66
+      },
+      "revId": "ec5ee1665709ffc105e0b90d5d5d35ea34e22d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc7ca22_300f17d7",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-02-17T14:32:35Z",
+      "side": 1,
+      "message": "Done, after checking with clemens he chose to be notified plus the general sheriffs.",
+      "parentUuid": "d2526f74_2ef3bc6a",
       "range": {
         "startLine": 255,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "789741d6_b439eb3e",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-02-17T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae7148b_e9d2ec2c",
+      "range": {
+        "startLine": 207,
+        "startChar": 12,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "ec5ee1665709ffc105e0b90d5d5d35ea34e22d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1350b277_1771a452",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-17T13:31:16Z",
       "side": 1,
       "message": "Like this you add it to CQ immediately without knowing if the builder is red or green. As a first step it requires also:\n\"includable_only\": \"true\"\n\nAdding to CQ is possible later, but should be made explicit in requests. The docu should be made clearer around this.",
+      "range": {
+        "startLine": 209,
+        "startChar": 20,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "ec5ee1665709ffc105e0b90d5d5d35ea34e22d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0779e02e_66ddcb2e",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-02-17T14:32:35Z",
+      "side": 1,
+      "message": "Done, will address that in the documentation.",
+      "parentUuid": "1350b277_1771a452",
       "range": {
         "startLine": 209,
         "startChar": 20,
