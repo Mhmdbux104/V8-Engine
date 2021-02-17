@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018adb5a_1484be7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1242162
+      },
+      "writtenOn": "2021-02-17T15:22:18Z",
+      "side": 1,
+      "message": "Thank you for the feedback. I have updated the patch according to your suggestion.",
+      "revId": "a75a4f565c9be60354f64d0ba09c5505049c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
