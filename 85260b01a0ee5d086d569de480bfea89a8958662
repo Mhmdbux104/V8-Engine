@@ -16,6 +16,40 @@
       "message": "Hi Marja PTAL.",
       "revId": "85260b01a0ee5d086d569de480bfea89a8958662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7be4ee8_58d679cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2021-02-17T00:33:17Z",
+      "side": 1,
+      "message": "Drive-by thank you for fixing the benchmarks build!",
+      "revId": "85260b01a0ee5d086d569de480bfea89a8958662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356ef296_d40625ea",
+        "filename": "test/benchmarks/cpp/cppgc/trace_perf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163599
+      },
+      "writtenOn": "2021-02-17T00:33:17Z",
+      "side": 1,
+      "message": "I think this is header needed because cppgc::Persistent\u003cHolder\u003e is used in BENCHMARK_F(Trace, Dynamic).",
+      "revId": "85260b01a0ee5d086d569de480bfea89a8958662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
