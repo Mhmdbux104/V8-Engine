@@ -381,7 +381,8 @@ void FeedbackVector::SaturatingIncrementProfilerTicks() {
 
 // static
 void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
-                                      Handle<Code> code) {
+                                      Handle<Code> code,
+                                      FeedbackCell feedback_cell) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
   // We should only set optimized code only when there is no valid optimized
   // code or we are tiering up.
@@ -399,6 +400,10 @@ void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
   state = OptimizationTierBits::update(state, GetTierForCodeKind(code->kind()));
   state = OptimizationMarkerBits::update(state, OptimizationMarker::kNone);
   vector->set_flags(state);
+  if (V8_UNLIKELY(FLAG_turboprop)) {
+    feedback_cell.set_interrupt_budget(FLAG_interrupt_budget *
+                                       FLAG_ticks_scale_factor_for_top_tier);
+  }
 }
 
 void FeedbackVector::ClearOptimizedCode() {
@@ -434,10 +439,13 @@ void FeedbackVector::InitializeOptimizationState() {
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
-    SharedFunctionInfo shared, const char* reason) {
+    FeedbackCell feedback_cell, SharedFunctionInfo shared, const char* reason) {
   MaybeObject slot = maybe_optimized_code();
   if (slot->IsCleared()) {
     ClearOptimizationTier();
+    if (V8_UNLIKELY(FLAG_turboprop)) {
+      feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
+    }
     return;
   }
 
@@ -448,6 +456,9 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
       code.set_deopt_already_counted(true);
     }
     ClearOptimizedCode();
+    if (V8_UNLIKELY(FLAG_turboprop)) {
+      feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
+    }
   }
 }
 
