@@ -16,6 +16,23 @@
       "message": "PTAL!\n1. Moved the enum to base.tq, since the other tq files need to access it.\n2. Created a dumb UpdateFeedbackModeEqual function for the Torque compiler to be happy. Not sure if there is a better way to do it. I can add \u0027extends uint8\u0027, but then the C++ compiler complains that UpdateFeedbackMode is not uint8_t.",
       "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fca6ba8_1fb13894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T08:59:59Z",
+      "side": 1,
+      "message": "Nico, PTAL with a Torque eye, particularly at Victor\u0027s comment about the awkwardness of UpdateFeedbackModeEqual",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
