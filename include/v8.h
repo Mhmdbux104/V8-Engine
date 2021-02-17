@@ -3332,8 +3332,23 @@ class V8_EXPORT String : public Name {
      */
     virtual size_t length() const = 0;
 
+    /**
+     * Returns the cached data from the underlying buffer. If the resource is
+     * uncacheable or if UpdateDataCache() was not called before, it has
+     * undefined behaviour.
+     */
+    const uint16_t* cached_data() const { return cached_data_; }
+
+    /**
+     * Update {cached_data_} with the data from the underlying buffer.
+     */
+    void UpdateDataCache() { cached_data_ = data(); }
+
    protected:
     ExternalStringResource() = default;
+
+   private:
+    const uint16_t* cached_data_ = nullptr;
   };
 
   /**
@@ -3358,8 +3373,24 @@ class V8_EXPORT String : public Name {
     virtual const char* data() const = 0;
     /** The number of Latin-1 characters in the string.*/
     virtual size_t length() const = 0;
+
+    /**
+     * Returns the cached data from the underlying buffer. If the resource is
+     * uncacheable or if UpdateDataCache() was not called before, it has
+     * undefined behaviour.
+     */
+    const char* cached_data() const { return cached_data_; }
+
+    /**
+     * Update {cached_data_} with the data from the underlying buffer.
+     */
+    void UpdateDataCache() { cached_data_ = data(); }
+
    protected:
     ExternalOneByteStringResource() = default;
+
+   private:
+    const char* cached_data_ = nullptr;
   };
 
   /**

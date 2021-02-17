@@ -868,11 +868,17 @@ DEF_GETTER(ExternalOneByteString, resource,
 }
 
 void ExternalOneByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    if (resource()->IsCacheable()) {
+      const_cast<ExternalOneByteString::Resource*>(resource())
+          ->UpdateDataCache();
+    }
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalOneByteString::SetResource(
@@ -894,7 +900,13 @@ void ExternalOneByteString::set_resource(
 
 const uint8_t* ExternalOneByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return reinterpret_cast<const uint8_t*>(resource()->data());
+  if (is_uncached() && resource()->IsCacheable()) {
+    // TODO(solanes): Teach TurboFan/CSA to not bailout to the runtime to avoid
+    // this call.
+    return reinterpret_cast<const uint8_t*>(resource()->cached_data());
+  } else {
+    return reinterpret_cast<const uint8_t*>(resource()->data());
+  }
 }
 
 uint8_t ExternalOneByteString::Get(int index) {
@@ -908,11 +920,17 @@ DEF_GETTER(ExternalTwoByteString, resource,
 }
 
 void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    if (resource()->IsCacheable()) {
+      const_cast<ExternalTwoByteString::Resource*>(resource())
+          ->UpdateDataCache();
+    }
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalTwoByteString::SetResource(
@@ -934,7 +952,13 @@ void ExternalTwoByteString::set_resource(
 
 const uint16_t* ExternalTwoByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return resource()->data();
+  if (is_uncached() && resource()->IsCacheable()) {
+    // TODO(solanes): Teach TurboFan/CSA to not bailout to the runtime to avoid
+    // this call.
+    return resource()->cached_data();
+  } else {
+    return resource()->data();
+  }
 }
 
 uint16_t ExternalTwoByteString::Get(int index) {
