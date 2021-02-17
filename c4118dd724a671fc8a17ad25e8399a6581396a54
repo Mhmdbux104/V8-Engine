@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82badaf_99df48b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-17T13:52:05Z",
+      "side": 1,
+      "message": "Looks good in principal, but I don\u0027t know much about the exception handling proposal, and if the code you generate here makes sense.",
+      "revId": "c4118dd724a671fc8a17ad25e8399a6581396a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851831bf_e783f334",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-17T13:52:05Z",
+      "side": 1,
+      "message": "Is it not called \"exception section\"?",
+      "range": {
+        "startLine": 635,
+        "startChar": 10,
+        "endLine": 635,
+        "endChar": 16
+      },
+      "revId": "c4118dd724a671fc8a17ad25e8399a6581396a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4eabf1_f43f4862",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-17T13:52:05Z",
+      "side": 1,
+      "message": "GenerateSig is not called often, I think it\u0027s not worth a default parameter.",
+      "range": {
+        "startLine": 1826,
+        "startChar": 41,
+        "endLine": 1826,
+        "endChar": 56
+      },
+      "revId": "c4118dd724a671fc8a17ad25e8399a6581396a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a02668d_fe8366d7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-17T13:52:05Z",
+      "side": 1,
+      "message": "why {num_tags} and not {num_exceptions}?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 8,
+        "endLine": 1870,
+        "endChar": 17
+      },
+      "revId": "c4118dd724a671fc8a17ad25e8399a6581396a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
