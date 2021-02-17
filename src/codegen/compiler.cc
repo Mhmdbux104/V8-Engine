@@ -642,7 +642,7 @@ ExecuteSingleUnoptimizedCompilationJob(
     ParseInfo* parse_info, FunctionLiteral* literal,
     AccountingAllocator* allocator,
     std::vector<FunctionLiteral*>* eager_inner_literals,
-    LocalIsolate* local_isolate) {
+    LocalIsolate* local_isolate, int counter) {
   if (UseAsmWasm(literal, parse_info->flags().is_asm_wasm_broken())) {
     std::unique_ptr<UnoptimizedCompilationJob> asm_job(
         AsmJs::NewCompilationJob(parse_info, literal, allocator));
@@ -655,9 +655,16 @@ ExecuteSingleUnoptimizedCompilationJob(
     // with a validation error or another error that could be solve by falling
     // through to standard unoptimized compile.
   }
+  LocalIsolate* used_local_isolate = nullptr;
+
+  if (counter % 2 == 0) {
+    used_local_isolate = local_isolate;
+  }
+
   std::unique_ptr<UnoptimizedCompilationJob> job(
       interpreter::Interpreter::NewCompilationJob(
-          parse_info, literal, allocator, eager_inner_literals, local_isolate));
+          parse_info, literal, allocator, eager_inner_literals,
+          used_local_isolate));
 
   if (job->ExecuteJob() != CompilationJob::SUCCEEDED) {
     // Compilation failed, return null.
@@ -678,7 +685,7 @@ bool RecursivelyExecuteUnoptimizedCompilationJobs(
   DCHECK_NULL(LocalHeap::Current());
   std::unique_ptr<UnoptimizedCompilationJob> job =
       ExecuteSingleUnoptimizedCompilationJob(parse_info, literal, allocator,
-                                             &eager_inner_literals, nullptr);
+                                             &eager_inner_literals, nullptr, 0);
 
   if (!job) return false;
 
@@ -707,6 +714,7 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
 
   std::vector<FunctionLiteral*> functions_to_compile;
   functions_to_compile.push_back(parse_info->literal());
+  int counter = 0;
 
   while (!functions_to_compile.empty()) {
     FunctionLiteral* literal = functions_to_compile.back();
@@ -716,9 +724,9 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
     if (shared_info->is_compiled()) continue;
 
     std::unique_ptr<UnoptimizedCompilationJob> job =
-        ExecuteSingleUnoptimizedCompilationJob(parse_info, literal, allocator,
-                                               &functions_to_compile,
-                                               isolate->AsLocalIsolate());
+        ExecuteSingleUnoptimizedCompilationJob(
+            parse_info, literal, allocator, &functions_to_compile,
+            isolate->AsLocalIsolate(), counter);
 
     if (!job) return false;
 
@@ -753,6 +761,8 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
             isolate, shared_info, std::move(job));
         break;
     }
+
+    counter++;
   }
 
   // Report any warnings generated during compilation.
