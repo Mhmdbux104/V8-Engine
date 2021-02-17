@@ -868,11 +868,17 @@ DEF_GETTER(ExternalOneByteString, resource,
 }
 
 void ExternalOneByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    // TODO(solanes): Use a set_cached_data method.
+    auto non_const_resource =
+        const_cast<ExternalOneByteString::Resource*>(resource());
+    non_const_resource->cached_data_ = resource()->data();
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalOneByteString::SetResource(
@@ -894,7 +900,13 @@ void ExternalOneByteString::set_resource(
 
 const uint8_t* ExternalOneByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return reinterpret_cast<const uint8_t*>(resource()->data());
+  // TODO(solanes): Remember to disallow internalization of those with
+  // uncachable resources.
+  if (is_uncached() && resource()->IsCacheable()) {
+    return reinterpret_cast<const uint8_t*>(resource()->cached_data_);
+  } else {
+    return reinterpret_cast<const uint8_t*>(resource()->data());
+  }
 }
 
 uint8_t ExternalOneByteString::Get(int index) {
@@ -908,11 +920,18 @@ DEF_GETTER(ExternalTwoByteString, resource,
 }
 
 void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
-  if (is_uncached()) return;
   DisallowGarbageCollection no_gc;
-  WriteExternalPointerField(kResourceDataOffset, isolate,
-                            reinterpret_cast<Address>(resource()->data()),
-                            kExternalStringResourceDataTag);
+  if (is_uncached()) {
+    // TODO(solanes): Use a set_cached_data method.
+    auto non_const_resource =
+        const_cast<ExternalTwoByteString::Resource*>(resource());
+    non_const_resource->cached_data_ =
+        reinterpret_cast<const char*>(resource()->data());
+  } else {
+    WriteExternalPointerField(kResourceDataOffset, isolate,
+                              reinterpret_cast<Address>(resource()->data()),
+                              kExternalStringResourceDataTag);
+  }
 }
 
 void ExternalTwoByteString::SetResource(
@@ -934,7 +953,13 @@ void ExternalTwoByteString::set_resource(
 
 const uint16_t* ExternalTwoByteString::GetChars() {
   DisallowGarbageCollection no_gc;
-  return resource()->data();
+  // TODO(solanes): Remember to disallow internalization of those with
+  // uncachable resources.
+  if (is_uncached() && resource()->IsCacheable()) {
+    return reinterpret_cast<const uint16_t*>(resource()->cached_data_);
+  } else {
+    return resource()->data();
+  }
 }
 
 uint16_t ExternalTwoByteString::Get(int index) {
