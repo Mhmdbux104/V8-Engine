@@ -62,7 +62,7 @@ class SweeperTest : public testing::TestWithHeap {
     header.TryMarkAtomic();
   }
 
-  PageBackend* GetBackend() { return Heap::From(GetHeap())->page_backend(); }
+  PageBackend& GetBackend() { return Heap::From(GetHeap())->page_backend(); }
 };
 
 }  // namespace
@@ -96,7 +96,7 @@ TEST_F(SweeperTest, DontSweepMarkedNormalObject) {
   EXPECT_EQ(0u, g_destructor_callcount);
   // Check that page is returned back to the space.
   EXPECT_NE(space->end(), std::find(space->begin(), space->end(), page));
-  EXPECT_NE(nullptr, GetBackend()->Lookup(reinterpret_cast<Address>(object)));
+  EXPECT_NE(nullptr, GetBackend().Lookup(reinterpret_cast<Address>(object)));
 }
 
 TEST_F(SweeperTest, SweepUnmarkedLargeObject) {
@@ -114,7 +114,7 @@ TEST_F(SweeperTest, SweepUnmarkedLargeObject) {
   EXPECT_EQ(1u, g_destructor_callcount);
   // Check that page is gone.
   EXPECT_EQ(space->end(), std::find(space->begin(), space->end(), page));
-  EXPECT_EQ(nullptr, GetBackend()->Lookup(reinterpret_cast<Address>(object)));
+  EXPECT_EQ(nullptr, GetBackend().Lookup(reinterpret_cast<Address>(object)));
 }
 
 TEST_F(SweeperTest, DontSweepMarkedLargeObject) {
@@ -133,7 +133,7 @@ TEST_F(SweeperTest, DontSweepMarkedLargeObject) {
   EXPECT_EQ(0u, g_destructor_callcount);
   // Check that page is returned back to the space.
   EXPECT_NE(space->end(), std::find(space->begin(), space->end(), page));
-  EXPECT_NE(nullptr, GetBackend()->Lookup(reinterpret_cast<Address>(object)));
+  EXPECT_NE(nullptr, GetBackend().Lookup(reinterpret_cast<Address>(object)));
 }
 
 TEST_F(SweeperTest, SweepMultipleObjectsOnPage) {

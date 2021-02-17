@@ -24,7 +24,7 @@ namespace {
 class PageTest : public testing::TestWithHeap {
  public:
   RawHeap& GetRawHeap() { return Heap::From(GetHeap())->raw_heap(); }
-  PageBackend* GetPageBackend() {
+  PageBackend& GetPageBackend() {
     return Heap::From(GetHeap())->page_backend();
   }
 };
@@ -185,11 +185,11 @@ TEST_F(PageTest, HeapObjectHeaderOnLargePageIndexing) {
 
 TEST_F(PageTest, NormalPageCreationDestruction) {
   RawHeap& heap = GetRawHeap();
-  const PageBackend* backend = Heap::From(GetHeap())->page_backend();
+  const PageBackend& backend = Heap::From(GetHeap())->page_backend();
   auto* space = static_cast<NormalPageSpace*>(
       heap.Space(RawHeap::RegularSpaceType::kNormal1));
-  auto* page = NormalPage::Create(GetPageBackend(), space);
-  EXPECT_NE(nullptr, backend->Lookup(page->PayloadStart()));
+  auto* page = NormalPage::Create(&GetPageBackend(), space);
+  EXPECT_NE(nullptr, backend.Lookup(page->PayloadStart()));
 
   space->AddPage(page);
   EXPECT_NE(space->end(), std::find(space->begin(), space->end(), page));
@@ -204,17 +204,17 @@ TEST_F(PageTest, NormalPageCreationDestruction) {
   space->RemovePage(page);
   EXPECT_EQ(space->end(), std::find(space->begin(), space->end(), page));
   NormalPage::Destroy(page);
-  EXPECT_EQ(nullptr, backend->Lookup(page->PayloadStart()));
+  EXPECT_EQ(nullptr, backend.Lookup(page->PayloadStart()));
 }
 
 TEST_F(PageTest, LargePageCreationDestruction) {
   constexpr size_t kObjectSize = 2 * kLargeObjectSizeThreshold;
   RawHeap& heap = GetRawHeap();
-  const PageBackend* backend = Heap::From(GetHeap())->page_backend();
+  const PageBackend& backend = Heap::From(GetHeap())->page_backend();
   auto* space = static_cast<LargePageSpace*>(
       heap.Space(RawHeap::RegularSpaceType::kLarge));
-  auto* page = LargePage::Create(GetPageBackend(), space, kObjectSize);
-  EXPECT_NE(nullptr, backend->Lookup(page->PayloadStart()));
+  auto* page = LargePage::Create(&GetPageBackend(), space, kObjectSize);
+  EXPECT_NE(nullptr, backend.Lookup(page->PayloadStart()));
 
   space->AddPage(page);
   EXPECT_NE(space->end(), std::find(space->begin(), space->end(), page));
@@ -222,7 +222,7 @@ TEST_F(PageTest, LargePageCreationDestruction) {
   space->RemovePage(page);
   EXPECT_EQ(space->end(), std::find(space->begin(), space->end(), page));
   LargePage::Destroy(page);
-  EXPECT_EQ(nullptr, backend->Lookup(page->PayloadStart()));
+  EXPECT_EQ(nullptr, backend.Lookup(page->PayloadStart()));
 }
 
 #if DEBUG
@@ -231,14 +231,14 @@ TEST_F(PageTest, UnsweptPageDestruction) {
   {
     auto* space = static_cast<NormalPageSpace*>(
         heap.Space(RawHeap::RegularSpaceType::kNormal1));
-    auto* page = NormalPage::Create(GetPageBackend(), space);
+    auto* page = NormalPage::Create(&GetPageBackend(), space);
     space->AddPage(page);
     EXPECT_DEATH_IF_SUPPORTED(NormalPage::Destroy(page), "");
   }
   {
     auto* space = static_cast<LargePageSpace*>(
         heap.Space(RawHeap::RegularSpaceType::kLarge));
-    auto* page = LargePage::Create(GetPageBackend(), space,
+    auto* page = LargePage::Create(&GetPageBackend(), space,
                                    2 * kLargeObjectSizeThreshold);
     space->AddPage(page);
     EXPECT_DEATH_IF_SUPPORTED(LargePage::Destroy(page), "");

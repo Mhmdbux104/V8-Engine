@@ -17,6 +17,7 @@
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
@@ -56,7 +57,6 @@ namespace testing {
 class TestWithHeap;
 }  // namespace testing
 
-class PageBackend;
 class PreFinalizerHandler;
 
 // Base class for heap implementations.
@@ -86,8 +86,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   cppgc::Platform* platform() { return platform_.get(); }
   const cppgc::Platform* platform() const { return platform_.get(); }
 
-  PageBackend* page_backend() { return page_backend_.get(); }
-  const PageBackend* page_backend() const { return page_backend_.get(); }
+  PageBackend& page_backend() { return page_backend_; }
+  const PageBackend& page_backend() const { return page_backend_; }
 
   StatsCollector& stats_collector() { return stats_collector_; }
   const StatsCollector& stats_collector() const { return stats_collector_; }
@@ -171,7 +171,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 #if defined(CPPGC_CAGED_HEAP)
   CagedHeap caged_heap_;
 #endif
-  std::unique_ptr<PageBackend> page_backend_;
+  PageBackend page_backend_;
 
   std::unique_ptr<heap::base::Stack> stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
