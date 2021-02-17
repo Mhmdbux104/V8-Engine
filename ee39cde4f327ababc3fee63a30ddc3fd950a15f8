@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5341e257_a246068e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-17T13:03:29Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b73f59_8777dc84",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-17T13:03:29Z",
+      "side": 1,
+      "message": "Now that all this function does is allocate a FixedArray, I think we can replace it with a direct call to the AllocateFixedArray builtin.",
+      "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
