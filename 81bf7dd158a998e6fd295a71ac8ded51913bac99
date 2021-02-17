@@ -67,6 +67,24 @@
       "message": "Thanks for looking into this. I am not sure I fully understand why assertTrue deopts. Is it because assertTrue gets a feedback vector just before we optimize f25 and then we end up inlining with uninitialized feedback which causes deopt?\n\nIf that\u0027s the case, I wonder --no-lazy-feedback-allocation is a better fix here? I don\u0027t think any functions are testing inlining so --noturbo-inlining should be OK too. Though I haven\u0027t looked at the test in detail.",
       "revId": "81bf7dd158a998e6fd295a71ac8ded51913bac99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7f769c_22d51a1c",
+        "filename": "test/mjsunit/es6/block-let-crankshaft-sloppy.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-17T15:28:46Z",
+      "side": 1,
+      "message": "Correct, --no-lazy-feedback-allocation works too. Updated.",
+      "parentUuid": "ec229b71_2eae8f67",
+      "revId": "81bf7dd158a998e6fd295a71ac8ded51913bac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
