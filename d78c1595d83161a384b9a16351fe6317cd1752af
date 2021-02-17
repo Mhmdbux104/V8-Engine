@@ -299,6 +299,24 @@
       "parentUuid": "675fc74d_5cb1360f",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76e6f8c_a8518e67",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T15:50:15Z",
+      "side": 1,
+      "message": "I was actually meaning add a flag like --turbo-filter, which limits baselining to only those functions (like --turbo-filter, not like --trace-turbo-filter). This can be a followup, but I think we should do it as it\u0027s really useful for debugging.",
+      "parentUuid": "4a189a4a_1264ab08",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
