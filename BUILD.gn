@@ -6011,3 +6011,17 @@ if (!build_with_chromium && v8_use_perfetto) {
     ]
   }
 }  # if (!build_with_chromium && v8_use_perfetto)
+
+action("fako") {
+  script = "fake.py"
+  outputs = [ "$target_gen_dir/weird/weird.h" ]
+  args = [ rebase_path("$target_gen_dir/weird/weird.h", root_build_dir) ]
+}
+
+executable("fakexe") {
+  include_dirs = ["$target_gen_dir/weird"]
+  deps = [
+    #":fako"
+  ]
+  sources = [ "fake.cc" ]
+}
