@@ -217,20 +217,41 @@ BreakIterator::BreakIterator(Handle<DebugInfo> debug_info)
 }
 
 int BreakIterator::BreakIndexFromPosition(int source_position) {
-  int distance = kMaxInt;
-  int closest_break = break_index();
+  // TODO(crbug.com/901819): When there's no exact match, we
+  // should always pick the first match (in execution order)
+  // to ensure that when setting a breakpoint on a line, we
+  // really break as early as possible in that line. With
+  // generators that's currently broken because of the way
+  // the implicit yield is handled, this will be fixed in
+  // a follow up CL.
+  if (IsGeneratorFunction(debug_info_->shared().kind()) ||
+      IsModule(debug_info_->shared().kind())) {
+    int distance = kMaxInt;
+    int closest_break = break_index();
+    while (!Done()) {
+      int next_position = position();
+      if (source_position <= next_position &&
+          next_position - source_position < distance) {
+        closest_break = break_index();
+        distance = next_position - source_position;
+        if (distance == 0) break;
+      }
+      Next();
+    }
+    return closest_break;
+  }
+  int first_break = break_index();
+  bool first = true;
   while (!Done()) {
     int next_position = position();
-    if (source_position <= next_position &&
-        next_position - source_position < distance) {
-      closest_break = break_index();
-      distance = next_position - source_position;
-      // Check whether we can't get any closer.
-      if (distance == 0) break;
+    if (source_position == next_position) return break_index();
+    if (source_position <= next_position && first) {
+      first_break = break_index();
+      first = false;
     }
     Next();
   }
-  return closest_break;
+  return first_break;
 }
 
 void BreakIterator::Next() {
@@ -659,9 +680,35 @@ bool Debug::SetBreakPointForScript(Handle<Script> script,
       FindSharedFunctionInfoInScript(script, *source_position);
   if (result->IsUndefined(isolate_)) return false;
 
-  // Set the breakpoint in the function.
-  auto shared = Handle<SharedFunctionInfo>::cast(result);
-  return SetBreakpoint(shared, break_point, source_position);
+  // Make sure the function has set up the debug info.
+  Handle<SharedFunctionInfo> shared = Handle<SharedFunctionInfo>::cast(result);
+  if (!EnsureBreakInfo(shared)) return false;
+  PrepareFunctionForDebugExecution(shared);
+
+  // Find position within function. The script position might be before the
+  // source position of the first function.
+  if (shared->StartPosition() > *source_position) {
+    *source_position = shared->StartPosition();
+  }
+
+  Handle<DebugInfo> debug_info(shared->GetDebugInfo(), isolate_);
+
+  // Find breakable position returns first breakable position after
+  // *source_position, it can return 0 if no break location is found after
+  // *source_position.
+  int breakable_position = FindBreakablePosition(debug_info, *source_position);
+  if (breakable_position < *source_position) return false;
+  *source_position = breakable_position;
+
+  DebugInfo::SetBreakPoint(isolate_, debug_info, *source_position, break_point);
+  // At least one active break point now.
+  DCHECK_LT(0, debug_info->GetBreakPointCount(isolate_));
+
+  ClearBreakPoints(debug_info);
+  ApplyBreakPoints(debug_info);
+
+  feature_tracker()->Track(DebugFeatureTracker::kBreakPoint);
+  return true;
 }
 
 int Debug::FindBreakablePosition(Handle<DebugInfo> debug_info,
