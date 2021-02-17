@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6489bd9_d22b7fba",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:55:34Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll add --sparkplug to mjsunit/baseline/*",
+      "parentUuid": "e8952760_f282040a",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2b39295_5c70fc81",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "I think it makes sense to have separate baseline flags for these, WDYT?",
       "parentUuid": "63270398_7d76ec26",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675fc74d_5cb1360f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:55:34Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ll add it.",
+      "parentUuid": "ea35c355_24120670",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
