@@ -67,6 +67,24 @@
       "message": "In the case you describe, how would FinishEmittedInstructions be called? Twice with the same instruction_start? In that case, is it correct to reverse the trailing region twice?",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e80767b_f7fe0305",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T08:31:09Z",
+      "side": 1,
+      "message": "As far as I can see, we should never call FinishEmittedInstructions twice with the same instruction_start, so this should not be an issue.\n\nThat said, I don\u0027t really understand what\u0027s going on here, I just saw that this little change fixes my problem. Without that, the follow-up CL generates two consecutive calls which should have different source positions, but the source position table contains the PC of the second call twice:\n[...]\n0x388ee467d426    66  e875feffff     call 0x388ee467d2a0     ;; wasm stub: WasmThrow\n0x388ee467d42b    6b  e850feffff     call 0x388ee467d280     ;; wasm stub: WasmStackGuard\n[...]\nSource positions:\n pc offset  position\n        6b         5\n        6b         0\n\nThe first call is a throwing call, connected to the end node via a Throw node.",
+      "parentUuid": "577bb383_8468e3fd",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
