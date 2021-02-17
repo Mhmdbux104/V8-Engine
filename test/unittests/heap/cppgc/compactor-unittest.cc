@@ -126,12 +126,12 @@ namespace internal {
 
 TEST_F(CompactorTest, NothingToCompact) {
   StartCompaction();
-  heap()->stats_collector()->NotifyMarkingStarted(
+  heap()->stats_collector().NotifyMarkingStarted(
       GarbageCollector::Config::CollectionType::kMajor,
       GarbageCollector::Config::IsForcedGC::kNotForced);
-  heap()->stats_collector()->NotifyMarkingCompleted(0);
+  heap()->stats_collector().NotifyMarkingCompleted(0);
   FinishCompaction();
-  heap()->stats_collector()->NotifySweepingCompleted();
+  heap()->stats_collector().NotifySweepingCompleted();
 }
 
 TEST_F(CompactorTest, CancelledNothingToCompact) {

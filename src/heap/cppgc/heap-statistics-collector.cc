@@ -93,7 +93,7 @@ HeapStatistics HeapStatisticsCollector::CollectStatistics(HeapBase* heap) {
   Traverse(&heap->raw_heap());
   FinalizeSpace(current_stats_, &current_space_stats_, &current_page_stats_);
 
-  DCHECK_EQ(heap->stats_collector()->allocated_memory_size(),
+  DCHECK_EQ(heap->stats_collector().allocated_memory_size(),
             stats.physical_size_bytes);
   return stats;
 }

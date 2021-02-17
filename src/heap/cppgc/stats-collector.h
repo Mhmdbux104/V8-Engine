@@ -154,7 +154,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
 
    public:
     template <typename... Args>
-    InternalScope(StatsCollector* stats_collector, ScopeIdType scope_id,
+    InternalScope(StatsCollector& stats_collector, ScopeIdType scope_id,
                   Args... args)
         : stats_collector_(stats_collector),
           start_time_(v8::base::TimeTicks::Now()),
@@ -203,7 +203,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
 
     inline void IncreaseScopeTime();
 
-    StatsCollector* const stats_collector_;
+    StatsCollector& stats_collector_;
     v8::base::TimeTicks start_time_;
     const ScopeIdType scope_id_;
   };
@@ -370,7 +370,7 @@ void StatsCollector::InternalScope<trace_category,
                                    scope_category>::StartTraceImpl() {
   TRACE_EVENT_BEGIN0(
       TraceCategory(),
-      GetScopeName(scope_id_, stats_collector_->current_.collection_type));
+      GetScopeName(scope_id_, stats_collector_.current_.collection_type));
 }
 
 template <StatsCollector::TraceCategory trace_category,
@@ -380,7 +380,7 @@ void StatsCollector::InternalScope<
     trace_category, scope_category>::StartTraceImpl(const char* k1, Value1 v1) {
   TRACE_EVENT_BEGIN1(
       TraceCategory(),
-      GetScopeName(scope_id_, stats_collector_->current_.collection_type), k1,
+      GetScopeName(scope_id_, stats_collector_.current_.collection_type), k1,
       v1);
 }
 
@@ -392,7 +392,7 @@ void StatsCollector::InternalScope<
                                                     const char* k2, Value2 v2) {
   TRACE_EVENT_BEGIN2(
       TraceCategory(),
-      GetScopeName(scope_id_, stats_collector_->current_.collection_type), k1,
+      GetScopeName(scope_id_, stats_collector_.current_.collection_type), k1,
       v1, k2, v2);
 }
 
@@ -402,16 +402,16 @@ void StatsCollector::InternalScope<trace_category,
                                    scope_category>::StopTraceImpl() {
   TRACE_EVENT_END2(
       TraceCategory(),
-      GetScopeName(scope_id_, stats_collector_->current_.collection_type),
-      "epoch", stats_collector_->current_.epoch, "forced",
-      stats_collector_->current_.is_forced_gc == IsForcedGC::kForced);
+      GetScopeName(scope_id_, stats_collector_.current_.collection_type),
+      "epoch", stats_collector_.current_.epoch, "forced",
+      stats_collector_.current_.is_forced_gc == IsForcedGC::kForced);
 }
 
 template <StatsCollector::TraceCategory trace_category,
           StatsCollector::ScopeContext scope_category>
 void StatsCollector::InternalScope<trace_category,
                                    scope_category>::IncreaseScopeTime() {
-  DCHECK_NE(GarbageCollectionState::kNotRunning, stats_collector_->gc_state_);
+  DCHECK_NE(GarbageCollectionState::kNotRunning, stats_collector_.gc_state_);
   // Only record top level scopes.
   if (static_cast<int>(scope_id_) >=
       (scope_category == kMutatorThread
@@ -420,9 +420,9 @@ void StatsCollector::InternalScope<trace_category,
     return;
   v8::base::TimeDelta time = v8::base::TimeTicks::Now() - start_time_;
   if (scope_category == StatsCollector::ScopeContext::kMutatorThread) {
-    stats_collector_->current_.scope_data[scope_id_] += time;
-    if (stats_collector_->metric_recorder_)
-      stats_collector_->RecordHistogramSample(scope_id_, time);
+    stats_collector_.current_.scope_data[scope_id_] += time;
+    if (stats_collector_.metric_recorder_)
+      stats_collector_.RecordHistogramSample(scope_id_, time);
     return;
   }
   // scope_category == StatsCollector::ScopeContext::kConcurrentThread
@@ -430,7 +430,7 @@ void StatsCollector::InternalScope<trace_category,
   const int64_t us = time.InMicroseconds();
   DCHECK_LE(us, std::numeric_limits<Atomic32>::max());
   v8::base::Relaxed_AtomicIncrement(
-      &stats_collector_->current_.concurrent_scope_data[scope_id_],
+      &stats_collector_.current_.concurrent_scope_data[scope_id_],
       static_cast<Atomic32>(us));
 }
 

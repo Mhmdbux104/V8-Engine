@@ -77,7 +77,7 @@ class V8_NODISCARD CppgcTracingScopesTest : public testing::TestWithHeap {
     DelegatingTracingControllerImpl::check_expectations = false;
     GetMarkerRef()->FinishMarking(Config::StackState::kNoHeapPointers);
     GetMarkerRef().reset();
-    Heap::From(GetHeap())->stats_collector()->NotifySweepingCompleted();
+    Heap::From(GetHeap())->stats_collector().NotifySweepingCompleted();
   }
 
   void ResetDelegatingTracingController(const char* expected_name = nullptr) {
@@ -225,14 +225,14 @@ TEST_F(CppgcTracingScopesTest, CheckScopeArgs) {
 }
 
 TEST_F(CppgcTracingScopesTest, InitalScopesAreZero) {
-  StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
-  stats_collector->NotifyMarkingStarted(
+  StatsCollector& stats_collector = Heap::From(GetHeap())->stats_collector();
+  stats_collector.NotifyMarkingStarted(
       GarbageCollector::Config::CollectionType::kMajor,
       GarbageCollector::Config::IsForcedGC::kNotForced);
-  stats_collector->NotifyMarkingCompleted(0);
-  stats_collector->NotifySweepingCompleted();
+  stats_collector.NotifyMarkingCompleted(0);
+  stats_collector.NotifySweepingCompleted();
   const StatsCollector::Event& event =
-      stats_collector->GetPreviousEventForTesting();
+      stats_collector.GetPreviousEventForTesting();
   for (int i = 0; i < StatsCollector::kNumHistogramScopeIds; ++i) {
     EXPECT_TRUE(event.scope_data[i].IsZero());
   }
@@ -244,8 +244,8 @@ TEST_F(CppgcTracingScopesTest, InitalScopesAreZero) {
 TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
   for (int scope_id = 0; scope_id < StatsCollector::kNumHistogramScopeIds;
        ++scope_id) {
-    StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
-    stats_collector->NotifyMarkingStarted(
+    StatsCollector& stats_collector = Heap::From(GetHeap())->stats_collector();
+    stats_collector.NotifyMarkingStarted(
         GarbageCollector::Config::CollectionType::kMajor,
         GarbageCollector::Config::IsForcedGC::kNotForced);
     DelegatingTracingControllerImpl::check_expectations = false;
@@ -258,10 +258,10 @@ TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
         // Force time to progress before destroying scope.
       }
     }
-    stats_collector->NotifyMarkingCompleted(0);
-    stats_collector->NotifySweepingCompleted();
+    stats_collector.NotifyMarkingCompleted(0);
+    stats_collector.NotifySweepingCompleted();
     const StatsCollector::Event& event =
-        stats_collector->GetPreviousEventForTesting();
+        stats_collector.GetPreviousEventForTesting();
     for (int i = 0; i < StatsCollector::kNumHistogramScopeIds; ++i) {
       if (i == scope_id)
         EXPECT_LT(v8::base::TimeDelta(), event.scope_data[i]);
@@ -277,8 +277,8 @@ TEST_F(CppgcTracingScopesTest, TestIndividualScopes) {
 TEST_F(CppgcTracingScopesTest, TestIndividualConcurrentScopes) {
   for (int scope_id = 0;
        scope_id < StatsCollector::kNumHistogramConcurrentScopeIds; ++scope_id) {
-    StatsCollector* stats_collector = Heap::From(GetHeap())->stats_collector();
-    stats_collector->NotifyMarkingStarted(
+    StatsCollector& stats_collector = Heap::From(GetHeap())->stats_collector();
+    stats_collector.NotifyMarkingStarted(
         GarbageCollector::Config::CollectionType::kMajor,
         GarbageCollector::Config::IsForcedGC::kNotForced);
     DelegatingTracingControllerImpl::check_expectations = false;
@@ -291,10 +291,10 @@ TEST_F(CppgcTracingScopesTest, TestIndividualConcurrentScopes) {
         // Force time to progress before destroying scope.
       }
     }
-    stats_collector->NotifyMarkingCompleted(0);
-    stats_collector->NotifySweepingCompleted();
+    stats_collector.NotifyMarkingCompleted(0);
+    stats_collector.NotifySweepingCompleted();
     const StatsCollector::Event& event =
-        stats_collector->GetPreviousEventForTesting();
+        stats_collector.GetPreviousEventForTesting();
     for (int i = 0; i < StatsCollector::kNumHistogramScopeIds; ++i) {
       EXPECT_TRUE(event.scope_data[i].IsZero());
     }

@@ -204,7 +204,7 @@ CppHeap::CppHeap(
   // Enter no GC scope. `AttachIsolate()` removes this and allows triggering
   // garbage collections.
   no_gc_scope_++;
-  stats_collector()->RegisterObserver(this);
+  stats_collector().RegisterObserver(this);
 }
 
 CppHeap::~CppHeap() {

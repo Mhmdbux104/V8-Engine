@@ -114,7 +114,7 @@ NormalPage* NormalPage::Create(PageBackend* page_backend,
   void* memory = page_backend->AllocateNormalPageMemory(space->index());
   auto* normal_page = new (memory) NormalPage(space->raw_heap()->heap(), space);
   normal_page->SynchronizedStore();
-  normal_page->heap()->stats_collector()->NotifyAllocatedMemory(kPageSize);
+  normal_page->heap()->stats_collector().NotifyAllocatedMemory(kPageSize);
   return normal_page;
 }
 
@@ -125,7 +125,7 @@ void NormalPage::Destroy(NormalPage* page) {
   DCHECK_EQ(space->end(), std::find(space->begin(), space->end(), page));
   page->~NormalPage();
   PageBackend* backend = page->heap()->page_backend();
-  page->heap()->stats_collector()->NotifyFreedMemory(kPageSize);
+  page->heap()->stats_collector().NotifyFreedMemory(kPageSize);
   backend->FreeNormalPageMemory(space->index(),
                                 reinterpret_cast<Address>(page));
 }
@@ -199,7 +199,7 @@ LargePage* LargePage::Create(PageBackend* page_backend, LargePageSpace* space,
   void* memory = page_backend->AllocateLargePageMemory(allocation_size);
   LargePage* page = new (memory) LargePage(heap, space, size);
   page->SynchronizedStore();
-  page->heap()->stats_collector()->NotifyAllocatedMemory(allocation_size);
+  page->heap()->stats_collector().NotifyAllocatedMemory(allocation_size);
   return page;
 }
 
@@ -212,7 +212,7 @@ void LargePage::Destroy(LargePage* page) {
 #endif
   page->~LargePage();
   PageBackend* backend = page->heap()->page_backend();
-  page->heap()->stats_collector()->NotifyFreedMemory(
+  page->heap()->stats_collector().NotifyFreedMemory(
       AllocationSize(page->PayloadSize()));
   backend->FreeLargePageMemory(reinterpret_cast<Address>(page));
 }

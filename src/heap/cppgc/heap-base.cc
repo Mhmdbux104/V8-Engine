@@ -68,15 +68,13 @@ HeapBase::HeapBase(
       page_backend_(
           std::make_unique<PageBackend>(platform_->GetPageAllocator())),
 #endif
-      stats_collector_(std::make_unique<StatsCollector>(
-          std::move(histogram_recorder), platform_.get())),
       stack_(std::make_unique<heap::base::Stack>(
           v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>(*this)),
+      stats_collector_(std::move(histogram_recorder), platform_.get()),
       compactor_(raw_heap_),
-      object_allocator_(&raw_heap_, page_backend_.get(),
-                        stats_collector_.get()),
-      sweeper_(&raw_heap_, platform_.get(), stats_collector_.get()),
+      object_allocator_(&raw_heap_, page_backend_.get(), &stats_collector_),
+      sweeper_(&raw_heap_, platform_.get(), &stats_collector_),
       stack_support_(stack_support) {
 }
 
@@ -105,10 +103,10 @@ void HeapBase::Terminate() {
     strong_persistent_region_.ClearAllUsedNodes();
     strong_cross_thread_persistent_region_.ClearAllUsedNodes();
 
-    stats_collector()->NotifyMarkingStarted(
+    stats_collector().NotifyMarkingStarted(
         GarbageCollector::Config::CollectionType::kMajor,
         GarbageCollector::Config::IsForcedGC::kForced);
-    stats_collector()->NotifyMarkingCompleted(0);
+    stats_collector().NotifyMarkingCompleted(0);
     object_allocator().ResetLinearAllocationBuffers();
     sweeper().Start(
         {Sweeper::SweepingConfig::SweepingType::kAtomic,
@@ -123,8 +121,8 @@ void HeapBase::Terminate() {
 HeapStatistics HeapBase::CollectStatistics(
     HeapStatistics::DetailLevel detail_level) {
   if (detail_level == HeapStatistics::DetailLevel::kBrief) {
-    return {stats_collector_->allocated_memory_size(),
-            stats_collector_->allocated_object_size(),
+    return {stats_collector_.allocated_memory_size(),
+            stats_collector_.allocated_object_size(),
             HeapStatistics::DetailLevel::kBrief,
             {}};
   }

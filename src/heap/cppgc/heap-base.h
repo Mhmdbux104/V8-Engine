@@ -18,6 +18,7 @@
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
 #include "src/heap/cppgc/raw-heap.h"
+#include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
@@ -57,7 +58,6 @@ class TestWithHeap;
 
 class PageBackend;
 class PreFinalizerHandler;
-class StatsCollector;
 
 // Base class for heap implementations.
 class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
@@ -89,10 +89,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   PageBackend* page_backend() { return page_backend_.get(); }
   const PageBackend* page_backend() const { return page_backend_.get(); }
 
-  StatsCollector* stats_collector() { return stats_collector_.get(); }
-  const StatsCollector* stats_collector() const {
-    return stats_collector_.get();
-  }
+  StatsCollector& stats_collector() { return stats_collector_; }
+  const StatsCollector& stats_collector() const { return stats_collector_; }
 
 #if defined(CPPGC_CAGED_HEAP)
   CagedHeap& caged_heap() { return caged_heap_; }
@@ -175,11 +173,11 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 #endif
   std::unique_ptr<PageBackend> page_backend_;
 
-  std::unique_ptr<StatsCollector> stats_collector_;
   std::unique_ptr<heap::base::Stack> stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
   std::unique_ptr<MarkerBase> marker_;
 
+  StatsCollector stats_collector_;
   Compactor compactor_;
   ObjectAllocator object_allocator_;
   Sweeper sweeper_;

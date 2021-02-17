@@ -47,20 +47,20 @@ MetricRecorderImpl::CppGCMainThreadIncrementalSweep
 class MetricRecorderTest : public testing::TestWithHeap {
  public:
   MetricRecorderTest() : stats(Heap::From(GetHeap())->stats_collector()) {
-    stats->SetMetricRecorderForTesting(std::make_unique<MetricRecorderImpl>());
+    stats.SetMetricRecorderForTesting(std::make_unique<MetricRecorderImpl>());
   }
 
   void StartGC() {
-    stats->NotifyMarkingStarted(
+    stats.NotifyMarkingStarted(
         GarbageCollector::Config::CollectionType::kMajor,
         GarbageCollector::Config::IsForcedGC::kNotForced);
   }
   void EndGC(size_t marked_bytes) {
-    stats->NotifyMarkingCompleted(marked_bytes);
-    stats->NotifySweepingCompleted();
+    stats.NotifyMarkingCompleted(marked_bytes);
+    stats.NotifySweepingCompleted();
   }
 
-  StatsCollector* stats;
+  StatsCollector& stats;
 };
 }  // namespace
 
@@ -303,14 +303,14 @@ TEST_F(MetricRecorderTest, ObjectSizeMetricsWithAllocations) {
   EndGC(1000);
   // Populate current event.
   StartGC();
-  stats->NotifyAllocation(300);
-  stats->NotifyAllocatedMemory(1400);
-  stats->NotifyFreedMemory(700);
-  stats->NotifyMarkingCompleted(800);
-  stats->NotifyAllocation(150);
-  stats->NotifyAllocatedMemory(1000);
-  stats->NotifyFreedMemory(400);
-  stats->NotifySweepingCompleted();
+  stats.NotifyAllocation(300);
+  stats.NotifyAllocatedMemory(1400);
+  stats.NotifyFreedMemory(700);
+  stats.NotifyMarkingCompleted(800);
+  stats.NotifyAllocation(150);
+  stats.NotifyAllocatedMemory(1000);
+  stats.NotifyFreedMemory(400);
+  stats.NotifySweepingCompleted();
   EXPECT_EQ(1300u,
             MetricRecorderImpl::CppGCFullCycle_event.objects.before_bytes);
   EXPECT_EQ(800, MetricRecorderImpl::CppGCFullCycle_event.objects.after_bytes);

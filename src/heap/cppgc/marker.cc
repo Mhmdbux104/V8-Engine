@@ -109,7 +109,7 @@ bool DrainWorklistWithBytesAndTimeDeadline(MarkingStateBase& marking_state,
 size_t GetNextIncrementalStepDuration(IncrementalMarkingSchedule& schedule,
                                       HeapBase& heap) {
   return schedule.GetNextIncrementalStepDuration(
-      heap.stats_collector()->allocated_object_size());
+      heap.stats_collector().allocated_object_size());
 }
 
 }  // namespace
@@ -209,8 +209,8 @@ void MarkerBase::StartMarking() {
           ? StatsCollector::kAtomicMark
           : StatsCollector::kIncrementalMark);
 
-  heap().stats_collector()->NotifyMarkingStarted(config_.collection_type,
-                                                 config_.is_forced_gc);
+  heap().stats_collector().NotifyMarkingStarted(config_.collection_type,
+                                                config_.is_forced_gc);
 
   is_marking_started_ = true;
   if (EnterIncrementalMarkingIfNeeded(config_, heap())) {
@@ -265,7 +265,7 @@ void MarkerBase::LeaveAtomicPause() {
                                            StatsCollector::kMarkAtomicEpilogue);
   DCHECK(!incremental_marking_handle_);
   ResetRememberedSet(heap());
-  heap().stats_collector()->NotifyMarkingCompleted(
+  heap().stats_collector().NotifyMarkingCompleted(
       // GetOverallMarkedBytes also includes concurrently marked bytes.
       schedule_.GetOverallMarkedBytes());
   is_marking_started_ = false;
