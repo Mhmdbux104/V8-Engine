@@ -59,7 +59,7 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor::Kind& k) {
 std::ostream& operator<<(std::ostream& os, const CallDescriptor& d) {
   // TODO(svenpanne) Output properties etc. and be less cryptic.
   return os << d.kind() << ":" << d.debug_name() << ":r" << d.ReturnCount()
-            << "s" << d.StackParameterCount() << "i" << d.InputCount() << "f"
+            << "s" << d.ParameterSlotCount() << "i" << d.InputCount() << "f"
             << d.FrameStateCount();
 }
 
@@ -129,7 +129,7 @@ int CallDescriptor::GetOffsetToReturns() const {
   end_of_returns = GetFirstUnusedStackSlot();
   end_of_returns += ArgumentPaddingSlots(end_of_returns);
 
-  DCHECK_EQ(end_of_returns == 0, StackParameterCount() == 0);
+  DCHECK_EQ(end_of_returns == 0, ParameterSlotCount() == 0);
   return end_of_returns;
 }
 
