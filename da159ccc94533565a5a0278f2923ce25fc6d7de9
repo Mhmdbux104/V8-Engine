@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5484958d_5aadeb94",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-02-17T21:00:07Z",
+      "side": 1,
+      "message": "Hello, this dcheck won\u0027t pass on big endian platforms. Is it safe to remove?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "da159ccc94533565a5a0278f2923ce25fc6d7de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
