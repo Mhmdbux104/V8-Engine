@@ -202,3 +202,11 @@ try_builder(
     execution_timeout = 16200,
     schedule = "with 3h interval",
 )
+
+try_builder(
+    name = "v8_linux64_builder_webassembly_disabled",
+    bucket = "try",
+    cq_properties = {"cancel_stale": False},
+    dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    use_goma = GOMA.DEFAULT,
+)
