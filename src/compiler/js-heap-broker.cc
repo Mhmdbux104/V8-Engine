@@ -165,6 +165,7 @@ class ObjectData : public ZoneObject {
            kind_ == kNeverSerializedHeapObject ||
            kind_ == kUnserializedReadOnlyHeapObject;
   }
+  bool IsNull() const { return object_->IsNull(); }
 
 #ifdef DEBUG
   enum class Usage{kUnused, kOnlyIdentityUsed, kDataUsed};
@@ -308,8 +309,7 @@ void FunctionTemplateInfoData::SerializeCallCode(JSHeapBroker* broker) {
   TraceScope tracer(broker, this,
                     "FunctionTemplateInfoData::SerializeCallCode");
   auto function_template_info = Handle<FunctionTemplateInfo>::cast(object());
-  call_code_ =
-      broker->GetOrCreateData(function_template_info->call_code(kAcquireLoad));
+  call_code_ = broker->GetOrCreateData(function_template_info->call_code());
   if (call_code_->should_access_heap()) {
     // TODO(mvstanton): When ObjectRef is in the never serialized list, this
     // code can be removed.
@@ -2895,6 +2895,8 @@ int ObjectRef::AsSmi() const {
   return Handle<Smi>::cast(object())->value();
 }
 
+bool ObjectRef::IsNull() const { return data()->IsNull(); }
+
 base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
   if (data_->should_access_heap()) {
     Handle<Map> instance_map;
@@ -3457,8 +3459,9 @@ BIMODAL_ACCESSOR_C(RegExpBoilerplateDescription, int, flags)
 
 base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
   if (data_->should_access_heap()) {
-    return CallHandlerInfoRef(broker(), broker()->CanonicalPersistentHandle(
-                                            object()->call_code(kAcquireLoad)));
+    CHECK(has_call_code());
+    return CallHandlerInfoRef(
+        broker(), broker()->CanonicalPersistentHandle(object()->call_code()));
   }
   ObjectData* call_code = data()->AsFunctionTemplateInfo()->call_code();
   if (!call_code) return base::nullopt;
@@ -3474,8 +3477,8 @@ bool FunctionTemplateInfoRef::is_signature_undefined() const {
 
 bool FunctionTemplateInfoRef::has_call_code() const {
   if (data_->should_access_heap()) {
-    CallOptimization call_optimization(broker()->isolate(), object());
-    return call_optimization.is_simple_api_call();
+    HeapObject call_code = object()->call_code();
+    return !call_code.IsUndefined();
   }
   return data()->AsFunctionTemplateInfo()->has_call_code();
 }
@@ -3487,26 +3490,59 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
   const HolderLookupResult not_found;
 
   if (data_->should_access_heap()) {
-    CallOptimization call_optimization(broker()->isolate(), object());
-    Handle<Map> receiver_map_ref(receiver_map.object());
-    if (!receiver_map_ref->IsJSReceiverMap() ||
-        (receiver_map_ref->is_access_check_needed() &&
+    if (!receiver_map.IsJSReceiverMap() ||
+        (receiver_map.is_access_check_needed() &&
          !object()->accept_any_receiver())) {
       return not_found;
     }
 
     HolderLookupResult result;
-    Handle<JSObject> holder = call_optimization.LookupHolderOfExpectedType(
-        receiver_map_ref, &result.lookup);
+    //    CallOptimization::HolderLookup lookup;
+    //    base::Optional<JSObjectRef> holder = base::nullopt;
+    //    HolderLookupResult lookup;
+    //    DCHECK_EQ(lookup.holder, base::nullopt);
+    if (!receiver_map.IsJSObjectMap()) {
+      result.lookup = CallOptimization::kHolderNotFound;
+    } else {
+      DCHECK(has_call_code());
+      HeapObject signature = object()->signature();
 
-    switch (result.lookup) {
-      case CallOptimization::kHolderFound:
-        result.holder = JSObjectRef(broker(), holder);
-        break;
-      default:
-        DCHECK_EQ(result.holder, base::nullopt);
-        break;
+      if (signature.IsUndefined()) {
+        result.lookup = CallOptimization::kHolderIsReceiver;
+      } else {
+        FunctionTemplateInfo expected_receiver_type;
+        expected_receiver_type = FunctionTemplateInfo::cast(signature);
+        // TODO(nicohartmann@): Check IsTemplateFor - looks threadsafe.
+        if (expected_receiver_type.IsTemplateFor(*receiver_map.object())) {
+          result.lookup = CallOptimization::kHolderIsReceiver;
+        } else {
+          result.lookup = CallOptimization::kHolderNotFound;
+          // TODO(nicohartmann@): Global proxy case.
+          // TODO(nicohartmann@): Check if prototype() is threadsafe.
+          if (receiver_map.IsJSGlobalProxyMap() &&
+              receiver_map.serialized_prototype() &&
+              !receiver_map.prototype().object()->IsNull()) {
+            JSObject raw_prototype =
+                JSObject::cast(*receiver_map.prototype().object());
+
+            if (expected_receiver_type.IsTemplateFor(raw_prototype.map())) {
+              // Try to construct a ref.
+              Handle<JSObject> prototype =
+                  broker()->CanonicalPersistentHandle(raw_prototype);
+              if (ObjectData* data = broker()->TryGetOrCreateData(prototype)) {
+                result.holder = JSObjectRef(broker(), data);
+                result.lookup = CallOptimization::kHolderFound;
+                CHECK_NE(broker()->mode(), JSHeapBroker::kSerialized);
+              }
+            }
+          }
+        }
+      }
     }
+
+    DCHECK_EQ(result.holder.has_value(),
+              result.lookup == CallOptimization::kHolderFound);
+
     return result;
   }
 
@@ -4379,8 +4415,8 @@ void MapRef::SerializePrototype() {
 }
 
 bool MapRef::serialized_prototype() const {
-  CHECK_NE(broker()->mode(), JSHeapBroker::kDisabled);
   if (data_->should_access_heap()) return true;
+  CHECK_NE(broker()->mode(), JSHeapBroker::kDisabled);
   return data()->AsMap()->serialized_prototype();
 }
 
