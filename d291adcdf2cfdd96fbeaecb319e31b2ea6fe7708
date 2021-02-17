@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "058023da_19b7e212",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2533,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-17T23:40:31Z",
+      "side": 1,
+      "message": "Ah, perfect.",
+      "parentUuid": "aa0cd2c8_128d3e36",
+      "range": {
+        "startLine": 2533,
+        "startChar": 2,
+        "endLine": 2533,
+        "endChar": 62
+      },
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25559e90_2a51fc31",
