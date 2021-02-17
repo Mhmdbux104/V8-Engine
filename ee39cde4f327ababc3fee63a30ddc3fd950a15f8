@@ -86,6 +86,24 @@
       "parentUuid": "957ed69e_2fdc20ed",
       "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f97686e_5b784db8",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T13:31:39Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll land this now, and then look into introducing a builtin instead of this runtime function.",
+      "parentUuid": "e9e35f85_e338ce8c",
+      "revId": "ee39cde4f327ababc3fee63a30ddc3fd950a15f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
