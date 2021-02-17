@@ -33,6 +33,23 @@
       "message": "Nico, PTAL with a Torque eye, particularly at Victor\u0027s comment about the awkwardness of UpdateFeedbackModeEqual",
       "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b55a179_5ad15963",
+        "filename": "src/builtins/ic-callable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-17T09:04:28Z",
+      "side": 1,
+      "message": "drive-by: The UnsafeCast already contains the assert (you can remove it here).",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
