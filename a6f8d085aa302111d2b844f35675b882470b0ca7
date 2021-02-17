@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "013863da_1892025e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-17T10:29:33Z",
+      "side": 1,
+      "message": "Thanks Nico! I did try with (u)int8/32. None worked. Also noticed that these boilerplate functions (like UpdateFeedbackModeEqual) seem to be a bit everywhere (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/code-stub-assembler.h;drc\u003d102b26249f118f97427430b7875f96fc9a8a8a65;l\u003d3547).\nI was wondering if we could add some kind of Haskell \"deriving Eq\" to Torque and have some generic implementation of Equal:\ntemplate \u003ctypename T\u003e\nbool ConstexprEqual(T a, T b) { return a \u003d\u003d b; }",
+      "parentUuid": "60acc833_5f34a831",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b55a179_5ad15963",
@@ -100,6 +118,24 @@
       "writtenOn": "2021-02-17T09:04:28Z",
       "side": 1,
       "message": "drive-by: The UnsafeCast already contains the assert (you can remove it here).",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96056b69_2d96639d",
+        "filename": "src/builtins/ic-callable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-17T10:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b55a179_5ad15963",
       "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
