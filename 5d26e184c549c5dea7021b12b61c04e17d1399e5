@@ -1,6 +1,120 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08191672_1423a3bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3770899_957b0feb",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "Please add two variants: with and without the IsolateRoot parameter.",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580ea0bb_4fc76c34",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "In FixedArrays we seem to use relaxed loads. Using non-atomic loads might make TSAN unhappy.",
+      "range": {
+        "startLine": 210,
+        "startChar": 30,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78a615b_7fac2aef",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "Given that CtrlTable() is an internal helper, I think it makes sense to make it return non-const pointer, thus you\u0027ll be able to use it here too.",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ce3943_291c8d57",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "You could probably reverse this check to make it cheaper\n  if (Capacity() \u003d\u003d 0) return IndexIterable(Handle\u003cSwissNameDictionary\u003e::null());\notherwise it\u0027s guaranteed that the current object is writable and therefore you can use\n  GetIsolateFromWritableObject().\n\nThinking out loud... \nAnother option would be to add an Isolate parameter or even make this method static and requiring Handle\u003cSwissNameDictionary\u003e argument.",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab64126_2a68d01c",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T13:29:34Z",
+      "side": 1,
+      "message": "Does it make sense to move H1/H2 and respective constants to swiss_table namespace?",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb14b30_6409053c",
