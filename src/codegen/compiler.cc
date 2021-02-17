@@ -657,7 +657,7 @@ ExecuteSingleUnoptimizedCompilationJob(
   }
   LocalIsolate* used_local_isolate = nullptr;
 
-  if (counter % 2 == 0) {
+  if (counter % 3 == 0) {
     used_local_isolate = local_isolate;
   }
 
