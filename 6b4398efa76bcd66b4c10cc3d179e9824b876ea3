@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f8b26f3_2bbce825",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-17T09:28:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure I completely understand the argument for not adding new syntax (not passing 0 seems less confusing for the end developer using the api), but for this particular case I\u0027m alright with having a helper wrapping around it.",
+      "parentUuid": "e20f5d9a_5b19c604",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f5fd4cf_c0bf677d",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 10
@@ -152,6 +170,24 @@
       "side": 1,
       "message": "Thanks for the feedback! I\u0027ve added comments here and near the function declaration in scope-info.h; do those make it more clear?",
       "parentUuid": "4f5fd4cf_c0bf677d",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6b5c5c_b1282b4e",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-17T09:28:15Z",
+      "side": 1,
+      "message": "Yup, sg!",
+      "parentUuid": "e60ae1be_7b917b93",
       "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
