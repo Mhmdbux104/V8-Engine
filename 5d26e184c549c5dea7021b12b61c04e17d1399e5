@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0072e07a_b545a0c5",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3770899_957b0feb",
+      "range": {
+        "startLine": 205,
+        "startChar": 28,
+        "endLine": 205,
+        "endChar": 45
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580ea0bb_4fc76c34",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-17T13:29:34Z",
       "side": 1,
       "message": "In FixedArrays we seem to use relaxed loads. Using non-atomic loads might make TSAN unhappy.",
+      "range": {
+        "startLine": 210,
+        "startChar": 30,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7356854d_511a1913",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Using relaxed loads for now, but will revisit later if we actually need them once the TF people can see how I\u0027m accessing my tables during background compilation.",
+      "parentUuid": "580ea0bb_4fc76c34",
       "range": {
         "startLine": 210,
         "startChar": 30,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e7eab6_ffc3b26f",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78a615b_7fac2aef",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ce3943_291c8d57",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5bae23_14a800b1",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Implemented your optimization:\n\nAs discussed offline, not adding an Isolate parameter for now, as we would need to do the same in NameDictionary to make the interfaces compatible, which would mean having to change all the use sites.",
+      "parentUuid": "f8ce3943_291c8d57",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab64126_2a68d01c",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-02-17T13:29:34Z",
       "side": 1,
       "message": "Does it make sense to move H1/H2 and respective constants to swiss_table namespace?",
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb54b3c9_eee6b79b",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab64126_2a68d01c",
       "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a31dcca_3e0637d3",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb14b30_6409053c",
+      "range": {
+        "startLine": 124,
+        "startChar": 19,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9429f8b_ad8134dd",
@@ -151,6 +277,30 @@
       "writtenOn": "2021-02-16T12:13:55Z",
       "side": 1,
       "message": "From the context, it\u0027s not clear what H2 is. Guessing from above, H1 is hash 1 and H2 is hash 2 - could they be called Hash1 and Hash2?",
+      "range": {
+        "startLine": 177,
+        "startChar": 23,
+        "endLine": 177,
+        "endChar": 30
+      },
+      "revId": "5d26e184c549c5dea7021b12b61c04e17d1399e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d98e974_7acd833d",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:23:29Z",
+      "side": 1,
+      "message": "They are called H1 and H2 in the Swiss Table talks/literature. I\u0027ve left the name the way it is, but moved them to swiss-hash-table-helpers.h and added clarifying comments to the two functions and this constant.",
+      "parentUuid": "d9429f8b_ad8134dd",
       "range": {
         "startLine": 177,
         "startChar": 23,
