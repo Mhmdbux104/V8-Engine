@@ -364,7 +364,8 @@ RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterruptFromCode) {
 
   DCHECK(feedback_cell->value().IsFeedbackVector());
 
-  feedback_cell->set_interrupt_budget(FLAG_interrupt_budget);
+  feedback_cell->set_interrupt_budget(FLAG_interrupt_budget *
+                                      FLAG_ticks_scale_factor_for_top_tier);
 
   SealHandleScope shs(isolate);
   isolate->counters()->runtime_profiler_ticks()->Increment();
