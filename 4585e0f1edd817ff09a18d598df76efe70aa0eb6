@@ -33,6 +33,40 @@
       "message": "Jakob, please take this one.",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe49a2a5_dba53bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-17T07:50:12Z",
+      "side": 1,
+      "message": "rubberstamp lgtm with a clarifying q below.",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577bb383_8468e3fd",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-17T07:50:12Z",
+      "side": 1,
+      "message": "In the case you describe, how would FinishEmittedInstructions be called? Twice with the same instruction_start? In that case, is it correct to reverse the trailing region twice?",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
