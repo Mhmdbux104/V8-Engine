@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4a833e_9146332d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12336184_d0d778c5",
+      "range": {
+        "startLine": 560,
+        "startChar": 42,
+        "endLine": 560,
+        "endChar": 70
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed4c319_18421067",
@@ -230,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "504a79bb_92753420",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3434c9aa_a8065645",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc0393f3_79c34537",
@@ -267,6 +315,30 @@
       "side": 1,
       "message": "The difference between the ctrl table, meta table and enumeration table is explained in the long comment describing the layout of SwissNameDictionary at the beginning of swiss-name-dictionary.h. Is this sufficient in your opinion?",
       "parentUuid": "cc0393f3_79c34537",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "360dd9bc1f44eaca6630bf20437074581f033bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6926ef4_9041926e",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ac168d_ccc5b10e",
       "range": {
         "startLine": 255,
         "startChar": 2,
