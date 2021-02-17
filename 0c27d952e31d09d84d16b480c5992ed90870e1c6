@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9c8169_95f9a79c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6d9933_5cde328c",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2bc33c_7e9a7b35",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe723d8_edb8adc0",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2bc33c_7e9a7b35",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d10b84_4ef818dc",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-02-16T13:29:59Z",
       "side": 1,
       "message": "You are already \"inside\" either main-thread or local factory. So just\n  impl()-\u003e...",
+      "range": {
+        "startLine": 871,
+        "startChar": 6,
+        "endLine": 871,
+        "endChar": 26
+      },
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1897f1f_4d0cb53c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d10b84_4ef818dc",
       "range": {
         "startLine": 871,
         "startChar": 6,
@@ -94,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55fda0a4_2c07a148",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "Good idea! I\u0027ve introduced kMax1ByteMetaTableCapacity and kMax2ByteMetaTableCapacity, but just defined them as (1 \u003c\u003c 8) and (1 \u003c\u003c 16), respectively.\nI\u0027ve then added STATIC_ASSERTs to the .cc file, which verify that for those two capacities, the largest values we want to store in the meta table do indeed fit into 1 or 2 bytes, respectively. That seemed like a cleaner solution to me.",
+      "parentUuid": "42a3c7b6_34f66f9b",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ec68802_09931f8c",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 5
@@ -105,6 +183,24 @@
       "writtenOn": "2021-02-16T13:29:59Z",
       "side": 1,
       "message": "How about filling them with kZapValue if Heap::ShouldZapGarbage() is true?",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4043cd5_52091717",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "I think this isn\u0027t necessary: If Heap::ShouldZapGarbage() is true, then all newly allocated pages are zapped and all memory is zapped during GC before being reused. Therefore, all the memory that SwissNameDictionary::Initialize leaves uninitialized is zapped already if Heap::ShouldZapGarbage() is true.",
+      "parentUuid": "9ec68802_09931f8c",
       "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

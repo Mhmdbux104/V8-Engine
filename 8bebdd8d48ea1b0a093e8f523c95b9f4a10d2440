@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff02a1f_ad4bc7d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "There are a bunch of unresolved comments that I left open for visibility. Feel free to mark them as resolved if you\u0027re happy with the answer/proposed solution.",
+      "revId": "8bebdd8d48ea1b0a093e8f523c95b9f4a10d2440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3362555c_4db9f9ca",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T10:43:28Z",
+      "side": 1,
+      "message": "I realized that I was using a const_cast here to cast away const-ness, then modify the underlying data. That\u0027s UB, so I changed it.",
+      "revId": "8bebdd8d48ea1b0a093e8f523c95b9f4a10d2440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
