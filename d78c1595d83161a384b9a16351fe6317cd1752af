@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f8f63c8_531d8d78",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:25:53Z",
+      "side": 1,
+      "message": "I can\u0027t, because of the %CompileBaseline testing function.",
+      "parentUuid": "ca09e2ab_1f147f75",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2b39295_5c70fc81",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -88,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81863a12_e426110d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:25:53Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this because of the stack check in the prologue, but I\u0027ll double check.",
+      "parentUuid": "f2e163ba_a46079b7",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aabe1131_27fb3501",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -99,6 +135,24 @@
       "writtenOn": "2021-02-17T10:13:55Z",
       "side": 1,
       "message": "It\u0027d be great if we could add a filter flag like turbo-filter so we can isolate baselining to particular functions if necessary for investigations.",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63270398_7d76ec26",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T10:25:53Z",
+      "side": 1,
+      "message": "would it make sense to have a separate --trace-baseline and --trace-baseline-filter, or should I stay hooked into --trace-opt and rename --trace-turbo-filter to --trace-opt-filter?",
+      "parentUuid": "aabe1131_27fb3501",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
