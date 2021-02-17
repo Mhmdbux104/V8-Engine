@@ -16,6 +16,23 @@
       "message": "Hello Ross and Mythri,\n\nWould you please review this reland CL? I haven\u0027t changed any product code since the initial version; I just updated test/mjsunit/es6/block-let-crankshaft-sloppy.js.\n\nThanks!",
       "revId": "81bf7dd158a998e6fd295a71ac8ded51913bac99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a169e999_0ce08c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:16:28Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "81bf7dd158a998e6fd295a71ac8ded51913bac99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
