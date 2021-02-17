@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658f2492_bf73cbde",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T15:28:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f95fd22_52715ab0",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 38
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c0639a_c79240ee",
@@ -289,6 +313,30 @@
       "side": 1,
       "message": "I\u0027ve added a comment explaining the reasoning and a DCHECK here.\n\nWe could indeed drop the - 1 here from Capacity() - 1, then keep the \u003c\u003d, but add 1 to kMax1ByteMetaTableEntrySize and kMax2ByteMetaTableEntrySize each before comparing with \u003c\u003d (these additions would be constant-folded). This would save us one subtraction at runtime, but would make the code a bit more difficult to read (I think).\n\nMaybe I\u0027m misunderstood your suggestion, but I don\u0027t see how we could use \u003c for the comparison instead of \u003c\u003d after dropping the - 1? That would only work if |max_value| appeared on the right-hand-side of the \u003c, which it doesn\u0027t.",
       "parentUuid": "f1a37ff3_1196fd3d",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "990abd26fd288401bc3b82c085db48299239fe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5155573_4d3f9a98",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T15:28:34Z",
+      "side": 1,
+      "message": "This is resolved via another comment.",
+      "parentUuid": "b8e17932_23bdab77",
       "range": {
         "startLine": 149,
         "startChar": 37,

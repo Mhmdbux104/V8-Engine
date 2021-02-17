@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40966f99_2869a1ec",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T15:28:34Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "55fda0a4_2c07a148",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec68802_09931f8c",
@@ -201,6 +219,24 @@
       "side": 1,
       "message": "I think this isn\u0027t necessary: If Heap::ShouldZapGarbage() is true, then all newly allocated pages are zapped and all memory is zapped during GC before being reused. Therefore, all the memory that SwissNameDictionary::Initialize leaves uninitialized is zapped already if Heap::ShouldZapGarbage() is true.",
       "parentUuid": "9ec68802_09931f8c",
+      "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8805c12d_c1944576",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-17T15:28:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4043cd5_52091717",
       "revId": "0c27d952e31d09d84d16b480c5992ed90870e1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
