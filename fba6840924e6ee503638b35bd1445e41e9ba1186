@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d79abf_404b2b3d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-17T10:01:30Z",
+      "side": 1,
+      "message": "Apparently the function below calls into the runtime which can require the stack to be walkable, so we can\u0027t leave random return addresses in the middle... Updated the comment.",
+      "parentUuid": "77f40d5d_64bf1946",
+      "range": {
+        "startLine": 1725,
+        "startChar": 4,
+        "endLine": 1725,
+        "endChar": 15
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6812a840_6253a12c",
         "filename": "src/codegen/turbo-assembler.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-16T14:34:58Z",
       "side": 1,
       "message": "maybe a short comment, e.g. \"How jumps should be performed, predominantly for stack-balancing purposes when doing tail calls.\n\nkJump // Does a direct jump to the given address\nkReturn // Sets the given address as the current return address and does a return\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184de7df_c2299e69",
+        "filename": "src/codegen/turbo-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-17T10:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6812a840_6253a12c",
       "range": {
         "startLine": 18,
         "startChar": 11,
@@ -94,6 +142,30 @@
       "writtenOn": "2021-02-16T14:33:01Z",
       "side": 1,
       "message": "nit: would this be clearer as something like \"PushAndReturn\"? No strong opinion from me tbh.",
+      "range": {
+        "startLine": 1780,
+        "startChar": 19,
+        "endLine": 1780,
+        "endChar": 26
+      },
+      "revId": "fba6840924e6ee503638b35bd1445e41e9ba1186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd25cf1b_ca962caa",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-17T10:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368bd489_05fd0bf4",
       "range": {
         "startLine": 1780,
         "startChar": 19,
