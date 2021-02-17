@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8952760_f282040a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:50:34Z",
+      "side": 1,
+      "message": "I think the testing function should do the same as OptimizeFunctionOnNextCall and not trigger baselining if the sparkplug flag isn\u0027t set.",
+      "parentUuid": "6f8f63c8_531d8d78",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2b39295_5c70fc81",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "would it make sense to have a separate --trace-baseline and --trace-baseline-filter, or should I stay hooked into --trace-opt and rename --trace-turbo-filter to --trace-opt-filter?",
       "parentUuid": "aabe1131_27fb3501",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea35c355_24120670",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:50:34Z",
+      "side": 1,
+      "message": "I think it makes sense to have separate baseline flags for these, WDYT?",
+      "parentUuid": "63270398_7d76ec26",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
