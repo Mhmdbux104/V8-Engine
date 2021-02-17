@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd13c091_7a9654a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd56bbc4_0737d2f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f0be18_2a5d3479",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3e7f4c_5076723e",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c2c487_8bfba5d6",
@@ -95,6 +143,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40ec17bb_e4b59041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42aa62d2_8fe2ea97",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a89ca0_4add201f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c2c487_8bfba5d6",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ce79057a_16a8056a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -123,6 +219,30 @@
       "writtenOn": "2021-02-17T16:03:49Z",
       "side": 1,
       "message": "Let\u0027s drop the V8_UNLIKELY on these branches (throughout)",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 18
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db4f9d9_bdabefd3",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8665740c_041bd5b5",
       "range": {
         "startLine": 403,
         "startChar": 6,
@@ -170,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fa160cc_ea3a0215",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done. I am basing it on the optimized code in the FV. I think it\u0027s safer to check optimized code on FV rather than closure. I was thinking of cases where we have multiple closures and one of the closure has TP optimized code but others don\u0027t. Maybe if we are in such a situation, we should install the TP code from the closure onto FV if FV doesn\u0027t have one. I think it\u0027s relatively rare, so not very important I guess? \n\nI added a SetInterruptBudget on JSFunction and FV because of the BytecodeBudgetInterruptFromCode. We don\u0027t have a JSFunction there. We could get closure from the stack if it\u0027s better that way. I also added a comment there.\n\nJust to add, even with this implementation, the case I mentioned could still happen with multiple closures.",
+      "parentUuid": "70d5e3a0_9f6857d6",
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00d93c79_3311574b",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 10
@@ -181,6 +319,30 @@
       "writtenOn": "2021-02-17T16:03:49Z",
       "side": 1,
       "message": "I\u0027m not keen on having these types of calls througout the codebase. Could we instead have a SetInterruptBudgetForInterpreter and SetInterruptBudgetForMidTier (and maybe we could factor out SetInterruptBudgetForLazyFeedbackAllocation or similar too) and call these from each place rather than calculating the budget in different places.",
+      "range": {
+        "startLine": 368,
+        "startChar": 19,
+        "endLine": 368,
+        "endChar": 39
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923b03ce_85cc3a68",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T20:41:34Z",
+      "side": 1,
+      "message": "Done. I introduced a SetInterruptBudget on FeedbackVector that sets the right budget. There is also one on JSFunction to handle cases where we don\u0027t have FV. The only reason I added one in FeedbackVector and not just on JSFunction is because of this use. Here we don\u0027t have a JSFunction. We could get JSFunction from stack but I wasn\u0027t too sure about doing it that way. Happy to change it if you think it\u0027s better that way.",
+      "parentUuid": "00d93c79_3311574b",
       "range": {
         "startLine": 368,
         "startChar": 19,
