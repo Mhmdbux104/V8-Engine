@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a639fac3_210e8447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-17T15:35:04Z",
+      "side": 1,
+      "message": "Thanks for the comments Georg, Santiago, Jakob, addressed.",
+      "revId": "242ea1b8314e4b93c87db7992598e179324ecf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
