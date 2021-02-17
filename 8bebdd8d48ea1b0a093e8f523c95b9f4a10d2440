@@ -68,6 +68,24 @@
       "parentUuid": "3362555c_4db9f9ca",
       "revId": "8bebdd8d48ea1b0a093e8f523c95b9f4a10d2440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0b855f_1e02046f",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-17T16:25:33Z",
+      "side": 1,
+      "message": "Addressed in part 4, and changed this use site there, too:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2695391/3/src/objects/swiss-name-dictionary-inl.h#437",
+      "parentUuid": "d81635fc_3cab362f",
+      "revId": "8bebdd8d48ea1b0a093e8f523c95b9f4a10d2440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
