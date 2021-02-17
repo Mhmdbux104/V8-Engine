@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a825b36_38fefbd9",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T12:24:45Z",
+      "side": 1,
+      "message": "Just to be very clear, since on a re-read the above sounded a bit harsh; I\u0027ve no problems with this CL, I just don\u0027t think indexed fields are a long-term solution to optional fields.",
+      "parentUuid": "80826fd9_71611eb0",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f5fd4cf_c0bf677d",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 10
