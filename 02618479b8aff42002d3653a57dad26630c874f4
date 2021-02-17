@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce79057a_16a8056a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T13:00:17Z",
+      "side": 1,
+      "message": "PTAL. Pinpoint jobs are totally useless here. I am not sure this moves v8-main-thread enough to see on our dashboard but I think it\u0027s good to reduce the v8 c++ overhead a bit. It is expected to improve v8 c++ duration by 2% on sheets and 1.5% on facebook.Maybe on other less JS heavy pages it\u0027s a bit lesser. ",
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6912553_c86f504f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-17T13:00:17Z",
+      "side": 1,
+      "message": "There could be some corner cases where we set the budget for tiering up to TP but we end up using this budget to tier up to TF. For example, when we have TF code on FV and TF code gets \ndeoptimized but we have other closures with valid TP code. If these closures with TP code start executing then we would count this as 1 tick for tiering up from TP -\u003e TF.  I think we can fix this by checking if FV has optimized code or not when we hit the budget interrupt and adjusting accordingly. I am not sure it is worth doing that given we wait for another 2 ticks anyway with a higher budget. Happy to add this logic if it\u0027s good that way.\n\nTo be fair, in the current implementation we don\u0027t reset interrupt budget at all so we start with whatever is the current value after a deopt, so possibly not a big issue.",
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
