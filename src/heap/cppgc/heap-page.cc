@@ -39,7 +39,7 @@ BasePage* BasePage::FromInnerAddress(const HeapBase* heap, void* address) {
 const BasePage* BasePage::FromInnerAddress(const HeapBase* heap,
                                            const void* address) {
   return reinterpret_cast<const BasePage*>(
-      heap->page_backend()->Lookup(static_cast<ConstAddress>(address)));
+      heap->page_backend().Lookup(static_cast<ConstAddress>(address)));
 }
 
 // static
@@ -124,10 +124,9 @@ void NormalPage::Destroy(NormalPage* page) {
   BaseSpace* space = page->space();
   DCHECK_EQ(space->end(), std::find(space->begin(), space->end(), page));
   page->~NormalPage();
-  PageBackend* backend = page->heap()->page_backend();
+  PageBackend& backend = page->heap()->page_backend();
   page->heap()->stats_collector().NotifyFreedMemory(kPageSize);
-  backend->FreeNormalPageMemory(space->index(),
-                                reinterpret_cast<Address>(page));
+  backend.FreeNormalPageMemory(space->index(), reinterpret_cast<Address>(page));
 }
 
 NormalPage::NormalPage(HeapBase* heap, BaseSpace* space)
@@ -211,10 +210,10 @@ void LargePage::Destroy(LargePage* page) {
   DCHECK_EQ(space->end(), std::find(space->begin(), space->end(), page));
 #endif
   page->~LargePage();
-  PageBackend* backend = page->heap()->page_backend();
+  PageBackend& backend = page->heap()->page_backend();
   page->heap()->stats_collector().NotifyFreedMemory(
       AllocationSize(page->PayloadSize()));
-  backend->FreeLargePageMemory(reinterpret_cast<Address>(page));
+  backend.FreeLargePageMemory(reinterpret_cast<Address>(page));
 }
 
 HeapObjectHeader* LargePage::ObjectHeader() {

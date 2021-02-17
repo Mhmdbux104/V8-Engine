@@ -63,17 +63,16 @@ HeapBase::HeapBase(
       platform_(std::move(platform)),
 #if defined(CPPGC_CAGED_HEAP)
       caged_heap_(this, platform_->GetPageAllocator()),
-      page_backend_(std::make_unique<PageBackend>(&caged_heap_.allocator())),
+      page_backend_(&caged_heap_.allocator()),
 #else
-      page_backend_(
-          std::make_unique<PageBackend>(platform_->GetPageAllocator())),
+      page_backend_(platform_->GetPageAllocator()),
 #endif
       stack_(std::make_unique<heap::base::Stack>(
           v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>(*this)),
       stats_collector_(std::move(histogram_recorder), platform_.get()),
       compactor_(raw_heap_),
-      object_allocator_(&raw_heap_, page_backend_.get(), &stats_collector_),
+      object_allocator_(&raw_heap_, &page_backend_, &stats_collector_),
       sweeper_(&raw_heap_, platform_.get(), &stats_collector_),
       stack_support_(stack_support) {
 }

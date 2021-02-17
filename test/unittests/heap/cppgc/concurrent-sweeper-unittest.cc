@@ -102,11 +102,11 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
 
   void CheckFreeListEntries(const std::vector<void*>& objects) {
     const Heap* heap = Heap::From(GetHeap());
-    const PageBackend* backend = heap->page_backend();
+    const PageBackend& backend = heap->page_backend();
 
     for (auto* object : objects) {
       // The corresponding page could be removed.
-      if (!backend->Lookup(static_cast<ConstAddress>(object))) continue;
+      if (!backend.Lookup(static_cast<ConstAddress>(object))) continue;
 
       const auto* header =
           BasePage::FromPayload(object)->TryObjectHeaderFromInnerAddress(
@@ -118,19 +118,19 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
 
   void CheckPageRemoved(const BasePage* page) {
     const Heap* heap = Heap::From(GetHeap());
-    const PageBackend* backend = heap->page_backend();
-    EXPECT_EQ(nullptr, backend->Lookup(reinterpret_cast<ConstAddress>(page)));
+    const PageBackend& backend = heap->page_backend();
+    EXPECT_EQ(nullptr, backend.Lookup(reinterpret_cast<ConstAddress>(page)));
   }
 
   bool FreeListContains(const BaseSpace* space,
                         const std::vector<void*>& objects) {
     const Heap* heap = Heap::From(GetHeap());
-    const PageBackend* backend = heap->page_backend();
+    const PageBackend& backend = heap->page_backend();
     const auto& freelist = NormalPageSpace::From(space)->free_list();
 
     for (void* object : objects) {
       // The corresponding page could be removed.
-      if (!backend->Lookup(static_cast<ConstAddress>(object))) continue;
+      if (!backend.Lookup(static_cast<ConstAddress>(object))) continue;
 
       if (!freelist.Contains({object, 0})) return false;
     }

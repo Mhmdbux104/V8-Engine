@@ -15,7 +15,7 @@ namespace internal {
 
 MarkingVerifierBase::MarkingVerifierBase(
     HeapBase& heap, std::unique_ptr<cppgc::Visitor> visitor)
-    : ConservativeTracingVisitor(heap, *heap.page_backend(), *visitor.get()),
+    : ConservativeTracingVisitor(heap, heap.page_backend(), *visitor.get()),
       visitor_(std::move(visitor)) {}
 
 void MarkingVerifierBase::Run(Heap::Config::StackState stack_state) {

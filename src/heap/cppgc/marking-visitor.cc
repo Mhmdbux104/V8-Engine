@@ -49,7 +49,7 @@ void MarkingVisitorBase::HandleMovableReference(const void** slot) {
 
 ConservativeMarkingVisitor::ConservativeMarkingVisitor(
     HeapBase& heap, MutatorMarkingState& marking_state, cppgc::Visitor& visitor)
-    : ConservativeTracingVisitor(heap, *heap.page_backend(), visitor),
+    : ConservativeTracingVisitor(heap, heap.page_backend(), visitor),
       marking_state_(marking_state) {}
 
 void ConservativeMarkingVisitor::VisitFullyConstructedConservatively(
