@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99bb0f3_c2e125e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-17T16:59:57Z",
+      "side": 1,
+      "message": "[classes] ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f37dcfd6_5f5e0955",
@@ -31,6 +54,23 @@
       "writtenOn": "2021-02-17T13:47:03Z",
       "side": 1,
       "message": "Just looked at the interpreter. Overall looks fine but a couple of questions.",
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cab97ef_ab9365fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-17T16:59:57Z",
+      "side": 1,
+      "message": "aha, multiple static blocks not yet merged into the proposal.\n\ncould you also add a test which uses new.target?",
       "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
