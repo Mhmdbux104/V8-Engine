@@ -64,13 +64,17 @@ class ElementAccessInfo final {
 class PropertyAccessInfo final {
  public:
   enum Kind {
+    // Kinds for fast mode holders:
     kInvalid,
     kNotFound,
     kDataField,
-    kDataConstant,
-    kAccessorConstant,
+    kDataFieldConstant,
+    kAccessorFieldConstant,
     kModuleExport,
-    kStringLength
+    kStringLength,
+    // Kinds for dict mode holders:
+    kDictPrototypeDataConstant,
+    kDictPrototypeAccessorConstant
   };
 
   static PropertyAccessInfo NotFound(Zone* zone, Handle<Map> receiver_map,
@@ -83,21 +87,33 @@ class PropertyAccessInfo final {
       MaybeHandle<Map> field_map = MaybeHandle<Map>(),
       MaybeHandle<JSObject> holder = MaybeHandle<JSObject>(),
       MaybeHandle<Map> transition_map = MaybeHandle<Map>());
-  static PropertyAccessInfo DataConstant(
+  static PropertyAccessInfo DataFieldConstant(
       Zone* zone, Handle<Map> receiver_map,
       ZoneVector<CompilationDependency const*>&& unrecorded_dependencies,
       FieldIndex field_index, Representation field_representation,
       Type field_type, Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
       MaybeHandle<JSObject> holder,
       MaybeHandle<Map> transition_map = MaybeHandle<Map>());
-  static PropertyAccessInfo AccessorConstant(Zone* zone,
-                                             Handle<Map> receiver_map,
-                                             Handle<Object> constant,
-                                             MaybeHandle<JSObject> holder);
+  static PropertyAccessInfo AccessorFieldConstant(Zone* zone,
+                                                  Handle<Map> receiver_map,
+                                                  Handle<Object> constant,
+                                                  MaybeHandle<JSObject> holder);
   static PropertyAccessInfo ModuleExport(Zone* zone, Handle<Map> receiver_map,
                                          Handle<Cell> cell);
   static PropertyAccessInfo StringLength(Zone* zone, Handle<Map> receiver_map);
   static PropertyAccessInfo Invalid(Zone* zone);
+  static PropertyAccessInfo DictPrototypeDataConstant(Zone* zone,
+                                                      Handle<Map> receiver_map,
+                                                      Handle<JSObject> holder,
+                                                      InternalIndex dict_index);
+
+  static PropertyAccessInfo DictPrototypeAccessorConstant(
+      Zone* zone, Handle<Map> receiver_map, MaybeHandle<JSObject> holder,
+      Handle<Object> constant);
+
+  // static PropertyAccessInfo DictProtoConstant(Zone* zone,
+  //                                            Handle<Map> receiver_map,
+  //                                            MaybeHandle<JSObject> holder);
 
   bool Merge(PropertyAccessInfo const* that, AccessMode access_mode,
              Zone* zone) V8_WARN_UNUSED_RESULT;
@@ -107,10 +123,18 @@ class PropertyAccessInfo final {
   bool IsInvalid() const { return kind() == kInvalid; }
   bool IsNotFound() const { return kind() == kNotFound; }
   bool IsDataField() const { return kind() == kDataField; }
-  bool IsDataConstant() const { return kind() == kDataConstant; }
-  bool IsAccessorConstant() const { return kind() == kAccessorConstant; }
+  bool IsDataFieldConstant() const { return kind() == kDataFieldConstant; }
+  bool IsAccessorFieldConstant() const {
+    return kind() == kAccessorFieldConstant;
+  }
   bool IsModuleExport() const { return kind() == kModuleExport; }
   bool IsStringLength() const { return kind() == kStringLength; }
+  bool IsDictPrototypeDataConstant() const {
+    return kind() == kDictPrototypeDataConstant;
+  }
+  bool IsDictPrototypeAccessorConstant() const {
+    return kind() == kDictPrototypeAccessorConstant;
+  }
 
   bool HasTransitionMap() const { return !transition_map().is_null(); }
   ConstFieldInfo GetConstFieldInfo() const;
@@ -122,14 +146,35 @@ class PropertyAccessInfo final {
     // Find a more suitable place for it.
     return holder_;
   }
-  MaybeHandle<Map> transition_map() const { return transition_map_; }
+  MaybeHandle<Map> transition_map() const {
+    DCHECK_NE(kDictPrototypeDataConstant, kind_);
+    return transition_map_;
+  }
   Handle<Object> constant() const { return constant_; }
-  FieldIndex field_index() const { return field_index_; }
-  Type field_type() const { return field_type_; }
-  Representation field_representation() const { return field_representation_; }
-  MaybeHandle<Map> field_map() const { return field_map_; }
+  FieldIndex field_index() const {
+    DCHECK_NE(kDictPrototypeDataConstant, kind_);
+    return field_index_;
+  }
+
+  Type field_type() const {
+    DCHECK_NE(kDictPrototypeDataConstant, kind_);
+    return field_type_;
+  }
+  Representation field_representation() const {
+    DCHECK_NE(kDictPrototypeDataConstant, kind_);
+    return field_representation_;
+  }
+  MaybeHandle<Map> field_map() const {
+    DCHECK_NE(kDictPrototypeDataConstant, kind_);
+    return field_map_;
+  }
   ZoneVector<Handle<Map>> const& lookup_start_object_maps() const {
     return lookup_start_object_maps_;
+  }
+
+  InternalIndex dictionary_index() const {
+    DCHECK_EQ(kDictPrototypeDataConstant, kind_);
+    return dictionary_index_;
   }
 
  private:
@@ -145,18 +190,27 @@ class PropertyAccessInfo final {
                      Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
                      ZoneVector<Handle<Map>>&& lookup_start_object_maps,
                      ZoneVector<CompilationDependency const*>&& dependencies);
+  PropertyAccessInfo(Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
+                     ZoneVector<Handle<Map>>&& lookup_start_object_maps,
+                     InternalIndex dict_index);
 
+  // Members used for fast and dict mode holders:
   Kind kind_;
   ZoneVector<Handle<Map>> lookup_start_object_maps_;
   ZoneVector<CompilationDependency const*> unrecorded_dependencies_;
-  Handle<Object> constant_;
-  MaybeHandle<Map> transition_map_;
   MaybeHandle<JSObject> holder_;
+
+  // Members only used for fast mode holders:
+  MaybeHandle<Map> transition_map_;
+  Handle<Object> constant_;
   FieldIndex field_index_;
   Representation field_representation_;
   Type field_type_;
   MaybeHandle<Map> field_owner_map_;
   MaybeHandle<Map> field_map_;
+
+  // Members only used for dict mode holders:
+  InternalIndex dictionary_index_;
 };
 
 // This class encapsulates information required to generate load properties
@@ -205,6 +259,11 @@ class AccessInfoFactory final {
                                                Handle<Name> name,
                                                AccessMode access_mode) const;
 
+  PropertyAccessInfo ComputeDictProtoConstLoadAccessInfo(
+      Handle<Map> receiver_map, Handle<Name> name, Handle<JSObject> holder,
+      InternalIndex dict_index, AccessMode access_details,
+      PropertyKind mode) const;
+
   MinimorphicLoadPropertyAccessInfo ComputePropertyAccessInfo(
       MinimorphicLoadPropertyAccessFeedback const& feedback) const;
 
@@ -239,6 +298,18 @@ class AccessInfoFactory final {
                                                 MaybeHandle<JSObject> holder,
                                                 InternalIndex descriptor,
                                                 AccessMode access_mode) const;
+
+  // Only used by ComputeAccessorAccessInfo
+  using get_accessors_t = std::function<Handle<Object>()>;
+  using mk_constant_accessor_info_t = std::function<PropertyAccessInfo(
+      Handle<Object> accessor, MaybeHandle<JSObject> holder)>;
+
+  PropertyAccessInfo AccessorAccessInfoHelper(
+      Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
+      MaybeHandle<JSObject> holder, AccessMode access_mode,
+      get_accessors_t get_accessors,
+      mk_constant_accessor_info_t mk_constant_accessor_info) const;
+
   PropertyAccessInfo ComputeAccessorDescriptorAccessInfo(
       Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
       MaybeHandle<JSObject> holder, InternalIndex descriptor,
@@ -247,6 +318,10 @@ class AccessInfoFactory final {
   void MergePropertyAccessInfos(ZoneVector<PropertyAccessInfo> infos,
                                 AccessMode access_mode,
                                 ZoneVector<PropertyAccessInfo>* result) const;
+
+  bool TryLoadPropertyDetails(Handle<Map> map, MaybeHandle<JSObject> holder,
+                              Handle<Name> name, InternalIndex* index_out,
+                              PropertyDetails* details_out) const;
 
   CompilationDependencies* dependencies() const { return dependencies_; }
   JSHeapBroker* broker() const { return broker_; }

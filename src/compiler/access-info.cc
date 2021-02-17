@@ -27,17 +27,25 @@ namespace compiler {
 
 namespace {
 
-bool CanInlinePropertyAccess(Handle<Map> map) {
+bool MayInlinePropertyAccess(Handle<Map> map, AccessMode access_mode) {
   // We can inline property access to prototypes of all primitives, except
   // the special Oddball ones that have no wrapper counterparts (i.e. Null,
   // Undefined and TheHole).
   STATIC_ASSERT(ODDBALL_TYPE == LAST_PRIMITIVE_HEAP_OBJECT_TYPE);
   if (map->IsBooleanMap()) return true;
   if (map->instance_type() < LAST_PRIMITIVE_HEAP_OBJECT_TYPE) return true;
-  return map->IsJSObjectMap() && !map->is_dictionary_map() &&
-         !map->has_named_interceptor() &&
-         // TODO(verwaest): Allowlist contexts to which we have access.
-         !map->is_access_check_needed();
+  if (map->IsJSObjectMap()) {
+    if (map->is_dictionary_map()) {
+      if (!(V8_DICT_PROPERTY_CONST_TRACKING_BOOL &&
+            access_mode == AccessMode::kLoad)) {
+        return false;
+      }
+    }
+    return !map->has_named_interceptor() &&
+           // TODO(verwaest): Allowlist contexts to which we have access.
+           !map->is_access_check_needed();
+  }
+  return false;
 }
 
 #ifdef DEBUG
@@ -108,23 +116,23 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
 }
 
 // static
-PropertyAccessInfo PropertyAccessInfo::DataConstant(
+PropertyAccessInfo PropertyAccessInfo::DataFieldConstant(
     Zone* zone, Handle<Map> receiver_map,
     ZoneVector<CompilationDependency const*>&& dependencies,
     FieldIndex field_index, Representation field_representation,
     Type field_type, Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
     MaybeHandle<JSObject> holder, MaybeHandle<Map> transition_map) {
-  return PropertyAccessInfo(kDataConstant, holder, transition_map, field_index,
-                            field_representation, field_type, field_owner_map,
-                            field_map, {{receiver_map}, zone},
+  return PropertyAccessInfo(kDataFieldConstant, holder, transition_map,
+                            field_index, field_representation, field_type,
+                            field_owner_map, field_map, {{receiver_map}, zone},
                             std::move(dependencies));
 }
 
 // static
-PropertyAccessInfo PropertyAccessInfo::AccessorConstant(
+PropertyAccessInfo PropertyAccessInfo::AccessorFieldConstant(
     Zone* zone, Handle<Map> receiver_map, Handle<Object> constant,
     MaybeHandle<JSObject> holder) {
-  return PropertyAccessInfo(zone, kAccessorConstant, holder, constant,
+  return PropertyAccessInfo(zone, kAccessorFieldConstant, holder, constant,
                             {{receiver_map}, zone});
 }
 
@@ -141,6 +149,22 @@ PropertyAccessInfo PropertyAccessInfo::StringLength(Zone* zone,
                                                     Handle<Map> receiver_map) {
   return PropertyAccessInfo(zone, kStringLength, MaybeHandle<JSObject>(),
                             {{receiver_map}, zone});
+}
+
+// static
+PropertyAccessInfo PropertyAccessInfo::DictPrototypeDataConstant(
+    Zone* zone, Handle<Map> receiver_map, Handle<JSObject> holder,
+    InternalIndex dictionary_index) {
+  return PropertyAccessInfo(zone, kDictPrototypeDataConstant, holder,
+                            {{receiver_map}, zone}, dictionary_index);
+}
+
+// static
+PropertyAccessInfo PropertyAccessInfo::DictPrototypeAccessorConstant(
+    Zone* zone, Handle<Map> receiver_map, MaybeHandle<JSObject> holder,
+    Handle<Object> constant) {
+  return PropertyAccessInfo(zone, kDictPrototypeAccessorConstant, holder,
+                            constant, {{receiver_map}, zone});
 }
 
 // static
@@ -162,7 +186,8 @@ PropertyAccessInfo::PropertyAccessInfo(Zone* zone)
       lookup_start_object_maps_(zone),
       unrecorded_dependencies_(zone),
       field_representation_(Representation::None()),
-      field_type_(Type::None()) {}
+      field_type_(Type::None()),
+      dictionary_index_(InternalIndex::NotFound()) {}
 
 PropertyAccessInfo::PropertyAccessInfo(
     Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
@@ -172,7 +197,8 @@ PropertyAccessInfo::PropertyAccessInfo(
       unrecorded_dependencies_(zone),
       holder_(holder),
       field_representation_(Representation::None()),
-      field_type_(Type::None()) {}
+      field_type_(Type::None()),
+      dictionary_index_(InternalIndex::NotFound()) {}
 
 PropertyAccessInfo::PropertyAccessInfo(
     Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
@@ -180,11 +206,11 @@ PropertyAccessInfo::PropertyAccessInfo(
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
       unrecorded_dependencies_(zone),
-      constant_(constant),
       holder_(holder),
+      constant_(constant),
       field_representation_(Representation::None()),
-      field_type_(Type::Any()) {}
-
+      field_type_(Type::Any()),
+      dictionary_index_(InternalIndex::NotFound()) {}
 PropertyAccessInfo::PropertyAccessInfo(
     Kind kind, MaybeHandle<JSObject> holder, MaybeHandle<Map> transition_map,
     FieldIndex field_index, Representation field_representation,
@@ -194,16 +220,29 @@ PropertyAccessInfo::PropertyAccessInfo(
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
       unrecorded_dependencies_(std::move(unrecorded_dependencies)),
-      transition_map_(transition_map),
       holder_(holder),
+      transition_map_(transition_map),
       field_index_(field_index),
       field_representation_(field_representation),
       field_type_(field_type),
       field_owner_map_(field_owner_map),
-      field_map_(field_map) {
+      field_map_(field_map),
+      dictionary_index_(InternalIndex::NotFound()) {
   DCHECK_IMPLIES(!transition_map.is_null(),
                  field_owner_map.address() == transition_map.address());
 }
+
+PropertyAccessInfo::PropertyAccessInfo(
+    Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
+    ZoneVector<Handle<Map>>&& lookup_start_object_maps,
+    InternalIndex dictionary_index)
+    : kind_(kind),
+      lookup_start_object_maps_(lookup_start_object_maps),
+      unrecorded_dependencies_(zone),  // FIXME: right?
+      holder_(holder),
+      field_representation_(Representation::None()),
+      field_type_(Type::Any()),
+      dictionary_index_(dictionary_index) {}
 
 MinimorphicLoadPropertyAccessInfo::MinimorphicLoadPropertyAccessInfo(
     Kind kind, int offset, bool is_inobject,
@@ -224,7 +263,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
       return that->kind_ == kInvalid;
 
     case kDataField:
-    case kDataConstant: {
+    case kDataFieldConstant: {
       // Check if we actually access the same field (we use the
       // GetFieldAccessStubKey method here just like the ICs do
       // since that way we only compare the relevant bits of the
@@ -278,11 +317,25 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
       return false;
     }
 
-    case kAccessorConstant: {
+    case kDictPrototypeAccessorConstant:
+    case kAccessorFieldConstant: {
       // Check if we actually access the same constant.
       if (this->constant_.address() == that->constant_.address()) {
         DCHECK(this->unrecorded_dependencies_.empty());
         DCHECK(that->unrecorded_dependencies_.empty());
+        this->lookup_start_object_maps_.insert(
+            this->lookup_start_object_maps_.end(),
+            that->lookup_start_object_maps_.begin(),
+            that->lookup_start_object_maps_.end());
+        return true;
+      }
+      return false;
+    }
+
+    case kDictPrototypeDataConstant: {
+      DCHECK_EQ(AccessMode::kLoad, access_mode);
+      if (this->dictionary_index_ == that->dictionary_index_) {
+        // FIXME: need to merge this->unrecorded_dependencies_??
         this->lookup_start_object_maps_.insert(
             this->lookup_start_object_maps_.end(),
             that->lookup_start_object_maps_.begin(),
@@ -308,7 +361,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
 }
 
 ConstFieldInfo PropertyAccessInfo::GetConstFieldInfo() const {
-  if (IsDataConstant()) {
+  if (IsDataFieldConstant()) {
     return ConstFieldInfo(field_owner_map_.ToHandleChecked());
   }
   return ConstFieldInfo::None();
@@ -449,7 +502,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
           details_representation, field_type, field_owner_map, field_map,
           holder);
     case PropertyConstness::kConst:
-      return PropertyAccessInfo::DataConstant(
+      return PropertyAccessInfo::DataFieldConstant(
           zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, field_owner_map, field_map,
           holder);
@@ -457,14 +510,11 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
   UNREACHABLE();
 }
 
-PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
+PropertyAccessInfo AccessInfoFactory::AccessorAccessInfoHelper(
     Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
-    MaybeHandle<JSObject> holder, InternalIndex descriptor,
-    AccessMode access_mode) const {
-  DCHECK(descriptor.is_found());
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(kRelaxedLoad),
-                                      isolate());
-  SLOW_DCHECK(descriptor == descriptors->Search(*name, *map));
+    MaybeHandle<JSObject> holder, AccessMode access_mode,
+    get_accessors_t get_accessors,
+    mk_constant_accessor_info_t mk_constant_accessor_info) const {
   if (map->instance_type() == JS_MODULE_NAMESPACE_TYPE) {
     DCHECK(map->is_prototype_map());
     Handle<PrototypeInfo> proto_info(PrototypeInfo::cast(map->prototype_info()),
@@ -482,10 +532,9 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
   }
   if (access_mode == AccessMode::kHas) {
     // HasProperty checks don't call getter/setters, existence is sufficient.
-    return PropertyAccessInfo::AccessorConstant(zone(), receiver_map,
-                                                Handle<Object>(), holder);
+    return mk_constant_accessor_info(Handle<Object>(), holder);
   }
-  Handle<Object> accessors(descriptors->GetStrongValue(descriptor), isolate());
+  Handle<Object> accessors = get_accessors();
   if (!accessors->IsAccessorPair()) {
     return PropertyAccessInfo::Invalid(zone());
   }
@@ -519,8 +568,55 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
       if (!access_info.IsInvalid()) return access_info;
     }
   }
-  return PropertyAccessInfo::AccessorConstant(zone(), receiver_map, accessor,
-                                              holder);
+  return mk_constant_accessor_info(accessor, holder);
+}
+
+PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
+    Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
+    MaybeHandle<JSObject> holder, InternalIndex descriptor,
+    AccessMode access_mode) const {
+  DCHECK(descriptor.is_found());
+  Handle<DescriptorArray> descriptors(map->instance_descriptors(kRelaxedLoad),
+                                      isolate());
+  SLOW_DCHECK(descriptor == descriptors->Search(*name, *map));
+
+  auto get_accessors = [&]() {
+    return handle(descriptors->GetStrongValue(descriptor), isolate());
+  };
+  auto mk_accessor_constant = [&](Handle<Object> accessor,
+                                  MaybeHandle<JSObject> holder) {
+    return PropertyAccessInfo::AccessorFieldConstant(zone(), receiver_map,
+                                                     accessor, holder);
+  };
+  return AccessorAccessInfoHelper(receiver_map, name, map, holder, access_mode,
+                                  get_accessors, mk_accessor_constant);
+}
+
+PropertyAccessInfo AccessInfoFactory::ComputeDictProtoConstLoadAccessInfo(
+    Handle<Map> receiver_map, Handle<Name> name, Handle<JSObject> holder,
+    InternalIndex dictionary_index, AccessMode access_mode,
+    PropertyKind property_kind) const {
+  // See comment about PREMONOMORPHIC in field access case
+  // FIXME: compare with ComputeAccessorDescriptorAccessInfo
+
+  if (property_kind == PropertyKind::kData) {
+    return PropertyAccessInfo::DictPrototypeDataConstant(
+        zone(), receiver_map, holder, dictionary_index);
+  }
+
+  auto get_accessors = [&]() {
+    return JSObject::DictionaryPropertyAt(holder, dictionary_index);
+  };
+  auto mk_accessor_constant = [&](Handle<Object> accessor,
+                                  MaybeHandle<JSObject> holder) {
+    return PropertyAccessInfo::DictPrototypeAccessorConstant(
+        zone(), receiver_map, holder, accessor);
+  };
+
+  Handle<Map> holder_map = handle(holder->map(), isolate());
+  return AccessorAccessInfoHelper(receiver_map, name, holder_map, holder,
+                                  access_mode, get_accessors,
+                                  mk_accessor_constant);
 }
 
 MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
@@ -537,6 +633,48 @@ MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
                                                       field_rep, field_type);
 }
 
+bool AccessInfoFactory::TryLoadPropertyDetails(
+    Handle<Map> map, MaybeHandle<JSObject> holder, Handle<Name> name,
+    InternalIndex* index_out, PropertyDetails* details_out) const {
+  DCHECK_IMPLIES(map->is_dictionary_map(),
+                 V8_DICT_PROPERTY_CONST_TRACKING_BOOL && !holder.is_null());
+
+  if (map->is_dictionary_map()) {
+    Handle<JSObject> handle = holder.ToHandleChecked();
+    // Lookup the named property from the property dictionary.
+    PropertyDetails d = PropertyDetails::Empty();
+    if (V8_DICT_MODE_PROTOTYPES_BOOL) {
+      OrderedNameDictionary dict = handle->property_dictionary_ordered();
+      *index_out = dict.FindEntry(isolate(), name);
+      if (index_out->is_found()) {
+        d = dict.DetailsAt(*index_out);
+      }
+    } else {
+      NameDictionary dict = handle->property_dictionary();
+      *index_out = dict.FindEntry(isolate(), name);
+      if (index_out->is_found()) {
+        d = dict.DetailsAt(*index_out);
+      }
+    }
+    if (index_out->is_found() && d.constness() == PropertyConstness::kMutable) {
+      // We only support constant dictionary properties.
+      return false;
+    }
+    *details_out = d;
+  } else {
+    // Lookup the named property on the {map}.
+    Handle<DescriptorArray> descriptors(map->instance_descriptors(kAcquireLoad),
+                                        isolate());
+    *index_out =
+        descriptors->Search(*name, *map, broker()->is_concurrent_inlining());
+    if (index_out->is_found()) {
+      *details_out = descriptors->GetDetails(*index_out);
+    }
+  }
+
+  return true;
+}
+
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     Handle<Map> map, Handle<Name> name, AccessMode access_mode) const {
   CHECK(name->IsUniqueName());
@@ -545,8 +683,18 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     return PropertyAccessInfo::Invalid(zone());
   }
 
+  /* We don't support the receiver being a dictionary mode object,
+     but only support dictionary objects if they appear furhter up in the
+     protoype chain. This is due to the fact that for non-prototype dictionary
+     mode objects, there is no 1:1 correspondence between map and object.
+     Further, properties can be added while re-using the same map.
+   */
+  if (map->is_dictionary_map()) {
+    return PropertyAccessInfo::Invalid(zone());
+  }
+
   // Check if it is safe to inline property access for the {map}.
-  if (!CanInlinePropertyAccess(map)) {
+  if (!MayInlinePropertyAccess(map, access_mode)) {
     return PropertyAccessInfo::Invalid(zone());
   }
 
@@ -560,15 +708,21 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   Handle<Map> receiver_map = map;
   MaybeHandle<JSObject> holder;
   while (true) {
-    // Lookup the named property on the {map}.
-    Handle<DescriptorArray> descriptors(map->instance_descriptors(kAcquireLoad),
-                                        isolate());
-    InternalIndex const number =
-        descriptors->Search(*name, *map, broker()->is_concurrent_inlining());
-    if (number.is_found()) {
-      PropertyDetails const details = descriptors->GetDetails(number);
+    PropertyDetails details = PropertyDetails::Empty();
+
+    // The holder is null for non-prototypes, which implies that for dictionary
+    // maps TryLoadPropertyDetails only succeeds for prototypes, which is what
+    // we want.
+    InternalIndex index(InternalIndex::NotFound());
+    if (!TryLoadPropertyDetails(map, holder, name, &index, &details)) {
+      return PropertyAccessInfo::Invalid(zone());
+    }
+
+    if (index.is_found()) {
       if (access_mode == AccessMode::kStore ||
           access_mode == AccessMode::kStoreInLiteral) {
+        DCHECK(!map->is_dictionary_map());
+
         // Don't bother optimizing stores to read-only properties.
         if (details.IsReadOnly()) {
           return PropertyAccessInfo::Invalid(zone());
@@ -581,20 +735,33 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
           return LookupTransition(receiver_map, name, holder);
         }
       }
-      if (details.location() == kField) {
-        if (details.kind() == kData) {
-          return ComputeDataFieldAccessInfo(receiver_map, map, holder, number,
-                                            access_mode);
-        } else {
-          DCHECK_EQ(kAccessor, details.kind());
-          // TODO(turbofan): Add support for general accessors?
-          return PropertyAccessInfo::Invalid(zone());
-        }
+      if (map->is_dictionary_map()) {
+        DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
+        DCHECK(map->is_prototype_map());
+        DCHECK_EQ(AccessMode::kLoad, access_mode);
+        DCHECK_EQ(PropertyConstness::kConst, details.constness());
+
+        // TryLoadPropertyDetails can only succeed if this is a prototype, in
+        // which case we know the holder.
+        Handle<JSObject> h = holder.ToHandleChecked();
+        return ComputeDictProtoConstLoadAccessInfo(receiver_map, name, h, index,
+                                                   access_mode, details.kind());
       } else {
-        DCHECK_EQ(kDescriptor, details.location());
-        DCHECK_EQ(kAccessor, details.kind());
-        return ComputeAccessorDescriptorAccessInfo(receiver_map, name, map,
-                                                   holder, number, access_mode);
+        if (details.location() == kField) {
+          if (details.kind() == kData) {
+            return ComputeDataFieldAccessInfo(receiver_map, map, holder, index,
+                                              access_mode);
+          } else {
+            DCHECK_EQ(kAccessor, details.kind());
+            // TODO(turbofan): Add support for general accessors?
+            return PropertyAccessInfo::Invalid(zone());
+          }
+        } else {
+          DCHECK_EQ(kDescriptor, details.location());
+          DCHECK_EQ(kAccessor, details.kind());
+          return ComputeAccessorDescriptorAccessInfo(
+              receiver_map, name, map, holder, index, access_mode);
+        }
       }
       UNREACHABLE();
     }
@@ -655,14 +822,15 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     map = map_prototype_map;
     CHECK(!map->is_deprecated());
 
-    if (!CanInlinePropertyAccess(map)) {
+    if (!MayInlinePropertyAccess(map, access_mode)) {
       return PropertyAccessInfo::Invalid(zone());
     }
 
     // Successful lookup on prototype chain needs to guarantee that all
     // the prototypes up to the holder have stable maps. Let us make sure
-    // the prototype maps are stable here.
-    CHECK(map->is_stable());
+    // the prototype maps are stable here. Stability is not tracked for
+    // dictionary mode protoypes.
+    CHECK_IMPLIES(!map->is_dictionary_map(), map->is_stable());
   }
   UNREACHABLE();
 }
@@ -784,6 +952,8 @@ base::Optional<ElementAccessInfo> AccessInfoFactory::ConsolidateElementLoad(
 
 PropertyAccessInfo AccessInfoFactory::LookupSpecialFieldAccessor(
     Handle<Map> map, Handle<Name> name) const {
+  DCHECK(!map->is_dictionary_map());
+
   // Check for String::length field accessor.
   if (map->IsStringMap()) {
     if (Name::Equals(isolate(), name, isolate()->factory()->length_string())) {
@@ -901,7 +1071,7 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
           details_representation, field_type, transition_map, field_map, holder,
           transition_map);
     case PropertyConstness::kConst:
-      return PropertyAccessInfo::DataConstant(
+      return PropertyAccessInfo::DataFieldConstant(
           zone(), map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, transition_map, field_map, holder,
           transition_map);

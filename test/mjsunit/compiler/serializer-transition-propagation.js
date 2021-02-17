@@ -9,7 +9,13 @@ var expect_interpreted = true;
 function C() {
   this.a = 1;
   assertEquals(expect_interpreted, %IsBeingInterpreted());
-  %TurbofanStaticAssert(this.x == 42);
+  if (!%IsDictPropertyConstTrackingEnabled()) {
+    // TODO(v8:11457) If v8_dict_property_const_tracking is enabled, then the
+    // prototype of |this| in D() is a dictionary mode object, and we cannot
+    // inline the storing of this.x, yet. This means that the static assert
+    // would fail in that case.
+    %TurbofanStaticAssert(this.x == 42);
+  }
 };
 
 function D() {
