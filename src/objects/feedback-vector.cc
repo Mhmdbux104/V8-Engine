@@ -381,7 +381,8 @@ void FeedbackVector::SaturatingIncrementProfilerTicks() {
 
 // static
 void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
-                                      Handle<Code> code) {
+                                      Handle<Code> code,
+                                      FeedbackCell feedback_cell) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
   // We should only set optimized code only when there is no valid optimized
   // code or we are tiering up.
@@ -399,6 +400,22 @@ void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
   state = OptimizationTierBits::update(state, GetTierForCodeKind(code->kind()));
   state = OptimizationMarkerBits::update(state, OptimizationMarker::kNone);
   vector->set_flags(state);
+  if (FLAG_turboprop) {
+    FeedbackVector::SetInterruptBudget(feedback_cell);
+  }
+}
+
+// static
+void FeedbackVector::SetInterruptBudget(FeedbackCell feedback_cell) {
+  DCHECK(feedback_cell.value().IsFeedbackVector());
+  FeedbackVector vector = FeedbackVector::cast(feedback_cell.value());
+  if (FLAG_turboprop && vector.has_optimized_code()) {
+    feedback_cell.set_interrupt_budget(
+        FLAG_interrupt_budget *
+        FLAG_interrupt_budget_scale_factor_for_top_tier);
+  } else {
+    feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
+  }
 }
 
 void FeedbackVector::ClearOptimizedCode() {
@@ -434,10 +451,13 @@ void FeedbackVector::InitializeOptimizationState() {
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
-    SharedFunctionInfo shared, const char* reason) {
+    FeedbackCell feedback_cell, SharedFunctionInfo shared, const char* reason) {
   MaybeObject slot = maybe_optimized_code();
   if (slot->IsCleared()) {
     ClearOptimizationTier();
+    if (FLAG_turboprop) {
+      FeedbackVector::SetInterruptBudget(feedback_cell);
+    }
     return;
   }
 
@@ -448,6 +468,9 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
       code.set_deopt_already_counted(true);
     }
     ClearOptimizedCode();
+    if (FLAG_turboprop) {
+      FeedbackVector::SetInterruptBudget(feedback_cell);
+    }
   }
 }
 
