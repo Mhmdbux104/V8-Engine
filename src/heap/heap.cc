@@ -25,6 +25,7 @@
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-utils-inl.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/v8threads.h"
@@ -61,6 +62,7 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
@@ -2008,6 +2010,22 @@ size_t Heap::PerformGarbageCollection(
   // Stop time-to-collection timer before safepoint - we do not want to measure
   // time for safepointing.
   collection_barrier_->StopTimeToCollectionTimer();
+
+  if (!IsYoungGenerationCollector(collector)) {
+    TRACE_GC1(tracer(), GCTracer::Scope::PARK_BENCHMARK, ThreadKind::kMain);
+    LocalIsolate* local_isolate = isolate()->main_thread_local_isolate();
+    const int kIterations = 1'000'000;
+
+    if (local_isolate->heap()->IsParked()) {
+      for (int i = 0; i < kIterations; i++) {
+        UnparkedScope scope(local_isolate);
+      }
+    } else {
+      for (int i = 0; i < kIterations; i++) {
+        ParkedScope scope(local_isolate);
+      }
+    }
+  }
 
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 

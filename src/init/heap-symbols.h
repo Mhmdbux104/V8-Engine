@@ -510,7 +510,8 @@
   F(SCAVENGER_SCAVENGE_FINALIZE)                     \
   F(SCAVENGER_SWEEP_ARRAY_BUFFERS)                   \
   F(TIME_TO_SAFEPOINT)                               \
-  F(UNMAPPER)
+  F(UNMAPPER)                                        \
+  F(PARK_BENCHMARK)
 
 #define TRACER_BACKGROUND_SCOPES(F)               \
   F(BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP)          \
