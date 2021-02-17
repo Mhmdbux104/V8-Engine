@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ea67687ef08a2285af2f74cc4c55c3f8c2edd9ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d51147_91ffdabd",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-17T10:38:22Z",
+      "side": 1,
+      "message": "This is really hard to read 😊\n\nMaybe we can rephrase this as\n\nif (IsGeneratorFunction || IsModule) {\n  \u003cold while loop\u003e\n} else {\n  while (!Done()) {\n    int next_position \u003d position();\n    if (source_position \u003c\u003d next_position) {\n      return break_index();\n    }\n    Next();\n  }\n}",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 7
+      },
+      "revId": "ea67687ef08a2285af2f74cc4c55c3f8c2edd9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
