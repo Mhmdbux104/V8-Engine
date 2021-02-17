@@ -97,7 +97,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   const CagedHeap& caged_heap() const { return caged_heap_; }
 #endif
 
-  heap::base::Stack* stack() { return stack_.get(); }
+  heap::base::Stack& stack() { return stack_; }
 
   PreFinalizerHandler* prefinalizer_handler() {
     return prefinalizer_handler_.get();
@@ -173,7 +173,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 #endif
   PageBackend page_backend_;
 
-  std::unique_ptr<heap::base::Stack> stack_;
+  heap::base::Stack stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
   std::unique_ptr<MarkerBase> marker_;
 
