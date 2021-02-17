@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03f8118_1840df01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T17:55:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "14d313eb3818e8e41efa46596c5259b225720ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e81ddca_f8307c87",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T17:55:37Z",
+      "side": 1,
+      "message": "I think we could/should introduce a (templatized) helper function to avoid duplicating this code, but that would be yet another CL :)",
+      "revId": "14d313eb3818e8e41efa46596c5259b225720ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
