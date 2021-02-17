@@ -340,7 +340,7 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
   marker_.reset();
   {
     cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(*this);
-    prefinalizer_handler()->InvokePreFinalizers();
+    prefinalizer_handler().InvokePreFinalizers();
   }
   // TODO(chromium:1056170): replace build flag with dedicated flag.
 #if DEBUG

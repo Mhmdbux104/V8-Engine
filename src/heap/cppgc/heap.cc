@@ -186,7 +186,7 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
   {
     // Pre finalizers are forbidden from allocating objects.
     cppgc::subtle::DisallowGarbageCollectionScope no_gc_scope(*this);
-    prefinalizer_handler_->InvokePreFinalizers();
+    prefinalizer_handler_.InvokePreFinalizers();
   }
   // TODO(chromium:1056170): replace build flag with dedicated flag.
 #if DEBUG
