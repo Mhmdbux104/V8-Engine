@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6de7a2e_03ab45ad",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T12:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6489bd9_d22b7fba",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b39295_5c70fc81",
@@ -119,6 +137,24 @@
       "writtenOn": "2021-02-17T10:13:55Z",
       "side": 1,
       "message": "What situations do we need to compile code before baselining? Is it only for the test function? If so, could we move this there and have a DCHECK in this function that the code is already compiled.",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08887077_76976926",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T12:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b39295_5c70fc81",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "I think we don\u0027t need this because of the stack check in the prologue, but I\u0027ll double check.",
       "parentUuid": "f2e163ba_a46079b7",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356a39d0_3c1b0d3e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T12:12:48Z",
+      "side": 1,
+      "message": "Victor says we he thinks we don\u0027t need this, but I guess it doesn\u0027t hurt. Added.",
+      "parentUuid": "81863a12_e426110d",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +279,24 @@
       "side": 1,
       "message": "Sounds good, I\u0027ll add it.",
       "parentUuid": "ea35c355_24120670",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a189a4a_1264ab08",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T12:12:48Z",
+      "side": 1,
+      "message": "Added --trace-baseline, and renamed the existing --trace-baseline to --trace-baseline-exec to reduce confusion. Not adding a filter, since --trace-opt doesn\u0027t get filtered by --trace-turbo-filter (rather, other more advance turbo tracing, like dumping graphs etc does).",
+      "parentUuid": "675fc74d_5cb1360f",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
