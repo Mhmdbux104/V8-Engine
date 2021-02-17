@@ -16,6 +16,91 @@
       "message": "Ross, PTAL",
       "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ddce9f_e000db26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:13:55Z",
+      "side": 1,
+      "message": "Mostly looks good, a couple of questions and comments.",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca09e2ab_1f147f75",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:13:55Z",
+      "side": 1,
+      "message": "Can you DCHECK FLAG_sparkplug (or return false if it\u0027s off)",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b39295_5c70fc81",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:13:55Z",
+      "side": 1,
+      "message": "What situations do we need to compile code before baselining? Is it only for the test function? If so, could we move this there and have a DCHECK in this function that the code is already compiled.",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e163ba_a46079b7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:13:55Z",
+      "side": 1,
+      "message": "Do we need to check isolate-\u003edebug()-\u003eneeds_check_on_function_call() as well (same as optimized code)?",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabe1131_27fb3501",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T10:13:55Z",
+      "side": 1,
+      "message": "It\u0027d be great if we could add a filter flag like turbo-filter so we can isolate baselining to particular functions if necessary for investigations.",
+      "revId": "d78c1595d83161a384b9a16351fe6317cd1752af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
