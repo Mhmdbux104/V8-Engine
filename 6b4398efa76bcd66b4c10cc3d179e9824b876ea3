@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80826fd9_71611eb0",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-17T09:32:20Z",
+      "side": 1,
+      "message": "I have a stronger opinion than Toon on this, this doesn\u0027t sound reasonable at all, IMO. Making people remember (and understand on subsequent reads!) the pattern to use an array-like syntax with length 0 or 1, and pass index 0 when accessing, seems to me to be a _far_ larger effort than understanding what a new \"optional\" keyword does. I had to read your explanation about three times to understand how this property was made optional via being indexed.\n\nI\u0027m ok leaving this in for now since this CL doesn\u0027t add module_variable_count, but we should change this in a followup.",
+      "parentUuid": "e20f5d9a_5b19c604",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f5fd4cf_c0bf677d",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 10
