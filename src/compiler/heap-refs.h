@@ -75,7 +75,8 @@ enum class OddballType : uint8_t {
   V(FeedbackVector)                                 \
   V(RegExpBoilerplateDescription)                   \
   V(SharedFunctionInfo)                             \
-  V(TemplateObjectDescription)
+  V(TemplateObjectDescription)                      \
+  V(Code)
 
 // This list is sorted such that subtypes appear before their supertypes.
 // DO NOT VIOLATE THIS PROPERTY!
@@ -115,7 +116,6 @@ enum class OddballType : uint8_t {
   V(JSObject)                                 \
   /* Subtypes of HeapObject */                \
   V(AllocationSite)                           \
-  V(Code)                                     \
   V(DescriptorArray)                          \
   V(FixedArrayBase)                           \
   V(FunctionTemplateInfo)                     \

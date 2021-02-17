@@ -1335,7 +1335,7 @@ void Debug::InstallDebugBreakTrampoline() {
         if (!fun.is_compiled()) {
           needs_compile.push_back(handle(fun, isolate_));
         } else {
-          fun.set_code(*trampoline);
+          fun.set_code(*trampoline, kReleaseStore);
         }
       } else if (obj.IsJSObject()) {
         JSObject object = JSObject::cast(obj);
@@ -1394,7 +1394,7 @@ void Debug::InstallDebugBreakTrampoline() {
     IsCompiledScope is_compiled_scope;
     Compiler::Compile(fun, Compiler::CLEAR_EXCEPTION, &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
-    fun->set_code(*trampoline);
+    fun->set_code(*trampoline, kReleaseStore);
   }
 }
 

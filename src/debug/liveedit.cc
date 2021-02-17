@@ -1191,6 +1191,8 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     isolate->compilation_cache()->Remove(sfi);
     for (auto& js_function : data->js_functions) {
       js_function->set_shared(*new_sfi);
+      // Relaxed store is okay because the SharedFunctionInfo points to a
+      // builtin.
       js_function->set_code(js_function->shared().GetCode());
 
       js_function->set_raw_feedback_cell(
