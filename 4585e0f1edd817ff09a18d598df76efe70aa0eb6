@@ -103,6 +103,24 @@
       "parentUuid": "9e80767b_f7fe0305",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7092cbcd_56cf9c13",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T08:43:03Z",
+      "side": 1,
+      "message": "Thanks!\n\nI just uploaded PS3 to https://crrev.com/c/2697359 which circumvents the problem by setting a source position for an earlier call, which then also covers the WasmThrow call, so the test passes.\n\nIf you want to reproduce the original problem, please patch in PS2 (https://crrev.com/c/2697359/2) and run test/message/fail/wasm-exception-rethrow.js.",
+      "parentUuid": "eee1f7cc_d5f0c964",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
