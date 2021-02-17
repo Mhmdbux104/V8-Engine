@@ -1,6 +1,98 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3e7f4c_5076723e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "Turboprop",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd56bbc4_0737d2f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "Interrupt",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c2c487_8bfba5d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42aa62d2_8fe2ea97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "remove \"c\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce79057a_16a8056a",
@@ -20,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8665740c_041bd5b5",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "Let\u0027s drop the V8_UNLIKELY on these branches (throughout)",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 18
+      },
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6912553_c86f504f",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 10
@@ -31,6 +146,47 @@
       "writtenOn": "2021-02-17T13:00:17Z",
       "side": 1,
       "message": "There could be some corner cases where we set the budget for tiering up to TP but we end up using this budget to tier up to TF. For example, when we have TF code on FV and TF code gets \ndeoptimized but we have other closures with valid TP code. If these closures with TP code start executing then we would count this as 1 tick for tiering up from TP -\u003e TF.  I think we can fix this by checking if FV has optimized code or not when we hit the budget interrupt and adjusting accordingly. I am not sure it is worth doing that given we wait for another 2 ticks anyway with a higher budget. Happy to add this logic if it\u0027s good that way.\n\nTo be fair, in the current implementation we don\u0027t reset interrupt budget at all so we start with whatever is the current value after a deopt, so possibly not a big issue.",
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d5e3a0_9f6857d6",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "Is there any reason we couldn\u0027t just use the HighestTier on the function to work out what interrupt budget to set? Maybe (rather than my suggestion of multiple SetInterruptForX functions I suggest below) we could just have a SetInterruptBudget on the JSFunction and use the highest tier to decide what that budget should be?",
+      "parentUuid": "b6912553_c86f504f",
+      "revId": "02618479b8aff42002d3653a57dad26630c874f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d93c79_3311574b",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-17T16:03:49Z",
+      "side": 1,
+      "message": "I\u0027m not keen on having these types of calls througout the codebase. Could we instead have a SetInterruptBudgetForInterpreter and SetInterruptBudgetForMidTier (and maybe we could factor out SetInterruptBudgetForLazyFeedbackAllocation or similar too) and call these from each place rather than calculating the budget in different places.",
+      "range": {
+        "startLine": 368,
+        "startChar": 19,
+        "endLine": 368,
+        "endChar": 39
+      },
       "revId": "02618479b8aff42002d3653a57dad26630c874f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
