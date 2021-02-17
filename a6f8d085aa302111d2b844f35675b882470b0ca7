@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f770f1c5_42b7bb4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T09:36:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60acc833_5f34a831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T09:36:35Z",
+      "side": 1,
+      "message": "The features of enum are still somewhat limited. I thought it should work if you extend from an integral type, though. What\u0027s the exact error with uint8? Did you try int8 or int32?\n\nI don\u0027t see why we shouldn\u0027t be able to generate some of the boilerplate automatically, so this can be improved.",
+      "parentUuid": "eaa173cf_780b3197",
+      "revId": "a6f8d085aa302111d2b844f35675b882470b0ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b55a179_5ad15963",
