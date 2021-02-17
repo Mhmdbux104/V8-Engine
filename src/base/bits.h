@@ -327,6 +327,17 @@ inline uint32_t UnsignedMod32(uint32_t lhs, uint32_t rhs) {
   return rhs ? lhs % rhs : 0u;
 }
 
+template <typename Array>
+inline uint32_t ReadVLQ(Array array, int* index) {
+  uint32_t bits = 0;
+  int byte = 0;
+  for (int shift = 0; true; shift += 7) {
+    byte = array.get((*index)++);
+    bits |= (byte & ((1 << 7) - 1)) << shift;
+    if (byte & (1 << 7)) break;
+  }
+  return bits;
+}
 
 // SignedSaturatedAdd64(lhs, rhs) adds |lhs| and |rhs|,
 // checks and returns the result.

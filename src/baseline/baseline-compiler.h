@@ -34,8 +34,8 @@ enum class Condition : uint8_t;
 class BytecodeOffsetTableBuilder {
  public:
   void AddPosition(size_t pc_offset, size_t bytecode_offset) {
-    WriteUint(pc_offset - previous_pc_);
-    WriteUint(bytecode_offset - previous_bytecode_);
+    WriteVLQ(pc_offset - previous_pc_);
+    WriteVLQ(bytecode_offset - previous_bytecode_);
     previous_pc_ = pc_offset;
     previous_bytecode_ = bytecode_offset;
   }
@@ -44,7 +44,7 @@ class BytecodeOffsetTableBuilder {
   Handle<ByteArray> ToBytecodeOffsetTable(LocalIsolate* isolate);
 
  private:
-  void WriteUint(size_t value) {
+  void WriteVLQ(size_t value) {
     bool has_next;
     do {
       uint8_t byte = value & ((1 << 7) - 1);
