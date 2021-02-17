@@ -22,7 +22,7 @@ void PreFinalizerRegistrationDispatcher::RegisterPrefinalizer(
   BasePage::FromPayload(pre_finalizer.object)
       ->heap()
       ->prefinalizer_handler()
-      ->RegisterPrefinalizer(pre_finalizer);
+      .RegisterPrefinalizer(pre_finalizer);
 }
 
 bool PreFinalizerRegistrationDispatcher::PreFinalizer::operator==(

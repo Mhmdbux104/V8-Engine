@@ -67,9 +67,9 @@ HeapBase::HeapBase(
 #else
       page_backend_(platform_->GetPageAllocator()),
 #endif
-      stack_(v8::base::Stack::GetStackStart()),
-      prefinalizer_handler_(std::make_unique<PreFinalizerHandler>(*this)),
       stats_collector_(std::move(histogram_recorder), platform_.get()),
+      stack_(v8::base::Stack::GetStackStart()),
+      prefinalizer_handler_(*this),
       compactor_(raw_heap_),
       object_allocator_(&raw_heap_, page_backend_.get(), &stats_collector_),
       sweeper_(&raw_heap_, platform_.get(), &stats_collector_),

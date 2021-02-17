@@ -18,6 +18,7 @@
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
 #include "src/heap/cppgc/page-memory.h"
+#include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
@@ -56,8 +57,6 @@ namespace internal {
 namespace testing {
 class TestWithHeap;
 }  // namespace testing
-
-class PreFinalizerHandler;
 
 // Base class for heap implementations.
 class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
@@ -99,9 +98,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   heap::base::Stack& stack() { return stack_; }
 
-  PreFinalizerHandler* prefinalizer_handler() {
-    return prefinalizer_handler_.get();
-  }
+  PreFinalizerHandler& prefinalizer_handler() { return prefinalizer_handler_; }
 
   MarkerBase* marker() const { return marker_.get(); }
 
@@ -173,11 +170,10 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 #endif
   PageBackend page_backend_;
 
-  heap::base::Stack stack_;
-  std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
-  std::unique_ptr<MarkerBase> marker_;
-
   StatsCollector stats_collector_;
+  heap::base::Stack stack_;
+  PreFinalizerHandler prefinalizer_handler_;
+  std::unique_ptr<MarkerBase> marker_;
   Compactor compactor_;
   ObjectAllocator object_allocator_;
   Sweeper sweeper_;
