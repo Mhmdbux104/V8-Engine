@@ -1367,4 +1367,27 @@ macro TestCallMultiReturnBuiltin(implicit context: Context)() {
   check(result.a == 445);
   check(result.b == FromConstexpr<String>('hi').map);
 }
+
+@export
+macro TestRunLazyTwice(lazySmi: Lazy<Smi>): Smi {
+  const firstResult = RunLazy(lazySmi);
+  const secondResult = RunLazy(lazySmi);
+  return firstResult + secondResult;
+}
+
+macro GetLazySmi(): Smi {
+  return 3;
+}
+
+@export
+macro TestCreateLazyNodeFromTorque() {
+  const lazy = %MakeLazy<Smi>('GetLazySmi');
+  const result = TestRunLazyTwice(lazy);
+  check(result == 6);
+
+  // The macro can also be referred to using namespace qualifications.
+  const lazy2 = %MakeLazy<Smi>('test::GetLazySmi');
+  const result2 = TestRunLazyTwice(lazy2);
+  check(result2 == 6);
+}
 }
