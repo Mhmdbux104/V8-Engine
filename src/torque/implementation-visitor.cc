@@ -2935,6 +2935,39 @@ VisitResult ImplementationVisitor::GenerateCall(
       const Field& field =
           class_type->LookupField(StringLiteralUnquote(constexpr_arguments[0]));
       return GenerateArrayLength(VisitResult(type, argument_range), field);
+    } else if (intrinsic->ExternalName() == "%MakeLazy") {
+      std::string getter_name = StringLiteralUnquote(constexpr_arguments[0]);
+      // Normally the parser would split namespace names for us, but we
+      // sidestepped it by putting the macro name in a string literal.
+      std::vector<std::string> getter_name_qualifications;
+      while (true) {
+        size_t namespace_delimiter_index = getter_name.find("::");
+        if (namespace_delimiter_index == std::string::npos) break;
+        getter_name_qualifications.push_back(
+            getter_name.substr(0, namespace_delimiter_index));
+        getter_name = getter_name.substr(namespace_delimiter_index + 2);
+      }
+      QualifiedName qualified_getter_name(getter_name_qualifications,
+                                          getter_name);
+      Callable* callable =
+          LookupCallable(qualified_getter_name,
+                         Declarations::Lookup(qualified_getter_name), {}, {});
+      Macro* getter = Macro::DynamicCast(callable);
+      if (!getter) {
+        ReportError(
+            "%MakeLazy expects a macro, not builtin or other type of callable");
+      }
+      if (!getter->signature().labels.empty()) {
+        ReportError("%MakeLazy requires a macro with no labels");
+      }
+      if (!getter->signature().return_type->IsSubtypeOf(
+              specialization_types[0])) {
+        ReportError("%MakeLazy expected return type ", *specialization_types[0],
+                    " but found ", *getter->signature().return_type);
+      }
+      getter->SetUsed();  // Prevent warnings about unused macros.
+      assembler().Emit(MakeLazyNodeInstruction{getter, return_type});
+      return VisitResult(return_type, assembler().TopRange(1));
     } else {
       assembler().Emit(CallIntrinsicInstruction{intrinsic, specialization_types,
                                                 constexpr_arguments});

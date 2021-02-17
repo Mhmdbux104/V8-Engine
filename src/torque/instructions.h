@@ -49,6 +49,7 @@ class RuntimeFunction;
   V(ConstexprBranchInstruction)                      \
   V(GotoInstruction)                                 \
   V(GotoExternalInstruction)                         \
+  V(MakeLazyNodeInstruction)                         \
   V(ReturnInstruction)                               \
   V(PrintConstantStringInstruction)                  \
   V(AbortInstruction)                                \
@@ -455,6 +456,17 @@ struct CallCsaMacroAndBranchInstruction : InstructionBase {
   base::Optional<Block*> return_continuation;
   std::vector<Block*> label_blocks;
   base::Optional<Block*> catch_block;
+};
+
+struct MakeLazyNodeInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  MakeLazyNodeInstruction(Macro* macro, const Type* result_type)
+      : macro(macro), result_type(result_type) {}
+
+  DefinitionLocation GetValueDefinition() const;
+
+  Macro* macro;
+  const Type* result_type;
 };
 
 struct CallBuiltinInstruction : InstructionBase {
