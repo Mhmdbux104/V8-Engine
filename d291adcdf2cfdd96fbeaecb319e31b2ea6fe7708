@@ -16,6 +16,75 @@
       "message": "marja@ for main review\n\nrmcilroy@ for OWNER review of bytecode-generator.cc",
       "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2e1e4f_5de51bae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-17T11:10:33Z",
+      "side": 1,
+      "message": "Nit: weird wrapping \u0026 extra \"the\"",
+      "range": {
+        "startLine": 2495,
+        "startChar": 0,
+        "endLine": 2496,
+        "endChar": 24
+      },
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336200f8_a0b2caec",
+        "filename": "test/mjsunit/harmony/class-static-blocks.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-17T11:10:33Z",
+      "side": 1,
+      "message": "I\u0027m confused. The spec says:\n\n4.1.1 Static Semantics: Early Errors\nClassBody:ClassElementList\nIt is a Syntax Error if ClassStaticBlockList of ClassElementList contains more than one element.\n\nAlso \n\n4.1.13 Runtime Semantics: ClassDefinitionEvaluation\nClassTail:ClassHeritage_opt{ClassBody_opt}\n\n...\n\nIf ClassBody_opt is not present, let staticBlocks be a new empty List.\nElse, let staticBlocks be ClassStaticBlockList of ClassBody.\nIf staticBlocks contains a single element, then\n  ...\n\n-\u003e does this mean each class is allowed only one static block?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 75
+      },
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6efb85e_c26d67b5",
+        "filename": "test/mjsunit/harmony/class-static-blocks.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-17T11:10:33Z",
+      "side": 1,
+      "message": "Can you also add \u0027await\u0027 as an identifier name here?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "d291adcdf2cfdd96fbeaecb319e31b2ea6fe7708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
