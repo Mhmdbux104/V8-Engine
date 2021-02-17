@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "029adf93_563cbe38",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-17T20:31:04Z",
+      "side": 1,
+      "message": "Great advice, thanks! I\u0027ll work on a proposal for optional field syntax so we can clean this up.",
+      "parentUuid": "1a825b36_38fefbd9",
+      "revId": "6b4398efa76bcd66b4c10cc3d179e9824b876ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f5fd4cf_c0bf677d",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 10
