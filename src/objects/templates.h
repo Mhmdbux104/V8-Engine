@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_TEMPLATES_H_
 #define V8_OBJECTS_TEMPLATES_H_
 
+#include "src/objects/api-callbacks.h"
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields.h"
 
@@ -87,7 +88,7 @@ class FunctionTemplateInfo
   DECL_RARE_ACCESSORS(c_signature, CSignature, Object)
 #undef DECL_RARE_ACCESSORS
 
-  DECL_RELEASE_ACQUIRE_ACCESSORS(call_code, HeapObject)
+  //  DECL_RELEASE_ACQUIRE_ACCESSORS(call_code, HeapObject)
 
   // Begin flag bits ---------------------
   DECL_BOOLEAN_ACCESSORS(undetectable)
