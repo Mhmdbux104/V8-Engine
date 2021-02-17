@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faec5d70_ddebbc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "Had a first look. Here are some comments. Will continue tomorrow.",
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170c2b5b_c893cfb8",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "DCHECK_EQ(loop_node-\u003eopcode(), IrOpcode::kLoop);",
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e4cf61_da4d6a1d",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "std::vector\u003cNode*\u003e loop_nodes(loop-\u003ebegin(), loop-\u003eend());",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d4f377_2dbbad4e",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "Can you make this more robust in any way. Add some DCHECKs at the very least.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 78
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5f161f_042fc3b7",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "I think you should use iteration_count here (since the array is allocated with iteration_count size):\n\nfor(uint32_t i \u003d 1; i \u003c iteration_count; ++i) { ... }",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b74a5d2_9c5abe87",
+        "filename": "src/compiler/loop-unrolling.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703ceff9_be258aad",
+        "filename": "src/compiler/loop-unrolling.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "Do we need a stateful class if it only has a single method?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a97ce2_a1db0dbd",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 35
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932750c3_4084fe7e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-17T16:10:47Z",
+      "side": 1,
+      "message": "Since this is only run once, can you extract it from the loop?\nE.g. have a small loop in the beginning finding the correct control and then running this code with that control.",
+      "range": {
+        "startLine": 1451,
+        "startChar": 0,
+        "endLine": 1465,
+        "endChar": 12
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
