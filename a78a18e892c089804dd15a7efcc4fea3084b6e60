@@ -16,6 +16,57 @@
       "message": "Georg: PTAL overall.\nClemens: Please do an OWNERS review for src/wasm/.",
       "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9754e070_fdb43977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T09:13:43Z",
+      "side": 1,
+      "message": "Note: I mostly looked at src/wasm changes, assuming Georg reviewed src/compiler.",
+      "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71b2066_5d7e77f1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T09:13:43Z",
+      "side": 1,
+      "message": "Is this correct? Shouldn\u0027t we reset the \"is_innermost\" flag for the parent loop, instead of the last loop in loop_info_?",
+      "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641158db_aa4b376c",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-17T09:13:43Z",
+      "side": 1,
+      "message": "Similar here: You assume that the last loop is the parent of this loop. What if we have\nkExprLoop,\n  kExprLoop,\n  kExprEnd,\n  kExprLoop,\n  kExprEnd,\nkExprEnd\n\nI think you would compute the nesting depth of the three loops as [0, 1, 2] instead of [0, 1, 1], and the is_innermost flags as [0, 0, 1] instead of [0, 1, 1]. Or am I missing something?",
+      "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
