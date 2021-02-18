@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadfdcf4_04f62517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-18T18:23:01Z",
+      "side": 1,
+      "message": "Thanks for the great explanation of how OSR loop depth arming works. Would you please take a look at this fix?",
+      "revId": "2658d7b6d37c295022ec4e3a09f32dce8074518e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
