@@ -59,7 +59,7 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor::Kind& k) {
 std::ostream& operator<<(std::ostream& os, const CallDescriptor& d) {
   // TODO(svenpanne) Output properties etc. and be less cryptic.
   return os << d.kind() << ":" << d.debug_name() << ":r" << d.ReturnCount()
-            << "s" << d.StackParameterCount() << "i" << d.InputCount() << "f"
+            << "s" << d.ParameterSlotCount() << "i" << d.InputCount() << "f"
             << d.FrameStateCount();
 }
 
@@ -95,14 +95,15 @@ int CallDescriptor::GetStackParameterDelta(
 }
 
 int CallDescriptor::GetFirstUnusedStackSlot() const {
-  int start_of_args = 0;
+  // The first possible argument slot is 1.
+  int start_of_args = 1;
   for (size_t i = 0; i < InputCount(); ++i) {
     LinkageLocation operand = GetInputLocation(i);
     if (!operand.IsRegister()) {
       // Reverse, since arguments have negative offsets in the frame.
       int reverse_location =
-          -operand.GetLocation() + operand.GetSizeInPointers() - 1;
-      DCHECK_GE(reverse_location, 0);
+          -operand.GetLocation() + operand.GetSizeInPointers();
+      DCHECK_GT(reverse_location, 0);
       start_of_args = std::max(start_of_args, reverse_location);
     }
   }
@@ -110,26 +111,27 @@ int CallDescriptor::GetFirstUnusedStackSlot() const {
 }
 
 int CallDescriptor::GetOffsetToReturns() const {
-  // If there are return stack slots, return the first slot of the last one.
-  constexpr int kNoReturnSlot = std::numeric_limits<int>::max();
-  int end_of_returns = kNoReturnSlot;
+  // The first possible return slot is 1.
+  const int kNoSlot = 0;
+  int first_return_slot = 0;
   for (size_t i = 0; i < ReturnCount(); ++i) {
     LinkageLocation operand = GetReturnLocation(i);
     if (!operand.IsRegister()) {
       // Reverse, since returns have negative offsets in the frame.
-      int reverse_location = -operand.GetLocation() - 1;
-      DCHECK_GE(reverse_location, 0);
-      end_of_returns = std::min(end_of_returns, reverse_location);
+      int reverse_location = -operand.GetLocation();
+      DCHECK_GT(reverse_location, 0);
+      first_return_slot = std::min(first_return_slot, reverse_location);
     }
   }
-  if (end_of_returns != kNoReturnSlot) return end_of_returns;
+  // If there are any return slots, return 1 less than the first one.
+  if (first_return_slot != kNoSlot) return first_return_slot - 1;
 
-  // Otherwise, return the first unused slot before the parameters, with any
-  // additional padding slot if it exists.
-  end_of_returns = GetFirstUnusedStackSlot();
-  end_of_returns += ArgumentPaddingSlots(end_of_returns);
+  // Otherwise, return the first slot after the parameters area, which
+  // includes optional padding slots.
+  int last_argument_slot = GetFirstUnusedStackSlot() - 1;
+  int end_of_returns = AddArgumentPaddingSlots(last_argument_slot);
 
-  DCHECK_EQ(end_of_returns == 0, StackParameterCount() == 0);
+  DCHECK_IMPLIES(end_of_returns == 0, ParameterSlotCount() == 0);
   return end_of_returns;
 }
 
