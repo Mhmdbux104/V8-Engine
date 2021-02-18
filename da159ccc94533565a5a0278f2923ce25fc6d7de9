@@ -22,6 +22,30 @@
       },
       "revId": "da159ccc94533565a5a0278f2923ce25fc6d7de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69789e3e_7b32d789",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-18T08:30:23Z",
+      "side": 1,
+      "message": "This DCHECK makes sure that the \"to_i32_unchecked()\" below provides the correct value. For big endian (or generally) we could replace these two lines by:\n\nint32_t i32_const \u003d static_cast\u003cint32_t\u003e(constant.to_i64());\nDCHECK_EQ(constant.to_i64(), i32_const);\nreturn {dst, kConstant, kWasmI64, i32_const};",
+      "parentUuid": "5484958d_5aadeb94",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "da159ccc94533565a5a0278f2923ce25fc6d7de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
