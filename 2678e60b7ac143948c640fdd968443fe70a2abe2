@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c715af32_c1f71ae6",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-18T18:06:24Z",
+      "side": 0,
+      "message": "Any reason to remove this comment?",
+      "revId": "2678e60b7ac143948c640fdd968443fe70a2abe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
