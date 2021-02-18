@@ -130,6 +130,24 @@
       "message": "The name suggests this returns an offset, but an offset to what? The comment, on the other hand suggests it returns a slot (id) -- in that case we should call it something like GetFooSlot or GetSlotForFoo. I looked at the few uses of this function but I just can\u0027t figure out its purpose.",
       "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea4213f_69aaf3d3",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:50:30Z",
+      "side": 1,
+      "message": "Sorry, in my first sentence I meant \"an offset from what\".",
+      "parentUuid": "aa06202b_0e896e40",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
