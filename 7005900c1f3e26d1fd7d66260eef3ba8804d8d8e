@@ -56,6 +56,30 @@
       },
       "revId": "7005900c1f3e26d1fd7d66260eef3ba8804d8d8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581e8c2b_2b7d119f",
+        "filename": "src/heap/cppgc/incremental-marking-schedule.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-18T21:04:45Z",
+      "side": 1,
+      "message": "I used MutatorThreadMarkedBytes() as we generally used mutator instead of main thread throughout the code.",
+      "parentUuid": "2170c0af_4eeb1f2e",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "7005900c1f3e26d1fd7d66260eef3ba8804d8d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
