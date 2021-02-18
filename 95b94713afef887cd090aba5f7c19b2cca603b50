@@ -16,6 +16,64 @@
       "message": "ptal\n\nThis is needed in Blink as we only perform GCs until live size doesn\u0027t change anymore. This may mean that only a single GC is done (live_size \u003d\u003d 0) and some tests require synchronous destructors in that case.\n\nThe alternative would be to execute one additional testing GC after live size doesn\u0027t change anymore.\n\nCode for classifying forced GCs https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap.cc;l\u003d1529",
       "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f749ba_5ff8a785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T21:05:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure what v8::kGCCallbackFlagForced means, but the other conditions cover testing GCs and memory pressure GCs, right?\nI think it makes sense to have atomic GCs for testing and I assume it doesn\u0027t make much difference for memory pressure since you\u0027ll likely need another GC soon (which will finalize sweeping atomically).",
+      "parentUuid": "e67921e4_02eb4328",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbfe827_87fb65bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T21:05:09Z",
+      "side": 1,
+      "message": "lgtm % questions",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafe5469_454d5fb9",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T21:05:09Z",
+      "side": 1,
+      "message": "We also check forcedness in line 278 above. This method seems to return true in more conditions then the check in line 278. Is that ok? I would expect both checks to be consistent.",
+      "range": {
+        "startLine": 357,
+        "startChar": 26,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
