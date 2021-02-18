@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67921e4_02eb4328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-18T19:51:30Z",
+      "side": 1,
+      "message": "ptal\n\nThis is needed in Blink as we only perform GCs until live size doesn\u0027t change anymore. This may mean that only a single GC is done (live_size \u003d\u003d 0) and some tests require synchronous destructors in that case.\n\nThe alternative would be to execute one additional testing GC after live size doesn\u0027t change anymore.\n\nCode for classifying forced GCs https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap.cc;l\u003d1529",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
