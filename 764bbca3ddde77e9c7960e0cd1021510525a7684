@@ -16,6 +16,23 @@
       "message": "Yang, please take a look! I added you as a reviewer since you know all context about side effect free evaluation.",
       "revId": "764bbca3ddde77e9c7960e0cd1021510525a7684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93e536c_2cc83a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-18T07:21:07Z",
+      "side": 1,
+      "message": "LGTM and thanks!\n\nI wouldn\u0027t say this is a bug though. Side-effect free debug-evaluate is best effort and we do not require the allow-list to be complete. We extend this list on-demand, like through your CL :)",
+      "revId": "764bbca3ddde77e9c7960e0cd1021510525a7684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
