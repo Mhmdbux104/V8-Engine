@@ -59,7 +59,7 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor::Kind& k) {
 std::ostream& operator<<(std::ostream& os, const CallDescriptor& d) {
   // TODO(svenpanne) Output properties etc. and be less cryptic.
   return os << d.kind() << ":" << d.debug_name() << ":r" << d.ReturnCount()
-            << "s" << d.StackParameterCount() << "i" << d.InputCount() << "f"
+            << "s" << d.ParameterSlotCount() << "i" << d.InputCount() << "f"
             << d.FrameStateCount();
 }
 
@@ -95,13 +95,13 @@ int CallDescriptor::GetStackParameterDelta(
 }
 
 int CallDescriptor::GetFirstUnusedStackSlot() const {
-  int start_of_args = 0;
+  int start_of_args = 1;
   for (size_t i = 0; i < InputCount(); ++i) {
     LinkageLocation operand = GetInputLocation(i);
     if (!operand.IsRegister()) {
       // Reverse, since arguments have negative offsets in the frame.
       int reverse_location =
-          -operand.GetLocation() + operand.GetSizeInPointers() - 1;
+          -operand.GetLocation() + operand.GetSizeInPointers();
       DCHECK_GE(reverse_location, 0);
       start_of_args = std::max(start_of_args, reverse_location);
     }
@@ -124,12 +124,12 @@ int CallDescriptor::GetOffsetToReturns() const {
   }
   if (end_of_returns != kNoReturnSlot) return end_of_returns;
 
-  // Otherwise, return the first unused slot before the parameters, with any
-  // additional padding slot if it exists.
-  end_of_returns = GetFirstUnusedStackSlot();
-  end_of_returns += ArgumentPaddingSlots(end_of_returns);
+  // Otherwise, return the last slot in the parameters area, including the
+  // optional argument padding slot if it exists.
+  int last_argument_slot = GetFirstUnusedStackSlot() - 1;
+  end_of_returns = AddArgumentPaddingSlots(last_argument_slot);
 
-  DCHECK_EQ(end_of_returns == 0, StackParameterCount() == 0);
+  DCHECK_IMPLIES(end_of_returns == 0, ParameterSlotCount() == 0);
   return end_of_returns;
 }
 
