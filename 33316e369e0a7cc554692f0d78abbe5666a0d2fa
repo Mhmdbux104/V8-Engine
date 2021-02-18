@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939a96b1_34bdb4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:14:05Z",
+      "side": 1,
+      "message": "Hi Manos, I\u0027ll need more time as well. Just a few minor comments for now.",
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b251b37_faee5d11",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:14:05Z",
+      "side": 1,
+      "message": "Isn\u0027t this guaranteed to be the first element in {loop}?",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170c2b5b_c893cfb8",
@@ -54,6 +94,23 @@
         "endLine": 45,
         "endChar": 70
       },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc5478f_29a59c56",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:14:05Z",
+      "side": 1,
+      "message": "Would this case still be needed if the Wasm pipeline would do branch elimination?",
       "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +209,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "507bd741_942a1d34",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:14:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a ZoneVector?\n\nAlso, nit: loop_infos",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 72
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a97ce2_a1db0dbd",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 8
@@ -163,6 +243,29 @@
       "writtenOn": "2021-02-17T16:10:47Z",
       "side": 1,
       "message": "nit",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 35
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cdd6fe_435e8344",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T16:14:05Z",
+      "side": 1,
+      "message": "spurious?",
       "range": {
         "startLine": 189,
         "startChar": 33,
