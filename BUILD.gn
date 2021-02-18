@@ -299,7 +299,8 @@ declare_args() {
   # dictionaries. Enabling this also always keeps prototypes in dict mode,
   # meaning that they are not switched to fast mode.
   # Sets -DV8_DICT_PROPERTY_CONST_TRACKING
-  v8_dict_property_const_tracking = false
+  # FIXME enabled for testing
+  v8_dict_property_const_tracking = true
 }
 
 # Derived defaults.
