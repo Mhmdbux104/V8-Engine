@@ -1100,7 +1100,8 @@ void Template::Set(v8::Local<Name> name, v8::Local<Data> value,
   if (value_obj->IsObjectTemplateInfo()) {
     templ->set_serial_number(0);
     if (templ->IsFunctionTemplateInfo()) {
-      i::Handle<i::FunctionTemplateInfo>::cast(templ)->set_do_not_cache(true);
+      i::Handle<i::FunctionTemplateInfo>::cast(templ)->set_do_not_cache(
+          true, kRelaxedStore);
     }
   }
   i::ApiNatives::AddDataProperty(isolate, templ, Utils::OpenHandle(*name),
@@ -1136,7 +1137,7 @@ void Template::SetAccessorProperty(v8::Local<v8::Name> name,
 // --- F u n c t i o n   T e m p l a t e ---
 static void InitializeFunctionTemplate(i::FunctionTemplateInfo info) {
   InitializeTemplate(info, Consts::FUNCTION_TEMPLATE);
-  info.set_flag(0);
+  info.set_flag(0, kRelaxedStore);
 }
 
 static Local<ObjectTemplate> ObjectTemplateNew(
@@ -1203,15 +1204,15 @@ static Local<FunctionTemplate> FunctionTemplateNew(
     i::FunctionTemplateInfo raw = *obj;
     InitializeFunctionTemplate(raw);
     raw.set_length(length);
-    raw.set_do_not_cache(do_not_cache);
+    raw.set_do_not_cache(do_not_cache, kRelaxedStore);
     int next_serial_number = i::FunctionTemplateInfo::kInvalidSerialNumber;
     if (!do_not_cache) {
       next_serial_number = isolate->heap()->GetNextTemplateSerialNumber();
     }
     raw.set_serial_number(next_serial_number);
-    raw.set_undetectable(false);
-    raw.set_needs_access_check(false);
-    raw.set_accept_any_receiver(true);
+    raw.set_undetectable(false, kRelaxedStore);
+    raw.set_needs_access_check(false, kRelaxedStore);
+    raw.set_accept_any_receiver(true, kRelaxedStore);
     if (!signature.IsEmpty()) {
       raw.set_signature(*Utils::OpenHandle(*signature));
     }
@@ -1219,7 +1220,8 @@ static Local<FunctionTemplate> FunctionTemplateNew(
         cached_property_name.IsEmpty()
             ? i::ReadOnlyRoots(isolate).the_hole_value()
             : *Utils::OpenHandle(*cached_property_name));
-    if (behavior == ConstructorBehavior::kThrow) raw.set_remove_prototype(true);
+    if (behavior == ConstructorBehavior::kThrow)
+      raw.set_remove_prototype(true, kRelaxedStore);
   }
   if (callback != nullptr) {
     Utils::ToLocal(obj)->SetCallHandler(callback, data, side_effect_type,
@@ -1385,7 +1387,7 @@ void FunctionTemplate::SetAcceptAnyReceiver(bool value) {
   EnsureNotInstantiated(info, "v8::FunctionTemplate::SetAcceptAnyReceiver");
   auto isolate = info->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  info->set_accept_any_receiver(value);
+  info->set_accept_any_receiver(value, kRelaxedStore);
 }
 
 void FunctionTemplate::ReadOnlyPrototype() {
@@ -1393,7 +1395,7 @@ void FunctionTemplate::ReadOnlyPrototype() {
   EnsureNotInstantiated(info, "v8::FunctionTemplate::ReadOnlyPrototype");
   auto isolate = info->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  info->set_read_only_prototype(true);
+  info->set_read_only_prototype(true, kRelaxedStore);
 }
 
 void FunctionTemplate::RemovePrototype() {
@@ -1401,7 +1403,7 @@ void FunctionTemplate::RemovePrototype() {
   EnsureNotInstantiated(info, "v8::FunctionTemplate::RemovePrototype");
   auto isolate = info->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  info->set_remove_prototype(true);
+  info->set_remove_prototype(true, kRelaxedStore);
 }
 
 // --- O b j e c t T e m p l a t e ---
@@ -1647,7 +1649,7 @@ void ObjectTemplate::MarkAsUndetectable() {
   i::HandleScope scope(isolate);
   auto cons = EnsureConstructor(isolate, this);
   EnsureNotInstantiated(cons, "v8::ObjectTemplate::MarkAsUndetectable");
-  cons->set_undetectable(true);
+  cons->set_undetectable(true, kRelaxedStore);
 }
 
 void ObjectTemplate::SetAccessCheckCallback(AccessCheckCallback callback,
@@ -1673,7 +1675,7 @@ void ObjectTemplate::SetAccessCheckCallback(AccessCheckCallback callback,
   info->set_data(*Utils::OpenHandle(*data));
 
   i::FunctionTemplateInfo::SetAccessCheckInfo(isolate, cons, info);
-  cons->set_needs_access_check(true);
+  cons->set_needs_access_check(true, kRelaxedStore);
 }
 
 void ObjectTemplate::SetAccessCheckCallbackAndHandler(
@@ -1712,7 +1714,7 @@ void ObjectTemplate::SetAccessCheckCallbackAndHandler(
   info->set_data(*Utils::OpenHandle(*data));
 
   i::FunctionTemplateInfo::SetAccessCheckInfo(isolate, cons, info);
-  cons->set_needs_access_check(true);
+  cons->set_needs_access_check(true, kRelaxedStore);
 }
 
 void ObjectTemplate::SetHandler(
@@ -5873,8 +5875,9 @@ static i::Handle<ObjectType> CreateEnvironment(
             isolate, proxy_constructor,
             i::handle(global_constructor->GetAccessCheckInfo(), isolate));
         proxy_constructor->set_needs_access_check(
-            global_constructor->needs_access_check());
-        global_constructor->set_needs_access_check(false);
+            global_constructor->needs_access_check(kRelaxedLoad),
+            kRelaxedStore);
+        global_constructor->set_needs_access_check(false, kRelaxedStore);
         i::FunctionTemplateInfo::SetAccessCheckInfo(
             isolate, global_constructor,
             i::ReadOnlyRoots(isolate).undefined_value_handle());
@@ -5920,7 +5923,7 @@ static i::Handle<ObjectType> CreateEnvironment(
           isolate, global_constructor,
           i::handle(proxy_constructor->GetAccessCheckInfo(), isolate));
       global_constructor->set_needs_access_check(
-          proxy_constructor->needs_access_check());
+          proxy_constructor->needs_access_check(kRelaxedLoad), kRelaxedStore);
       i::FunctionTemplateInfo::SetNamedPropertyHandler(
           isolate, global_constructor, named_interceptor);
       i::FunctionTemplateInfo::SetIndexedPropertyHandler(
@@ -5994,7 +5997,7 @@ MaybeLocal<Object> v8::Context::NewRemoteContext(
   i::HandleScope scope(isolate);
   i::Handle<i::FunctionTemplateInfo> global_constructor =
       EnsureConstructor(isolate, *global_template);
-  Utils::ApiCheck(global_constructor->needs_access_check(),
+  Utils::ApiCheck(global_constructor->needs_access_check(kRelaxedLoad),
                   "v8::Context::NewRemoteContext",
                   "Global template needs to have access checks enabled.");
   i::Handle<i::AccessCheckInfo> access_check_info = i::handle(
@@ -6214,7 +6217,7 @@ MaybeLocal<v8::Object> FunctionTemplate::NewRemoteInstance() {
   i::HandleScope scope(isolate);
   i::Handle<i::FunctionTemplateInfo> constructor =
       EnsureConstructor(isolate, *InstanceTemplate());
-  Utils::ApiCheck(constructor->needs_access_check(),
+  Utils::ApiCheck(constructor->needs_access_check(kRelaxedLoad),
                   "v8::FunctionTemplate::NewRemoteInstance",
                   "InstanceTemplate needs to have access checks enabled.");
   i::Handle<i::AccessCheckInfo> access_check_info = i::handle(

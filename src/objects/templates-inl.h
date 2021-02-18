@@ -26,20 +26,30 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(FunctionTemplateRareData)
 
 NEVER_READ_ONLY_SPACE_IMPL(TemplateInfo)
 
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, undetectable,
-               UndetectableBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, needs_access_check,
-               NeedsAccessCheckBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, read_only_prototype,
-               ReadOnlyPrototypeBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, remove_prototype,
-               RemovePrototypeBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, do_not_cache, DoNotCacheBit::kShift)
-BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
-               AcceptAnyReceiverBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, undetectable,
+                       UndetectableBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, needs_access_check,
+                       NeedsAccessCheckBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, read_only_prototype,
+                       ReadOnlyPrototypeBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, remove_prototype,
+                       RemovePrototypeBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, do_not_cache,
+                       DoNotCacheBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
+                       AcceptAnyReceiverBit::kShift)
 
+// TODO(nicohartmann@, v8:11122): Let Torque generate this accessor.
 RELEASE_ACQUIRE_ACCESSORS(FunctionTemplateInfo, call_code, HeapObject,
                           kCallCodeOffset)
+// TODO(nicohartmann@, v8:11122): Let Torque generate this accessor.
+int FunctionTemplateInfo::flag(RelaxedLoadTag) const {
+  Smi value = TaggedField<Smi, kFlagOffset>::Relaxed_Load(*this);
+  return value.value();
+}
+void FunctionTemplateInfo::set_flag(int value, RelaxedStoreTag) {
+  TaggedField<Smi, kFlagOffset>::store(*this, Smi::FromInt(value));
+}
 
 // static
 FunctionTemplateRareData FunctionTemplateInfo::EnsureFunctionTemplateRareData(

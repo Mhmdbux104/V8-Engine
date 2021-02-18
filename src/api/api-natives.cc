@@ -74,9 +74,9 @@ MaybeHandle<Object> DefineAccessorProperty(Isolate* isolate,
                                            Handle<Object> setter,
                                            PropertyAttributes attributes) {
   DCHECK(!getter->IsFunctionTemplateInfo() ||
-         !FunctionTemplateInfo::cast(*getter).do_not_cache());
+         !FunctionTemplateInfo::cast(*getter).do_not_cache(kRelaxedLoad));
   DCHECK(!setter->IsFunctionTemplateInfo() ||
-         !FunctionTemplateInfo::cast(*setter).do_not_cache());
+         !FunctionTemplateInfo::cast(*setter).do_not_cache(kRelaxedLoad));
   if (getter->IsFunctionTemplateInfo() &&
       FunctionTemplateInfo::cast(*getter).BreakAtEntry()) {
     ASSIGN_RETURN_ON_EXCEPTION(
@@ -477,7 +477,7 @@ MaybeHandle<JSFunction> InstantiateFunction(
     }
   }
   Handle<Object> prototype;
-  if (!data->remove_prototype()) {
+  if (!data->remove_prototype(kRelaxedLoad)) {
     Handle<Object> prototype_templ(data->GetPrototypeTemplate(), isolate);
     if (prototype_templ->IsUndefined(isolate)) {
       Handle<Object> protoype_provider_templ(
@@ -509,7 +509,7 @@ MaybeHandle<JSFunction> InstantiateFunction(
     }
   }
   InstanceType function_type =
-      (!data->needs_access_check() &&
+      (!data->needs_access_check(kRelaxedLoad) &&
        data->GetNamedPropertyHandler().IsUndefined(isolate) &&
        data->GetIndexedPropertyHandler().IsUndefined(isolate))
           ? JS_API_OBJECT_TYPE
@@ -661,7 +661,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   Handle<JSFunction> result =
       Factory::JSFunctionBuilder{isolate, shared, native_context}.Build();
 
-  if (obj->remove_prototype()) {
+  if (obj->remove_prototype(kRelaxedLoad)) {
     DCHECK(prototype.is_null());
     DCHECK(result->shared().IsApiFunction());
     DCHECK(!result->IsConstructor());
@@ -673,7 +673,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   // constructor (don't set the "remove prototype" flag).
   DCHECK(result->has_prototype_slot());
 
-  if (obj->read_only_prototype()) {
+  if (obj->read_only_prototype(kRelaxedLoad)) {
     result->set_map(*isolate->sloppy_function_with_readonly_prototype_map());
   }
 
@@ -704,7 +704,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   JSFunction::SetInitialMap(result, map, Handle<JSObject>::cast(prototype));
 
   // Mark as undetectable if needed.
-  if (obj->undetectable()) {
+  if (obj->undetectable(kRelaxedLoad)) {
     // We only allow callable undetectable receivers here, since this whole
     // undetectable business is only to support document.all, which is both
     // undetectable and callable. If we ever see the need to have an object
@@ -715,7 +715,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   }
 
   // Mark as needs_access_check if needed.
-  if (obj->needs_access_check()) {
+  if (obj->needs_access_check(kRelaxedLoad)) {
     map->set_is_access_check_needed(true);
     map->set_may_have_interesting_symbols(true);
   }
@@ -732,7 +732,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   // Mark instance as callable in the map.
   if (!obj->GetInstanceCallHandler().IsUndefined(isolate)) {
     map->set_is_callable(true);
-    map->set_is_constructor(!obj->undetectable());
+    map->set_is_constructor(!obj->undetectable(kRelaxedLoad));
   }
 
   if (immutable_proto) map->set_is_immutable_proto(true);

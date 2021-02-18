@@ -1294,7 +1294,7 @@ Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
     name_string = isolate->factory()->empty_string();
   }
   FunctionKind function_kind;
-  if (info->remove_prototype()) {
+  if (info->remove_prototype(kRelaxedLoad)) {
     function_kind = kConciseMethod;
   } else {
     function_kind = kNormalFunction;

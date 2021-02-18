@@ -87,28 +87,32 @@ class FunctionTemplateInfo
   DECL_RARE_ACCESSORS(c_signature, CSignature, Object)
 #undef DECL_RARE_ACCESSORS
 
+  // TODO(nicohartmann@, v8:11122): Let Torque generate this accessor.
   DECL_RELEASE_ACQUIRE_ACCESSORS(call_code, HeapObject)
+  // TODO(nicohartmann@, v8:11122): Let Torque generate this accessor.
+  inline int flag(RelaxedLoadTag) const;
+  inline void set_flag(int value, RelaxedStoreTag);
 
   // Begin flag bits ---------------------
-  DECL_BOOLEAN_ACCESSORS(undetectable)
+  DECL_RELAXED_BOOL_ACCESSORS(undetectable)
 
   // If set, object instances created by this function
   // requires access check.
-  DECL_BOOLEAN_ACCESSORS(needs_access_check)
+  DECL_RELAXED_BOOL_ACCESSORS(needs_access_check)
 
-  DECL_BOOLEAN_ACCESSORS(read_only_prototype)
+  DECL_RELAXED_BOOL_ACCESSORS(read_only_prototype)
 
   // If set, do not create a prototype property for the associated
   // JSFunction. This bit implies that neither the prototype_template nor the
   // prototype_provoider_template are instantiated.
-  DECL_BOOLEAN_ACCESSORS(remove_prototype)
+  DECL_RELAXED_BOOL_ACCESSORS(remove_prototype)
 
   // If set, do not attach a serial number to this FunctionTemplate and thus do
   // not keep an instance boilerplate around.
-  DECL_BOOLEAN_ACCESSORS(do_not_cache)
+  DECL_RELAXED_BOOL_ACCESSORS(do_not_cache)
 
   // If not set an access may be performed on calling the associated JSFunction.
-  DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+  DECL_RELAXED_BOOL_ACCESSORS(accept_any_receiver)
   // End flag bits ---------------------
 
   // Dispatched behavior.
