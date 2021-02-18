@@ -334,8 +334,10 @@ base::Optional<ElementAccessInfo> AccessInfoFactory::ComputeElementAccessInfo(
 bool AccessInfoFactory::ComputeElementAccessInfos(
     ElementAccessFeedback const& feedback,
     ZoneVector<ElementAccessInfo>* access_infos) const {
+  printf("ComputeElementAccessInfos\n");
   AccessMode access_mode = feedback.keyed_mode().access_mode();
   if (access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas) {
+    printf("Load / Has\n");
     // For polymorphic loads of similar elements kinds (i.e. all tagged or all
     // double), always use the "worst case" code without a transition.  This is
     // much faster than transitioning the elements to the worst case, trading a
@@ -343,21 +345,27 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
     base::Optional<ElementAccessInfo> access_info =
         ConsolidateElementLoad(feedback);
     if (access_info.has_value()) {
-      access_infos->push_back(*access_info);
+      printf("ConsolidateElementLoad succeeded\n");
+          access_infos->push_back(*access_info);
       return true;
     }
   }
 
   for (auto const& group : feedback.transition_groups()) {
+    printf("Processing transition group\n");
     DCHECK(!group.empty());
     Handle<Map> target = group.front();
     base::Optional<ElementAccessInfo> access_info =
         ComputeElementAccessInfo(target, access_mode);
-    if (!access_info.has_value()) return false;
+    if (!access_info.has_value()) {
+      printf("failed\n");
+      return false;
+    }
 
     for (size_t i = 1; i < group.size(); ++i) {
       access_info->AddTransitionSource(group[i]);
     }
+    printf("succeeded\n");
     access_infos->push_back(*access_info);
   }
   return true;
@@ -766,13 +774,17 @@ base::Optional<ElementAccessInfo> AccessInfoFactory::ConsolidateElementLoad(
   ZoneVector<Handle<Map>> maps(zone());
   for (auto const& group : feedback.transition_groups()) {
     for (Handle<Map> map_handle : group) {
+      printf("ConsolidateElementLoad read map\n");
+      map_handle->Print();
       MapRef map(broker(), map_handle);
       if (map.instance_type() != instance_type ||
           !CanInlineElementAccess(map)) {
+        printf("instance type mismatch\n");
         return base::nullopt;
       }
       if (!GeneralizeElementsKind(elements_kind, map.elements_kind())
                .To(&elements_kind)) {
+        printf("can't generalize\n");
         return base::nullopt;
       }
       maps.push_back(map.object());
