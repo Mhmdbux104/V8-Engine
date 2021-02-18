@@ -20,6 +20,7 @@
 #include "src/heap/cppgc/process-heap-statistics.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/sweeper.h"
+#include "src/heap/cppgc/weakness-handler.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 #if defined(CPPGC_CAGED_HEAP)
@@ -108,6 +109,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   MarkerBase* marker() const { return marker_.get(); }
 
+  WeaknessHandler& weakness_handler() { return weakness_handler_; }
+
   Compactor& compactor() { return compactor_; }
 
   ObjectAllocator& object_allocator() { return object_allocator_; }
@@ -181,6 +184,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
   std::unique_ptr<MarkerBase> marker_;
 
+  WeaknessHandler weakness_handler_;
   Compactor compactor_;
   ObjectAllocator object_allocator_;
   Sweeper sweeper_;

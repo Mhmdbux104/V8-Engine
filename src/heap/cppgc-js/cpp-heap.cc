@@ -334,12 +334,12 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
   {
     cppgc::internal::StatsCollector::EnabledScope stats_scope(
         stats_collector(), cppgc::internal::StatsCollector::kAtomicMark);
-    cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(*this);
     marker_->LeaveAtomicPause();
   }
   marker_.reset();
   {
     cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(*this);
+    weakness_handler_.ProcessWeakness();
     prefinalizer_handler()->InvokePreFinalizers();
   }
   // TODO(chromium:1056170): replace build flag with dedicated flag.

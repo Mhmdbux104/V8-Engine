@@ -80,6 +80,7 @@ void ConcurrentMarkingTask::Run(JobDelegate* job_delegate) {
     return;
   ConcurrentMarkingState concurrent_marking_state(
       concurrent_marker_.heap(), concurrent_marker_.marking_worklists(),
+      concurrent_marker_.heap().weakness_handler().weakness_worklists(),
       concurrent_marker_.heap().compactor().compaction_worklists());
   std::unique_ptr<Visitor> concurrent_marking_visitor =
       concurrent_marker_.CreateConcurrentMarkingVisitor(

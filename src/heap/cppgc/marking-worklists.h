@@ -50,11 +50,6 @@ class MarkingWorklists {
 
   using MarkingItem = cppgc::TraceDescriptor;
 
-  struct WeakCallbackItem {
-    cppgc::WeakCallback callback;
-    const void* parameter;
-  };
-
   struct ConcurrentMarkingBailoutItem {
     const void* parameter;
     TraceCallback callback;
@@ -74,8 +69,6 @@ class MarkingWorklists {
   using NotFullyConstructedWorklist = ExternalMarkingWorklist;
   using PreviouslyNotFullyConstructedWorklist =
       heap::base::Worklist<HeapObjectHeader*, 16 /* local entries */>;
-  using WeakCallbackWorklist =
-      heap::base::Worklist<WeakCallbackItem, 64 /* local entries */>;
   using WriteBarrierWorklist =
       heap::base::Worklist<HeapObjectHeader*, 64 /*local entries */>;
   using ConcurrentMarkingBailoutWorklist =
@@ -95,9 +88,6 @@ class MarkingWorklists {
   }
   WriteBarrierWorklist* write_barrier_worklist() {
     return &write_barrier_worklist_;
-  }
-  WeakCallbackWorklist* weak_callback_worklist() {
-    return &weak_callback_worklist_;
   }
   ConcurrentMarkingBailoutWorklist* concurrent_marking_bailout_worklist() {
     return &concurrent_marking_bailout_worklist_;
@@ -120,7 +110,6 @@ class MarkingWorklists {
   PreviouslyNotFullyConstructedWorklist
       previously_not_fully_constructed_worklist_;
   WriteBarrierWorklist write_barrier_worklist_;
-  WeakCallbackWorklist weak_callback_worklist_;
   ConcurrentMarkingBailoutWorklist concurrent_marking_bailout_worklist_;
   EphemeronPairsWorklist discovered_ephemeron_pairs_worklist_;
   EphemeronPairsWorklist ephemeron_pairs_for_processing_worklist_;

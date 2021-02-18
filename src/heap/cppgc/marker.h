@@ -88,11 +88,10 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // Combines:
   // - EnterAtomicPause()
   // - AdvanceMarkingWithLimits()
-  // - ProcessWeakness()
   // - LeaveAtomicPause()
   void FinishMarking(MarkingConfig::StackState);
 
-  void ProcessWeakness();
+  void VisitWeakRoots();
 
   inline void WriteBarrierForInConstructionObject(HeapObjectHeader&);
   inline void WriteBarrierForObject(HeapObjectHeader&);
@@ -130,8 +129,6 @@ class V8_EXPORT_PRIVATE MarkerBase {
   void WaitForConcurrentMarkingForTesting();
 
   void NotifyCompactionCancelled();
-
-  bool IsMarking() const { return is_marking_; }
 
  protected:
   static constexpr v8::base::TimeDelta kMaximumIncrementalStepDuration =

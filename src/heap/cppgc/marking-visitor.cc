@@ -84,8 +84,8 @@ void MutatorMarkingVisitor::VisitWeakRoot(const void* object,
                                           WeakCallback weak_callback,
                                           const void* weak_root,
                                           const SourceLocation&) {
-  static_cast<MutatorMarkingState&>(marking_state_)
-      .InvokeWeakRootsCallbackIfNeeded(object, desc, weak_callback, weak_root);
+  marking_state_.RegisterWeakReferenceIfNeeded(object, desc, weak_callback,
+                                               weak_root);
 }
 
 ConcurrentMarkingVisitor::ConcurrentMarkingVisitor(

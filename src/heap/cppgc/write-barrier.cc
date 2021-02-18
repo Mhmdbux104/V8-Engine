@@ -152,15 +152,13 @@ bool WriteBarrierTypeForNonCagedHeapPolicy::IsMarking(const void* object,
   // a pointer on the same page.
   const auto* page = BasePage::FromPayload(object);
   *handle = page->heap();
-  const MarkerBase* marker = page->heap()->marker();
-  return marker && marker->IsMarking();
+  return page->heap()->marker();
 }
 
 // static
 bool WriteBarrierTypeForNonCagedHeapPolicy::IsMarking(HeapHandle& heap_handle) {
   const auto& heap_base = internal::HeapBase::From(heap_handle);
-  const MarkerBase* marker = heap_base.marker();
-  return marker && marker->IsMarking();
+  return heap_base.marker();
 }
 
 #if defined(CPPGC_CAGED_HEAP)
@@ -170,7 +168,7 @@ bool WriteBarrierTypeForCagedHeapPolicy::IsMarking(
     const HeapHandle& heap_handle, WriteBarrier::Params& params) {
   const auto& heap_base = internal::HeapBase::From(heap_handle);
   if (const MarkerBase* marker = heap_base.marker()) {
-    return marker->IsMarking();
+    return true;
   }
   // Also set caged heap start here to avoid another call immediately after
   // checking IsMarking().

@@ -66,6 +66,7 @@ class EphemeronPairTest : public testing::TestWithHeap {
     // Pretend do finish sweeping as StatsCollector verifies that Notify*
     // methods are called in the right order.
     Heap::From(GetHeap())->stats_collector()->NotifySweepingCompleted();
+    marker_->ClearAllWorklistsForTesting();
   }
 
   void InitializeMarker(HeapBase& heap, cppgc::Platform* platform) {

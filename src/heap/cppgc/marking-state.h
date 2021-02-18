@@ -15,6 +15,7 @@
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/liveness-broker.h"
 #include "src/heap/cppgc/marking-worklists.h"
+#include "src/heap/cppgc/weakness-worklists.h"
 
 namespace cppgc {
 namespace internal {
@@ -22,7 +23,7 @@ namespace internal {
 // C++ marking implementation.
 class MarkingStateBase {
  public:
-  inline MarkingStateBase(HeapBase& heap, MarkingWorklists&,
+  inline MarkingStateBase(HeapBase& heap, MarkingWorklists&, WeaknessWorklists&,
                           CompactionWorklists*);
 
   MarkingStateBase(const MarkingStateBase&) = delete;
@@ -59,11 +60,11 @@ class MarkingStateBase {
   void Publish() {
     marking_worklist_.Publish();
     previously_not_fully_constructed_worklist_.Publish();
-    weak_callback_worklist_.Publish();
     write_barrier_worklist_.Publish();
     concurrent_marking_bailout_worklist_.Publish();
     discovered_ephemeron_pairs_worklist_.Publish();
     ephemeron_pairs_for_processing_worklist_.Publish();
+    weak_callback_worklist_.Publish();
     if (IsCompactionEnabled()) movable_slots_worklist_->Publish();
   }
 
@@ -77,9 +78,6 @@ class MarkingStateBase {
   MarkingWorklists::PreviouslyNotFullyConstructedWorklist::Local&
   previously_not_fully_constructed_worklist() {
     return previously_not_fully_constructed_worklist_;
-  }
-  MarkingWorklists::WeakCallbackWorklist::Local& weak_callback_worklist() {
-    return weak_callback_worklist_;
   }
   MarkingWorklists::WriteBarrierWorklist::Local& write_barrier_worklist() {
     return write_barrier_worklist_;
@@ -98,6 +96,10 @@ class MarkingStateBase {
   }
   MarkingWorklists::WeakContainersWorklist& weak_containers_worklist() {
     return weak_containers_worklist_;
+  }
+
+  WeaknessWorklists::WeakCallbackWorklist::Local& weak_callback_worklist() {
+    return weak_callback_worklist_;
   }
 
   CompactionWorklists::MovableReferencesWorklist::Local*
@@ -129,7 +131,6 @@ class MarkingStateBase {
       not_fully_constructed_worklist_;
   MarkingWorklists::PreviouslyNotFullyConstructedWorklist::Local
       previously_not_fully_constructed_worklist_;
-  MarkingWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
   MarkingWorklists::WriteBarrierWorklist::Local write_barrier_worklist_;
   MarkingWorklists::ConcurrentMarkingBailoutWorklist::Local
       concurrent_marking_bailout_worklist_;
@@ -138,6 +139,7 @@ class MarkingStateBase {
   MarkingWorklists::EphemeronPairsWorklist::Local
       ephemeron_pairs_for_processing_worklist_;
   MarkingWorklists::WeakContainersWorklist& weak_containers_worklist_;
+  WeaknessWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
   // Existence of the worklist (|movable_slot_worklist_| != nullptr) denotes
   // that compaction is currently enabled and slots must be recorded.
   std::unique_ptr<CompactionWorklists::MovableReferencesWorklist::Local>
@@ -148,15 +150,14 @@ class MarkingStateBase {
 
 MarkingStateBase::MarkingStateBase(HeapBase& heap,
                                    MarkingWorklists& marking_worklists,
+                                   WeaknessWorklists& weakness_worklists,
                                    CompactionWorklists* compaction_worklists)
-    :
-      heap_(heap),
+    : heap_(heap),
       marking_worklist_(marking_worklists.marking_worklist()),
       not_fully_constructed_worklist_(
           *marking_worklists.not_fully_constructed_worklist()),
       previously_not_fully_constructed_worklist_(
           marking_worklists.previously_not_fully_constructed_worklist()),
-      weak_callback_worklist_(marking_worklists.weak_callback_worklist()),
       write_barrier_worklist_(marking_worklists.write_barrier_worklist()),
       concurrent_marking_bailout_worklist_(
           marking_worklists.concurrent_marking_bailout_worklist()),
@@ -164,7 +165,8 @@ MarkingStateBase::MarkingStateBase(HeapBase& heap,
           marking_worklists.discovered_ephemeron_pairs_worklist()),
       ephemeron_pairs_for_processing_worklist_(
           marking_worklists.ephemeron_pairs_for_processing_worklist()),
-      weak_containers_worklist_(*marking_worklists.weak_containers_worklist()) {
+      weak_containers_worklist_(*marking_worklists.weak_containers_worklist()),
+      weak_callback_worklist_(weakness_worklists.weak_callback_worklist()) {
   if (compaction_worklists) {
     movable_slots_worklist_ =
         std::make_unique<CompactionWorklists::MovableReferencesWorklist::Local>(
@@ -301,8 +303,14 @@ void MarkingStateBase::AccountMarkedBytes(size_t marked_bytes) {
 class MutatorMarkingState : public MarkingStateBase {
  public:
   MutatorMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists,
+                      WeaknessWorklists& weakness_worklists,
                       CompactionWorklists* compaction_worklists)
-      : MarkingStateBase(heap, marking_worklists, compaction_worklists) {}
+      : MarkingStateBase(heap, marking_worklists, weakness_worklists,
+                         compaction_worklists) {
+    // MutatorMarkingState is the first marking state contructed when we start a
+    // new GC so the weak callback worklist should be empty.
+    DCHECK(weakness_worklists.weak_callback_worklist()->IsEmpty());
+  }
 
   inline bool MarkNoPush(HeapObjectHeader& header) {
     return MutatorMarkingState::MarkingStateBase::MarkNoPush(header);
@@ -319,9 +327,6 @@ class MutatorMarkingState : public MarkingStateBase {
   // Moves ephemeron pairs in discovered_ephemeron_pairs_worklist_ to
   // ephemeron_pairs_for_processing_worklist_.
   void FlushDiscoveredEphemeronPairs();
-
-  inline void InvokeWeakRootsCallbackIfNeeded(const void*, TraceDescriptor,
-                                              WeakCallback, const void*);
 
   inline bool IsMarkedWeakContainer(HeapObjectHeader&);
 
@@ -364,19 +369,6 @@ void MutatorMarkingState::DynamicallyMarkAddress(ConstAddress address) {
   }
 }
 
-void MutatorMarkingState::InvokeWeakRootsCallbackIfNeeded(
-    const void* object, TraceDescriptor desc, WeakCallback weak_callback,
-    const void* parameter) {
-  // Since weak roots are only traced at the end of marking, we can execute
-  // the callback instead of registering it.
-#if DEBUG
-  const HeapObjectHeader& header =
-      HeapObjectHeader::FromPayload(desc.base_object_payload);
-  DCHECK_IMPLIES(header.IsInConstruction(), header.IsMarked());
-#endif  // DEBUG
-  weak_callback(LivenessBrokerFactory::Create(), parameter);
-}
-
 bool MutatorMarkingState::IsMarkedWeakContainer(HeapObjectHeader& header) {
   const bool result = weak_containers_worklist_.Contains(&header) &&
                       !recently_retraced_weak_containers_.Contains(&header);
@@ -404,8 +396,10 @@ void MutatorMarkingState::RecentlyRetracedWeakContainers::Insert(
 class ConcurrentMarkingState : public MarkingStateBase {
  public:
   ConcurrentMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists,
+                         WeaknessWorklists& weakness_worklists,
                          CompactionWorklists* compaction_worklists)
-      : MarkingStateBase(heap, marking_worklists, compaction_worklists) {}
+      : MarkingStateBase(heap, marking_worklists, weakness_worklists,
+                         compaction_worklists) {}
 
   ~ConcurrentMarkingState() { DCHECK_EQ(last_marked_bytes_, marked_bytes_); }
 
