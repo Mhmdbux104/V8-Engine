@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5aed6b_3eab5eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-18T05:48:24Z",
+      "side": 1,
+      "message": "These are the refactorings we discussed. This will make the unit test CL a lot less surprising.",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
