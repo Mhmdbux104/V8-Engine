@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6112a02d_a15d6a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-18T20:39:07Z",
+      "side": 1,
+      "message": "Thanks for the thoughtful review. I think we are mixing up slots and offsets, so I\u0027ve tried to make it clearer these calculations are for offsets.",
+      "revId": "e5de286dff37bc8a7e5c99b223265e23684d2e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
