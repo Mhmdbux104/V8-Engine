@@ -177,16 +177,12 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
     config_.stack_state = *override_stack_state_;
   }
   in_atomic_pause_ = true;
-  {
-    // This guards atomic pause marking, meaning that no internal method or
-    // external callbacks are allowed to allocate new objects.
-    cppgc::subtle::DisallowGarbageCollectionScope no_gc_scope(*this);
-    marker_->FinishMarking(config_.stack_state);
-  }
+  marker_->FinishMarking(config_.stack_state);
   marker_.reset();
   {
     // Pre finalizers are forbidden from allocating objects.
     cppgc::subtle::DisallowGarbageCollectionScope no_gc_scope(*this);
+    weakness_handler_.ProcessWeakness();
     prefinalizer_handler_->InvokePreFinalizers();
   }
   // TODO(chromium:1056170): replace build flag with dedicated flag.

@@ -4791,6 +4791,10 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/virtual-memory.cc",
     "src/heap/cppgc/virtual-memory.h",
     "src/heap/cppgc/visitor.cc",
+    "src/heap/cppgc/weakness-handler.cc",
+    "src/heap/cppgc/weakness-handler.h",
+    "src/heap/cppgc/weakness-worklists.cc",
+    "src/heap/cppgc/weakness-worklists.h",
     "src/heap/cppgc/write-barrier.cc",
     "src/heap/cppgc/write-barrier.h",
   ]

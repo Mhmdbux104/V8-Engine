@@ -167,6 +167,7 @@ MarkerBase::MarkerBase(Key, HeapBase& heap, cppgc::Platform* platform,
       platform_(platform),
       foreground_task_runner_(platform_->GetForegroundTaskRunner()),
       mutator_marking_state_(heap, marking_worklists_,
+                             heap.weakness_handler().weakness_worklists(),
                              heap.compactor().compaction_worklists()) {}
 
 MarkerBase::~MarkerBase() {
@@ -269,11 +270,8 @@ void MarkerBase::LeaveAtomicPause() {
       // GetOverallMarkedBytes also includes concurrently marked bytes.
       schedule_.GetOverallMarkedBytes());
   is_marking_ = false;
-  {
-    // Weakness callbacks are forbidden from allocating objects.
-    cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(heap_);
-    ProcessWeakness();
-  }
+  VisitWeakRoots();
+  mutator_marking_state_.Publish();
   g_process_mutex.Pointer()->Unlock();
 }
 
@@ -283,31 +281,21 @@ void MarkerBase::FinishMarking(MarkingConfig::StackState stack_state) {
                                            StatsCollector::kAtomicMark);
   EnterAtomicPause(stack_state);
   CHECK(AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX));
-  mutator_marking_state_.Publish();
   LeaveAtomicPause();
 }
 
-void MarkerBase::ProcessWeakness() {
+void MarkerBase::VisitWeakRoots() {
   DCHECK_EQ(MarkingConfig::MarkingType::kAtomic, config_.marking_type);
 
-  StatsCollector::DisabledScope stats_scope(heap().stats_collector(),
-                                            StatsCollector::kAtomicWeak);
+  StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
+                                           StatsCollector::kMarkVisitRoots);
 
   heap().GetWeakPersistentRegion().Trace(&visitor());
   // Processing cross-thread handles requires taking the process lock.
   g_process_mutex.Get().AssertHeld();
   heap().GetWeakCrossThreadPersistentRegion().Trace(&visitor());
 
-  // Call weak callbacks on objects that may now be pointing to dead objects.
-  MarkingWorklists::WeakCallbackItem item;
-  LivenessBroker broker = LivenessBrokerFactory::Create();
-  MarkingWorklists::WeakCallbackWorklist::Local& local =
-      mutator_marking_state_.weak_callback_worklist();
-  while (local.Pop(&item)) {
-    item.callback(broker, item.parameter);
-  }
-
-  // Weak callbacks should not add any new objects for marking.
+  // Weak roots should not add any new objects for marking.
   DCHECK(marking_worklists_.marking_worklist()->IsEmpty());
 }
 
@@ -520,6 +508,7 @@ void MarkerBase::MarkNotFullyConstructedObjects() {
 
 void MarkerBase::ClearAllWorklistsForTesting() {
   marking_worklists_.ClearForTesting();
+  heap_.weakness_handler().weakness_worklists().ClearForTesting();
   auto* compaction_worklists = heap_.compactor().compaction_worklists();
   if (compaction_worklists) compaction_worklists->ClearForTesting();
 }

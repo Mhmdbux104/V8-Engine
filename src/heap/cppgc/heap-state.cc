@@ -12,8 +12,7 @@ namespace subtle {
 // static
 bool HeapState::IsMarking(const HeapHandle& heap_handle) {
   const auto& heap_base = internal::HeapBase::From(heap_handle);
-  const internal::MarkerBase* marker = heap_base.marker();
-  return marker && marker->IsMarking();
+  return heap_base.marker();
 }
 
 // static

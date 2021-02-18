@@ -28,6 +28,7 @@ class MarkerTest : public testing::TestWithHeap {
     auto* heap = Heap::From(GetHeap());
     InitializeMarker(*heap, GetPlatformHandle().get(), config);
     marker_->FinishMarking(stack_state);
+    heap->weakness_handler().ProcessWeakness();
     // Pretend do finish sweeping as StatsCollector verifies that Notify*
     // methods are called in the right order.
     heap->stats_collector()->NotifySweepingCompleted();
@@ -271,6 +272,7 @@ TEST_F(MarkerTest, SentinelNotClearedOnWeakPersistentHandling) {
   ASSERT_TRUE(HeapObjectHeader::FromPayload(root.Get()).IsMarked());
   root->SetWeakChild(kSentinelPointer);
   marker()->FinishMarking(MarkingConfig::StackState::kNoHeapPointers);
+  Heap::From(GetHeap())->weakness_handler().ProcessWeakness();
   EXPECT_EQ(kSentinelPointer, root->weak_child());
 }
 
