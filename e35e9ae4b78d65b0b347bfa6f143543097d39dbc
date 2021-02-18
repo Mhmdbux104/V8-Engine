@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b38cbf8_af933299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T00:06:21Z",
+      "side": 1,
+      "message": "ptal.\nI think if we\u0027re moving weakness processing out of marking, we\u0027re better off to also detach the worklist. This CL is what we get if we do that. The code complexity is not low. I don\u0027t think it\u0027s worth it.\n",
+      "revId": "e35e9ae4b78d65b0b347bfa6f143543097d39dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
