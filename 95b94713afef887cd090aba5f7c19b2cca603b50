@@ -53,6 +53,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3007d747_4f33c631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-18T21:13:31Z",
+      "side": 1,
+      "message": "kGCCallbackFlagForced can be requested by embedders and is passed back to the GC callbacks. It\u0027s a historic flag used to trigger follow up GCs when we still ahd stand-alone GCs.",
+      "parentUuid": "67f749ba_5ff8a785",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5bfbd0_6472d3c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-18T21:13:31Z",
+      "side": 1,
+      "message": "With the fix for live bytes (https://crrev.com/c/2704662) this is less critical but maybe still worthwhile in pursuing.",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aafe5469_454d5fb9",
@@ -66,6 +101,30 @@
       "writtenOn": "2021-02-18T21:05:09Z",
       "side": 1,
       "message": "We also check forcedness in line 278 above. This method seems to return true in more conditions then the check in line 278. Is that ok? I would expect both checks to be consistent.",
+      "range": {
+        "startLine": 357,
+        "startChar": 26,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859cd45e_17edb0fa",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-18T21:13:31Z",
+      "side": 1,
+      "message": "It\u0027s actually the same condition behind the scenes: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap.cc;drc\u003d763c071aa91f87c5e404edff98bc5bac8075d4a1;bpv\u003d1;bpt\u003d1;l\u003d5395\n\nWe can make this more visible TraceFlags locally in CppHeap.",
+      "parentUuid": "aafe5469_454d5fb9",
       "range": {
         "startLine": 357,
         "startChar": 26,
