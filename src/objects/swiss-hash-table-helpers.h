@@ -316,7 +316,8 @@ struct GroupPortableImpl {
 };
 
 // Determine which Group implementation SwissNameDictionary uses.
-#if SWISS_TABLE_HAVE_SSE2
+// TODO(v8:11388) Currently supporting non-SSE version only.
+#if 0
 using Group = GroupSse2Impl;
 #else
 using Group = GroupPortableImpl;
