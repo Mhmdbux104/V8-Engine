@@ -1694,6 +1694,7 @@ JSNativeContextSpecialization::TryRefineElementAccessFeedback(
 Reduction JSNativeContextSpecialization::ReduceElementAccess(
     Node* node, Node* index, Node* value,
     ElementAccessFeedback const& feedback) {
+  printf("JSNCS::ReduceElementAccess\n");
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
          node->opcode() == IrOpcode::kJSStoreProperty ||
          node->opcode() == IrOpcode::kJSStoreInArrayLiteral ||
@@ -1721,6 +1722,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   AccessMode access_mode = refined_feedback.keyed_mode().access_mode();
   if ((access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas) &&
       receiver->opcode() == IrOpcode::kHeapConstant) {
+    printf("calling ReduceElementLoadFromHeapConstant\n");
     Reduction reduction = ReduceElementLoadFromHeapConstant(
         node, index, access_mode, refined_feedback.keyed_mode().load_mode());
     if (reduction.Changed()) return reduction;
@@ -1738,6 +1740,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   if (!access_info_factory.ComputeElementAccessInfos(refined_feedback,
                                                      &access_infos) ||
       access_infos.empty()) {
+    printf("no element access infos\n");
     return NoChange();
   }
 
@@ -1779,6 +1782,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   }
 
   // Check if we have the necessary data for building element accesses.
+  // FIXME: this needs to change
   for (ElementAccessInfo const& access_info : access_infos) {
     if (!IsTypedArrayElementsKind(access_info.elements_kind())) continue;
     base::Optional<JSTypedArrayRef> typed_array =
@@ -1786,6 +1790,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     if (typed_array.has_value()) {
       if (typed_array->ShouldHaveBeenSerialized() &&
           !typed_array->serialized()) {
+        printf("non serialized typedarray\n");
         TRACE_BROKER_MISSING(broker(), "data for typed array " << *typed_array);
         return NoChange();
       }
@@ -1795,6 +1800,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   // Check for the monomorphic case.
   PropertyAccessBuilder access_builder(jsgraph(), broker(), dependencies());
   if (access_infos.size() == 1) {
+    printf("monomorphic\n");
     ElementAccessInfo access_info = access_infos.front();
 
     // Perform possible elements kind transitions.
@@ -1833,6 +1839,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     effect = continuation.effect();
     control = continuation.control();
   } else {
+    printf("polymorphic\n");
     // The final states for every polymorphic branch. We join them with
     // Merge+Phi+EffectPhi at the bottom.
     ZoneVector<Node*> values(zone());
@@ -2683,6 +2690,7 @@ JSNativeContextSpecialization::ValueEffectControl
 JSNativeContextSpecialization::BuildElementAccess(
     Node* receiver, Node* index, Node* value, Node* effect, Node* control,
     ElementAccessInfo const& access_info, KeyedAccessMode const& keyed_mode) {
+  printf("JSNativeContextSpecialization::BuildElementAccess\n");
   // TODO(bmeurer): We currently specialize based on elements kind. We should
   // also be able to properly support strings and other JSObjects here.
   ElementsKind elements_kind = access_info.elements_kind();
@@ -2690,16 +2698,19 @@ JSNativeContextSpecialization::BuildElementAccess(
       access_info.lookup_start_object_maps();
 
   if (IsTypedArrayElementsKind(elements_kind)) {
+    // FIXME: need to implement this for rab / gsab, oob check
     Node* buffer_or_receiver = receiver;
     Node* length;
     Node* base_pointer;
     Node* external_pointer;
+    // FIXME: how do we know if this is inlined as a constant?
 
     // Check if we can constant-fold information about the {receiver} (e.g.
     // for asm.js-like code patterns).
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
     if (typed_array.has_value()) {
+      // FIXME: && it's not backed by rab / gsab
       length = jsgraph()->Constant(static_cast<double>(typed_array->length()));
 
       DCHECK(!typed_array->is_on_heap());
@@ -2712,6 +2723,7 @@ JSNativeContextSpecialization::BuildElementAccess(
       external_pointer = jsgraph()->PointerConstant(typed_array->data_ptr());
     } else {
       // Load the {receiver}s length.
+      // FIXME: this needs to change for GSAB
       length = effect = graph()->NewNode(
           simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
           receiver, effect, control);
@@ -2932,6 +2944,7 @@ JSNativeContextSpecialization::BuildElementAccess(
         break;
     }
   } else {
+    printf("not a typed array\n");
     // Load the elements for the {receiver}.
     Node* elements = effect = graph()->NewNode(
         simplified()->LoadField(AccessBuilder::ForJSObjectElements()), receiver,

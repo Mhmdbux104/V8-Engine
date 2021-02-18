@@ -506,6 +506,19 @@ void JSObject::PrintElements(std::ostream& os) {  // NOLINT
       TYPED_ARRAYS(PRINT_ELEMENTS)
 #undef PRINT_ELEMENTS
 
+#define PRINT_ELEMENTS(Type, type, TYPE, elementType)                         \
+  case TYPE##_ELEMENTS: { \
+    size_t length = JSTypedArray::cast(*this).length();                       \
+    bool is_on_heap = JSTypedArray::cast(*this).is_on_heap();                 \
+    const elementType* data_ptr =                                             \
+        static_cast<const elementType*>(JSTypedArray::cast(*this).DataPtr()); \
+    PrintTypedArrayElements<elementType>(os, data_ptr, length, is_on_heap);   \
+    break;                                                                    \
+  }
+      RAB_GSAB_TYPED_ARRAYS(PRINT_ELEMENTS)
+#undef PRINT_ELEMENTS
+// FIXME: rab / gsab length might not be correct here.
+
     case DICTIONARY_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS:
       PrintDictionaryElements(os, elements());
@@ -1322,6 +1335,7 @@ void JSArrayBuffer::JSArrayBufferPrint(std::ostream& os) {  // NOLINT
   if (is_detachable()) os << "\n - detachable";
   if (was_detached()) os << "\n - detached";
   if (is_shared()) os << "\n - shared";
+  if (is_resizable()) os << "\n - resizable";
   JSObjectPrintBody(os, *this, !was_detached());
 }
 
@@ -1342,6 +1356,8 @@ void JSTypedArray::JSTypedArrayPrint(std::ostream& os) {  // NOLINT
     return;
   }
   if (WasDetached()) os << "\n - detached";
+  if (is_length_tracking()) os << "\n - length-tracking";
+  if (can_go_oob()) os << "\n - can go OOB";
   JSObjectPrintBody(os, *this, !WasDetached());
 }
 
@@ -1364,6 +1380,7 @@ void JSDataView::JSDataViewPrint(std::ostream& os) {  // NOLINT
   }
   if (WasDetached()) os << "\n - detached";
   JSObjectPrintBody(os, *this, !WasDetached());
+  // FIXME: does this need to be changed?
 }
 
 void JSBoundFunction::JSBoundFunctionPrint(std::ostream& os) {  // NOLINT
