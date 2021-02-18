@@ -4,11 +4,15 @@
 
 #include "src/heap/safepoint.h"
 
+#include <atomic>
+
 #include "src/base/logging.h"
+#include "src/handles/handles.h"
 #include "src/handles/local-handles.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/local-heap.h"
 
 namespace v8 {
@@ -20,6 +24,9 @@ GlobalSafepoint::GlobalSafepoint(Heap* heap)
 void GlobalSafepoint::EnterSafepointScope() {
   if (++active_safepoint_scopes_ > 1) return;
 
+  if (FLAG_trace_safepoint)
+    fprintf(stderr, "GlobalSafepoint::EnterSafepointScope\n");
+
   TimedHistogramScope timer(
       heap_->isolate()->counters()->gc_time_to_safepoint());
   TRACE_GC(heap_->tracer(), GCTracer::Scope::TIME_TO_SAFEPOINT);
@@ -29,6 +36,12 @@ void GlobalSafepoint::EnterSafepointScope() {
   barrier_.Arm();
   DCHECK_NULL(LocalHeap::Current());
 
+  RequestSafepoint();
+
+  StopThreads();
+}
+
+void GlobalSafepoint::RequestSafepoint() {
   for (LocalHeap* current = local_heaps_head_; current;
        current = current->next_) {
     if (current->is_main_thread()) {
@@ -36,6 +49,16 @@ void GlobalSafepoint::EnterSafepointScope() {
     }
     current->RequestSafepoint();
   }
+}
+
+void GlobalSafepoint::StopThreads() {
+  while (!AllThreadsInSafepoint()) {
+    // do nothing
+  }
+}
+
+bool GlobalSafepoint::AllThreadsInSafepoint() {
+  bool all_in_safepoint = true;
 
   for (LocalHeap* current = local_heaps_head_; current;
        current = current->next_) {
@@ -43,17 +66,23 @@ void GlobalSafepoint::EnterSafepointScope() {
       continue;
     }
     DCHECK(!current->is_main_thread());
-    current->state_mutex_.Lock();
 
-    while (current->state_ == LocalHeap::ThreadState::Running) {
-      current->state_change_.Wait(&current->state_mutex_);
-    }
+    LocalHeap::ThreadState expected = LocalHeap::ThreadState::Parked;
+    current->state_.compare_exchange_strong(
+        expected, LocalHeap::ThreadState::ParkedSafepoint);
+
+    if (!LocalHeap::InSafepoint(expected)) all_in_safepoint = false;
   }
+
+  return all_in_safepoint;
 }
 
 void GlobalSafepoint::LeaveSafepointScope() {
   DCHECK_GT(active_safepoint_scopes_, 0);
   if (--active_safepoint_scopes_ > 0) return;
+
+  if (FLAG_trace_safepoint)
+    fprintf(stderr, "GlobalSafepoint::LeaveSafepointScope\n");
 
   DCHECK_NULL(LocalHeap::Current());
 
@@ -62,7 +91,23 @@ void GlobalSafepoint::LeaveSafepointScope() {
     if (current->is_main_thread()) {
       continue;
     }
-    current->state_mutex_.Unlock();
+
+    current->ClearSafepointRequested();
+
+    LocalHeap::ThreadState state =
+        current->state_.load(std::memory_order_relaxed);
+    LocalHeap::ThreadState next;
+
+    if (state == LocalHeap::ThreadState::ParkedSafepoint) {
+      next = LocalHeap::ThreadState::Parked;
+    } else {
+      CHECK_EQ(state, LocalHeap::ThreadState::Safepoint);
+      next = LocalHeap::ThreadState::Running;
+    }
+
+    LocalHeap::ThreadState expected = state;
+    current->state_.compare_exchange_strong(expected, next);
+    CHECK_EQ(expected, state);
   }
 
   barrier_.Disarm();
@@ -71,19 +116,7 @@ void GlobalSafepoint::LeaveSafepointScope() {
 }
 
 void GlobalSafepoint::EnterFromThread(LocalHeap* local_heap) {
-  {
-    base::MutexGuard guard(&local_heap->state_mutex_);
-    DCHECK_EQ(local_heap->state_, LocalHeap::ThreadState::Running);
-    local_heap->state_ = LocalHeap::ThreadState::Safepoint;
-    local_heap->state_change_.NotifyAll();
-  }
-
   barrier_.Wait();
-
-  {
-    base::MutexGuard guard(&local_heap->state_mutex_);
-    local_heap->state_ = LocalHeap::ThreadState::Running;
-  }
 }
 
 void GlobalSafepoint::Barrier::Arm() {

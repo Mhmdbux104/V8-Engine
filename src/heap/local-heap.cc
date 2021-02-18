@@ -4,6 +4,7 @@
 
 #include "src/heap/local-heap.h"
 
+#include <atomic>
 #include <memory>
 
 #include "src/base/logging.h"
@@ -11,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/local-handles.h"
+#include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/local-heap-inl.h"
@@ -122,7 +124,7 @@ bool LocalHeap::IsHandleDereferenceAllowed() {
 #ifdef DEBUG
   VerifyCurrent();
 #endif
-  return state_ == ThreadState::Running;
+  return state_.load(std::memory_order_relaxed) == ThreadState::Running;
 }
 #endif
 
@@ -130,31 +132,51 @@ bool LocalHeap::IsParked() {
 #ifdef DEBUG
   VerifyCurrent();
 #endif
-  return state_ == ThreadState::Parked;
+  return InParked(state_.load(std::memory_order_relaxed));
 }
 
 void LocalHeap::Park() {
-  base::MutexGuard guard(&state_mutex_);
-  CHECK_EQ(ThreadState::Running, state_);
-  state_ = ThreadState::Parked;
-  state_change_.NotifyAll();
+  if (FLAG_trace_safepoint) fprintf(stderr, "LocalHeap(%p)::Park\n", this);
+  // ThreadState expected = ThreadState::Running;
+  // state_.compare_exchange_strong(expected, ThreadState::Parked);
+  // CHECK_EQ(expected, ThreadState::Running);
+  state_.store(ThreadState::Parked, std::memory_order_release);
 }
 
 void LocalHeap::Unpark() {
-  base::MutexGuard guard(&state_mutex_);
-  CHECK(state_ == ThreadState::Parked);
-  state_ = ThreadState::Running;
+  ThreadState expected = ThreadState::Parked;
+  state_.compare_exchange_strong(expected, ThreadState::Running);
+
+  if (expected == ThreadState::ParkedSafepoint) {
+    if (FLAG_trace_safepoint)
+      fprintf(stderr, "LocalHeap(%p)::Unpark Wait\n", this);
+    heap_->safepoint()->EnterFromThread(this);
+    if (FLAG_trace_safepoint)
+      fprintf(stderr, "LocalHeap(%p)::Unpark Resume\n", this);
+  } else {
+    if (FLAG_trace_safepoint)
+      fprintf(stderr, "LocalHeap(%p)::Unpark Success\n", this);
+    CHECK_EQ(expected, ThreadState::Parked);
+  }
 }
 
 void LocalHeap::EnsureParkedBeforeDestruction() {
-  if (IsParked()) return;
-  base::MutexGuard guard(&state_mutex_);
-  state_ = ThreadState::Parked;
-  state_change_.NotifyAll();
+  if (InParked(state_.load(std::memory_order_relaxed))) return;
+  ThreadState expected = ThreadState::Running;
+  state_.compare_exchange_strong(expected, ThreadState::Parked);
+  CHECK_EQ(expected, ThreadState::Running);
 }
 
 void LocalHeap::RequestSafepoint() {
   safepoint_requested_.store(true, std::memory_order_relaxed);
+}
+
+void LocalHeap::SafepointSlowPath() {
+  DCHECK(!is_main_thread());
+  TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_SAFEPOINT,
+            ThreadKind::kBackground);
+  ClearSafepointRequested();
+  EnterSafepoint();
 }
 
 void LocalHeap::ClearSafepointRequested() {
@@ -163,7 +185,16 @@ void LocalHeap::ClearSafepointRequested() {
 
 void LocalHeap::EnterSafepoint() {
   DCHECK_EQ(LocalHeap::Current(), this);
-  if (state_ == ThreadState::Running) heap_->safepoint()->EnterFromThread(this);
+  if (state_.load(std::memory_order_relaxed) == ThreadState::Running) {
+    LocalHeap::ThreadState expected = LocalHeap::ThreadState::Running;
+    state_.compare_exchange_strong(expected, LocalHeap::ThreadState::Safepoint);
+    if (FLAG_trace_safepoint)
+      fprintf(stderr, "LocalHeap(%p)::EnterSafepoint\n", this);
+    CHECK_EQ(expected, LocalHeap::ThreadState::Running);
+    heap_->safepoint()->EnterFromThread(this);
+    if (FLAG_trace_safepoint)
+      fprintf(stderr, "LocalHeap(%p)::EnterSafepoint: Resume\n", this);
+  }
 }
 
 void LocalHeap::FreeLinearAllocationArea() {

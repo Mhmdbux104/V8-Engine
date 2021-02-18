@@ -188,6 +188,11 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::ExecuteJobImpl() {
   // then ASTs from different functions may be intersperse when printed.
   MaybePrintAst(parse_info(), compilation_info());
 
+  ThreadKind kind = ThreadKind::kMain;
+
+  if (local_isolate_ && !local_isolate_->is_main_thread())
+    kind = ThreadKind::kBackground;
+
   base::Optional<ParkedScope> parked_scope;
   if (local_isolate_) parked_scope.emplace(local_isolate_);
 

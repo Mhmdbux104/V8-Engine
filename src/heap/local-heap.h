@@ -50,8 +50,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
     DCHECK(AllowSafepoints::IsAllowed());
 
     if (IsSafepointRequested()) {
-      ClearSafepointRequested();
-      EnterSafepoint();
+      SafepointSlowPath();
     }
   }
 
@@ -149,9 +148,21 @@ class V8_EXPORT_PRIVATE LocalHeap {
     // Thread was parked, which means that the thread is not allowed to access
     // or manipulate the heap in any way.
     Parked,
-    // Thread was stopped in a safepoint.
-    Safepoint
+    // A running thread that was stopped in a safepoint.
+    Safepoint,
+    // Thread can continue concurrently to safepoint because it is parked.
+    ParkedSafepoint,
   };
+
+  static bool InSafepoint(ThreadState state) {
+    return state == ThreadState::Safepoint ||
+           state == ThreadState::ParkedSafepoint;
+  }
+
+  static bool InParked(ThreadState state) {
+    return state == ThreadState::Parked ||
+           state == ThreadState::ParkedSafepoint;
+  }
 
   // Slow path of allocation that performs GC and then retries allocation in
   // loop.
@@ -163,6 +174,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void Park();
   void Unpark();
   void EnsureParkedBeforeDestruction();
+  void SafepointSlowPath();
 
   void EnsurePersistentHandles();
 
@@ -178,9 +190,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   Heap* heap_;
   bool is_main_thread_;
 
-  base::Mutex state_mutex_;
-  base::ConditionVariable state_change_;
-  ThreadState state_;
+  std::atomic<ThreadState> state_;
 
   std::atomic<bool> safepoint_requested_;
 

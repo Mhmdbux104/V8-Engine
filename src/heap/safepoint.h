@@ -59,6 +59,10 @@ class GlobalSafepoint {
     void Wait();
   };
 
+  void RequestSafepoint();
+  void StopThreads();
+  bool AllThreadsInSafepoint();
+
   void EnterSafepointScope();
   void LeaveSafepointScope();
 
