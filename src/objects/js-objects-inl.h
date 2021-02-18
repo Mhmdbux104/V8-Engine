@@ -54,6 +54,11 @@ DEF_GETTER(JSObject, elements, FixedArrayBase) {
   return TaggedField<FixedArrayBase, kElementsOffset>::load(isolate, *this);
 }
 
+void JSObject::set_elements(FixedArrayBase value, WriteBarrierMode mode) {
+  TaggedField<FixedArrayBase, kElementsOffset>::Relaxed_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kElementsOffset, value, mode);
+}
+
 FixedArrayBase JSObject::elements(IsolateRoot isolate, RelaxedLoadTag) const {
   return TaggedField<FixedArrayBase, kElementsOffset>::Relaxed_Load(isolate,
                                                                     *this);
