@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c546236c_bad11fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T21:59:44Z",
+      "side": 1,
+      "message": "Would it make sense to rip it out now (in a separate CL)?",
+      "parentUuid": "3007d747_4f33c631",
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aafe5469_454d5fb9",
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "It\u0027s actually the same condition behind the scenes: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap.cc;drc\u003d763c071aa91f87c5e404edff98bc5bac8075d4a1;bpv\u003d1;bpt\u003d1;l\u003d5395\n\nWe can make this more visible TraceFlags locally in CppHeap.",
       "parentUuid": "aafe5469_454d5fb9",
+      "range": {
+        "startLine": 357,
+        "startChar": 26,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "95b94713afef887cd090aba5f7c19b2cca603b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6590743_3001f171",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-18T21:59:44Z",
+      "side": 1,
+      "message": "My bad. I went by what I remembered which was testing and memory pressure. I forgot that it calls is_current_gc_forced() in the background. Should have checked probably.",
+      "parentUuid": "859cd45e_17edb0fa",
       "range": {
         "startLine": 357,
         "startChar": 26,
