@@ -16,6 +16,120 @@
       "message": "These are the refactorings we discussed. This will make the unit test CL a lot less surprising.",
       "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adeb45a8_6bd60638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "Thanks for working on this Bill! I now understand things much better. One of the big confusions I had was due to the fact that the int values that are being passed and returned in this code sometimes refer to a slot (or slot id), as depicted in the frame diagrams, and sometimes not. I\u0027ve made a few suggestions to improve things further. Let me know what you think. I\u0027m still puzzled by GetOffsetToReturns.",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649045e0_b2f41fb5",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "Since this returns a slot in the caller frame, we should return a negative number matching the frame diagram. I suggest changing this code as follows:\n\n  // Define this somewhere as -1, maybe in frame-constants.h\n  int first_unused \u003d kFirstParameterSlot;\n\n  for (size_t i \u003d 0; i \u003c InputCount(); ++i) {\n    LinkageLocation operand \u003d GetInputLocation(i);\n    if (operand.IsCallerFrameSlot()) {\n      // Caller frame slot ids are negative.\n      first_unused \u003d std::min(first_unused,\n          Operand.GetLocation() - operand.GetSizeInPointers());\n    }\n  }\n\n  return first_unused;\n\nE.g. if there is exactly one parameter (say of pointer size) then this would return -2. Of course you\u0027d have to adapt the users of this function accordingly.\n\nActually I don\u0027t understand why the function used to also look at callee frame slots. Could the call descriptor contain inputs that are callee frame slots? If not, we could make that explicit here:\n\n    if (operand.IsCallerFrameSlot()) {\n      ...\n    } else {\n      DCHECK(!operand.IsCalleeFrameSlot());\n    }",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1836320_3a441213",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "From the comment:\n// If there are any return slots, returns the stack slot just before the\n  // return slot area. Otherwise, returns the last slot of the parameter slot\n  // area, including any padding slots for alignment.\n\nIf the return slot area is always right above the parameter area, then doesn\u0027t the second case subsume the first? I.e. why not just implement GetOffsetToReturns() simply as (no behavior change):\n\nint CallDescriptor::GetOffsetToReturns() const {\n  int last_argument_slot \u003d GetFirstUnusedStackSlot() - 1;\n  int end_of_returns \u003d AddArgumentPaddingSlots(last_argument_slot);\n  DCHECK_IMPLIES(end_of_returns \u003d\u003d 0, ParameterSlotCount() \u003d\u003d 0);\n  return end_of_returns;\n}",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc13c323_0d0dadd5",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "I find \"after\" unclear, and the \"not including\" could refer to either the result or the \"parameter slots\", with opposing meaning. How about:\n\nReturns the first stack slot above (i.e. with higher address than) the parameter slots. This can be a padding slot for parameter alignment.",
+      "range": {
+        "startLine": 394,
+        "startChar": 34,
+        "endLine": 394,
+        "endChar": 59
+      },
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00f6322_9e33d948",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "\"below (with lower address than)\"",
+      "range": {
+        "startLine": 398,
+        "startChar": 64,
+        "endLine": 398,
+        "endChar": 70
+      },
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa06202b_0e896e40",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T11:14:09Z",
+      "side": 1,
+      "message": "The name suggests this returns an offset, but an offset to what? The comment, on the other hand suggests it returns a slot (id) -- in that case we should call it something like GetFooSlot or GetSlotForFoo. I looked at the few uses of this function but I just can\u0027t figure out its purpose.",
+      "revId": "2f891f03de406d921451e6f48c0d91bbd66b426a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
