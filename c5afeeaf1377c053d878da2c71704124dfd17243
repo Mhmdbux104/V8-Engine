@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e99735_94bfdb75",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T14:50:24Z",
+      "side": 1,
+      "message": "You might want to do this step only if FLAG_turbo_direct_heap_access is off, see my other comment.",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a85c661b_6b7b47ba",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 8
@@ -60,6 +77,40 @@
         "endLine": 3500,
         "endChar": 27
       },
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2357fc_234584aa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T14:50:24Z",
+      "side": 1,
+      "message": "This should be\n  data_-\u003eshould_access_heap()) || FLAG_turbo_direct_heap_access\nas long as JSFunction is still in the SERIALIZED_OBJECT list.\n\nWithout this change we still use the serialized code_.",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f163605d_1124d8e9",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-18T14:50:24Z",
+      "side": 1,
+      "message": "Can you please use the newer RELEASE_ACQUIRE_ACCESSORS macros that add the tag argument? (Not sure if we have a WEAK version of them already).",
       "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
