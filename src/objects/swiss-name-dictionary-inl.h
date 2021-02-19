@@ -28,9 +28,14 @@ namespace internal {
 CAST_ACCESSOR(SwissNameDictionary)
 OBJECT_CONSTRUCTORS_IMPL(SwissNameDictionary, HeapObject)
 
-const swiss_table::ctrl_t* SwissNameDictionary::CtrlTable() {
+swiss_table::ctrl_t* SwissNameDictionary::CtrlTable() {
   return reinterpret_cast<ctrl_t*>(
       field_address(CtrlTableStartOffset(Capacity())));
+}
+
+uint8_t* SwissNameDictionary::PropertyDetailsTable() {
+  return reinterpret_cast<uint8_t*>(
+      field_address(PropertyDetailsTableStartOffset(Capacity())));
 }
 
 int SwissNameDictionary::Capacity() {
@@ -125,6 +130,199 @@ int SwissNameDictionary::CapacityFor(int at_least_space_for) {
   return base::bits::RoundUpToPowerOfTwo32(non_normalized);
 }
 
+int SwissNameDictionary::EntryForEnumerationIndex(int enumeration_index) {
+  DCHECK_LT(enumeration_index, UsedCapacity());
+  return GetMetaTableField(kMetaTableEnumerationTableStartOffset +
+                           enumeration_index);
+}
+
+void SwissNameDictionary::SetEntryForEnumerationIndex(int enumeration_index,
+                                                      int entry) {
+  DCHECK_LT(enumeration_index, UsedCapacity());
+  DCHECK_LT(entry, Capacity());
+  DCHECK(IsFull(GetCtrl(entry)));
+
+  SetMetaTableField(kMetaTableEnumerationTableStartOffset + enumeration_index,
+                    entry);
+}
+
+template <typename LocalIsolate>
+InternalIndex SwissNameDictionary::FindEntry(LocalIsolate* isolate,
+                                             Object key) {
+  uint32_t hash;
+  if (!CanBePresentKey(isolate, key, &hash)) return InternalIndex::NotFound();
+
+  ctrl_t* ctrl = CtrlTable();
+  auto seq = probe(hash, Capacity());
+  while (true) {
+    Group g{ctrl + seq.offset()};
+    for (int i : g.Match(swiss_table::H2(hash))) {
+      int candidate_entry = seq.offset(i);
+      Object candidate_key = KeyAt(candidate_entry);
+      // FIXME: This is name dictionary specific!
+      if (candidate_key == key) return InternalIndex(candidate_entry);
+    }
+    if (g.MatchEmpty()) return InternalIndex::NotFound();
+
+    seq.next();
+
+    // FIXME: comment
+    DCHECK_LT(seq.index(), Capacity());
+  }
+}
+
+template <typename LocalIsolate>
+InternalIndex SwissNameDictionary::FindEntry(LocalIsolate* isolate,
+                                             Handle<Object> key) {
+  return FindEntry(isolate, *key);
+}
+
+// static
+template <typename LocalIsolate>
+inline bool SwissNameDictionary::CanBePresentKey(LocalIsolate* isolate,
+                                                 Object key,
+                                                 uint32_t* hash_out) {
+  // This special cases for Smi, so that we avoid the HandleScope
+  // creation below.
+  if (key.IsSmi()) {
+    uint32_t hash = ComputeUnseededHash(Smi::ToInt(key));
+    *hash_out = hash & Smi::kMaxValue;
+    return true;
+  } else {
+    // FIXME: The line below, where we a HandleScope is taken from
+    // OrderedNameDictionary. What is it good for, I don't see any handles being
+    // created? I removed this for now because HandleScope doesn't take a
+    // LocalIsolate, but I had to abstract this function over the isolate type.
+    // HandleScope scope(isolate);
+    Object hash = key.GetHash();
+    // If the object does not have an identity hash, it was never used as a key.
+    if (hash.IsUndefined(isolate)) return false;
+    *hash_out = static_cast<uint32_t>(Smi::ToInt(hash));
+    return true;
+  }
+}
+
+Object SwissNameDictionary::LoadFromDataTable(int entry, int data_offset) {
+  return LoadFromDataTable(GetIsolateForPtrCompr(*this), entry, data_offset);
+}
+
+Object SwissNameDictionary::LoadFromDataTable(IsolateRoot isolate, int entry,
+                                              int data_offset) {
+  int overall_offset =
+      DataTableStartOffset() +
+      (entry * kDataTableEntryCount + data_offset) * kTaggedSize;
+  return TaggedField<Object>::Relaxed_Load(isolate, *this, overall_offset);
+}
+
+void SwissNameDictionary::StoreToDataTable(int entry, int data_offset,
+                                           Object data) {
+  DCHECK_LT(entry, Capacity());
+
+  int offset = DataTableStartOffset() +
+               (entry * kDataTableEntryCount + data_offset) * kTaggedSize;
+
+  // FIXME: taken from FixedArray::set, right storing function?
+  // TaggedField<Object>::store doesn't seem to set the write barrier.
+  RELAXED_WRITE_FIELD(*this, offset, data);
+  WRITE_BARRIER(*this, offset, data);
+}
+
+void SwissNameDictionary::ValueAtPut(int entry, Object value) {
+  DCHECK(!value.IsTheHole());
+  SetValue(entry, value);
+}
+
+void SwissNameDictionary::ValueAtPut(InternalIndex entry, Object value) {
+  SetValue(entry.as_int(), value);
+}
+
+void SwissNameDictionary::SetValue(int entry, Object value) {
+  // This is also used for deleting, thus |value| may be the hole.
+  StoreToDataTable(entry, kDataTableValueEntryIndex, value);
+}
+
+void SwissNameDictionary::SetKey(int entry, Object key) {
+  // This is also used for deleting, thus |key| may be the hole.
+  StoreToDataTable(entry, kDataTableKeyEntryIndex, key);
+}
+
+void SwissNameDictionary::DetailsAtPut(int entry, PropertyDetails details) {
+  uint8_t encoded_details = details.ToByte();
+  PropertyDetailsTable()[entry] = encoded_details;
+}
+
+void SwissNameDictionary::DetailsAtPut(InternalIndex entry,
+                                       PropertyDetails details) {
+  DetailsAtPut(entry.as_int(), details);
+}
+
+Object SwissNameDictionary::KeyAt(int entry) {
+  return LoadFromDataTable(entry, kDataTableKeyEntryIndex);
+}
+
+Object SwissNameDictionary::KeyAt(InternalIndex entry) {
+  return KeyAt(entry.as_int());
+}
+
+Name SwissNameDictionary::NameAt(InternalIndex entry) {
+  return Name::cast(KeyAt(entry));
+}
+
+// This version can be called on empty buckets.
+Object SwissNameDictionary::ValueAtRaw(int entry) {
+  return LoadFromDataTable(entry, kDataTableValueEntryIndex);
+}
+
+Object SwissNameDictionary::ValueAt(InternalIndex entry) {
+  DCHECK(IsFull(GetCtrl(entry.as_int())));
+  return ValueAtRaw(entry.as_int());
+}
+
+PropertyDetails SwissNameDictionary::DetailsAt(int entry) {
+  DCHECK(IsFull(GetCtrl(entry)));
+  uint8_t encoded_details = PropertyDetailsTable()[entry];
+  return PropertyDetails::FromByte(encoded_details);
+}
+
+PropertyDetails SwissNameDictionary::DetailsAt(InternalIndex entry) {
+  DCHECK(IsFull(GetCtrl(entry.as_int())));
+  return DetailsAt(entry.as_int());
+}
+
+swiss_table::ctrl_t SwissNameDictionary::GetCtrl(int entry) {
+  DCHECK_LT(entry, Capacity());
+  return CtrlTable()[entry];
+}
+
+void SwissNameDictionary::SetCtrl(int entry, ctrl_t h) {
+  int capacity = Capacity();
+  DCHECK_LT(entry, capacity);
+
+  ctrl_t* ctrl = CtrlTable();
+  ctrl[entry] = h;
+
+  // The ctrl table contains a copy of the first group (i.e., the group starting
+  // at entry 0) after the first |capacity| entries of the ctrl table. This
+  // means that the ctrl table always has size |capacity| + |kGroupWidth|.
+  // However, note that we may have |capacity| < |kGroupWidth|. For example, if
+  // Capacity() == 8 and |kGroupWidth| == 16, then ctrl[0] is copied to ctrl[8],
+  // ctrl[1] to ctrl[9], etc. In this case, ctrl[16] to ctrl[23] remain unused,
+  // which means that their values are always Ctrl::kEmpty.
+  // We achieve the necessary copying without branching here using some bit
+  // magic: We set {copy_entry = entry} in those cases where we don't actually
+  // have to perform a copy (meaning that we just repeat the {ctrl[entry] = h}
+  // from above). If we do need to do some actual copying, we set {copy_entry =
+  // Capacity() + entry}.
+
+  int mask = capacity - 1;
+  int copy_entry =
+      ((entry - Group::kWidth) & mask) + 1 + ((Group::kWidth - 1) & mask);
+  DCHECK_IMPLIES(entry < static_cast<int>(Group::kWidth),
+                 copy_entry == capacity + entry);
+  DCHECK_IMPLIES(entry >= static_cast<int>(Group::kWidth), copy_entry == entry);
+  ctrl[copy_entry] = h;
+}
+
 void SwissNameDictionary::SetMetaTableField(int field_index, int value) {
   // See the STATIC_ASSERTs on |kMax1ByteMetaTableCapacity| and
   // |kMax2ByteMetaTableCapacity| in the .cc file for an explanation of these
@@ -209,6 +407,23 @@ constexpr int SwissNameDictionary::MetaTableSizeFor(int capacity) {
   return per_entry_size * (MaxUsableCapacity(capacity) + 2);
 }
 
+bool SwissNameDictionary::IsKey(ReadOnlyRoots roots, Object key_candidate) {
+  return key_candidate != roots.the_hole_value();
+}
+
+bool SwissNameDictionary::ToKey(ReadOnlyRoots roots, int entry,
+                                Object* out_key) {
+  Object k = KeyAt(entry);
+  if (!IsKey(roots, k)) return false;
+  *out_key = k;
+  return true;
+}
+
+bool SwissNameDictionary::ToKey(ReadOnlyRoots roots, InternalIndex entry,
+                                Object* out_key) {
+  return ToKey(roots, entry.as_int(), out_key);
+}
+
 template <typename LocalIsolate>
 void SwissNameDictionary::Initialize(LocalIsolate* isolate,
                                      ByteArray meta_table, int capacity) {
@@ -219,9 +434,7 @@ void SwissNameDictionary::Initialize(LocalIsolate* isolate,
   SetCapacity(capacity);
   SetHash(PropertyArray::kNoHashSentinel);
 
-  ctrl_t* ctrl_table = reinterpret_cast<ctrl_t*>(
-      field_address(CtrlTableStartOffset(Capacity())));
-  memset(ctrl_table, Ctrl::kEmpty, CtrlTableSize(capacity));
+  memset(CtrlTable(), Ctrl::kEmpty, CtrlTableSize(capacity));
 
   MemsetTagged(RawField(DataTableStartOffset()), roots.the_hole_value(),
                capacity * kDataTableEntryCount);
@@ -232,6 +445,76 @@ void SwissNameDictionary::Initialize(LocalIsolate* isolate,
   SetNumberOfDeletedElements(0);
 
   // We leave the enumeration table PropertyDetails table and uninitialized.
+}
+
+SwissNameDictionary::IndexIterator::IndexIterator(
+    Handle<SwissNameDictionary>& dict, int start)
+    : enum_index_{start}, dict_{dict} {
+  if (dict.is_null()) {
+    used_capacity_ = 0;
+  } else {
+    used_capacity_ = dict->UsedCapacity();
+  }
+}
+
+SwissNameDictionary::IndexIterator&
+SwissNameDictionary::IndexIterator::operator++() {
+  DCHECK_LT(enum_index_, used_capacity_);
+  ++enum_index_;
+  return *this;
+}
+
+bool SwissNameDictionary::IndexIterator::operator==(
+    const SwissNameDictionary::IndexIterator& b) const {
+  DCHECK_LE(enum_index_, used_capacity_);
+  DCHECK_LE(b.enum_index_, used_capacity_);
+  DCHECK(dict_.equals(b.dict_));
+
+  return this->enum_index_ == b.enum_index_;
+}
+
+bool SwissNameDictionary::IndexIterator::operator!=(
+    const IndexIterator& b) const {
+  return !(*this == b);
+}
+
+InternalIndex SwissNameDictionary::IndexIterator::operator*() {
+  DCHECK_LE(enum_index_, used_capacity_);
+
+  if (enum_index_ == used_capacity_) return InternalIndex::NotFound();
+
+  return InternalIndex(dict_->EntryForEnumerationIndex(enum_index_));
+}
+
+SwissNameDictionary::IndexIterable::IndexIterable(
+    Handle<SwissNameDictionary> dict)
+    : dict_{dict} {}
+
+SwissNameDictionary::IndexIterator SwissNameDictionary::IndexIterable::begin() {
+  return IndexIterator(dict_, 0);
+}
+
+SwissNameDictionary::IndexIterator SwissNameDictionary::IndexIterable::end() {
+  if (dict_.is_null()) {
+    return IndexIterator(dict_, 0);
+  } else {
+    return IndexIterator(dict_, dict_->UsedCapacity());
+  }
+}
+
+SwissNameDictionary::IndexIterable
+SwissNameDictionary::IterateEntriesOrdered() {
+  // If we are supposed to iterate the empty dictionary, we have no simple way
+  // to get the isolate, which we would need to create a handle.
+  if (Capacity() == 0)
+    return IndexIterable(Handle<SwissNameDictionary>::null());
+
+  Isolate* isolate = Heap::GetIsolateFromWritableObject(*this);
+  return IndexIterable(handle(*this, isolate));
+}
+
+SwissNameDictionary::IndexIterable SwissNameDictionary::IterateEntries() {
+  return IterateEntriesOrdered();
 }
 
 void SwissNameDictionary::SetHash(int32_t hash) {
@@ -296,6 +579,35 @@ constexpr int SwissNameDictionary::CtrlTableStartOffset(int capacity) {
 constexpr int SwissNameDictionary::PropertyDetailsTableStartOffset(
     int capacity) {
   return CtrlTableStartOffset(capacity) + CtrlTableSize(capacity);
+}
+
+// static
+bool SwissNameDictionary::IsEmpty(ctrl_t c) { return c == Ctrl::kEmpty; }
+
+// static
+bool SwissNameDictionary::IsFull(ctrl_t c) {
+  STATIC_ASSERT(Ctrl::kEmpty < 0 && Ctrl::kDeleted < 0 && Ctrl::kSentinel < 0);
+  return c >= 0;
+}
+
+// static
+bool SwissNameDictionary::IsDeleted(ctrl_t c) { return c == Ctrl::kDeleted; }
+
+// static
+bool SwissNameDictionary::IsEmptyOrDeleted(ctrl_t c) {
+  STATIC_ASSERT(Ctrl::kDeleted < Ctrl::kSentinel &&
+                Ctrl::kEmpty < Ctrl::kSentinel && Ctrl::kSentinel < 0);
+  return c < Ctrl::kSentinel;
+}
+
+// static
+swiss_table::ProbeSequence<SwissNameDictionary::kGroupWidth>
+SwissNameDictionary::probe(uint32_t hash, int capacity) {
+  // If |capacity| is 0, we must produce 1 here, such that the - 1 below
+  // yields 0, which is the correct modulo mask for a table of capacity 0.
+  int non_zero_capacity = capacity | (capacity == 0);
+  return swiss_table::ProbeSequence<SwissNameDictionary::kGroupWidth>(
+      swiss_table::H1(hash), static_cast<uint32_t>(non_zero_capacity - 1));
 }
 
 ACCESSORS_CHECKED2(SwissNameDictionary, meta_table, ByteArray,
