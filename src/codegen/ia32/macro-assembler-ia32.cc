@@ -962,6 +962,25 @@ void TurboAssembler::I32x4TruncSatF64x2UZero(XMMRegister dst, XMMRegister src,
   }
 }
 
+void TurboAssembler::I64x2Abs(XMMRegister dst, XMMRegister src,
+                              XMMRegister scratch) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    CpuFeatureScope avx_scope(this, AVX);
+    vpxor(dst, dst, dst);
+    vpsubq(dst, dst, src);
+    vblendvpd(dst, src, dst, src);
+  } else {
+    CpuFeatureScope sse_scope(this, SSE3);
+    if (dst != src) {
+      movaps(dst, src);
+    }
+    movshdup(scratch, src);
+    psrad(scratch, 31);
+    xorps(dst, scratch);
+    psubq(dst, scratch);
+  }
+}
+
 void TurboAssembler::ShlPair(Register high, Register low, uint8_t shift) {
   DCHECK_GE(63, shift);
   if (shift >= 32) {
