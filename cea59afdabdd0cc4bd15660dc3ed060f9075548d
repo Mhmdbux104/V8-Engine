@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c097e813_195ae3de",
+        "filename": "src/interpreter/bytecode-array-accessor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T16:50:12Z",
+      "side": 1,
+      "message": "Let me know if you want the local heap or local isolate to be given to the constructor instead.",
+      "revId": "cea59afdabdd0cc4bd15660dc3ed060f9075548d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305bc376_0be4edb7",
+        "filename": "src/interpreter/bytecode-array-iterator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T16:50:12Z",
+      "side": 1,
+      "message": "Is this class useful at all?",
+      "revId": "cea59afdabdd0cc4bd15660dc3ed060f9075548d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
