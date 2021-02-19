@@ -49,15 +49,20 @@ class GlobalSafepoint {
   class Barrier {
     base::Mutex mutex_;
     base::ConditionVariable cond_;
-    bool armed_;
+    int armed_;
+    int counter_;
 
    public:
-    Barrier() : armed_(false) {}
+    Barrier() : armed_(false), counter_(0) {}
 
     void Arm();
     void Disarm();
-    void Wait();
+    void Wait(LocalHeap* local_heap);
   };
+
+  void RequestSafepoint();
+  void StopThreads();
+  bool AllThreadsInSafepoint(int index);
 
   void EnterSafepointScope();
   void LeaveSafepointScope();

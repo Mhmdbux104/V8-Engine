@@ -86,13 +86,14 @@ static const int kRuns = 10000;
 
 class RunningThread final : public v8::base::Thread {
  public:
-  RunningThread(Heap* heap, std::atomic<int>* counter)
+  RunningThread(Heap* heap, std::atomic<int>* counter, int index)
       : v8::base::Thread(base::Thread::Options("ThreadWithLocalHeap")),
         heap_(heap),
-        counter_(counter) {}
+        counter_(counter),
+        index_(index) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_, ThreadKind::kBackground);
+    LocalHeap local_heap(heap_, ThreadKind::kBackground, nullptr, index_);
     UnparkedScope unparked_scope(&local_heap);
 
     for (int i = 0; i < kRuns; i++) {
@@ -103,6 +104,7 @@ class RunningThread final : public v8::base::Thread {
 
   Heap* heap_;
   std::atomic<int>* counter_;
+  int index_;
 };
 
 TEST_F(SafepointTest, StopRunningThreads) {
@@ -118,7 +120,7 @@ TEST_F(SafepointTest, StopRunningThreads) {
     std::vector<RunningThread*> threads;
 
     for (int i = 0; i < kThreads; i++) {
-      RunningThread* thread = new RunningThread(heap, &counter);
+      RunningThread* thread = new RunningThread(heap, &counter, i);
       CHECK(thread->Start());
       threads.push_back(thread);
     }
