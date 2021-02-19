@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ced252_73d255f9",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-19T17:28:37Z",
+      "side": 1,
+      "message": "Please add \u003cint32_t\u003e to make the type explicit.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "0f4568e2f6833ed5320fe1f56d664e484e825c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
