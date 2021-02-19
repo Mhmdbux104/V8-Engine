@@ -16,6 +16,138 @@
       "message": "Please review as well, now that the parent change is landed.",
       "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae1638a_caafbf71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "Initial comments, mostly nits. Thanks for doing this!",
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c971bb_b06237bf",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "nit: Please add a comment what is the valid range of the `index` param.",
+      "range": {
+        "startLine": 242,
+        "startChar": 45,
+        "endLine": 242,
+        "endChar": 50
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbd2136_4173bb9e",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "nit: Should we define a typedef for this?",
+      "range": {
+        "startLine": 282,
+        "startChar": 12,
+        "endLine": 282,
+        "endChar": 23
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74049ed1_f217da1c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "Just for my own understanding - what does this resolve to and why do we need the unused array?",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116fcd86_60b98987",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9983,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "nit: This might as well be a CHECK, we only call it during optimization time.",
+      "range": {
+        "startLine": 9983,
+        "startChar": 2,
+        "endLine": 9983,
+        "endChar": 8
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4799fbf9_88f2ed4f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27937,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-19T17:40:35Z",
+      "side": 1,
+      "message": "nit: Please add a constant for this and use it below, too.",
+      "range": {
+        "startLine": 27937,
+        "startChar": 69,
+        "endLine": 27937,
+        "endChar": 70
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
