@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af722909_f99b4371",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T19:22:10Z",
+      "side": 1,
+      "message": "I guess name aliasing is a drawback of less name qualification.",
+      "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
