@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc996153_19b1826f",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:32:33Z",
+      "side": 1,
+      "message": "Here I\u0027d just use either a byte* cursor or byte* start + int* index if we must. We can check that we didn\u0027t run over the end in the caller to avoid passing in unnecessary inputs; although if we inline it we can keep it for the DCHECK.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8779982f_d00919c7",
         "filename": "src/base/vlq.h",
         "patchSetId": 2
@@ -82,6 +99,23 @@
       "writtenOn": "2021-02-19T14:14:18Z",
       "side": 1,
       "message": "It may be good to make those functions inline too, since they will likely always be performance sensitive and you\u0027ll always want to inline them.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31558765_c47e7766",
+        "filename": "src/base/vlq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:32:33Z",
+      "side": 1,
+      "message": "I\u0027d rather always call the \"byte* cursor\" version directly because this should anyway be hoisted out of the caller\u0027s loop.",
       "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
