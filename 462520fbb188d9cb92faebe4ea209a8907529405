@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b0cb27_92e94e31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-19T12:25:30Z",
+      "side": 1,
+      "message": "minor comments",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dd4b74_e65cce83",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-19T12:25:30Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this function take an Isolate* param?",
+      "range": {
+        "startLine": 510,
+        "startChar": 52,
+        "endLine": 510,
+        "endChar": 53
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a57c66_16839c7e",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-19T12:25:30Z",
+      "side": 1,
+      "message": "Can this be const Handle\u003c\u003e\u0026 ? (Though also passing Handle\u003cFoo\u003e instead of const Handle\u003cFoo\u003e\u0026 seems to be very common.)",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 53
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
