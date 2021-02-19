@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997fe162_7b1a32dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-19T13:18:39Z",
+      "side": 1,
+      "message": "Note that the failure of v8_mac_arm64_full_dbg_ng is unrelated (it\u0027s caused by https://chromium-review.googlesource.com/c/v8/v8/+/2519555/7):\nhttps://ci.chromium.org/p/v8/builders/try/v8_mac_arm64_full_dbg_ng",
+      "revId": "92daec3072e3bbf0985efbfe95e4fa6c75f758b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
