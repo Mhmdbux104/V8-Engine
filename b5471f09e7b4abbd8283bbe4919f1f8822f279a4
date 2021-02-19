@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b652e177_8610457d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-19T12:45:24Z",
+      "side": 1,
+      "message": "src/wasm LGTM with one comment",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca96bdf_73056e9f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-19T12:45:24Z",
+      "side": 1,
+      "message": "This always returns a copy of the vector, which seems unnecessary.\nWDYT about putting the vector in the Zone (i.e. making it a ZoneVector), and returning an unmodifiable view of that memory here (i.e. a Vector\u003cconst compiler::WasmLoopInfo\u003e)?",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
