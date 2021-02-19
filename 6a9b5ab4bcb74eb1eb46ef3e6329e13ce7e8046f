@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2947b8_c7322408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T19:24:03Z",
+      "side": 1,
+      "message": "What is that character at the end of the line?",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ef761c_734be3d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T19:24:03Z",
+      "side": 1,
+      "message": "Seems like all memcmps should be replaced with strncmps in that function. Could you write tests for those other cases?",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108c0eb6_fe1ff9f5",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T19:24:03Z",
+      "side": 1,
+      "message": "These would have the same issue, no?",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e9769d_db57da2c",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T19:24:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c89e36_e40f3594",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T19:24:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
