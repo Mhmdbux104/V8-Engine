@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a220cc7_3c0544bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T13:29:00Z",
+      "side": 1,
+      "message": "Thanks Ulan, thanks Leszek!\n\nOkay, Ulan, I\u0027ve addressed your comments, thx again,\n--Michael",
+      "revId": "3cb1c65fe4ea6dadc906ee24a31860f90adb098a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
