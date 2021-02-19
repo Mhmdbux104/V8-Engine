@@ -16,6 +16,40 @@
       "message": "IIUC, this should fix the issues we\u0027ve been seeing on the fuzzers. ",
       "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c729ca_5f7e6f5a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-19T10:15:03Z",
+      "side": 1,
+      "message": "I think this is not the correct place to do this check. At this point the fuzzer already expects us to generate a SIMD. If we don\u0027t produce a SIMD value, we will just create an invalid function.\n\nOne solution that comes to my mind is to have a flag in the WasmGenerator which keeps track of whether a SIMD value was generated or not. Later after the whole module was generated, and if CheckHardwareSupportsSimd() is false, then we exit the fuzzer and don\u0027t interpret or compile the code.",
+      "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13d3be6_4721628a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-19T10:15:03Z",
+      "side": 1,
+      "message": "Here we would bail out if there as a SIMD value. Something like\n\nif (!CheckHardwareSupportsSimd() \u0026\u0026 gen.HasSimd()) return false;",
+      "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
