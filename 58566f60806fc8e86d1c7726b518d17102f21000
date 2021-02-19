@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dc100a_2651aa29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-19T14:04:24Z",
+      "side": 1,
+      "message": "Mythri PTAL\nMerely a reorder, no functionality change",
+      "revId": "58566f60806fc8e86d1c7726b518d17102f21000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
