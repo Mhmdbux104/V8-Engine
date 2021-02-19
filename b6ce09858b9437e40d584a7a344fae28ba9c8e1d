@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d7436e_39cfe762",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-19T21:04:42Z",
+      "side": 1,
+      "message": "Thanks, fixed this, and a bunch of others right below.",
+      "parentUuid": "7f148897_b599ddc0",
+      "range": {
+        "startLine": 1832,
+        "startChar": 6,
+        "endLine": 1832,
+        "endChar": 12
+      },
+      "revId": "b6ce09858b9437e40d584a7a344fae28ba9c8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f7e18c_537ce7b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-19T20:35:36Z",
       "side": 1,
       "message": "SSE instruction among AVX",
+      "range": {
+        "startLine": 2502,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 10
+      },
+      "revId": "b6ce09858b9437e40d584a7a344fae28ba9c8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a01e003_0b1dd255",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-19T21:04:42Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "f9f7e18c_537ce7b3",
       "range": {
         "startLine": 2502,
         "startChar": 4,
