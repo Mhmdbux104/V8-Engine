@@ -2466,9 +2466,9 @@ void Map::MapPrint(std::ostream& os) {  // NOLINT
       os << "\n - transitions #" << nof_transitions << ": ";
       HeapObject heap_object;
       Smi smi;
-      if (raw_transitions()->ToSmi(&smi)) {
+      if (raw_transitions(kAcquireLoad)->ToSmi(&smi)) {
         os << Brief(smi);
-      } else if (raw_transitions()->GetHeapObject(&heap_object)) {
+      } else if (raw_transitions(kAcquireLoad)->GetHeapObject(&heap_object)) {
         os << Brief(heap_object);
       }
 #ifdef OBJECT_PRINT

@@ -1108,12 +1108,12 @@ TEST(TransitionLookup) {
     }
   }
 
-  CHECK(root_map->raw_transitions()
+  CHECK(root_map->raw_transitions(kAcquireLoad)
             ->GetHeapObjectAssumeStrong()
             .IsTransitionArray());
   Handle<TransitionArray> transitions(
       TransitionArray::cast(
-          root_map->raw_transitions()->GetHeapObjectAssumeStrong()),
+          root_map->raw_transitions(kAcquireLoad)->GetHeapObjectAssumeStrong()),
       isolate);
   DCHECK(transitions->IsSortedNoDuplicates());
 
