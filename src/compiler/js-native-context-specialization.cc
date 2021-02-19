@@ -1779,6 +1779,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   }
 
   // Check if we have the necessary data for building element accesses.
+  // FIXME: this needs to change
   for (ElementAccessInfo const& access_info : access_infos) {
     if (!IsTypedArrayElementsKind(access_info.elements_kind())) continue;
     base::Optional<JSTypedArrayRef> typed_array =
@@ -2670,6 +2671,7 @@ ExternalArrayType GetArrayTypeFromElementsKind(ElementsKind kind) {
   case TYPE##_ELEMENTS:                           \
     return kExternal##Type##Array;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     default:
       break;
@@ -2689,17 +2691,19 @@ JSNativeContextSpecialization::BuildElementAccess(
   ZoneVector<Handle<Map>> const& receiver_maps =
       access_info.lookup_start_object_maps();
 
-  if (IsTypedArrayElementsKind(elements_kind)) {
+  if (IsTypedArrayElementsKind(elements_kind) || IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // FIXME: need to implement this for rab / gsab, oob check
     Node* buffer_or_receiver = receiver;
     Node* length;
     Node* base_pointer;
     Node* external_pointer;
+    // FIXME: how do we know if this is inlined as a constant?
 
     // Check if we can constant-fold information about the {receiver} (e.g.
     // for asm.js-like code patterns).
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
-    if (typed_array.has_value()) {
+    if (typed_array.has_value() && !typed_array->is_variable_length()) {
       length = jsgraph()->Constant(static_cast<double>(typed_array->length()));
 
       DCHECK(!typed_array->is_on_heap());
@@ -2712,9 +2716,23 @@ JSNativeContextSpecialization::BuildElementAccess(
       external_pointer = jsgraph()->PointerConstant(typed_array->data_ptr());
     } else {
       // Load the {receiver}s length.
-      length = effect = graph()->NewNode(
-          simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
-          receiver, effect, control);
+      if (!IsRabGsabTypedArrayElementsKind(elements_kind)) {
+        length = effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            receiver, effect, control);
+      } else {
+        // FIXME: add code here. How to load from the BackingStore?
+        //Node* is_length_tracking = effect = graph()->NewNode(simplified()->LoadField(AccessBuilder::ForJSTypedArrayIsLengthTracking()));
+
+        // Load length from the backing store?? What?
+        // Actually, non-length tracking GSABs would be ok with the above code. FIXME: should they use the non-rab-gsab element kinds?
+        length = effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            receiver, effect, control);
+        //Node* backing_store_length = effect = FIXME;
+        //LessThan(length, backing_store_length);
+
+      }
 
       // Load the base pointer for the {receiver}. This will always be Smi
       // zero unless we allow on-heap TypedArrays, which is only the case
