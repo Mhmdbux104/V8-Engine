@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfc10ca4_06daa42d",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-19T20:02:51Z",
+      "side": 1,
+      "message": "We should never encounter a callee frame slot here, but I think the DCHECK_GT below would catch that. If you prefer, we can DCHECK(!IsCalleeFrameSlot()) but that checks !IsRegister again.",
+      "parentUuid": "01dbeefa_d4e83f5e",
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0d4a24b_16d8d79b",
         "filename": "src/compiler/linkage.cc",
         "patchSetId": 17
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-19T09:18:52Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56576f97_3f4d485a",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-19T20:02:51Z",
+      "side": 1,
+      "message": "Ditto. Return slots should always be caller frame slots.",
+      "parentUuid": "b0d4a24b_16d8d79b",
       "range": {
         "startLine": 119,
         "startChar": 8,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d89c5f0c_dd09ed54",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-19T20:02:51Z",
+      "side": 1,
+      "message": "I\u0027ve reworded these comments in terms of the stack, so we can say above/below instead.",
+      "parentUuid": "b1eb1446_cb0f7bcf",
+      "range": {
+        "startLine": 394,
+        "startChar": 42,
+        "endLine": 394,
+        "endChar": 47
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffc5acb_a26c4680",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 17
@@ -77,6 +143,30 @@
       "writtenOn": "2021-02-19T09:18:52Z",
       "side": 1,
       "message": "Do I understand correctly that this means relative to the return address? Might be worth pointing out explicitly.",
+      "range": {
+        "startLine": 395,
+        "startChar": 5,
+        "endLine": 395,
+        "endChar": 21
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be1671c_b572a86d",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-02-19T20:02:51Z",
+      "side": 1,
+      "message": "Yes, the return address is slot 0 of the callee frame. Done.",
+      "parentUuid": "3ffc5acb_a26c4680",
       "range": {
         "startLine": 395,
         "startChar": 5,
