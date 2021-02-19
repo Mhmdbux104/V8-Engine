@@ -1505,7 +1505,7 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
         STATIC_ASSERT(Map::kTransitionsOrPrototypeInfoOffset ==
                       Map::kPrototypeValidityCellOffset + kTaggedSize);
         offset = kTransitionsOrPrototypeInfoOffset + kTaggedSize;
-        DCHECK_EQ(fresh->raw_transitions(),
+        DCHECK_EQ(fresh->raw_transitions(kAcquireLoad),
                   MaybeObject::FromObject(Smi::zero()));
       }
       DCHECK_EQ(0, memcmp(reinterpret_cast<void*>(fresh->address() + offset),

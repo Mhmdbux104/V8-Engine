@@ -2129,7 +2129,8 @@ void MarkCompactCollector::ClearPotentialSimpleMapTransition(Map map,
                                                              Map dead_target) {
   DCHECK(!map.is_prototype_map());
   DCHECK(!dead_target.is_prototype_map());
-  DCHECK_EQ(map.raw_transitions(), HeapObjectReference::Weak(dead_target));
+  DCHECK_EQ(map.raw_transitions(kAcquireLoad),
+            HeapObjectReference::Weak(dead_target));
   // Take ownership of the descriptor array.
   int number_of_own_descriptors = map.NumberOfOwnDescriptors();
   DescriptorArray descriptors = map.instance_descriptors(kRelaxedLoad);
