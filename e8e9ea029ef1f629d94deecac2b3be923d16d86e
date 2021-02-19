@@ -39,6 +39,30 @@
       },
       "revId": "e8e9ea029ef1f629d94deecac2b3be923d16d86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f862ea7b_75b8384b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-19T16:30:19Z",
+      "side": 1,
+      "message": "The call is actually well hidden inside the \"LoadTaggedPointer\". This might call out to the \"RecordWrite\" builtin.\nBut this an actually be removed after the next CL, thanks for pointing that out!",
+      "parentUuid": "a66ff24d_378bfc0a",
+      "range": {
+        "startLine": 3642,
+        "startChar": 2,
+        "endLine": 3644,
+        "endChar": 12
+      },
+      "revId": "e8e9ea029ef1f629d94deecac2b3be923d16d86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
