@@ -859,7 +859,8 @@ MaybeHandle<WasmMemoryObject> WasmMemoryObject::New(Isolate* isolate,
   // tests. For now, on 32-bit we never reserve more than initial, unless the
   // memory is shared.
   if (shared == SharedFlag::kNotShared) {
-    heuristic_maximum = initial;
+    constexpr uint32_t kMB = 1024 * 1024 * 1024;
+    heuristic_maximum = std::min(maximum, kMB / wasm::kWasmPageSize);
   }
 #endif
 
