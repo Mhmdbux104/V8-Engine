@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dbeefa_d4e83f5e",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T09:18:52Z",
+      "side": 1,
+      "message": "As I wrote earlier, I don\u0027t understand why this looks at both callee frame slots and caller frame slots. Can\u0027t you replace that with\n  if (operand.IsCallerFrameSlot())\nIf that is equivalent to the current code, good (in that case I\u0027d also add the DCHECK(!operand.IsCalleeFrameSlot()) that I suggested). If not, there might be a bug already.",
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d4a24b_16d8d79b",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T09:18:52Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1eb1446_cb0f7bcf",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T09:18:52Z",
+      "side": 1,
+      "message": "I still find the \"after\"/\"before\" terminology ambiguous.",
+      "range": {
+        "startLine": 394,
+        "startChar": 42,
+        "endLine": 394,
+        "endChar": 47
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffc5acb_a26c4680",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-19T09:18:52Z",
+      "side": 1,
+      "message": "Do I understand correctly that this means relative to the return address? Might be worth pointing out explicitly.",
+      "range": {
+        "startLine": 395,
+        "startChar": 5,
+        "endLine": 395,
+        "endChar": 21
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
