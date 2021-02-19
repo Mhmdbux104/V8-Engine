@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc01f2fb_c2c86968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-19T14:59:20Z",
+      "side": 1,
+      "message": "nit: Drop that part from description.\n\nIn this first step I\u0027d add the bot to ensure it works. Then in another CL you can add it to CQ (i.e. drop the includable only).",
+      "range": {
+        "startLine": 7,
+        "startChar": 79,
+        "endLine": 7,
+        "endChar": 85
+      },
+      "revId": "ca4865f756b66d67c3710d17fce430df03004420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571cf675_10d52510",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-19T14:59:20Z",
+      "side": 1,
+      "message": "nit: Please keep the naming convention, e.g.:\nv8_mac_arm64_compile_rel",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 40
+      },
+      "revId": "ca4865f756b66d67c3710d17fce430df03004420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
