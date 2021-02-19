@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f148897_b599ddc0",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-02-19T20:34:31Z",
+      "side": 1,
+      "message": "better use movaps because typical pre-AVX CPUs don\u0027t care, and it is one byte shorter",
+      "range": {
+        "startLine": 1832,
+        "startChar": 6,
+        "endLine": 1832,
+        "endChar": 12
+      },
+      "revId": "b6ce09858b9437e40d584a7a344fae28ba9c8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
