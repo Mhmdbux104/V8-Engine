@@ -79,7 +79,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     DCHECK(receiver->IsJSReceiver());
     js_receiver = Handle<JSReceiver>::cast(receiver);
 
-    if (!fun_data->accept_any_receiver() &&
+    if (!fun_data->accept_any_receiver(kRelaxedLoad) &&
         js_receiver->IsAccessCheckNeeded()) {
       // Proxies never need access checks.
       DCHECK(js_receiver->IsJSObject());

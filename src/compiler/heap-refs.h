@@ -84,6 +84,7 @@ enum class OddballType : uint8_t {
   V(Cell)                                           \
   V(FeedbackCell)                                   \
   V(FeedbackVector)                                 \
+  V(FunctionTemplateInfo)                           \
   V(RegExpBoilerplateDescription)                   \
   V(SharedFunctionInfo)                             \
   V(TemplateObjectDescription)
@@ -129,7 +130,6 @@ enum class OddballType : uint8_t {
   V(Code)                                     \
   V(DescriptorArray)                          \
   V(FixedArrayBase)                           \
-  V(FunctionTemplateInfo)                     \
   V(JSReceiver)                               \
   V(Name)                                     \
   V(PropertyCell)                             \
@@ -171,6 +171,7 @@ class V8_EXPORT_PRIVATE ObjectRef {
 
   bool IsSmi() const;
   int AsSmi() const;
+  bool IsNull() const;
 
 #define HEAP_IS_METHOD_DECL(Name) bool Is##Name() const;
   HEAP_BROKER_SERIALIZED_OBJECT_LIST(HEAP_IS_METHOD_DECL)
@@ -733,8 +734,10 @@ class FunctionTemplateInfoRef : public HeapObjectRef {
 
   void SerializeCallCode();
   base::Optional<CallHandlerInfoRef> call_code() const;
-  Address c_function() const;
-  const CFunctionInfo* c_signature() const;
+  // TODO(nicohartmann@, v8:7790): These require acquire-release accessors
+  // on torque-generated rare_data.
+  Address c_function() const;                // Safe
+  const CFunctionInfo* c_signature() const;  // Safe
 
   HolderLookupResult LookupHolderOfExpectedType(
       MapRef receiver_map,
