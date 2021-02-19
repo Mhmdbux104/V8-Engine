@@ -12,6 +12,7 @@
 #include <unordered_map>
 
 #include "src/base/logging.h"
+#include "src/base/vlq.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -34,8 +35,14 @@ enum class Condition : uint8_t;
 class BytecodeOffsetTableBuilder {
  public:
   void AddPosition(size_t pc_offset, size_t bytecode_offset) {
-    WriteUint(pc_offset - previous_pc_);
-    WriteUint(bytecode_offset - previous_bytecode_);
+    size_t pc_diff = pc_offset - previous_pc_;
+    size_t bytecode_diff = bytecode_offset - previous_bytecode_;
+    DCHECK_GE(pc_diff, 0);
+    DCHECK_LE(pc_diff, std::numeric_limits<int32_t>::max());
+    DCHECK_GE(bytecode_diff, 0);
+    DCHECK_LE(bytecode_diff, std::numeric_limits<int32_t>::max());
+    base::VLQEncode(&bytes_, static_cast<int32_t>(pc_diff));
+    base::VLQEncode(&bytes_, static_cast<int32_t>(bytecode_diff));
     previous_pc_ = pc_offset;
     previous_bytecode_ = bytecode_offset;
   }
@@ -44,17 +51,6 @@ class BytecodeOffsetTableBuilder {
   Handle<ByteArray> ToBytecodeOffsetTable(LocalIsolate* isolate);
 
  private:
-  void WriteUint(size_t value) {
-    bool has_next;
-    do {
-      uint8_t byte = value & ((1 << 7) - 1);
-      value >>= 7;
-      has_next = value != 0;
-      byte |= (has_next << 7);
-      bytes_.push_back(byte);
-    } while (has_next);
-  }
-
   size_t previous_pc_ = 0;
   size_t previous_bytecode_ = 0;
   std::vector<byte> bytes_;
