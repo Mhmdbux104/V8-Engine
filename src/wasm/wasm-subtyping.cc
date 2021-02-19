@@ -275,32 +275,32 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(
   DCHECK(subtype != supertype || sub_module != super_module);
 
   switch (subtype.kind()) {
-    case ValueType::kI32:
-    case ValueType::kI64:
-    case ValueType::kF32:
-    case ValueType::kF64:
-    case ValueType::kS128:
-    case ValueType::kI8:
-    case ValueType::kI16:
-    case ValueType::kStmt:
-    case ValueType::kBottom:
+    case ValueKind::kI32:
+    case ValueKind::kI64:
+    case ValueKind::kF32:
+    case ValueKind::kF64:
+    case ValueKind::kS128:
+    case ValueKind::kI8:
+    case ValueKind::kI16:
+    case ValueKind::kStmt:
+    case ValueKind::kBottom:
       return subtype == supertype;
-    case ValueType::kRtt:
-      return supertype.kind() == ValueType::kRtt &&
+    case ValueKind::kRtt:
+      return supertype.kind() == ValueKind::kRtt &&
              EquivalentIndices(subtype.ref_index(), supertype.ref_index(),
                                sub_module, super_module);
-    case ValueType::kRttWithDepth:
-      return (supertype.kind() == ValueType::kRtt &&
+    case ValueKind::kRttWithDepth:
+      return (supertype.kind() == ValueKind::kRtt &&
               ((sub_module == super_module &&
                 subtype.ref_index() == supertype.ref_index()) ||
                EquivalentIndices(subtype.ref_index(), supertype.ref_index(),
                                  sub_module, super_module))) ||
-             (supertype.kind() == ValueType::kRttWithDepth &&
+             (supertype.kind() == ValueKind::kRttWithDepth &&
               supertype.depth() == subtype.depth() &&
               EquivalentIndices(subtype.ref_index(), supertype.ref_index(),
                                 sub_module, super_module));
-    case ValueType::kRef:
-    case ValueType::kOptRef:
+    case ValueKind::kRef:
+    case ValueKind::kOptRef:
       break;
   }
 
