@@ -50,6 +50,98 @@
       "message": "PS 8..11 LGTM",
       "revId": "9b03f4d742b667aae8f75193ec4f56c7f73525d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac63e6c_fd42debe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T11:29:44Z",
+      "side": 1,
+      "message": "This function runs on the main thread, so the load should be non-atomic: map.raw_transitions() (Rule 3 on the doc)\n\nThe same probably applies to other main-thread-only functions outside heap that load this field.",
+      "range": {
+        "startLine": 2132,
+        "startChar": 32,
+        "endLine": 2132,
+        "endChar": 44
+      },
+      "revId": "9b03f4d742b667aae8f75193ec4f56c7f73525d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910c13a0_04184af3",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T11:29:44Z",
+      "side": 1,
+      "message": "This functions runs at startup before any compilation jobs, so I think this could be non-atomic",
+      "range": {
+        "startLine": 186,
+        "startChar": 61,
+        "endLine": 186,
+        "endChar": 74
+      },
+      "revId": "9b03f4d742b667aae8f75193ec4f56c7f73525d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a611304e_16715b30",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T11:29:44Z",
+      "side": 1,
+      "message": "The function runs only on the main thread, so the load should be non-atomic",
+      "range": {
+        "startLine": 1051,
+        "startChar": 26,
+        "endLine": 1051,
+        "endChar": 38
+      },
+      "revId": "9b03f4d742b667aae8f75193ec4f56c7f73525d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb76c58_4b1f4dcc",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T11:29:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1290,
+        "startChar": 58,
+        "endLine": 1290,
+        "endChar": 70
+      },
+      "revId": "9b03f4d742b667aae8f75193ec4f56c7f73525d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
