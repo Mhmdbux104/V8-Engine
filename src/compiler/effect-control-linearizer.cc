@@ -5022,6 +5022,40 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     fast_api_call_stack_slot_ = __ StackSlot(kSize, kAlign);
   }
 
+  MachineSignature::Builder builder(
+      graph()->zone(), 1, c_arg_count + (c_signature->HasOptions() ? 1 : 0));
+  MachineType return_type = MachineTypeFor(c_signature->ReturnInfo().GetType());
+  builder.AddReturn(return_type);
+  auto values_stack_slot_size = 0;
+  for (int i = 0; i < c_arg_count; ++i) {
+    MachineType machine_type =
+        MachineTypeFor(c_signature->ArgumentInfo(i).GetType());
+    if (machine_type == MachineType::AnyTagged()) {
+      values_stack_slot_size += sizeof(Address);
+    }
+    builder.AddParam(machine_type);
+  }
+  if (c_signature->HasOptions()) {
+    values_stack_slot_size += sizeof(Address);
+    builder.AddParam(MachineType::Pointer());  // fast_api_call_stack_slot_
+  }
+
+  CallDescriptor* call_descriptor =
+      Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+
+  call_descriptor->SetCFunctionInfo(c_signature);
+
+  /*
+   * Values are represented as a struct with a single pointer member:
+   * `struct Value { ptr: Address }`. But the public API doesn't use
+   * these directly, it uses `Value*` pointers instead. So we have to
+   * store the `ptr` parts in this stack slot, and then pass the pointer
+   * to the pointer to the c func.
+   */
+  auto values_stack_slot_index = 0;
+  auto values_stack_slot =
+      __ StackSlot(values_stack_slot_size, alignof(Address));
+
   // Leave the slot uninit if the callback doesn't use it.
   if (c_signature->HasOptions()) {
     // Generate the stores to `fast_api_call_stack_slot_`.
@@ -5030,30 +5064,23 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
         fast_api_call_stack_slot_,
         static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
         jsgraph()->ZeroConstant());
+
+    // Store data in values_stack_slot
+    __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                 kNoWriteBarrier),
+             values_stack_slot, values_stack_slot_index,
+             n.SlowCallArgument(FastApiCallNode::kSlowCallDataArgumentIndex));
+
+    // Store pointer to data in values_stack_slot in fast_api_call_stack_slot_.
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              fast_api_call_stack_slot_,
              static_cast<int>(offsetof(v8::FastApiCallbackOptions, data)),
-             n.SlowCallArgument(FastApiCallNode::kSlowCallDataArgumentIndex));
-  }
+             __ UnsafePointerAdd(values_stack_slot,
+                                 __ IntPtrConstant(values_stack_slot_index)));
 
-  MachineSignature::Builder builder(
-      graph()->zone(), 1, c_arg_count + (c_signature->HasOptions() ? 1 : 0));
-  MachineType return_type = MachineTypeFor(c_signature->ReturnInfo().GetType());
-  builder.AddReturn(return_type);
-  for (int i = 0; i < c_arg_count; ++i) {
-    MachineType machine_type =
-        MachineTypeFor(c_signature->ArgumentInfo(i).GetType());
-    builder.AddParam(machine_type);
+    values_stack_slot_index += sizeof(Address);
   }
-  if (c_signature->HasOptions()) {
-    builder.AddParam(MachineType::Pointer());  // fast_api_call_stack_slot_
-  }
-
-  CallDescriptor* call_descriptor =
-      Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
-
-  call_descriptor->SetCFunctionInfo(c_signature);
 
   // CPU profiler support
   Node* target_address = __ ExternalConstant(
@@ -5067,12 +5094,25 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   inputs[0] = n.target();
   for (int i = FastApiCallNode::kFastTargetInputCount;
        i < c_arg_count + FastApiCallNode::kFastTargetInputCount; ++i) {
-    if (c_signature->ArgumentInfo(i - 1).GetType() ==
-        CTypeInfo::Type::kFloat32) {
-      inputs[i] =
-          __ TruncateFloat64ToFloat32(NodeProperties::GetValueInput(node, i));
-    } else {
-      inputs[i] = NodeProperties::GetValueInput(node, i);
+    switch (c_signature->ArgumentInfo(i - 1).GetType()) {
+      case CTypeInfo::Type::kFloat32:
+        inputs[i] =
+            __ TruncateFloat64ToFloat32(NodeProperties::GetValueInput(node, i));
+        break;
+      case CTypeInfo::Type::kV8Value:
+        // Store input in values_stack_slot
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 values_stack_slot, values_stack_slot_index,
+                 NodeProperties::GetValueInput(node, i));
+        // Calculate and pass pointer to the value in values_stack_slot
+        inputs[i] = __ UnsafePointerAdd(
+            values_stack_slot, __ IntPtrConstant(values_stack_slot_index));
+        values_stack_slot_index += sizeof(Address);
+        break;
+      default:
+        inputs[i] = NodeProperties::GetValueInput(node, i);
+        break;
     }
   }
   if (c_signature->HasOptions()) {

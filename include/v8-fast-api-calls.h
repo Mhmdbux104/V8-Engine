@@ -70,8 +70,7 @@
  *        return GetInternalField<CustomEmbedderType,
  *                                kV8EmbedderWrapperObjectIndex>(wrapper);
  *      }
- *      static void FastMethod(v8::ApiObject receiver_obj, int param) {
- *        v8::Object* v8_object = reinterpret_cast<v8::Object*>(&api_object);
+ *      static void FastMethod(v8::Object* receiver_obj, int param) {
  *        CustomEmbedderType* receiver = static_cast<CustomEmbedderType*>(
  *          receiver_obj->GetAlignedPointerFromInternalField(
  *            kV8EmbedderWrapperObjectIndex));
@@ -191,6 +190,8 @@
 
 namespace v8 {
 
+class Value;
+
 class CTypeInfo {
  public:
   enum class Type : uint8_t {
@@ -240,10 +241,6 @@ class CFunctionInfo {
   virtual bool HasOptions() const = 0;
 };
 
-struct ApiObject {
-  uintptr_t address;
-};
-
 /**
  * A struct which may be passed to a fast call callback, like so:
  * \code
@@ -267,7 +264,7 @@ struct FastApiCallbackOptions {
   /**
    * The `data` passed to the FunctionTemplate constructor, or `undefined`.
    */
-  const ApiObject data;
+  const v8::Value* data;
 };
 
 namespace internal {
@@ -291,10 +288,19 @@ struct GetCType;
   V(int64_t, kInt64)         \
   V(uint64_t, kUint64)       \
   V(float, kFloat32)         \
-  V(double, kFloat64)        \
-  V(ApiObject, kV8Value)
+  V(double, kFloat64)
 
 SUPPORTED_C_TYPES(SPECIALIZE_GET_C_TYPE_FOR)
+
+template <typename T>
+struct GetCType {
+  static constexpr typename std::enable_if<
+      std::is_base_of<Value, typename std::remove_pointer<T>::type>::value,
+      CTypeInfo>::type
+  Get() {
+    return CTypeInfo(CTypeInfo::Type::kV8Value);
+  }
+};
 
 template <>
 struct GetCType<FastApiCallbackOptions&> {
@@ -305,10 +311,10 @@ struct GetCType<FastApiCallbackOptions&> {
 
 // Helper to count the number of occurances of `T` in `List`
 template <typename T, typename... List>
-struct count : std::integral_constant<int, 0> {};
+struct count : std::integral_constant<size_t, 0> {};
 template <typename T, typename... Args>
 struct count<T, T, Args...>
-    : std::integral_constant<std::size_t, 1 + count<T, Args...>::value> {};
+    : std::integral_constant<size_t, 1 + count<T, Args...>::value> {};
 template <typename T, typename U, typename... Args>
 struct count<T, U, Args...> : count<T, Args...> {};
 
