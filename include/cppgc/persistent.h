@@ -199,7 +199,7 @@ class BasicPersistent final : public PersistentBase,
     // Simplified version of `Assign()` to allow calling without a complete type
     // `T`.
     if (IsValid()) {
-      WeaknessPolicy::GetPersistentRegion(GetValue()).FreeNode(GetNode());
+      PersistentRegion::FreeNode(GetNode());
       SetNode(nullptr);
     }
     SetValue(nullptr);
@@ -242,7 +242,7 @@ class BasicPersistent final : public PersistentBase,
         this->CheckPointer(ptr);
         return;
       }
-      WeaknessPolicy::GetPersistentRegion(GetValue()).FreeNode(GetNode());
+      PersistentRegion::FreeNode(GetNode());
       SetNode(nullptr);
     }
     SetValue(ptr);
@@ -254,7 +254,7 @@ class BasicPersistent final : public PersistentBase,
 
   void ClearFromGC() const {
     if (IsValid()) {
-      WeaknessPolicy::GetPersistentRegion(GetValue()).FreeNode(GetNode());
+      PersistentRegion::FreeNode(GetNode());
       PersistentBase::ClearFromGC();
     }
   }

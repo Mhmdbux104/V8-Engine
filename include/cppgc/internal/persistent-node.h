@@ -19,6 +19,8 @@ class Visitor;
 
 namespace internal {
 
+class PersistentRegion;
+
 // PersistentNode represents a variant of two states:
 // 1) traceable node with a back pointer to the Persistent object;
 // 2) freelist entry.
@@ -29,14 +31,17 @@ class PersistentNode final {
   PersistentNode(const PersistentNode&) = delete;
   PersistentNode& operator=(const PersistentNode&) = delete;
 
-  void InitializeAsUsedNode(void* owner, TraceCallback trace) {
+  void InitializeAsUsedNode(void* owner, TraceCallback trace,
+                            PersistentRegion* persistent_region) {
     owner_ = owner;
     trace_ = trace;
+    persistent_region_ = persistent_region;
   }
 
   void InitializeAsFreeNode(PersistentNode* next) {
     next_ = next;
     trace_ = nullptr;
+    persistent_region_ = nullptr;
   }
 
   void UpdateOwner(void* owner) {
@@ -61,6 +66,8 @@ class PersistentNode final {
     return owner_;
   }
 
+  PersistentRegion* persistent_region() const { return persistent_region_; }
+
  private:
   // PersistentNode acts as a designated union:
   // If trace_ != nullptr, owner_ points to the corresponding Persistent handle.
@@ -70,12 +77,21 @@ class PersistentNode final {
     PersistentNode* next_;
   };
   TraceCallback trace_ = nullptr;
+  PersistentRegion* persistent_region_ = nullptr;
 };
 
 class V8_EXPORT PersistentRegion final {
   using PersistentNodeSlots = std::array<PersistentNode, 256u>;
 
  public:
+  static void FreeNode(PersistentNode* node) {
+    PersistentRegion* region = node->persistent_region();
+    node->InitializeAsFreeNode(region->free_list_head_);
+    region->free_list_head_ = node;
+    CPPGC_DCHECK(region->nodes_in_use_ > 0);
+    region->nodes_in_use_--;
+  }
+
   PersistentRegion() = default;
   // Clears Persistent fields to avoid stale pointers after heap teardown.
   ~PersistentRegion();
@@ -89,16 +105,9 @@ class V8_EXPORT PersistentRegion final {
     }
     PersistentNode* node = free_list_head_;
     free_list_head_ = free_list_head_->FreeListNext();
-    node->InitializeAsUsedNode(owner, trace);
+    node->InitializeAsUsedNode(owner, trace, this);
     nodes_in_use_++;
     return node;
-  }
-
-  void FreeNode(PersistentNode* node) {
-    node->InitializeAsFreeNode(free_list_head_);
-    free_list_head_ = node;
-    CPPGC_DCHECK(nodes_in_use_ > 0);
-    nodes_in_use_--;
   }
 
   void Trace(Visitor*);
