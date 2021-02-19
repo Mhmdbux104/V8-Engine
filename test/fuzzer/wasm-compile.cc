@@ -13,6 +13,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/utils/ostreams.h"
+#include "src/wasm/function-body-decoder.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes-inl.h"
@@ -1326,6 +1327,8 @@ void WasmGenerator::Generate<ValueType::kF64>(DataRange* data) {
 
 template <>
 void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
+  // If hardware doesn't support SIMD, don't generate SIMD operations
+  if (!CheckHardwareSupportsSimd()) return;
   GeneratorRecursionScope rec_scope(this);
   if (recursion_limit_reached() || data->size() <= sizeof(int32_t)) {
     // TODO(v8:8460): v128.const is not implemented yet, and we need a way to
