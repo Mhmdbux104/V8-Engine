@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "128567869e14874c5d83b61da82c6858695c9c3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25587fc2_efac13e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T09:32:15Z",
+      "side": 1,
+      "message": "ugh, nice find :D ",
+      "revId": "128567869e14874c5d83b61da82c6858695c9c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d1f3e3_618797aa",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T09:32:15Z",
+      "side": 1,
+      "message": "This seems scary and apparently was even the reason for the issue, so do please remove this comment :D",
+      "revId": "128567869e14874c5d83b61da82c6858695c9c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
