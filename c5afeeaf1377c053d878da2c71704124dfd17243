@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6eddb923_a837fe06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5a5c10_02329ac9",
+      "range": {
+        "startLine": 12,
+        "startChar": 62,
+        "endLine": 12,
+        "endChar": 73
+      },
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8bfd7021_5b541f65",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-18T11:45:28Z",
       "side": 1,
       "message": "LGTM % comments. Thanks!\n\nI\u0027d feel more relaxed if we run TSAN on the final patchset before submission to avoid potential reverts.",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780e39b8_af0a6446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "I certainly will, thanks!",
+      "parentUuid": "8bfd7021_5b541f65",
       "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2021-02-18T14:50:24Z",
       "side": 1,
       "message": "You might want to do this step only if FLAG_turbo_direct_heap_access is off, see my other comment.",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fb7cc0_df06a264",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "Good point. I conditionalized this and added an assert on the accessor DCHECK(!FLAG_turbo_direct_heap_access).",
+      "parentUuid": "b2e99735_94bfdb75",
       "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1564e89_4f5dbde5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85c661b_6b7b47ba",
+      "range": {
+        "startLine": 3500,
+        "startChar": 8,
+        "endLine": 3500,
+        "endChar": 27
+      },
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b2357fc_234584aa",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3c0fe9_d072cb76",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "Oh, thanks much!",
+      "parentUuid": "5b2357fc_234584aa",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f163605d_1124d8e9",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-02-18T14:50:24Z",
       "side": 1,
       "message": "Can you please use the newer RELEASE_ACQUIRE_ACCESSORS macros that add the tag argument? (Not sure if we have a WEAK version of them already).",
+      "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639c2727_fdcdd252",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-19T11:01:14Z",
+      "side": 1,
+      "message": "Really good point. I\u0027ve added the weak accessors and done this. I needed to adjust Map::raw_transitions() as well to bring it in line.",
+      "parentUuid": "f163605d_1124d8e9",
       "revId": "c5afeeaf1377c053d878da2c71704124dfd17243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
