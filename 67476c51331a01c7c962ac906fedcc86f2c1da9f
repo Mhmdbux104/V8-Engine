@@ -22,6 +22,30 @@
       },
       "revId": "67476c51331a01c7c962ac906fedcc86f2c1da9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c986bf54_29ff3283",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2120,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-19T00:25:07Z",
+      "side": 1,
+      "message": "We only have 1 scratch Q register, so we still need a Temp here.",
+      "parentUuid": "21a6217d_2f3206b8",
+      "range": {
+        "startLine": 2120,
+        "startChar": 0,
+        "endLine": 2120,
+        "endChar": 53
+      },
+      "revId": "67476c51331a01c7c962ac906fedcc86f2c1da9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
