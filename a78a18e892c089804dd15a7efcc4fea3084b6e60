@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f832c46_5975144f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Right, thanks for pointing this out. I fixed the code, PTAL.",
+      "parentUuid": "e71b2066_5d7e77f1",
+      "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "641158db_aa4b376c",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-17T09:13:43Z",
       "side": 1,
       "message": "Similar here: You assume that the last loop is the parent of this loop. What if we have\nkExprLoop,\n  kExprLoop,\n  kExprEnd,\n  kExprLoop,\n  kExprEnd,\nkExprEnd\n\nI think you would compute the nesting depth of the three loops as [0, 1, 2] instead of [0, 1, 1], and the is_innermost flags as [0, 0, 1] instead of [0, 1, 1]. Or am I missing something?",
+      "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099c093d_bb45eefe",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "You are not :)",
+      "parentUuid": "641158db_aa4b376c",
       "revId": "a78a18e892c089804dd15a7efcc4fea3084b6e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

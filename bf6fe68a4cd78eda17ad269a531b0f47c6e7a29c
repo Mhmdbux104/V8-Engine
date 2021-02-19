@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d5f361_f872d8a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Hi all, thanks for your comments. I uploaded a patch which hopefully addresses them all, so we can move from here.",
+      "revId": "bf6fe68a4cd78eda17ad269a531b0f47c6e7a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

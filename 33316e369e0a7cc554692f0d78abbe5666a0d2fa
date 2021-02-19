@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd08cafd_1d3a7c73",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "I am using an unordered set, so IIUC \"first\" is not defined.",
+      "parentUuid": "5b251b37_faee5d11",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "170c2b5b_c893cfb8",
         "filename": "src/compiler/loop-unrolling.cc",
         "patchSetId": 8
@@ -71,6 +95,24 @@
       "writtenOn": "2021-02-17T16:10:47Z",
       "side": 1,
       "message": "DCHECK_EQ(loop_node-\u003eopcode(), IrOpcode::kLoop);",
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d81be6d_66374ab9",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170c2b5b_c893cfb8",
       "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa746aa_00494d70",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Is there a smarter way to pass the loop nodes to a NodeRange than to copy them to a Vector?",
+      "parentUuid": "94e4cf61_da4d6a1d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cc5478f_29a59c56",
         "filename": "src/compiler/loop-unrolling.cc",
         "patchSetId": 8
@@ -111,6 +177,24 @@
       "writtenOn": "2021-02-18T16:14:05Z",
       "side": 1,
       "message": "Would this case still be needed if the Wasm pipeline would do branch elimination?",
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdfcc0f_afd04af9",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "It already does, but the load survives it just for its effect. Maybe elimination of unused loads would be useful, but we do not have that, at least not yet.",
+      "parentUuid": "9cc5478f_29a59c56",
       "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +212,30 @@
       "writtenOn": "2021-02-17T16:10:47Z",
       "side": 1,
       "message": "Can you make this more robust in any way. Add some DCHECKs at the very least.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 78
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b7a678_46717e9d",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d4f377_2dbbad4e",
       "range": {
         "startLine": 86,
         "startChar": 1,
@@ -161,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76bb921_0e1d6995",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5f161f_042fc3b7",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b74a5d2_9c5abe87",
@@ -174,6 +306,30 @@
       "writtenOn": "2021-02-17T16:10:47Z",
       "side": 1,
       "message": "nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e57566_0d68178b",
+        "filename": "src/compiler/loop-unrolling.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b74a5d2_9c5abe87",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -207,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2b8d63_e43cabf7",
+        "filename": "src/compiler/loop-unrolling.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703ceff9_be258aad",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507bd741_942a1d34",
@@ -220,6 +400,30 @@
       "writtenOn": "2021-02-18T16:14:05Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a ZoneVector?\n\nAlso, nit: loop_infos",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 72
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9c133c_e11d6d49",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "I don\u0027t think it needs to. It gets stack-allocated in ExecuteTurbofanWasmCompilation and should be cleaned up by the destructor once it exits.",
+      "parentUuid": "507bd741_942a1d34",
       "range": {
         "startLine": 61,
         "startChar": 26,
@@ -276,6 +480,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f367ca97_b9f6dc83",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a97ce2_a1db0dbd",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 35
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d83ebc_a10fc75f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1cdd6fe_435e8344",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 35
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "932750c3_4084fe7e",
@@ -289,6 +541,30 @@
       "writtenOn": "2021-02-17T16:10:47Z",
       "side": 1,
       "message": "Since this is only run once, can you extract it from the loop?\nE.g. have a small loop in the beginning finding the correct control and then running this code with that control.",
+      "range": {
+        "startLine": 1451,
+        "startChar": 0,
+        "endLine": 1465,
+        "endChar": 12
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2cb9c1_02725902",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T09:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932750c3_4084fe7e",
       "range": {
         "startLine": 1451,
         "startChar": 0,
