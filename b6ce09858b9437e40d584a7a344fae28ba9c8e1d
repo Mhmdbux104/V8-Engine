@@ -22,6 +22,29 @@
       },
       "revId": "b6ce09858b9437e40d584a7a344fae28ba9c8e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f7e18c_537ce7b3",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-02-19T20:35:36Z",
+      "side": 1,
+      "message": "SSE instruction among AVX",
+      "range": {
+        "startLine": 2502,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 10
+      },
+      "revId": "b6ce09858b9437e40d584a7a344fae28ba9c8e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
