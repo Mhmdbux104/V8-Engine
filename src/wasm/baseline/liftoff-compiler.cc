@@ -3568,7 +3568,7 @@ class LiftoffCompiler {
     __ StoreTaggedPointer(
         values_array, no_reg,
         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(*index_in_array),
-        tmp_reg, pinned);
+        tmp_reg, pinned, LiftoffAssembler::kSkipWriteBarrier);
 
     // Get the upper half word into tmp_reg and extend to a Smi.
     --*index_in_array;
@@ -3577,7 +3577,7 @@ class LiftoffCompiler {
     __ StoreTaggedPointer(
         values_array, no_reg,
         wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(*index_in_array),
-        tmp_reg, pinned);
+        tmp_reg, pinned, LiftoffAssembler::kSkipWriteBarrier);
   }
 
   void StoreExceptionValue(ValueType type, Register values_array,
