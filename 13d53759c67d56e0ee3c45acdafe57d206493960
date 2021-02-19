@@ -16,6 +16,298 @@
       "message": "This is the second part of the refactoring, this time purely wasm-internal.\nPTAL.",
       "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab50cd_a79e5a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Nice work! I have some minor comments.",
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e0d4c9_adcd9aed",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "I don\u0027t see ValueKind ever growing, but you can leave this here if you want.",
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc0505b_cd9ac3a3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "This variable is not used.",
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5330b7c_f12f0ff4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Same as below, this should be obj.type.kind().",
+      "range": {
+        "startLine": 4474,
+        "startChar": 67,
+        "endLine": 4474,
+        "endChar": 74
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d352776_6cc4e36c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4485,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is important, but the kind might also be kRttWithDepth. It shoud be rtt.type,kind().",
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77510b46_257d8ae4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4494,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 4494,
+        "startChar": 38,
+        "endLine": 4494,
+        "endChar": 42
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8833f491_45b0b6ca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4518,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 4518,
+        "startChar": 44,
+        "endLine": 4518,
+        "endChar": 48
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dfe662_69e1fa2b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 4527,
+        "startChar": 45,
+        "endLine": 4527,
+        "endChar": 49
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a174fb2_bb23343f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4585,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Again, this might be kRef sometimes.",
+      "range": {
+        "startLine": 4585,
+        "startChar": 20,
+        "endLine": 4585,
+        "endChar": 27
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d716478_2ad98c98",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5140,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "These should all be kOptRef.",
+      "range": {
+        "startLine": 5140,
+        "startChar": 30,
+        "endLine": 5140,
+        "endChar": 34
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45cb2f3_0ff787e5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5144,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 5144,
+        "startChar": 46,
+        "endLine": 5144,
+        "endChar": 50
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0521b994_a64b1d6b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5145,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 5145,
+        "startChar": 46,
+        "endLine": 5145,
+        "endChar": 50
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9680557c_fb0baedf",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "nit: Is this qualification required? Similarly below.",
+      "range": {
+        "startLine": 2071,
+        "startChar": 20,
+        "endLine": 2071,
+        "endChar": 31
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7166499_e03f07ae",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-19T20:37:17Z",
+      "side": 1,
+      "message": "For a future CL: Maybe this and the next function and the corresponding ValueType methods should lose \"_type\" from their names. It seems redundant and in the case of ValueKind, inaccurate.",
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
