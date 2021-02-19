@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e672efb_a81f9d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:14:18Z",
+      "side": 1,
+      "message": "I like it! Just some minor comments.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c680be54_8b48701e",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:14:18Z",
+      "side": 1,
+      "message": "probably should call this function process_byte or so?",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c317ad1_c5284493",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:14:18Z",
+      "side": 1,
+      "message": "I\u0027d have an VLQEncodeUnsigned or so that doesn\u0027t do this part, and a signed wrapper that preprocesses the data.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8779982f_d00919c7",
+        "filename": "src/base/vlq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-02-19T14:14:18Z",
+      "side": 1,
+      "message": "It may be good to make those functions inline too, since they will likely always be performance sensitive and you\u0027ll always want to inline them.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
