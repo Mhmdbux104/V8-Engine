@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7caf6c_a15ce659",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-19T16:46:45Z",
+      "side": 1,
+      "message": "Done. Really like process_byte",
+      "parentUuid": "c680be54_8b48701e",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c317ad1_c5284493",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-19T14:14:18Z",
       "side": 1,
       "message": "I\u0027d have an VLQEncodeUnsigned or so that doesn\u0027t do this part, and a signed wrapper that preprocesses the data.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c4298d_39163d52",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-19T16:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c317ad1_c5284493",
       "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05c4a5d8_043c4c51",
+        "filename": "src/base/vlq.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-19T16:46:45Z",
+      "side": 1,
+      "message": "Dropped data_end and moved the DCHECK to the callers.\nI would like to keep the index. For the TranslationArray there is the option of using compression instead of VLQ encoding, both options using the same ByteArray. So we would need to keep the index (In the TranslationArrayIterator) for the compressed version AND a cursor for the VLQ version.",
+      "parentUuid": "dc996153_19b1826f",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8779982f_d00919c7",
         "filename": "src/base/vlq.h",
         "patchSetId": 2
@@ -99,6 +153,24 @@
       "writtenOn": "2021-02-19T14:14:18Z",
       "side": 1,
       "message": "It may be good to make those functions inline too, since they will likely always be performance sensitive and you\u0027ll always want to inline them.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5978b5f_bdcc1e43",
+        "filename": "src/base/vlq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-19T16:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8779982f_d00919c7",
       "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +188,24 @@
       "writtenOn": "2021-02-19T14:32:33Z",
       "side": 1,
       "message": "I\u0027d rather always call the \"byte* cursor\" version directly because this should anyway be hoisted out of the caller\u0027s loop.",
+      "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aab97f9_492dadbb",
+        "filename": "src/base/vlq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-19T16:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31558765_c47e7766",
       "revId": "2f49e9812a9f4f4104b352182d514e58c95028d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
