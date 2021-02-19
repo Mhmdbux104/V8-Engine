@@ -87,6 +87,30 @@
       },
       "revId": "41b8942c3cb4e1adb1f7eabb0fc6976247c27f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9556c308_75e0b53b",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-19T15:51:17Z",
+      "side": 1,
+      "message": "Done, I only checked 282++ :)",
+      "parentUuid": "a35e25dd_9159f707",
+      "range": {
+        "startLine": 358,
+        "startChar": 8,
+        "endLine": 358,
+        "endChar": 45
+      },
+      "revId": "41b8942c3cb4e1adb1f7eabb0fc6976247c27f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
