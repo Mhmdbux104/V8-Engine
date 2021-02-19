@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a1b608_1ad349a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T09:25:35Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "41b8942c3cb4e1adb1f7eabb0fc6976247c27f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5942580e_5ddd947a",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-19T09:25:35Z",
+      "side": 1,
+      "message": "(current_flags_ \u0026 TraceFlags::kForced) !\u003d 0 ?",
+      "range": {
+        "startLine": 358,
+        "startChar": 8,
+        "endLine": 358,
+        "endChar": 45
+      },
+      "revId": "41b8942c3cb4e1adb1f7eabb0fc6976247c27f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
