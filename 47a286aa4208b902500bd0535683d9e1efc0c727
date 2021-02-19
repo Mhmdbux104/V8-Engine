@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7dd60e5_edfee22f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-19T02:01:53Z",
+      "side": 1,
+      "message": "Please review as well, now that the parent change is landed.",
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
