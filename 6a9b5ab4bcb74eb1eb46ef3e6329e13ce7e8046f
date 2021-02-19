@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b23ce7_24c1f1af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T20:41:12Z",
+      "side": 1,
+      "message": "lgtm with question answered about that character in the commit message",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108c0eb6_fe1ff9f5",
@@ -124,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "186ac1c6_ac9d124a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T20:41:12Z",
+      "side": 1,
+      "message": "Thanks for the context. Out of his original two suggestions, to drop the optimization or do the memcmp, I personally would\u0027ve picked dropping it, but I\u0027m fine with keeping it as memcmp now.",
+      "parentUuid": "795b09eb_f0d47cb0",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e9769d_db57da2c",
@@ -159,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14715995_1c064096",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T20:41:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36a26a6d_bdf8fe70",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c89e36_e40f3594",
@@ -190,6 +243,24 @@
       "side": 1,
       "message": "it is inside \"if (upper.length() \u003e 3)\"",
       "parentUuid": "67c89e36_e40f3594",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b450dd_7363fd13",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-19T20:41:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fb469cc_6ea12e14",
       "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
