@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795b09eb_f0d47cb0",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-02-19T20:19:11Z",
+      "side": 1,
+      "message": "The use of memcmp was suggested by jkummerow in \n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2150070/1..3/src/objects/js-date-time-format.cc#b397",
+      "parentUuid": "b533befa_39197980",
+      "revId": "6a9b5ab4bcb74eb1eb46ef3e6329e13ce7e8046f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3e9769d_db57da2c",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 6
