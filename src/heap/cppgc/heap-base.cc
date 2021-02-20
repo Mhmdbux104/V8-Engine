@@ -106,6 +106,9 @@ void HeapBase::Terminate() {
     // Clear root sets.
     strong_persistent_region_.ClearAllUsedNodes();
     strong_cross_thread_persistent_region_.ClearAllUsedNodes();
+    // Clear weak root sets.
+    weak_persistent_region_.ClearAllUsedNodes();
+    weak_cross_thread_persistent_region_.ClearAllUsedNodes();
 
     stats_collector()->NotifyMarkingStarted(
         GarbageCollector::Config::CollectionType::kMajor,
