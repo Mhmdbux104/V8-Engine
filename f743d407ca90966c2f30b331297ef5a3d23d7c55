@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce9e6ab_8678f23d",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1113471
+      },
+      "writtenOn": "2021-02-21T09:53:04Z",
+      "side": 1,
+      "message": "Same comments as on https://chromium-review.googlesource.com/c/v8/v8/+/2707765",
+      "range": {
+        "startLine": 967,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 3
+      },
+      "revId": "f743d407ca90966c2f30b331297ef5a3d23d7c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
