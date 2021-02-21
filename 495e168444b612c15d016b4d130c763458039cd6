@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2f9fec_69bf9988",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2660,
+      "author": {
+        "id": 1113471
+      },
+      "writtenOn": "2021-02-21T09:51:39Z",
+      "side": 1,
+      "message": "Would be slightly better to do\n  vmvn(dst, dst)\n  vorn(dst, dst, tmp)\nas then vrev64 and vmvn could execute in parallel",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2660,
+        "endChar": 17
+      },
+      "revId": "495e168444b612c15d016b4d130c763458039cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
