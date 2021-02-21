@@ -22,6 +22,52 @@
       },
       "revId": "8fcf4281918b49e833470af991f4047989c74497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c52ac1c_d1d718e7",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1113471
+      },
+      "writtenOn": "2021-02-21T09:58:21Z",
+      "side": 1,
+      "message": "pxor -\u003e xorps",
+      "range": {
+        "startLine": 1004,
+        "startChar": 4,
+        "endLine": 1004,
+        "endChar": 8
+      },
+      "revId": "8fcf4281918b49e833470af991f4047989c74497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415db305_cd67a5e6",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1113471
+      },
+      "writtenOn": "2021-02-21T09:58:21Z",
+      "side": 1,
+      "message": "movdqa -\u003e movaps\npand -\u003e andps\npor -\u003e orps\npshufd(dst, dst, 0xF5) -\u003e movshdup(dst, dst) [requires SSE3]\npxor -\u003e xorps",
+      "range": {
+        "startLine": 1008,
+        "startChar": 0,
+        "endLine": 1018,
+        "endChar": 23
+      },
+      "revId": "8fcf4281918b49e833470af991f4047989c74497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
