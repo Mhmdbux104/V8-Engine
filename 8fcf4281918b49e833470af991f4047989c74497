@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09123f25_0b55b31c",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1113471
+      },
+      "writtenOn": "2021-02-21T09:56:37Z",
+      "side": 1,
+      "message": "movdqa -\u003e movaps\npand -\u003e andps\npor -\u003e orps\npshufd(dst, dst, 0xF5) -\u003e movshdup(dst, dst) [requires SSE3]",
+      "range": {
+        "startLine": 977,
+        "startChar": 0,
+        "endLine": 985,
+        "endChar": 27
+      },
+      "revId": "8fcf4281918b49e833470af991f4047989c74497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
