@@ -46,6 +46,30 @@
       },
       "revId": "063ab3d6c62db19b3e494580bf4363395949da6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab35420_25671dd1",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T13:12:24Z",
+      "side": 0,
+      "message": "Yeah I was surprised at this too recently, a CL adding a bunch of headers with typos (\u003d nonexistent files) didn\u0027t cause any failures.",
+      "parentUuid": "5ed50afd_84581df4",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "063ab3d6c62db19b3e494580bf4363395949da6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
