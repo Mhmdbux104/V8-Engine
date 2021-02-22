@@ -16,6 +16,40 @@
       "message": "Back-merging exception handling to 8.9, PTAL.",
       "revId": "e4a59117621b24c9c3fd8b2c379ae05cc993fea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcad08be_7743bb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T16:09:02Z",
+      "side": 1,
+      "message": "LGTM with one nit.",
+      "revId": "e4a59117621b24c9c3fd8b2c379ae05cc993fea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc1dbd1_92868d07",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T16:09:02Z",
+      "side": 1,
+      "message": "nit: This shouldn\u0027t mention catch_all and try.",
+      "revId": "e4a59117621b24c9c3fd8b2c379ae05cc993fea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
