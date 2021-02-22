@@ -33,6 +33,23 @@
       "message": "AFAIK we still don\u0027t have CQ support for branches, so you might have to land with \"No-Try: true\" anyway.",
       "revId": "0850a19265d9e4db1ec9bd3c5cb33b2450f2501d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9665c66_34e85080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123977
+      },
+      "writtenOn": "2021-02-22T17:49:31Z",
+      "side": 1,
+      "message": "rubberstamp lgtm",
+      "revId": "0850a19265d9e4db1ec9bd3c5cb33b2450f2501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
