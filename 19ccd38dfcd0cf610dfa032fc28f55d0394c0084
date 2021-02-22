@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84c5c409_74a979eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T11:05:22Z",
+      "side": 1,
+      "message": "lite_mode enables --jitless, hence wasm is not available. Since lite mode is a build time arg, we really should just exclude wasm from the binary completely.\nAdding Ross to confirm.",
+      "parentUuid": "2cd86767_540d785e",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97bb9c04_6ff42025",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -58,6 +82,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28de5d16_577fdf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T11:05:22Z",
+      "side": 1,
+      "message": "+Ross FYI (wasm will be removed from the binary in lite mode)\n\nLanding this to make progress, will upload a follow-up CL to add the assertion and automatically deriving v8_enable_webassembly from v8_enable_lite_mode. I don\u0027t really like the \"\" default shown by \"gn args --list\" though :/ ",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe10859_16d28569",
@@ -71,6 +112,30 @@
       "writtenOn": "2021-02-22T10:55:20Z",
       "side": 1,
       "message": "It feels more like we should assert that both can\u0027t be enabled together.\nAnd maybe derive the default for v8_enable_webassembly from v8_enable_lite_mode?",
+      "range": {
+        "startLine": 779,
+        "startChar": 6,
+        "endLine": 779,
+        "endChar": 51
+      },
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298c0954_82cebb39",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T11:05:22Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a CL I already had prepared, but I didn\u0027t like it, because the default value for v8_enable_webassembly would have to be \"\". I\u0027ll prepare that CL again, then we can discuss pros and cons there.",
+      "parentUuid": "8fe10859_16d28569",
       "range": {
         "startLine": 779,
         "startChar": 6,
@@ -116,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808c308b_38b92fd3",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T11:05:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99788d84_1c54f2f6",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de36b5c_3a3c3ce5",
@@ -129,6 +212,30 @@
       "writtenOn": "2021-02-22T10:55:20Z",
       "side": 1,
       "message": "As commented above, would be nice to assert this in GN and then rely only on has_webassembly",
+      "range": {
+        "startLine": 650,
+        "startChar": 8,
+        "endLine": 650,
+        "endChar": 39
+      },
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e08ad6e_64c755b9",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T11:05:22Z",
+      "side": 1,
+      "message": "Ack, will  prepare a follow-up CL because it\u0027s not totally clear how this would work. An assertion without automatically deriving v8_enable_webassembly from v8_enable_lite_mode would mean that we need to change all lite mode bots to also explicitly disable webassembly.",
+      "parentUuid": "1de36b5c_3a3c3ce5",
       "range": {
         "startLine": 650,
         "startChar": 8,
