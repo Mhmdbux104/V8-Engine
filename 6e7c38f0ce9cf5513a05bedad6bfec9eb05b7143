@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d764261_c3b4fd7c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-02-22T18:45:07Z",
+      "side": 1,
+      "message": "There\u0027s a more efficient sequence for AVX in https://github.com/WebAssembly/simd/pull/380",
+      "range": {
+        "startLine": 2577,
+        "startChar": 0,
+        "endLine": 2586,
+        "endChar": 32
+      },
+      "revId": "6e7c38f0ce9cf5513a05bedad6bfec9eb05b7143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
