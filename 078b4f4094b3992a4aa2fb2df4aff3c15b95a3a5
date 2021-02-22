@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aebf87_45a68f2f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-22T14:22:23Z",
+      "side": 1,
+      "message": "rebase error?",
+      "range": {
+        "startLine": 1654,
+        "startChar": 28,
+        "endLine": 1654,
+        "endChar": 36
+      },
+      "revId": "078b4f4094b3992a4aa2fb2df4aff3c15b95a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
