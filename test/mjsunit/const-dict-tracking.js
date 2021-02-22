@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// Flags: --allow-natives-syntax
+// Flags: --allow-natives-syntax --opt --no-always-opt
 //
 // Tests tracking of constness of properties stored in dictionary
 // mode prototypes.
@@ -259,4 +259,216 @@ function testbench(o, proto, update_proto, check_constness) {
 
   testbench(o, proto, update_z, false);
 
+})();
+
+//
+// Testing inlining of constant properties on dictionary mode prototypes.
+//
+
+// Test inlining with fast mode receiver.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var o = Object.create(proto);
+  assertTrue(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(proto));
+
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  // Test that we inlined the access:
+  var dummy = {x : 123};
+  read_x(dummy);
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertTrue(%HasFastProperties(o));
+    assertFalse(%HasFastProperties(proto));
+    assertUnoptimized(read_x);
+  }
+
+})();
+
+// Test that we do *not* inline with dict mode receiver.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var o = Object.create(null);
+  o.__proto__ = proto;
+  assertFalse(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(proto));
+
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  // Test that we inlined the access:
+  var dummy = {x : 123};
+  read_x(dummy);
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertFalse(%HasFastProperties(o));
+    assertFalse(%HasFastProperties(proto));
+
+    // We never inlined the acceess, so it's still optimized.
+    assertOptimized(read_x);
+  }
+})();
+
+// Test inlining of accessor.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  Object.defineProperty(proto, "x", {
+    get : function () {return this.x_val;},
+    set : function (new_z) {this.x_val = new_z;}
+  });
+
+  var o = Object.create(proto);
+  assertFalse(%HasFastProperties(proto));
+
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  // Test that we inlined the access:
+  var dummy = {x : 123};
+  read_x(dummy);
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertFalse(%HasFastProperties(proto));
+    assertUnoptimized(read_x);
+  }
+})();
+
+
+// Invalidation of by adding property to receiver.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var o = Object.create(proto);
+  assertTrue(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(proto));
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  o.x = 2;
+
+  // if (%IsDictPropertyConstTrackingEnabled()) {
+  //   assertFalse(%HasFastProperties(proto));
+  //   assertUnoptimized(read_x);
+  // }
+
+  assertEquals(read_x(o), 2);
+})();
+
+// Invalidation by adding property to intermediate prototype.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var in_between = Object.create(null);
+  in_between.__proto__ = proto;
+
+  var o = Object.create(in_between);
+  assertTrue(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(in_between));
+  assertFalse(%HasFastProperties(proto));
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  in_between.x = 2;
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertFalse(%HasFastProperties(in_between));
+    assertFalse(%HasFastProperties(proto));
+    assertUnoptimized(read_x);
+  }
+
+  assertEquals(read_x(o), 2);
+})();
+
+// Invalidation by changing property on prototype itself.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var o = Object.create(proto);
+  assertTrue(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(proto));
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  proto.x = 2;
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertFalse(%HasFastProperties(proto));
+    assertUnoptimized(read_x);
+  }
+
+  assertEquals(read_x(o), 2);
+})();
+
+// Invalidation by deleting property on prototype.
+(function() {
+  var proto = Object.create(null);
+  proto.x = 1;
+  var o = Object.create(proto);
+  assertTrue(%HasFastProperties(o));
+  assertFalse(%HasFastProperties(proto));
+
+  function read_x(arg_o) {
+    return arg_o.x;
+  }
+
+  %PrepareFunctionForOptimization(read_x);
+  read_x(o);
+  %OptimizeFunctionOnNextCall(read_x);
+  read_x(o);
+
+  delete proto.x;
+
+  if (%IsDictPropertyConstTrackingEnabled()) {
+    assertFalse(%HasFastProperties(proto));
+    assertUnoptimized(read_x);
+  }
+
+  assertNotEquals(read_x(o), 1);
 })();
