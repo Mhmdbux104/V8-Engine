@@ -33,6 +33,24 @@
       "message": "Hi Brice, it looks like your LGTM didn\u0027t result in the code review flag (+1) getting set. I\u0027ll set it here.",
       "revId": "479d55664b7d43fbae9b9909c24a78d47f09de09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c84e56_360b033c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-22T17:22:54Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t believe I have the privilege to add that flag. Is that correct? If I do, then I don\u0027t know how to do it, so your help would be appreciated :).",
+      "parentUuid": "2ba7a3e4_feb27829",
+      "revId": "479d55664b7d43fbae9b9909c24a78d47f09de09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
