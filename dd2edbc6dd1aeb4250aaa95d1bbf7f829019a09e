@@ -22,6 +22,30 @@
       },
       "revId": "dd2edbc6dd1aeb4250aaa95d1bbf7f829019a09e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405172ba_f50844fd",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-22T19:34:03Z",
+      "side": 1,
+      "message": "The TODO is outdated because we have 128-bit constant support for many months now - I\u0027ll follow up outside of this change to enable generating 128-bit Value types.",
+      "parentUuid": "9ca0946e_aff6f4a2",
+      "range": {
+        "startLine": 1905,
+        "startChar": 42,
+        "endLine": 1905,
+        "endChar": 54
+      },
+      "revId": "dd2edbc6dd1aeb4250aaa95d1bbf7f829019a09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

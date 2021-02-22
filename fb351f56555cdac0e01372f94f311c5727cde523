@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa8cc235_13677f82",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-22T19:34:03Z",
+      "side": 1,
+      "message": "I think I understand your reasoning - I was also under the assumption that the fuzzer can generate S128 globals, which looks like isn\u0027t currently possible as referenced by the TODO below. Thanks for the link to local fuzzer runs to check for SIMD values.",
+      "parentUuid": "70cfe183_d800fc0b",
+      "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f13d3be6_4721628a",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
