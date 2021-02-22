@@ -7,6 +7,7 @@
 #include "src/api/api-arguments.h"
 #include "src/base/bits-iterator.h"
 #include "src/base/iterator.h"
+#include "src/baseline/baseline-compiler.h"
 #include "src/codegen/code-factory.h"
 #include "src/common/globals.h"
 #include "src/objects/code.h"
@@ -1650,7 +1651,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   // set-up frame once we're done setting it up.
   __ PopReturnAddressTo(return_address);
   FrameScope frame_scope(masm, StackFrame::MANUAL);
-  __ EnterFrame(StackFrame::MANUAL);
+  __ EnterFrame(StackFrame::BASELINE);
 
   __ Push(descriptor.GetRegisterParameter(
       BaselineOutOfLinePrologueDescriptor::kCalleeContext));  // Callee's
