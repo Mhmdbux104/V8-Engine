@@ -16,6 +16,23 @@
       "message": "ptal, followed your suggestion of hiding acquire/release accessors to prevent accidental additions without updating the default setter.",
       "revId": "bb6b87036ced4c570b1fac70a7917ac721f6629c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2407f3b_1d583090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-22T11:12:53Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "bb6b87036ced4c570b1fac70a7917ac721f6629c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
