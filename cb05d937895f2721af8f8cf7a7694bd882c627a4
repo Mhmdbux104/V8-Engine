@@ -33,6 +33,40 @@
       "message": "Disabling auto-submit since crrev.com/c/2704076 should land first.",
       "revId": "cb05d937895f2721af8f8cf7a7694bd882c627a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18439525_c02b1e26",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-22T09:42:06Z",
+      "side": 1,
+      "message": "Let\u0027s just have a single elements() method and make that return Optional. Many methods in Ref classes are like that since in general we can\u0027t guarantee the information has been serialized.\n\nIn places where we expect the result to be non-null, please use elements().value(), which will CHECK-fail if the expectation was incorrect.",
+      "revId": "cb05d937895f2721af8f8cf7a7694bd882c627a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec4a2f2_bed7bd8c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-22T09:42:06Z",
+      "side": 1,
+      "message": "Not sure this still makes sense, I\u0027d remove the whole if.",
+      "revId": "cb05d937895f2721af8f8cf7a7694bd882c627a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
