@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be2d7a9_8ddbc04b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Yes, it\u0027s Torque-generated",
+      "parentUuid": "813f2eee_91ab3cb5",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fdc6a3a_99188be0",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-22T10:10:28Z",
       "side": 1,
       "message": "Did you mean value.ObjectVerify() here?",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9160c5de_2cb732e6",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Yes, thanks!",
+      "parentUuid": "2fdc6a3a_99188be0",
       "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28901d0_b8f201fd",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a001426_17510c10",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41cf685b_4afef826",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccec40db_c1b8085d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cf685b_4afef826",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833001a0_946a032f",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-02-22T10:10:28Z",
       "side": 1,
       "message": "CHECK_EQ",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790fbc4c_74ee0b64",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "833001a0_946a032f",
       "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bee2bee_4b171562",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52752503_6e3d9f1d",
+      "range": {
+        "startLine": 1314,
+        "startChar": 27,
+        "endLine": 1314,
+        "endChar": 38
+      },
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7fb75a7_68f06fad",
@@ -139,6 +253,24 @@
       "writtenOn": "2021-02-22T10:10:28Z",
       "side": 1,
       "message": "Given that you are changing formatting on the way, it might make sense to save the old state before printing and restore it in the end:\n  std::ios_base::fmtflags sav_flags \u003d os.flags();\n  ...\n  os.flags(sav_flags);",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e918082_376cca6d",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T15:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fb75a7_68f06fad",
       "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
