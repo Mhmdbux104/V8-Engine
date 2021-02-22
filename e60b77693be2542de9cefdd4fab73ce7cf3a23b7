@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84f29290_21569e4e",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-22T07:36:02Z",
+      "side": 1,
+      "message": "If you go with \"if (operand.IsRegister()))\" then I\u0027d prefer a DCHECK(operand.IsCallerFrameSlot()) inside the branch.",
+      "parentUuid": "cfc10ca4_06daa42d",
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0d4a24b_16d8d79b",
         "filename": "src/compiler/linkage.cc",
         "patchSetId": 17
