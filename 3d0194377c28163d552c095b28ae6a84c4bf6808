@@ -33,6 +33,23 @@
       "message": "+Jakob",
       "revId": "3d0194377c28163d552c095b28ae6a84c4bf6808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b9afc8_e87efbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-22T12:12:19Z",
+      "side": 1,
+      "message": "LGTM with two suggestions:\n- add a comment to the code in isolate.cc expressing that this is a temporary workaround, and the flag clearing really should happen elsewhere (e.g. copy line 1735)\n- maybe clean up the test a bit to include only what\u0027s necessary to trigger the bug? That might also help with getting it green :-)",
+      "revId": "3d0194377c28163d552c095b28ae6a84c4bf6808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
