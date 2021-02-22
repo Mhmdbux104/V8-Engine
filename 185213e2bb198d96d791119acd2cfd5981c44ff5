@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a66b62c_146452a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T08:19:55Z",
+      "side": 1,
+      "message": "Since the JSArrayRef CL was reverted anyways, I\u0027m merging this change into the reland at https://chromium-review.googlesource.com/c/v8/v8/+/2710431. Ulan, I\u0027ll address your comments there.",
+      "revId": "185213e2bb198d96d791119acd2cfd5981c44ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b670dd_fa0719a7",
