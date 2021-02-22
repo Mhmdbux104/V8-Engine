@@ -81,6 +81,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281dc4bb_6e81c98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-22T08:36:38Z",
+      "side": 1,
+      "message": "I assume this fixes the HeapVisitor crash in the sweeper?",
+      "revId": "695eb645868bde833de0ae7077b58e5a91e2703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83bf3698_84082db7",
