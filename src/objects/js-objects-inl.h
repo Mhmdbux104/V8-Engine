@@ -550,6 +550,7 @@ DEF_GETTER(JSObject, HasSlowStringWrapperElements, bool) {
   return GetElementsKind(isolate) == SLOW_STRING_WRAPPER_ELEMENTS;
 }
 
+// FIXME: check the usages of this
 DEF_GETTER(JSObject, HasTypedArrayElements, bool) {
   DCHECK(!elements(isolate).is_null());
   return map(isolate).has_typed_array_elements();
@@ -561,6 +562,7 @@ DEF_GETTER(JSObject, HasTypedArrayElements, bool) {
   }
 
 TYPED_ARRAYS(FIXED_TYPED_ELEMENTS_CHECK)
+RAB_GSAB_TYPED_ARRAYS(FIXED_TYPED_ELEMENTS_CHECK)
 
 #undef FIXED_TYPED_ELEMENTS_CHECK
 

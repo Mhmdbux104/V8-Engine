@@ -2041,7 +2041,7 @@ void AccessorAssembler::EmitElementLoad(
     Label* if_hole, Label* rebox_double, TVariable<Float64T>* var_double_value,
     Label* unimplemented_elements_kind, Label* out_of_bounds, Label* miss,
     ExitPoint* exit_point, LoadAccessMode access_mode) {
-  Label if_typed_array(this), if_fast(this), if_fast_packed(this),
+  Label if_rab_gsab_typed_array(this), if_typed_array(this), if_fast(this), if_fast_packed(this),
       if_fast_holey(this), if_fast_double(this), if_fast_holey_double(this),
       if_nonfast(this), if_dictionary(this);
   Branch(Int32GreaterThan(elements_kind,
@@ -2124,7 +2124,15 @@ void AccessorAssembler::EmitElementLoad(
 
   BIND(&if_nonfast);
   {
-    STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
+        Label uint8_elements(this), int8_elements(this), uint16_elements(this),
+            int16_elements(this), uint32_elements(this), int32_elements(this),
+            float32_elements(this), float64_elements(this),
+            bigint64_elements(this), biguint64_elements(this);
+    STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
+    GotoIf(Int32GreaterThanOrEqual(
+               elements_kind,
+               Int32Constant(FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
+           &if_rab_gsab_typed_array);
     GotoIf(Int32GreaterThanOrEqual(
                elements_kind,
                Int32Constant(FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
@@ -2150,7 +2158,56 @@ void AccessorAssembler::EmitElementLoad(
       exit_point->Return(access_mode == LoadAccessMode::kHas ? TrueConstant()
                                                              : value);
     }
+    {
+    TVARIABLE(RawPtrT, data_ptr);
+    BIND(&if_rab_gsab_typed_array);
+    {
+      Comment("rab gsab typed elements");
+      Label variable_length(this), normal(this), length_check_ok(this);
+      // Check if buffer has been detached.
+      TNode<JSTypedArray> array = CAST(object);
+      TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(array);
+      GotoIf(IsDetachedBuffer(buffer), miss);
 
+      // Bounds check.
+      Branch(IsVariableLengthTypedArray(array), &variable_length, &normal);
+      BIND(&variable_length);
+      {
+         TNode<UintPtrT> length = LoadVariableLengthJSTypedArrayLength(array, buffer);
+         Branch(UintPtrLessThan(intptr_index, length), &length_check_ok, out_of_bounds);
+      }
+      BIND(&normal);
+      {
+        TNode<UintPtrT> length = LoadJSTypedArrayLength(array);
+        Branch(UintPtrLessThan(intptr_index, length), &length_check_ok, out_of_bounds);
+      }
+      BIND(&length_check_ok);
+      {
+        if (access_mode == LoadAccessMode::kHas) {
+          exit_point->Return(TrueConstant());
+        } else {
+          data_ptr = LoadJSTypedArrayDataPtr(array);
+            Label* elements_kind_labels[] = {
+            &uint8_elements,    &uint8_elements,    &int8_elements,
+            &uint16_elements,   &int16_elements,    &uint32_elements,
+            &int32_elements,    &float32_elements,  &float64_elements,
+            &bigint64_elements, &biguint64_elements};
+        int32_t elements_kinds[] = {
+            RAB_GSAB_UINT8_ELEMENTS,    RAB_GSAB_UINT8_CLAMPED_ELEMENTS, RAB_GSAB_INT8_ELEMENTS,
+            RAB_GSAB_UINT16_ELEMENTS,   RAB_GSAB_INT16_ELEMENTS,         RAB_GSAB_UINT32_ELEMENTS,
+            RAB_GSAB_INT32_ELEMENTS,    RAB_GSAB_FLOAT32_ELEMENTS,       RAB_GSAB_FLOAT64_ELEMENTS,
+            RAB_GSAB_BIGINT64_ELEMENTS, RAB_GSAB_BIGUINT64_ELEMENTS};
+        const size_t kTypedElementsKindCount =
+            LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND -
+            FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND + 1;
+        DCHECK_EQ(kTypedElementsKindCount, arraysize(elements_kinds));
+        DCHECK_EQ(kTypedElementsKindCount, arraysize(elements_kind_labels));
+        Switch(elements_kind, miss, elements_kinds, elements_kind_labels,
+               kTypedElementsKindCount);
+
+      }
+      }
+    }
     BIND(&if_typed_array);
     {
       Comment("typed elements");
@@ -2164,12 +2221,8 @@ void AccessorAssembler::EmitElementLoad(
       if (access_mode == LoadAccessMode::kHas) {
         exit_point->Return(TrueConstant());
       } else {
-        TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(CAST(object));
+        data_ptr = LoadJSTypedArrayDataPtr(CAST(object));
 
-        Label uint8_elements(this), int8_elements(this), uint16_elements(this),
-            int16_elements(this), uint32_elements(this), int32_elements(this),
-            float32_elements(this), float64_elements(this),
-            bigint64_elements(this), biguint64_elements(this);
         Label* elements_kind_labels[] = {
             &uint8_elements,    &uint8_elements,    &int8_elements,
             &uint16_elements,   &int16_elements,    &uint32_elements,
@@ -2187,75 +2240,78 @@ void AccessorAssembler::EmitElementLoad(
         DCHECK_EQ(kTypedElementsKindCount, arraysize(elements_kind_labels));
         Switch(elements_kind, miss, elements_kinds, elements_kind_labels,
                kTypedElementsKindCount);
-        BIND(&uint8_elements);
-        {
-          Comment("UINT8_ELEMENTS");  // Handles UINT8_CLAMPED_ELEMENTS too.
-          TNode<Int32T> element = Load<Uint8T>(data_ptr, intptr_index);
-          exit_point->Return(SmiFromInt32(element));
-        }
-        BIND(&int8_elements);
-        {
-          Comment("INT8_ELEMENTS");
-          TNode<Int32T> element = Load<Int8T>(data_ptr, intptr_index);
-          exit_point->Return(SmiFromInt32(element));
-        }
-        BIND(&uint16_elements);
-        {
-          Comment("UINT16_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(1));
-          TNode<Int32T> element = Load<Uint16T>(data_ptr, index);
-          exit_point->Return(SmiFromInt32(element));
-        }
-        BIND(&int16_elements);
-        {
-          Comment("INT16_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(1));
-          TNode<Int32T> element = Load<Int16T>(data_ptr, index);
-          exit_point->Return(SmiFromInt32(element));
-        }
-        BIND(&uint32_elements);
-        {
-          Comment("UINT32_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
-          TNode<Uint32T> element = Load<Uint32T>(data_ptr, index);
-          exit_point->Return(ChangeUint32ToTagged(element));
-        }
-        BIND(&int32_elements);
-        {
-          Comment("INT32_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
-          TNode<Int32T> element = Load<Int32T>(data_ptr, index);
-          exit_point->Return(ChangeInt32ToTagged(element));
-        }
-        BIND(&float32_elements);
-        {
-          Comment("FLOAT32_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
-          TNode<Float32T> element = Load<Float32T>(data_ptr, index);
-          *var_double_value = ChangeFloat32ToFloat64(element);
-          Goto(rebox_double);
-        }
-        BIND(&float64_elements);
-        {
-          Comment("FLOAT64_ELEMENTS");
-          TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(3));
-          TNode<Float64T> element = Load<Float64T>(data_ptr, index);
-          *var_double_value = element;
-          Goto(rebox_double);
-        }
-        BIND(&bigint64_elements);
-        {
-          Comment("BIGINT64_ELEMENTS");
-          exit_point->Return(LoadFixedTypedArrayElementAsTagged(
-              data_ptr, Unsigned(intptr_index), BIGINT64_ELEMENTS));
-        }
-        BIND(&biguint64_elements);
-        {
-          Comment("BIGUINT64_ELEMENTS");
-          exit_point->Return(LoadFixedTypedArrayElementAsTagged(
-              data_ptr, Unsigned(intptr_index), BIGUINT64_ELEMENTS));
-        }
       }
+    }
+    if (access_mode != LoadAccessMode::kHas) {
+    BIND(&uint8_elements);
+    {
+      Comment("UINT8_ELEMENTS");  // Handles UINT8_CLAMPED_ELEMENTS too.
+      TNode<Int32T> element = Load<Uint8T>(data_ptr.value(), intptr_index);
+      exit_point->Return(SmiFromInt32(element));
+    }
+    BIND(&int8_elements);
+    {
+      Comment("INT8_ELEMENTS");
+      TNode<Int32T> element = Load<Int8T>(data_ptr.value(), intptr_index);
+      exit_point->Return(SmiFromInt32(element));
+    }
+    BIND(&uint16_elements);
+    {
+      Comment("UINT16_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(1));
+      TNode<Int32T> element = Load<Uint16T>(data_ptr.value(), index);
+      exit_point->Return(SmiFromInt32(element));
+    }
+    BIND(&int16_elements);
+    {
+      Comment("INT16_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(1));
+      TNode<Int32T> element = Load<Int16T>(data_ptr.value(), index);
+      exit_point->Return(SmiFromInt32(element));
+    }
+    BIND(&uint32_elements);
+    {
+      Comment("UINT32_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
+      TNode<Uint32T> element = Load<Uint32T>(data_ptr.value(), index);
+      exit_point->Return(ChangeUint32ToTagged(element));
+    }
+    BIND(&int32_elements);
+    {
+      Comment("INT32_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
+      TNode<Int32T> element = Load<Int32T>(data_ptr.value(), index);
+      exit_point->Return(ChangeInt32ToTagged(element));
+    }
+    BIND(&float32_elements);
+    {
+      Comment("FLOAT32_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(2));
+      TNode<Float32T> element = Load<Float32T>(data_ptr.value(), index);
+      *var_double_value = ChangeFloat32ToFloat64(element);
+      Goto(rebox_double);
+    }
+    BIND(&float64_elements);
+    {
+      Comment("FLOAT64_ELEMENTS");
+      TNode<IntPtrT> index = WordShl(intptr_index, IntPtrConstant(3));
+      TNode<Float64T> element = Load<Float64T>(data_ptr.value(), index);
+      *var_double_value = element;
+      Goto(rebox_double);
+    }
+    BIND(&bigint64_elements);
+    {
+      Comment("BIGINT64_ELEMENTS");
+      exit_point->Return(LoadFixedTypedArrayElementAsTagged(
+          data_ptr.value(), Unsigned(intptr_index), BIGINT64_ELEMENTS));
+    }
+    BIND(&biguint64_elements);
+    {
+      Comment("BIGUINT64_ELEMENTS");
+      exit_point->Return(LoadFixedTypedArrayElementAsTagged(
+          data_ptr.value(), Unsigned(intptr_index), BIGUINT64_ELEMENTS));
+    }
+    }
     }
   }
 }

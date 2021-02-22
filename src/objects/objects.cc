@@ -2541,6 +2541,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         return SetPropertyWithAccessor(it, value, should_throw);
       }
       case LookupIterator::INTEGER_INDEXED_EXOTIC: {
+        // FIXME: this needs to support rab / gsab
         // IntegerIndexedElementSet converts value to a Number/BigInt prior to
         // the bounds check. The bounds check has already happened here, but
         // perform the possibly effectful ToNumber (or ToBigInt) operation
@@ -2762,9 +2763,12 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
 
   Handle<Object> to_assign = value;
   // Convert the incoming value to a number for storing into typed arrays.
+  // FIXME: extend HasTypedArrayElements maybe...
   if (it->IsElement() && receiver->IsJSObject() &&
       JSObject::cast(*receiver).HasTypedArrayElements()) {
+    // FIXME: does HasTypedArrayElements imply it can be cast to JSTypedArray?
     ElementsKind elements_kind = JSObject::cast(*receiver).GetElementsKind();
+    // FIXME: how to support rab / gsab? Why are bigints handled separately?
     if (elements_kind == BIGINT64_ELEMENTS ||
         elements_kind == BIGUINT64_ELEMENTS) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(it->isolate(), to_assign,
@@ -2780,6 +2784,7 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(it->isolate(), to_assign,
                                        Object::ToNumber(it->isolate(), value),
                                        Nothing<bool>());
+      // FIXME: rab / gsab here
       // We have to recheck the length. However, it can only change if the
       // underlying buffer was detached, so just check that.
       if (Handle<JSArrayBufferView>::cast(receiver)->WasDetached()) {

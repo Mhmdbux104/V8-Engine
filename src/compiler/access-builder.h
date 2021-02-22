@@ -131,6 +131,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSArrayBuffer::bit_field() field.
   static FieldAccess ForJSArrayBufferBitField();
 
+  // Provides access to JSArrayBuffer::byte_length() field.
+  static FieldAccess ForJSArrayBufferByteLength();
+
   // Provides access to JSArrayBufferView::buffer() field.
   static FieldAccess ForJSArrayBufferViewBuffer();
 
@@ -140,6 +143,7 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSArrayBufferView::byteOffset() field.
   static FieldAccess ForJSArrayBufferViewByteOffset();
 
+  // FIXME: need to change?
   // Provides access to JSTypedArray::length() field.
   static FieldAccess ForJSTypedArrayLength();
 
@@ -147,7 +151,11 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static FieldAccess ForJSTypedArrayBasePointer();
 
   // Provides access to JSTypedArray::external_pointer() field.
+  // FIXME: audit the usages of this
   static FieldAccess ForJSTypedArrayExternalPointer();
+
+  // Provides access to JSTypedArray::bit_field() field.
+  static FieldAccess ForJSTypedArrayBitField();
 
   // Provides access to JSDataView::data_pointer() field.
   static FieldAccess ForJSDataViewDataPointer();
