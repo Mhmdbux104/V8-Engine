@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2897131f_8d2bb4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-22T13:49:14Z",
+      "side": 1,
+      "message": "Hi Georg,\nThe performance issue reproduced reliably, and the fix below addresses it. One additional wrinkle that might be useful is that I could also respect the logic in Deoptimizer::should_reuse_code(), and return a non-zero value if that predicate returns true.\nThanks for the look,\n--Michael",
+      "revId": "cdfe12147566f126b057517ced60de43a9d91478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
