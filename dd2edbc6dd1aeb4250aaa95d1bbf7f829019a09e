@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca0946e_aff6f4a2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-22T08:12:16Z",
+      "side": 1,
+      "message": "I think signatures never contain SIMD types, see https://source.chromium.org/chromium/chromium/src/+/master:v8/test/fuzzer/wasm-compile.cc;l\u003d92;drc\u003d948de71be4a38bc27197146904266867c509f4c0",
+      "range": {
+        "startLine": 1905,
+        "startChar": 42,
+        "endLine": 1905,
+        "endChar": 54
+      },
+      "revId": "dd2edbc6dd1aeb4250aaa95d1bbf7f829019a09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
