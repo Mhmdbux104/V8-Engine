@@ -645,6 +645,9 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   inline void WriteToField(InternalIndex descriptor, PropertyDetails details,
                            Object value);
 
+  static Handle<Object> DictionaryPropertyAt(Handle<JSObject> object,
+                                             InternalIndex dict_index);
+
   // Access to in object properties.
   inline int GetInObjectPropertyOffset(int index);
   inline Object InObjectPropertyAt(int index);
