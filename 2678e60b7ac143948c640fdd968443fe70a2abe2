@@ -16,6 +16,24 @@
       "message": "Any reason to remove this comment?",
       "revId": "2678e60b7ac143948c640fdd968443fe70a2abe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96714be9_d5f91c8f",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-02-22T10:29:10Z",
+      "side": 0,
+      "message": "I thought it wasn\u0027t needed given the function name was kind of obvious. Added it back.",
+      "parentUuid": "c715af32_c1f71ae6",
+      "revId": "2678e60b7ac143948c640fdd968443fe70a2abe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
