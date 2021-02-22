@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37492e74_09dd25dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-22T15:54:22Z",
+      "side": 1,
+      "message": "Toon, PTAL\nPatrick, FYI, this may affect your pc-\u003eoffset map work",
+      "revId": "8abb9a76d8180082ca982398113adbcba1aa0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
