@@ -52,6 +52,16 @@ RUNTIME_FUNCTION(Runtime_TypedArrayGetBuffer) {
   return *holder->GetBuffer();
 }
 
+RUNTIME_FUNCTION(Runtime_GrowableSharedArrayBufferByteLength) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSArrayBuffer, array_buffer, 0);
+
+  CHECK_EQ(0, array_buffer->byte_length());
+  size_t byte_length = array_buffer->GetBackingStore()->byte_length();
+  // FIXME: how to return a size_t?
+  return *isolate->factory()->NewNumberFromSize(byte_length);
+}
 
 namespace {
 
@@ -113,13 +123,16 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
 
   DisallowGarbageCollection no_gc;
 
+  // FIXME: add a test for this
   switch (array->type()) {
 #define TYPED_ARRAY_SORT(Type, type, TYPE, ctype)                          \
   case kExternal##Type##Array: {                                           \
     ctype* data = copy_data ? reinterpret_cast<ctype*>(data_copy_ptr)      \
                             : static_cast<ctype*>(array->DataPtr());       \
     if (kExternal##Type##Array == kExternalFloat64Array ||                 \
-        kExternal##Type##Array == kExternalFloat32Array) {                 \
+        kExternal##Type##Array == kExternalFloat32Array ||                 \
+        kExternal##Type##Array == kExternalRabGsabFloat64Array ||          \
+        kExternal##Type##Array == kExternalRabGsabFloat32Array) {          \
       if (COMPRESS_POINTERS_BOOL && alignof(ctype) > kTaggedSize) {        \
         /* TODO(ishell, v8:8875): See UnalignedSlot<T> for details. */     \
         std::sort(UnalignedSlot<ctype>(data),                              \
@@ -140,6 +153,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
   }
 
     TYPED_ARRAYS(TYPED_ARRAY_SORT)
+    RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_SORT)
 #undef TYPED_ARRAY_SORT
   }
 

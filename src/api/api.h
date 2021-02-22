@@ -84,6 +84,7 @@ class RegisteredExtension {
   static RegisteredExtension* first_extension_;
 };
 
+// FIXME: does this need to change
 #define OPEN_HANDLE_LIST(V)                    \
   V(Template, TemplateInfo)                    \
   V(FunctionTemplate, FunctionTemplateInfo)    \

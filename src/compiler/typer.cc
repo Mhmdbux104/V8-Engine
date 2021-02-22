@@ -2195,6 +2195,7 @@ Type Typer::Visitor::TypeLoadTypedElement(Node* node) {
   case kExternal##ElemType##Array:                    \
     return typer_->cache_->k##ElemType;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   UNREACHABLE();
@@ -2206,6 +2207,7 @@ Type Typer::Visitor::TypeLoadDataViewElement(Node* node) {
   case kExternal##ElemType##Array:                    \
     return typer_->cache_->k##ElemType;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   UNREACHABLE();
