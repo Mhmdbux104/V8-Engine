@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d798c94c_e571994f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T10:21:10Z",
+      "side": 1,
+      "message": "Actually, never mind; the changes here are well-separated so let\u0027s keep them in this CL and land it before the reland.",
+      "parentUuid": "0a66b62c_146452a7",
+      "revId": "185213e2bb198d96d791119acd2cfd5981c44ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b670dd_fa0719a7",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef26fb35_e61b6c10",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T10:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b670dd_fa0719a7",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "185213e2bb198d96d791119acd2cfd5981c44ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2454f81b_ed680dad",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-02-19T10:23:32Z",
       "side": 1,
       "message": "I think this needs to be a release_store because the background thread will most like do something like\nelements \u003d object-\u003eelements();\nelements-\u003eget(i);",
+      "range": {
+        "startLine": 58,
+        "startChar": 48,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "185213e2bb198d96d791119acd2cfd5981c44ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f699218_b859a6ef",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T10:21:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2454f81b_ed680dad",
       "range": {
         "startLine": 58,
         "startChar": 48,
