@@ -776,6 +776,31 @@ TEST_F(MidTierRegisterAllocatorTest, ValidMultipleDeferredBlockSpills) {
             GetParallelMoveCount(start_of_b6, Instruction::START, sequence()));
 }
 
+TEST_F(MidTierRegisterAllocatorTest, RegressionEnsureSpillRangeDeferredBlock) {
+  StartBlock();  // B0
+  auto var = EmitOI(Reg());
+  auto var2 = EmitOI(Reg());
+  EndBlock(Branch(Reg(var), 1, 2));
+
+  StartBlock();  // B1
+  EmitOI(Reg(3), Reg(var, 1));
+  EmitOI(Reg(3), Reg(var2, 0));
+  EndBlock(Jump(2));
+
+  StartBlock();  // B2
+  EmitOI(Reg(3), Reg(var, 0));
+  EmitOI(Reg(3), Reg(var2, 1));
+  EndBlock();
+
+  StartBlock();  // B3
+  EndBlock();
+
+  StartBlock();  // B4
+  EndBlock();
+
+  Allocate();
+}
+
 namespace {
 
 enum class ParameterType { kFixedSlot, kSlot, kRegister, kFixedRegister };
