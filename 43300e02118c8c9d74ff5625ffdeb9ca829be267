@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d01e208_74378732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T07:25:22Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc657e7_41e35374",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T07:25:22Z",
+      "side": 1,
+      "message": "Maybe the kind/type distinction isn\u0027t clear to me. Should ValueKind values still be referred to as \u0027type\u0027?",
+      "range": {
+        "startLine": 1373,
+        "startChar": 34,
+        "endLine": 1373,
+        "endChar": 45
+      },
+      "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af722909_f99b4371",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 3
