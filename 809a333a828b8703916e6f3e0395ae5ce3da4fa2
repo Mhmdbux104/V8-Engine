@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e3c6cd_9b22d5b3",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284c1b12_31e18ec7",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb077c22_078a7a6f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-22T15:56:56Z",
       "side": 1,
       "message": "This can be simplified even more:\n  Name name \u003d Name::cast(key);\n  DCHECK(name.IsUniqueName());\n  uint32_t hash \u003d name.hash();\n\nIt might also simplify things if you change the type of \"key\" from Object to Name in this class.",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c02a598_3af59623",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb077c22_078a7a6f",
       "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b57656e_0eab6293",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "The reason for maintaining the copy is a different one though: There\u0027s no feasible way of doing the otherwise necessary wrap-around when doing the probing using SSE instructions. So the copy is strictly necessary!",
+      "parentUuid": "ec2bbbef_4c26f011",
+      "range": {
+        "startLine": 163,
+        "startChar": 50,
+        "endLine": 164,
+        "endChar": 78
+      },
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7300ad33_2f327f13",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 6
@@ -105,6 +165,24 @@
       "writtenOn": "2021-02-22T15:56:56Z",
       "side": 1,
       "message": "Maybe also for symmetry with the store implementation.\n  DCHECK_LT(static_cast\u003cunsigned\u003e(entry), static_cast\u003cunsigned\u003e(Capacity()));",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cbf8d0_3e3f2dc3",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7300ad33_2f327f13",
       "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387eccbe_7c391239",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Oops, sorry. I introduced StoreToDataTableNoBarrier mainly to be used here!",
+      "parentUuid": "a075a20d_0fd2066e",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b98cfd15_f4061920",
@@ -139,6 +235,24 @@
       "writtenOn": "2021-02-22T15:56:56Z",
       "side": 1,
       "message": "Please add a bounds DCHECK.",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06d217d_98eea57a",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b98cfd15_f4061920",
       "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9269810_818e192d",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4607fbf3_e98a127a",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87955c74_5e64c011",
@@ -173,6 +305,24 @@
       "writtenOn": "2021-02-22T15:56:56Z",
       "side": 1,
       "message": "This DCHECK seems redundant here.",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4fbbb1_ae887091",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87955c74_5e64c011",
       "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e50b12_47e84e86",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1485c739_76914c7d",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35aded5f_f45c90d7",
@@ -207,6 +375,24 @@
       "writtenOn": "2021-02-22T15:56:56Z",
       "side": 1,
       "message": "Leftover.",
+      "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2aa946_33d9f180",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T17:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35aded5f_f45c90d7",
       "revId": "809a333a828b8703916e6f3e0395ae5ce3da4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
