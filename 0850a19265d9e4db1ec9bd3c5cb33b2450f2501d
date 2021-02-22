@@ -50,6 +50,24 @@
       "message": "rubberstamp lgtm",
       "revId": "0850a19265d9e4db1ec9bd3c5cb33b2450f2501d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fb8f05_c7997625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-22T18:08:44Z",
+      "side": 1,
+      "message": "OK, removed it then.",
+      "parentUuid": "cbfdc309_6d288217",
+      "revId": "0850a19265d9e4db1ec9bd3c5cb33b2450f2501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
