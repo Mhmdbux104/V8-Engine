@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a190ad_cb4e8e06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-02-22T14:31:08Z",
+      "side": 1,
+      "message": "This change looks good to me. It is also included in #2690182 which includes other fixes as well.",
+      "revId": "41e5689793683763f4f6c7f2a6af0d688def1091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
