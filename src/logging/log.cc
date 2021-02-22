@@ -2184,16 +2184,15 @@ void ExistingCodeLogger::LogCompiledFunctions() {
           shared,
           Handle<AbstractCode>(
               AbstractCode::cast(shared->InterpreterTrampoline()), isolate_),
-          CodeEventListener::INTERPRETED_FUNCTION_TAG);
+          CodeEventListener::FUNCTION_TAG);
     }
     if (shared->HasBaselineData()) {
-      // TODO(v8:11429): Add a tag for baseline code. Or use CodeKind?
       LogExistingFunction(
           shared,
           Handle<AbstractCode>(
               AbstractCode::cast(shared->baseline_data().baseline_code()),
               isolate_),
-          CodeEventListener::INTERPRETED_FUNCTION_TAG);
+          CodeEventListener::FUNCTION_TAG);
     }
     if (pair.second.is_identical_to(BUILTIN_CODE(isolate_, CompileLazy)))
       continue;
