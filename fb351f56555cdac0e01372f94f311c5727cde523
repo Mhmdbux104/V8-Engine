@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99baa3e0_a1c261d5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-22T07:18:33Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve simplified it a little to check for a SIMD signature instead, PTAL.",
+      "parentUuid": "f8c729ca_5f7e6f5a",
+      "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f13d3be6_4721628a",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-19T10:15:03Z",
       "side": 1,
       "message": "Here we would bail out if there as a SIMD value. Something like\n\nif (!CheckHardwareSupportsSimd() \u0026\u0026 gen.HasSimd()) return false;",
+      "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122badec_57d6a92d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-22T07:18:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13d3be6_4721628a",
       "revId": "fb351f56555cdac0e01372f94f311c5727cde523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
