@@ -192,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47192ec9_8cad4d08",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T15:12:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46927dc0_29935b74",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e69b020d_d55ffa7c",
@@ -222,6 +240,24 @@
       "writtenOn": "2021-02-22T12:53:29Z",
       "side": 1,
       "message": "As discussed offline, we could make this more robust by checking source position table consistency (\u003dno conflicting entries) after codegen.",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95943345_b12bebfd",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T15:12:13Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "26b2b4e3_02909650",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
