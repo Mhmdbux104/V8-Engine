@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7a59146_f19e7ddc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-22T15:40:13Z",
+      "side": 1,
+      "message": "Added that to the CL description. We prefer having such things immediately visible on the CL descriptions for documentation.",
+      "parentUuid": "1a25aa48_e5c9c5fa",
+      "revId": "1452dfa22bcc96e53f86ac2f7a2642ae5e08502f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7f82f93_42ecbc69",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
