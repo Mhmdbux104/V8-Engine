@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e37d5c_122d9c27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-22T08:11:16Z",
+      "side": 1,
+      "message": "Can you add here for which compiler (configuration) this is a problem?\n\nstd::vector\u003cunique_ptr\u003c\u003e\u003e has a deleted copy ctor which should imply that CppHeapCreateParams is also deleted.",
+      "revId": "1452dfa22bcc96e53f86ac2f7a2642ae5e08502f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f82f93_42ecbc69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-22T08:11:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1452dfa22bcc96e53f86ac2f7a2642ae5e08502f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
