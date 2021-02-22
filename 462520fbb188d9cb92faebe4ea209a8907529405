@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eb7fee_9a568509",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b71708d_995576fd",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 15
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4efcd9b3_9317887e",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "Btw, shouldn\u0027t this bounds check be the first thing in the lookup loop?",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606ebb92_7be5d9ea",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Doing so would require us to special-case Capacity() \u003d\u003d 0, which I\u0027d rather avoid.",
+      "parentUuid": "4efcd9b3_9317887e",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef6dda6_1df86fc6",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e96250_9274b028",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4c8be92_80e43945",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd6d93b_481ec0b1",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c8be92_80e43945",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a834fb_618616fe",
@@ -122,6 +200,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "This whole CanBePresentKey() optimization is not applicable to name dictionaries because the keys a guaranteed to be unique Names and they are guaranteed to have a computed hash.",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfa29b9_aa07e6e3",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Okay, I got rid of CanBePresentKey altogether.",
+      "parentUuid": "75a834fb_618616fe",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d02a3a8_f59e5039",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f692af1_d2653c22",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 20
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56bf344c_d587d962",
@@ -166,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc59a5d_6640a2a8",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56bf344c_d587d962",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5065091d_5b9f3018",
@@ -179,6 +317,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "It might be worth having a separate implementation that sets key and value to hole and doesn\u0027t trigger write barrier (we don\u0027t need it for immortal immovable values).",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdc9e3b_2ccf1740",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5065091d_5b9f3018",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +364,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efa02731_2addf017",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "The reason why I didn\u0027t just add the Isolate as a parameter is that we use this function in quite a lot of loops of the form\n\nfor (InternalIndex index : dict.IterateEntries()) {...}\n\noften in templated code for NameDictionary and SwissNameDictionary. So if we want the Isolate parameter I would have to change all the users of this. That\u0027s why Igor and me decided to leave it without the Isolate parameter for now.",
+      "parentUuid": "97dd4b74_e65cce83",
+      "range": {
+        "startLine": 510,
+        "startChar": 52,
+        "endLine": 510,
+        "endChar": 53
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac824d07_fc762672",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 5
@@ -219,6 +399,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "This could have been just three separate asserts.",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719ede60_11ea5073",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac824d07_fc762672",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +434,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dd275f_db23a9fc",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f15c733_8d84b8cd",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -287,6 +503,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a781027f_7f6792bc",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4325c3_a20372c5",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 53
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3a6ecf_ab12ee4e",
@@ -300,6 +540,24 @@
       "writtenOn": "2021-02-19T17:28:37Z",
       "side": 1,
       "message": "Same here, just handle. It\u0027ll make the code more robust to the situation when the original handle goes out of the scope before the iterator.",
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e73a3d_d17e99d5",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-22T13:30:36Z",
+      "side": 1,
+      "message": "I guess the original idea here was that the IndexIterator does not outlive the IndexIterable, the latter of which owns the Handle (as a value) so we can use a reference in the IndexIterator. But yes, that\u0027s fragile...\n\nI just thought that even though handles are small, copying them is not cheap, because they need to be registered with the HandleScope?",
+      "parentUuid": "ae3a6ecf_ab12ee4e",
       "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
