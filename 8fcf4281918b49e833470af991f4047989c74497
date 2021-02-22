@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8e0204_1d8f530c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-22T17:54:29Z",
+      "side": 1,
+      "message": "Lgtm once maratek@\u0027s comments are addressed.",
+      "revId": "8fcf4281918b49e833470af991f4047989c74497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09123f25_0b55b31c",
