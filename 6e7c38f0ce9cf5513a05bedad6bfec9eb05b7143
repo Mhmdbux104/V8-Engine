@@ -22,6 +22,30 @@
       },
       "revId": "6e7c38f0ce9cf5513a05bedad6bfec9eb05b7143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9869820_79aba076",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-22T19:07:36Z",
+      "side": 1,
+      "message": "I have the optimized lowering in a future patch that is stacked on top of these series, so will get that in later.",
+      "parentUuid": "0d764261_c3b4fd7c",
+      "range": {
+        "startLine": 2577,
+        "startChar": 0,
+        "endLine": 2586,
+        "endChar": 32
+      },
+      "revId": "6e7c38f0ce9cf5513a05bedad6bfec9eb05b7143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
