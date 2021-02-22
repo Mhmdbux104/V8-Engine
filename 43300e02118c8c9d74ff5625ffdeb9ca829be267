@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28a8b44e_abed2bc3",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T09:29:14Z",
+      "side": 1,
+      "message": "Ideally not. For context: Initially wasm::ValueType was just an enum, and referred to as \"type\". Then with GC we needed to extend it to store the actual object type, so it was not an enum any more, and could e.g. not be used any more as template argument in backends. Hence we introduced the enum ValueType::Kind, which just stored \"kRef\" or \"kOptRef\" for reference types, without the exact type. It seems like we did not rename all uses to say \"kind\" instead of \"type\".\n\nIn the next CL, I am already cleaning up most names in Liftoff. Since this CL is only replacing \"ValueType::Kind\" by \"ValueKind\", I will not do that renaming here, but will upload another CL to rename appropriately in the src/compiler directory also.",
+      "parentUuid": "2cc657e7_41e35374",
+      "range": {
+        "startLine": 1373,
+        "startChar": 34,
+        "endLine": 1373,
+        "endChar": 45
+      },
+      "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af722909_f99b4371",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2021-02-19T19:22:10Z",
       "side": 1,
       "message": "I guess name aliasing is a drawback of less name qualification.",
+      "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d396c43e_972eef6a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T09:29:14Z",
+      "side": 1,
+      "message": "Ack, but having different enums using the same name can be confusing even if they are usually fully qualified, so I think it\u0027s good to rename them anyway.",
+      "parentUuid": "af722909_f99b4371",
       "revId": "43300e02118c8c9d74ff5625ffdeb9ca829be267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
