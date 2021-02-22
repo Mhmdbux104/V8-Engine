@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bb9c04_6ff42025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T09:39:01Z",
+      "side": 1,
+      "message": "Michael, PTAL especially at the changes outside the status files. Status files updates should be pretty uncontroversial.",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a539846c_32337337",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-22T09:39:01Z",
+      "side": 1,
+      "message": "Q: Do we need this? Who is using these \"detected_options\"?",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
