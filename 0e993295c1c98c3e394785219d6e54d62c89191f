@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70011e3_63ba265a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813f2eee_91ab3cb5",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "Does NameVerify exist?",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdc6a3a_99188be0",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "Did you mean value.ObjectVerify() here?",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a001426_17510c10",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "UNREACHABLE();",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cf685b_4afef826",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "It seems that this value should be properly calculated when slow_checks is false. Can you please move it outside of if.",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833001a0_946a032f",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "CHECK_EQ",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52752503_6e3d9f1d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "Please move this cycle inside the if (slow_checks) above.",
+      "range": {
+        "startLine": 1314,
+        "startChar": 27,
+        "endLine": 1314,
+        "endChar": 38
+      },
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fb75a7_68f06fad",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-22T10:10:28Z",
+      "side": 1,
+      "message": "Given that you are changing formatting on the way, it might make sense to save the old state before printing and restore it in the end:\n  std::ios_base::fmtflags sav_flags \u003d os.flags();\n  ...\n  os.flags(sav_flags);",
+      "revId": "0e993295c1c98c3e394785219d6e54d62c89191f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
