@@ -22,6 +22,30 @@
       },
       "revId": "dd66f56ff4bd939958ec8a3f023075069801ce5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55c8ce4_26fda00f",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-22T22:48:36Z",
+      "side": 1,
+      "message": "Good question, yes, src1 is a XMMRegister (dst_type) with the definitions here.",
+      "parentUuid": "30f033ea_223aca11",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 65
+      },
+      "revId": "dd66f56ff4bd939958ec8a3f023075069801ce5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
