@@ -16,6 +16,23 @@
       "message": "Andreas, PTAL as trap handler owner. I still plan to clean this up when I figure out where the trap handler is not cleared, but in the meantime this is necessary to fix the linked issue.\n+Jakob as formal owner of src/execution/.",
       "revId": "3d0194377c28163d552c095b28ae6a84c4bf6808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644e2111_407511d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-22T09:07:22Z",
+      "side": 1,
+      "message": "+Jakob",
+      "revId": "3d0194377c28163d552c095b28ae6a84c4bf6808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
