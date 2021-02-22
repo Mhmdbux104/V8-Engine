@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1335b8d_6869f21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-02-22T16:39:03Z",
+      "side": 1,
+      "message": "Added the use counter enum value in PS 4. It should not be used yet in M89, but one bot seems to be compiling it with a more recent version and causes a build issue.",
+      "revId": "0850a19265d9e4db1ec9bd3c5cb33b2450f2501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
