@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19505e67_56183027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-22T10:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac99bbac_560e02f2",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "695eb645868bde833de0ae7077b58e5a91e2703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d031682_36049dd0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-22T08:34:45Z",
       "side": 1,
       "message": "The Blink impl also does a proper GC with marking and weak callbacks, which is slower but dispatches the weak clearing before sweeping.",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "695eb645868bde833de0ae7077b58e5a91e2703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9e50df_277d3349",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-22T10:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d031682_36049dd0",
       "range": {
         "startLine": 26,
         "startChar": 28,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bae75b_56f1ec12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-22T10:10:08Z",
+      "side": 1,
+      "message": "Indeed!",
+      "parentUuid": "281dc4bb_6e81c98f",
+      "revId": "695eb645868bde833de0ae7077b58e5a91e2703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83bf3698_84082db7",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-02-22T08:34:45Z",
       "side": 1,
       "message": ", as the GC below does not execute weakness callbacks.",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "695eb645868bde833de0ae7077b58e5a91e2703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e0522a_a861805f",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-22T10:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83bf3698_84082db7",
       "range": {
         "startLine": 109,
         "startChar": 23,
