@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad77c5b8_9f6b3517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "Please update/extend the description since the reasoning is a bit tricky. It\u0027d help to include a real example. The --code-comments --print-wasm-code output was very helpful for me.",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64426e25_de82ac4a",
@@ -48,6 +65,23 @@
       "writtenOn": "2021-02-17T07:50:12Z",
       "side": 1,
       "message": "rubberstamp lgtm with a clarifying q below.",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1fb51e_b85c189a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "LGTM with comments, thanks!",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +153,75 @@
       "side": 1,
       "message": "Thanks!\n\nI just uploaded PS3 to https://crrev.com/c/2697359 which circumvents the problem by setting a source position for an earlier call, which then also covers the WasmThrow call, so the test passes.\n\nIf you want to reproduce the original problem, please patch in PS2 (https://crrev.com/c/2697359/2) and run test/message/fail/wasm-exception-rethrow.js.",
       "parentUuid": "eee1f7cc_d5f0c964",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8681c635_222af01f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7092cbcd_56cf9c13",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46927dc0_29935b74",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "After some digging I now agree with this fix. We want to attach a position to the first emitted instruction, and due to the reversal above that instruction is at instructions_back(). An explicit example is the instruction emission sequence for calls:\n\n ArchCallWasmFunction\n ArchJmp  // to next block\n\nHere we want to attach to ArchCallWasmFunction, not ArchJmp.\n\nPlease add an extensive comment here explaining why `back` is correct.",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b020d_d55ffa7c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "nit: {}",
+      "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b2b4e3_02909650",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-22T12:53:29Z",
+      "side": 1,
+      "message": "As discussed offline, we could make this more robust by checking source position table consistency (\u003dno conflicting entries) after codegen.",
       "revId": "4585e0f1edd817ff09a18d598df76efe70aa0eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
