@@ -13,6 +13,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/utils/ostreams.h"
+#include "src/wasm/function-body-decoder.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes-inl.h"
@@ -1326,6 +1327,7 @@ void WasmGenerator::Generate<ValueType::kF64>(DataRange* data) {
 
 template <>
 void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
+  // If hardware doesn't support SIMD, don't generate SIMD operations
   GeneratorRecursionScope rec_scope(this);
   if (recursion_limit_reached() || data->size() <= sizeof(int32_t)) {
     // TODO(v8:8460): v128.const is not implemented yet, and we need a way to
@@ -1836,6 +1838,13 @@ FunctionSig* GenerateSig(Zone* zone, DataRange* data, SigKind sig_kind) {
   return builder.Build();
 }
 
+bool ContainsSimd(const FunctionSig* sig) {
+  for (auto type : sig->all()) {
+    if (type == wasm::kWasmS128) return true;
+  }
+  return false;
+}
+
 }  // namespace
 
 class WasmCompileFuzzer : public WasmExecutionFuzzer {
@@ -1893,8 +1902,8 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
                         &function_range);
       Vector<const ValueType> return_types(sig->returns().begin(),
                                            sig->return_count());
+      if (!CheckHardwareSupportsSimd() && ContainsSimd(sig)) return false;
       gen.Generate(return_types, &function_range);
-
       f->Emit(kExprEnd);
       if (i == 0) builder.AddExport(CStrVector("main"), f);
     }
