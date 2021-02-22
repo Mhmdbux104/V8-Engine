@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd86767_540d785e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-22T10:55:20Z",
+      "side": 1,
+      "message": "Because it was never working or always off in another way anyways? Or is there any behavioral change because of this?",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "97bb9c04_6ff42025",
@@ -18,6 +41,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "604d2f76_f9a22cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-22T10:55:20Z",
+      "side": 1,
+      "message": "Lg with suggestion",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe10859_16d28569",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-22T10:55:20Z",
+      "side": 1,
+      "message": "It feels more like we should assert that both can\u0027t be enabled together.\nAnd maybe derive the default for v8_enable_webassembly from v8_enable_lite_mode?",
+      "range": {
+        "startLine": 779,
+        "startChar": 6,
+        "endLine": 779,
+        "endChar": 51
+      },
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a539846c_32337337",
@@ -31,6 +94,47 @@
       "writtenOn": "2021-02-22T09:39:01Z",
       "side": 1,
       "message": "Q: Do we need this? Who is using these \"detected_options\"?",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99788d84_1c54f2f6",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-22T10:55:20Z",
+      "side": 1,
+      "message": "This is printed when testing starts. I\u0027ll earmark to simplify this code however.",
+      "parentUuid": "a539846c_32337337",
+      "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de36b5c_3a3c3ce5",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-22T10:55:20Z",
+      "side": 1,
+      "message": "As commented above, would be nice to assert this in GN and then rely only on has_webassembly",
+      "range": {
+        "startLine": 650,
+        "startChar": 8,
+        "endLine": 650,
+        "endChar": 39
+      },
       "revId": "19ccd38dfcd0cf610dfa032fc28f55d0394c0084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
