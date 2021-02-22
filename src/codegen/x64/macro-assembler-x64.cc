@@ -2484,6 +2484,28 @@ void TurboAssembler::I32x4TruncSatF64x2UZero(XMMRegister dst, XMMRegister src) {
   }
 }
 
+void TurboAssembler::I64x2Abs(XMMRegister dst, XMMRegister src) {
+  if (CpuFeatures::IsSupported(AVX)) {
+    XMMRegister original_dst = dst;
+    if (dst == src) {
+      dst = kScratchDoubleReg;
+    }
+    CpuFeatureScope avx_scope(this, AVX);
+    vpxor(dst, dst, dst);
+    vpsubq(dst, dst, src);
+    vblendvpd(original_dst, src, dst, src);
+  } else {
+    CpuFeatureScope sse_scope(this, SSE3);
+    movshdup(kScratchDoubleReg, src);
+    if (dst != src) {
+      movaps(dst, src);
+    }
+    psrad(kScratchDoubleReg, 31);
+    xorps(dst, kScratchDoubleReg);
+    psubq(dst, kScratchDoubleReg);
+  }
+}
+
 void TurboAssembler::I64x2GtS(XMMRegister dst, XMMRegister src0,
                               XMMRegister src1) {
   if (CpuFeatures::IsSupported(AVX)) {
