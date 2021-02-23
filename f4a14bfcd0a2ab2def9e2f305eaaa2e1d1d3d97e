@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f4a14bfcd0a2ab2def9e2f305eaaa2e1d1d3d97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892df806_57dbc53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-23T12:41:13Z",
+      "side": 1,
+      "message": "Given the discussion on the issue, I think this fix is fine as a short-term mitigation for the test failures. I am still not happy with this solution though.\nOne comment below, otherwise LGTM.",
+      "revId": "f4a14bfcd0a2ab2def9e2f305eaaa2e1d1d3d97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9bdbd17_c650bba8",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-23T12:41:13Z",
+      "side": 1,
+      "message": "Since\n1) (at least some) callers already have an int, and convert to uint32_t for the call, and\n2) {maximum_pages} (defined above) also returns an int, and\n3) the style guide advises for int as the general type except there is a reason to deviate,\nwould you mind changing the API to take an int, and define a kNoMaximum constant with value -1?",
+      "revId": "f4a14bfcd0a2ab2def9e2f305eaaa2e1d1d3d97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
