@@ -34,6 +34,24 @@
       "parentUuid": "29d89d0c_91e1d07a",
       "revId": "92f96036b18e53d966fe3b38f7a027257ede007e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138b117e_aa9bbb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-23T11:32:16Z",
+      "side": 1,
+      "message": "Yeah, I think that\u0027s a good path forward. I will land the fix, and comment out the new DCHECK for now. I created an issue (https://crbug.com/v8/11496) that\u0027s also linked from the commented-out DCHECK.",
+      "parentUuid": "3b7bb8cf_692a4fd0",
+      "revId": "92f96036b18e53d966fe3b38f7a027257ede007e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
