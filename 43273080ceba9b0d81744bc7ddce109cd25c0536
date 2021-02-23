@@ -33,6 +33,176 @@
       "message": "Hi Ulan, can you please take a look at the api/\nIn particular, Georg pointed out that it might not be necessary to have relaxed atomics on the FunctionTemplateInfo::flags as they are immutable when reaching the background thread, can you verify this?\n\nThanks",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aebfc1c_f184dadd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "How do you guarantee that SharedFunctionInfoRef::function_template_info() is safe to read?",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b1f32e_7a972a68",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "Please move this down a few lines.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fc19e6_72a73280",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "Please put a DCHECK(!FLAG_turbo_direct_heap_access) here.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da71e30_cb3d5591",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "Do we need the one on ObjectData? You can just do object()-\u003eIsNull() here.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0fe342_4455c615",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3491,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "We finally wrote down these rules on accessors that we want to follow. The default is to use acquire/release where atomic access is needed.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e325e2d7_204d81d8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "Here and elsewhere where you use raw pointers, please use DisallowGarbageCollection.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e002ee0b_727d2178",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "Can this even happen?",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0243e5_6d2045cb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "How do we know this object is safe-to-read (i.e. fully initialized)? Do you rely on the serialization of the SharedFunctionInfo holding the FunctionTemplateInfo?",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fea08fc_a247bf93",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "If this can happen (TryGetOrCreateData returning nullptr) we should print a warning with TRACE_BROKER_MISSING here.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3043b9c2_38573ffa",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T15:18:06Z",
+      "side": 1,
+      "message": "We probably don\u0027t want to go through this timer scope on the compiler thread.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
