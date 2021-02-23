@@ -16,6 +16,46 @@
       "message": "Santiago, PTAL thanks.",
       "revId": "084678181d7d0b9b294c00a00883d2aefc7084e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6940992_02733628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-23T09:44:42Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nFeel free to ignore the comment for landing since these lines would probably be modified again when the bug is fixed.",
+      "revId": "084678181d7d0b9b294c00a00883d2aefc7084e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7008ccf1_aa657752",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-23T09:44:42Z",
+      "side": 1,
+      "message": "Not sure this (D)CHECK is needed since the `spill_range_-\u003e` would fail right after it if `!HasSpillRange()` i.e. if it\u0027s nullptr.",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 25
+      },
+      "revId": "084678181d7d0b9b294c00a00883d2aefc7084e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
