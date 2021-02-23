@@ -16,6 +16,23 @@
       "message": "Hi Maya, this is a small improvement of the Node::OwnedBy() method and please help to review it when you have time, thanks.",
       "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f1e68c_c4c2ce0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T07:55:50Z",
+      "side": 1,
+      "message": "Thanks for the effort, LGTM from the point of view of keeping the existing logic of the method.\n\nCould you point to any data what this optimization is improving particularly (ideally in the CL description)? From a readability point of view, it\u0027s cleaner in the new way, but it\u0027s not consistent with the OwnedBy overload that takes 2 nodes, so some data could motivate the inconsistency.",
+      "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
