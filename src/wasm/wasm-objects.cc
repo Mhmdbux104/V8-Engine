@@ -847,21 +847,23 @@ Handle<WasmMemoryObject> WasmMemoryObject::New(
   return memory_object;
 }
 
-MaybeHandle<WasmMemoryObject> WasmMemoryObject::New(Isolate* isolate,
-                                                    uint32_t initial,
-                                                    uint32_t maximum,
-                                                    SharedFlag shared) {
+MaybeHandle<WasmMemoryObject> WasmMemoryObject::New(
+    Isolate* isolate, uint32_t initial, base::Optional<uint32_t> opt_maximum,
+    SharedFlag shared) {
+  uint32_t maximum = opt_maximum.has_value()
+                         ? opt_maximum.value()
+                         : std::numeric_limits<uint32_t>::max();
   auto heuristic_maximum = maximum;
 #ifdef V8_TARGET_ARCH_32_BIT
-  // TODO(wasm): use a better heuristic for reserving more than the initial
-  // number of pages on 32-bit systems. Being too greedy in reserving capacity
-  // limits the number of memories that can be allocated, causing OOMs in many
-  // tests. For now, on 32-bit we never reserve more than initial, unless the
-  // memory is shared.
   if (shared == SharedFlag::kNotShared) {
-    // On 32-bit systems we reserve a maximum of 1GB.
-    constexpr uint32_t kGB = 1024 * 1024 * 1024;
-    heuristic_maximum = std::min(maximum, kGB / wasm::kWasmPageSize);
+    // On 32-bit platforms we need a heuristic here to balance overall memory
+    // and address space consumption. If a maximum memory size is defined, then
+    // we reserve that maximum size up to 1GB. If no maximum memory size is
+    // defined, we just allocate the initial size and grow with a realloc.
+    constexpr uint32_t kGBPages = 1024 * 1024 * 1024 / wasm::kWasmPageSize;
+    heuristic_maximum =
+        std::min(opt_maximum.has_value() ? maximum : initial, kGBPages);
+    // We allocate at least the initial size.
     heuristic_maximum = std::max(heuristic_maximum, initial);
   }
 #endif
