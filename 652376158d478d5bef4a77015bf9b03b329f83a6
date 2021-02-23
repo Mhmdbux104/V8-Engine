@@ -16,6 +16,23 @@
       "message": "Georg PTAL",
       "revId": "652376158d478d5bef4a77015bf9b03b329f83a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ad4532_fe50e87c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T17:03:57Z",
+      "side": 1,
+      "message": "lgtm, thanks! Probably leftover from double-unboxing times.",
+      "revId": "652376158d478d5bef4a77015bf9b03b329f83a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
