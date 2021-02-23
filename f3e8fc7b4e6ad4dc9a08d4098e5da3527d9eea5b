@@ -106,6 +106,24 @@
       "parentUuid": "7deec4a3_a44b7a55",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22432f95_79c62c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T12:40:11Z",
+      "side": 1,
+      "message": "If the aim is build speed, then perhaps we should parallelize builtin compilation.\n\nThat way we could also get slow DCHECKs running in mksnapshot which might catch a lot of bugs that are hidden until you run on the trybots since we typically turn on v8_enable_fast_mksnapshot.",
+      "parentUuid": "d443b877_c344d8a7",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
