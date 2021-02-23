@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7537b83e_0ab38efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T14:03:15Z",
+      "side": 1,
+      "message": "Will do.\n\nThey should have no effect on the build time, beyond possibly the time for running gn.",
+      "parentUuid": "078e1fae_c60ee0b8",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb588fa8_f0f30630",
@@ -156,6 +174,30 @@
       "writtenOn": "2021-02-23T12:42:28Z",
       "side": 1,
       "message": "dead code",
+      "range": {
+        "startLine": 4052,
+        "startChar": 4,
+        "endLine": 4053,
+        "endChar": 5
+      },
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462b8a2d_1e9b3bb1",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 4053,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T14:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb588fa8_f0f30630",
       "range": {
         "startLine": 4052,
         "startChar": 4,
