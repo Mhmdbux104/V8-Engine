@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ccf662_a12887b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-23T18:30:34Z",
+      "side": 1,
+      "message": "fyi: the same issue also affect the marking verifier. I updated this CL to include that fix as well.",
+      "revId": "514f11289919cab788d560b33e313a6826048bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
