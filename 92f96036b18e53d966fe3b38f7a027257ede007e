@@ -16,6 +16,24 @@
       "message": "Adding more DCHECKS to the source position table builder reveals more problems. I will have to look into this later.",
       "revId": "92f96036b18e53d966fe3b38f7a027257ede007e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7bb8cf_692a4fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-23T06:08:09Z",
+      "side": 1,
+      "message": "Does it make sense to land the fix now and file a bug for the consistency check? Or was there a problem with the fix itself?",
+      "parentUuid": "29d89d0c_91e1d07a",
+      "revId": "92f96036b18e53d966fe3b38f7a027257ede007e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
