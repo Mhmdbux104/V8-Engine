@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a153f8c0_9adb7940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-23T19:21:58Z",
+      "side": 1,
+      "message": "We\u0027d like to use module snapshotting in node so I\u0027m just adding an explicit test to make sure it doesn\u0027t break again.",
+      "revId": "35df7cbb7d863f25938077498cd23f84ae7aa297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
