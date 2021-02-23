@@ -33,6 +33,23 @@
       "message": "+Yang while Peter is out.",
       "revId": "b83c1fd2a2f327c0df987a8cbdd50fceb29d3bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0110e6a_860bc6cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-23T12:18:08Z",
+      "side": 1,
+      "message": "I think both the GetHash and IsSameFunctionAs are correctly implemented. It seems to me that what\u0027s wrong is the Equals function, which does not consider tag(), but should?",
+      "revId": "b83c1fd2a2f327c0df987a8cbdd50fceb29d3bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
