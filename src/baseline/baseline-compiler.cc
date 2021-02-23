@@ -23,7 +23,6 @@
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
 #include "src/interpreter/bytecode-array-accessor.h"
-#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/objects/code.h"
 #include "src/objects/heap-object.h"
@@ -2148,12 +2147,12 @@ void BaselineCompiler::VisitAbort() {
 }
 
 void BaselineCompiler::VisitWide() {
-  // Consumed by the BytecodeArrayIterator.
+  // Consumed by the BytecodeArrayAccessor.
   UNREACHABLE();
 }
 
 void BaselineCompiler::VisitExtraWide() {
-  // Consumed by the BytecodeArrayIterator.
+  // Consumed by the BytecodeArrayAccessor.
   UNREACHABLE();
 }
 

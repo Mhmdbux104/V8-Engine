@@ -23,7 +23,7 @@ class SourcePositionTableIterator;
 
 namespace interpreter {
 
-class BytecodeArrayIterator;
+class BytecodeArrayAccessor;
 
 class BytecodeExpectationsPrinter final {
  public:
@@ -62,11 +62,11 @@ class BytecodeExpectationsPrinter final {
   void PrintEscapedString(std::ostream* stream,
                           const std::string& string) const;
   void PrintBytecodeOperand(std::ostream* stream,
-                            const BytecodeArrayIterator& bytecode_iterator,
+                            const BytecodeArrayAccessor& bytecode_iterator,
                             const Bytecode& bytecode, int op_index,
                             int parameter_count) const;
   void PrintBytecode(std::ostream* stream,
-                     const BytecodeArrayIterator& bytecode_iterator,
+                     const BytecodeArrayAccessor& bytecode_iterator,
                      int parameter_count) const;
   void PrintSourcePosition(std::ostream* stream,
                            SourcePositionTableIterator* source_iterator,

@@ -14,7 +14,7 @@
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/contexts.h"
 #include "src/snapshot/snapshot.h"
@@ -910,7 +910,7 @@ DebugInfo::SideEffectState DebugEvaluate::FunctionGetSideEffectState(
       bytecode_array->Print();
     }
     bool requires_runtime_checks = false;
-    for (interpreter::BytecodeArrayIterator it(bytecode_array); !it.done();
+    for (interpreter::BytecodeArrayAccessor it(bytecode_array); !it.done();
          it.Advance()) {
       interpreter::Bytecode bytecode = it.current_bytecode();
 
@@ -1119,7 +1119,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
 // static
 void DebugEvaluate::ApplySideEffectChecks(
     Handle<BytecodeArray> bytecode_array) {
-  for (interpreter::BytecodeArrayIterator it(bytecode_array); !it.done();
+  for (interpreter::BytecodeArrayAccessor it(bytecode_array); !it.done();
        it.Advance()) {
     interpreter::Bytecode bytecode = it.current_bytecode();
     if (BytecodeRequiresRuntimeCheck(bytecode)) it.ApplyDebugBreak();

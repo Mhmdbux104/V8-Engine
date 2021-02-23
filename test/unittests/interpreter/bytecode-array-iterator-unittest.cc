@@ -3,9 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/init/v8.h"
-
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-array-builder.h"
-#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
@@ -16,13 +15,13 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeArrayIteratorTest : public TestWithIsolateAndZone {
+class BytecodeArrayAccessorTest : public TestWithIsolateAndZone {
  public:
-  BytecodeArrayIteratorTest() = default;
-  ~BytecodeArrayIteratorTest() override = default;
+  BytecodeArrayAccessorTest() = default;
+  ~BytecodeArrayAccessorTest() override = default;
 };
 
-TEST_F(BytecodeArrayIteratorTest, IteratesBytecodeArray) {
+TEST_F(BytecodeArrayAccessorTest, IteratesBytecodeArray) {
   // Use a builder to create an array with containing multiple bytecodes
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
@@ -72,7 +71,7 @@ TEST_F(BytecodeArrayIteratorTest, IteratesBytecodeArray) {
 
   // Test iterator sees the expected output from the builder.
   ast_factory.Internalize(isolate());
-  BytecodeArrayIterator iterator(builder.ToBytecodeArray(isolate()));
+  BytecodeArrayAccessor iterator(builder.ToBytecodeArray(isolate()));
   const int kPrefixByteSize = 1;
   int offset = 0;
 

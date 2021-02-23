@@ -15,7 +15,7 @@
 #include "src/compiler/zone-stats.h"
 #include "src/handles/handles-inl.h"
 #include "src/ic/call-optimization.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/objects/code.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
@@ -401,7 +401,7 @@ class SerializerForBackgroundCompilation {
   void TraverseBytecode();
 
 #define DECLARE_VISIT_BYTECODE(name, ...) \
-  void Visit##name(interpreter::BytecodeArrayIterator* iterator);
+  void Visit##name(interpreter::BytecodeArrayAccessor* iterator);
   SUPPORTED_BYTECODE_LIST(DECLARE_VISIT_BYTECODE)
 #undef DECLARE_VISIT_BYTECODE
 
@@ -455,7 +455,7 @@ class SerializerForBackgroundCompilation {
                           SpeculationMode speculation_mode,
                           MissingArgumentsPolicy padding, Hints* result_hints);
 
-  void ProcessJump(interpreter::BytecodeArrayIterator* iterator);
+  void ProcessJump(interpreter::BytecodeArrayAccessor* iterator);
 
   void ProcessKeyedPropertyAccess(Hints* receiver, Hints const& key,
                                   FeedbackSlot slot, AccessMode access_mode,
@@ -478,7 +478,7 @@ class SerializerForBackgroundCompilation {
       FeedbackSource const& source);
 
   void ProcessModuleVariableAccess(
-      interpreter::BytecodeArrayIterator* iterator);
+      interpreter::BytecodeArrayAccessor* iterator);
 
   void ProcessHintsForObjectCreate(Hints const& prototype);
   void ProcessMapHintsForPromises(Hints const& receiver_hints);
@@ -508,7 +508,7 @@ class SerializerForBackgroundCompilation {
       AccessMode access_mode, base::Optional<JSObjectRef> concrete_receiver,
       Hints* result_hints);
 
-  void ProcessCreateContext(interpreter::BytecodeArrayIterator* iterator,
+  void ProcessCreateContext(interpreter::BytecodeArrayAccessor* iterator,
                             int scopeinfo_operand_index);
 
   enum ContextProcessingMode {
@@ -522,9 +522,9 @@ class SerializerForBackgroundCompilation {
   void ProcessImmutableLoad(ContextRef const& context, int slot,
                             ContextProcessingMode mode,
                             Hints* new_accumulator_hints);
-  void ProcessLdaLookupGlobalSlot(interpreter::BytecodeArrayIterator* iterator);
+  void ProcessLdaLookupGlobalSlot(interpreter::BytecodeArrayAccessor* iterator);
   void ProcessLdaLookupContextSlot(
-      interpreter::BytecodeArrayIterator* iterator);
+      interpreter::BytecodeArrayAccessor* iterator);
 
   // Performs extension lookups for [0, depth) like
   // BytecodeGraphBuilder::CheckContextExtensions().
@@ -587,7 +587,7 @@ void RunSerializerForBackgroundCompilation(
   serializer.Run();
 }
 
-using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
+using BytecodeArrayAccessor = interpreter::BytecodeArrayAccessor;
 
 VirtualClosure::VirtualClosure(Handle<SharedFunctionInfo> shared,
                                Handle<FeedbackVector> feedback_vector,
@@ -1189,7 +1189,7 @@ Hints SerializerForBackgroundCompilation::Run() {
 
 class HandlerRangeMatcher {
  public:
-  HandlerRangeMatcher(BytecodeArrayIterator const& bytecode_iterator,
+  HandlerRangeMatcher(BytecodeArrayAccessor const& bytecode_iterator,
                       Handle<BytecodeArray> bytecode_array)
       : bytecode_iterator_(bytecode_iterator) {
     HandlerTable table(*bytecode_array);
@@ -1234,7 +1234,7 @@ class HandlerRangeMatcher {
   }
 
  private:
-  BytecodeArrayIterator const& bytecode_iterator_;
+  BytecodeArrayAccessor const& bytecode_iterator_;
 
   struct Range {
     int start;
@@ -1267,9 +1267,8 @@ Handle<BytecodeArray> SerializerForBackgroundCompilation::bytecode_array()
 
 void SerializerForBackgroundCompilation::TraverseBytecode() {
   bytecode_analysis_.emplace(bytecode_array(), zone(), osr_offset(), false);
-  BytecodeArrayRef(broker(), bytecode_array()).SerializeForCompilation();
 
-  BytecodeArrayIterator iterator(bytecode_array());
+  BytecodeArrayAccessor iterator(bytecode_array());
   HandlerRangeMatcher try_start_matcher(iterator, bytecode_array());
 
   bool has_one_shot_bytecode = false;
@@ -1337,7 +1336,7 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
 }
 
 void SerializerForBackgroundCompilation::VisitGetIterator(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   FeedbackSlot load_slot = iterator->GetSlotOperand(1);
   FeedbackSlot call_slot = iterator->GetSlotOperand(2);
@@ -1355,7 +1354,7 @@ void SerializerForBackgroundCompilation::VisitGetIterator(
 }
 
 void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   interpreter::Register dst = iterator->GetRegisterOperand(0);
   Hints result_hints;
   for (auto constant : environment()->accumulator_hints().constants()) {
@@ -1373,7 +1372,7 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
 }
 
 void SerializerForBackgroundCompilation::VisitGetTemplateObject(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   TemplateObjectDescriptionRef description(
       broker(), iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -1391,50 +1390,50 @@ void SerializerForBackgroundCompilation::VisitGetTemplateObject(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaTrue(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       broker()->isolate()->factory()->true_value(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaFalse(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       broker()->isolate()->factory()->false_value(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaTheHole(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       broker()->isolate()->factory()->the_hole_value(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaUndefined(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       broker()->isolate()->factory()->undefined_value(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaNull(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       broker()->isolate()->factory()->null_value(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaZero(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints() = Hints::SingleConstant(
       handle(Smi::FromInt(0), broker()->isolate()), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaSmi(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<Smi> smi(Smi::FromInt(iterator->GetImmediateOperand(0)),
                   broker()->isolate());
   environment()->accumulator_hints() = Hints::SingleConstant(smi, zone());
 }
 
 void SerializerForBackgroundCompilation::VisitInvokeIntrinsic(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Runtime::FunctionId functionId = iterator->GetIntrinsicIdOperand(0);
   // For JSNativeContextSpecialization::ReduceJSAsyncFunctionResolve and
   // JSNativeContextSpecialization::ReduceJSResolvePromise.
@@ -1531,7 +1530,7 @@ void SerializerForBackgroundCompilation::VisitInvokeIntrinsic(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaConstant(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<Object> constant =
       iterator->GetConstantForIndexOperand(0, broker()->isolate());
   // TODO(v8:7790): FixedArrays still need to be serialized until they are
@@ -1543,7 +1542,7 @@ void SerializerForBackgroundCompilation::VisitLdaConstant(
 }
 
 void SerializerForBackgroundCompilation::VisitPushContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   register_hints(iterator->GetRegisterOperand(0))
       .Reset(&environment()->current_context_hints(), zone());
   environment()->current_context_hints().Reset(
@@ -1551,7 +1550,7 @@ void SerializerForBackgroundCompilation::VisitPushContext(
 }
 
 void SerializerForBackgroundCompilation::VisitPopContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->current_context_hints().Reset(
       &register_hints(iterator->GetRegisterOperand(0)), zone());
 }
@@ -1603,7 +1602,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& context_hints = register_hints(iterator->GetRegisterOperand(0));
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
@@ -1614,7 +1613,7 @@ void SerializerForBackgroundCompilation::VisitLdaContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
   Hints const& context_hints = environment()->current_context_hints();
@@ -1625,7 +1624,7 @@ void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
   Hints const& context_hints = register_hints(iterator->GetRegisterOperand(0));
@@ -1636,7 +1635,7 @@ void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
   Hints const& context_hints = environment()->current_context_hints();
@@ -1647,7 +1646,7 @@ void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
 }
 
 void SerializerForBackgroundCompilation::ProcessModuleVariableAccess(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = Context::EXTENSION_INDEX;
   const int depth = iterator->GetUnsignedImmediateOperand(1);
   Hints const& context_hints = environment()->current_context_hints();
@@ -1663,24 +1662,24 @@ void SerializerForBackgroundCompilation::ProcessModuleVariableAccess(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaModuleVariable(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessModuleVariableAccess(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitStaModuleVariable(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessModuleVariableAccess(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitStaLookupSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ObjectRef(broker(),
             iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   environment()->accumulator_hints() = Hints();
 }
 
 void SerializerForBackgroundCompilation::VisitStaContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
   Hints const& hints = register_hints(iterator->GetRegisterOperand(0));
@@ -1688,7 +1687,7 @@ void SerializerForBackgroundCompilation::VisitStaContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitStaCurrentContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot = iterator->GetIndexOperand(0);
   const int depth = 0;
   Hints const& context_hints = environment()->current_context_hints();
@@ -1696,13 +1695,13 @@ void SerializerForBackgroundCompilation::VisitStaCurrentContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitLdar(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   environment()->accumulator_hints().Reset(
       &register_hints(iterator->GetRegisterOperand(0)), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitStar(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   interpreter::Register reg = iterator->GetRegisterOperand(0);
   register_hints(reg).Reset(&environment()->accumulator_hints(), zone());
 }
@@ -1713,14 +1712,14 @@ void SerializerForBackgroundCompilation::VisitShortStar(
 }
 
 void SerializerForBackgroundCompilation::VisitMov(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   interpreter::Register src = iterator->GetRegisterOperand(0);
   interpreter::Register dst = iterator->GetRegisterOperand(1);
   register_hints(dst).Reset(&register_hints(src), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitCreateRegExpLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<String> constant_pattern = Handle<String>::cast(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   StringRef description(broker(), constant_pattern);
@@ -1731,7 +1730,7 @@ void SerializerForBackgroundCompilation::VisitCreateRegExpLiteral(
 }
 
 void SerializerForBackgroundCompilation::VisitCreateArrayLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<ArrayBoilerplateDescription> array_boilerplate_description =
       Handle<ArrayBoilerplateDescription>::cast(
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
@@ -1744,7 +1743,7 @@ void SerializerForBackgroundCompilation::VisitCreateArrayLiteral(
 }
 
 void SerializerForBackgroundCompilation::VisitCreateEmptyArrayLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(0);
   FeedbackSource source(feedback_vector(), slot);
   broker()->ProcessFeedbackForArrayOrObjectLiteral(source);
@@ -1752,7 +1751,7 @@ void SerializerForBackgroundCompilation::VisitCreateEmptyArrayLiteral(
 }
 
 void SerializerForBackgroundCompilation::VisitCreateObjectLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<ObjectBoilerplateDescription> constant_properties =
       Handle<ObjectBoilerplateDescription>::cast(
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
@@ -1764,44 +1763,44 @@ void SerializerForBackgroundCompilation::VisitCreateObjectLiteral(
 }
 
 void SerializerForBackgroundCompilation::VisitCreateFunctionContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCreateContext(iterator, 0);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateBlockContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCreateContext(iterator, 0);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateEvalContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCreateContext(iterator, 0);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateWithContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCreateContext(iterator, 1);
 }
 
 void SerializerForBackgroundCompilation::VisitCreateCatchContext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCreateContext(iterator, 1);
 }
 
 void SerializerForBackgroundCompilation::VisitForInNext(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(3);
   ProcessForIn(slot);
 }
 
 void SerializerForBackgroundCompilation::VisitForInPrepare(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   ProcessForIn(slot);
 }
 
 void SerializerForBackgroundCompilation::ProcessCreateContext(
-    interpreter::BytecodeArrayIterator* iterator, int scopeinfo_operand_index) {
+    interpreter::BytecodeArrayAccessor* iterator, int scopeinfo_operand_index) {
   Handle<ScopeInfo> scope_info =
       Handle<ScopeInfo>::cast(iterator->GetConstantForIndexOperand(
           scopeinfo_operand_index, broker()->isolate()));
@@ -1832,7 +1831,7 @@ void SerializerForBackgroundCompilation::ProcessCreateContext(
 }
 
 void SerializerForBackgroundCompilation::VisitCreateClosure(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Handle<SharedFunctionInfo> shared = Handle<SharedFunctionInfo>::cast(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   Handle<FeedbackCell> feedback_cell =
@@ -1852,7 +1851,7 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
 }
 
 void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
@@ -1862,7 +1861,7 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver(
 }
 
 void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver0(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
 
@@ -1907,7 +1906,7 @@ HintsVector SerializerForBackgroundCompilation::PrepareArgumentsHints(
 }
 
 void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver1(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   Hints* arg0 = &register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
@@ -1921,7 +1920,7 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver1(
 }
 
 void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver2(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   Hints* arg0 = &register_hints(iterator->GetRegisterOperand(1));
   Hints* arg1 = &register_hints(iterator->GetRegisterOperand(2));
@@ -1936,7 +1935,7 @@ void SerializerForBackgroundCompilation::VisitCallUndefinedReceiver2(
 }
 
 void SerializerForBackgroundCompilation::VisitCallAnyReceiver(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
@@ -1946,7 +1945,7 @@ void SerializerForBackgroundCompilation::VisitCallAnyReceiver(
 }
 
 void SerializerForBackgroundCompilation::VisitCallNoFeedback(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
@@ -1955,7 +1954,7 @@ void SerializerForBackgroundCompilation::VisitCallNoFeedback(
 }
 
 void SerializerForBackgroundCompilation::VisitCallProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
@@ -1965,7 +1964,7 @@ void SerializerForBackgroundCompilation::VisitCallProperty(
 }
 
 void SerializerForBackgroundCompilation::VisitCallProperty0(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
@@ -1977,7 +1976,7 @@ void SerializerForBackgroundCompilation::VisitCallProperty0(
 }
 
 void SerializerForBackgroundCompilation::VisitCallProperty1(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(1));
   Hints* arg0 = &register_hints(iterator->GetRegisterOperand(2));
@@ -1990,7 +1989,7 @@ void SerializerForBackgroundCompilation::VisitCallProperty1(
 }
 
 void SerializerForBackgroundCompilation::VisitCallProperty2(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(1));
   Hints* arg0 = &register_hints(iterator->GetRegisterOperand(2));
@@ -2004,7 +2003,7 @@ void SerializerForBackgroundCompilation::VisitCallProperty2(
 }
 
 void SerializerForBackgroundCompilation::VisitCallWithSpread(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
@@ -2014,7 +2013,7 @@ void SerializerForBackgroundCompilation::VisitCallWithSpread(
 }
 
 void SerializerForBackgroundCompilation::VisitCallJSRuntime(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int runtime_index = iterator->GetNativeContextIndexOperand(0);
   ObjectRef constant =
       broker()
@@ -2770,7 +2769,7 @@ void SerializerForBackgroundCompilation::IncorporateJumpTargetEnvironment(
 }
 
 void SerializerForBackgroundCompilation::ProcessJump(
-    interpreter::BytecodeArrayIterator* iterator) {
+    interpreter::BytecodeArrayAccessor* iterator) {
   int jump_target = iterator->GetJumpTargetOffset();
   if (iterator->current_offset() < jump_target) {
     ContributeToJumpTargetEnvironment(jump_target);
@@ -2778,14 +2777,14 @@ void SerializerForBackgroundCompilation::ProcessJump(
 }
 
 void SerializerForBackgroundCompilation::VisitReturn(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   return_value_hints().Add(environment()->accumulator_hints(), zone(),
                            broker());
   environment()->Kill();
 }
 
 void SerializerForBackgroundCompilation::VisitSwitchOnSmiNoFeedback(
-    interpreter::BytecodeArrayIterator* iterator) {
+    interpreter::BytecodeArrayAccessor* iterator) {
   interpreter::JumpTableTargetOffsets targets =
       iterator->GetJumpTableTargetOffsets();
   for (const auto& target : targets) {
@@ -2794,14 +2793,14 @@ void SerializerForBackgroundCompilation::VisitSwitchOnSmiNoFeedback(
 }
 
 void SerializerForBackgroundCompilation::VisitSwitchOnGeneratorState(
-    interpreter::BytecodeArrayIterator* iterator) {
+    interpreter::BytecodeArrayAccessor* iterator) {
   for (const auto& target : bytecode_analysis().resume_jump_targets()) {
     ContributeToJumpTargetEnvironment(target.target_offset());
   }
 }
 
 void SerializerForBackgroundCompilation::VisitConstruct(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints& new_target = environment()->accumulator_hints();
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
@@ -2815,7 +2814,7 @@ void SerializerForBackgroundCompilation::VisitConstruct(
 }
 
 void SerializerForBackgroundCompilation::VisitConstructWithSpread(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& new_target = environment()->accumulator_hints();
   Hints const& callee = register_hints(iterator->GetRegisterOperand(0));
   interpreter::Register first_reg = iterator->GetRegisterOperand(1);
@@ -2854,7 +2853,7 @@ void SerializerForBackgroundCompilation::ProcessGlobalAccess(FeedbackSlot slot,
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobal(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   NameRef(broker(),
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -2862,19 +2861,19 @@ void SerializerForBackgroundCompilation::VisitLdaGlobal(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobalInsideTypeof(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   VisitLdaGlobal(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ObjectRef(broker(),
             iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   environment()->accumulator_hints() = Hints();
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupSlotInsideTypeof(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ObjectRef(broker(),
             iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   environment()->accumulator_hints() = Hints();
@@ -2893,24 +2892,24 @@ void SerializerForBackgroundCompilation::ProcessCheckContextExtensions(
 }
 
 void SerializerForBackgroundCompilation::ProcessLdaLookupGlobalSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessCheckContextExtensions(iterator->GetUnsignedImmediateOperand(2));
   // TODO(neis): BytecodeGraphBilder may insert a JSLoadGlobal.
   VisitLdaGlobal(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupGlobalSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessLdaLookupGlobalSlot(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupGlobalSlotInsideTypeof(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessLdaLookupGlobalSlot(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitStaGlobal(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   NameRef(broker(),
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -2918,7 +2917,7 @@ void SerializerForBackgroundCompilation::VisitStaGlobal(
 }
 
 void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   const int slot_index = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
   NameRef(broker(),
@@ -2930,12 +2929,12 @@ void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupContextSlot(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessLdaLookupContextSlot(iterator);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupContextSlotInsideTypeof(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ProcessLdaLookupContextSlot(iterator);
 }
 
@@ -3113,7 +3112,7 @@ void SerializerForBackgroundCompilation::ProcessMinimorphicPropertyAccess(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& key = environment()->accumulator_hints();
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -3354,7 +3353,7 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -3363,7 +3362,7 @@ void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
 }
 
 void SerializerForBackgroundCompilation::VisitLdaNamedPropertyFromSuper(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -3374,13 +3373,13 @@ void SerializerForBackgroundCompilation::VisitLdaNamedPropertyFromSuper(
 // TODO(neis): Do feedback-independent serialization also for *NoFeedback
 // bytecodes.
 void SerializerForBackgroundCompilation::VisitLdaNamedPropertyNoFeedback(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   NameRef(broker(),
           iterator->GetConstantForIndexOperand(1, broker()->isolate()));
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -3389,13 +3388,13 @@ void SerializerForBackgroundCompilation::VisitStaNamedProperty(
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedPropertyNoFeedback(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   NameRef(broker(),
           iterator->GetConstantForIndexOperand(1, broker()->isolate()));
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   NameRef name(broker(),
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
@@ -3404,7 +3403,7 @@ void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
 }
 
 void SerializerForBackgroundCompilation::VisitTestIn(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &environment()->accumulator_hints();
   Hints const& key = register_hints(iterator->GetRegisterOperand(0));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -3467,7 +3466,7 @@ void SerializerForBackgroundCompilation::ProcessConstantForInstanceOf(
 }
 
 void SerializerForBackgroundCompilation::VisitTestInstanceOf(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints const& lhs = register_hints(iterator->GetRegisterOperand(0));
   Hints rhs = environment()->accumulator_hints();
   FeedbackSlot slot = iterator->GetSlotOperand(1);
@@ -3499,25 +3498,25 @@ void SerializerForBackgroundCompilation::VisitTestInstanceOf(
 }
 
 void SerializerForBackgroundCompilation::VisitToNumeric(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(0);
   ProcessUnaryOrBinaryOperation(slot, false);
 }
 
 void SerializerForBackgroundCompilation::VisitToNumber(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(0);
   ProcessUnaryOrBinaryOperation(slot, false);
 }
 
 void SerializerForBackgroundCompilation::VisitThrowReferenceErrorIfHole(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   ObjectRef(broker(),
             iterator->GetConstantForIndexOperand(0, broker()->isolate()));
 }
 
 void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   Hints const& key = register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
@@ -3525,7 +3524,7 @@ void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
 }
 
 void SerializerForBackgroundCompilation::VisitStaInArrayLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   Hints const& key = register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
@@ -3534,7 +3533,7 @@ void SerializerForBackgroundCompilation::VisitStaInArrayLiteral(
 }
 
 void SerializerForBackgroundCompilation::VisitStaDataPropertyInLiteral(
-    BytecodeArrayIterator* iterator) {
+    BytecodeArrayAccessor* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   Hints const& key = register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(3);
@@ -3544,7 +3543,7 @@ void SerializerForBackgroundCompilation::VisitStaDataPropertyInLiteral(
 
 #define DEFINE_CLEAR_ACCUMULATOR(name, ...)             \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     environment()->accumulator_hints() = Hints();       \
   }
 CLEAR_ACCUMULATOR_LIST(DEFINE_CLEAR_ACCUMULATOR)
@@ -3552,7 +3551,7 @@ CLEAR_ACCUMULATOR_LIST(DEFINE_CLEAR_ACCUMULATOR)
 
 #define DEFINE_CONDITIONAL_JUMP(name, ...)              \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     ProcessJump(iterator);                              \
   }
 CONDITIONAL_JUMPS_LIST(DEFINE_CONDITIONAL_JUMP)
@@ -3560,7 +3559,7 @@ CONDITIONAL_JUMPS_LIST(DEFINE_CONDITIONAL_JUMP)
 
 #define DEFINE_UNCONDITIONAL_JUMP(name, ...)            \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     ProcessJump(iterator);                              \
     environment()->Kill();                              \
   }
@@ -3569,13 +3568,13 @@ UNCONDITIONAL_JUMPS_LIST(DEFINE_UNCONDITIONAL_JUMP)
 
 #define DEFINE_IGNORE(name, ...)                        \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {}
+      BytecodeArrayAccessor* iterator) {}
 IGNORED_BYTECODE_LIST(DEFINE_IGNORE)
 #undef DEFINE_IGNORE
 
 #define DEFINE_UNREACHABLE(name, ...)                   \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     UNREACHABLE();                                      \
   }
 UNREACHABLE_BYTECODE_LIST(DEFINE_UNREACHABLE)
@@ -3583,7 +3582,7 @@ UNREACHABLE_BYTECODE_LIST(DEFINE_UNREACHABLE)
 
 #define DEFINE_KILL(name, ...)                          \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     environment()->Kill();                              \
   }
 KILL_ENVIRONMENT_LIST(DEFINE_KILL)
@@ -3591,7 +3590,7 @@ KILL_ENVIRONMENT_LIST(DEFINE_KILL)
 
 #define DEFINE_BINARY_OP(name, ...)                     \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     FeedbackSlot slot = iterator->GetSlotOperand(1);    \
     ProcessUnaryOrBinaryOperation(slot, true);          \
   }
@@ -3600,7 +3599,7 @@ BINARY_OP_LIST(DEFINE_BINARY_OP)
 
 #define DEFINE_COMPARE_OP(name, ...)                    \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     FeedbackSlot slot = iterator->GetSlotOperand(1);    \
     ProcessCompareOperation(slot);                      \
   }
@@ -3609,7 +3608,7 @@ COMPARE_OP_LIST(DEFINE_COMPARE_OP)
 
 #define DEFINE_UNARY_OP(name, ...)                      \
   void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
+      BytecodeArrayAccessor* iterator) {                \
     FeedbackSlot slot = iterator->GetSlotOperand(0);    \
     ProcessUnaryOrBinaryOperation(slot, true);          \
   }

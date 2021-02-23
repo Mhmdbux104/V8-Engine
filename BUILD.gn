@@ -2974,8 +2974,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/interpreter/bytecode-array-accessor.h",
     "src/interpreter/bytecode-array-builder.cc",
     "src/interpreter/bytecode-array-builder.h",
-    "src/interpreter/bytecode-array-iterator.cc",
-    "src/interpreter/bytecode-array-iterator.h",
     "src/interpreter/bytecode-array-random-iterator.cc",
     "src/interpreter/bytecode-array-random-iterator.h",
     "src/interpreter/bytecode-array-writer.cc",

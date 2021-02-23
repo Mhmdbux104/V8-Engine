@@ -4,10 +4,10 @@
 
 #include "src/compiler/bytecode-analysis.h"
 
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-array-random-iterator.h"
-#include "src/utils/ostreams.h"
 #include "src/objects/objects-inl.h"
+#include "src/utils/ostreams.h"
 
 namespace v8 {
 namespace internal {
@@ -644,7 +644,7 @@ const BytecodeLivenessState* BytecodeAnalysis::GetOutLivenessFor(
 }
 
 std::ostream& BytecodeAnalysis::PrintLivenessTo(std::ostream& os) const {
-  interpreter::BytecodeArrayIterator iterator(bytecode_array());
+  interpreter::BytecodeArrayAccessor iterator(bytecode_array());
 
   for (; !iterator.done(); iterator.Advance()) {
     int current_offset = iterator.current_offset();
@@ -909,7 +909,7 @@ bool BytecodeAnalysis::LivenessIsValid() {
 
     int loop_indent = 0;
 
-    interpreter::BytecodeArrayIterator forward_iterator(bytecode_array());
+    interpreter::BytecodeArrayAccessor forward_iterator(bytecode_array());
     for (; !forward_iterator.done(); forward_iterator.Advance()) {
       int current_offset = forward_iterator.current_offset();
       const BitVector& in_liveness =

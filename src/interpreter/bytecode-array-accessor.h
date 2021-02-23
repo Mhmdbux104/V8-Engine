@@ -70,7 +70,7 @@ class V8_EXPORT_PRIVATE JumpTableTargetOffsets final {
 class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
  public:
   BytecodeArrayAccessor(Handle<BytecodeArray> bytecode_array,
-                        int initial_offset);
+                        int initial_offset = 0);
   ~BytecodeArrayAccessor();
 
   BytecodeArrayAccessor(const BytecodeArrayAccessor&) = delete;

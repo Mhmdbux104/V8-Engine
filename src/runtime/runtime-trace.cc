@@ -7,7 +7,7 @@
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-decoder.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecode-register.h"
@@ -26,7 +26,7 @@ namespace internal {
 namespace {
 
 void AdvanceToOffsetForTracing(
-    interpreter::BytecodeArrayIterator&
+    interpreter::BytecodeArrayAccessor&
         bytecode_iterator,  // NOLINT(runtime/references)
     int offset) {
   while (bytecode_iterator.current_offset() +
@@ -119,7 +119,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeEntry) {
   CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
 
   int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
-  interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  interpreter::BytecodeArrayAccessor bytecode_iterator(bytecode_array);
   AdvanceToOffsetForTracing(bytecode_iterator, offset);
   if (offset == bytecode_iterator.current_offset()) {
     StdoutStream os;
@@ -170,7 +170,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeExit) {
   CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
 
   int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
-  interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  interpreter::BytecodeArrayAccessor bytecode_iterator(bytecode_array);
   AdvanceToOffsetForTracing(bytecode_iterator, offset);
   // The offset comparison here ensures registers only printed when the
   // (potentially) widened bytecode has completed. The iterator reports

@@ -7,7 +7,7 @@
 
 #include "src/codegen/source-position-table.h"
 #include "src/init/v8.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/objects/objects.h"
 
 namespace v8 {
@@ -39,7 +39,7 @@ class SourcePositionMatcher final {
       SourcePositionTableIterator* iterator,
       std::vector<PositionTableEntry>* expression_positions);
 
-  void AdvanceBytecodeIterator(BytecodeArrayIterator* iterator,
+  void AdvanceBytecodeIterator(BytecodeArrayAccessor* iterator,
                                int bytecode_offset);
 };
 

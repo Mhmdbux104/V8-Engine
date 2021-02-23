@@ -28,7 +28,6 @@
 #include "src/heap/heap-inl.h"  // For NextDebuggingId.
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecode-array-accessor.h"
-#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
 #include "src/objects/api-callbacks-inl.h"
@@ -2404,7 +2403,7 @@ void Debug::ClearSideEffectChecks(Handle<DebugInfo> debug_info) {
   Handle<BytecodeArray> debug_bytecode(debug_info->DebugBytecodeArray(),
                                        isolate_);
   Handle<BytecodeArray> original(debug_info->OriginalBytecodeArray(), isolate_);
-  for (interpreter::BytecodeArrayIterator it(debug_bytecode); !it.done();
+  for (interpreter::BytecodeArrayAccessor it(debug_bytecode); !it.done();
        it.Advance()) {
     // Restore from original. This may copy only the scaling prefix, which is
     // correct, since we patch scaling prefixes to debug breaks if exists.

@@ -181,7 +181,7 @@ void SourcePositionMatcher::StripUnneededExpressionPositions(
 }
 
 void SourcePositionMatcher::AdvanceBytecodeIterator(
-    BytecodeArrayIterator* iterator, int bytecode_offset) {
+    BytecodeArrayAccessor* iterator, int bytecode_offset) {
   while (iterator->current_offset() != bytecode_offset) {
     iterator->Advance();
   }
@@ -190,7 +190,7 @@ void SourcePositionMatcher::AdvanceBytecodeIterator(
 bool SourcePositionMatcher::ExpressionPositionIsNeeded(
     Handle<BytecodeArray> bytecode_array, int start_offset, int end_offset) {
   CHECK_GT(end_offset, start_offset);
-  BytecodeArrayIterator iterator(bytecode_array);
+  BytecodeArrayAccessor iterator(bytecode_array);
   AdvanceBytecodeIterator(&iterator, start_offset);
 
   while (iterator.current_offset() != end_offset) {

@@ -15,7 +15,7 @@
 #include "src/base/threaded-list.h"
 #include "src/baseline/baseline-assembler.h"
 #include "src/handles/handles.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/interpreter-intrinsics.h"
 #include "src/logging/counters.h"
@@ -178,7 +178,7 @@ class BaselineCompiler {
   Handle<BytecodeArray> bytecode_;
   MacroAssembler masm_;
   BaselineAssembler basm_;
-  interpreter::BytecodeArrayIterator iterator_;
+  interpreter::BytecodeArrayAccessor iterator_;
   BytecodeOffsetTableBuilder bytecode_offset_table_builder_;
   Zone zone_;
 

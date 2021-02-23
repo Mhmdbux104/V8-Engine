@@ -4,16 +4,15 @@
 
 #include <tuple>
 
-#include "src/init/v8.h"
-
 #include "src/api/api-inl.h"
 #include "src/base/overflowing-math.h"
 #include "src/codegen/compiler.h"
 #include "src/execution/execution.h"
 #include "src/handles/handles.h"
 #include "src/heap/heap-inl.h"
+#include "src/init/v8.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-array-builder.h"
-#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/interpreter.h"
@@ -1723,7 +1722,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   {
-    BytecodeArrayIterator iterator(bytecode_array);
+    BytecodeArrayAccessor iterator(bytecode_array);
 
     bool found_16bit_constant_jump = false;
     while (!iterator.done()) {
@@ -1769,7 +1768,7 @@ TEST(InterpreterJumpWith32BitOperand) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   {
-    BytecodeArrayIterator iterator(bytecode_array);
+    BytecodeArrayAccessor iterator(bytecode_array);
 
     bool found_32bit_jump = false;
     while (!iterator.done()) {

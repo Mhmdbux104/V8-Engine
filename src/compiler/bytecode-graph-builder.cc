@@ -19,7 +19,7 @@
 #include "src/compiler/operator-properties.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/state-values-utils.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/js-array-inl.h"
@@ -441,10 +441,10 @@ class BytecodeGraphBuilder {
   SourcePositionTableIterator& source_position_iterator() {
     return *source_position_iterator_.get();
   }
-  interpreter::BytecodeArrayIterator const& bytecode_iterator() const {
+  interpreter::BytecodeArrayAccessor const& bytecode_iterator() const {
     return bytecode_iterator_;
   }
-  interpreter::BytecodeArrayIterator& bytecode_iterator() {
+  interpreter::BytecodeArrayAccessor& bytecode_iterator() {
     return bytecode_iterator_;
   }
   BytecodeAnalysis const& bytecode_analysis() const {
@@ -486,7 +486,7 @@ class BytecodeGraphBuilder {
   JSTypeHintLowering const type_hint_lowering_;
   const FrameStateFunctionInfo* const frame_state_function_info_;
   std::unique_ptr<SourcePositionTableIterator> source_position_iterator_;
-  interpreter::BytecodeArrayIterator bytecode_iterator_;
+  interpreter::BytecodeArrayAccessor bytecode_iterator_;
   BytecodeAnalysis const bytecode_analysis_;
   Environment* environment_;
   bool const osr_;
@@ -3956,12 +3956,12 @@ void BytecodeGraphBuilder::VisitResumeGenerator() {
 }
 
 void BytecodeGraphBuilder::VisitWide() {
-  // Consumed by the BytecodeArrayIterator.
+  // Consumed by the BytecodeArrayAccessor.
   UNREACHABLE();
 }
 
 void BytecodeGraphBuilder::VisitExtraWide() {
-  // Consumed by the BytecodeArrayIterator.
+  // Consumed by the BytecodeArrayAccessor.
   UNREACHABLE();
 }
 

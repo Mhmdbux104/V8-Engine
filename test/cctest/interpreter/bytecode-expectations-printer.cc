@@ -13,7 +13,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/logging.h"
 #include "src/codegen/source-position-table.h"
-#include "src/interpreter/bytecode-array-iterator.h"
+#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-intrinsics.h"
@@ -148,7 +148,7 @@ void BytecodeExpectationsPrinter::PrintEscapedString(
 }
 
 void BytecodeExpectationsPrinter::PrintBytecodeOperand(
-    std::ostream* stream, const BytecodeArrayIterator& bytecode_iterator,
+    std::ostream* stream, const BytecodeArrayAccessor& bytecode_iterator,
     const Bytecode& bytecode, int op_index, int parameter_count) const {
   OperandType op_type = Bytecodes::GetOperandType(bytecode, op_index);
   OperandSize op_size = Bytecodes::GetOperandSize(
@@ -239,7 +239,7 @@ void BytecodeExpectationsPrinter::PrintBytecodeOperand(
 }
 
 void BytecodeExpectationsPrinter::PrintBytecode(
-    std::ostream* stream, const BytecodeArrayIterator& bytecode_iterator,
+    std::ostream* stream, const BytecodeArrayAccessor& bytecode_iterator,
     int parameter_count) const {
   Bytecode bytecode = bytecode_iterator.current_bytecode();
   OperandScale operand_scale = bytecode_iterator.current_operand_scale();
@@ -320,7 +320,7 @@ void BytecodeExpectationsPrinter::PrintBytecodeSequence(
 
   SourcePositionTableIterator source_iterator(
       bytecode_array->SourcePositionTable());
-  BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  BytecodeArrayAccessor bytecode_iterator(bytecode_array);
   for (; !bytecode_iterator.done(); bytecode_iterator.Advance()) {
     *stream << kIndent;
     PrintSourcePosition(stream, &source_iterator,
