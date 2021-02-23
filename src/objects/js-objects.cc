@@ -5329,5 +5329,8 @@ Handle<String> JSMessageObject::GetSourceLine() const {
   return isolate->factory()->NewSubString(src, info.line_start, info.line_end);
 }
 
+// The out of line definition is sadly required.
+constexpr double JSObject::kMaxElementIndexF;
+
 }  // namespace internal
 }  // namespace v8
