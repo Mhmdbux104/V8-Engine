@@ -16,6 +16,24 @@
       "message": "Deferring to ahaas since I don\u0027t know this code.\n\nSo when passing/not passing --no-enable-sseX flags, after this the observable output is equal?",
       "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248be8ea_181b075c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T13:46:06Z",
+      "side": 1,
+      "message": "Wait, this is a change in the libfuzzer executable, right? This won\u0027t affect foozzie in the mentioned bug at all. Foozzie runs d8 and passes flags. In this case --no-enable-sseX flags. Is it possible to make the observable output equal independent of the flag - or crash behind --correctness-fuzzer-suppression.",
+      "parentUuid": "bbf441f9_9128f673",
+      "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
