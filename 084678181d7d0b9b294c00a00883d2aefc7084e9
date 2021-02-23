@@ -73,6 +73,30 @@
       },
       "revId": "084678181d7d0b9b294c00a00883d2aefc7084e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f8f2be_fdeb7939",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-02-23T10:26:25Z",
+      "side": 1,
+      "message": "Right, that is what is failing in the bug, I\u0027m just making absolutely sure that it is failing due to spill_range_ being nullptr (since it shouldn\u0027t be if I follow the flow of how deferred spill slots are added).",
+      "parentUuid": "7008ccf1_aa657752",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 25
+      },
+      "revId": "084678181d7d0b9b294c00a00883d2aefc7084e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
