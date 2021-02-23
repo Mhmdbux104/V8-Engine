@@ -34,6 +34,24 @@
       "parentUuid": "bbf441f9_9128f673",
       "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300046f5_2bab941e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-23T15:29:52Z",
+      "side": 1,
+      "message": "This would only change the libfuzzer executable, not foozzie. I created the CL for --correctness-fuzzer-suppression in https://chromium-review.googlesource.com/c/v8/v8/+/2715186. PTAL",
+      "parentUuid": "248be8ea_181b075c",
+      "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
