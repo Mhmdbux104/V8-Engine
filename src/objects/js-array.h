@@ -138,7 +138,8 @@ class JSArray : public JSObject {
       kDoubleSizeLog2;
 
   // Valid array indices range from +0 <= i < 2^32 - 1 (kMaxUInt32).
-  static const uint32_t kMaxArrayIndex = kMaxUInt32 - 1;
+  static constexpr uint32_t kMaxArrayIndex = JSObject::kMaxElementIndex;
+  STATIC_ASSERT(kMaxArrayIndex == kMaxUInt32 - 1);
 
   OBJECT_CONSTRUCTORS(JSArray, JSObject);
 };
