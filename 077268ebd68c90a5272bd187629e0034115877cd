@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "077268ebd68c90a5272bd187629e0034115877cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc93c588_cc417abe",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-23T06:55:52Z",
+      "side": 1,
+      "message": "this should be throw_count, should it not?\n\nUpdate: this is still correct, because throw_count is a reference and not a value, or not?\n\nI think it would be more understandable if you passed throw_count here, but I guess that\u0027s a bikeshedding discussion. Do as you like.",
+      "range": {
+        "startLine": 1406,
+        "startChar": 53,
+        "endLine": 1406,
+        "endChar": 78
+      },
+      "revId": "077268ebd68c90a5272bd187629e0034115877cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
