@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d3b5bf_a273ca9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-23T09:54:10Z",
+      "side": 1,
+      "message": "Dan PTAL\nThis brings the total occurrences of \"SloppyTNode\u003c\" to about 20",
+      "revId": "addbd06b7146daf27130577256a1f9530060e93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
