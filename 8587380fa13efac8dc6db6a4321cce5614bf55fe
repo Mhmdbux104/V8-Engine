@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e700f447_8b7484c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-23T18:11:00Z",
+      "side": 1,
+      "message": "Objects of type blink::OffscreenCanvas inherit from CanvasResourceDispatcherClient which embed an object of type base::WeakPtrFactory\u003cCanvasResourceDispatcher\u003e that keeps a pointer to the embedding object. That means blink::OffscreenCanvas contains a reference to itself.\nIf a reference to blink::OffscreenCanvas is found on stack while it is in construction, it will be scanned conservatively which will trigger an infinite recursion.",
+      "revId": "8587380fa13efac8dc6db6a4321cce5614bf55fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
