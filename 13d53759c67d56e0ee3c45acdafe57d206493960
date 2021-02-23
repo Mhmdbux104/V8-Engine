@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "890e3ae3_5577489b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-23T16:51:04Z",
+      "side": 1,
+      "message": "AFAIK, there is not. Maybe we need a more elegant solution where all reference types are considered identical, as you suggested.",
+      "parentUuid": "a91295cc_0ed1dee5",
+      "range": {
+        "startLine": 4474,
+        "startChar": 67,
+        "endLine": 4474,
+        "endChar": 74
+      },
+      "revId": "13d53759c67d56e0ee3c45acdafe57d206493960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d352776_6cc4e36c",
