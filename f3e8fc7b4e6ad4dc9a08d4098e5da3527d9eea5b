@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d7be94_fdf35b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-23T11:53:20Z",
+      "side": 1,
+      "message": "Again +machenbach for BUILD.gn (or is there a more appropriate reviewer?)\n\nIt\u0027s a bit unfortunate that adding a {h,cc} pair now requires touching two spots in BUILD.gn. Is there perhaps a natural way to avoid that? If not, lgtm.",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
