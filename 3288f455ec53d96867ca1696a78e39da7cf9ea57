@@ -73,6 +73,30 @@
       },
       "revId": "3288f455ec53d96867ca1696a78e39da7cf9ea57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891e2809_6dc1202d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-23T15:59:25Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "61f37a01_7a47fb3f",
+      "range": {
+        "startLine": 2946,
+        "startChar": 0,
+        "endLine": 2955,
+        "endChar": 55
+      },
+      "revId": "3288f455ec53d96867ca1696a78e39da7cf9ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
