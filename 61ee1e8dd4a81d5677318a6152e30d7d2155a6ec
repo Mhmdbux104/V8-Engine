@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb628879_6a8ab236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-02-23T18:52:06Z",
+      "side": 1,
+      "message": "LGTM, with one more removal suggested.",
+      "revId": "61ee1e8dd4a81d5677318a6152e30d7d2155a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6c62d1_a82734a8",
+        "filename": "src/ast/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-02-23T18:52:06Z",
+      "side": 1,
+      "message": "I ought to be removed as well, it\u0027s been a long time since I\u0027ve been committing code here.",
+      "revId": "61ee1e8dd4a81d5677318a6152e30d7d2155a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
