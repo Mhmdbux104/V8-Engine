@@ -50,6 +50,24 @@
       "message": "Since\n1) (at least some) callers already have an int, and convert to uint32_t for the call, and\n2) {maximum_pages} (defined above) also returns an int, and\n3) the style guide advises for int as the general type except there is a reason to deviate,\nwould you mind changing the API to take an int, and define a kNoMaximum constant with value -1?",
       "revId": "f4a14bfcd0a2ab2def9e2f305eaaa2e1d1d3d97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82649de4_4830b03e",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-23T15:35:29Z",
+      "side": 1,
+      "message": "Especially since this maximum is in pages and not in bytes. Thanks, done.",
+      "parentUuid": "f9bdbd17_c650bba8",
+      "revId": "f4a14bfcd0a2ab2def9e2f305eaaa2e1d1d3d97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
