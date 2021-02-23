@@ -16,6 +16,23 @@
       "message": "Hi Georg, thanks for the comments offline. I updated to use marked_for_deoptimization().",
       "revId": "c6cda9b095a6f3b8f337f1778d05d9f07276d241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee26115_4a3fa14e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T14:07:58Z",
+      "side": 1,
+      "message": "Please make the analogous change to serialization such that our two configurations are in sync.\nOther than that, lgtm!",
+      "revId": "c6cda9b095a6f3b8f337f1778d05d9f07276d241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
