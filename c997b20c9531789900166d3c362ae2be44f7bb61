@@ -16,6 +16,40 @@
       "message": "LGTM thanks.",
       "revId": "c997b20c9531789900166d3c362ae2be44f7bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7725e68_63331514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-02-23T18:47:55Z",
+      "side": 1,
+      "message": "One additional suggestion, but otherwise LGTM.",
+      "revId": "c997b20c9531789900166d3c362ae2be44f7bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ad838d_c0ca1e18",
+        "filename": "COMMON_OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-02-23T18:47:55Z",
+      "side": 1,
+      "message": "I think manoskouk@chromium.org ought to be added here too.",
+      "revId": "c997b20c9531789900166d3c362ae2be44f7bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
