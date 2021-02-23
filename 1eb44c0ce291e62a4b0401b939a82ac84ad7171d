@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf93c922_5a4ac1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-23T16:21:42Z",
+      "side": 1,
+      "message": "Leszek PTAL\nAs a safeguard, let\u0027s introduce some tests to make sure we are caching cached_data correctly",
+      "revId": "1eb44c0ce291e62a4b0401b939a82ac84ad7171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
