@@ -70,6 +70,24 @@
       "parentUuid": "97002d07_f8771529",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deec4a3_a44b7a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T12:26:41Z",
+      "side": 1,
+      "message": "I suppose you could add two variables:\n\nwith_compiler_files\nwithout_compiler_files\n\nthen iterate over each of them to create 3 new variables\n\nheader_files\nwith_compiler_cc_files\nwithout_compiler_cc_files\n\nwhich would then be used to populate the 3 build targets we have after this CL.\n\nBut I think this is the wrong way to do it because it obscures the very problem that I actually want to surface. The header files should NOT be so interconnected this is necessary. The annoying nature of the headers not being in the same place as the source file should serve as an impetus to create headers that do not interdepend in this way and maybe to refactor those that are already there.",
+      "parentUuid": "d2b3d0ad_b2b3808e",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
