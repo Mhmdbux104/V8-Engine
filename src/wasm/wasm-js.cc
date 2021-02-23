@@ -1176,8 +1176,12 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
 
   i::Handle<i::JSObject> memory_obj;
-  if (!i::WasmMemoryObject::New(i_isolate, static_cast<uint32_t>(initial),
-                                static_cast<uint32_t>(maximum), shared)
+  if (!i::WasmMemoryObject::New(
+           i_isolate, static_cast<uint32_t>(initial),
+           maximum == -1
+               ? base::Optional<uint32_t>()
+               : base::Optional<uint32_t>(static_cast<uint32_t>(maximum)),
+           shared)
            .ToHandle(&memory_obj)) {
     thrower.RangeError("could not allocate memory");
     return;
