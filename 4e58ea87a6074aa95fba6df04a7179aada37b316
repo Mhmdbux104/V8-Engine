@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46657789_e5a415a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-23T15:58:46Z",
+      "side": 1,
+      "message": "PTAL! This is just to enforce that we do depend on the NewTarget register in this built-in. That\u0027s specially relevant when considering ia32.",
+      "revId": "4e58ea87a6074aa95fba6df04a7179aada37b316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
