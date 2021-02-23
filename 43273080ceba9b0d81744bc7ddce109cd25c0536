@@ -54,6 +54,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf660a42_a02de931",
+        "filename": "src/api/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-23T19:27:31Z",
+      "side": 1,
+      "message": "These should be kReleaseStore unless we are sure that the background thread does not rely on the order.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 16,
+        "endLine": 1104,
+        "endChar": 29
+      },
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8b8ebc_8e1a964c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-23T19:27:31Z",
+      "side": 1,
+      "message": "Since we set these fields immediately after allocation, all setters in this function can be non-atomic.",
+      "range": {
+        "startLine": 1207,
+        "startChar": 4,
+        "endLine": 1207,
+        "endChar": 54
+      },
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7b1f32e_7a972a68",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 18
