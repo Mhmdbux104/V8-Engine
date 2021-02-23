@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4475db2d_e0516d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-23T21:19:50Z",
+      "side": 1,
+      "message": "Unfortunately I don\u0027t have enough context to understand the fix here, and I didn\u0027t really understand the ICU ticket either. Is there other reading material?",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faeb8b8e_833d5537",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-23T21:19:50Z",
+      "side": 1,
+      "message": "What does source:shared do?",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381b3340_e6a25431",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-02-23T21:19:50Z",
+      "side": 1,
+      "message": "For outparams, use bool* instead of bool\u0026.",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
