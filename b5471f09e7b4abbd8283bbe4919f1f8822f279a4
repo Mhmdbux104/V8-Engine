@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e61bfb7_48cc5658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-23T08:27:07Z",
+      "side": 1,
+      "message": "lgtm (but please wait for Nico).\nThanks for the good code documentation!",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca96bdf_73056e9f",
