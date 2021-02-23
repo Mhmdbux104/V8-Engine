@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132d7d03_945de082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-23T16:40:38Z",
+      "side": 1,
+      "message": "Manos: PTAL from a WasmGC point of view, especially src/wasm/.\n\nBenedikt: PTAL from a DevTools point of view, especially src/debug/ and test/inspector/.\n\nClemens, Philip: FYI -- feel free to review if you want :-)\n\nThe classes in module-decoder.h were mostly just renamed to reflect their generality, and slightly refactored (splitting LocalNamesPerFunction into two halves so that the \"NameMap\" part can be reused standalone, i.e. when it\u0027s not an IndirectNameMapEntry).\n\nThe test case is in this unwieldy shape because I needed it in this format anyway (for other projects involved in the end-to-end experience). Of course we can consider beefing up our WasmModuleBuilder sufficiently to reimplement it based on that in the future; this CL is more than big enough as it is.",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
