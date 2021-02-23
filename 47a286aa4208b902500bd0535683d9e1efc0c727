@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "390b31d8_9e5f89d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "nit: pattern",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d7dd60e5_edfee22f",
@@ -31,6 +54,23 @@
       "writtenOn": "2021-02-19T17:40:35Z",
       "side": 1,
       "message": "Initial comments, mostly nits. Thanks for doing this!",
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38a7892_ab293e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "Really nice, LGTM!\nSome other minor comments from me.",
       "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +116,53 @@
         "startChar": 12,
         "endLine": 282,
         "endChar": 23
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ba31af_e2c71549",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "Please scratch that, it would\u0027t make the code more readable.",
+      "parentUuid": "3bbd2136_4173bb9e",
+      "range": {
+        "startLine": 282,
+        "startChar": 12,
+        "endLine": 282,
+        "endChar": 23
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477cefab_b8914dc6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "Not directly related to this review, but would you mind taking a look if the removal of the ApiObject class in favour of v8::Value* makes sense? (details: https://docs.google.com/document/d/1SttLLd5wIHJvl9xJPDFCpC4-GcBSXkCuiqtVUYyokQA/edit#heading\u003dh.ntwzxguk0s1u)\nIf we implement this proposal, I\u0027m not sure how we can (statically) assign the kV8Value for parameters that accept a V8 object, as we do with the help of ApiObject.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 13
       },
       "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -130,6 +217,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9af8fe84_2cb4d8d7",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "Thanks, Toon! So this line allows us to apply the expression `flags |\u003d uint8_t(Flags)` to all elements in the `Flags` pack by using the sequential evaluation of the list initialization and assigning the 0\u0027s to the elements of `unused` (such as the example here: https://en.cppreference.com/w/cpp/language/parameter_pack#Brace-enclosed_initializers).\nI\u0027d also vote for using a dummy function.",
+      "parentUuid": "1bd1c3b9_4fe3f34b",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd15241d_f31669e0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "nit: CFunctionBuilder",
+      "range": {
+        "startLine": 478,
+        "startChar": 26,
+        "endLine": 478,
+        "endChar": 41
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "116fcd86_60b98987",
         "filename": "src/api/api.cc",
         "patchSetId": 5
@@ -165,6 +299,30 @@
       "side": 1,
       "message": "I don\u0027t think we need to turn DCHECKs unnecessarily into CHECKs.\nDo use DCHECK_LT(index, ArgumentCount()) though.",
       "parentUuid": "116fcd86_60b98987",
+      "range": {
+        "startLine": 9983,
+        "startChar": 2,
+        "endLine": 9983,
+        "endChar": 8
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bb92f5_4bae6df2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9983,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-23T10:15:37Z",
+      "side": 1,
+      "message": "My point for having a CHECK was that we could read out garbage memory from arg_info_ if the index is OOB. I\u0027m fine with having whichever of the checks Austin prefers (+1 for the idea to use DCHECK_LT).",
+      "parentUuid": "94f6e79d_97274064",
       "range": {
         "startLine": 9983,
         "startChar": 2,
