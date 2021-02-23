@@ -404,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5934f6_bbe53154",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-23T08:44:18Z",
+      "side": 1,
+      "message": "(resolved)",
+      "parentUuid": "efa02731_2addf017",
+      "range": {
+        "startLine": 510,
+        "startChar": 52,
+        "endLine": 510,
+        "endChar": 53
+      },
+      "revId": "462520fbb188d9cb92faebe4ea209a8907529405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac824d07_fc762672",
