@@ -124,6 +124,46 @@
       "parentUuid": "d443b877_c344d8a7",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078e1fae_c60ee0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T12:42:28Z",
+      "side": 1,
+      "message": "I have no better idea either. Can you maybe announce the different way of adding new files somewhere? E.g. v8-dev or similar channel, so that folks are not too surprised.\n\nDo these changes have any effect on compile-time efficiency?",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb588fa8_f0f30630",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 4053,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T12:42:28Z",
+      "side": 1,
+      "message": "dead code",
+      "range": {
+        "startLine": 4052,
+        "startChar": 4,
+        "endLine": 4053,
+        "endChar": 5
+      },
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

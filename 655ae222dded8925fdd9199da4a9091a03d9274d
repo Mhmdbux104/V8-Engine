@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec594439_91e889c4",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T12:42:28Z",
+      "side": 0,
+      "message": "Fly-by comment: I don\u0027t see the gcmole macro in some blocks that are enabled by default. Does it mean that these sources are omitted for gcmole? Should they get included?\n\n+mslekova for this question.",
+      "range": {
+        "startLine": 3667,
+        "startChar": 0,
+        "endLine": 3667,
+        "endChar": 16
+      },
+      "revId": "655ae222dded8925fdd9199da4a9091a03d9274d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
