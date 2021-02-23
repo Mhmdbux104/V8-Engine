@@ -16,6 +16,52 @@
       "message": "PTAL just a small cleanup I came across - all the places that were previously asking for kMaxArrayIndex were actually interested in kMaxElementIndex. (The values of the two are the same ofc.)",
       "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed967e97_cc43c35a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-23T13:04:20Z",
+      "side": 1,
+      "message": "this only exists for this one check, can we do the cast here and remove this constant?",
+      "range": {
+        "startLine": 1954,
+        "startChar": 56,
+        "endLine": 1954,
+        "endChar": 73
+      },
+      "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fc11ae_df390c81",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-23T13:04:20Z",
+      "side": 1,
+      "message": "can we get rid of kMaxArrayIndex entirely? It should always(?) be the same as kMaxElementsIndex, and I think plenty of code assumes this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 28,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
