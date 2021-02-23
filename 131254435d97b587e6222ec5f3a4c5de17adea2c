@@ -70,6 +70,24 @@
       "parentUuid": "300046f5_2bab941e",
       "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b877f06f_39de0d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T17:12:55Z",
+      "side": 1,
+      "message": "It\u0027s just d8. E.g. call d8 with the same JS file but pass different flags. Foozzie checks for equal output. This doesn\u0027t hold for all flags, e.g. here. But should hold e.g. when comparing turbofan vs. ignition.",
+      "parentUuid": "5394fcb7_7f2c261f",
+      "revId": "131254435d97b587e6222ec5f3a4c5de17adea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
