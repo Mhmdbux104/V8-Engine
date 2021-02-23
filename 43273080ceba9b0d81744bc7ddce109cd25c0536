@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a6ab43_270f011d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-23T15:00:46Z",
+      "side": 1,
+      "message": "Hi Ulan, can you please take a look at the api/\nIn particular, Georg pointed out that it might not be necessary to have relaxed atomics on the FunctionTemplateInfo::flags as they are immutable when reaching the background thread, can you verify this?\n\nThanks",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
