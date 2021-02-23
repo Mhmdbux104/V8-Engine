@@ -16,6 +16,46 @@
       "message": "PTAL, thanks. I\u0027ve included Nico for src/torque and Leszek for the other parts.",
       "revId": "3288f455ec53d96867ca1696a78e39da7cf9ea57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b17e08a_ba84f8e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-23T15:17:37Z",
+      "side": 1,
+      "message": "Excellent! Just one minor comment.",
+      "revId": "3288f455ec53d96867ca1696a78e39da7cf9ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f37a01_7a47fb3f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-23T15:17:37Z",
+      "side": 1,
+      "message": "How about putting this into a function? I think QualifiedName::Parse (or ::FromString) would be nice.",
+      "range": {
+        "startLine": 2946,
+        "startChar": 0,
+        "endLine": 2955,
+        "endChar": 55
+      },
+      "revId": "3288f455ec53d96867ca1696a78e39da7cf9ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
