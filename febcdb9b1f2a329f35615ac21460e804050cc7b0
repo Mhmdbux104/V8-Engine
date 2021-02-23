@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9022e596_6c2c7686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-23T07:13:15Z",
+      "side": 1,
+      "message": "PTAL just a small cleanup I came across - all the places that were previously asking for kMaxArrayIndex were actually interested in kMaxElementIndex. (The values of the two are the same ofc.)",
+      "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
