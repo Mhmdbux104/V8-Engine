@@ -68,6 +68,23 @@
       "parentUuid": "b0110e6a_860bc6cc",
       "revId": "b83c1fd2a2f327c0df987a8cbdd50fceb29d3bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2596ccb6_e2053c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-02-23T12:27:30Z",
+      "side": 1,
+      "message": "You got a point. source_type is probably the correct choice here. Then again I don\u0027t expect source_type to provide more information than the rest of what we already hash. So LGTM.",
+      "revId": "b83c1fd2a2f327c0df987a8cbdd50fceb29d3bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
