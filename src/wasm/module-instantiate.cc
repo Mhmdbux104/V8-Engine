@@ -1643,8 +1643,10 @@ bool InstanceBuilder::AllocateMemory() {
                     ? SharedFlag::kShared
                     : SharedFlag::kNotShared;
 
-  MaybeHandle<WasmMemoryObject> result =
-      WasmMemoryObject::New(isolate_, initial_pages, maximum_pages, shared);
+  MaybeHandle<WasmMemoryObject> result = WasmMemoryObject::New(
+      isolate_, initial_pages,
+      module_->has_maximum_pages ? base::Optional<uint32_t>() : maximum_pages,
+      shared);
 
   if (!result.ToHandle(&memory_object_)) {
     thrower_->RangeError("Out of memory: wasm memory");
