@@ -16,6 +16,24 @@
       "message": "Again +machenbach for BUILD.gn (or is there a more appropriate reviewer?)\n\nIt\u0027s a bit unfortunate that adding a {h,cc} pair now requires touching two spots in BUILD.gn. Is there perhaps a natural way to avoid that? If not, lgtm.",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17177e0_ba884d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T12:12:14Z",
+      "side": 1,
+      "message": "\u003e Again +machenbach for BUILD.gn (or is there a more appropriate reviewer?)\n\nSending to you first as we talked about this split target, but I was thinking of getting more eyes on it before submitting.\n\n\u003e It\u0027s a bit unfortunate that adding a {h,cc} pair now requires touching two spots in BUILD.gn. Is there perhaps a natural way to avoid that? If not, lgtm.\n\nOne option (that doesn\u0027t work) could have been to create two lists of compiler/non-compiler files which would both contain the headers and non-headers. You could then take out all the .h files from those lists and put them in the header target with all the .cc files going into the two v8_source_sets. Unfortunately this doesn\u0027t work because gn has no \"has\" operator function and while you can do [\u0027a\u0027, \u0027b\u0027] - [\u0027a\u0027] to get [\u0027b\u0027], it will error out if \u0027a\u0027 wasn\u0027t there in the first place.\n\nThis is really a symptom of a bigger problem: the tightly-coupled nature of v8. We have an enormous ball of co-dependent files that all have to exist in a single GN entity due to circular dependencies.\n\nIdeally we should try to componentize v8 as much as possible, keeping each component as small as possible until all we\u0027re left with in v8_internal_headers is the great circular dependency hairball.\n\nTo do all of that we need to get \"gn check\" clean first and then we can start shaving off files and refactoring to reduce the number of edges in the graph.",
+      "parentUuid": "57d7be94_fdf35b4a",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
