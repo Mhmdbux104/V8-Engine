@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c5b6d6_2bd5a181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-02-23T23:59:56Z",
+      "side": 1,
+      "message": "sorry. I should put in more context.\nSo the problem is this, Intl.DateTimeFormat provides way to format either one date ( by format() or formatToParts() ) or a range defined by two date (by formatRange() or formatRangeToParts()). \nWhen it is used to format a range, but the \"precision\" the caller specified cause the output to be shown as one value ( for example, if the range is 4:23:35PM, March 3, 2021 to 4:23:45PM March 3, 2021, but the caller only interest to see the \"precision to be minutes but not second, the output should be \"4:23PM, March 3, 2021\", not \"4:23PM - 4:23PM, March 3, 2021\")\nThe problem is spec not only require it to output as \"4:23PM, March 3, 2021\"\nbut it also should output exactly as if the Intl.DateTimeFormat is calling only with format() with one of the date. In ICU implementation, the output is actually \"4:23PM at March 3, 2021\" (output by the SimpleDateFormat) in one case, but \"4:23PM, March 3, 2021\" (output by DateIntervalFormat) in the other case (notice the \" at \" vs \", \" between the date and time). \nso this change fix this to make it always use the format() one if we detect what the output by DateIntervalFormat is in that condition, we just abandon that output and use the SimpleDateFormat output for that.",
+      "parentUuid": "4475db2d_e0516d71",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faeb8b8e_833d5537",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c499f85b_4535e0c0",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-02-23T23:59:56Z",
+      "side": 1,
+      "message": "The function was originally used only for Intl.DateTimeFormat.prototype.formatToParts, but now we reuse it for also  Intl.DateTimeFormat.prototype.formatRangeToParts\nhttps://tc39.es/ecma402/#sec-Intl.ListFormat.prototype.formatToParts\nvs\nhttps://tc39.es/ecma402/#sec-Intl.DateTimeFormat.prototype.formatRangeToParts\nNotice in formatRangeToParts we also output \"source\" to denote what that PART of the formatted output is for- for the \"startRange\", \"endRange\" or \"shared\". When we fallback to use the same code we output formatToParts in the case of outputting formatRangeToParts since we know both x and y are the same in the precision of the output, we know the source is always \"shared\".",
+      "parentUuid": "faeb8b8e_833d5537",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "381b3340_e6a25431",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-23T21:19:50Z",
       "side": 1,
       "message": "For outparams, use bool* instead of bool\u0026.",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e774929_08a93192",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-02-23T23:59:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "381b3340_e6a25431",
       "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
