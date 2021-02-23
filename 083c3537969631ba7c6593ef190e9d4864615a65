@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cb7e9e_3a569cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-23T12:57:38Z",
+      "side": 1,
+      "message": "PTAL. Skipping to keep the bot green until more progress can be made...",
+      "revId": "083c3537969631ba7c6593ef190e9d4864615a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
