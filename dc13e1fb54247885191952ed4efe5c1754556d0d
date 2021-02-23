@@ -16,6 +16,40 @@
       "message": "PTAL, I cleaned up the code a bit as well.",
       "revId": "dc13e1fb54247885191952ed4efe5c1754556d0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64c9b3d_4eedc8cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-23T15:42:15Z",
+      "side": 1,
+      "message": "Thanks, this is much nicer!\nLGTM with one nit.",
+      "revId": "dc13e1fb54247885191952ed4efe5c1754556d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eed4a16_e4d94af6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-23T15:42:15Z",
+      "side": 1,
+      "message": "Uh, this repeated \"public:\" is unfortunate. Can we move the constant either to the top, or right becore the first New method?",
+      "revId": "dc13e1fb54247885191952ed4efe5c1754556d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
