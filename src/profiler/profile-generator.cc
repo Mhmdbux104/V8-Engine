@@ -733,11 +733,42 @@ CodeMap::CodeMap(StringsStorage& function_and_resource_names)
 
 CodeMap::~CodeMap() { Clear(); }
 
+size_t CodeMap::ClearUnused(Isolate* isolate) {
+  size_t num_freed = 0;
+  for (auto it = code_map_.begin(); it != code_map_.end();) {
+    auto* entry = it->second.entry;
+    DCHECK(entry);
+
+    // If a CodeEntry is not used by a profile and its heap object
+    // representation has been deallocated, remove the entry.
+    if (!entry->used() && entry->IsHeapObjectFreed()) {
+      DeleteCodeEntry(entry);
+      it = code_map_.erase(it);
+      num_freed++;
+    } else {
+      it++;
+    }
+  }
+
+  // Remove all entries that are pending deletion, but were kept alive by their
+  // global handle not being reset. This can happen when bytecode flushing is
+  // performed.
+  size_t num_cleared = cleared_handles_.size();
+  if (num_cleared > 0) {
+    const auto task_runner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+        reinterpret_cast<v8::Isolate*>(isolate));
+    task_runner->PostTask(std::make_unique<WeakGlobalDeallocationTask>(
+        std::move(cleared_handles_)));
+  }
+
+  return num_freed;
+}
+
 void CodeMap::Clear() {
   for (auto& slot : code_map_) {
     if (CodeEntry* entry = slot.second.entry) {
-      entry->ReleaseStrings(function_and_resource_names_);
-      delete entry;
+      entry->UntrackHeapObject();
+      DeleteCodeEntry(entry);
     } else {
       // We expect all entries in the code mapping to contain a CodeEntry.
       UNREACHABLE();
@@ -748,8 +779,15 @@ void CodeMap::Clear() {
   // TODO(acomminos): Remove this deque after we refcount CodeEntry objects.
   for (CodeEntry* entry : used_entries_) {
     DCHECK(entry->used());
+    entry->UntrackHeapObject();
     DeleteCodeEntry(entry);
   }
+
+  printf("clearing handles: %zu\n", cleared_handles_.size());
+  for (auto& handle_location : cleared_handles_) {
+    GlobalHandles::Destroy(*handle_location);
+  }
+  cleared_handles_.clear();
 
   code_map_.clear();
   used_entries_.clear();
@@ -768,10 +806,18 @@ void CodeMap::ClearCodesInRange(Address start, Address end) {
   }
   auto right = left;
   for (; right != code_map_.end() && right->first < end; ++right) {
-    if (!right->second.entry->used()) {
-      DeleteCodeEntry(right->second.entry);
+    auto* entry = right->second.entry;
+    if (entry->used()) {
+      used_entries_.push_back(entry);
     } else {
-      used_entries_.push_back(right->second.entry);
+      if (std::unique_ptr<Address*> heap_object = entry->TakeHeapObject()) {
+        // Even though a heap object's code location has been overwritten, the
+        // associated code object may still be alive. Since we can't unregister
+        // a global handle off the isolate thread, enqueue the handle for later
+        // deletion during the sweep phase.
+        cleared_handles_.push_back(std::move(heap_object));
+      }
+      DeleteCodeEntry(entry);
     }
   }
   code_map_.erase(left, right);
@@ -801,6 +847,8 @@ void CodeMap::MoveCode(Address from, Address to) {
 }
 
 void CodeMap::DeleteCodeEntry(CodeEntry* entry) {
+  // Handles must be dissociated prior to deletion.
+  DCHECK(!entry->is_tracking_heap_object() || entry->IsHeapObjectFreed());
   entry->ReleaseStrings(function_and_resource_names_);
   delete entry;
 }

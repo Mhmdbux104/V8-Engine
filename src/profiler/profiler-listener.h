@@ -63,6 +63,7 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener {
                                  Handle<SharedFunctionInfo> sfi,
                                  const char* reason) override {}
   void BytecodeFlushEvent(Address compiled_data_start) override;
+  void CodeSweepEvent();
 
   const char* GetName(Name name) {
     return function_and_resource_names_.GetName(name);

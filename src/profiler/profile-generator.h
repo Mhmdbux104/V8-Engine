@@ -17,8 +17,11 @@
 #include "include/v8-profiler.h"
 #include "src/base/platform/time.h"
 #include "src/builtins/builtins.h"
+#include "src/execution/isolate.h"
+#include "src/handles/global-handles.h"
 #include "src/logging/code-events.h"
 #include "src/profiler/strings-storage.h"
+#include "src/sanitizer/tsan.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -102,8 +105,8 @@ class CodeEntry {
     rare_data_->deopt_reason_ = kNoDeoptReason;
     rare_data_->deopt_id_ = kNoDeoptimizationId;
   }
-  void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
-  bool used() const { return UsedField::decode(bit_field_); }
+  void mark_used() { used_ = true; }
+  bool used() const { return used_; }
 
   const char* code_type_string() const {
     switch (CodeTypeField::decode(bit_field_)) {
@@ -117,6 +120,45 @@ class CodeEntry {
   }
 
   void FillFunctionInfo(SharedFunctionInfo shared);
+
+  // Associates this CodeEntry with the given heap object, taking a weak
+  // reference to it. Must be called on the isolate thread.
+  template <typename T>
+  void TrackHeapObject(Isolate* isolate, Handle<T> object) {
+    DCHECK(!heap_object_handle_location_);
+    heap_object_handle_location_ = std::make_unique<Address*>(
+        isolate->global_handles()->Create(*object).location());
+    GlobalHandles::MakeWeak(heap_object_handle_location_.get());
+  }
+
+  // Clears out any weak reference set by TrackHeapObject. Must be called on
+  // the isolate thread.
+  void UntrackHeapObject() {
+    if (heap_object_handle_location_) {
+      GlobalHandles::Destroy(*heap_object_handle_location_);
+      heap_object_handle_location_ = nullptr;
+    }
+  }
+
+  // Takes ownership of the CodeEntry's heap object handle (if present).
+  std::unique_ptr<Address*>&& TakeHeapObject() {
+    return std::move(heap_object_handle_location_);
+  }
+
+  bool IsHeapObjectFreed() const {
+    // The heap object's handle will be nulled out when the object is destroyed
+    // on the main thread. It's fine if the reads are relaxed here, as we don't
+    // need to evict them with any particular urgency on each sweep.
+    TSAN_ANNOTATE_IGNORE_READS_BEGIN;
+    bool is_freed =
+        heap_object_handle_location_ && !*heap_object_handle_location_;
+    TSAN_ANNOTATE_IGNORE_READS_END;
+    return is_freed;
+  }
+
+  bool is_tracking_heap_object() const {
+    return heap_object_handle_location_ != nullptr;
+  }
 
   void SetBuiltinId(Builtins::Name id);
   Builtins::Name builtin_id() const {
@@ -196,24 +238,26 @@ class CodeEntry {
   RareData* EnsureRareData();
 
   using TagField = base::BitField<CodeEventListener::LogEventsAndTags, 0, 8>;
-  using BuiltinIdField = base::BitField<Builtins::Name, 8, 20>;
+  using BuiltinIdField = base::BitField<Builtins::Name, 8, 21>;
   static_assert(Builtins::builtin_count <= BuiltinIdField::kNumValues,
                 "builtin_count exceeds size of bitfield");
-  using CodeTypeField = base::BitField<CodeType, 28, 2>;
-  using UsedField = base::BitField<bool, 30, 1>;
+  using CodeTypeField = base::BitField<CodeType, 29, 2>;
   using SharedCrossOriginField = base::BitField<bool, 31, 1>;
 
-  // Atomic because Used is written from the profiler thread while CodeType is
-  // read from the main thread.
-  std::atomic<std::uint32_t> bit_field_;
+  std::uint32_t bit_field_;
   const char* name_;
   const char* resource_name_;
   int line_number_;
   int column_number_;
   int script_id_;
   int position_;
+  // We use a full byte here instead of a bitfield to avoid raciness between
+  // the main thread and profiler thread.
+  // TODO(acomminos): Remove this after atomic reference counting is added.
+  std::uint8_t used_ = false;
   std::unique_ptr<SourcePositionTable> line_info_;
   std::unique_ptr<RareData> rare_data_;
+  std::unique_ptr<Address*> heap_object_handle_location_;
 };
 
 struct CodeEntryAndLineNumber {
@@ -424,6 +468,12 @@ class V8_EXPORT_PRIVATE CodeMap {
   CodeEntry* FindEntry(Address addr, Address* out_instruction_start = nullptr);
   void Print();
 
+  // Frees all CodeMap entries that no longer have a heap object, and are not
+  // being included in any profiles.
+  size_t ClearUnused(Isolate*);
+
+  size_t size() const { return code_map_.size(); }
+
   void Clear();
 
  private:
@@ -432,11 +482,30 @@ class V8_EXPORT_PRIVATE CodeMap {
     unsigned size;
   };
 
+  class WeakGlobalDeallocationTask : public v8::Task {
+   public:
+    explicit WeakGlobalDeallocationTask(
+        std::vector<std::unique_ptr<Address*>> handles)
+        : handles_(std::move(handles)) {}
+
+    void Run() override {
+      for (auto& handle : handles_) {
+        GlobalHandles::Destroy(*handle);
+      }
+      handles_.clear();
+    }
+
+   private:
+    std::vector<std::unique_ptr<Address*>> handles_;
+  };
+
   void DeleteCodeEntry(CodeEntry*);
 
   std::map<Address, CodeEntryMapInfo> code_map_;
   std::deque<CodeEntry*> used_entries_;  // Entries that are no longer in the
                                          // map, but used by a profile.
+  // Entries with alive heap objects that were removed by ClearCodesInRange.
+  std::vector<std::unique_ptr<Address*>> cleared_handles_;
   StringsStorage& function_and_resource_names_;
 };
 
