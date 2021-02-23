@@ -34,6 +34,24 @@
       "parentUuid": "57d7be94_fdf35b4a",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97002d07_f8771529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-23T12:17:39Z",
+      "side": 1,
+      "message": "\u003e \u003e Again +machenbach for BUILD.gn (or is there a more appropriate reviewer?)\n\u003e \n\u003e Sending to you first as we talked about this split target, but I was thinking of getting more eyes on it before submitting.\n\nAck, thanks :)\n\n\u003e \n\u003e \u003e It\u0027s a bit unfortunate that adding a {h,cc} pair now requires touching two spots in BUILD.gn. Is there perhaps a natural way to avoid that? If not, lgtm.\n\u003e \n\n[snip]\n\nSo I was thinking more along the lines of \u0027grab every .h file in src/ and add it to this list\u0027. The effect would be that we don\u0027t add .h files to BUILD.gn at all any more.\n\nJust reopening the comment for more discussion, nothing needs to be done right now from my side.",
+      "parentUuid": "f17177e0_ba884d66",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
