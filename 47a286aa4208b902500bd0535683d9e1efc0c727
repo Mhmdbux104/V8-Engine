@@ -241,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aac2f1c_279bf89e",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-23T15:12:19Z",
+      "side": 1,
+      "message": "Counterpoint: our own ITERATE_PACK helper in src/base/macros.h does precisely this array initialiser trick, rather than using a dummy function.",
+      "parentUuid": "9af8fe84_2cb4d8d7",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd15241d_f31669e0",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 5
