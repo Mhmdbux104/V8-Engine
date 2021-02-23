@@ -52,6 +52,24 @@
       "parentUuid": "f17177e0_ba884d66",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b3d0ad_b2b3808e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-23T12:21:47Z",
+      "side": 1,
+      "message": "\u003e So I was thinking more along the lines of \u0027grab every .h file in src/ and add it to this list\u0027. The effect would be that we don\u0027t add .h files to BUILD.gn at all any more.\n\nYou mean with a glob? Unfortunately not available: https://groups.google.com/a/chromium.org/g/gn-dev/c/0EtW7KWp30E/m/Wjr-7u7SBwAJ",
+      "parentUuid": "97002d07_f8771529",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
