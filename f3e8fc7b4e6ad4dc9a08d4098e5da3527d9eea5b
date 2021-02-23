@@ -88,6 +88,24 @@
       "parentUuid": "d2b3d0ad_b2b3808e",
       "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d443b877_c344d8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-23T12:31:55Z",
+      "side": 1,
+      "message": "I agree with the vision, I just don\u0027t think a full separation between src/compiler and everything else will happen. The entire split of src/compiler into a different gn component is a hack to improve debug-mode build times. So personally I prefer potentially obscuring this problem to making this process cumbersome for everyone. Just my 2c, not a blocking opinion.",
+      "parentUuid": "7deec4a3_a44b7a55",
+      "revId": "f3e8fc7b4e6ad4dc9a08d4098e5da3527d9eea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
