@@ -16,6 +16,29 @@
       "message": "Should have perhaps caught this in the earlier CL, but any reason you are not using the floating point compares as well? For example if s/pxor/xorps, why not s/pcmpeqd/cmpeqps? Wouldn\u0027t we lose a cycle when switching execution units or is there a different trade off w.r.t encodings?",
       "revId": "51e6183e06ae0dbbb95aab688bee3ab43746ed8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2e3a36_c549175e",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2517,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-02-24T21:01:07Z",
+      "side": 1,
+      "message": "SSE3 (for MOVSHDUP), not SSSE3",
+      "range": {
+        "startLine": 2517,
+        "startChar": 36,
+        "endLine": 2517,
+        "endChar": 41
+      },
+      "revId": "51e6183e06ae0dbbb95aab688bee3ab43746ed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
