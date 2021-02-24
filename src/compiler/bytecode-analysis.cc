@@ -6,8 +6,8 @@
 
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-array-random-iterator.h"
-#include "src/utils/ostreams.h"
 #include "src/objects/objects-inl.h"
+#include "src/utils/ostreams.h"
 
 namespace v8 {
 namespace internal {
@@ -98,7 +98,7 @@ BytecodeAnalysis::BytecodeAnalysis(Handle<BytecodeArray> bytecode_array,
 namespace {
 
 void UpdateInLiveness(Bytecode bytecode, BytecodeLivenessState* in_liveness,
-                      const interpreter::BytecodeArrayAccessor& accessor) {
+                      const interpreter::BytecodeArrayIterator& accessor) {
   int num_operands = Bytecodes::NumberOfOperands(bytecode);
   const OperandType* operand_types = Bytecodes::GetOperandTypes(bytecode);
 
@@ -212,7 +212,7 @@ void UpdateInLiveness(Bytecode bytecode, BytecodeLivenessState* in_liveness,
 
 void UpdateOutLiveness(Bytecode bytecode, BytecodeLivenessState* out_liveness,
                        BytecodeLivenessState* next_bytecode_in_liveness,
-                       const interpreter::BytecodeArrayAccessor& accessor,
+                       const interpreter::BytecodeArrayIterator& accessor,
                        Handle<BytecodeArray> bytecode_array,
                        const BytecodeLivenessMap& liveness_map) {
   int current_offset = accessor.current_offset();
@@ -272,7 +272,7 @@ void UpdateOutLiveness(Bytecode bytecode, BytecodeLivenessState* out_liveness,
 
 void UpdateLiveness(Bytecode bytecode, BytecodeLiveness const& liveness,
                     BytecodeLivenessState** next_bytecode_in_liveness,
-                    const interpreter::BytecodeArrayAccessor& accessor,
+                    const interpreter::BytecodeArrayIterator& accessor,
                     Handle<BytecodeArray> bytecode_array,
                     const BytecodeLivenessMap& liveness_map) {
   UpdateOutLiveness(bytecode, liveness.out, *next_bytecode_in_liveness,
@@ -284,7 +284,7 @@ void UpdateLiveness(Bytecode bytecode, BytecodeLiveness const& liveness,
 }
 
 void UpdateAssignments(Bytecode bytecode, BytecodeLoopAssignments* assignments,
-                       const interpreter::BytecodeArrayAccessor& accessor) {
+                       const interpreter::BytecodeArrayIterator& accessor) {
   int num_operands = Bytecodes::NumberOfOperands(bytecode);
   const OperandType* operand_types = Bytecodes::GetOperandTypes(bytecode);
 
@@ -778,7 +778,7 @@ bool BytecodeAnalysis::ResumeJumpTargetLeavesResolveSuspendIds(
         valid = false;
       } else {
         // Make sure we're resuming to a Resume bytecode
-        interpreter::BytecodeArrayAccessor accessor(bytecode_array(),
+        interpreter::BytecodeArrayIterator accessor(bytecode_array(),
                                                     target.target_offset());
         if (accessor.current_bytecode() != Bytecode::kResumeGenerator) {
           PrintF(stderr,
