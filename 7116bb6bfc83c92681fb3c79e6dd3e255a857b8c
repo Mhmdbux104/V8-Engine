@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c50e10_a2514c22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-24T12:47:37Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b94c6e_1cc204dd",
@@ -36,6 +53,53 @@
         "startChar": 15,
         "endLine": 164,
         "endChar": 47
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21114774_6702714d",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-24T12:47:37Z",
+      "side": 1,
+      "message": "I agree this seems like the better option.",
+      "parentUuid": "c6b94c6e_1cc204dd",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cd8291_8c8eb080",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-24T12:47:37Z",
+      "side": 1,
+      "message": "Should epoch tracking move to HeapBase as well?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 13
       },
       "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
