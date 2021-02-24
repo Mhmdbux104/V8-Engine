@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dab60ba_0b4c8125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-02-24T23:31:53Z",
+      "side": 1,
+      "message": "Hi Toon,\n\nCould you please take a look? This is nearly identical to the code you reviewed previously, but without the part that changes the inheritance hierarchy of ScopeInfo. Also, a couple of places have to say FixedArray::kHeaderSize instead of HeapObject::kHeaderSize to account for the fact that there is still a \u0027length\u0027 field present. I hope that by relanding the runtime part of my previous change without the heap part, I can more easily find out which part caused a perf regression (chromium:1179757).\n\nThanks!",
+      "revId": "6a02c4bf1f62b373c51ed5205621d3bafcadee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
