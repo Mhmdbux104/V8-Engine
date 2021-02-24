@@ -16,6 +16,14 @@ namespace cppgc {
 
 namespace internal {
 
+class UnsafeTagCtor {
+ private:
+  UnsafeTagCtor() = default;
+  template <typename T, typename WeaknessPolicy, typename LocationPolicy,
+            typename CheckingPolicy>
+  friend class BasicCrossThreadPersistent;
+};
+
 template <typename T, typename WeaknessPolicy, typename LocationPolicy,
           typename CheckingPolicy>
 class BasicCrossThreadPersistent final : public PersistentBase,
@@ -42,6 +50,17 @@ class BasicCrossThreadPersistent final : public PersistentBase,
 
   BasicCrossThreadPersistent(  // NOLINT
       T* raw, const SourceLocation& loc = SourceLocation::Current())
+      : PersistentBase(raw), LocationPolicy(loc) {
+    if (!IsValid(raw)) return;
+    PersistentRegionLock guard;
+    PersistentRegion& region = this->GetPersistentRegion(raw);
+    SetNode(region.AllocateNode(this, &Trace));
+    this->CheckPointer(raw);
+  }
+
+  BasicCrossThreadPersistent(  // NOLINT
+      UnsafeTagCtor, T* raw,
+      const SourceLocation& loc = SourceLocation::Current())
       : PersistentBase(raw), LocationPolicy(loc) {
     if (!IsValid(raw)) return;
     PersistentRegion& region = this->GetPersistentRegion(raw);
@@ -228,7 +247,7 @@ class BasicCrossThreadPersistent final : public PersistentBase,
     PersistentRegionLock guard;
     return BasicCrossThreadPersistent<U, OtherWeaknessPolicy,
                                       OtherLocationPolicy, OtherCheckingPolicy>(
-        static_cast<U*>(Get()));
+        UnsafeTagCtor(), static_cast<U*>(Get()));
   }
 
   template <typename U = T,
