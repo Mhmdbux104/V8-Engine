@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6bfd07_a2ddf3c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-24T11:11:19Z",
+      "side": 1,
+      "message": "ptal.\n\nThis should not affect semantics but make it clear where and when AssignUnsafe can be used.",
+      "revId": "76007494ac2813961a455b258c81705036997025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
