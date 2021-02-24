@@ -24,6 +24,7 @@
 
 #include "include/libplatform/libplatform.h"
 #include "include/libplatform/v8-tracing.h"
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
 #include "src/api/api-inl.h"
@@ -2423,12 +2424,23 @@ Local<String> Shell::Stringify(Isolate* isolate, Local<Value> value) {
   return result.ToLocalChecked().As<String>();
 }
 
+void SlowAdd(const FunctionCallbackInfo<Value>& args) {
+}
+
+uint32_t FastAdd(uint32_t a, uint32_t b) {
+  return a + b;
+}
+
 Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
   Local<ObjectTemplate> global_template = ObjectTemplate::New(isolate);
   global_template->Set(Symbol::GetToStringTag(isolate),
                        String::NewFromUtf8Literal(isolate, "global"));
   global_template->Set(isolate, "version",
                        FunctionTemplate::New(isolate, Version));
+
+  auto c_func = v8::CFunction::Make(FastAdd);
+  global_template->Set(isolate, "addFastCall",
+                       FunctionTemplate::New(isolate, SlowAdd, {}, {}, {}, {}, {}, &c_func));
 
   global_template->Set(isolate, "print", FunctionTemplate::New(isolate, Print));
   global_template->Set(isolate, "printErr",
