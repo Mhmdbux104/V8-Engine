@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f6f75b_7f54b286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T13:20:54Z",
+      "side": 1,
+      "message": "Turns out, I had a bit of a misunderstanding of how the graph looks like for loops with breaks. Thanks for the answers!\n\nLGTM\n",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "124f5f70_b4c36776",
