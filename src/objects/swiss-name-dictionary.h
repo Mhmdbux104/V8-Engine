@@ -68,9 +68,21 @@ namespace internal {
 //       contains the number of the bucket representing the i-th entry of the
 //       table in enumeration order. Entries may contain unitialized data if the
 //       corresponding bucket  hasn't been used before.
-class SwissNameDictionary : public HeapObject {
+class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
  public:
   using Group = swiss_table::Group;
+
+  template <typename LocalIsolate>
+  inline static Handle<SwissNameDictionary> Add(
+      LocalIsolate* isolate, Handle<SwissNameDictionary> table,
+      Handle<Name> key, Handle<Object> value, PropertyDetails details,
+      InternalIndex* entry_out = nullptr);
+
+  static Handle<SwissNameDictionary> Shrink(Isolate* isolate,
+                                            Handle<SwissNameDictionary> table);
+
+  static Handle<SwissNameDictionary> DeleteEntry(
+      Isolate* isolate, Handle<SwissNameDictionary> table, InternalIndex entry);
 
   template <typename LocalIsolate>
   inline InternalIndex FindEntry(LocalIsolate* isolate, Object key);
@@ -100,8 +112,25 @@ class SwissNameDictionary : public HeapObject {
   inline int Capacity();
   inline int UsedCapacity();
 
+  // "Strict" in the sense that it guarantees that all used/initialized memory
+  // in the old table is copied as-is to the new table. In particular, no kind
+  // of tidying up is performed.
+  bool DebugEquals(SwissNameDictionary other);
+
+  // Copy operation for debugging purposes. Guarantees that DebugEquals equals
+  // holds for the old table and its copy.
+  static Handle<SwissNameDictionary> DebugShallowCopy(
+      Isolate* isolate, Handle<SwissNameDictionary> table);
+
   template <typename LocalIsolate>
   void Initialize(LocalIsolate* isolate, ByteArray meta_table, int capacity);
+
+  template <typename LocalIsolate>
+  static Handle<SwissNameDictionary> Rehash(LocalIsolate* isolate,
+                                            Handle<SwissNameDictionary> table,
+                                            int new_capacity);
+
+  void RehashInplace(Isolate* isolate);
 
   inline void SetHash(int hash);
   inline int Hash();
@@ -168,6 +197,10 @@ class SwissNameDictionary : public HeapObject {
   // Indicates that IterateEntries() returns entries ordered.
   static constexpr bool kIsOrderedDictionaryType = true;
 
+  // Only used in CSA/Torque, where indices are actual integers. In C++,
+  // InternalIndex::NotFound() is always used instead.
+  static constexpr int kNotFoundSentinel = -1;
+
   static const int kGroupWidth = Group::kWidth;
 
   class BodyDescriptor;
@@ -210,6 +243,7 @@ class SwissNameDictionary : public HeapObject {
   void SwissNameDictionaryVerify(Isolate* isolate, bool slow_checks);
 #endif
   DECL_VERIFIER(SwissNameDictionary)
+
   DECL_PRINTER(SwissNameDictionary)
   DECL_CAST(SwissNameDictionary)
   OBJECT_CONSTRUCTORS(SwissNameDictionary, HeapObject);
@@ -217,6 +251,10 @@ class SwissNameDictionary : public HeapObject {
  private:
   using ctrl_t = swiss_table::ctrl_t;
   using Ctrl = swiss_table::Ctrl;
+
+  template <typename LocalIsolate>
+  inline static Handle<SwissNameDictionary> EnsureGrowable(
+      LocalIsolate* isolate, Handle<SwissNameDictionary> table);
 
   // Returns table of byte-encoded PropertyDetails (without enumeration index
   // stored in PropertyDetails).
@@ -234,6 +272,13 @@ class SwissNameDictionary : public HeapObject {
   inline Object KeyAt(int entry);
 
   inline bool ToKey(ReadOnlyRoots roots, int entry, Object* out_key);
+
+  inline int FindFirstEmpty(uint32_t hash);
+  // Adds |key| ->  (|value|, |details|) as a new mapping to the table, which
+  // must have sufficient room. Returns the entry (= bucket) used by the new
+  // mapping. Does not update the number of present entries or the
+  // enumeration table.
+  inline int AddInternal(Name key, Object value, PropertyDetails details);
 
   // Use |set_ctrl| for modifications whenever possible, since that function
   // correctly maintains the copy of the first group at the end of the ctrl
