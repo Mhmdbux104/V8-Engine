@@ -35,6 +35,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bd3917_cab0e56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-24T08:36:35Z",
+      "side": 1,
+      "message": "LGTM on inspector and debugger changes, and general approach.\n\nI try to avoid `module` as variable name due to syntax highlighting.",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc824ae9_90d162ec",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-24T08:36:35Z",
+      "side": 1,
+      "message": "Nit: Please use `module_object` instead of `module`",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e720999_c19355f8",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-24T08:36:35Z",
+      "side": 1,
+      "message": "Nit: Please use `module_object` instead of `module`",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531d99e0_55d333b5",
@@ -100,6 +151,23 @@
         "endLine": 812,
         "endChar": 40
       },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e348f6e_baeedeee",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-02-24T08:36:35Z",
+      "side": 1,
+      "message": "Nit: Can you name this `module_object`? Many tools will highlight `module` as keyword and that\u0027s confusing me :-)",
       "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
