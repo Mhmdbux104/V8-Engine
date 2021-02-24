@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b183f9a8_4a318c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-24T12:25:39Z",
+      "side": 1,
+      "message": "Hi Georg,\nHere is a fix for the issue you mentioned. Thanks for the look,\n--Michael",
+      "revId": "f5541b8f177d829250f9d41a03c8e079584aa030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
