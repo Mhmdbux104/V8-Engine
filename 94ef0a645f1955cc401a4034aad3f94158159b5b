@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1413d529_bba35fb1",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I fully understand the question:\nEnsureGrowable guarantees that |table| has room for one more element (this is checked by AddInternal), which also means that the enumeration table is guaranteed to have room for MaxUsableCapacity(table-\u003eCapacity()) entries (whose size depends on table-\u003eCapacity(), which is the maximum value |new_enum_index| can have.\n\nAs a final safety net, SetMetaTableField and GetMetaTableField have DCHECKs that catch OOB accesses to the meta table. This happens after all the pointer calculations are done and uses the length stored in the ByteArray itself.",
+      "parentUuid": "bf461e73_727a7db1",
+      "range": {
+        "startLine": 502,
+        "startChar": 23,
+        "endLine": 502,
+        "endChar": 32
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75bfa002_bfbcb495",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 3
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "499636aa_b438cf9a",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75bfa002_bfbcb495",
+      "range": {
+        "startLine": 535,
+        "startChar": 32,
+        "endLine": 535,
+        "endChar": 34
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226a6ccc_cd7299f6",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08564da_4f5e1764",
+      "range": {
+        "startLine": 535,
+        "startChar": 61,
+        "endLine": 535,
+        "endChar": 71
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dbde537_0301222f",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f129573a_2f2f7972",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dbde537_0301222f",
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1738a9_f57940ae",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-02-24T14:18:37Z",
       "side": 1,
       "message": "Yes please.",
+      "range": {
+        "startLine": 32,
+        "startChar": 62,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "426a9dd6_45def530",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1738a9_f57940ae",
       "range": {
         "startLine": 32,
         "startChar": 62,
@@ -129,6 +243,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc7cfe51_6c32cd78",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Yes, this annoys me, too. I\u0027ve added the TODO.\n\nIn SwissNameDictionary::Add, I\u0027ve managed to move the update of the element count and the enumeration table entry next to each other, hoping that the compiler will at least find out that we don\u0027t need to check the capacity twice. However, I\u0027m unsure if the aliasing analysis is clever enough to realize that the value of Capacity() cannot change between the two operations.\n\n\nIn general, one solution may be to have two versions of each operation that needs to read/write to the meta table (e.g., Add, Rehash, Delete, but not FindEntry, which was carefully designed not to need this):\n\na) A private version which has a template argument describing the meta table entry size (and passes this on to all helpers it calls) and\n\nb) A public version contains logic similar to SetMetaTableField and chooses the right template argument to pass to the a) version of itself.\n\nOf course this would increase code size, as we would suddenly have 3 versions of all functions that need to know the meta table entry size (or call a function needing to know that). In particular, given that for example Add is an inline function, we would suddenly have to inline all three versions at each call site. So we may decide to only inline the b) versions, but make the a) versions non-inlined. \n\nBut it would guarantee that for each dictionary operation, we only ever do the branching once.",
+      "parentUuid": "649135b5_a583ce9b",
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df42ef98_b764aaeb",
         "filename": "src/objects/swiss-name-dictionary.cc",
         "patchSetId": 3
@@ -140,6 +272,30 @@
       "writtenOn": "2021-02-24T14:18:37Z",
       "side": 1,
       "message": "Yes please.",
+      "range": {
+        "startLine": 80,
+        "startChar": 45,
+        "endLine": 80,
+        "endChar": 76
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae1850e_a9cb418e",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df42ef98_b764aaeb",
       "range": {
         "startLine": 80,
         "startChar": 45,
@@ -163,6 +319,30 @@
       "writtenOn": "2021-02-24T14:18:37Z",
       "side": 1,
       "message": "Yes please.",
+      "range": {
+        "startLine": 82,
+        "startChar": 60,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "94ef0a645f1955cc401a4034aad3f94158159b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7ac5de_6f8eabb5",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-02-24T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4aaf217_4fb7c64e",
       "range": {
         "startLine": 82,
         "startChar": 60,
