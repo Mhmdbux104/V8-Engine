@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520a9727_fec02f36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3394,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-24T10:37:53Z",
+      "side": 0,
+      "message": "The very first CLs that we did were not keeping a fallback for BytecodeArray. These were the last methods which used BytecodeArrayData. Should we remove BytecodeArrayData? Seems to be unused now",
+      "range": {
+        "startLine": 3394,
+        "startChar": 9,
+        "endLine": 3394,
+        "endChar": 13
+      },
+      "revId": "d4cc38a40cf9180957de1b04c6a7e0c2c13a8558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
