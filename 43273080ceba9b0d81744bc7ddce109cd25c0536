@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00756c7f_f208b506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-24T07:14:34Z",
+      "side": 1,
+      "message": "Not only flags, but anything that we set on FunctionTemplateInfo. Ulan, do I understand correctly that we don\u0027t allow the embedder to change a v8::FunctionTemplate after calling its GetFunction method?",
+      "parentUuid": "24a6ab43_270f011d",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf660a42_a02de931",
