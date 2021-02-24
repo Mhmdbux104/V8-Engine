@@ -33,6 +33,41 @@
       "message": "Thanks for the effort, LGTM from the point of view of keeping the existing logic of the method.\n\nCould you point to any data what this optimization is improving particularly (ideally in the CL description)? From a readability point of view, it\u0027s cleaner in the new way, but it\u0027s not consistent with the OwnedBy overload that takes 2 nodes, so some data could motivate the inconsistency.",
       "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07276351_3998390e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304488
+      },
+      "writtenOn": "2021-02-24T09:28:58Z",
+      "side": 1,
+      "message": "Thank you very much for reviewing this. I did make some comparison of this change using some of the benchmarks like octane .etc. But I didn\u0027t see significant change in the results. I think it\u0027s because this change is quite minor so no obvious impact is observed. So I changed to add some logs to gather its impact. It shows when running the octane benchmark under v8. It can save more than 1.6 million bitwise OR operations. \n\nThe Node::OwnedBy(Node const* owner1, Node const* owner2) method has to record whether it finds owner1 and owner2, so it uses a mask. But this method only cares about one owner, so we can save it to not use a mask. The benefit may be not noticeable in a fast machine but I think maybe this is still a positive change for the code. What do you think?",
+      "parentUuid": "80f1e68c_c4c2ce0e",
+      "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0431812_15fa5f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304488
+      },
+      "writtenOn": "2021-02-24T09:28:58Z",
+      "side": 1,
+      "message": "Thanks for review, I added some comments, PTAL.",
+      "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
