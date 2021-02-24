@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "922c981f_7ac9b6f6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19762abb_0fe92e57",
+      "range": {
+        "startLine": 1538,
+        "startChar": 10,
+        "endLine": 1538,
+        "endChar": 16
+      },
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba3bca6_21dc44fb",
@@ -112,6 +136,24 @@
       "side": 1,
       "message": "might be something like needing one more GC because of a weak ref somewhere; I wouldn\u0027t worry about it.",
       "parentUuid": "fba3bca6_21dc44fb",
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7871b825_22ed14ad",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-after-gc.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:33:43Z",
+      "side": 1,
+      "message": "Ok!",
+      "parentUuid": "49d8c818_bd90df52",
       "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
