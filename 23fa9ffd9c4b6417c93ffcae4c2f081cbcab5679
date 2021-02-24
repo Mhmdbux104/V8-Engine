@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cba5de_6abaddec",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T16:11:26Z",
+      "side": 0,
+      "message": "This seems incorrect: The guard must be around both, the deref and the creation, to ensure that we do not loose the object in-between (in case of weak refs).",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 24
+      },
+      "revId": "23fa9ffd9c4b6417c93ffcae4c2f081cbcab5679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
