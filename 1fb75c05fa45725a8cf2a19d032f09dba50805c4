@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9276a39e_a430bc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:04:15Z",
+      "side": 1,
+      "message": "Hi Leszek, hi Benedikt,\n\nI updated the code and also added a few comments, pt(another)l!",
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba3bca6_21dc44fb",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-after-gc.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:04:15Z",
+      "side": 1,
+      "message": "I\u0027ve added a third case where we have a mixture, and we ask for the all breakpoints in that script. The top-level is removed, and A is kept after the GC call (even if there\u0027s no closure..?)).",
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

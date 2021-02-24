@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafbfa25_8e44d7ab",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:04:15Z",
+      "side": 1,
+      "message": "Changed according to what we said:\n\n1. check if there\u0027s a candidate that subsumes the range\n2. recompile if top level hasn\u0027t been recompiled (we could directly recompile the top level functions after we know that there\u0027s no candidate that subsumes the range. However, we can skip those cases where the request contains a range that is bigger than the function itself, and where the top level function actually exists)",
+      "parentUuid": "62c93206_7941dc4d",
+      "range": {
+        "startLine": 1536,
+        "startChar": 8,
+        "endLine": 1536,
+        "endChar": 30
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fae56d7_d46f2340",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "I think checking this makes sense, but in that case let\u0027s make it a CHECK (full CHECK rather than DCHECK) rather than an if statement.",
       "parentUuid": "5cc29ee0_2a7fc6e2",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 34
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2504bc_0031abf3",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-02-24T13:04:15Z",
+      "side": 1,
+      "message": "Thinking about this again after reading your other comment, if there might be no debuggable function (asm.js) code, then we might run into this block again, and hit the CHECK if there would be one? For that case, isn\u0027t it better to keep the if case check?",
+      "parentUuid": "fc72a89b_05657e50",
       "range": {
         "startLine": 1541,
         "startChar": 6,
