@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5386e293_2b517349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-24T08:17:33Z",
+      "side": 1,
+      "message": "Actually I\u0027m not sure we can correctly optimize in that case. I\u0027ll chat with Toon about it.",
+      "parentUuid": "37f82fa2_ee80cb7b",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf660a42_a02de931",
         "filename": "src/api/api.cc",
         "patchSetId": 18
