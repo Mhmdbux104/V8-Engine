@@ -559,12 +559,14 @@ class V8_NODISCARD BytecodeGenerator::RegisterAllocationScope final {
  public:
   explicit RegisterAllocationScope(BytecodeGenerator* generator)
       : generator_(generator),
-        outer_next_register_index_(
-            generator->register_allocator()->next_register_index()) {}
+        outer_next_low_register_index_(
+            generator->register_allocator()->next_low_register_index()),
+        outer_next_high_register_index_(
+            generator->register_allocator()->next_high_register_index()) {}
 
   ~RegisterAllocationScope() {
     generator_->register_allocator()->ReleaseRegisters(
-        outer_next_register_index_);
+        outer_next_low_register_index_, outer_next_high_register_index_);
   }
 
   RegisterAllocationScope(const RegisterAllocationScope&) = delete;
@@ -574,7 +576,8 @@ class V8_NODISCARD BytecodeGenerator::RegisterAllocationScope final {
 
  private:
   BytecodeGenerator* generator_;
-  int outer_next_register_index_;
+  int outer_next_low_register_index_;
+  int outer_next_high_register_index_;
 };
 
 class V8_NODISCARD BytecodeGenerator::AccumulatorPreservingScope final {
@@ -1128,7 +1131,8 @@ BytecodeGenerator::BytecodeGenerator(
     : zone_(compile_zone),
       builder_(zone(), info->num_parameters_including_this(),
                info->scope()->num_stack_slots(), info->feedback_vector_spec(),
-               info->SourcePositionRecordingMode()),
+               info->SourcePositionRecordingMode(),
+               info->literal()->CanSuspend()),
       info_(info),
       ast_string_constants_(ast_string_constants),
       closure_scope_(info->scope()),
@@ -2315,7 +2319,9 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
 
   {
     RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    RegisterList args = register_allocator()->NewGrowableRegisterList(
+        ClassBoilerplate::kFirstDynamicArgumentIndex +
+        2 * static_cast<int>(expr->public_members()->length()));
 
     Register class_boilerplate = register_allocator()->GrowRegisterList(&args);
     Register class_constructor_in_args =
@@ -5027,7 +5033,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   // receiver / argument visiting and we can end up with memory leaks due to
   // registers keeping objects alive.
   Register callee = register_allocator()->NewRegister();
-  RegisterList args = register_allocator()->NewGrowableRegisterList();
+  RegisterList args = register_allocator()->NewGrowableRegisterList(
+      1 + static_cast<int>(expr->arguments()->length()));
 
   bool implicit_undefined_receiver = false;
   // When a call contains a spread, a Call AST node is only created if there is
@@ -5231,7 +5238,8 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
     VisitForRegisterValue(super->new_target_var(), construct_args[2]);
     builder()->CallJSRuntime(Context::REFLECT_CONSTRUCT_INDEX, construct_args);
   } else {
-    RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
+    RegisterList args_regs = register_allocator()->NewGrowableRegisterList(
+        static_cast<int>(args->length()));
     VisitArguments(args, &args_regs);
 
     // Check if the constructor is in fact a constructor.
@@ -5297,7 +5305,8 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
 
 void BytecodeGenerator::VisitCallNew(CallNew* expr) {
   Register constructor = VisitForRegisterValue(expr->expression());
-  RegisterList args = register_allocator()->NewGrowableRegisterList();
+  RegisterList args = register_allocator()->NewGrowableRegisterList(
+      static_cast<int>(expr->arguments()->length()));
   VisitArguments(expr->arguments(), &args);
 
   // The accumulator holds new target which is the same as the
@@ -5315,12 +5324,14 @@ void BytecodeGenerator::VisitCallNew(CallNew* expr) {
 
 void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
   if (expr->is_jsruntime()) {
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    RegisterList args = register_allocator()->NewGrowableRegisterList(
+        static_cast<int>(expr->arguments()->length()));
     VisitArguments(expr->arguments(), &args);
     builder()->CallJSRuntime(expr->context_index(), args);
   } else {
     // Evaluate all arguments to the runtime call.
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
+    RegisterList args = register_allocator()->NewGrowableRegisterList(
+        static_cast<int>(expr->arguments()->length()));
     VisitArguments(expr->arguments(), &args);
     Runtime::FunctionId function_id = expr->function()->function_id;
     builder()->CallRuntime(function_id, args);

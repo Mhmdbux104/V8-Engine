@@ -43,7 +43,8 @@ class RegisterTransferWriter final
 BytecodeArrayBuilder::BytecodeArrayBuilder(
     Zone* zone, int parameter_count, int locals_count,
     FeedbackVectorSpec* feedback_vector_spec,
-    SourcePositionTableBuilder::RecordingMode source_position_mode)
+    SourcePositionTableBuilder::RecordingMode source_position_mode,
+    bool can_suspend)
     : zone_(zone),
       feedback_vector_spec_(feedback_vector_spec),
       bytecode_generated_(false),
@@ -51,7 +52,7 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
       handler_table_builder_(zone),
       parameter_count_(parameter_count),
       local_register_count_(locals_count),
-      register_allocator_(fixed_register_count()),
+      register_allocator_(fixed_register_count(), can_suspend),
       bytecode_array_writer_(zone, &constant_array_builder_,
                              source_position_mode),
       register_optimizer_(nullptr) {
@@ -61,6 +62,7 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
   if (FLAG_ignition_reo) {
     register_optimizer_ = zone->New<BytecodeRegisterOptimizer>(
         zone, &register_allocator_, fixed_register_count(), parameter_count,
+        register_allocator_.reserved_temps(),
         zone->New<RegisterTransferWriter>(this));
   }
 }
@@ -78,7 +80,7 @@ Register BytecodeArrayBuilder::Receiver() const {
 
 Register BytecodeArrayBuilder::Local(int index) const {
   DCHECK_LT(index, locals_count());
-  return Register(index);
+  return register_allocator()->RegisterForLocal(index);
 }
 
 template <typename LocalIsolate>

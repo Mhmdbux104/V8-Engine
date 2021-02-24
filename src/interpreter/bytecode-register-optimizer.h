@@ -37,6 +37,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   BytecodeRegisterOptimizer(Zone* zone,
                             BytecodeRegisterAllocator* register_allocator,
                             int fixed_registers_count, int parameter_count,
+                            int reserved_temps_count,
                             BytecodeWriter* bytecode_writer);
   ~BytecodeRegisterOptimizer() override = default;
   BytecodeRegisterOptimizer(const BytecodeRegisterOptimizer&) = delete;
@@ -156,7 +157,11 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void GrowRegisterMap(Register reg);
 
   bool RegisterIsTemporary(Register reg) const {
-    return reg >= temporary_base_;
+    return RegisterIsTemporary(reg, locals_base_, temporary_base_);
+  }
+  static bool RegisterIsTemporary(Register reg, Register locals_base,
+                                  Register temporary_base) {
+    return (reg.index() >= 0 && reg < locals_base) || reg >= temporary_base;
   }
 
   bool RegisterIsObservable(Register reg) const {
@@ -188,6 +193,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   const Register accumulator_;
   RegisterInfo* accumulator_info_;
+  const Register locals_base_;
   const Register temporary_base_;
   int max_register_index_;
 

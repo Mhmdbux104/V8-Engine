@@ -41,7 +41,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
       Zone* zone, int parameter_count, int locals_count,
       FeedbackVectorSpec* feedback_vector_spec = nullptr,
       SourcePositionTableBuilder::RecordingMode source_position_mode =
-          SourcePositionTableBuilder::RECORD_SOURCE_POSITIONS);
+          SourcePositionTableBuilder::RECORD_SOURCE_POSITIONS,
+      bool can_suspend = false);
 
   BytecodeArrayBuilder(const BytecodeArrayBuilder&) = delete;
   BytecodeArrayBuilder& operator=(const BytecodeArrayBuilder&) = delete;

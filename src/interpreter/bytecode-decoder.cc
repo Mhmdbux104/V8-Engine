@@ -30,7 +30,8 @@ RegisterList BytecodeDecoder::DecodeRegisterListOperand(
     OperandScale operand_scale) {
   Register first_reg =
       DecodeRegisterOperand(operand_start, operand_type, operand_scale);
-  return RegisterList(first_reg.index(), static_cast<int>(count));
+  return RegisterList(first_reg.index(), static_cast<int>(count),
+                      static_cast<int>(count));
 }
 
 // static

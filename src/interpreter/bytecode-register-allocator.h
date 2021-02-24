@@ -25,39 +25,67 @@ class BytecodeRegisterAllocator final {
     virtual void RegisterListFreeEvent(RegisterList reg_list) = 0;
   };
 
-  explicit BytecodeRegisterAllocator(int start_index)
-      : next_register_index_(start_index),
-        max_register_count_(start_index),
+  BytecodeRegisterAllocator(int num_locals, bool can_suspend)
+      : reserved_temps_(TempsToReserve(num_locals, can_suspend)),
+        next_low_register_index_(0),
+        next_high_register_index_(num_locals + reserved_temps_),
+        max_register_count_(num_locals + reserved_temps_),
         observer_(nullptr) {}
   ~BytecodeRegisterAllocator() = default;
   BytecodeRegisterAllocator(const BytecodeRegisterAllocator&) = delete;
   BytecodeRegisterAllocator& operator=(const BytecodeRegisterAllocator&) =
       delete;
 
+  static int TempsToReserve(int num_locals, bool can_suspend) {
+    // Suspendable functions (async and generators) would run the risk of
+    // unnecessarily keeping alive values in the reserved temp registers, so
+    // we don't reserve any temps for those functions.
+    return (!can_suspend &&
+            num_locals >= FLAG_ignition_temp_register_reservation_min_locals)
+               ? FLAG_ignition_reserved_temp_registers
+               : 0;
+  }
+
   // Returns a new register.
-  Register NewRegister() {
-    Register reg(next_register_index_++);
-    max_register_count_ = std::max(next_register_index_, max_register_count_);
+  Register NewRegister(bool allow_low_temps = true) {
+    int& index = (allow_low_temps && reserved_temps_ > next_low_register_index_)
+                     ? next_low_register_index_
+                     : next_high_register_index_;
+    Register reg(index++);
+    max_register_count_ = std::max(index, max_register_count_);
     if (observer_) {
       observer_->RegisterAllocateEvent(reg);
     }
     return reg;
   }
 
+  Register RegisterForLocal(int index) const {
+    return Register(index + reserved_temps_);
+  }
+
   // Returns a consecutive list of |count| new registers.
   RegisterList NewRegisterList(int count) {
-    RegisterList reg_list(next_register_index_, count);
-    next_register_index_ += count;
-    max_register_count_ = std::max(next_register_index_, max_register_count_);
+    int available_reserved_temps = reserved_temps_ - next_low_register_index_;
+    int& start_index = available_reserved_temps >= count
+                           ? next_low_register_index_
+                           : next_high_register_index_;
+    RegisterList reg_list(start_index, count, count);
+    start_index += count;
+    max_register_count_ = std::max(start_index, max_register_count_);
     if (observer_) {
       observer_->RegisterListAllocateEvent(reg_list);
     }
     return reg_list;
   }
 
-  // Returns a growable register list.
-  RegisterList NewGrowableRegisterList() {
-    RegisterList reg_list(next_register_index_, 0);
+  // Returns a growable register list, which can grow up to the specified
+  // amount.
+  RegisterList NewGrowableRegisterList(int max_count) {
+    int available_reserved_temps = reserved_temps_ - next_low_register_index_;
+    int start_index = available_reserved_temps >= max_count
+                          ? next_low_register_index_
+                          : next_high_register_index_;
+    RegisterList reg_list(start_index, 0, max_count);
     return reg_list;
   }
 
@@ -67,8 +95,10 @@ class BytecodeRegisterAllocator final {
   // Note: no other new registers must be currently allocated since the register
   // list was originally allocated.
   Register GrowRegisterList(RegisterList* reg_list) {
-    Register reg(NewRegister());
     reg_list->IncrementRegisterCount();
+    bool using_reserved_temps =
+        reg_list->last_register().index() < reserved_temps_;
+    Register reg(NewRegister(using_reserved_temps));
     // If the following CHECK fails then a register was allocated (and not
     // freed) between the creation of the RegisterList and this call to add a
     // Register.
@@ -76,32 +106,52 @@ class BytecodeRegisterAllocator final {
     return reg;
   }
 
-  // Release all registers above |register_index|.
-  void ReleaseRegisters(int register_index) {
-    int count = next_register_index_ - register_index;
-    next_register_index_ = register_index;
+  // Release all registers above the given indices, for the low and high blocks
+  // of temporary registers.
+  void ReleaseRegisters(int low_register_index, int high_register_index) {
+    int count = next_low_register_index_ - low_register_index;
+    next_low_register_index_ = low_register_index;
     if (observer_) {
-      observer_->RegisterListFreeEvent(RegisterList(register_index, count));
+      observer_->RegisterListFreeEvent(
+          RegisterList(low_register_index, count, count));
+    }
+    count = next_high_register_index_ - high_register_index;
+    next_high_register_index_ = high_register_index;
+    if (observer_) {
+      observer_->RegisterListFreeEvent(
+          RegisterList(high_register_index, count, count));
     }
   }
 
   // Returns true if the register |reg| is a live register.
   bool RegisterIsLive(Register reg) const {
-    return reg.index() < next_register_index_;
+    DCHECK_GE(reg.index(), 0);  // Only valid for locals, not arguments.
+    return reg.index() < reserved_temps_
+               ? reg.index() < next_low_register_index_
+               : reg.index() < next_high_register_index_;
   }
 
   // Returns a register list for all currently live registers.
   RegisterList AllLiveRegisters() const {
-    return RegisterList(0, next_register_index());
+    // This is used to save the current state in generator functions.
+    // Saving reserved temporaries could cause leaks, so we don't reserve any
+    // low registers for temporaries in async or generator functions.
+    DCHECK_EQ(reserved_temps_, 0);
+    return RegisterList(0, next_high_register_index(),
+                        next_high_register_index());
   }
 
   void set_observer(Observer* observer) { observer_ = observer; }
 
-  int next_register_index() const { return next_register_index_; }
+  int reserved_temps() const { return reserved_temps_; }
+  int next_low_register_index() const { return next_low_register_index_; }
+  int next_high_register_index() const { return next_high_register_index_; }
   int maximum_register_count() const { return max_register_count_; }
 
  private:
-  int next_register_index_;
+  int reserved_temps_;
+  int next_low_register_index_;
+  int next_high_register_index_;
   int max_register_count_;
   Observer* observer_;
 };

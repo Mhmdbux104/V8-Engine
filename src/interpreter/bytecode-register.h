@@ -120,21 +120,20 @@ class V8_EXPORT_PRIVATE Register final {
 
 class RegisterList {
  public:
-  RegisterList()
-      : first_reg_index_(Register::invalid_value().index()),
-        register_count_(0) {}
-  explicit RegisterList(Register r) : RegisterList(r.index(), 1) {}
+  RegisterList() : RegisterList(Register::invalid_value().index(), 0, 0) {}
+  explicit RegisterList(Register r) : RegisterList(r.index(), 1, 1) {}
 
   // Returns a new RegisterList which is a truncated version of this list, with
-  // |count| registers.
+  // |count| registers. The new RegisterList is not growable.
   const RegisterList Truncate(int new_count) {
     DCHECK_GE(new_count, 0);
     DCHECK_LT(new_count, register_count_);
-    return RegisterList(first_reg_index_, new_count);
+    return RegisterList(first_reg_index_, new_count, new_count);
   }
   const RegisterList PopLeft() {
     DCHECK_GE(register_count_, 0);
-    return RegisterList(first_reg_index_ + 1, register_count_ - 1);
+    return RegisterList(first_reg_index_ + 1, register_count_ - 1,
+                        register_count_ - 1);
   }
 
   const Register operator[](size_t i) const {
@@ -159,14 +158,27 @@ class RegisterList {
   friend class BytecodeUtils;
   friend class BytecodeArrayIterator;
 
-  RegisterList(int first_reg_index, int register_count)
-      : first_reg_index_(first_reg_index), register_count_(register_count) {}
+  RegisterList(int first_reg_index, int register_count, int max_count)
+      : first_reg_index_(first_reg_index),
+        register_count_(register_count)
+#ifdef DEBUG
+        ,
+        max_count_(max_count)
+#endif
+  {
+  }
 
   // Increases the size of the register list by one.
-  void IncrementRegisterCount() { register_count_++; }
+  void IncrementRegisterCount() {
+    register_count_++;
+    DCHECK_LE(register_count_, max_count_);
+  }
 
   int first_reg_index_;
   int register_count_;
+#ifdef DEBUG
+  int max_count_;  // How much it's allowed to grow.
+#endif
 };
 
 }  // namespace interpreter

@@ -160,7 +160,7 @@ RegisterList BytecodeArrayIterator::GetRegisterListOperand(
     int operand_index) const {
   Register first = GetRegisterOperand(operand_index);
   uint32_t count = GetRegisterCountOperand(operand_index + 1);
-  return RegisterList(first.index(), count);
+  return RegisterList(first.index(), count, count);
 }
 
 int BytecodeArrayIterator::GetRegisterOperandRange(int operand_index) const {

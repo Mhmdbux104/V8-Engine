@@ -569,6 +569,11 @@ DEFINE_BOOL(trace_ignition_dispatches, false,
 DEFINE_STRING(trace_ignition_dispatches_output_file, nullptr,
               "the file to which the bytecode handler dispatch table is "
               "written (by default, the table is not written to a file)")
+DEFINE_INT(ignition_reserved_temp_registers, 6,
+           "how many low-numbered registers to reserve for temporary values")
+DEFINE_INT(
+    ignition_temp_register_reservation_min_locals, 13,
+    "how many locals a function must have to get reserved temp registers")
 
 DEFINE_BOOL(trace_track_allocation_sites, false,
             "trace the tracking of allocation sites")

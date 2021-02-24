@@ -59,7 +59,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   RegisterInfo* GetEquivalentToMaterialize();
 
   // Marks all temporary registers of the equivalence set as unmaterialized.
-  void MarkTemporariesAsUnmaterialized(Register temporary_base);
+  void MarkTemporariesAsUnmaterialized(Register locals_base,
+                                       Register temporary_base);
 
   // Get an equivalent register. Returns this if none exists.
   RegisterInfo* GetEquivalent();
@@ -197,12 +198,14 @@ BytecodeRegisterOptimizer::RegisterInfo::GetEquivalentToMaterialize() {
 }
 
 void BytecodeRegisterOptimizer::RegisterInfo::MarkTemporariesAsUnmaterialized(
-    Register temporary_base) {
-  DCHECK(this->register_value() < temporary_base);
+    Register locals_base, Register temporary_base) {
+  DCHECK(!RegisterIsTemporary(this->register_value(), locals_base,
+                              temporary_base));
   DCHECK(this->materialized());
   RegisterInfo* visitor = this->next_;
   while (visitor != this) {
-    if (visitor->register_value() >= temporary_base) {
+    if (RegisterIsTemporary(visitor->register_value(), locals_base,
+                            temporary_base)) {
       visitor->set_materialized(false);
     }
     visitor = visitor->next_;
@@ -216,11 +219,12 @@ BytecodeRegisterOptimizer::RegisterInfo::GetEquivalent() {
 
 BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
     Zone* zone, BytecodeRegisterAllocator* register_allocator,
-    int fixed_registers_count, int parameter_count,
+    int fixed_registers_count, int parameter_count, int reserved_temps_count,
     BytecodeWriter* bytecode_writer)
     : accumulator_(Register::virtual_accumulator()),
-      temporary_base_(fixed_registers_count),
-      max_register_index_(fixed_registers_count - 1),
+      locals_base_(reserved_temps_count),
+      temporary_base_(fixed_registers_count + reserved_temps_count),
+      max_register_index_(fixed_registers_count - 1 + reserved_temps_count),
       register_info_table_(zone),
       registers_needing_flushed_(zone),
       equivalence_id_(0),
@@ -237,15 +241,17 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
   register_info_table_offset_ =
       -Register::FromParameterIndex(first_slot_index, parameter_count).index();
 
-  // Initialize register map for parameters, locals, and the
+  // Initialize register map for parameters, reserved temps, locals, and the
   // accumulator.
   register_info_table_.resize(register_info_table_offset_ +
                               static_cast<size_t>(temporary_base_.index()));
   for (size_t i = 0; i < register_info_table_.size(); ++i) {
-    register_info_table_[i] = zone->New<RegisterInfo>(
-        RegisterFromRegisterInfoTableIndex(i), NextEquivalenceId(), true, true);
-    DCHECK_EQ(register_info_table_[i]->register_value().index(),
-              RegisterFromRegisterInfoTableIndex(i).index());
+    Register reg = RegisterFromRegisterInfoTableIndex(i);
+    // Reserved temps are not yet allocated.
+    bool allocated = (reg.index() >= 0 && reg < locals_base_) ? false : true;
+    register_info_table_[i] =
+        zone->New<RegisterInfo>(reg, NextEquivalenceId(), true, allocated);
+    DCHECK_EQ(register_info_table_[i]->register_value().index(), reg.index());
   }
   accumulator_info_ = GetRegisterInfo(accumulator_);
   DCHECK(accumulator_info_->register_value() == accumulator_);
@@ -410,7 +416,7 @@ void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
   if (input_is_observable) {
     // If input is observable by the debugger, mark all other temporaries
     // registers as unmaterialized so that this register is used in preference.
-    input_info->MarkTemporariesAsUnmaterialized(temporary_base_);
+    input_info->MarkTemporariesAsUnmaterialized(locals_base_, temporary_base_);
   }
 }
 
