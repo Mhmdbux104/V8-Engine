@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "496895e8_c1458abb",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-24T13:06:28Z",
+      "side": 1,
+      "message": "Should a standalone GC only finalize an existing incremental GC or finalize it and start a new atomic GC? I think the latter would be preferable (similar to calling CollectGarbage).",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 16
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6b94c6e_1cc204dd",
         "filename": "src/heap/cppgc/heap-base.cc",
         "patchSetId": 1
@@ -84,6 +107,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e383445_a9af467c",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-24T13:06:28Z",
+      "side": 1,
+      "message": "Heap now inherits Config from both HeapBase and GarbageCollector. I recall seeing something like this causing problems on msvc builds.",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26cd8291_8c8eb080",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 1
@@ -95,6 +141,30 @@
       "writtenOn": "2021-02-24T12:47:37Z",
       "side": 1,
       "message": "Should epoch tracking move to HeapBase as well?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e320d5_9586867d",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-24T13:06:28Z",
+      "side": 1,
+      "message": "I think we have to.\nStartStandAloneGarbageCollection will include roots scanning for example so epoch_++ needs to happen between finalizing a previous GC and starting a new one.\nRight now, I suspect roots scanning at the start of incremental marking will be associated with the previous GC.",
+      "parentUuid": "26cd8291_8c8eb080",
       "range": {
         "startLine": 120,
         "startChar": 4,
