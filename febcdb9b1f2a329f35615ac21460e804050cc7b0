@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44e410a_b9d293bb",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-24T07:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed967e97_cc43c35a",
+      "range": {
+        "startLine": 1954,
+        "startChar": 56,
+        "endLine": 1954,
+        "endChar": 73
+      },
+      "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8fc11ae_df390c81",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-23T13:04:20Z",
       "side": 1,
       "message": "can we get rid of kMaxArrayIndex entirely? It should always(?) be the same as kMaxElementsIndex, and I think plenty of code assumes this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 28,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "febcdb9b1f2a329f35615ac21460e804050cc7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc36c008_5c3a68f4",
+        "filename": "src/objects/js-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-24T07:46:24Z",
+      "side": 1,
+      "message": "Discussed offline: even though the values are equal, these are still slightly different concepts. E.g. when checking JSArray::length, there\u0027s a direct connection to JSArray::kMaxArrayLength, but not to JSObject::kMaxElementCount.\n\nI kept the separate constants, but went through the codebase and updated inconsistent uses.",
+      "parentUuid": "f8fc11ae_df390c81",
       "range": {
         "startLine": 141,
         "startChar": 28,
