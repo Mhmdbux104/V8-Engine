@@ -60,6 +60,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/web-snapshot/web-snapshot-serializer.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -724,6 +725,10 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       if (!HandleUnhandledPromiseRejections(isolate)) success = false;
     }
     data->realm_current_ = data->realm_switch_;
+
+    if (options.web_snapshot) {
+      i::WebSnapshotSerializer::TakeWebSnapshot(isolate, context);
+    }
   }
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
@@ -3873,6 +3878,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strcmp(argv[i], "--cpu-profiler-print") == 0) {
       options.cpu_profiler = true;
       options.cpu_profiler_print = true;
+      argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--web-snapshot") == 0) {
+      options.web_snapshot = true;
       argv[i] = nullptr;
 #ifdef V8_FUZZILLI
     } else if (strcmp(argv[i], "--no-fuzzilli-enable-builtins-coverage") == 0) {

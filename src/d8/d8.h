@@ -401,6 +401,7 @@ class ShellOptions {
       "fuzzy-module-file-extensions", true};
   DisallowReassignment<bool> enable_system_instrumentation = {
       "enable-system-instrumentation", false};
+  DisallowReassignment<bool> web_snapshot = {"web-snapshot", false};
 };
 
 class Shell : public i::AllStatic {
