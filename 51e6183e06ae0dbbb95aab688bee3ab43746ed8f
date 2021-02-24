@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35866a7a_5162bddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-24T21:01:11Z",
+      "side": 1,
+      "message": "Floating point compares are slower than integer compares.\nFor older hardware, there is no penalty switching between float and int units.\nFor new hardware which supports AVX have separate units.\nhttps://b.corp.google.com/issues/175399220 is a bug filed by Marat and has a bit more description.",
+      "parentUuid": "8e607950_6d88eb29",
+      "revId": "51e6183e06ae0dbbb95aab688bee3ab43746ed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2e3a36_c549175e",
