@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648977d7_66b67c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "GetPossibleBreakpoints lgtm (with one nit), thanks, do you want me to look at the BreakIterator changes too?",
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff649e2_a7e381fb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "nice word.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 16,
+        "endLine": 1516,
+        "endChar": 24
+      },
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19762abb_0fe92e57",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "nit: no need for a Handle here, you can just directly call:\n\n    script-\u003eshared_function_infos().Get(0)",
+      "range": {
+        "startLine": 1538,
+        "startChar": 10,
+        "endLine": 1538,
+        "endChar": 16
+      },
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba3bca6_21dc44fb",
@@ -31,6 +94,24 @@
       "writtenOn": "2021-02-24T13:04:15Z",
       "side": 1,
       "message": "I\u0027ve added a third case where we have a mixture, and we ask for the all breakpoints in that script. The top-level is removed, and A is kept after the GC call (even if there\u0027s no closure..?)).",
+      "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d8c818_bd90df52",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-after-gc.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "might be something like needing one more GC because of a weak ref somewhere; I wouldn\u0027t worry about it.",
+      "parentUuid": "fba3bca6_21dc44fb",
       "revId": "1fb75c05fa45725a8cf2a19d032f09dba50805c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

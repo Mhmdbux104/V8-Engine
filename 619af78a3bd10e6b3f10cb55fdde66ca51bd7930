@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d5ac7e_6347de6e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "candidateSubsumesRange should still be set even if the function isn\u0027t debuggable, but this if-case doesn\u0027t hurt so I\u0027m fine keeping it as a \"just in case\"",
+      "parentUuid": "fa2504bc_0031abf3",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 34
+      },
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "440f4651_148671bf",
@@ -216,6 +240,24 @@
       "side": 1,
       "message": "Yes, can change to a DCHECK_EQ. (Will wait until your response from above)",
       "parentUuid": "26b4ce73_b2c6d59e",
+      "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f5eb43_84e5ad20",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T13:14:07Z",
+      "side": 1,
+      "message": "As above, let\u0027s keep it just in case.",
+      "parentUuid": "16c30319_ff513f89",
       "revId": "619af78a3bd10e6b3f10cb55fdde66ca51bd7930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
