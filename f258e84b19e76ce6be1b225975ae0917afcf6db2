@@ -80,6 +80,30 @@
       },
       "revId": "f258e84b19e76ce6be1b225975ae0917afcf6db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e18eea_8cfd7432",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T10:03:39Z",
+      "side": 1,
+      "message": "Ah, I missed that this is \"length\" as \"index\". That\u0027s v. confusing but I guess that confusion is enshired in the language of the spec.\n\nGenerally agree on exclusive-upper-bound, IsInRange is helpful for ranged enum checks though.",
+      "parentUuid": "e88af625_53047085",
+      "range": {
+        "startLine": 336,
+        "startChar": 18,
+        "endLine": 336,
+        "endChar": 44
+      },
+      "revId": "f258e84b19e76ce6be1b225975ae0917afcf6db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
