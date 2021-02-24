@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da50d194_b3e25727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T15:15:34Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "e39e5c5884ab2b3a1136793493f92c1945622ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e699eb49_c42d65db",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T15:15:34Z",
+      "side": 1,
+      "message": "nit: since the previous block ends with `return`, you don\u0027t need this `else`.",
+      "range": {
+        "startLine": 2224,
+        "startChar": 4,
+        "endLine": 2224,
+        "endChar": 10
+      },
+      "revId": "e39e5c5884ab2b3a1136793493f92c1945622ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc8d1e6_64094b7a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T15:15:34Z",
+      "side": 1,
+      "message": "nit: If you change this to `return`, it would match the comment better, and you could drop the `else` here as well.",
+      "range": {
+        "startLine": 2243,
+        "startChar": 4,
+        "endLine": 2243,
+        "endChar": 13
+      },
+      "revId": "e39e5c5884ab2b3a1136793493f92c1945622ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237981af_8f99973f",
+        "filename": "test/intl/displaynames/getoptionsobject.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T15:15:34Z",
+      "side": 1,
+      "message": "Note that BigInts don\u0027t have to be big. `1n` or `1234n` are fine BigInts too :-)\n(No need to change this.)",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "e39e5c5884ab2b3a1136793493f92c1945622ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
