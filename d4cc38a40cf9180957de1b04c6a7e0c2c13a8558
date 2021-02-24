@@ -22,6 +22,30 @@
       },
       "revId": "d4cc38a40cf9180957de1b04c6a7e0c2c13a8558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff1222b_ca6c1aa0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-02-24T12:11:56Z",
+      "side": 0,
+      "message": "Things like parameter_count still go through the BytecodeArrayData in the default configuration. Changing that would also mean splitting the NEVER_SERIALIZED list into two, one containing the TRULY_NEVER_SERIALIZED things :) We could do that.",
+      "parentUuid": "520a9727_fec02f36",
+      "range": {
+        "startLine": 3394,
+        "startChar": 9,
+        "endLine": 3394,
+        "endChar": 13
+      },
+      "revId": "d4cc38a40cf9180957de1b04c6a7e0c2c13a8558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
