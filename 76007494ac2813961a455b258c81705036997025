@@ -16,6 +16,46 @@
       "message": "ptal.\n\nThis should not affect semantics but make it clear where and when AssignUnsafe can be used.",
       "revId": "76007494ac2813961a455b258c81705036997025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1261204b_b5bf74e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T11:23:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "76007494ac2813961a455b258c81705036997025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ac245a_66f2f4e3",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T11:23:18Z",
+      "side": 1,
+      "message": "fwiw, this version is not safe to be called from a concurrent thread if T* is kept in a raw pointer. We can leave this for now but the whole CTP story is pretty fragile :/",
+      "range": {
+        "startLine": 253,
+        "startChar": 7,
+        "endLine": 253,
+        "endChar": 13
+      },
+      "revId": "76007494ac2813961a455b258c81705036997025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
