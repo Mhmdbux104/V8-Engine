@@ -4,11 +4,15 @@
 
 #include "src/heap/safepoint.h"
 
+#include <atomic>
+
 #include "src/base/logging.h"
+#include "src/handles/handles.h"
 #include "src/handles/local-handles.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/local-heap.h"
 
 namespace v8 {
@@ -29,13 +33,7 @@ void GlobalSafepoint::EnterSafepointScope() {
   barrier_.Arm();
   DCHECK_NULL(LocalHeap::Current());
 
-  for (LocalHeap* current = local_heaps_head_; current;
-       current = current->next_) {
-    if (current->is_main_thread()) {
-      continue;
-    }
-    current->RequestSafepoint();
-  }
+  int running = 0;
 
   for (LocalHeap* current = local_heaps_head_; current;
        current = current->next_) {
@@ -43,12 +41,26 @@ void GlobalSafepoint::EnterSafepointScope() {
       continue;
     }
     DCHECK(!current->is_main_thread());
-    current->state_mutex_.Lock();
 
-    while (current->state_ == LocalHeap::ThreadState::Running) {
-      current->state_change_.Wait(&current->state_mutex_);
+    LocalHeap::ThreadState expected =
+        current->state_.load(std::memory_order_relaxed);
+
+    while (true) {
+      CHECK(expected == LocalHeap::ThreadState::Parked ||
+            expected == LocalHeap::ThreadState::Running);
+      LocalHeap::ThreadState new_state =
+          expected == LocalHeap::ThreadState::Parked
+              ? LocalHeap::ThreadState::ParkedSafepoint
+              : LocalHeap::ThreadState::SafepointRequested;
+
+      if (current->state_.compare_exchange_strong(expected, new_state)) {
+        if (expected == LocalHeap::ThreadState::Running) running++;
+        break;
+      }
     }
   }
+
+  barrier_.WaitUntilRunningThreadsInSafepoint(running);
 }
 
 void GlobalSafepoint::LeaveSafepointScope() {
@@ -62,7 +74,20 @@ void GlobalSafepoint::LeaveSafepointScope() {
     if (current->is_main_thread()) {
       continue;
     }
-    current->state_mutex_.Unlock();
+
+    LocalHeap::ThreadState state =
+        current->state_.load(std::memory_order_relaxed);
+    LocalHeap::ThreadState next;
+
+    if (state == LocalHeap::ThreadState::ParkedSafepoint) {
+      next = LocalHeap::ThreadState::Parked;
+    } else {
+      CHECK_EQ(state, LocalHeap::ThreadState::Safepoint);
+      next = LocalHeap::ThreadState::Running;
+    }
+
+    LocalHeap::ThreadState expected = state;
+    CHECK(current->state_.compare_exchange_strong(expected, next));
   }
 
   barrier_.Disarm();
@@ -70,39 +95,65 @@ void GlobalSafepoint::LeaveSafepointScope() {
   local_heaps_mutex_.Unlock();
 }
 
-void GlobalSafepoint::EnterFromThread(LocalHeap* local_heap) {
-  {
-    base::MutexGuard guard(&local_heap->state_mutex_);
-    DCHECK_EQ(local_heap->state_, LocalHeap::ThreadState::Running);
-    local_heap->state_ = LocalHeap::ThreadState::Safepoint;
-    local_heap->state_change_.NotifyAll();
-  }
+void GlobalSafepoint::WaitInSafepoint(LocalHeap* local_heap) {
+  barrier_.WaitSafepoint(local_heap);
+}
 
-  barrier_.Wait();
+void GlobalSafepoint::WaitInUnpark(LocalHeap* local_heap) {
+  barrier_.WaitUnpark(local_heap);
+}
 
-  {
-    base::MutexGuard guard(&local_heap->state_mutex_);
-    local_heap->state_ = LocalHeap::ThreadState::Running;
-  }
+void GlobalSafepoint::NotifyPark(LocalHeap* local_heap) {
+  barrier_.NotifyPark(local_heap);
 }
 
 void GlobalSafepoint::Barrier::Arm() {
   base::MutexGuard guard(&mutex_);
-  CHECK(!armed_);
-  armed_ = true;
+  CHECK_EQ(armed_, 0);
+  armed_ = ++counter_;
+  stopped_ = 0;
 }
 
 void GlobalSafepoint::Barrier::Disarm() {
   base::MutexGuard guard(&mutex_);
-  CHECK(armed_);
-  armed_ = false;
-  cond_.NotifyAll();
+  CHECK_NE(armed_, 0);
+  armed_ = 0;
+  stopped_ = 0;
+  cv_resume_.NotifyAll();
 }
 
-void GlobalSafepoint::Barrier::Wait() {
+void GlobalSafepoint::Barrier::WaitUntilRunningThreadsInSafepoint(int running) {
   base::MutexGuard guard(&mutex_);
-  while (armed_) {
-    cond_.Wait(&mutex_);
+  CHECK_NE(armed_, 0);
+  while (stopped_ < running) {
+    cv_stopped_.Wait(&mutex_);
+  }
+}
+
+void GlobalSafepoint::Barrier::NotifyPark(LocalHeap* local_heap) {
+  base::MutexGuard guard(&mutex_);
+  stopped_ += 1;
+  cv_stopped_.NotifyOne();
+}
+
+void GlobalSafepoint::Barrier::WaitSafepoint(LocalHeap* local_heap) {
+  base::MutexGuard guard(&mutex_);
+  int cnt = armed_;
+  CHECK_NE(armed_, 0);
+  stopped_ += 1;
+  cv_stopped_.NotifyOne();
+
+  while (armed_ != 0 && armed_ == cnt) {
+    cv_resume_.Wait(&mutex_);
+  }
+}
+
+void GlobalSafepoint::Barrier::WaitUnpark(LocalHeap* local_heap) {
+  base::MutexGuard guard(&mutex_);
+  int cnt = armed_;
+
+  while (armed_ != 0 && armed_ == cnt) {
+    cv_resume_.Wait(&mutex_);
   }
 }
 
