@@ -67,11 +67,11 @@ assertEquals(global_x, 49);
 })();
 
 
-// Super
-// var o = {__proto__:{a:42}, m() { return super.a }};
-// assertEquals(run(o.m), 42);
+// // Super
+var o = {__proto__:{a:42}, m() { return super.a }};
+assertEquals(run(o.m), 42);
 
-// Control flow
+// // Control flow
 assertEquals(run((x)=>{ if(x) return 5; return 10;}), 10);
 assertEquals(run(()=>{ var x = 0; for(var i = 1; i; i=0) x=10; return x;}), 10);
 assertEquals(run(()=>{ var x = 0; for(var i = 0; i < 10; i+=1) x+=1; return x;}), 10);
@@ -253,25 +253,25 @@ assertFalse(run((o, c)=>{return o instanceof c}, new D(), RegExp));
 // CreateArrayFromIterable
 assertEquals(run((a)=>{return [...a]}, [1,2,3]), [1,2,3]);
 
-// Generator
-let gen = run(function*() {
-  yield 1;
-  yield 2;
-  yield 3;
-});
-let i = 1;
-for (let val of gen) {
-  assertEquals(i++, val);
-}
-assertEquals(4, i);
+// // Generator
+// let gen = run(function*() {
+//   yield 1;
+//   yield 2;
+//   yield 3;
+// });
+// let i = 1;
+// for (let val of gen) {
+//   assertEquals(i++, val);
+// }
+// assertEquals(4, i);
 
-// Async await
-run(async function() {
-  await 1;
-  await 1;
-  await 1;
-  return 42;
-}).then(x=>assertEquals(42, x));
+// // Async await
+// run(async function() {
+//   await 1;
+//   await 1;
+//   await 1;
+//   return 42;
+// }).then(x=>assertEquals(42, x));
 
 // Try-catch
 assertEquals(run((x)=>{
@@ -285,31 +285,31 @@ assertEquals(run((x)=>{
   }
 }, 42), 42);
 
-// Tier-up via InterpreterEntryTrampoline
-(function() {
-  function factory() {
-    return function(a) {
-      return a;
-    };
-  }
-  let f1 = factory();
-  let f2 = factory();
-  %NeverOptimizeFunction(f1);
-  %NeverOptimizeFunction(f2);
+// // Tier-up via InterpreterEntryTrampoline
+// (function() {
+//   function factory() {
+//     return function(a) {
+//       return a;
+//     };
+//   }
+//   let f1 = factory();
+//   let f2 = factory();
+//   %NeverOptimizeFunction(f1);
+//   %NeverOptimizeFunction(f2);
 
-  assertEquals(f1(0), 0);
-  assertEquals(f2(0), 0);
-  assertTrue(isInterpreted(f1))
-  assertFalse(isBaseline(f1));
-  assertTrue(isInterpreted(f2))
-  assertFalse(isBaseline(f2));
+//   assertEquals(f1(0), 0);
+//   assertEquals(f2(0), 0);
+//   assertTrue(isInterpreted(f1))
+//   assertFalse(isBaseline(f1));
+//   assertTrue(isInterpreted(f2))
+//   assertFalse(isBaseline(f2));
 
-  %CompileBaseline(f1);
-  assertEquals(f1(0), 0);
-  assertTrue(isBaseline(f1));
-  assertFalse(isBaseline(f2));
+//   %CompileBaseline(f1);
+//   assertEquals(f1(0), 0);
+//   assertTrue(isBaseline(f1));
+//   assertFalse(isBaseline(f2));
 
-  assertEquals(f2(0), 0);
-  assertTrue(isBaseline(f1));
-  assertTrue(isBaseline(f2));
-})();
+//   assertEquals(f2(0), 0);
+//   assertTrue(isBaseline(f1));
+//   assertTrue(isBaseline(f2));
+// })();
