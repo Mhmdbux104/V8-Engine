@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed980bf_7604ad76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-24T14:50:49Z",
+      "side": 1,
+      "message": "As discussed in the other CL, this renames more \"type\" to \"kind\".\nPlease let me know if you think this is a good idea or not. Especially outside of wasm, I think it\u0027s not clear that \"kind\" means something like \"relaxed type\". Do you have a better idea for the naming here? Should we go with \"type_kind\" instead?",
+      "revId": "d060410f163ce67c417c6d45eec3ac156d31f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
