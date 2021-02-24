@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b852687_0bb552f2",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-24T16:38:15Z",
+      "side": 1,
+      "message": "UnsafeCtorTag needs to be outside of BasicCrossThreadPersistent so that we can use it across template instantiations.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "eac37c73cf71bf8fa360f39531cc68cb44efc16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
