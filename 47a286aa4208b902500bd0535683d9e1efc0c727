@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87970560_86fb64c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390b31d8_9e5f89d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d7dd60e5_edfee22f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -105,6 +129,30 @@
       "writtenOn": "2021-02-19T17:40:35Z",
       "side": 1,
       "message": "nit: Please add a comment what is the valid range of the `index` param.",
+      "range": {
+        "startLine": 242,
+        "startChar": 45,
+        "endLine": 242,
+        "endChar": 50
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790150ed_4229bca5",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c971bb_b06237bf",
       "range": {
         "startLine": 242,
         "startChar": 45,
@@ -354,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26961ae9_5622b8ad",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "I made a comment about what this is doing since we don\u0027t have c++17. I think it\u0027s probably the most concise way to do it, as I believe the dummy function (IIUC is a recursive helper which ORs the first paramteer, and forwards the rest of the parameters to itself again?) requires defining both the (first, rest...) case and specializing the (first, ) case. \n\nThat\u0027s fine too though. Toon / Maya do you feel strongly about using a function?",
+      "parentUuid": "96a43f7b_04ef1980",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd15241d_f31669e0",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 5
@@ -365,6 +437,30 @@
       "writtenOn": "2021-02-23T10:15:37Z",
       "side": 1,
       "message": "nit: CFunctionBuilder",
+      "range": {
+        "startLine": 478,
+        "startChar": 26,
+        "endLine": 478,
+        "endChar": 41
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2ab072_9a2ed578",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd15241d_f31669e0",
       "range": {
         "startLine": 478,
         "startChar": 26,
@@ -446,6 +542,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a0242a_ecb19add",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9983,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "I\u0027ll keep this as DCHECK_LT for now.",
+      "parentUuid": "b6bb92f5_4bae6df2",
+      "range": {
+        "startLine": 9983,
+        "startChar": 2,
+        "endLine": 9983,
+        "endChar": 8
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4799fbf9_88f2ed4f",
@@ -459,6 +579,30 @@
       "writtenOn": "2021-02-19T17:40:35Z",
       "side": 1,
       "message": "nit: Please add a constant for this and use it below, too.",
+      "range": {
+        "startLine": 27937,
+        "startChar": 69,
+        "endLine": 27937,
+        "endChar": 70
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91579ed2_f7e96156",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27937,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-02-24T16:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4799fbf9_88f2ed4f",
       "range": {
         "startLine": 27937,
         "startChar": 69,
