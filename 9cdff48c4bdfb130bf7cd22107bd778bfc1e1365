@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdae25b_748b5e2e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-24T17:18:29Z",
+      "side": 0,
+      "message": "Removed the \"writes\" part since we are only allowing concurrent reads. The fact that the main thread acquires it to write is a by-product of making the read safe.",
+      "range": {
+        "startLine": 634,
+        "startChar": 47,
+        "endLine": 634,
+        "endChar": 53
+      },
+      "revId": "9cdff48c4bdfb130bf7cd22107bd778bfc1e1365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

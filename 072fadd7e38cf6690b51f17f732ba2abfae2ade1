@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9825c6f_16dc741a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-24T17:18:29Z",
+      "side": 1,
+      "message": "Georg PTAL\nNico, Michael as FYI since I slightly modified your added shared mutexes too",
+      "revId": "072fadd7e38cf6690b51f17f732ba2abfae2ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500565b2_6c41b689",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-24T17:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth it to explain that it locks around MakeExternal since that\u0027s part of the implementation. The user of this method only needs to know that\u0027s safe to use for internalized strings. WDYT?",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 25
+      },
+      "revId": "072fadd7e38cf6690b51f17f732ba2abfae2ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
