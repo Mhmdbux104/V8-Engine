@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7fea02_903fb0b9",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T13:07:33Z",
+      "side": 1,
+      "message": "The first input is the non-recursive entry to the loop. Then, the loop may have any number of recursive inputs from within the loop. Think multiple \u0027br\u0027 instructions in wasm, or \u0027continue\u0027 in JS.",
+      "parentUuid": "124f5f70_b4c36776",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 66
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06858db_26302272",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-02-24T12:41:09Z",
       "side": 1,
       "message": "That\u0027s something I didn\u0027t get. Also considering your document, why do we need this merge (+Phi) at all, shouldn\u0027t this be just a single input (control end of the previous iteration)?\n\nOr do we rewrite the Loop to Merge here for simplicity and rely on a later phase to remove the unneccessary Merge/Phi?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdf01f3_b084bbb9",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T13:07:33Z",
+      "side": 1,
+      "message": "As mentioned before, the loop might have multiple control edges back to its header, that\u0027s why we need this merge. It will indeed be removed later if it has a single input.",
+      "parentUuid": "a06858db_26302272",
       "range": {
         "startLine": 179,
         "startChar": 0,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00836514_48cb41ab",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T13:07:33Z",
+      "side": 1,
+      "message": "It might have multiple loop exits. Indeed, they will point to the single Loop node. I think this is needed so the LoopExits do not point to a node that is now Merge, which will break graph assumptions. In any case, this should be negligible overhead compared to the whole algorithm.",
+      "parentUuid": "03bbbbba_99b7b988",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca96bdf_73056e9f",
@@ -134,6 +206,24 @@
       "writtenOn": "2021-02-19T12:45:24Z",
       "side": 1,
       "message": "This always returns a copy of the vector, which seems unnecessary.\nWDYT about putting the vector in the Zone (i.e. making it a ZoneVector), and returning an unmodifiable view of that memory here (i.e. a Vector\u003cconst compiler::WasmLoopInfo\u003e)?",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60568b99_9d8dfb37",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T13:07:33Z",
+      "side": 1,
+      "message": "I do not think it is worth the added complexity of thinking about Zone lifetimes. This would only happen once per function and the vector should be relatively small.",
+      "parentUuid": "8ca96bdf_73056e9f",
       "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

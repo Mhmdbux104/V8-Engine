@@ -190,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90dd0cf7_9e8bdcd5",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T13:07:33Z",
+      "side": 1,
+      "message": "It actually expects a Node** as the start and end parameters. I tried \u0026*loop-\u003ebegin(), but this fails as one would expect (and needs to remove \u0027const\u0027 from the definition of NodeRange). I think we should leave it as-is.",
+      "parentUuid": "bd169cc3_c84020b6",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cc5478f_29a59c56",
         "filename": "src/compiler/loop-unrolling.cc",
         "patchSetId": 8
