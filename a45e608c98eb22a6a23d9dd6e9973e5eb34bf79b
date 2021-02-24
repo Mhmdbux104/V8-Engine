@@ -68,6 +68,41 @@
       "message": "Thanks for review, I added some comments, PTAL.",
       "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aee9897_eeb93722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-24T12:00:05Z",
+      "side": 1,
+      "message": "Thanks for gathering numbers from Octane! Let\u0027s go forward with this CL.",
+      "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0138fc0d_3d5041ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-24T12:00:05Z",
+      "side": 1,
+      "message": "1.6 million is a significant number indeed. I agree with you that this might make difference on a slower machine or if we had some micro-benchmark exercising the graph (I\u0027m not aware of such).",
+      "parentUuid": "07276351_3998390e",
+      "revId": "a45e608c98eb22a6a23d9dd6e9973e5eb34bf79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
