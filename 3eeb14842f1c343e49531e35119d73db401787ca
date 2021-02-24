@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7911c0_d539a052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-02-24T00:05:10Z",
+      "side": 1,
+      "message": "unfortunately, there are no easy check to figure out the condition before actually format it from the current api, so what we do is we format it, and then check the output, if the field value show there is no span field, then we know it is output only one time not a range time by two end point, then we put that information into the outputRange (set it to false) and let the caller abandon the formatted output and call the one which we call for one time. I wish there is a better to make such check before format but there are none right now.",
+      "parentUuid": "d6c5b6d6_2bd5a181",
+      "revId": "3eeb14842f1c343e49531e35119d73db401787ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faeb8b8e_833d5537",
