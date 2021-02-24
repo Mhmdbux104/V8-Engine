@@ -46,6 +46,30 @@
       },
       "revId": "d4cc38a40cf9180957de1b04c6a7e0c2c13a8558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696aeecd_5291c666",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3394,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-24T12:18:06Z",
+      "side": 0,
+      "message": "Ack, forgot about the macro invocations. Maybe those can also be made to skip the data class but it is not really that important.",
+      "parentUuid": "cff1222b_ca6c1aa0",
+      "range": {
+        "startLine": 3394,
+        "startChar": 9,
+        "endLine": 3394,
+        "endChar": 13
+      },
+      "revId": "d4cc38a40cf9180957de1b04c6a7e0c2c13a8558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
