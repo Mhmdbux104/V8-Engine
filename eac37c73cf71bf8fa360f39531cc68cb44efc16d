@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb6bfd8_82a2c6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T16:51:26Z",
+      "side": 1,
+      "message": "lgtm % suggestions. feel free to ignore.",
+      "revId": "eac37c73cf71bf8fa360f39531cc68cb44efc16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b852687_0bb552f2",
@@ -19,6 +36,53 @@
         "startChar": 6,
         "endLine": 19,
         "endChar": 19
+      },
+      "revId": "eac37c73cf71bf8fa360f39531cc68cb44efc16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e43b371_652e33f5",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T16:51:26Z",
+      "side": 1,
+      "message": "I think you can have it on the class as well if you add the the same friend decl, no?\n\n(You just need to be careful that you always pick the \"right\" UnsafeCtorTag when you deal with two different classes.)",
+      "parentUuid": "1b852687_0bb552f2",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "eac37c73cf71bf8fa360f39531cc68cb44efc16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b0c048_f2616019",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T16:51:26Z",
+      "side": 1,
+      "message": "Alternatively, we could use the same pattern we already use above:\n\n  PersistentRegionLock guard;\n  BasicCrossThreadPersistent\u003c\n    U, OtherWeaknessPolicy, OtherLocationPolicy, OtherCheckingPolicy\u003e new_bctp;\n  new_bctp.AssignUnsafe(other.Get());\n  return new_bctp;\n\nCompiler probably doesn\u0027t fold this code as nicely (not sure) but this is not a common operation (nothing on CTP really should be).",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 4
       },
       "revId": "eac37c73cf71bf8fa360f39531cc68cb44efc16d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
