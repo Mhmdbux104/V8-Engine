@@ -289,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96a43f7b_04ef1980",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-24T12:56:53Z",
+      "side": 1,
+      "message": "If it were available here, then yes; unfortunately we can\u0027t include that header here, so I\u0027d be fine with either a) copying it here, or b) leaving this as-is. Or change it to a dummy function, I\u0027m just here as a drive-by reviewer and don\u0027t want to block anything 😊",
+      "parentUuid": "45336453_da0f0a6c",
+      "range": {
+        "startLine": 421,
+        "startChar": 19,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd15241d_f31669e0",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 5
