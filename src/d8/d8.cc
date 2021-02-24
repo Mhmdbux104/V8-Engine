@@ -24,6 +24,7 @@
 
 #include "include/libplatform/libplatform.h"
 #include "include/libplatform/v8-tracing.h"
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
 #include "src/api/api-inl.h"

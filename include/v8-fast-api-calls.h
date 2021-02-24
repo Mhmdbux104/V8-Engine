@@ -191,6 +191,10 @@
 
 namespace v8 {
 
+namespace internal {
+class MachineType;
+}  // namespace internal
+
 class CTypeInfo {
  public:
   enum class Type : uint8_t {
@@ -220,6 +224,8 @@ class CTypeInfo {
   constexpr Type GetType() const { return type_; }
 
   constexpr Flags GetFlags() const { return flags_; }
+
+  internal::MachineType GetMachineType() const;
 
  private:
   Type type_;
