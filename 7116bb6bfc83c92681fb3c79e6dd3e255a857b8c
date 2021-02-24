@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e7b93b_5c63f5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T12:38:58Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b94c6e_1cc204dd",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T12:38:58Z",
+      "side": 1,
+      "message": "IMHO, this is not really nice but reflects exactly our constraints: Stand-alone GCs on a heap that may not be the stand-alone heap.\n\nThe alternative would be not moving this code to HeapBase but completely duplicating the code from Heap somewhere else and grant friend access to HeapBase internals. Seems worse to me.",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
