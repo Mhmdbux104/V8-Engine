@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b99fac_059296d5",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc824ae9_90d162ec",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e720999_c19355f8",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a614de9a_2a658094",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e720999_c19355f8",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531d99e0_55d333b5",
@@ -99,6 +135,30 @@
       "writtenOn": "2021-02-24T04:25:37Z",
       "side": 1,
       "message": "I think you need parentheses around this.",
+      "range": {
+        "startLine": 803,
+        "startChar": 31,
+        "endLine": 803,
+        "endChar": 39
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043b5002_dd5f362d",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done. (I don\u0027t think we need parentheses here, as these strings are just labeling a single value for human readers, as opposed to producing valid .wat format. But I don\u0027t mind adding them.)",
+      "parentUuid": "531d99e0_55d333b5",
       "range": {
         "startLine": 803,
         "startChar": 31,
@@ -132,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f82065_350348e4",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb1121e_f982eb17",
+      "range": {
+        "startLine": 810,
+        "startChar": 33,
+        "endLine": 810,
+        "endChar": 46
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81f7ab0_834b6784",
@@ -145,6 +229,30 @@
       "writtenOn": "2021-02-24T04:25:37Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 812,
+        "startChar": 33,
+        "endLine": 812,
+        "endChar": 40
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a84889a_0753cb73",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81f7ab0_834b6784",
       "range": {
         "startLine": 812,
         "startChar": 33,
@@ -172,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9814f84_f1b19b7e",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e348f6e_baeedeee",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52d702b_1dda2ea2",
@@ -189,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42b7439_9fdb79a8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "No; the purpose of this check is to guard the `static_cast\u003cint\u003e` right below. It\u0027s true that we have no use for names for things that we don\u0027t allow; but this is generic code, so we wouldn\u0027t know which limit to compare against here -- we\u0027d have to pass that in along with `name_section_kind`, but is that worth it? I guess it\u0027s unlikely to make a difference.",
+      "parentUuid": "f52d702b_1dda2ea2",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c709aa_683d0522",
@@ -202,6 +346,24 @@
       "writtenOn": "2021-02-24T04:25:37Z",
       "side": 1,
       "message": "How does it work GC-wise to write or read a Handle like this?",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b18af8f_0c04e0d4",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T19:52:53Z",
+      "side": 1,
+      "message": "Recall that a Handle is a pointer to a pointer; we\u0027re copying around the outer level here, which is essentially the same as passing a Handle around as a normal C++ value.\nIt\u0027s fine as long as the HandleScope stays alive, which current usages of WasmValue ensure. Essentially, WasmValue is meant to be short-lived. It\u0027s a bit brittle, I know, and I don\u0027t like it much either; but it seems to be good enough for now, and a fully robust alternative (using global handles) would be *vastly* more expensive, so we should only introduce that if/when we need it, and then only for those specific places.\n(FWIW, I\u0027m not introducing this behavior, just refactoring the code.)",
+      "parentUuid": "d6c709aa_683d0522",
       "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
