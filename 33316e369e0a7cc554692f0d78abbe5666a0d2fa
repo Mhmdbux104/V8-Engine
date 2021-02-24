@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd169cc3_c84020b6",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T12:41:09Z",
+      "side": 1,
+      "message": "If I don\u0027t miss anything, NodeRange is just a begin and end iterator pair that satisfies ForwardIterator concept, so you should be able to pass loop-\u003ebegin() and loop-\u003eend() directly, without doing the copy. Can you please try that?",
+      "parentUuid": "9aa746aa_00494d70",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "33316e369e0a7cc554692f0d78abbe5666a0d2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cc5478f_29a59c56",
         "filename": "src/compiler/loop-unrolling.cc",
         "patchSetId": 8

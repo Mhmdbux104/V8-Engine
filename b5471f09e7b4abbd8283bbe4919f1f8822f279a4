@@ -35,6 +35,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3c3b5d_0246fe0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T12:41:09Z",
+      "side": 1,
+      "message": "A few more comment, mostly questions to help me understand some details.\n\nThanks",
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124f5f70_b4c36776",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T12:41:09Z",
+      "side": 1,
+      "message": "How many inputs does loop_node have anyway? Shouldn\u0027t this be just 2? If we skip the first one anyway, do we need the loop?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 66
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06858db_26302272",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T12:41:09Z",
+      "side": 1,
+      "message": "That\u0027s something I didn\u0027t get. Also considering your document, why do we need this merge (+Phi) at all, shouldn\u0027t this be just a single input (control end of the previous iteration)?\n\nOr do we rewrite the Loop to Merge here for simplicity and rely on a later phase to remove the unneccessary Merge/Phi?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bbbbba_99b7b988",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-02-24T12:41:09Z",
+      "side": 1,
+      "message": "Just for my clarification: This means we will end up with each iteration still having a LoopExit node at the end, which is connected to the single Loop node we have for the whole unrolled loop. The LoopExit nodes will be removed later on, but do we still need to fix this up here?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "b5471f09e7b4abbd8283bbe4919f1f8822f279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca96bdf_73056e9f",
