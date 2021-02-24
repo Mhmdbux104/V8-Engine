@@ -38,7 +38,6 @@ namespace internal {
   V(rdi)                                 \
   V(r8)                                  \
   V(r9)                                  \
-  V(r11)                                 \
   V(r12)                                 \
   V(r14)                                 \
   V(r15)
