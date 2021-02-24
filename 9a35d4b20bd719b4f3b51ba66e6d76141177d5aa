@@ -33,6 +33,29 @@
       "message": "yang can you PTAL. thanks",
       "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130aa311_75329507",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-24T15:31:02Z",
+      "side": 1,
+      "message": "I know there is one place in V8 that also uses this macro. I am planning to remove that and disallow this macro.\n\nThe reason is that it hides an actual data race that is causing undefined behavior.\n\nI think this and cleared_handles_ are making cross-thread interaction too complex. I wonder if we can simplify it by keeping all handles on the main thread. Would the following work?\n\n1. Keep a list of (CodeEntry*, Handle\u003cAbstractCode\u003e) pairs on the main thread.\n2. In MarkCompactCollector::ClearNonLiveReferences construct a set of flushed BytecodeArrays.\n3. After ClearNonLiveReferences iterate the list (1) and clear all handles that refer to a flushed BytecodeArray.\n4. After GC iterate the list (1) and for each cleared handle send an event to the profiler thread to dispose the corresponding CodeEntry.\n\nThis may be slower than concurrent process, but I think it is much simpler and less error-prone.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
