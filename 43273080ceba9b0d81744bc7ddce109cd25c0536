@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "099c22bb_da90873c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-24T07:25:47Z",
+      "side": 1,
+      "message": "You\u0027re right, it should crash if it is modified after the first instantiation:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;l\u003d1172;drc\u003df23930e3110d8633041e7a86bb3d825cf3f148d5\n\nIs it guaranteed that GetFunction was called on the function template at the time when the background thread inspects its fields?",
+      "parentUuid": "00756c7f_f208b506",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf660a42_a02de931",
         "filename": "src/api/api.cc",
         "patchSetId": 18
