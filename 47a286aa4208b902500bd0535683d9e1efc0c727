@@ -75,6 +75,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0ebe99_e442ed78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-24T16:01:48Z",
+      "side": 1,
+      "message": "Still LGTM, thanks.",
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c971bb_b06237bf",
@@ -158,6 +175,30 @@
       "writtenOn": "2021-02-23T10:15:37Z",
       "side": 1,
       "message": "Not directly related to this review, but would you mind taking a look if the removal of the ApiObject class in favour of v8::Value* makes sense? (details: https://docs.google.com/document/d/1SttLLd5wIHJvl9xJPDFCpC4-GcBSXkCuiqtVUYyokQA/edit#heading\u003dh.ntwzxguk0s1u)\nIf we implement this proposal, I\u0027m not sure how we can (statically) assign the kV8Value for parameters that accept a V8 object, as we do with the help of ApiObject.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 13
+      },
+      "revId": "47a286aa4208b902500bd0535683d9e1efc0c727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bf7f9c_67c9ef98",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-24T16:01:48Z",
+      "side": 1,
+      "message": "Sorry for derailing the discussion.",
+      "parentUuid": "477cefab_b8914dc6",
       "range": {
         "startLine": 398,
         "startChar": 4,
