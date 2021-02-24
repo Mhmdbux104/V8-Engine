@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88981c85_3712c479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-02-24T20:11:13Z",
+      "side": 1,
+      "message": "AFAICS, this change makes it impossible for DevTools to say \"this parameter/local/stackvalue has type (ref $my_struct_type)\". As much as I like simplification, I think that\u0027s a reason to reconsider the approach here (and revert this CL).",
+      "revId": "96a0677a226286638b816d1a6d8bd256d35306f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
