@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a18e97ee1d6c4e2816d89aa8b365778bc08993aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce05e259_342fa7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-02-24T06:33:11Z",
+      "side": 1,
+      "message": "Please also do the other changes mentioned in https://v8.dev/docs/wasm-shipping-checklist.",
+      "revId": "a18e97ee1d6c4e2816d89aa8b365778bc08993aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
