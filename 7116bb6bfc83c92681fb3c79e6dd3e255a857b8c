@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc1b7305_4413d4ce",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T13:24:24Z",
+      "side": 1,
+      "message": "This is actually copy of Heap::CollectGarbage(): It either finalizes or performs an atomic GC. \n\nThe embedder actually can decide themselves whether they want 2 GCs (by using IsMarking() before calling CollectGarbage()).",
+      "parentUuid": "496895e8_c1458abb",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 16
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6b94c6e_1cc204dd",
         "filename": "src/heap/cppgc/heap-base.cc",
         "patchSetId": 1
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "I agree this seems like the better option.",
       "parentUuid": "c6b94c6e_1cc204dd",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d11b0c_78491567",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T13:24:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21114774_6702714d",
       "range": {
         "startLine": 164,
         "startChar": 15,
@@ -165,6 +213,30 @@
       "side": 1,
       "message": "I think we have to.\nStartStandAloneGarbageCollection will include roots scanning for example so epoch_++ needs to happen between finalizing a previous GC and starting a new one.\nRight now, I suspect roots scanning at the start of incremental marking will be associated with the previous GC.",
       "parentUuid": "26cd8291_8c8eb080",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "7116bb6bfc83c92681fb3c79e6dd3e255a857b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472410bc_9e9a3478",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-24T13:24:24Z",
+      "side": 1,
+      "message": "I wanted to use StatsCollector::epoch() but that one is global and doesn\u0027t play nicely with us assuming that each cycle forwards this local epoch by.\n\nMoved it to HeapBase now.",
+      "parentUuid": "e9e320d5_9586867d",
       "range": {
         "startLine": 120,
         "startChar": 4,
