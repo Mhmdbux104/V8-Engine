@@ -27,7 +27,6 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/heap-inl.h"  // For NextDebuggingId.
 #include "src/init/bootstrapper.h"
-#include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
@@ -313,7 +312,7 @@ void BreakIterator::SetDebugBreak() {
   DCHECK(debug_break_type >= DEBUG_BREAK_SLOT);
   Handle<BytecodeArray> bytecode_array(debug_info_->DebugBytecodeArray(),
                                        isolate());
-  interpreter::BytecodeArrayAccessor(bytecode_array, code_offset())
+  interpreter::BytecodeArrayIterator(bytecode_array, code_offset())
       .ApplyDebugBreak();
 }
 
@@ -338,12 +337,12 @@ BreakLocation BreakIterator::GetBreakLocation() {
     // bytecode array, and we'll read the actual generator object off the
     // interpreter stack frame in GetGeneratorObjectForSuspendedFrame.
     BytecodeArray bytecode_array = debug_info_->OriginalBytecodeArray();
-    interpreter::BytecodeArrayAccessor accessor(
+    interpreter::BytecodeArrayIterator iterator(
         handle(bytecode_array, isolate()), code_offset());
 
-    DCHECK_EQ(accessor.current_bytecode(),
+    DCHECK_EQ(iterator.current_bytecode(),
               interpreter::Bytecode::kSuspendGenerator);
-    interpreter::Register generator_obj_reg = accessor.GetRegisterOperand(0);
+    interpreter::Register generator_obj_reg = iterator.GetRegisterOperand(0);
     generator_object_reg_index = generator_obj_reg.index();
   }
   return BreakLocation(code, type, code_offset(), position_,
@@ -1411,45 +1410,45 @@ void Debug::InstallDebugBreakTrampoline() {
             Object value = descriptors.GetStrongValue(i);
             if (!value.IsAccessorPair()) continue;
 
-            AccessorPair accessor_pair = AccessorPair::cast(value);
-            if (!accessor_pair.getter().IsFunctionTemplateInfo() &&
-                !accessor_pair.setter().IsFunctionTemplateInfo()) {
+            AccessorPair iterator_pair = AccessorPair::cast(value);
+            if (!iterator_pair.getter().IsFunctionTemplateInfo() &&
+                !iterator_pair.setter().IsFunctionTemplateInfo()) {
               continue;
             }
-            if (recorded.find(accessor_pair) != recorded.end()) continue;
+            if (recorded.find(iterator_pair) != recorded.end()) continue;
 
             needs_instantiate.emplace_back(
-                handle(accessor_pair, isolate_),
+                handle(iterator_pair, isolate_),
                 object.GetCreationContext().ToHandleChecked());
-            recorded.insert(accessor_pair);
+            recorded.insert(iterator_pair);
           }
         }
       }
     }
   }
 
-  // Forcibly instantiate all lazy accessor pairs to make sure that they
+  // Forcibly instantiate all lazy iterator pairs to make sure that they
   // properly hit the debug break trampoline.
   for (AccessorPairWithContext tuple : needs_instantiate) {
-    Handle<AccessorPair> accessor_pair = tuple.first;
+    Handle<AccessorPair> iterator_pair = tuple.first;
     Handle<NativeContext> native_context = tuple.second;
-    if (accessor_pair->getter().IsFunctionTemplateInfo()) {
+    if (iterator_pair->getter().IsFunctionTemplateInfo()) {
       Handle<JSFunction> fun =
           ApiNatives::InstantiateFunction(
               isolate_, native_context,
-              handle(FunctionTemplateInfo::cast(accessor_pair->getter()),
+              handle(FunctionTemplateInfo::cast(iterator_pair->getter()),
                      isolate_))
               .ToHandleChecked();
-      accessor_pair->set_getter(*fun);
+      iterator_pair->set_getter(*fun);
     }
-    if (accessor_pair->setter().IsFunctionTemplateInfo()) {
+    if (iterator_pair->setter().IsFunctionTemplateInfo()) {
       Handle<JSFunction> fun =
           ApiNatives::InstantiateFunction(
               isolate_, native_context,
-              handle(FunctionTemplateInfo::cast(accessor_pair->setter()),
+              handle(FunctionTemplateInfo::cast(iterator_pair->setter()),
                      isolate_))
               .ToHandleChecked();
-      accessor_pair->set_setter(*fun);
+      iterator_pair->set_setter(*fun);
     }
   }
 
@@ -2466,7 +2465,7 @@ Handle<Object> Debug::return_value_handle() {
 
 bool Debug::PerformSideEffectCheckForCallback(
     Handle<Object> callback_info, Handle<Object> receiver,
-    Debug::AccessorKind accessor_kind) {
+    Debug::AccessorKind iterator_kind) {
   DCHECK_EQ(!receiver.is_null(), callback_info->IsAccessorInfo());
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
   if (!callback_info.is_null() && callback_info->IsCallHandlerInfo() &&
@@ -2476,16 +2475,16 @@ bool Debug::PerformSideEffectCheckForCallback(
   // TODO(7515): always pass a valid callback info object.
   if (!callback_info.is_null()) {
     if (callback_info->IsAccessorInfo()) {
-      // List of allowlisted internal accessors can be found in accessors.h.
+      // List of allowlisted internal iterators can be found in iterators.h.
       AccessorInfo info = AccessorInfo::cast(*callback_info);
-      DCHECK_NE(kNotAccessor, accessor_kind);
-      switch (accessor_kind == kSetter ? info.setter_side_effect_type()
+      DCHECK_NE(kNotAccessor, iterator_kind);
+      switch (iterator_kind == kSetter ? info.setter_side_effect_type()
                                        : info.getter_side_effect_type()) {
         case SideEffectType::kHasNoSideEffect:
-          // We do not support setter accessors with no side effects, since
-          // calling set accessors go through a store bytecode. Store bytecodes
+          // We do not support setter iterators with no side effects, since
+          // calling set iterators go through a store bytecode. Store bytecodes
           // are considered to cause side effects (to non-temporary objects).
-          DCHECK_NE(kSetter, accessor_kind);
+          DCHECK_NE(kSetter, iterator_kind);
           return true;
         case SideEffectType::kHasSideEffectToReceiver:
           DCHECK(!receiver.is_null());
@@ -2528,17 +2527,17 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
   SharedFunctionInfo shared = frame->function().shared();
   BytecodeArray bytecode_array = shared.GetBytecodeArray(isolate_);
   int offset = frame->GetBytecodeOffset();
-  interpreter::BytecodeArrayAccessor bytecode_accessor(
+  interpreter::BytecodeArrayIterator bytecode_iterator(
       handle(bytecode_array, isolate_), offset);
 
-  Bytecode bytecode = bytecode_accessor.current_bytecode();
+  Bytecode bytecode = bytecode_iterator.current_bytecode();
   interpreter::Register reg;
   switch (bytecode) {
     case Bytecode::kStaCurrentContextSlot:
       reg = interpreter::Register::current_context();
       break;
     default:
-      reg = bytecode_accessor.GetRegisterOperand(0);
+      reg = bytecode_iterator.GetRegisterOperand(0);
       break;
   }
   Handle<Object> object =
