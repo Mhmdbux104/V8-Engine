@@ -16,6 +16,23 @@
       "message": "Hi Peter and Ulan,\n\nHere\u0027s an updated version of the prior finalizer diff, which got backed out due to TSAN errors. The primary changes are as follows:\n\n1. Due to the bytecode flushing changes, we now need to be able to unregister handles when freed on the profiler thread. To accommodate this, we keep track of a `cleared_handles_` vector that we post to the main thread after each sweep to unregister handles safely.\n2. In order to accommodate the above logic, we store |Address*| handles in a unique_ptr to facilitate thread-safe ownership transfer without prolonging the life of CodeEntry objects.\n3. The implementation of IsHeapObjectFreed is now annotated to no longer throw TSAN warnings, as relaxed loads are permissible for the profiler thread sweeping.\n\nPTAL, and thank you!",
       "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc63360_a4239ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2021-02-24T14:59:21Z",
+      "side": 1,
+      "message": "yang can you PTAL. thanks",
+      "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
