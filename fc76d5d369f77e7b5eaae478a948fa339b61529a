@@ -16,6 +16,126 @@
       "message": "Manos: PTAL from a WasmGC point of view, especially src/wasm/.\n\nBenedikt: PTAL from a DevTools point of view, especially src/debug/ and test/inspector/.\n\nClemens, Philip: FYI -- feel free to review if you want :-)\n\nThe classes in module-decoder.h were mostly just renamed to reflect their generality, and slightly refactored (splitting LocalNamesPerFunction into two halves so that the \"NameMap\" part can be reused standalone, i.e. when it\u0027s not an IndirectNameMapEntry).\n\nThe test case is in this unwieldy shape because I needed it in this format anyway (for other projects involved in the end-to-end experience). Of course we can consider beefing up our WasmModuleBuilder sufficiently to reimplement it based on that in the future; this CL is more than big enough as it is.",
       "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364d5337_3d849d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "src/wasm/ LGTM with minor comments.",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531d99e0_55d333b5",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "I think you need parentheses around this.",
+      "range": {
+        "startLine": 803,
+        "startChar": 31,
+        "endLine": 803,
+        "endChar": 39
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb1121e_f982eb17",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 810,
+        "startChar": 33,
+        "endLine": 810,
+        "endChar": 46
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81f7ab0_834b6784",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 812,
+        "startChar": 33,
+        "endLine": 812,
+        "endChar": 40
+      },
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52d702b_1dda2ea2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be (index \u003e\u003d kV8MaxWasmFunctions)? Same in two cases below.",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c709aa_683d0522",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-02-24T04:25:37Z",
+      "side": 1,
+      "message": "How does it work GC-wise to write or read a Handle like this?",
+      "revId": "fc76d5d369f77e7b5eaae478a948fa339b61529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
