@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9332fd4_2ef5cc3a",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-25T12:17:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a43612da_ef3ff0e4",
+      "range": {
+        "startLine": 320,
+        "startChar": 49,
+        "endLine": 320,
+        "endChar": 74
+      },
+      "revId": "66e225ec7e6ed8f116337944a39e5df1b24d71f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "df6cb33c_75ab6583",
         "filename": "builders/try_ng.star",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-25T08:23:42Z",
       "side": 1,
       "message": "put the regexp also on the triggered (even though it was not asked for in the ticket) because I assumed they will work together anyway",
+      "range": {
+        "startLine": 321,
+        "startChar": 31,
+        "endLine": 321,
+        "endChar": 105
+      },
+      "revId": "66e225ec7e6ed8f116337944a39e5df1b24d71f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcf83f6_80894a31",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-02-25T12:17:51Z",
+      "side": 1,
+      "message": "This is right, like on the bot in line 301 where it also works like this.",
+      "parentUuid": "df6cb33c_75ab6583",
       "range": {
         "startLine": 321,
         "startChar": 31,
