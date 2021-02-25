@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa02eeb_307381b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "The way this was intended for now is that in Blink we would first execute a forced GC fully atomically, then have the callbacks that would call Notify() which sets forced\u003dtrue again, and then we should have forced\u003dfalse in the safepoint.\n\nWhat was not working?",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b900d9b_3fd184d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "fyi: this is also reachable through the shorter https://crrev.comc/c/2720201",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23903ca2_3fc90784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89dd1e91_dc702c6b",
+        "filename": "include/cppgc/heap-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "Personally, I\u0027d prefer something like:\n- PreviousMarkingWasConservative\n- PreviousGCWasConservative",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb55f2f0_06cbb37b",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "I\u0027d prefer \"prev\" or \"previous\"",
+      "range": {
+        "startLine": 168,
+        "startChar": 36,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373b2a49_1384407f",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "...GC",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6515d6f_ba9b0252",
+        "filename": "src/heap/cppgc/heap-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-02-25T15:43:33Z",
+      "side": 1,
+      "message": "nit: You could inline the From() call (here and above)",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
