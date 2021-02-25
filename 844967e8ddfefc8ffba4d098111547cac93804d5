@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f200f7_e256ab06",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-25T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e13db8_9d96ef9c",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21428edf_5f2fe848",
@@ -99,6 +117,24 @@
       "writtenOn": "2021-02-25T13:08:23Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd529f8_e21054fb",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-25T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21428edf_5f2fe848",
       "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +170,24 @@
       "side": 1,
       "message": "It might also be useful to test encoding of some number of random values too. Just make sure the random seed is taken from the command line.",
       "parentUuid": "12b162d5_0db9bf38",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636318ec_6be39378",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-02-25T13:55:06Z",
+      "side": 1,
+      "message": "I added LimitsUnsigned and Random tests.\nAlso -1/+1 for limits when it is inside the supported range.",
+      "parentUuid": "1e67fcb8_dadef52f",
       "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
