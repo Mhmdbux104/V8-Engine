@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef63b832_367744db",
+        "filename": "src/baseline/baseline-assembler-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "I will add a TODO as follow up clean up, since it is unrelated to the CL.",
+      "parentUuid": "f592f757_fe01b93b",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0583f9b_e522d95a",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-25T07:09:29Z",
       "side": 1,
       "message": "leftover?",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543b3cf5_15e91201",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "Maybe... Not my comment, I copied from x64. Leszek should I remove this comment?",
+      "parentUuid": "a0583f9b_e522d95a",
       "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ecc0f7_d1ed14c1",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "7c7eeb25_e659a3f5",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a5e47cb_c36c1304",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-02-25T07:09:29Z",
       "side": 1,
       "message": "A similar alias-dcheck seems useful here and below.",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae38989_3c8a5029",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5e47cb_c36c1304",
       "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228e8d73_db85547f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "A mistake.. Fixed now. Thanks.",
+      "parentUuid": "e3debe8a_22c4d7c8",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e118e5bb_dd53a585",
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a282b4d9_614632f2",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e118e5bb_dd53a585",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dec3f22_23c5690e",
@@ -150,6 +258,24 @@
       "writtenOn": "2021-02-25T07:09:29Z",
       "side": 1,
       "message": "What is the TODO?",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f547d6_a25020e6",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T09:42:25Z",
+      "side": 1,
+      "message": "Badly formulated. I mean that I need to clean this up since I cannot use kInterpreterBytecodeArrayRegister like in the other architectures. I created a bug issue and a better comment. I think this cleanup needs to be done in a different CL (since it is orthogonal to this one).",
+      "parentUuid": "9dec3f22_23c5690e",
       "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
