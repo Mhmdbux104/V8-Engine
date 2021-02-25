@@ -16,6 +16,24 @@
       "message": "lgtm, thanks!\n\n(I don\u0027t remember if there was a reason to have separate v8_wrappers target, but I see that John is in cc and may chime in if it is needed for Cobalt).",
       "revId": "299b358d9389b181ccd73c2c333a8157edf3e8f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539a0fd9_2f3f435c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-02-25T11:26:21Z",
+      "side": 1,
+      "message": "I asked John via mail and he was happy for this change to go in.",
+      "parentUuid": "410b1ed5_33c2f8b4",
+      "revId": "299b358d9389b181ccd73c2c333a8157edf3e8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
