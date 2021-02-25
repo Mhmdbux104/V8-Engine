@@ -24,8 +24,14 @@ class GlobalSafepoint {
  public:
   explicit GlobalSafepoint(Heap* heap);
 
-  // Enter the safepoint from a thread
-  void EnterFromThread(LocalHeap* local_heap);
+  // Wait until unpark operation is safe again
+  void WaitInUnpark();
+
+  // Enter the safepoint from a running thread
+  void WaitInSafepoint();
+
+  // Running thread reached a safepoint by parking itself.
+  void NotifyPark();
 
   V8_EXPORT_PRIVATE bool ContainsLocalHeap(LocalHeap* local_heap);
   V8_EXPORT_PRIVATE bool ContainsAnyLocalHeap();
@@ -48,15 +54,26 @@ class GlobalSafepoint {
  private:
   class Barrier {
     base::Mutex mutex_;
-    base::ConditionVariable cond_;
-    bool armed_;
+    base::ConditionVariable cv_resume_;
+    base::ConditionVariable cv_stopped_;
+    size_t armed_;
+    size_t next_safepoint_id_;
+
+    int stopped_ = 0;
+
+    bool IsArmed() { return armed_ != 0; }
+    bool IsSafepointActive(size_t id) { return IsArmed() && id == armed_; }
 
    public:
-    Barrier() : armed_(false) {}
+    Barrier() : armed_(0), next_safepoint_id_(1), stopped_(0) {}
 
     void Arm();
     void Disarm();
-    void Wait();
+    void WaitUntilRunningThreadsInSafepoint(int running);
+
+    void WaitInSafepoint();
+    void WaitInUnpark();
+    void NotifyPark();
   };
 
   void EnterSafepointScope();
