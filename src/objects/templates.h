@@ -109,6 +109,8 @@ class FunctionTemplateInfo
 
   // If not set an access may be performed on calling the associated JSFunction.
   DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+
+  DECL_BOOLEAN_ACCESSORS(setup_finished)
   // End flag bits ---------------------
 
   // Dispatched behavior.
