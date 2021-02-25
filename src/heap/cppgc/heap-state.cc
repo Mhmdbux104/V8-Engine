@@ -28,5 +28,12 @@ bool HeapState::IsInAtomicPause(const HeapHandle& heap_handle) {
   return heap_base.in_atomic_pause();
 }
 
+// static
+bool HeapState::WasConservativeGC(const HeapHandle& heap_handle) {
+  const auto& heap_base = internal::HeapBase::From(heap_handle);
+  return heap_base.stack_state_of_last_gc() ==
+         EmbedderStackState::kMayContainHeapPointers;
+}
+
 }  // namespace subtle
 }  // namespace cppgc
