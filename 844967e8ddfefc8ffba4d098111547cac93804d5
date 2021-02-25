@@ -50,6 +50,74 @@
       "message": "nice, ty! ",
       "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0201963_164fa4dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T13:08:23Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e13db8_9d96ef9c",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T13:08:23Z",
+      "side": 1,
+      "message": "How about\n  EXPECT_EQ(buffer.size(), ExpectedBytesUsed(value, false));\nto ensure we didn\u0027t put garbage there.",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21428edf_5f2fe848",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T13:08:23Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b162d5_0db9bf38",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T13:08:23Z",
+      "side": 1,
+      "message": "Does it make sense to also test max uint16_t (+0, +1) and max uint32_t (-1, +0)?",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
