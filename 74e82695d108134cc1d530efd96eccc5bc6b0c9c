@@ -52,6 +52,24 @@
       "parentUuid": "b7001317_e690c832",
       "revId": "74e82695d108134cc1d530efd96eccc5bc6b0c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b6cb91_abfaff19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-02-25T15:40:15Z",
+      "side": 1,
+      "message": "Ok, lgtm with that DCHECK then.",
+      "parentUuid": "e03f2954_afbc8109",
+      "revId": "74e82695d108134cc1d530efd96eccc5bc6b0c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
