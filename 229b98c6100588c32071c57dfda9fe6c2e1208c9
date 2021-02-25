@@ -56,6 +56,30 @@
       },
       "revId": "229b98c6100588c32071c57dfda9fe6c2e1208c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db281e3_f192af65",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-02-25T10:18:01Z",
+      "side": 1,
+      "message": "These registers are needed in the prologue (where I use some xmm registers), after that they are free and available for use. The only ones blocked are:\n- eax: accumulator\n- ebx: root",
+      "parentUuid": "246447c1_f4643bb1",
+      "range": {
+        "startLine": 18,
+        "startChar": 49,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "revId": "229b98c6100588c32071c57dfda9fe6c2e1208c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
