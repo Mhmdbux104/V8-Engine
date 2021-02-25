@@ -34,6 +34,24 @@
       "parentUuid": "fec411b1_79860db7",
       "revId": "74e82695d108134cc1d530efd96eccc5bc6b0c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03f2954_afbc8109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-25T14:51:08Z",
+      "side": 1,
+      "message": "We are currently using it only in this one spot and we CHECK it on RawFastPropertyAt https://chromium-review.googlesource.com/c/v8/v8/+/2682636/4/src/compiler/js-heap-broker.cc.\n\nAdding a DCHECK on exit from GetFieldIndexFor sgtm.",
+      "parentUuid": "b7001317_e690c832",
+      "revId": "74e82695d108134cc1d530efd96eccc5bc6b0c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
