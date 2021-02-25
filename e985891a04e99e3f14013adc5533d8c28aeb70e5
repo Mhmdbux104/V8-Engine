@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fa4112_bff06afe",
+        "filename": "test/message/message.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-25T19:26:18Z",
+      "side": 1,
+      "message": "Could you fold this into the previous check as it\u0027s skipping the same test? \n\n\u0027arch \u003d\u003d ppc64 or arch \u003d\u003d mips64el or arch \u003d\u003d mipsel\u0027",
+      "revId": "e985891a04e99e3f14013adc5533d8c28aeb70e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
