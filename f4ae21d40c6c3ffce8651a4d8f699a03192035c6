@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3258b3d2_c12344d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-02-25T15:14:39Z",
+      "side": 1,
+      "message": "This significantly improves performance of wasm-\u003ejs calls in the case of the callee being an api func backed by a c function. One thing I\u0027m not totally sure about is how to add tests for this. Locally I just wrote some wat files and tested with that and d8.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
