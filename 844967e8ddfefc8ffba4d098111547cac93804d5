@@ -118,6 +118,24 @@
       "message": "Does it make sense to also test max uint16_t (+0, +1) and max uint32_t (-1, +0)?",
       "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e67fcb8_dadef52f",
+        "filename": "test/unittests/base/vlq-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T13:12:47Z",
+      "side": 1,
+      "message": "It might also be useful to test encoding of some number of random values too. Just make sure the random seed is taken from the command line.",
+      "parentUuid": "12b162d5_0db9bf38",
+      "revId": "844967e8ddfefc8ffba4d098111547cac93804d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
