@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec411b1_79860db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-02-25T13:44:26Z",
+      "side": 1,
+      "message": "Georg PTAL\nLeszek PTAL to make sure my runtime assumptions hold true.\n\nCurrently, JSObjects are being serialized. At this point, the FieldIndex that we get with GetFieldIndexFor could be: A) The same it was at the time of serialization, or B) a newer one.\nA) is trivially okay. If we get a newer one, it would be valid for our purposes since the only thing it could change is the instance size of the map, which we don\u0027t care due to only reading in-object properties.\n\nRegarding migrations, we don\u0027t have to worry about them now since JSObjects are being serialized and their Map returned with JSObjectsRef::map() will always be the same.\n\nRegarding in-place representation changes, even when that happens we move towards a more generic representation (e.g. the new FieldIndex would have a Tagged representation instead of Smi) so it still types correctly. Side note: This isn\u0027t related to GetFieldIndexFor, but rather related to GetPropertyDetails which has been merged already https://chromium-review.googlesource.com/c/v8/v8/+/2640421\n\nMore info on this section of the investigation doc: https://docs.google.com/document/d/1ehU616kHkilIagtixOkMnEc6MaMmU_kVHqkT2L7Ha9Y/edit?ts\u003d60338f1a#heading\u003dh.yejc8zbkxpho",
+      "revId": "74e82695d108134cc1d530efd96eccc5bc6b0c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
