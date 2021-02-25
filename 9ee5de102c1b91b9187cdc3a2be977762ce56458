@@ -16,6 +16,142 @@
       "message": "PTAL!",
       "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773de035_af39d9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "Saw this flying by, nice. Minor drive-by comments below:",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f592f757_fe01b93b",
+        "filename": "src/baseline/baseline-assembler-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "Please make the masm method consistent with other arches, then we can remove the ifdef.",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0583f9b_e522d95a",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7eeb25_e659a3f5",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "Note we have the dedicated AreAliased function for these kinds of checks, it also allows you to check several registers at once: DCHECK(!AreAliased(scratch, target, value));",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5e47cb_c36c1304",
+        "filename": "src/baseline/ia32/baseline-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "A similar alias-dcheck seems useful here and below.",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3debe8a_22c4d7c8",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "What\u0027s the TODO?",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e118e5bb_dd53a585",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "suggestion: Push(src, scratch)",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dec3f22_23c5690e",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-02-25T07:09:29Z",
+      "side": 1,
+      "message": "What is the TODO?",
+      "revId": "9ee5de102c1b91b9187cdc3a2be977762ce56458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
