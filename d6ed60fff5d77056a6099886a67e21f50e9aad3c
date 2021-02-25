@@ -16,6 +16,161 @@
       "message": "PTAL",
       "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5a531d_85c92159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "Awesome work! I think the algorithm is correct.\n\nBesides the nits, there is one suggestion that changes the algorithm. That needs more thinking. Happy to discuss over VC.",
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944ee2a2_d2284ce3",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "Nit: we could annotate this as unlikely",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe60440c_8406a98b",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "else {\n  CHECK_EQ(expected,  LocalHeap::ThreadState::Parked);\n  break;\n}",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9089a32b_9080e5c3",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "This is a bit unfortunate because we now require all background threads to wake up before we can do the next GC.\n\nI wonder if we could set the next state to Parked here and let the background thread to unpark itself when it is leaving the safepoint slot path?\n\nThe we probably a boolean arm_ would be sufficient and we wouldn\u0027t need the epoch counter?",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 45
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee30bb6_069ad700",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "CHECK_NE(armed_, 0);\n\nTo crash on overflow.",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced3e46f_423ba0d2",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "Nit: this is redundant because |cnt| cannot be zero at this point, so armed_ \u003d\u003d cnt implies armed !\u003d 0.",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a43c16_4a9a6404",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-02-25T09:10:00Z",
+      "side": 1,
+      "message": "Is there a more descriptive name for this counter? arm_epoch_ or arm_call_count_?\n\nSince we assume that the counter does not overflow, let\u0027s make it uint32_t or size_t to double the range before the overflow.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "d6ed60fff5d77056a6099886a67e21f50e9aad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
