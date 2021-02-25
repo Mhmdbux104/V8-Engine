@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fe10ef_3fb2256c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-02-25T02:02:07Z",
+      "side": 1,
+      "message": "Is it not generally safe to replace integer compares with floating-point compares (and vice versa), because comparison of any FP number with NaN returns false.",
+      "parentUuid": "35866a7a_5162bddb",
+      "revId": "51e6183e06ae0dbbb95aab688bee3ab43746ed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2e3a36_c549175e",
