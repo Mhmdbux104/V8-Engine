@@ -25,8 +25,8 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(Tuple2)
 TQ_OBJECT_CONSTRUCTORS_IMPL(AccessorPair)
 
 NEVER_READ_ONLY_SPACE_IMPL(AccessorPair)
-
 TQ_OBJECT_CONSTRUCTORS_IMPL(ClassPositions)
+TQ_OBJECT_CONSTRUCTORS_IMPL(MegaDomHandler)
 
 void Struct::InitializeBody(int object_size) {
   Object value = GetReadOnlyRoots().undefined_value();
