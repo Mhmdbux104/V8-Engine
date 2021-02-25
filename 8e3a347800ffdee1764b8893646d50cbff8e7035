@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588e6df2_3efb468c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "On closer examination I realized the problem wasn\u0027t an infinite loop of GCs.\nAfter returning from asyncGC, we essentially scheduled another GC but test assumes there should not be another GC.\nUpdated the description accordingly.",
+      "parentUuid": "8fa02eeb_307381b3",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b900d9b_3fd184d7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-25T15:43:33Z",
       "side": 1,
       "message": "fyi: this is also reachable through the shorter https://crrev.comc/c/2720201",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad731222_3832945b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b900d9b_3fd184d7",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a733e1_4efb510e",
+        "filename": "include/cppgc/heap-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89dd1e91_dc702c6b",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb55f2f0_06cbb37b",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-02-25T15:43:33Z",
       "side": 1,
       "message": "I\u0027d prefer \"prev\" or \"previous\"",
+      "range": {
+        "startLine": 168,
+        "startChar": 36,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae9bc3d_1c6c9c96",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb55f2f0_06cbb37b",
       "range": {
         "startLine": 168,
         "startChar": 36,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e9053c_0c7d7a12",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373b2a49_1384407f",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6515d6f_ba9b0252",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-02-25T15:43:33Z",
       "side": 1,
       "message": "nit: You could inline the From() call (here and above)",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "8e3a347800ffdee1764b8893646d50cbff8e7035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf550a0_31a37ea6",
+        "filename": "src/heap/cppgc/heap-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-02-25T21:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6515d6f_ba9b0252",
       "range": {
         "startLine": 34,
         "startChar": 9,
