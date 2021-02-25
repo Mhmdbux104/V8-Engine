@@ -467,6 +467,7 @@ MaybeHandle<JSFunction> InstantiateFunction(
     Handle<FunctionTemplateInfo> data, MaybeHandle<Name> maybe_name) {
   RuntimeCallTimerScope timer(isolate,
                               RuntimeCallCounterId::kInstantiateFunction);
+//  CHECK(!data->setup_finished());
   int serial_number = data->serial_number();
   if (serial_number) {
     Handle<JSObject> result;
@@ -531,6 +532,8 @@ MaybeHandle<JSFunction> InstantiateFunction(
     }
     return MaybeHandle<JSFunction>();
   }
+//  CHECK(!data->setup_finished());
+  data->set_setup_finished(true);
   return function;
 }
 
@@ -626,6 +629,8 @@ void ApiNatives::AddAccessorProperty(Isolate* isolate,
                                      Handle<FunctionTemplateInfo> getter,
                                      Handle<FunctionTemplateInfo> setter,
                                      PropertyAttributes attributes) {
+  if(!getter.is_null()) getter->set_setup_finished(true);
+  if(!setter.is_null()) setter->set_setup_finished(true);
   PropertyDetails details(kAccessor, attributes, PropertyConstness::kMutable);
   auto details_handle = handle(details.AsSmi(), isolate);
   Handle<Object> data[] = {name, details_handle, getter, setter};
