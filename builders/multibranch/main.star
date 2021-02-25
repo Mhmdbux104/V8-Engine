@@ -243,6 +243,19 @@ in_category(
         use_goma = GOMA.DEFAULT,
     ),
     main_multibranch_builder(
+        name = "V8 Linux64 TSAN - no-concurrent-marking - builder",
+        dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"location_regexp": [".+/[+]/js-heap-broker.cc", ".+/[+]/heap-refs.h"], "builder_group": "client.v8", "triggers": ["V8 Linux64 TSAN - no-concurrent-marking"]},
+        use_goma = GOMA.DEFAULT,
+        close_tree = True,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux64 TSAN - no-concurrent-marking",
+        dimensions = {"host_class": "multibot"},
+        properties = {"location_regexp": [".+/[+]/js-heap-broker.cc", ".+/[+]/heap-refs.h"], "builder_group": "client.v8"},
+        close_tree = True,
+    ),
+    main_multibranch_builder(
         name = "V8 Linux64 - verify csa",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8"},
