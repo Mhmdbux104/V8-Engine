@@ -16,6 +16,24 @@
       "message": "AFAICS, this change makes it impossible for DevTools to say \"this parameter/local/stackvalue has type (ref $my_struct_type)\". As much as I like simplification, I think that\u0027s a reason to reconsider the approach here (and revert this CL).",
       "revId": "96a0677a226286638b816d1a6d8bd256d35306f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ea10da_22f7a52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-02-25T16:14:34Z",
+      "side": 1,
+      "message": "Good point. As Thibaud pointed out, we can still retrieve the full type from the decoder. This is done in https://crrev.com/c/2720302.",
+      "parentUuid": "88981c85_3712c479",
+      "revId": "96a0677a226286638b816d1a6d8bd256d35306f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
