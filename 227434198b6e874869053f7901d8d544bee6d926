@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cb70cb_62345922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T16:58:59Z",
+      "side": 1,
+      "message": "looks good modulo naming",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74551c5e_2a533be0",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T16:58:59Z",
+      "side": 1,
+      "message": "Maybe\n  kDataFastConstant,\n  kDataDictConstant,\nwould be better names. I guess PropertyAccessInfo doesn\u0027t care about whether the holder is a prototype object or not.\nWhat do other TF-folks think?",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00acf62_526fdcd4",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-25T16:58:59Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
