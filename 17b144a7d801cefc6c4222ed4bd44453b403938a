@@ -52,6 +52,24 @@
       "parentUuid": "7919e2a5_9fa13238",
       "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aab54aa_0d9aca4d",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-26T21:25:20Z",
+      "side": 1,
+      "message": "Sg, it is inconsistent but not wrong, any current users will not see an incorrect behavior. It would cause poorer codegen, an additional move generated, if we did not specify the correct requirements in the instruction-selector.\nI have rebased this change, and left Psrld out.",
+      "parentUuid": "28ba5154_4549b275",
+      "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
