@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1f2cc4_b78e8089",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-26T01:45:20Z",
+      "side": 1,
+      "message": "Are there any guarantees that src, dst are not kScratchDoubleReg?",
+      "revId": "78a5a5a591dfcfda78820fbe0b7463be25a54df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
