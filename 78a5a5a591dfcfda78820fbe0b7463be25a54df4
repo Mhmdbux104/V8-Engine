@@ -16,6 +16,24 @@
       "message": "Are there any guarantees that src, dst are not kScratchDoubleReg?",
       "revId": "78a5a5a591dfcfda78820fbe0b7463be25a54df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad8e4a1_e7210379",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-26T01:58:23Z",
+      "side": 1,
+      "message": "No guarantees, but it is very unlikely because dst and src are always the output/input operands, and it would be quite weird to pass it a scratch register as either. Whereas since this is a tmp register, callers *might* pass scratch, which we disallow.",
+      "parentUuid": "0b1f2cc4_b78e8089",
+      "revId": "78a5a5a591dfcfda78820fbe0b7463be25a54df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
