@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1016373_1b2a24e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-26T10:58:35Z",
+      "side": 1,
+      "message": "Hi Georg,\nHere is the relaxation of the other field we need in CodeRef for TSAN. I verified that the source of TSANs notification is the non-relaxed store from generated code which we know about and understand.\n\nThx Ulan for walking through aspects of the warning! (on \u0027CC)",
+      "revId": "386013563a798822d8e2ecd479984c417340cdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
