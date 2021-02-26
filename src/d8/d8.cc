@@ -60,6 +60,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/web-snapshot/web-snapshot-serializer.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -643,13 +644,20 @@ MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
   return result;
 }
 
+static void WriteChars(const char* name, uint8_t* buffer, size_t buffer_size) {
+  FILE* file = base::Fopen(name, "w");
+  if (file == nullptr) return;
+  fwrite(buffer, 1, buffer_size, file);
+  base::Fclose(file);
+}
+
 // Executes a string within the current v8 context.
 bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
                           Local<Value> name, PrintResult print_result,
                           ReportExceptions report_exceptions,
                           ProcessMessageQueue process_message_queue) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (i::FLAG_parse_only) {
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::VMState<PARSER> state(i_isolate);
     i::Handle<i::String> str = Utils::OpenHandle(*(source));
 
@@ -724,6 +732,20 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       if (!HandleUnhandledPromiseRejections(isolate)) success = false;
     }
     data->realm_current_ = data->realm_switch_;
+
+    if (!i_isolate->has_pending_exception() && options.take_web_snapshot) {
+      uint8_t* buffer = nullptr;
+      size_t buffer_size = 0;
+      i::WebSnapshotSerializer::TakeWebSnapshot(isolate, context, buffer,
+                                                buffer_size);
+      if (buffer) {
+        WriteChars("web.snap", buffer, buffer_size);
+      }
+      // FIXME: how to report errors? Why doesn't it work?
+      if (i_isolate->has_pending_exception()) {
+        i_isolate->ReportPendingMessages();
+      }
+    }
   }
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
@@ -3874,6 +3896,12 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       options.cpu_profiler = true;
       options.cpu_profiler_print = true;
       argv[i] = nullptr;
+    } else if (strcmp(argv[i], "--take-web-snapshot") == 0) {
+      options.take_web_snapshot = true;
+      argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--web-snapshot-file=", 20) == 0) {
+      options.web_snapshot_file = argv[i] + 20;
+      argv[i] = nullptr;
 #ifdef V8_FUZZILLI
     } else if (strcmp(argv[i], "--no-fuzzilli-enable-builtins-coverage") == 0) {
       options.fuzzilli_enable_builtins_coverage = false;
@@ -3967,6 +3995,19 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     }
     {
       Context::Scope cscope(context);
+
+      if (options.web_snapshot_file) {
+        int length;
+        uint8_t* data = reinterpret_cast<uint8_t*>(
+            ReadChars(options.web_snapshot_file, &length));
+        if (data == nullptr) {
+          Throw(isolate, "Error reading web snapshot");
+          return false;
+        }
+        i::WebSnapshotDeserializer::UseWebSnapshot(isolate, data,
+                                                   static_cast<size_t>(length));
+      }
+
       InspectorClient inspector_client(context, options.enable_inspector);
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       if (!options.isolate_sources[0].Execute(isolate)) success = false;
