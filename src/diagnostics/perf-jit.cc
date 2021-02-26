@@ -341,10 +341,12 @@ void PerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
   DisallowGarbageCollection no_gc;
   // TODO(v8:11429,cbruni): add proper baseline source position iterator
   bool is_baseline = code->kind() == CodeKind::BASELINE;
-  ByteArray source_position_table = code->SourcePositionTable();
+  ByteArray source_position_table;
   if (is_baseline) {
     source_position_table =
         shared->GetBytecodeArray(shared->GetIsolate()).SourcePositionTable();
+  } else {
+    source_position_table = code->SourcePositionTable();
   }
   // Compute the entry count and get the name of the script.
   uint32_t entry_count = 0;
