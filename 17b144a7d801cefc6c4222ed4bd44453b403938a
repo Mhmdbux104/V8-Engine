@@ -34,6 +34,24 @@
       "parentUuid": "b3f2b898_a5adbde0",
       "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ba5154_4549b275",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-26T19:52:37Z",
+      "side": 1,
+      "message": "I see your point, but I would still prefer that we leave Psrld out of this change.\n\nThis is because other instructions are somewhat more specific to SIMD usage but shifts are a more basic operation, and obscuring a Move in a macro makes this very ripe for someone unintentionally using it wrong. Because psrld is the only shift which would generate different codegen when using a macro which is inconsistent and somewhat unexpected, I could very easily see some unsuspecting person using psrlw, psrld, psrlq for different widths, and run into unexpected bugs depending on how it\u0027s being used.",
+      "parentUuid": "7919e2a5_9fa13238",
+      "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
