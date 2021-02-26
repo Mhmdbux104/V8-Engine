@@ -50,6 +50,23 @@
       "message": "Could you PTAL at the tools/gcmole change?",
       "revId": "33dc4322865690622e1797e665ead49f0cd994aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa10af04_1139acdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-02-26T10:16:56Z",
+      "side": 1,
+      "message": "LGTM for gcmole/*, thanks!",
+      "revId": "33dc4322865690622e1797e665ead49f0cd994aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
