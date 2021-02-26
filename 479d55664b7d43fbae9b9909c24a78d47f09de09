@@ -68,6 +68,24 @@
       "message": "\u003e Removed reviewer peng.w@rioslab.org\n\nLGTM",
       "revId": "479d55664b7d43fbae9b9909c24a78d47f09de09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11294349_94e1640c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-02-26T08:16:22Z",
+      "side": 1,
+      "message": "Hi Michael, what i can do to merge this patch ?",
+      "parentUuid": "30c84e56_360b033c",
+      "revId": "479d55664b7d43fbae9b9909c24a78d47f09de09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
