@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "79986904_d28fb4a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-26T08:06:27Z",
+      "side": 1,
+      "message": "Remember to update the commit message too once the naming has converged",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81cb70cb_62345922",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-02-25T16:58:59Z",
       "side": 1,
       "message": "looks good modulo naming",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791b7531_cf8a13b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-26T08:06:27Z",
+      "side": 1,
+      "message": "more non-TF-owner comments, otherwise lg",
       "revId": "227434198b6e874869053f7901d8d544bee6d926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19de1929_df0fc73b",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-26T08:06:27Z",
+      "side": 1,
+      "message": "Naming bikeshedding:\n\nAccessorDictionaryProtoConstant should be DictionaryProtoAccessorConstant, since it\u0027s not an AccessorDictionaryProto but an AccessorConstant in a DictionaryProto.\n\nSimilarly for \"Fast\", so, FastDataConstant and DictDataConstant instead, since it\u0027s a DataConstant so those two words should be together.",
+      "parentUuid": "74551c5e_2a533be0",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00acf62_526fdcd4",
         "filename": "src/compiler/access-info.h",
         "patchSetId": 3
@@ -48,6 +106,29 @@
       "writtenOn": "2021-02-25T16:58:59Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711ec28a_e74e3920",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-02-26T08:06:27Z",
+      "side": 1,
+      "message": "Could save a minor amount of memory by putting the alternative fields in a union. Maybe not worth it for readability, idk.",
+      "range": {
+        "startLine": 208,
+        "startChar": 13,
+        "endLine": 208,
+        "endChar": 17
+      },
       "revId": "227434198b6e874869053f7901d8d544bee6d926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
