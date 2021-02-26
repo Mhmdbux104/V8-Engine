@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01aa846a_e91660d3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-26T09:43:51Z",
+      "side": 1,
+      "message": "nit: technically need for handles here and write barriers here",
+      "range": {
+        "startLine": 3050,
+        "startChar": 0,
+        "endLine": 3052,
+        "endChar": 33
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06899f5_fb0c292f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-26T09:43:51Z",
+      "side": 1,
+      "message": "nit: move this up, since it\u0027s independent from the FBV",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 15
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a898404f_adb64692",
+        "filename": "src/ic/call-optimization.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-26T09:43:51Z",
+      "side": 1,
+      "message": "nit: move bools to the end (and/or turn into bitfield), which would allow you to do a single check in ic.cc",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11eeab2_bcf62c33",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-26T09:43:51Z",
+      "side": 1,
+      "message": "WriteBarriers look good.\n\nside-note: looks like there are a couple of places where we could actually use SKIP_WRITE_BARRIER (especially with HeapObjectReference::ClearedValue)",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 76
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
