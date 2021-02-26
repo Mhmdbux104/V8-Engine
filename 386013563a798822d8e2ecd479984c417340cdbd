@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "453ccc30_6929643d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-26T20:10:55Z",
+      "side": 1,
+      "message": "I edited, hopefully it\u0027s more clear, check it out.",
+      "parentUuid": "221cd85e_35bbc9bc",
+      "revId": "386013563a798822d8e2ecd479984c417340cdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0befc2e_00629189",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-26T11:56:50Z",
       "side": 1,
       "message": "Can\u0027t the kind() read also trigger such a bogus warning?",
+      "revId": "386013563a798822d8e2ecd479984c417340cdbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcde7347_00ec720e",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-02-26T20:10:55Z",
+      "side": 1,
+      "message": "Yep, it was just in a DCHECK so I didn\u0027t see it in a release run. I\u0027ve annotated the read/stores as relaxed for that, too.",
+      "parentUuid": "e0befc2e_00629189",
       "revId": "386013563a798822d8e2ecd479984c417340cdbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
