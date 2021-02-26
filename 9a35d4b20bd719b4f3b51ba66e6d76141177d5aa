@@ -56,6 +56,30 @@
       },
       "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5445e008_765529fd",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-02-26T08:30:54Z",
+      "side": 1,
+      "message": "\u003e The reason is that it hides an actual data race that is causing undefined behavior.\n\nThat\u0027s right, yeah. We _could_ avoid this with minor changes to the patch by wrapping the address in an atomic, and using a weak callback that nulls it out ourselves. But as mentioned below, I think your suggestion sounds good.\n\n\u003e [...] Would the following work?\n\nI believe so, yes -- assuming the performance hit is acceptable, this would simplify things a ton. I\u0027ll work on prototyping this, thanks.",
+      "parentUuid": "130aa311_75329507",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "9a35d4b20bd719b4f3b51ba66e6d76141177d5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
