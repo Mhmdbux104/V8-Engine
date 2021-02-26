@@ -77,6 +77,84 @@ Handle<SwissNameDictionary> SwissNameDictionary::Rehash(
   return new_table;
 }
 
+bool SwissNameDictionary::DebugEquals(SwissNameDictionary other) {
+  if (Capacity() != other.Capacity() ||
+      NumberOfElements() != other.NumberOfElements() ||
+      NumberOfDeletedElements() != other.NumberOfDeletedElements())
+    return false;
+
+  for (int i = 0; i < Capacity() + kGroupWidth; i++) {
+    if (CtrlTable()[i] != other.CtrlTable()[i]) return false;
+
+    if (i < Capacity()) {
+      if (KeyAt(i) != other.KeyAt(i)) return false;
+      if (ValueAtRaw(i) != other.ValueAtRaw(i)) return false;
+
+      if (IsFull(GetCtrl(i))) {
+        if (DetailsAt(i) != other.DetailsAt(i)) return false;
+      }
+    }
+
+    if (i < UsedCapacity()) {
+      if (EntryForEnumerationIndex(i) != other.EntryForEnumerationIndex(i))
+        return false;
+    }
+  }
+
+  return true;
+}
+
+// static
+Handle<SwissNameDictionary> SwissNameDictionary::DebugCopy(
+    Isolate* isolate, Handle<SwissNameDictionary> table) {
+  if (table->Capacity() == 0) {
+    return table;
+  }
+
+  int capacity = table->Capacity();
+  int used_capacity = table->UsedCapacity();
+
+  // TODO(v8:11388) Choosing between kYoung and kOld here based on whether
+  // |table| is in the young generation or not causes failures in the test
+  // suite. Investigate this once the test suite has landed.
+  Handle<SwissNameDictionary> new_table =
+      isolate->factory()->NewSwissNameDictionaryWithCapacity(
+          table->Capacity(), AllocationType::kYoung);
+
+  ByteArray original_meta_table = table->meta_table();
+  ByteArray new_meta_table = new_table->meta_table();
+
+  void* original_start =
+      reinterpret_cast<void*>(table->field_address(PrefixOffset()));
+  void* new_table_start =
+      reinterpret_cast<void*>(new_table->field_address(PrefixOffset()));
+  size_t size_until_end_ctrl_table = PropertyDetailsTableStartOffset(capacity);
+
+  // Can't just memcopy the whole table, due to some memory being potentially
+  // un-initialized. Up to and including the property details table, everything
+  // is initialized. This overwrties the meta table pointer, which we must
+  // restore later.
+  MemCopy(new_table_start, original_start, size_until_end_ctrl_table);
+
+  // PropertyDetails table may contain uninitialized data for unused slots.
+  for (int i = 0; i < capacity; ++i) {
+    if (IsFull(table->GetCtrl(i))) {
+      new_table->DetailsAtPut(i, table->DetailsAt(i));
+    }
+  }
+
+  new_table->set_meta_table(new_meta_table);
+
+  // Meta table is only initialized for the first 2 + UsedCapacity() entries,
+  // where size of each entry depends on table capacity.
+  int size_per_meta_table_entry = MetaTableSizePerEntryFor(capacity);
+  int meta_table_used_bytes = (2 + used_capacity) * size_per_meta_table_entry;
+  new_meta_table.copy_in(0, original_meta_table.GetDataStartAddress(),
+                         meta_table_used_bytes);
+
+  return new_table;
+}
+
 // static
 Handle<SwissNameDictionary> SwissNameDictionary::Shrink(
     Isolate* isolate, Handle<SwissNameDictionary> table) {
@@ -164,14 +242,21 @@ STATIC_ASSERT(SwissNameDictionary::MaxUsableCapacity(
                   SwissNameDictionary::kMax2ByteMetaTableCapacity) <=
               std::numeric_limits<uint16_t>::max());
 
-template void SwissNameDictionary::Initialize(Isolate* isolate,
-                                              ByteArray meta_table,
-                                              int capacity);
-template void SwissNameDictionary::Initialize(LocalIsolate* isolate,
-                                              ByteArray meta_table,
-                                              int capacity);
+template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
+    Isolate* isolate, ByteArray meta_table, int capacity);
+template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
+    LocalIsolate* isolate, ByteArray meta_table, int capacity);
+
+template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
+SwissNameDictionary::Rehash(LocalIsolate* isolate,
+                            Handle<SwissNameDictionary> table,
+                            int new_capacity);
+template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
+SwissNameDictionary::Rehash(Isolate* isolate, Handle<SwissNameDictionary> table,
+                            int new_capacity);
 
 constexpr int SwissNameDictionary::kInitialCapacity;
+constexpr int SwissNameDictionary::kGroupWidth;
 
 }  // namespace internal
 }  // namespace v8
