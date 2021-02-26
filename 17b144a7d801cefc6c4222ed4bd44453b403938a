@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f2b898_a5adbde0",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-02-26T18:17:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right to me, why does this make sense for other operations that use Psrld?",
+      "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
