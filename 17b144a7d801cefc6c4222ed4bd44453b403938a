@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t look right to me, why does this make sense for other operations that use Psrld?",
       "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7919e2a5_9fa13238",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-02-26T19:01:41Z",
+      "side": 1,
+      "message": "Other operations can use Psrld in 2 ways:\na) Psrld(x, x, i8)\nb) Psrld(x, y, i8)\n\nWhen AVX is not supported, a) will just be psrld(x, i8).\nFor b), the intention is:\n\n  psrld(x, i8)\n  move(y, x)\n\nwhich is the same as\n\n  move(y, x)\n  pslrd(y, i8)\n\nwhich is what this macro is doing.\nBefore this change, the macro that defines Psrld does an assertion that dst \u003d\u003d src1, and so it only supports case a), which is fine because in TurboFan we can make dst \u003d\u003d src1. The issue is just in Liftoff. We can of do the move in Liftoff, but we would also need a AVX check, since the move is not required if AVX is supported. I think it\u0027s better to hide that check inside of Psrld.\n\nThe specific usage that this new macro helps with is https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/ia32/macro-assembler-ia32.cc;l\u003d1192?q\u003df:macro-assembler-ia32.cc%20extadd\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nBased on https://source.chromium.org/search?q\u003df:ia32%20Psrld%20case:yes\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F it seems like it is the only place where this is used so I could actually not need to make this change.\n\nAlso, with https://chromium-review.googlesource.com/c/v8/v8/+/2719298, we no longer need this Psrld change, so I can rebase this and remove this part.",
+      "parentUuid": "b3f2b898_a5adbde0",
+      "revId": "17b144a7d801cefc6c4222ed4bd44453b403938a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
