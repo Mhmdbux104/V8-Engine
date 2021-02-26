@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d96c28a_ff2ccbde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-02-26T15:54:24Z",
+      "side": 1,
+      "message": "PTAL, not sure we want to go any cleaner here",
+      "revId": "479305f1c4bf4ef6d06bd01ae2caf05418227922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
