@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa46f2c_64859c04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T18:11:48Z",
+      "side": 1,
+      "message": "Also [sparkplug]",
+      "revId": "78960b584f1b65c5ed4a5d037fbf02fe6fd51338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7ea8fd_100b7106",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T18:11:48Z",
+      "side": 1,
+      "message": "How about extracting LoadOptimizationStateAndJumpIfNeedsProcessing helper like on arm64/x64?",
+      "revId": "78960b584f1b65c5ed4a5d037fbf02fe6fd51338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
