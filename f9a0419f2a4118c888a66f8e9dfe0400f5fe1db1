@@ -1,0 +1,254 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfeb0050_aef4ad4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8aabb1f_7e11d168",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Do you care about the Hash field?",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf312aa3_a4260288",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Please add {} around return for readability.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a720729_55c31317",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Another option: you could have added a separate loop checking just the ctrl table entries from Capacity() till Capacity() + kGroupWidth.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91c4fc8_e5326218",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "It looks like a completely separate loop from 0 to UsedCapacity().",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da139d6c_bd1c3dc4",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "And here too please.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b3053b_547bace1",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "The issue is that you are not triggering write barriers when you store tagged values to the new table. That\u0027s fine for objects allocated in New space but not ok for objects allocated in the Old space.\nSince you might be copying tables that don\u0027t fit into the new space you can\u0027t safely skip write barriers.\nConsider using HeapObject::GetWriteBarrierMode().",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66236599_be815e2d",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "How about the Hash field?",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ce6e4b_4cdbe981",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "The new_meta_table was already taken from the new_table, so this store seems reduntant.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c173f1_2ca6c2ed",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Then EqualsForTesting() might be a good option.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3695b9_614b954a",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Same here: CopyForTesting().",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76aee38e_2286a099",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "If you think that some of these functions might survive the TODO then it might make sense to put them into runtime-swiss-table.cc file.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e388627_38f29d06",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "Common practice is to use CONVERT_ARG_HANDLE_CHECKED macro and friends in runtime functions.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d46099_e7ef329f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-02-27T14:51:59Z",
+      "side": 1,
+      "message": "It seems that this function might stay for testing purposes. If it\u0027s correct then runtime-test.cc might be a better place for such a function.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 29,
+        "endLine": 1442,
+        "endChar": 40
+      },
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
