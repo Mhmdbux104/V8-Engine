@@ -104,7 +104,13 @@ class BaselineCompiler {
   Label* NewLabel();
   Label* BuildForwardJumpLabel();
   void UpdateInterruptBudgetAndJumpToLabel(int weight, Label* label,
-                                           Label* skip_interrupt_label);
+                                           Label* skip_interrupt_label,
+                                           bool backward = false);
+  void UpdateInterruptBudgetAndJumpBackwardToLabel(
+      int weight, Label* label, Label* skip_interrupt_label) {
+    return UpdateInterruptBudgetAndJumpToLabel(weight, label,
+                                               skip_interrupt_label, true);
+  }
   void UpdateInterruptBudgetAndDoInterpreterJump();
   void UpdateInterruptBudgetAndDoInterpreterJumpIfRoot(RootIndex root);
   void UpdateInterruptBudgetAndDoInterpreterJumpIfNotRoot(RootIndex root);
