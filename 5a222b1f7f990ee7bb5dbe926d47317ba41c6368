@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74530a2b_ef9def1a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-01T15:19:30Z",
+      "side": 1,
+      "message": "leave it for now. I\u0027m soonish landing a CL to dehandlify factory.cc.",
+      "parentUuid": "596f6d29_cef6a68b",
+      "range": {
+        "startLine": 3050,
+        "startChar": 0,
+        "endLine": 3052,
+        "endChar": 33
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06899f5_fb0c292f",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Hmm, not sure I understand what you mean? do you suppose to fold the is_simple_api_call and accept_any_receiver checks into one bit field check?",
       "parentUuid": "a898404f_adb64692",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49214f9c_b6a58703",
+        "filename": "src/ic/call-optimization.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-01T15:19:30Z",
+      "side": 1,
+      "message": "yes, as a stretch goal 😊",
+      "parentUuid": "15d862bd_003ace69",
       "range": {
         "startLine": 63,
         "startChar": 0,
