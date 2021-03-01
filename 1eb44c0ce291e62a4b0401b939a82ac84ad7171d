@@ -16,6 +16,23 @@
       "message": "Leszek PTAL\nAs a safeguard, let\u0027s introduce some tests to make sure we are caching cached_data correctly",
       "revId": "1eb44c0ce291e62a4b0401b939a82ac84ad7171d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f65b90_a8932475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-01T14:51:10Z",
+      "side": 1,
+      "message": "Friendly ping",
+      "revId": "1eb44c0ce291e62a4b0401b939a82ac84ad7171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
