@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7d23f2c_feaaf85e",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-01T13:36:19Z",
+      "side": 1,
+      "message": "Relevant style guide part: if the \"if\" clause is multiple lines, {} is needed.",
+      "parentUuid": "cf312aa3_a4260288",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a720729_55c31317",
         "filename": "src/objects/swiss-name-dictionary.cc",
         "patchSetId": 2
