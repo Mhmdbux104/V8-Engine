@@ -1082,6 +1082,9 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_microtask_queue(isolate(), nullptr);
   context->set_osr_code_cache(*empty_weak_fixed_array());
   context->set_retained_maps(*empty_weak_array_list());
+  Handle<Cell> cell =
+      NewCell(handle(Smi::FromInt(Map::kPrototypeChainValid), isolate()));
+  context->set_dom_validity_cell(*cell);
   return context;
 }
 
@@ -3037,6 +3040,15 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<NativeContext> context,
   DCHECK(!map->is_dictionary_map());
   cache->Set(cache_index, HeapObjectReference::Weak(*map));
   return map;
+}
+
+Handle<MegaDomHandler> Factory::NewMegaDomHandler(MaybeObjectHandle accessor,
+                                                  MaybeObjectHandle context) {
+  Handle<MegaDomHandler> handler = Handle<MegaDomHandler>::cast(
+      NewStruct(MEGA_DOM_HANDLER_TYPE, AllocationType::kYoung));
+  handler->set_accessor(*accessor);
+  handler->set_context(*context);
+  return handler;
 }
 
 Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
