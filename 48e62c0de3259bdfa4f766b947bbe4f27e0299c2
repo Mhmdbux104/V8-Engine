@@ -16,6 +16,57 @@
       "message": "Just added a Message::GetSource as it seemed odd to have access to the source script in a StackFrame but not for a Message. I promise I won\u0027t add anything else. ;-)\n\nAs an extra bit of motivation for this CL, one idea is that infrastructure that wraps JS (such as say Common.js function wrappers for require scripts) can add something like /*# \u003c\u003cstartWrapper*/ at the end of the start wrapper and /*# \u003e\u003eendWrapper*/ at the start of the end wrapper, and error handling code could use these (environment-specific) wrapper delimiters to adjust line/column numbers, source offsets or source line displays (mostly for the first line).\n\nOf course, there are plenty of other motivations for being able to get at the source script in the case of errors.",
       "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75bc885_77b861ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-01T08:07:10Z",
+      "side": 1,
+      "message": "LGTM once comment addressed.",
+      "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88943100_660f894a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5313,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-01T08:07:10Z",
+      "side": 1,
+      "message": "See comment in header file.",
+      "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b10fc16_0d43d925",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-01T08:07:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t allocate, so it should just return String instead of Handle\u003cString\u003e to make that clear.",
+      "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
