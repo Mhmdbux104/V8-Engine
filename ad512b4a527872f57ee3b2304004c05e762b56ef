@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4355230b_d5c74a47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-01T19:27:28Z",
+      "side": 1,
+      "message": "nit: Maybe explain more precise what\u0027s done in this CL without talking about implementation details, e.g.:\n- no-cm trybots run on specific file changes\n- no-cm CI builders are now tree closers",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 78
+      },
+      "revId": "ad512b4a527872f57ee3b2304004c05e762b56ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825fd452_26c9144e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-01T19:27:28Z",
+      "side": 1,
+      "message": "Thanks! Please try to test that this is working with a fake CL that changes on of these files and a dry run.",
+      "revId": "ad512b4a527872f57ee3b2304004c05e762b56ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
