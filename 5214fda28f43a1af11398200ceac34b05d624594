@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8658c1fa_bd96f3b8",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-03-01T20:03:22Z",
+      "side": 1,
+      "message": "Confirming what I remember here - this works correctly because ToOperand checks for whether the operand is a register, and because Double and Simd128 registers map to aliased xmm registers?",
+      "revId": "5214fda28f43a1af11398200ceac34b05d624594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
