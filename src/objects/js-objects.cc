@@ -5309,6 +5309,16 @@ int JSMessageObject::GetColumnNumber() const {
   return info.column;  // Note: No '+1' in contrast to GetLineNumber.
 }
 
+String JSMessageObject::GetSource() const {
+  Isolate* isolate = GetIsolate();
+  Handle<Script> the_script(script(), isolate);
+  if (the_script->HasValidSource()) {
+    Object source = the_script->source();
+    if (source.IsString()) return String::cast(source);
+  }
+  return {};
+}
+
 Handle<String> JSMessageObject::GetSourceLine() const {
   Isolate* isolate = GetIsolate();
   Handle<Script> the_script(script(), isolate);
