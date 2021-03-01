@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "596f6d29_cef6a68b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3052,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Do you think I should change this or leave it consistent with the surrounding code? I\u0027m fine either ways",
+      "parentUuid": "01aa846a_e91660d3",
+      "range": {
+        "startLine": 3050,
+        "startChar": 0,
+        "endLine": 3052,
+        "endChar": 33
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06899f5_fb0c292f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 16
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-26T09:43:51Z",
       "side": 1,
       "message": "nit: move this up, since it\u0027s independent from the FBV",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 15
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e20dc6d_4448f5a5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06899f5_fb0c292f",
       "range": {
         "startLine": 160,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15d862bd_003ace69",
+        "filename": "src/ic/call-optimization.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Hmm, not sure I understand what you mean? do you suppose to fold the is_simple_api_call and accept_any_receiver checks into one bit field check?",
+      "parentUuid": "a898404f_adb64692",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c11eeab2_bcf62c33",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 16
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-26T09:43:51Z",
       "side": 1,
       "message": "WriteBarriers look good.\n\nside-note: looks like there are a couple of places where we could actually use SKIP_WRITE_BARRIER (especially with HeapObjectReference::ClearedValue)",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 76
+      },
+      "revId": "5a222b1f7f990ee7bb5dbe926d47317ba41c6368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257eb2fd_7ac0c318",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c11eeab2_bcf62c33",
       "range": {
         "startLine": 685,
         "startChar": 0,

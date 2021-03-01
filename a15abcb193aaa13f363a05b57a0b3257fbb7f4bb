@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceee54cf_0aa1315e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Yeah that\u0027s right.",
+      "parentUuid": "d8f619ad_ac828fde",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "341d4488_40993f87",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "Till we have that code it isn\u0027t safe to use the MegaDom state right?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32f5702_a70f60fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Yeah, this isn\u0027t safe to use for now.",
+      "parentUuid": "341d4488_40993f87",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468a6248_27d02e78",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Yeah, it is similar to minimorphic in the sense that the handler is the same. MiniDOM or MegaDOM sounds fine to me.",
+      "parentUuid": "b0d9568d_8e58f1c9",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8c3cfb3_14e79b69",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "Any reason why we want AllocationType::kYoung? IIRC, I think feedback vectors and load / store handlers by default go to old space.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace22a4a_1a6d9dbf",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "I tried both, kYoung seems to have better performance on speedometer.",
+      "parentUuid": "f8c3cfb3_14e79b69",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39757892_0912cf8e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dda1d57_4704c3ce",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9c54d95_fae27253",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "We are just checking it is a JSApiObject here right? Is it possible that two JSApiObjects have two different accessors for the same name? i.e. nodeType refers to two different accessors for different JSApiObjects.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0dfe0fd_998c0cb0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Yes, it is possible there are two different accessors for the same name -- we can not optimize such accessors.  We will have to mark this on the bindings layer and check that here.\n\nAdded a TODO for now.",
+      "parentUuid": "f9c54d95_fae27253",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf3ad9e_ca54b66e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Yeah, I agree. Changed.",
+      "parentUuid": "42a3262d_6a413ca0",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad5dc26c_b55e08f7",
@@ -167,6 +293,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "IIUC, We want to stay mono / polymorphic as long as we have seen less than 4 maps and only beyond that we are moving to megadom state is it? I somehow thought we always go to MegaDom state. I am fine with this, but just wondering if it makes sense to transition from mono -\u003e mega dom state directly. That might save us few misses? I can see why staying mono might be important but I am a bit less sure about polymorphic. I don\u0027t know too much about the behaviour of these ICs, so if it makes sense then I am also good with mono -\u003e poly -\u003e mega dom.\n\nHere, (similar to the one in updateDomIC) are we sure that all handlers installed in the polymorphic state are the same. Do we need to add a DCHECK somewhere?",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b7de04_1b958d33",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "\u003e IIUC, We want to stay mono / polymorphic as long as we have seen less than 4 maps and only beyond that we are moving to megadom state is it? \n\nYeah, this is correct. If we go MegaDOM directly then we do save on all these Mono-\u003ePoly-\u003eMegaDOM transitions but Map checks are still faster than the MegaDOM checks so I think it\u0027s better to do that. I also think Turbofan might able to do better optimizations on mono/poly than megaDOM as Maps can provide more guarantees than the MegaDOM checks.\n\n\u003e Here, (similar to the one in updateDomIC) are we sure that all handlers installed in the polymorphic state are the same. Do we need to add a DCHECK somewhere?\n\n\nWhy do all the handlers need to be same and why do we need to check this? If they aren\u0027t the same then we will immediately go MegaDOM-\u003eMegamorphic so it shouldn\u0027t be a problem, right?",
+      "parentUuid": "ad5dc26c_b55e08f7",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef47e69_a5f45bc0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f90693_f894d6cd",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5db6d2a5_1c8ad389",
@@ -201,6 +363,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "seems ok to me. It writes sentinel in the first slot and handler in the second.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888c38f7_6105a5ea",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5db6d2a5_1c8ad389",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d369f224_7d63af83",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d7e6de8_e3d38b23",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24d77e8_7429fa6e",
@@ -235,6 +433,24 @@
       "writtenOn": "2021-01-20T16:10:39Z",
       "side": 1,
       "message": "+1, I thought the same and added a comment somewhere else too. I think we can directly access it too.",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c623ae72_e02a20f3",
+        "filename": "src/objects/struct.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-01T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24d77e8_7429fa6e",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
