@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22775094_e612d01a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-01T19:38:38Z",
+      "side": 1,
+      "message": "Hi Deepti, ptal, I removed the Psrld part, thanks!",
+      "revId": "29d8afb6a294fbf736e29d3369e2cf8144388178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
