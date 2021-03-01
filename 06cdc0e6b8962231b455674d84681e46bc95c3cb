@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35c078e_b14aec9a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-01T09:14:05Z",
+      "side": 1,
+      "message": "As discussed offline, this is not correct per se (it\u0027s possible but not like this)",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 53
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
