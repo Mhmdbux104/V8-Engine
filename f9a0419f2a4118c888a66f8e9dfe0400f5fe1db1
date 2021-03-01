@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ff8521_9e625887",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Not really for my testing purposes, but it\u0027s more consistent to also compare the hashes. Done.",
+      "parentUuid": "e8aabb1f_7e11d168",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf312aa3_a4260288",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1e8c7e_c13b79f2",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf312aa3_a4260288",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a720729_55c31317",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "Another option: you could have added a separate loop checking just the ctrl table entries from Capacity() till Capacity() + kGroupWidth.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e855adb7_e28c771e",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a720729_55c31317",
       "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b189b793_ae765c41",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91c4fc8_e5326218",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da139d6c_bd1c3dc4",
@@ -117,6 +189,24 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "And here too please.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5da8ba_07a93424",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da139d6c_bd1c3dc4",
       "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f395e3b_86cb0a8e",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b3053b_547bace1",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66236599_be815e2d",
@@ -157,6 +271,24 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "How about the Hash field?",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f6df48_e6d27111",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "This is already taken care of when we memcopy from PrefixOffset() until the end of the control table.\nNote that in the new version, in the case where we need to trigger write barriers, the hash set is set separately.",
+      "parentUuid": "66236599_be815e2d",
       "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c9f8f4_8b613fae",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Restoring the meta table is strictly necessary when mem-copying from PrefixOffset() util the end of the control table: In this case, we overwrote the meta table pointer in the new table with that of the old meta table.",
+      "parentUuid": "86ce6e4b_4cdbe981",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c173f1_2ca6c2ed",
@@ -191,6 +341,24 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "Then EqualsForTesting() might be a good option.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19b2663_d0e8be71",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c173f1_2ca6c2ed",
       "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e838399b_c875321c",
+        "filename": "src/objects/swiss-name-dictionary.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3695b9_614b954a",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76aee38e_2286a099",
@@ -225,6 +411,24 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "If you think that some of these functions might survive the TODO then it might make sense to put them into runtime-swiss-table.cc file.",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41e1d97_9cdf3e61",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "It currently looks like all these functions will all be gone.",
+      "parentUuid": "76aee38e_2286a099",
       "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99973ed_4f7ea01a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e388627_38f29d06",
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d46099_e7ef329f",
@@ -259,6 +481,30 @@
       "writtenOn": "2021-02-27T14:51:59Z",
       "side": 1,
       "message": "It seems that this function might stay for testing purposes. If it\u0027s correct then runtime-test.cc might be a better place for such a function.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 29,
+        "endLine": 1442,
+        "endChar": 40
+      },
+      "revId": "f9a0419f2a4118c888a66f8e9dfe0400f5fe1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78693071_3c68c2d5",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:57:28Z",
+      "side": 1,
+      "message": "I\u0027ve recently made some changes to my testing infrastructure and it looks like this function won\u0027t be needed anymore. I would just keep it here for now and remove it once it\u0027s clear that it won\u0027t be needed OR move it once it\u0027s clear that it will stay. Okay?",
+      "parentUuid": "01d46099_e7ef329f",
       "range": {
         "startLine": 1442,
         "startChar": 29,
