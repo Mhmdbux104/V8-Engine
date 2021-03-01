@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c6891f_f14646eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "Thanks, this looks nice and clean. Some comments, I am mostly worried about the code quality degradation in FallThruTo, I hope we can mitigate this.",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67549cf7_dfc8938e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "Can we make this part of {TryInfo} to reduce the size of Control for non-try blocks?",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f219709_021dd195",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "Can we use \"for (auto\u0026 handler: handlers_) { ... }\" instead?",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d1dbe5_0b989984",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "Won\u0027t this generate more code (and be slower) whenever the fall thru is the first (and only) path reaching the end merge point? Before, we just did a {Split} which does not generate any code, now we do a {InitMerge} + {MergeFullStackWith}, which does things like de-duplicating registers and materializing constants.\n\nIf this is only needed for try blocks (where \"falling thru\" means skipping the catch handlers), can we make it conditional on the block type?",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65705209_1f720a50",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3656,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "The name is misleading for Liftoff IMO. For TurboFan it kind of made sense, since the function checked whether the passed node can actually throw an exception.\nFor Liftoff, I could imaging a name like \"JumpToCatch\" or \"EmitLandingPad\" or \"EmitCatchHandler\".",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d97efbf_08ec7ca8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5580,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-01T14:52:24Z",
+      "side": 1,
+      "message": "Can we use {kNoHandlerTable} instead of {0}?",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
