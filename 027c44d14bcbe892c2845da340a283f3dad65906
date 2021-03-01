@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd3405_ffeb7046",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-01T17:14:04Z",
+      "side": 1,
+      "message": "DescriptorArrayRef::GetFieldType only gets called through the creation of FieldTypeDependencies. These calls happen when the broker is either disabled or serializing. This means that GetOrCreateData would be able to create the ObjectRef for the cases where we haven\u0027t seen the FieldType before.",
+      "range": {
+        "startLine": 4147,
+        "startChar": 4,
+        "endLine": 4148,
+        "endChar": 59
+      },
+      "revId": "027c44d14bcbe892c2845da340a283f3dad65906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
