@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd5a9f3_f53fbcb5",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:33:34Z",
+      "side": 1,
+      "message": "Changed this comment now.",
+      "parentUuid": "a35c078e_b14aec9a",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 53
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4825b6de_068ec337",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1460296_afc298a8",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4825b6de_068ec337",
+      "range": {
+        "startLine": 383,
+        "startChar": 1,
+        "endLine": 383,
+        "endChar": 29
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21d70ab_14e7d826",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-01T13:31:29Z",
       "side": 1,
       "message": "You could make this assert stronger and assert it\u0027s the correct value, not only that it\u0027s not-equals to the definitely wrong value. :)",
+      "range": {
+        "startLine": 476,
+        "startChar": 2,
+        "endLine": 476,
+        "endChar": 32
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834721e3_26e35499",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T14:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21d70ab_14e7d826",
       "range": {
         "startLine": 476,
         "startChar": 2,
