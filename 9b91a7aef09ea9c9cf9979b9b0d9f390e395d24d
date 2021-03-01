@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f91a514_e6fc5917",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-01T15:12:44Z",
+      "side": 1,
+      "message": "Another question that is not necessarily related to IsValid: Is my implementation  correctly handling the case that the constant field becomes mutable during background compilation or there is a change to the shape of any of the relevant prototypes?\n\nIn other words, what happens if the prototype gets invalidated after we started checking the const-ness but before we\u0027ve installed the dependency?",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
