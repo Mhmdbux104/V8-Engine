@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abbd7c07_fdeb1203",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-01T15:15:45Z",
+      "side": 1,
+      "message": "Since the value is a compile-time constant having a CHECK will be for free.",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9e68f0_9feb2899",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-01T15:15:45Z",
+      "side": 1,
+      "message": "This check might fail for a dictionary-mode receiver. Although after the holder.is_null() check it shouldn\u0027t.",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a35c078e_b14aec9a",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 6
@@ -60,6 +94,46 @@
         "startChar": 0,
         "endLine": 631,
         "endChar": 53
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c382edf_98b785e1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-01T15:15:45Z",
+      "side": 1,
+      "message": "It seems it\u0027s not necessary to wrap DescriptorArray into handle since none of the functions bellow can allocate.",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081f05f7_e3021a04",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-01T15:15:45Z",
+      "side": 1,
+      "message": "Having \u003d here might be nicer to read.",
+      "range": {
+        "startLine": 689,
+        "startChar": 23,
+        "endLine": 689,
+        "endChar": 24
       },
       "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
