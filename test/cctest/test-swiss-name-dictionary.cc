@@ -4,6 +4,8 @@
 
 #include "src/objects/swiss-name-dictionary-inl.h"
 #include "test/cctest/cctest.h"
+#include "test/cctest/test-swiss-name-dictionary-infra.h"
+#include "test/cctest/test-swiss-name-dictionary-shared-tests.h"
 
 namespace v8 {
 namespace internal {
@@ -75,6 +77,15 @@ TEST(SizeFor) {
   CHECK_EQ(SwissNameDictionary::SizeFor(4), size_4);
   CHECK_EQ(SwissNameDictionary::SizeFor(8), size_8);
 }
+
+// Actual instantiation is done in test-swiss-name-dictionary-infra.cc.
+extern template class TestSequence<RuntimeTestRunner>;
+
+// Executes the tests in test-swiss-hash-table-shared.cc as if they were defined
+// in this file, using the RuntimeTestRunner.
+const char kRuntimeTestFileName[] = __FILE__;
+SharedSwissTableTests<RuntimeTestRunner, kRuntimeTestFileName>
+    execute_shared_tests;
 
 }  // namespace test_swiss_hash_table
 }  // namespace internal

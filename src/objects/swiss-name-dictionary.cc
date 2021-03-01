@@ -77,6 +77,120 @@ Handle<SwissNameDictionary> SwissNameDictionary::Rehash(
   return new_table;
 }
 
+bool SwissNameDictionary::EqualsForTesting(SwissNameDictionary other) {
+  if (Capacity() != other.Capacity() ||
+      NumberOfElements() != other.NumberOfElements() ||
+      NumberOfDeletedElements() != other.NumberOfDeletedElements() ||
+      Hash() != other.Hash()) {
+    return false;
+  }
+
+  for (int i = 0; i < Capacity() + kGroupWidth; i++) {
+    if (CtrlTable()[i] != other.CtrlTable()[i]) {
+      return false;
+    }
+  }
+  for (int i = 0; i < Capacity(); i++) {
+    if (KeyAt(i) != other.KeyAt(i) || ValueAtRaw(i) != other.ValueAtRaw(i)) {
+      return false;
+    }
+    if (IsFull(GetCtrl(i))) {
+      if (DetailsAt(i) != other.DetailsAt(i)) return false;
+    }
+  }
+  for (int i = 0; i < UsedCapacity(); i++) {
+    if (EntryForEnumerationIndex(i) != other.EntryForEnumerationIndex(i)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// static
+Handle<SwissNameDictionary> SwissNameDictionary::CopyForTesting(
+    Isolate* isolate, Handle<SwissNameDictionary> table) {
+  if (table->Capacity() == 0) {
+    return table;
+  }
+
+  int capacity = table->Capacity();
+  int used_capacity = table->UsedCapacity();
+
+  Handle<SwissNameDictionary> new_table =
+      isolate->factory()->NewSwissNameDictionaryWithCapacity(
+          capacity, Heap::InYoungGeneration(*table) ? AllocationType::kYoung
+                                                    : AllocationType::kOld);
+
+  DisallowGarbageCollection no_gc;
+  WriteBarrierMode mode = new_table->GetWriteBarrierMode(no_gc);
+
+  ByteArray original_meta_table = table->meta_table();
+  ByteArray new_meta_table = new_table->meta_table();
+
+  if (mode == WriteBarrierMode::SKIP_WRITE_BARRIER) {
+    void* original_start =
+        reinterpret_cast<void*>(table->field_address(PrefixOffset()));
+    void* new_table_start =
+        reinterpret_cast<void*>(new_table->field_address(PrefixOffset()));
+    size_t size_until_end_ctrl_table =
+        PropertyDetailsTableStartOffset(capacity);
+
+    // Can't just memcopy the whole table, due to some memory being potentially
+    // un-initialized. Up to and including the property details table,
+    // everything is initialized.
+    MemCopy(new_table_start, original_start, size_until_end_ctrl_table);
+
+    // We overwrote the meta table pointer, must restore.
+    new_table->set_meta_table(new_meta_table);
+  } else {
+    new_table->SetHash(table->Hash());
+
+    // We may have to trigger write barriers when copying the data table.
+    for (int i = 0; i < capacity; ++i) {
+      Object key = table->KeyAt(i);
+      Object value = table->ValueAtRaw(i);
+
+      // Cannot use SetKey/ValueAtPut because they don't accept the hole as data
+      // to store.
+      new_table->StoreToDataTable(i, kDataTableKeyEntryIndex, key);
+      new_table->StoreToDataTable(i, kDataTableValueEntryIndex, value);
+    }
+
+    void* original_ctrl_table = table->CtrlTable();
+    void* new_ctrl_table = new_table->CtrlTable();
+    MemCopy(new_ctrl_table, original_ctrl_table, CtrlTableSize(capacity));
+  }
+
+  // PropertyDetails table may contain uninitialized data for unused slots.
+  for (int i = 0; i < capacity; ++i) {
+    if (IsFull(table->GetCtrl(i))) {
+      new_table->DetailsAtPut(i, table->DetailsAt(i));
+    }
+  }
+
+  // Meta table is only initialized for the first 2 + UsedCapacity() entries,
+  // where size of each entry depends on table capacity.
+  int size_per_meta_table_entry = MetaTableSizePerEntryFor(capacity);
+  int meta_table_used_bytes = (2 + used_capacity) * size_per_meta_table_entry;
+  new_meta_table.copy_in(0, original_meta_table.GetDataStartAddress(),
+                         meta_table_used_bytes);
+
+  return new_table;
+}
+
+Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
+    Isolate* isolate, Handle<SwissNameDictionary> table) {
+  // TODO(NAME HERE): Consider doing manual copy back-to front,
+  // where we turn deleted into empty, if it has empty on the
+  // right and we can guarantee that this does not stop a probe
+  // that would otherwise go to the next group
+  // (= There must be a kEmpty in the preceding kGroupWidth Entries)
+  // This requires the reuse-deleted optimization, with the new case of
+  // supporting point to an empty bucket.
+  // Note that this idea can be used for recouping deleted entries in general.
+  return CopyForTesting(isolate, table);
+}
+
 // static
 Handle<SwissNameDictionary> SwissNameDictionary::Shrink(
     Isolate* isolate, Handle<SwissNameDictionary> table) {
@@ -148,6 +262,38 @@ void SwissNameDictionary::Rehash(Isolate* isolate) {
   }
 }
 
+// TODO(emrich): This is almost an identical copy of
+// HashTable<..>::NumberOfEnumerableProperties.
+// Consolidate both versions elsewhere (e.g., hash-table-utils)?
+int SwissNameDictionary::NumberOfEnumerableProperties() {
+  ReadOnlyRoots roots = this->GetReadOnlyRoots();
+  int result = 0;
+  for (InternalIndex i : this->IterateEntries()) {
+    Object k;
+    if (!this->ToKey(roots, i, &k)) continue;
+    if (k.FilterKey(ENUMERABLE_STRINGS)) continue;
+    PropertyDetails details = this->DetailsAt(i);
+    PropertyAttributes attr = details.attributes();
+    if ((attr & ONLY_ENUMERABLE) == 0) result++;
+  }
+  return result;
+}
+
+// FIXME: Delete this from here once keys.cc is done
+// TODO(emrich): This is almost an identical copy of
+// Dictionary<..>::SlowReverseLookup.
+// Consolidate both versions elsewhere (e.g., hash-table-utils)?
+Object SwissNameDictionary::SlowReverseLookup(Isolate* isolate, Object value) {
+  ReadOnlyRoots roots(isolate);
+  for (InternalIndex i : IterateEntries()) {
+    Object k;
+    if (!ToKey(roots, i, &k)) continue;
+    Object e = this->ValueAt(i);
+    if (e == value) return k;
+  }
+  return roots.undefined_value();
+}
+
 // The largest value we ever have to store in the enumeration table is
 // Capacity() - 1. The largest value we ever have to store for the present or
 // deleted element count is MaxUsableCapacity(Capacity()). All data in the
@@ -164,14 +310,21 @@ STATIC_ASSERT(SwissNameDictionary::MaxUsableCapacity(
                   SwissNameDictionary::kMax2ByteMetaTableCapacity) <=
               std::numeric_limits<uint16_t>::max());
 
-template void SwissNameDictionary::Initialize(Isolate* isolate,
-                                              ByteArray meta_table,
-                                              int capacity);
-template void SwissNameDictionary::Initialize(LocalIsolate* isolate,
-                                              ByteArray meta_table,
-                                              int capacity);
+template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
+    Isolate* isolate, ByteArray meta_table, int capacity);
+template V8_EXPORT_PRIVATE void SwissNameDictionary::Initialize(
+    LocalIsolate* isolate, ByteArray meta_table, int capacity);
+
+template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
+SwissNameDictionary::Rehash(LocalIsolate* isolate,
+                            Handle<SwissNameDictionary> table,
+                            int new_capacity);
+template V8_EXPORT_PRIVATE Handle<SwissNameDictionary>
+SwissNameDictionary::Rehash(Isolate* isolate, Handle<SwissNameDictionary> table,
+                            int new_capacity);
 
 constexpr int SwissNameDictionary::kInitialCapacity;
+constexpr int SwissNameDictionary::kGroupWidth;
 
 }  // namespace internal
 }  // namespace v8

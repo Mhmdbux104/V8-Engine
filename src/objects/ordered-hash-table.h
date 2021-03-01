@@ -92,6 +92,7 @@ class OrderedHashTable : public FixedArray {
 
   InternalIndex FindEntry(Isolate* isolate, Object key);
 
+  // fixme delete
   Object SlowReverseLookup(Isolate* isolate, Object value);
 
   int NumberOfElements() const {
@@ -784,6 +785,7 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
     return FindEntry(isolate, *key);
   }
 
+  // FIXME: delete this from here once keys.cc is done
   int NumberOfEnumerableProperties();
 
   Object SlowReverseLookup(Isolate* isolate, Object value);

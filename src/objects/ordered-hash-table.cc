@@ -438,6 +438,7 @@ InternalIndex OrderedNameDictionary::FindEntry(LocalIsolate* isolate,
   return InternalIndex::NotFound();
 }
 
+// FIXME: Delete this from here once keys.cc is done
 // TODO(emrich): This is almost an identical copy of
 // Dictionary<..>::SlowReverseLookup.
 // Consolidate both versions elsewhere (e.g., hash-table-utils)?
@@ -453,6 +454,7 @@ Object OrderedNameDictionary::SlowReverseLookup(Isolate* isolate,
   return roots.undefined_value();
 }
 
+// FIXME: Delete this from here once keys.cc is done
 // TODO(emrich): This is almost an identical copy of
 // HashTable<..>::NumberOfEnumerableProperties.
 // Consolidate both versions elsewhere (e.g., hash-table-utils)?
