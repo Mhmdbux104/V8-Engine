@@ -16,6 +16,24 @@
       "message": "The one thing I\u0027m not sure about is whether or not the HasValidSource call is necessary in StackFrameInfo::GetScriptSource. Near as I can tell the one bizarre case this is meaningful is if a String is an ExternalStringResource (one or two byte) where the backing data might be freed by the embedder. Not sure how an embedder would feel safe doing this and what the rules are for doing so. But, the HasValidSource test seemed cheap enough, especially for rarely executed code, that it seemed prudent. Then again, if you think it\u0027s pointless cruft, I can remove it.\n\nAlso, I did add a minor WASM test to make sure we don\u0027t provide junk or segfault for a request for source for a WASM stack frame. Didn\u0027t see any tests anywhere for backing ExternalStringResource data disappearing underneath us but, if you think there is some somewhere that I could add a StackFrame test for or you feel we really need to test this case, I\u0027d add one.\n\nAlso, I have a small obervation. It seems that CaptureStackTraceForUncaughtExceptionAndSetters is a no-op. It never does a AddMessageListener and so there is no message listener code. I guess what it\u0027s intending to do is test what happens when some C++ code can\u0027t set objects containing copies of the StackFrame info because a change to Object.prototype has blocked setting the sensibly named properties of a JS object. As expected, the Sets fail and an exception is reflect to the JS code that reflected the stack trace but it\u0027s not particularly interesting and not that different from any other code that blocks setting of properties in C++ via Object.prototye setters. And FWIW, the JS code probably meant to do let prop rather than var prop as in:\n    \"for (var i \u003d 0; i \u003c setters.length; i++) {\\n\"\n    \"  var prop \u003d setters[i];\\n\"\n    \"  Object.prototype.__defineSetter__(prop, function() { throw prop; });\\n\"\n    \"}\\n\";\nthe fact that prop is a var means that the function() { throw prop; }) won\u0027t close over the value in each iteration so the throw ends up being the equivalent of throw \"isConstructor\". Dunno if someone wants to fix up this test or just get rid of it. Happy to do either though would need some advice on what the test intended on the former.",
       "revId": "aaaf9c285a8df6e856185d5845c7b6e16bf3c3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6625fdce_0ab2397d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-03-01T08:00:41Z",
+      "side": 1,
+      "message": "Let\u0027s keep HasValidSource. The contract with ExternalStringResource is that the embedder keeps the backing string around until the destructor is called. However, in some cases, e.g. when LiveEdit is active, some script sources may be undefined.\n\nBenedikt probably has a better grasp around the Wasm use case.\n\nAnd, good catch with the test case! Simon added the test case two years ago, and I think adding a message listener is indeed what\u0027s missing. Using let over var is a good idea, but the closed over value is only used for diagnostics anyways. If you can add it, that would be awesome. But if you run into a problem with that, better just leave it be for now.",
+      "parentUuid": "ce9513c7_6b0eafa3",
+      "revId": "aaaf9c285a8df6e856185d5845c7b6e16bf3c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
