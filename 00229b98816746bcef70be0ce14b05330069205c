@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d18990f_60301999",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:45:33Z",
+      "side": 1,
+      "message": "Let\u0027s make this more explicit:\n AdvanceToPC \u003d\u003e AdvanceToPCOffset\n pc \u003d\u003e pc_offset",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96c35d76_3dbd766f",
         "filename": "src/baseline/bytecode-offset-iterator.h",
         "patchSetId": 4
