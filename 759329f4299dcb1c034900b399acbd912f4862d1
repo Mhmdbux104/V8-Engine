@@ -70,6 +70,30 @@
       },
       "revId": "759329f4299dcb1c034900b399acbd912f4862d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad42aeb_c1a9dc88",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-02T16:48:39Z",
+      "side": 1,
+      "message": "When I tried to make the trigger only experimental I got the following error:\n```\nConfig validation: in \"commit-queue.cfg\" (config_group #2 / verifiers / tryjob / builder v8/try.triggered/v8_linux64_tsan_rel_ng_triggered): triggered_by must refer to an existing builder without  equivalent_to, location_regexp, or experiment_percentage options. triggered_by relationships must also not form a loop (given: \"v8/try/v8_linux64_tsan_rel_ng\")\n```",
+      "parentUuid": "f872617d_4614c24f",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 31
+      },
+      "revId": "759329f4299dcb1c034900b399acbd912f4862d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
