@@ -31,7 +31,9 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
         input_queue_length_(0),
         input_queue_shift_(0),
         blocked_jobs_(0),
+        num_pending_tasks_(0),
         ref_count_(0),
+        mode_(COMPILE),
         recompilation_delay_(FLAG_concurrent_recompilation_delay) {
     input_queue_ = NewArray<OptimizedCompilationJob*>(input_queue_capacity_);
   }
@@ -89,9 +91,12 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
 
   int blocked_jobs_;
 
+  std::atomic<int> num_pending_tasks_;
   int ref_count_;
   base::Mutex ref_count_mutex_;
   base::ConditionVariable ref_count_zero_;
+
+  std::atomic<ModeFlag> mode_;
 
   // Copy of FLAG_concurrent_recompilation_delay that will be used from the
   // background thread.

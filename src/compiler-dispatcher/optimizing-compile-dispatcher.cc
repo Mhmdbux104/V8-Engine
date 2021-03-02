@@ -46,8 +46,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
         worker_thread_runtime_call_stats_(
             isolate->counters()->worker_thread_runtime_call_stats()),
         dispatcher_(dispatcher) {
-    base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);
-    ++dispatcher_->ref_count_;
+    ++dispatcher_->num_pending_tasks_;
   }
 
   CompileTask(const CompileTask&) = delete;
@@ -80,7 +79,10 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
       dispatcher_->CompileNext(dispatcher_->NextInput(&local_isolate),
                                runtime_call_stats_scope.Get(), &local_isolate);
     }
-    {
+    --dispatcher_->num_pending_tasks_;
+    if (dispatcher_->mode_ == FLUSH) {
+      // Main thread is waiting for the jobs to finish. Notify main thread when
+      // all the jobs are done.
       base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);
       if (--dispatcher_->ref_count_ == 0) {
         dispatcher_->ref_count_zero_.NotifyOne();
@@ -95,10 +97,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
 
 OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
 #ifdef DEBUG
-  {
-    base::MutexGuard lock_guard(&ref_count_mutex_);
-    DCHECK_EQ(0, ref_count_);
-  }
+  { DCHECK_EQ(0, num_pending_tasks_); }
 #endif
   DCHECK_EQ(0, input_queue_length_);
   DeleteArray(input_queue_);
@@ -165,8 +164,11 @@ void OptimizingCompileDispatcher::FlushQueues(
   if (FLAG_block_concurrent_recompilation) Unblock();
   FlushInputQueue();
   if (blocking_behavior == BlockingBehavior::kBlock) {
+    mode_ = FLUSH;
     base::MutexGuard lock_guard(&ref_count_mutex_);
+    ref_count_ = num_pending_tasks_;
     while (ref_count_ > 0) ref_count_zero_.Wait(&ref_count_mutex_);
+    mode_ = COMPILE;
   }
   FlushOutputQueue(restore_function_code);
 }
