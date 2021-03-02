@@ -2434,17 +2434,51 @@ struct ScriptCompileTimerScope {
   };
 
   explicit ScriptCompileTimerScope(
-      Isolate* isolate, ScriptCompiler::NoCacheReason no_cache_reason)
+      Isolate* isolate, ScriptCompiler::NoCacheReason no_cache_reason,
+      ScriptCompiler::CompileStats* compile_stats)
       : isolate_(isolate),
-        all_scripts_histogram_scope_(isolate->counters()->compile_script(),
-                                     true),
-        no_cache_reason_(no_cache_reason),
-        hit_isolate_cache_(false),
-        producing_code_cache_(false),
-        consuming_code_cache_(false),
-        consuming_code_cache_failed_(false) {}
+        compile_stats_(compile_stats),
+        all_scripts_histogram_scope_(
+            base::in_place, isolate->counters()->compile_script(), true),
+        no_cache_reason_(no_cache_reason) {
+    timer_.Start();
+  }
 
   ~ScriptCompileTimerScope() {
+    if (compile_stats_) {
+      // Fill the fields on the compile stats struct.
+      compile_stats_->total_time_microseconds =
+          timer_.Elapsed().InMicroseconds();
+
+      compile_stats_->status_flags = 0;
+      if (hit_isolate_cache_) {
+        compile_stats_->status_flags |=
+            ScriptCompiler::CompileStats::kHitIsolateCache;
+      }
+      if (did_compile_) {
+        compile_stats_->status_flags |=
+            ScriptCompiler::CompileStats::kDidCompile;
+      }
+      if (producing_code_cache_) {
+        compile_stats_->status_flags |=
+            ScriptCompiler::CompileStats::kDidProduceCodeCache;
+      }
+      if (consuming_code_cache_) {
+        compile_stats_->status_flags |=
+            ScriptCompiler::CompileStats::kDidConsumeCodeCache;
+      }
+      if (consuming_code_cache_failed_) {
+        compile_stats_->status_flags |=
+            ScriptCompiler::CompileStats::kFailedConsumeCodeCache;
+      }
+    }
+
+    // TODO(leszeks): Remove everything after this once we deprecate
+    // NoCacheReason.
+    if (no_cache_reason_ ==
+        ScriptCompiler::NoCacheReason::kDoNotRecordCacheBehaviour)
+      return;
+
     CacheBehaviour cache_behaviour = GetCacheBehaviour();
 
     Histogram* cache_behaviour_histogram =
@@ -2463,6 +2497,8 @@ struct ScriptCompileTimerScope {
 
   void set_hit_isolate_cache() { hit_isolate_cache_ = true; }
 
+  void set_did_compile() { did_compile_ = true; }
+
   void set_producing_code_cache() { producing_code_cache_ = true; }
 
   void set_consuming_code_cache() { consuming_code_cache_ = true; }
@@ -2473,12 +2509,15 @@ struct ScriptCompileTimerScope {
 
  private:
   Isolate* isolate_;
+  ScriptCompiler::CompileStats* compile_stats_;
   LazyTimedHistogramScope histogram_scope_;
   // TODO(leszeks): This timer is the sum of the other times, consider removing
   // it to save space.
-  HistogramTimerScope all_scripts_histogram_scope_;
+  base::Optional<HistogramTimerScope> all_scripts_histogram_scope_;
+  base::ElapsedTimer timer_;
   ScriptCompiler::NoCacheReason no_cache_reason_;
   bool hit_isolate_cache_;
+  bool did_compile_;
   bool producing_code_cache_;
   bool consuming_code_cache_;
   bool consuming_code_cache_failed_;
@@ -2544,6 +2583,8 @@ struct ScriptCompileTimerScope {
           return CacheBehaviour::kProduceCodeCache;
         }
       }
+      case ScriptCompiler::kDoNotRecordCacheBehaviour:
+        UNREACHABLE();
     }
     UNREACHABLE();
   }
@@ -2803,8 +2844,10 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     const Compiler::ScriptDetails& script_details,
     ScriptOriginOptions origin_options, v8::Extension* extension,
     ScriptData* cached_data, ScriptCompiler::CompileOptions compile_options,
-    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
-  ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
+    ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives,
+    ScriptCompiler::CompileStats* compile_stats) {
+  ScriptCompileTimerScope compile_timer(isolate, no_cache_reason,
+                                        compile_stats);
 
   if (compile_options == ScriptCompiler::kNoCompileOptions ||
       compile_options == ScriptCompiler::kEagerCompile) {
@@ -2887,6 +2930,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
       flags.set_is_eager(compile_options == ScriptCompiler::kEagerCompile);
 
+      compile_timer.set_did_compile();
       maybe_result = CompileScriptOnMainThread(
           flags, source, script_details, origin_options, natives, extension,
           isolate, &is_compiled_scope);
@@ -3009,7 +3053,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   DCHECK(!origin_options.IsWasm());
 
   ScriptCompileTimerScope compile_timer(
-      isolate, ScriptCompiler::kNoCacheBecauseStreamingSource);
+      isolate, ScriptCompiler::kNoCacheBecauseStreamingSource, nullptr);
   PostponeInterruptsScope postpone(isolate);
 
   int source_length = source->length();

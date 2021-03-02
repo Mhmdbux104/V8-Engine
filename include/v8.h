@@ -1936,7 +1936,7 @@ class V8_EXPORT ScriptCompiler {
    */
   class V8_EXPORT StreamedSource {
    public:
-    enum Encoding { ONE_BYTE, TWO_BYTE, UTF8 };
+    enum Encoding { ONE_BYTE, TWO_BYTE, UTF8, WINDOWS_1252 };
 
     V8_DEPRECATED(
         "This class takes ownership of source_stream, so use the constructor "
@@ -1983,6 +1983,7 @@ class V8_EXPORT ScriptCompiler {
    * The reason for which we are not requesting or providing a code cache.
    */
   enum NoCacheReason {
+    kDoNotRecordCacheBehaviour = -1,
     kNoCacheNoReason = 0,
     kNoCacheBecauseCachingDisabled,
     kNoCacheBecauseNoResource,
@@ -2000,6 +2001,19 @@ class V8_EXPORT ScriptCompiler {
     kNoCacheBecauseDeferredProduceCodeCache
   };
 
+  struct CompileStats {
+    enum StatusFlags {
+      kHitIsolateCache = 1 << 1,
+      kDidCompile = 1 << 2,
+      kDidConsumeCodeCache = 1 << 3,
+      kFailedConsumeCodeCache = 1 << 4,
+      kDidProduceCodeCache = 1 << 4
+    };
+
+    int64_t total_time_microseconds;
+    int64_t status_flags;
+  };
+
   /**
    * Compiles the specified script (context-independent).
    * Cached data as part of the source object can be optionally produced to be
@@ -2014,9 +2028,8 @@ class V8_EXPORT ScriptCompiler {
    *   bound to a context).
    */
   static V8_WARN_UNUSED_RESULT MaybeLocal<UnboundScript> CompileUnboundScript(
-      Isolate* isolate, Source* source,
-      CompileOptions options = kNoCompileOptions,
-      NoCacheReason no_cache_reason = kNoCacheNoReason);
+      Isolate* isolate, Source* source, CompileOptions options,
+      CompileStats* compile_stats);
 
   /**
    * Compiles the specified script (bound to current context).
@@ -2030,9 +2043,8 @@ class V8_EXPORT ScriptCompiler {
    *   context.
    */
   static V8_WARN_UNUSED_RESULT MaybeLocal<Script> Compile(
-      Local<Context> context, Source* source,
-      CompileOptions options = kNoCompileOptions,
-      NoCacheReason no_cache_reason = kNoCacheNoReason);
+      Local<Context> context, Source* source, CompileOptions options,
+      CompileStats* compile_stats);
 
   /**
    * Returns a task which streams script data into V8, or NULL if the script
@@ -2062,7 +2074,8 @@ class V8_EXPORT ScriptCompiler {
    */
   static V8_WARN_UNUSED_RESULT MaybeLocal<Script> Compile(
       Local<Context> context, StreamedSource* source,
-      Local<String> full_source_string, const ScriptOrigin& origin);
+      Local<String> full_source_string, const ScriptOrigin& origin,
+      CompileStats* compile_stats = nullptr);
 
   /**
    * Return a version tag for CachedData for the current V8 version & flags.
@@ -2094,7 +2107,8 @@ class V8_EXPORT ScriptCompiler {
   static V8_WARN_UNUSED_RESULT MaybeLocal<Module> CompileModule(
       Isolate* isolate, Source* source,
       CompileOptions options = kNoCompileOptions,
-      NoCacheReason no_cache_reason = kNoCacheNoReason);
+      NoCacheReason no_cache_reason = kNoCacheNoReason,
+      CompileStats* compile_stats = nullptr);
 
   /**
    * Compiles a streamed module script.
@@ -2151,9 +2165,8 @@ class V8_EXPORT ScriptCompiler {
  private:
   static V8_WARN_UNUSED_RESULT MaybeLocal<UnboundScript> CompileUnboundInternal(
       Isolate* isolate, Source* source, CompileOptions options,
-      NoCacheReason no_cache_reason);
+      NoCacheReason no_cache_reason, CompileStats* compile_stats);
 };
-
 
 /**
  * An error message.
