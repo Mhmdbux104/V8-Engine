@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d02bf7_34900e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "Thanks! mostly lgtm. Just a minor suggestions and few questions for my understanding.\n\nI am not too familiar with changes in src/objects related to MegaDomHandler. I am not the right person to review that part. ",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dad684c_0c83cb07",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "Any reason we don\u0027t want to do this in this cl? Looks like we do have var_handler on LoadIC_NonInlined from where we call this funciton.",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c57c1c_e23763fe",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "So this isn\u0027t the right thing to call for now? If so, how about just missing to runtime and update this once we have the correct builtin?",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00314862_506c1347",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "We now have a protector on isolate right? Do we still need this?",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

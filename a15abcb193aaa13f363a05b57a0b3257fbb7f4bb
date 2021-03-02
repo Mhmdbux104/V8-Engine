@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e85a138_24dc4890",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "What\u0027s the performance improvement you saw on speedometer? I prefer kOld here to be inline with other handlers. Once the MegaDom has landed we can always experiment with kYoung and see if the improvement is real. If it is, then I wonder if we should try that with other handlers too? I think having it as kYoung might mean more objects move from young to old generation. I will also check with GC team regarding this. So I suggest having it as kOld in this Cl and as a followup change it to kYoung and get GC team inputs too.",
+      "parentUuid": "ace22a4a_1a6d9dbf",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dda1d57_4704c3ce",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 15
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "\u003e IIUC, We want to stay mono / polymorphic as long as we have seen less than 4 maps and only beyond that we are moving to megadom state is it? \n\nYeah, this is correct. If we go MegaDOM directly then we do save on all these Mono-\u003ePoly-\u003eMegaDOM transitions but Map checks are still faster than the MegaDOM checks so I think it\u0027s better to do that. I also think Turbofan might able to do better optimizations on mono/poly than megaDOM as Maps can provide more guarantees than the MegaDOM checks.\n\n\u003e Here, (similar to the one in updateDomIC) are we sure that all handlers installed in the polymorphic state are the same. Do we need to add a DCHECK somewhere?\n\n\nWhy do all the handlers need to be same and why do we need to check this? If they aren\u0027t the same then we will immediately go MegaDOM-\u003eMegamorphic so it shouldn\u0027t be a problem, right?",
       "parentUuid": "ad5dc26c_b55e08f7",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a984d9_54d5c2d4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:42:13Z",
+      "side": 1,
+      "message": "You are right. It isn\u0027t required to check all handlers are the same. I missed that it is sufficient to check if the receiver is JS_API_OBJECT and we only use this optimization when we know all JS_API_OBJECTS would have the same accessor and use other mechanisms to prevent going to MegaDom when that isn\u0027t the case.\n\nWhat is the check that ensures there are no overloads to this function?",
+      "parentUuid": "79b7de04_1b958d33",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
