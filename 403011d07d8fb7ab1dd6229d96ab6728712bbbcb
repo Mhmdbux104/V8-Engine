@@ -50,6 +50,24 @@
       "message": "These longer macros tend to produce awful compile error messages, and are also hard to debug (can\u0027t step through them...). Do you think this could be implemented as a function that receives the assembler method to call as a parameter?",
       "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2f96d7_6973a7d0",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-02T20:54:16Z",
+      "side": 1,
+      "message": "Sure thing! I had a go at this, I needed to be a bit more verbose because the assembler functions (vcvt_f64_s32 and such) had default arguments, but when we take a reference to the function, we have to pass in all the arguments.",
+      "parentUuid": "2653111d_55b6873f",
+      "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
