@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "328c9f9b_42dece55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-02T15:20:22Z",
+      "side": 1,
+      "message": "Hm, this will enabled staged features in *all* fuzzers. So we will lose coverage for the shipped version, where staged features are disabled by default.\n\nIdeally we would test both variants: with and without staged wasm features. Can\u0027t we use ClusterFuzz field trials (or however they are called) to enable the --wasm-staging flag in 20% of CF runs?\nAdding Andreas and Michael for their opinions.",
+      "revId": "392ec7b5a053dc75ac8ea5269f0ef07b29de9811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c5cf46d_ae151f82",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-03-02T15:05:44Z",
       "side": 1,
       "message": "I don\u0027t know what races this was protecting against so I left it, but AFAICT the function will only be called once anyway. Do you see any reason not to remove this?",
+      "revId": "392ec7b5a053dc75ac8ea5269f0ef07b29de9811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db7f432_17c7c44c",
+        "filename": "test/fuzzer/fuzzer-support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-02T15:20:22Z",
+      "side": 1,
+      "message": "If we put this in the FuzzerSupport, then this logic is not required any more. Feel free to simplify this.",
+      "parentUuid": "1c5cf46d_ae151f82",
       "revId": "392ec7b5a053dc75ac8ea5269f0ef07b29de9811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
