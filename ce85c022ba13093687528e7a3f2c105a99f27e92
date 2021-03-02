@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6fffa9_70224e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-02T06:44:53Z",
+      "side": 1,
+      "message": "LGTM.\n\nDo you think it would be good to add one negative test? To make sure that the optimization does not match when the inputs are off?",
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ab256e_935d440c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-02T06:44:53Z",
+      "side": 1,
+      "message": "nit: in",
+      "range": {
+        "startLine": 3639,
+        "startChar": 63,
+        "endLine": 3639,
+        "endChar": 64
+      },
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1513424c_a7986aef",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-02T06:44:53Z",
+      "side": 1,
+      "message": "These two fields are always the same. Could you inline them in the test, instead of storing them here in the struct and make them harder to read below?",
+      "range": {
+        "startLine": 2231,
+        "startChar": 0,
+        "endLine": 2232,
+        "endChar": 42
+      },
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
