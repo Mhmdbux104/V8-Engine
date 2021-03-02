@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "877e8806_8b731ce1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-02T10:51:05Z",
+      "side": 1,
+      "message": "Ah, great, I thought FallThruTo is used a lot more. LGTM then.\nAnd yes, the code in Else seems to be identical to the new FallThruTo, so feel free to just reuse FallThruTo there.",
+      "parentUuid": "c56f2650_46a27be8",
+      "revId": "7964f70257f16e416663ee6e0b723efc7427ea91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65705209_1f720a50",
