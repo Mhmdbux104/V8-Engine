@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d733b4_f3822a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-02T18:28:06Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see this before, but there\u0027s another small thing that needs to be fixed.",
+      "revId": "781e2e95e2fa00708f5041d2606a0b16a8deee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7b7ee2_e53ce42e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5318,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-02T18:28:06Z",
+      "side": 1,
+      "message": "Didn\u0027t spot this before, and I\u0027m also a bit surprised that it actually compiles, but you need to return a String here. I.e. I guess it\u0027s best to simply return the empty string via\n\n```\nreturn ReadOnlyRoots(GetIsolate()).empty_string();\n```",
+      "revId": "781e2e95e2fa00708f5041d2606a0b16a8deee7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
