@@ -22,6 +22,30 @@
       },
       "revId": "027c44d14bcbe892c2845da340a283f3dad65906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f904f347_d95075a4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4148,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-02T18:05:29Z",
+      "side": 1,
+      "message": "Please add a comment about that here. This will of course change when we move the access info computation to the background.",
+      "parentUuid": "72cd3405_ffeb7046",
+      "range": {
+        "startLine": 4147,
+        "startChar": 4,
+        "endLine": 4148,
+        "endChar": 59
+      },
+      "revId": "027c44d14bcbe892c2845da340a283f3dad65906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
