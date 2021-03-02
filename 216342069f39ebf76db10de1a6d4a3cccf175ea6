@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a116f884_33c43e36",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-02T15:20:36Z",
+      "side": 1,
+      "message": "Done, but must copy from the beginning of the data table (as clarified offline).",
+      "parentUuid": "3113258d_6add92fc",
+      "revId": "216342069f39ebf76db10de1a6d4a3cccf175ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1240ce2_190935d6",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-01T18:36:09Z",
       "side": 1,
       "message": "Please add\n  DCHECK_EQ(mode, UPDATE_WRITE_BARRIER);\njust to be sure.",
+      "revId": "216342069f39ebf76db10de1a6d4a3cccf175ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3a1f3e_a58aa087",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-02T15:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1240ce2_190935d6",
       "revId": "216342069f39ebf76db10de1a6d4a3cccf175ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
