@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2039ae2c_c8c194ad",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T14:24:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this disabled by default for now? I agree there are other cases we need to fix too, so maybe it is OK to have this here. \nSo we currently need to\n1. Have a mechanism to invalidate the protector\n2. Have a mechanism to find the accessors that aren\u0027t overloaded\n3. Use a new builtin or fix this builtin to do the right thing. Anything else I missed?\n\nI am not sure what\u0027s the right place, but it\u0027s possibly good to record these somewhere? Maybe in cl description?",
+      "parentUuid": "89c3096c_a0459a43",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00314862_506c1347",
         "filename": "src/objects/contexts.h",
         "patchSetId": 20

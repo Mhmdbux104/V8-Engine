@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6038821_dd6c282e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T14:24:14Z",
+      "side": 1,
+      "message": "Thanks Sathya! I am not too familiar with macros in objects/object-body-descriptors and objects-definitions. Apart from that lgtm. ",
+      "revId": "cd4ca5b5ff3a9974e5e9f2e436ab2cb6ebd42c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
