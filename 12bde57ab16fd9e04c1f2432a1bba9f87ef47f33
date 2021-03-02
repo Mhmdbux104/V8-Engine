@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae50b7e1_63ff68e8",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-02T08:47:22Z",
+      "side": 1,
+      "message": "as discussed offline, it looks like we might be slightly off in the weight calculation when there is a scaling prefix, and this causes negative weights for forward jumps. The interpreter doesn\u0027t include the scaling prefix, since it jumps directly from the Jump bytecode. If we fix this, we can remove the \"backward\" arg.",
+      "range": {
+        "startLine": 492,
+        "startChar": 8,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "12bde57ab16fd9e04c1f2432a1bba9f87ef47f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
