@@ -16,6 +16,40 @@
       "message": "Clemens for liftoff portions, Deepti for the macro-assembler. Ptal, thanks!",
       "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a24892_198e9a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-02T10:45:47Z",
+      "side": 1,
+      "message": "LGTM with one wish :) ",
+      "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2653111d_55b6873f",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-02T10:45:47Z",
+      "side": 1,
+      "message": "These longer macros tend to produce awful compile error messages, and are also hard to debug (can\u0027t step through them...). Do you think this could be implemented as a function that receives the assembler method to call as a parameter?",
+      "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
