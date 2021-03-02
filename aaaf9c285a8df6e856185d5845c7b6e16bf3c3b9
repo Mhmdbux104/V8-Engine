@@ -34,6 +34,24 @@
       "parentUuid": "ce9513c7_6b0eafa3",
       "revId": "aaaf9c285a8df6e856185d5845c7b6e16bf3c3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7b9596_2f313ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-03-02T01:42:20Z",
+      "side": 1,
+      "message": "Given your comments I added a HasValidSource test to JsMessageObject::GetSource.\n\nI also \"fixed\" up the CaptureStackTraceForUncaughtExceptionAndSetters test so it\u0027s actually doing something but I suspect I kinda missed the point of the test as IMO it\u0027s not very interesting. It seems to me that the interesting part is setting Object.prototype setters for properties one is likely to use in creating a JS object to reflect a stack trace. But once those prototype setters are created and I try to set a property with one of the blocked names the Object::Set fails as expected and nothing very exciting happens. Maybe the intent was to have the exception thrown a setter? If so, why not just do a set in the JS code, and why change the Object prototype (for very suggestive property names) instead of just creating a blocked setter on any old object.\n\nMaybe I\u0027m over-thinking it? Happy to change what I\u0027ve done if I can get a better understanding of what that test was intended to test.",
+      "parentUuid": "6625fdce_0ab2397d",
+      "revId": "aaaf9c285a8df6e856185d5845c7b6e16bf3c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

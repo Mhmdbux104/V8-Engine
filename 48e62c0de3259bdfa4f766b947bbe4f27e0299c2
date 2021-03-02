@@ -84,6 +84,24 @@
       "message": "This doesn\u0027t allocate, so it should just return String instead of Handle\u003cString\u003e to make that clear.",
       "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98343873_db19d564",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-03-02T01:42:20Z",
+      "side": 1,
+      "message": "Made the change. I don\u0027t work with internals too much so it\u0027s a bit unclear to me why returning String indicates no allocation while Handle\u003cString\u003e doesn\u0027t. I guess one shouldn\u0027t return a String if there are no references to the String in a root or in the heap? Though can\u0027t something create an ephemeral String and return the String and if no one ever assigns it to a handle it will just get collected in the next GC?\n\nNot complaining, I think the change is good, just trying to understand. I notice JsMessageObject::GetSource has a\n  Handle\u003cScript\u003e the_script(script(), isolate);\nwhich is also in several other JsMessageObject methods. It seems that this could be\n  Script the_script \u003d script();\nand, in fact, I tried this and it works fine but put it back to use the handle just to be consistent with the other MessageObject methods.\n\nThanks",
+      "parentUuid": "9b10fc16_0d43d925",
+      "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
