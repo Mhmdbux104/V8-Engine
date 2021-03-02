@@ -99,7 +99,7 @@ TEST(Object, StructListOrder) {
   // not necessarily consecutive because some Structs that need special
   // handling, such as those that have multiple Map instances associated, are
   // omitted from this list.
-  STRUCT_LIST_GENERATOR_BASE(STRUCT_LIST_ADAPTER, TEST_STRUCT)
+  STRUCT_LIST(TEST_STRUCT)
 #undef TEST_STRUCT
 }
 
