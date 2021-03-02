@@ -120,6 +120,24 @@
       "parentUuid": "98343873_db19d564",
       "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cc9aa5_609265fb",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2021-03-02T13:57:18Z",
+      "side": 1,
+      "message": "Thanks Benedikt. The part about an allocation failure triggering a GC is really helpful (and in hindsight, obvious). So if one does two consecutive heap allocations one better handlify the first or it might no longer be valid after the second. Of course, the second should also be handlified pretty quickly, too. And so now your original suggestion makes perfect sense to me. Thanks!",
+      "parentUuid": "efab256e_3cc02d7f",
+      "revId": "48e62c0de3259bdfa4f766b947bbe4f27e0299c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
