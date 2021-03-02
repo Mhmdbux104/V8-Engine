@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7977bac_593f00fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-03-02T17:11:17Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ab256e_935d440c",
@@ -54,6 +71,30 @@
       "writtenOn": "2021-03-02T06:44:53Z",
       "side": 1,
       "message": "These two fields are always the same. Could you inline them in the test, instead of storing them here in the struct and make them harder to read below?",
+      "range": {
+        "startLine": 2231,
+        "startChar": 0,
+        "endLine": 2232,
+        "endChar": 42
+      },
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5021c5a_ef6eb402",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-03-02T17:11:17Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1513424c_a7986aef",
       "range": {
         "startLine": 2231,
         "startChar": 0,
