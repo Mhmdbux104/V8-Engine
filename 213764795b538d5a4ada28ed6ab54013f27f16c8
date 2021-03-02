@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb61fcbe_58cd3bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-02T12:22:24Z",
+      "side": 1,
+      "message": "As discussed offline, replaced the unittest with d8.test.verifySourcePositions()",
+      "parentUuid": "5d12ecc4_7bde6229",
+      "revId": "213764795b538d5a4ada28ed6ab54013f27f16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ad558a_824f4199",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-26T15:25:19Z",
       "side": 1,
       "message": "Maybe you could just always assign here, not sure the branch is more costly :P",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "213764795b538d5a4ada28ed6ab54013f27f16c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b9091e_05d83ccd",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-02T12:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ad558a_824f4199",
       "range": {
         "startLine": 36,
         "startChar": 2,
