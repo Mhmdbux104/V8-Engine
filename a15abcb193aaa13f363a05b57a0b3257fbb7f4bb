@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49eeddc7_3ebbb063",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "It was too much ~+0.5%. Sure, makes sense to start with kOld.",
+      "parentUuid": "3e85a138_24dc4890",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dda1d57_4704c3ce",
@@ -347,6 +365,24 @@
       "side": 1,
       "message": "You are right. It isn\u0027t required to check all handlers are the same. I missed that it is sufficient to check if the receiver is JS_API_OBJECT and we only use this optimization when we know all JS_API_OBJECTS would have the same accessor and use other mechanisms to prevent going to MegaDom when that isn\u0027t the case.\n\nWhat is the check that ensures there are no overloads to this function?",
       "parentUuid": "79b7de04_1b958d33",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6885e296_ca68399d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "\u003e What is the check that ensures there are no overloads to this function?\n\nThere is no check currently. I need to either (a) extend the API to allow embedders to signify that there are no overloads or (b) just use this with allowlist of hot bindings for now. I\u0027ll probably do (b) for now and do (a) for longer term.",
+      "parentUuid": "08a984d9_54d5c2d4",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

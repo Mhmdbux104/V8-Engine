@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5572b1c3_96149f51",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "Yeah, I added some mjsunit tests to get some fuzzing coverage.",
+      "parentUuid": "d19a9406_7076c923",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dad684c_0c83cb07",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-02T10:42:13Z",
       "side": 1,
       "message": "Any reason we don\u0027t want to do this in this cl? Looks like we do have var_handler on LoadIC_NonInlined from where we call this funciton.",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6363434d_7645aae9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dad684c_0c83cb07",
       "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89c3096c_a0459a43",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "That would completely tank performance. I\u0027ll fix this in a follow up CL, there\u0027s a bunch of other edge cases that need to be fixed as well before we can ship this.",
+      "parentUuid": "c8c57c1c_e23763fe",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00314862_506c1347",
         "filename": "src/objects/contexts.h",
         "patchSetId": 20
@@ -82,6 +136,24 @@
       "writtenOn": "2021-03-02T10:42:13Z",
       "side": 1,
       "message": "We now have a protector on isolate right? Do we still need this?",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6baff07_aaa52103",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-02T13:00:16Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "00314862_506c1347",
       "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
