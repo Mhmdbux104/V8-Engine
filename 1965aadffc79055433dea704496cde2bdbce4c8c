@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d19a9406_7076c923",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-02T10:43:43Z",
+      "side": 1,
+      "message": "Why was this needed? Is it so we can add tests for JS_API_OBJECTS too?",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dad684c_0c83cb07",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 20
