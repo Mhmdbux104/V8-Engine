@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iterator>
 #include <numeric>
+#include <queue>
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/heap-consistency.h"
@@ -320,6 +321,53 @@ TEST_F(GCHeapDeathTest, LargeChainOfNewStates) {
   // Terminate() requires destructors to stop creating new state within a few
   // garbage collections.
   EXPECT_DEATH_IF_SUPPORTED(Heap::From(GetHeap())->Terminate(), "");
+}
+
+namespace {
+
+class O : public GarbageCollected<O> {
+ public:
+  O(O* prev, O* far_prev) : prev_(prev), far_prev_(far_prev) {
+    USE(unused);
+    USE(unused2);
+  }
+
+  void Trace(Visitor* visitor) const {
+    visitor->Trace(prev_);
+    visitor->Trace(far_prev_);
+  }
+
+ private:
+  size_t unused[4];
+  Member<O> prev_;
+  size_t unused2[2];
+  Member<O> far_prev_;
+};
+
+}  // namespace
+
+TEST_F(GCHeapTest, SingleThreadedSpeed) {
+  constexpr size_t kWorkload = 100 * kMB;
+  constexpr size_t kObjectSize = sizeof(O);
+  constexpr size_t kCacheLineSize = 128;
+  constexpr size_t kObjectsPerCacheLine = kCacheLineSize / kObjectSize + 1;
+
+  O* prev = nullptr;
+  O* far_prev = nullptr;
+  std::queue<O*> q;
+  for (size_t bytes = 0; bytes < kWorkload; bytes += kObjectSize) {
+    auto* current =
+        MakeGarbageCollected<O>(GetAllocationHandle(), prev, far_prev);
+    if (q.size() < kObjectsPerCacheLine * 2) {
+      q.push(current);
+    } else {
+      far_prev = q.front();
+      q.pop();
+    }
+    prev = current;
+  }
+  printf("Marking speed for %zu MiB: %f MiB/s\n", kWorkload / kMB,
+         Heap::From(GetHeap())->stats_collector()->prev_marking_speed_mb_s());
 }
 
 }  // namespace internal

@@ -287,6 +287,11 @@ class V8_EXPORT_PRIVATE StatsCollector final {
     metric_recorder_ = std::move(histogram_recorder);
   }
 
+  double prev_marking_speed_mb_s() const {
+    return previous_.marked_bytes / kMB /
+           previous_.scope_data[kAtomicMark].InSecondsF();
+  }
+
  private:
   enum class GarbageCollectionState : uint8_t {
     kNotRunning,
