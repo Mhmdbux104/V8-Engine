@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0cf491_166533a7",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5314,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-02T14:19:03Z",
+      "side": 1,
+      "message": "You don\u0027t need the Handle here either.",
+      "revId": "da2db320b06b1cfbb45982123fb5e320051bfded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
