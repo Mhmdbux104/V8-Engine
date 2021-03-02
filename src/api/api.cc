@@ -1171,6 +1171,7 @@ void FunctionTemplate::SetPrototypeProviderTemplate(
 
 static void EnsureNotInstantiated(i::Handle<i::FunctionTemplateInfo> info,
                                   const char* func) {
+  CHECK(!info->setup_finished());
   Utils::ApiCheck(!info->instantiated(), func,
                   "FunctionTemplate already instantiated");
 }
