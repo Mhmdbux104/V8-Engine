@@ -2704,6 +2704,36 @@ void TurboAssembler::I64x2Abs(QwNeonRegister dst, QwNeonRegister src) {
   vsub(Neon64, dst, dst, tmp);
 }
 
+// Helper macro for f64x2 convert low instructions.
+// This ensures that we do not overwrite src, if dst == src.
+#define ASSEMBLE_F64X2_CONVERT_LOW(convert_fn)                              \
+  do {                                                                      \
+    LowDwVfpRegister src_d = LowDwVfpRegister::from_code(src.low().code()); \
+    UseScratchRegisterScope temps(this);                                    \
+    if (dst == src) {                                                       \
+      LowDwVfpRegister tmp = temps.AcquireLowD();                           \
+      vmov(tmp, src_d);                                                     \
+      src_d = tmp;                                                          \
+    }                                                                       \
+    convert_fn(dst.low(), src_d.low());                                     \
+    convert_fn(dst.high(), src_d.high());                                   \
+  } while (false)
+
+void TurboAssembler::F64x2ConvertLowI32x4S(QwNeonRegister dst,
+                                           QwNeonRegister src) {
+  ASSEMBLE_F64X2_CONVERT_LOW(vcvt_f64_s32);
+}
+
+void TurboAssembler::F64x2ConvertLowI32x4U(QwNeonRegister dst,
+                                           QwNeonRegister src) {
+  ASSEMBLE_F64X2_CONVERT_LOW(vcvt_f64_u32);
+}
+
+void TurboAssembler::F64x2PromoteLowF32x4(QwNeonRegister dst,
+                                          QwNeonRegister src) {
+  ASSEMBLE_F64X2_CONVERT_LOW(vcvt_f64_f32);
+}
+
 }  // namespace internal
 }  // namespace v8
 
