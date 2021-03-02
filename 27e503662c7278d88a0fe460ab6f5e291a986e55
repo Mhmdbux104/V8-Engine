@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "27e503662c7278d88a0fe460ab6f5e291a986e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e380aa_fccd2def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-03-02T23:34:41Z",
+      "side": 1,
+      "message": "ping",
+      "revId": "27e503662c7278d88a0fe460ab6f5e291a986e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
