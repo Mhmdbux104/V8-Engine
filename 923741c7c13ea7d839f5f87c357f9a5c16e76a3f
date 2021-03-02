@@ -16,6 +16,23 @@
       "message": "ptal, I\u0027d like to get this into the roll soon if possible. I am planning to look into some better testing tomorrow",
       "revId": "923741c7c13ea7d839f5f87c357f9a5c16e76a3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19692ee5_a7a0016f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-02T20:58:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "923741c7c13ea7d839f5f87c357f9a5c16e76a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
