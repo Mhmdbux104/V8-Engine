@@ -118,6 +118,7 @@
 
 #if V8_OS_LINUX || V8_OS_MACOSX || V8_OS_FREEBSD
 #include <signal.h>
+
 #include "include/v8-wasm-trap-handler-posix.h"
 #include "src/trap-handler/handler-inside-posix.h"
 #endif
@@ -125,6 +126,7 @@
 #if V8_OS_WIN
 #include <versionhelpers.h>
 #include <windows.h>
+
 #include "include/v8-wasm-trap-handler-win.h"
 #include "src/trap-handler/handler-inside-win.h"
 #if defined(V8_OS_WIN64)
@@ -2308,7 +2310,7 @@ i::Compiler::ScriptDetails GetScriptDetails(
 
 MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
     Isolate* v8_isolate, Source* source, CompileOptions options,
-    NoCacheReason no_cache_reason) {
+    NoCacheReason no_cache_reason, CompileStats* compile_stats) {
   auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   ENTER_V8_NO_SCRIPT(isolate, v8_isolate->GetCurrentContext(), ScriptCompiler,
@@ -2333,7 +2335,8 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
   i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info =
       i::Compiler::GetSharedFunctionInfoForScript(
           isolate, str, script_details, source->resource_options, nullptr,
-          script_data, options, no_cache_reason, i::NOT_NATIVES_CODE);
+          script_data, options, no_cache_reason, i::NOT_NATIVES_CODE,
+          compile_stats);
   if (options == kConsumeCodeCache) {
     source->cached_data->rejected = script_data->rejected();
   }
@@ -2345,24 +2348,26 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
 
 MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundScript(
     Isolate* v8_isolate, Source* source, CompileOptions options,
-    NoCacheReason no_cache_reason) {
+    NoCacheReason no_cache_reason, CompileStats* compile_stats) {
   Utils::ApiCheck(
       !source->GetResourceOptions().IsModule(),
       "v8::ScriptCompiler::CompileUnboundScript",
       "v8::ScriptCompiler::CompileModule must be used to compile modules");
-  return CompileUnboundInternal(v8_isolate, source, options, no_cache_reason);
+  return CompileUnboundInternal(v8_isolate, source, options, no_cache_reason,
+                                compile_stats);
 }
 
 MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
                                            Source* source,
                                            CompileOptions options,
-                                           NoCacheReason no_cache_reason) {
+                                           NoCacheReason no_cache_reason,
+                                           CompileStats* compile_stats) {
   Utils::ApiCheck(
       !source->GetResourceOptions().IsModule(), "v8::ScriptCompiler::Compile",
       "v8::ScriptCompiler::CompileModule must be used to compile modules");
   auto isolate = context->GetIsolate();
-  auto maybe =
-      CompileUnboundInternal(isolate, source, options, no_cache_reason);
+  auto maybe = CompileUnboundInternal(isolate, source, options, no_cache_reason,
+                                      compile_stats);
   Local<UnboundScript> result;
   if (!maybe.ToLocal(&result)) return MaybeLocal<Script>();
   v8::Context::Scope scope(context);
@@ -2371,15 +2376,16 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Isolate* isolate, Source* source, CompileOptions options,
-    NoCacheReason no_cache_reason) {
+    NoCacheReason no_cache_reason,
+    ScriptCompiler::CompileStats* compile_stats) {
   Utils::ApiCheck(options == kNoCompileOptions || options == kConsumeCodeCache,
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid CompileOptions");
   Utils::ApiCheck(source->GetResourceOptions().IsModule(),
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid ScriptOrigin: is_module must be true");
-  auto maybe =
-      CompileUnboundInternal(isolate, source, options, no_cache_reason);
+  auto maybe = CompileUnboundInternal(isolate, source, options, no_cache_reason,
+                                      compile_stats);
   Local<UnboundScript> unbound;
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
 
@@ -2532,10 +2538,10 @@ i::MaybeHandle<i::SharedFunctionInfo> CompileStreamedSource(
 
 }  // namespace
 
-MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
-                                           StreamedSource* v8_source,
-                                           Local<String> full_source_string,
-                                           const ScriptOrigin& origin) {
+MaybeLocal<Script> ScriptCompiler::Compile(
+    Local<Context> context, StreamedSource* v8_source,
+    Local<String> full_source_string, const ScriptOrigin& origin,
+    ScriptCompiler::CompileStats* compile_stats) {
   PREPARE_FOR_EXECUTION(context, ScriptCompiler, Compile, Script);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
