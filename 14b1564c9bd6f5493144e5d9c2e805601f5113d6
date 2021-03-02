@@ -221,6 +221,30 @@
       },
       "revId": "14b1564c9bd6f5493144e5d9c2e805601f5113d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6515c0_11ae7e4a",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T13:51:15Z",
+      "side": 1,
+      "message": "I think we can get away with making ReadOnlyRoots accept const Isolate*. \nWill do in a followup CL",
+      "parentUuid": "368c35b9_b562b15d",
+      "range": {
+        "startLine": 923,
+        "startChar": 12,
+        "endLine": 923,
+        "endChar": 19
+      },
+      "revId": "14b1564c9bd6f5493144e5d9c2e805601f5113d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
