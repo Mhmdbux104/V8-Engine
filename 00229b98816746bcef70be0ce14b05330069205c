@@ -16,6 +16,109 @@
       "message": "Thanks for your valuable feedback, including our offline discussion!",
       "revId": "00229b98816746bcef70be0ce14b05330069205c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c35d76_3dbd766f",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:27:04Z",
+      "side": 1,
+      "message": "nit: split into separate DCHECKs, nicer for debugging",
+      "range": {
+        "startLine": 51,
+        "startChar": 70,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beefa749_099376ab",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:27:04Z",
+      "side": 1,
+      "message": "missing return.",
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2685cd62_a9a88c4d",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:27:04Z",
+      "side": 1,
+      "message": "nit: maybe store the isolate in a local variable for reuse",
+      "range": {
+        "startLine": 342,
+        "startChar": 20,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca416a7_d023dfa8",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:27:04Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 357,
+        "startChar": 20,
+        "endLine": 357,
+        "endChar": 30
+      },
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c450d8cb_df8506d4",
+        "filename": "test/mjsunit/baseline/verify-bytecode-offsets.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-02T14:27:04Z",
+      "side": 1,
+      "message": "let\u0027s make something more complex functions no?\n\n\nglobalValue \u003d false;\n\nfunction foo(param1, ...param2) {\n  try {\n    for (let key in param1) { param2.push(key); }\n    for (let a of param1) { param2.push(a); }\n    let [a, b] \u003d param2;\n    let copy \u003d [{literal:1}, {}, [], [1], 1, ...param2];\n    return a + b + copy.length;\n  } catch (e) {\n    return e.toString().match(/[a-zA-Z]+/g);\n  } finally {\n    globalValue \u003d new String(23);\n  }\n  return Math.min(Math.random(), 0.5);\n}",
+      "revId": "00229b98816746bcef70be0ce14b05330069205c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
