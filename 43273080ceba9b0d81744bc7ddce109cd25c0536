@@ -223,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1102123_f725ef70",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b1f32e_7a972a68",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79fc19e6_72a73280",
@@ -236,6 +254,24 @@
       "writtenOn": "2021-02-23T15:18:06Z",
       "side": 1,
       "message": "Please put a DCHECK(!FLAG_turbo_direct_heap_access) here.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b5a1ae_2ce321d5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79fc19e6_72a73280",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14468610_96ba4496",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "I added this mostly for consistency, but I\u0027ll remove it.",
+      "parentUuid": "4da71e30_cb3d5591",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f0fe342_4455c615",
@@ -274,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc6e074_3fab3d26",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3491,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Changed to non-atomic.",
+      "parentUuid": "7f0fe342_4455c615",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e325e2d7_204d81d8",
@@ -287,6 +359,24 @@
       "writtenOn": "2021-02-23T15:18:06Z",
       "side": 1,
       "message": "Here and elsewhere where you use raw pointers, please use DisallowGarbageCollection.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcc8655_517c021a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e325e2d7_204d81d8",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +400,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45263db0_8b7bed26",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "If we get here from background where policy !\u003d kSerializeIfNeeded and we didn\u0027t see the receiver_map before, e.g. because it was changed between serialization and optimizations. Am I missing something?",
+      "parentUuid": "e002ee0b_727d2178",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea0243e5_6d2045cb",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 18
@@ -321,6 +429,24 @@
       "writtenOn": "2021-02-23T15:18:06Z",
       "side": 1,
       "message": "How do we know this object is safe-to-read (i.e. fully initialized)? Do you rely on the serialization of the SharedFunctionInfo holding the FunctionTemplateInfo?",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff4035c_6d2b1afd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand when this could happen. In my understanding: If TryGetOrCreateData returns a data object this is either something we have already serialized or something that is safe to read concurrently. Can you point me to the issue, please.",
+      "parentUuid": "ea0243e5_6d2045cb",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -342,6 +468,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4b99b9_c1f94596",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fea08fc_a247bf93",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3043b9c2_38573ffa",
@@ -355,6 +499,24 @@
       "writtenOn": "2021-02-23T15:18:06Z",
       "side": 1,
       "message": "We probably don\u0027t want to go through this timer scope on the compiler thread.",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62106669_85012ec0",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-02T17:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3043b9c2_38573ffa",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
