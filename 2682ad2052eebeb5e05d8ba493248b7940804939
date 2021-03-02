@@ -22,6 +22,30 @@
       },
       "revId": "2682ad2052eebeb5e05d8ba493248b7940804939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e0ac4d_1582d01e",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-02T16:46:09Z",
+      "side": 1,
+      "message": "This the new builder is unnecessary, I will abandon this CL",
+      "parentUuid": "5a5244b6_b112bcb9",
+      "range": {
+        "startLine": 241,
+        "startChar": 7,
+        "endLine": 241,
+        "endChar": 29
+      },
+      "revId": "2682ad2052eebeb5e05d8ba493248b7940804939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
