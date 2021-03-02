@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa90659_71e9261e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-02T20:58:15Z",
+      "side": 1,
+      "message": "Good idea, I added one.",
+      "parentUuid": "ea6fffa9_70224e09",
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ab256e_935d440c",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-02T06:44:53Z",
       "side": 1,
       "message": "nit: in",
+      "range": {
+        "startLine": 3639,
+        "startChar": 63,
+        "endLine": 3639,
+        "endChar": 64
+      },
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d9e2d3_1c9e289a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-02T20:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ab256e_935d440c",
       "range": {
         "startLine": 3639,
         "startChar": 63,
@@ -95,6 +137,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "1513424c_a7986aef",
+      "range": {
+        "startLine": 2231,
+        "startChar": 0,
+        "endLine": 2232,
+        "endChar": 42
+      },
+      "revId": "ce85c022ba13093687528e7a3f2c105a99f27e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ce6c3c_5a906e85",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-02T20:58:15Z",
+      "side": 1,
+      "message": "Sure, I was planning to do the same optimization for F64x2, then we will have different values here, but I can just create a different test for that case.",
+      "parentUuid": "e5021c5a_ef6eb402",
       "range": {
         "startLine": 2231,
         "startChar": 0,
