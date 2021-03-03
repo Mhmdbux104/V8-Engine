@@ -16,6 +16,23 @@
       "message": "This is a manual reland (Gerrit couldn\u0027t create a reland CL because of a merge conflict, a single line in BUILD.gn). The initial Patchset should be identical to:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2669892\n\nPatchset #2 adds a fix to return value slot allocation that is needed to deal with some fuzzer issues. That CL is:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2683024\n\nFinally, Patchset #4 fixes a problem where the src/codegen/aligned-slot-allocator.cc file is inadvertently grouped with header files, causing a Window link error.\n\n",
       "revId": "2a3af000b07492f8fb7ecfd5fbd46f3cabd684ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb2cccc_1837a5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-03-03T23:27:47Z",
+      "side": 1,
+      "message": "One final note: This CL should land after a fix to Liftoff, to respect CallDescriptor linkage:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2717120",
+      "revId": "2a3af000b07492f8fb7ecfd5fbd46f3cabd684ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
