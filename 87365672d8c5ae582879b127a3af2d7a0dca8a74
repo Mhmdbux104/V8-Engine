@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "87365672d8c5ae582879b127a3af2d7a0dca8a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06d27bd_bb3e4f90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-03T16:01:24Z",
+      "side": 1,
+      "message": "lgtm, comment marks one place this can crash. I think the call from V8 is always fine.",
+      "revId": "87365672d8c5ae582879b127a3af2d7a0dca8a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f5649b_50d5ee68",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-03T16:01:24Z",
+      "side": 1,
+      "message": "The forced GCs will crash :)",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 17
+      },
+      "revId": "87365672d8c5ae582879b127a3af2d7a0dca8a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
