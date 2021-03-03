@@ -136,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "579cd33c_21e092f3",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-03T08:25:29Z",
+      "side": 1,
+      "message": "Does the prototype aspect matter for the code that we want to generate? If not then I\u0027d drop the \"Proto\" part.",
+      "parentUuid": "712ec4b3_6743acd5",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00acf62_526fdcd4",
         "filename": "src/compiler/access-info.h",
         "patchSetId": 3
