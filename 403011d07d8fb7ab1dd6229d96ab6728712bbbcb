@@ -68,6 +68,24 @@
       "parentUuid": "2653111d_55b6873f",
       "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759765d5_0f3ef66b",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-03T09:49:08Z",
+      "side": 1,
+      "message": "Nice! Looks better than the macro, even though it\u0027s a bit more verbose.",
+      "parentUuid": "7c2f96d7_6973a7d0",
+      "revId": "403011d07d8fb7ab1dd6229d96ab6728712bbbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
