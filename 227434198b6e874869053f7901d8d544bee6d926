@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c308e408_6cd6b0e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T14:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83eb76c_948ddeee",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79986904_d28fb4a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-26T08:06:27Z",
       "side": 1,
       "message": "Remember to update the commit message too once the naming has converged",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e2210f_bef4e090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T14:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79986904_d28fb4a9",
       "range": {
         "startLine": 20,
         "startChar": 32,
@@ -188,6 +236,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae75bea7_18721780",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T14:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ca4512_15e41dac",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00acf62_526fdcd4",
@@ -205,6 +271,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25031e63_0302897f",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T14:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f00acf62_526fdcd4",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711ec28a_e74e3920",
@@ -218,6 +302,30 @@
       "writtenOn": "2021-02-26T08:06:27Z",
       "side": 1,
       "message": "Could save a minor amount of memory by putting the alternative fields in a union. Maybe not worth it for readability, idk.",
+      "range": {
+        "startLine": 208,
+        "startChar": 13,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cec753c_2fd97709",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T14:38:12Z",
+      "side": 1,
+      "message": "Let\u0027s leave it as is for now.",
+      "parentUuid": "711ec28a_e74e3920",
       "range": {
         "startLine": 208,
         "startChar": 13,
