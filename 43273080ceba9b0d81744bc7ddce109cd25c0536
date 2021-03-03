@@ -416,6 +416,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32aad361_99be63b8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-03T08:08:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45263db0_8b7bed26",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea0243e5_6d2045cb",
@@ -447,6 +465,24 @@
       "side": 1,
       "message": "I don\u0027t quite understand when this could happen. In my understanding: If TryGetOrCreateData returns a data object this is either something we have already serialized or something that is safe to read concurrently. Can you point me to the issue, please.",
       "parentUuid": "ea0243e5_6d2045cb",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fb4978_cf043ef1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-03T08:08:18Z",
+      "side": 1,
+      "message": "Please send such follow-up questions earlier if possible. I don\u0027t remember my thoughts from when I wrote this.\n\nWhat you write is not quite right in general. We need to make sure that any Ref we create is safe-to-read. For objects that we\u0027ve seen during serialization this is trivially true. For objects of the never-serialized kind (or similar), this may or may not hold. Does that make sense? In your case here we are fine for now because a prototype can be only null or a JSObject (which is still serialized). Eventually we\u0027ll need to use the GC predicate though.\n\nI think my original question was about the FTI though (perhaps posted in the wrong place). There are two ways the compiler can see a FTI I believe: 1) In a SFI. 2) In an AccessorPair when doing property lookup.\nIn case (1) we see the FTI on the main thread when serializing the SFI. In case (2) we see the FTI when computing the PropertyAccessInfo on the main thread. That is, in either case the FTI already exists before we go to the background and we can therefore assume it is fully initialized (which your other CL will ensure). Once this work doesn\u0027t happen on the main thread anymore, however, we could potentially see FTIs that didn\u0027t exist before. I think then we\u0027ll need to either use the GC predicate or synchronize on the store to the SFI/AccessorPair.",
+      "parentUuid": "2ff4035c_6d2b1afd",
       "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
