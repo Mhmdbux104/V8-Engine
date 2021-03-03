@@ -112,6 +112,11 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   inline int Capacity();
   inline int UsedCapacity();
 
+  int NumberOfEnumerableProperties();
+
+  static Handle<SwissNameDictionary> ShallowCopy(
+      Isolate* isolate, Handle<SwissNameDictionary> table);
+
   // Strict in the sense that it checks that all used/initialized memory in
   // |this| and |other| is the same. The only exceptions are the meta table
   // pointer (which must differ  between the two tables) and PropertyDetails of
@@ -135,6 +140,8 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
 
   inline void SetHash(int hash);
   inline int Hash();
+
+  Object SlowReverseLookup(Isolate* isolate, Object value);
 
   class IndexIterator {
    public:
