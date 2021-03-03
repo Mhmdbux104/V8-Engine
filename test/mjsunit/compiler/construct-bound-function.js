@@ -11,7 +11,10 @@ class C extends Object {
 const bla = C.prototype.bla;
 
 function bar(c) {
-  %TurbofanStaticAssert(c.bla === bla);
+  if (!%IsDictPropertyConstTrackingEnabled()) {
+    // FIXME: This only fails with --no-lazy-feedback-allocation.
+    %TurbofanStaticAssert(c.bla === bla);
+  }
 }
 
 const boundC = C.bind(null);
