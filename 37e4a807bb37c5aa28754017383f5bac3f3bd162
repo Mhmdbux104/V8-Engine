@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417e1917_452b8ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-03T14:17:43Z",
+      "side": 1,
+      "message": "Relanded in https://crrev.com/c/2732012",
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e19784d_8246a940",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-03T13:47:36Z",
       "side": 1,
       "message": "this should not be here",
+      "range": {
+        "startLine": 4239,
+        "startChar": 2,
+        "endLine": 4239,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568599c8_881e2982",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4239,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-03T14:17:43Z",
+      "side": 1,
+      "message": "Done, we just needed to add `triggered_by_gitiles \u003d False` to the triggered builder",
+      "parentUuid": "5e19784d_8246a940",
       "range": {
         "startLine": 4239,
         "startChar": 2,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeb1384_f389d7c4",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4310,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-03T14:17:43Z",
+      "side": 1,
+      "message": "Ack above",
+      "parentUuid": "f1d19d82_8a419a69",
+      "range": {
+        "startLine": 4310,
+        "startChar": 2,
+        "endLine": 4310,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85597d33_cc3af1a3",
@@ -60,6 +125,30 @@
       "writtenOn": "2021-03-03T13:47:36Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 4374,
+        "startChar": 2,
+        "endLine": 4374,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7894c3d7_b283b363",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4374,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-03T14:17:43Z",
+      "side": 1,
+      "message": "Ack above",
+      "parentUuid": "85597d33_cc3af1a3",
       "range": {
         "startLine": 4374,
         "startChar": 2,
