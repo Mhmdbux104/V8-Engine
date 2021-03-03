@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938386fb_30b4da40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-03T13:05:11Z",
+      "side": 1,
+      "message": "We have to be a bit careful. For the wasm and wasm-async fuzzer the fuzzer bytes get interpreted as module bytes, and a module always starts with the same bytes. We would have to use something more clever than bits of the first bytes.",
+      "parentUuid": "2dc6869b_7dc23270",
+      "revId": "392ec7b5a053dc75ac8ea5269f0ef07b29de9811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c5cf46d_ae151f82",
