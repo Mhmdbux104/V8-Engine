@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a6c31e_3ea430ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-03T07:33:49Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s a (real) fix for breakpoints on API accessors. In other words, I\u0027m harvesting impact by cleaning up the mess in the debugger that was created by my younger self when optimizing the non-debugger case. 😎\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "793e8f635d2e636b64d8cf37aa1859bbbe6a71ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
