@@ -154,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "586538d0_2f82e3e1",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T12:06:13Z",
+      "side": 1,
+      "message": "We\u0027re inherently limited to supporting dictionary mode objects only if they are prototypes: Given that for dictionary objects the map itself tells us nothing about what properties an object with that map has, we need the 1:1 relationship between map and object that prototypes gives us. Only then can we reason about which properties exists (and their const-ness), by looking at the one object that has this map.\n\nThat\u0027s why I kept the prototype aspect in the name. WDYT?",
+      "parentUuid": "579cd33c_21e092f3",
+      "revId": "227434198b6e874869053f7901d8d544bee6d926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00acf62_526fdcd4",
         "filename": "src/compiler/access-info.h",
         "patchSetId": 3
