@@ -68,6 +68,24 @@
       "parentUuid": "f2810133_fa801fd3",
       "revId": "8ee19a4f61d72e8835ce94ecd00cb02330fd2d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa03365_cffb418a",
+        "filename": "src/compiler/loop-analysis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-03T13:33:21Z",
+      "side": 1,
+      "message": "I do not understand this. Can you not still have the template implementation in the .cc file? I do not mind this solution at all and I think you should submit it, I am just curious.",
+      "parentUuid": "e79a4245_834c1ffc",
+      "revId": "8ee19a4f61d72e8835ce94ecd00cb02330fd2d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
