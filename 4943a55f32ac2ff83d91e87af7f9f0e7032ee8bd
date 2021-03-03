@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69dab8e_e4d65aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-03T07:20:53Z",
+      "side": 1,
+      "message": "Sorry, I thought I had given +1 already yesterday.",
+      "revId": "4943a55f32ac2ff83d91e87af7f9f0e7032ee8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
