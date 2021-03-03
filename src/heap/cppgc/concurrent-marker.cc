@@ -75,6 +75,7 @@ void ConcurrentMarkingTask::Run(JobDelegate* job_delegate) {
   StatsCollector::EnabledConcurrentScope stats_scope(
       concurrent_marker_.heap().stats_collector(),
       StatsCollector::kConcurrentMark);
+  printf("Concurrently marking\n");
 
   if (!HasWorkForConcurrentMarking(concurrent_marker_.marking_worklists()))
     return;

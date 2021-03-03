@@ -170,6 +170,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
                     ? static_cast<int>(kNumHistogramScopeIds)
                     : static_cast<int>(kNumHistogramConcurrentScopeIds));
       StartTrace(args...);
+      // printf("Start_time: %f\n", start_time_.since_origin().InSecondsF());
     }
 
     ~InternalScope() {
@@ -285,6 +286,13 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   void SetMetricRecorderForTesting(
       std::unique_ptr<MetricRecorder> histogram_recorder) {
     metric_recorder_ = std::move(histogram_recorder);
+  }
+
+  double prev_marking_speed_mb_s() const {
+    printf("marked: %zu MiB\n", previous_.marked_bytes / kMB);
+    printf("time: %fs\n", previous_.scope_data[kAtomicMark].InSecondsF());
+    return previous_.marked_bytes / kMB /
+           previous_.scope_data[kAtomicMark].InSecondsF();
   }
 
  private:
