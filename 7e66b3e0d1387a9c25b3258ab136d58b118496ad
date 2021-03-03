@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79801a0_174d66f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-03T10:46:56Z",
+      "side": 1,
+      "message": "Georg PTAL",
+      "revId": "7e66b3e0d1387a9c25b3258ab136d58b118496ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decdb82a_245210a9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-03T10:46:56Z",
+      "side": 1,
+      "message": "I haven\u0027t encountered crashes or similar locally but we could potentially hit this case https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d4452;drc\u003d8cc862ed79e989040b105a257f7c55a813589e84 if we haven\u0027t initialized instance_descriptors_ and return false instead of moving onto the next line and returning true",
+      "range": {
+        "startLine": 2257,
+        "startChar": 4,
+        "endLine": 2257,
+        "endChar": 6
+      },
+      "revId": "7e66b3e0d1387a9c25b3258ab136d58b118496ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
