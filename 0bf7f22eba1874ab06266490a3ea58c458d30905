@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1522f8e_61d40a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-03T11:03:54Z",
+      "side": 1,
+      "message": "ptal. I think ObjectSizeTrait was the only use case affected by the blink/cppgc divergence.",
+      "revId": "0bf7f22eba1874ab06266490a3ea58c458d30905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
