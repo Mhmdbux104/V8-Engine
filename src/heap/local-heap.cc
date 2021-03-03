@@ -46,6 +46,7 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
       is_main_thread_(kind == ThreadKind::kMain),
       state_(ThreadState::Parked),
       allocation_failed_(false),
+      main_thread_parked_(false),
       prev_(nullptr),
       next_(nullptr),
       handles_(new LocalHandles),
@@ -125,7 +126,8 @@ bool LocalHeap::IsHandleDereferenceAllowed() {
 #endif
   ThreadState state = state_relaxed();
   return state == ThreadState::Running ||
-         state == ThreadState::SafepointRequested;
+         state == ThreadState::SafepointRequested ||
+         state == ThreadState::CollectionRequested;
 }
 #endif
 
@@ -134,30 +136,42 @@ bool LocalHeap::IsParked() {
   VerifyCurrent();
 #endif
   ThreadState state = state_relaxed();
-  return state == ThreadState::Parked || state == ThreadState::ParkedSafepoint;
+  return state == ThreadState::Parked ||
+         state == ThreadState::ParkedSafepoint ||
+         state == ThreadState::ParkedCollectionRequested;
 }
 
-void LocalHeap::Park() {
-  ThreadState expected = ThreadState::Running;
-  if (!state_.compare_exchange_strong(expected, ThreadState::Parked)) {
-    CHECK_EQ(expected, ThreadState::SafepointRequested);
-    expected = ThreadState::SafepointRequested;
-    CHECK(
-        state_.compare_exchange_strong(expected, ThreadState::ParkedSafepoint));
+void LocalHeap::ParkSlowPath(ThreadState current_state) {
+  if (current_state == ThreadState::CollectionRequested) {
+    DCHECK(is_main_thread());
+    heap_->RequestCollectionBackground(this);
+    CHECK(state_.compare_exchange_strong(current_state, ThreadState::Parked));
+  } else {
+    DCHECK(!is_main_thread());
+    CHECK_EQ(current_state, ThreadState::SafepointRequested);
+    CHECK(state_.compare_exchange_strong(current_state,
+                                         ThreadState::ParkedSafepoint));
     heap_->safepoint()->NotifyPark();
   }
 }
 
-void LocalHeap::Unpark() {
+void LocalHeap::UnparkSlowPath() {
   while (true) {
     ThreadState expected = ThreadState::Parked;
     if (!state_.compare_exchange_strong(expected, ThreadState::Running)) {
-      CHECK_EQ(expected, ThreadState::ParkedSafepoint);
-      DCHECK(!is_main_thread());
-      DCHECK_EQ(LocalHeap::Current(), this);
-      TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
-                ThreadKind::kBackground);
-      heap_->safepoint()->WaitInUnpark();
+      if (expected == ThreadState::ParkedCollectionRequested) {
+        DCHECK(is_main_thread());
+        heap_->RequestCollectionBackground(this);
+        CHECK(state_.compare_exchange_strong(expected, ThreadState::Parked));
+      } else {
+        CHECK_EQ(expected, ThreadState::ParkedSafepoint);
+        DCHECK(!is_main_thread());
+        DCHECK_EQ(LocalHeap::Current(), this);
+
+        TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
+                  ThreadKind::kBackground);
+        heap_->safepoint()->WaitInUnpark();
+      }
     } else {
       break;
     }
@@ -173,9 +187,8 @@ void LocalHeap::SafepointSlowPath() {
   DCHECK_EQ(LocalHeap::Current(), this);
   TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_SAFEPOINT,
             ThreadKind::kBackground);
-  LocalHeap::ThreadState expected = LocalHeap::ThreadState::SafepointRequested;
-  CHECK(state_.compare_exchange_strong(expected,
-                                       LocalHeap::ThreadState::Safepoint));
+  ThreadState expected = ThreadState::SafepointRequested;
+  CHECK(state_.compare_exchange_strong(expected, ThreadState::Safepoint));
   heap_->safepoint()->WaitInSafepoint();
   // This might be a bit surprising, GlobalSafepoint transitions the state from
   // Safepoint (--> Running) --> Parked when returning from the safepoint.
@@ -198,23 +211,49 @@ void LocalHeap::UnmarkLinearAllocationArea() {
   old_space_allocator_.UnmarkLinearAllocationArea();
 }
 
-void LocalHeap::PerformCollection() {
-  ParkedScope scope(this);
-  heap_->RequestCollectionBackground(this);
+bool LocalHeap::PerformCollection() {
+  if (is_main_thread()) {
+    heap_->RequestCollectionBackground(this);
+    return true;
+  } else {
+    LocalHeap* main_thread = heap_->isolate()->main_thread_local_heap();
+    ThreadState current = main_thread->state_relaxed();
+
+    while (true) {
+      if (current == LocalHeap::ThreadState::Parked ||
+          current == LocalHeap::ThreadState::ParkedCollectionRequested) {
+        return false;
+      } else {
+        CHECK(current == ThreadState::Running ||
+              current == ThreadState::CollectionRequested);
+        if (main_thread->state_.compare_exchange_strong(
+                current, LocalHeap::ThreadState::CollectionRequested)) {
+          ParkedScope scope(this);
+          heap_->RequestCollectionBackground(this);
+          return true;
+        }
+      }
+    }
+  }
 }
 
 Address LocalHeap::PerformCollectionAndAllocateAgain(
     int object_size, AllocationType type, AllocationOrigin origin,
     AllocationAlignment alignment) {
   allocation_failed_ = true;
+  CHECK(!main_thread_parked_);
   static const int kMaxNumberOfRetries = 3;
 
   for (int i = 0; i < kMaxNumberOfRetries; i++) {
-    PerformCollection();
+    if (!PerformCollection()) {
+      main_thread_parked_ = true;
+    }
 
     AllocationResult result = AllocateRaw(object_size, type, origin, alignment);
+    CHECK_IMPLIES(main_thread_parked_, !result.IsRetry());
     if (!result.IsRetry()) {
       allocation_failed_ = false;
+      main_thread_parked_ = false;
       return result.ToObjectChecked().address();
     }
   }
