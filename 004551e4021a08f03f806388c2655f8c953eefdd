@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbe48cb_b121a079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-03T15:15:14Z",
+      "side": 1,
+      "message": "Runtime lgtm, +mvstanton in CC to check if the map mutation is ok according to concurrent compilation\u0027s current heap access plans for JSObjects",
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05a95e7_0b29531e",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-03T15:15:14Z",
+      "side": 1,
+      "message": "I wonder if this has an effect on concurrent access to the old map?",
+      "range": {
+        "startLine": 128,
+        "startChar": 56,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb15466_eed4f54d",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-03T15:15:14Z",
+      "side": 1,
+      "message": "can you add a quick sentence explaining why this is ok?",
+      "range": {
+        "startLine": 150,
+        "startChar": 65,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
