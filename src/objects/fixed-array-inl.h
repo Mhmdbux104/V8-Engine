@@ -5,13 +5,13 @@
 #ifndef V8_OBJECTS_FIXED_ARRAY_INL_H_
 #define V8_OBJECTS_FIXED_ARRAY_INL_H_
 
-#include "src/objects/fixed-array.h"
-
+#include "src/common/checks.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/bigint.h"
 #include "src/objects/compressed-slots.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/maybe-object-inl.h"
@@ -342,7 +342,20 @@ int LinearSearch(T* array, Name name, int valid_entries,
 template <SearchMode search_mode, typename T>
 int Search(T* array, Name name, int valid_entries, int* out_insertion_index,
            bool concurrent_search) {
-  SLOW_DCHECK_IMPLIES(!concurrent_search, array->IsSortedNoDuplicates());
+#if DEBUG
+  if (!concurrent_search) {
+    SLOW_DCHECK(array->IsSortedNoDuplicates());
+    // For DescriptorArrays, we want to have a safety net and know that when
+    // concurrently searching we have set the concurrent_search flag.
+    // TransitionArrays do not need to do this since they will have acquired a
+    // SharedMutex in order to do the search safely.
+    if (std::is_same<T, DescriptorArray>::value) {
+      Isolate* isolate;
+      DCHECK_IMPLIES(GetIsolateFromHeapObject(*array, &isolate),
+                     ThreadId::Current() == isolate->thread_id());
+    }
+  }
+#endif
 
   if (valid_entries == 0) {
     if (search_mode == ALL_ENTRIES && out_insertion_index != nullptr) {
