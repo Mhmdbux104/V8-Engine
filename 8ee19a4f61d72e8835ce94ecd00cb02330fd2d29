@@ -50,6 +50,24 @@
       "message": "nit: shouldn\u0027t the implementation stay in the .cc file, for diff as well code style reasons?",
       "revId": "8ee19a4f61d72e8835ce94ecd00cb02330fd2d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79a4245_834c1ffc",
+        "filename": "src/compiler/loop-analysis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-03T11:38:28Z",
+      "side": 1,
+      "message": "Sadly, there is no other way to make it iterator-generic than making it a template. So it needs to be in the header or we need to explicitly instantiate it for every type of iterator it is used with.\n\nI think having it in the header is not too much of an issue, but one other alternative could be to only have the loops in the header and call into two cc-defined helper functions that just run on Node*, because inside the loops we are iterator independent.",
+      "parentUuid": "f2810133_fa801fd3",
+      "revId": "8ee19a4f61d72e8835ce94ecd00cb02330fd2d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
