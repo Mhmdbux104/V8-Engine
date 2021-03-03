@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e19784d_8246a940",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4239,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-03T13:47:36Z",
+      "side": 1,
+      "message": "this should not be here",
+      "range": {
+        "startLine": 4239,
+        "startChar": 2,
+        "endLine": 4239,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d19d82_8a419a69",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4310,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-03T13:47:36Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 4310,
+        "startChar": 2,
+        "endLine": 4310,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85597d33_cc3af1a3",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4374,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-03T13:47:36Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 4374,
+        "startChar": 2,
+        "endLine": 4374,
+        "endChar": 10
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
