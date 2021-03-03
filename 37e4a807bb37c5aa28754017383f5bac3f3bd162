@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "887c6582_1b180021",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-03T15:14:09Z",
+      "side": 1,
+      "message": "Sorry for missing that. Triggered builder have the additional flag:\n        triggered_by_gitiles \u003d False,\nSee other triggered builders...",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 28
+      },
+      "revId": "37e4a807bb37c5aa28754017383f5bac3f3bd162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e19784d_8246a940",
         "filename": "generated/luci-scheduler.cfg",
         "patchSetId": 4
