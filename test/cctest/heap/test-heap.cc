@@ -38,6 +38,7 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/execution.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/factory.h"
 #include "src/heap/gc-tracer.h"
@@ -60,6 +61,7 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "src/objects/smi.h"
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/objects/transitions.h"
 #include "src/regexp/regexp.h"
@@ -7357,6 +7359,72 @@ TEST(Regress11181) {
   CompileRun(source);
   CcTest::CollectAllAvailableGarbage();
   TracingFlags::runtime_stats.store(0, std::memory_order_relaxed);
+}
+
+void AddProperties(Handle<JSObject> object, Handle<Name> names[],
+                   Handle<Object> values[], size_t count) {
+  Isolate* isolate = object->GetIsolate();
+  for (size_t i = 0; i < count; i++) {
+    JSObject::AddProperty(isolate, object, names[i], values[i], NONE);
+  }
+}
+
+TEST(MarkingSpeed) {
+  constexpr size_t kMB = 1024 * 1024;
+  constexpr size_t kWorkload = 100 * kMB;
+  constexpr size_t kCacheLineSize = 128;
+
+  CcTest::InitializeVM();
+  auto* isolate = CcTest::i_isolate();
+  auto* factory = isolate->factory();
+
+  HandleScope top(isolate);
+
+  const int kInObjectProperties = 8;
+  Handle<Map> map = Map::Create(isolate, kInObjectProperties);
+  int object_size = map->instance_size();
+  size_t objects_per_cache_line = kCacheLineSize / object_size + 1;
+
+  Handle<Name> names[] = {factory->NewSymbol(),
+                          factory->NewSymbol(),
+                          factory->NewSymbol(),
+                          factory->NewSymbol(),
+                          factory->InternalizeUtf8String("prev"),
+                          factory->NewSymbol(),
+                          factory->NewSymbol(),
+                          factory->InternalizeUtf8String("far_prev")};
+
+  Handle<JSObject> prev;
+  Handle<JSObject> far_prev;
+  std::queue<Handle<JSObject>> q;
+  Handle<JSObject> current;
+  {
+    HandleScope inner(isolate);
+    for (size_t bytes = 0; bytes < kWorkload; bytes += object_size) {
+      current = factory->NewJSObjectFromMap(map, AllocationType::kOld);
+      CHECK(!current->map().is_dictionary_map());
+      Handle<Object> values[] = {Handle<Object>(Smi::zero(), isolate),
+                                 Handle<Object>(Smi::zero(), isolate),
+                                 Handle<Object>(Smi::zero(), isolate),
+                                 Handle<Object>(Smi::zero(), isolate),
+                                 prev,
+                                 Handle<Object>(Smi::zero(), isolate),
+                                 Handle<Object>(Smi::zero(), isolate),
+                                 far_prev};
+      AddProperties(current, names, values, arraysize(names));
+      // Maintain far_prev that is 2 cache line sizes away if all objects are
+      // allocated in order.
+      q.push(current);
+      if (q.size() > objects_per_cache_line * 2) {
+        far_prev = q.front();
+        q.pop();
+      }
+
+      prev = current;
+    }
+  }
+  CcTest::CollectGarbage(OLD_SPACE);
+  CcTest::CollectGarbage(OLD_SPACE);
 }
 
 }  // namespace heap
