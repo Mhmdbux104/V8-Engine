@@ -507,6 +507,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5456a31_9b8a6482",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-03T11:44:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to put it there because, as you pointed out a while ago, in important cases the predicate is not true but we have ensured through e.g. release-store that an object is safe.\n\nFor this CL I\u0027d just add a comment somewhere on the assumption that you\u0027re making (maybe like Jakob\u0027s static asserted constants).",
+      "parentUuid": "4ce691af_58e95cdc",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fea08fc_a247bf93",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 18
