@@ -1457,7 +1457,7 @@ void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
 
   Isolate* const isolate = broker->isolate();
   auto descriptors = Handle<DescriptorArray>::cast(object());
-  CHECK_EQ(*descriptors, map->instance_descriptors(kRelaxedLoad));
+  CHECK_EQ(*descriptors, map->instance_descriptors());
 
   PropertyDescriptor d;
   d.key = broker->GetOrCreateData(descriptors->GetKey(descriptor_index));
@@ -2250,7 +2250,7 @@ void MapData::SerializeOwnDescriptor(JSHeapBroker* broker,
 
   if (instance_descriptors_ == nullptr) {
     instance_descriptors_ =
-        broker->GetOrCreateData(map->instance_descriptors(kRelaxedLoad));
+        broker->GetOrCreateData(map->instance_descriptors());
   }
 
   if (instance_descriptors()->should_access_heap()) {
@@ -2362,8 +2362,8 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
   CHECK_EQ(inobject_fields_.size(), 0u);
 
   // Check the in-object properties.
-  Handle<DescriptorArray> descriptors(
-      boilerplate->map().instance_descriptors(kRelaxedLoad), isolate);
+  Handle<DescriptorArray> descriptors(boilerplate->map().instance_descriptors(),
+                                      isolate);
   for (InternalIndex i : boilerplate->map().IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
     if (details.location() != kField) continue;
