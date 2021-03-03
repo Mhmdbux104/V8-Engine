@@ -489,6 +489,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce691af_58e95cdc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-03T09:26:45Z",
+      "side": 1,
+      "message": "You are right, sorry for the late response!\n\nI think I understand it, but not completely sure about the solution. It sounds to me that I need to check that prototype is safe with respect to the GC predicate before (or maybe even after?) we try to get the data from the broker. Would it be better to put such a check inside TryGetOrCreateData and only return a non-nullptr if a non-serialized object is safe?",
+      "parentUuid": "35fb4978_cf043ef1",
+      "revId": "43273080ceba9b0d81744bc7ddce109cd25c0536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fea08fc_a247bf93",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 18
