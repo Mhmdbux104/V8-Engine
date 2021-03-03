@@ -38,6 +38,7 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/execution.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/factory.h"
 #include "src/heap/gc-tracer.h"
@@ -60,6 +61,7 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "src/objects/smi.h"
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/objects/transitions.h"
 #include "src/regexp/regexp.h"
@@ -7357,6 +7359,73 @@ TEST(Regress11181) {
   CompileRun(source);
   CcTest::CollectAllAvailableGarbage();
   TracingFlags::runtime_stats.store(0, std::memory_order_relaxed);
+}
+
+TEST(MarkingSpeed) {
+  constexpr size_t kMB = 1024 * 1024;
+  constexpr size_t kWorkload = 100 * kMB;
+  constexpr size_t kCacheLineSize = 128;
+
+  CcTest::InitializeVM();
+  auto* isolate = CcTest::i_isolate();
+  auto* factory = isolate->factory();
+
+  HandleScope top(isolate);
+
+  Handle<Map> map = Map::Create(isolate, 8);
+  int object_size = map->instance_size();
+  size_t objects_per_cache_line = kCacheLineSize / object_size + 1;
+
+  Handle<JSObject> prev;
+  Handle<JSObject> far_prev;
+  std::queue<Handle<JSObject>> q;
+  Handle<JSObject> current;
+  {
+    HandleScope inner(isolate);
+    for (size_t bytes = 0; bytes < kWorkload; bytes += object_size) {
+      current = factory->NewJSObjectFromMap(map);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused1")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused2")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused3")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused4")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("prev")), prev, NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused5")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("unused6")),
+          Handle<Object>(Smi::zero(), isolate), NONE);
+      JSObject::AddProperty(
+          isolate, current,
+          Handle<Name>(factory->InternalizeUtf8String("far_prev")), far_prev,
+          NONE);
+      if (q.size() < objects_per_cache_line * 2) {
+        q.push(current);
+      } else {
+        far_prev = q.front();
+        q.pop();
+      }
+      prev = current;
+    }
+  }
+
+  CcTest::CollectGarbage(OLD_SPACE);
 }
 
 }  // namespace heap
