@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344a5255_9418699f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "(marking as resolved, Igor asked the same question)",
+      "parentUuid": "6f91a514_e6fc5917",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0faf7a87_18987c3f",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-03-01T15:15:45Z",
       "side": 1,
       "message": "Extra space.",
+      "range": {
+        "startLine": 48,
+        "startChar": 74,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40c8e34_5258c5fa",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0faf7a87_18987c3f",
       "range": {
         "startLine": 48,
         "startChar": 74,

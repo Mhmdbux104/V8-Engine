@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbec2739_60aac739",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbd7c07_fdeb1203",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9e68f0_9feb2899",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-01T15:15:45Z",
       "side": 1,
       "message": "This check might fail for a dictionary-mode receiver. Although after the holder.is_null() check it shouldn\u0027t.",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9993ff3_d2842692",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "Due to the prototype-ness check in CanInlinePropertyAccess, this check should always hold here.",
+      "parentUuid": "6c9e68f0_9feb2899",
       "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc369a3a_e44c0549",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "Good point, done. I just re-used the old (fast-mode only) code for getting the property details here without having a deeper look.",
+      "parentUuid": "5c382edf_98b785e1",
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "081f05f7_e3021a04",
@@ -129,6 +183,30 @@
       "writtenOn": "2021-03-01T15:15:45Z",
       "side": 1,
       "message": "Having \u003d here might be nicer to read.",
+      "range": {
+        "startLine": 689,
+        "startChar": 23,
+        "endLine": 689,
+        "endChar": 24
+      },
+      "revId": "06cdc0e6b8962231b455674d84681e46bc95c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3788f8e7_dc5a2f44",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-03T16:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081f05f7_e3021a04",
       "range": {
         "startLine": 689,
         "startChar": 23,
