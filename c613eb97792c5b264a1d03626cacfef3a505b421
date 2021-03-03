@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07aba1c_701837ea",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-03T14:47:57Z",
+      "side": 0,
+      "message": "oh wow, was this code dead?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "c613eb97792c5b264a1d03626cacfef3a505b421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
