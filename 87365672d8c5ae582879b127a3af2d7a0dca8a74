@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b55974a_3d89dc7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-03T16:34:37Z",
+      "side": 1,
+      "message": "yeah, I couldn\u0027t find any other callsites so I think forced GCs were the only ones that could fail.",
+      "parentUuid": "f06d27bd_bb3e4f90",
+      "revId": "87365672d8c5ae582879b127a3af2d7a0dca8a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f5649b_50d5ee68",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-03T16:01:24Z",
       "side": 1,
       "message": "The forced GCs will crash :)",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 17
+      },
+      "revId": "87365672d8c5ae582879b127a3af2d7a0dca8a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e6ea48_b9eff0c4",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-03T16:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65f5649b_50d5ee68",
       "range": {
         "startLine": 436,
         "startChar": 4,
