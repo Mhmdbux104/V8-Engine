@@ -16,6 +16,23 @@
       "message": "Change is required by this blink CL: https://chromium-review.googlesource.com/c/chromium/src/+/2715862",
       "revId": "b5bbf7d5952fdfa7f56f6e3469fb0640b79620b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298cc111_6b7b4e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-03T13:27:15Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nAlso, thanks for pointing me to the Blink CL too. I\u0027m generally happy to take a look at those as well (although I can\u0027t provide you with +1\u0027s in Blink).",
+      "revId": "b5bbf7d5952fdfa7f56f6e3469fb0640b79620b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
