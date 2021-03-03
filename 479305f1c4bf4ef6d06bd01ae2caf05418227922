@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b58a49_bbcd1ddb",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-03T11:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4391b416_8ebfe215",
+      "range": {
+        "startLine": 349,
+        "startChar": 34,
+        "endLine": 349,
+        "endChar": 53
+      },
+      "revId": "479305f1c4bf4ef6d06bd01ae2caf05418227922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9238e616_9e3371ca",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-02T16:44:23Z",
       "side": 1,
       "message": "nit: blank line",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 16
+      },
+      "revId": "479305f1c4bf4ef6d06bd01ae2caf05418227922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c99d53_c041fbe1",
+        "filename": "src/objects/code.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-03T11:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9238e616_9e3371ca",
       "range": {
         "startLine": 225,
         "startChar": 2,
