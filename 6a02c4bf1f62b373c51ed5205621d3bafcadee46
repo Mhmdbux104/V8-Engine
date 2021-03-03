@@ -16,6 +16,23 @@
       "message": "Hi Toon,\n\nCould you please take a look? This is nearly identical to the code you reviewed previously, but without the part that changes the inheritance hierarchy of ScopeInfo. Also, a couple of places have to say FixedArray::kHeaderSize instead of HeapObject::kHeaderSize to account for the fact that there is still a \u0027length\u0027 field present. I hope that by relanding the runtime part of my previous change without the heap part, I can more easily find out which part caused a perf regression (chromium:1179757).\n\nThanks!",
       "revId": "6a02c4bf1f62b373c51ed5205621d3bafcadee46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dae6a63_d1c52f2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-03T10:35:50Z",
+      "side": 1,
+      "message": "lgtm thanks!",
+      "revId": "6a02c4bf1f62b373c51ed5205621d3bafcadee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
