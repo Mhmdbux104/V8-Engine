@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4557888d_acfb695b",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-04T21:55:14Z",
+      "side": 1,
+      "message": "Using composition instead of inheritance to keep both PersistentRegion and CrossThreadPersistentRegion as final. This should not affect performance since the critical methods above will be inlined (and AssertLocked resolves to noop in production builds).",
+      "range": {
+        "startLine": 160,
+        "startChar": 19,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7f3c0a_c77bbddb",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-04T21:55:14Z",
+      "side": 1,
+      "message": "I think CrossThreadPersistentRegion should be empty when it is destroyed even on the mutator thread.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
