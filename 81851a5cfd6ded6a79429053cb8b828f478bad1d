@@ -67,6 +67,24 @@
       "message": "So there\u0027s a lot of these methods that exist only for serializer templatization and are all UNREACHABLE. Will they be removed again sometime soon? Could we ensure somehow that it\u0027s easy to find them again, e.g. by using a new dedicated UNREACHABLE_XXX macro?",
       "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66585b42_da35e979",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-04T10:41:13Z",
+      "side": 1,
+      "message": "I replaced them with an AsIsolate method that only works on the main thread.",
+      "parentUuid": "7a116959_590dc645",
+      "revId": "81851a5cfd6ded6a79429053cb8b828f478bad1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
