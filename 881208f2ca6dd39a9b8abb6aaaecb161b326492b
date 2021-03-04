@@ -16,6 +16,23 @@
       "message": "This CL changes relaxed loads into non-atomic loads, which is an effort to use non-atomic accessors whenever possible.\n\nGeorg PTAL:\n * src/compiler\n * src/deoptimizer \n * src/diagnostics\n * src/objects\n * test/cctest\n\nUlan PTAL:\n * src/api\n * src/heap\n * src/init\n * src/profiler\n\nLeszek PTAL:\n * src/runtime\n * src/strings\n\nJakob PTAL:\n * src/regexp\n\nIgor PTAL:\n * src/ic\n * src/json",
       "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bdf193_b600cd9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-04T15:21:36Z",
+      "side": 1,
+      "message": "lgtm, thank you!",
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
