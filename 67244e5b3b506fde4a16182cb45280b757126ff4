@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f9cefb_52290fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-04T08:20:28Z",
+      "side": 1,
+      "message": "otherwise lgtm, please also wait for ishell@\u0027s review",
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60868554_221d3a17",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-04T08:20:28Z",
+      "side": 1,
+      "message": "It\u0027s slightly surprising that these are property_dictionary_ordered and property_dictionary_swiss and not ordered_property_dictionary and swiss_property_dictionary. You also have empty_swiss_property_dictionary and not empty_property_dictionary_swiss, so it\u0027s a bit inconsistent with that too.\n\nHowever, seems sort of too late for this bikeshedding now, since you already have property_dictionary_ordered and prob not worth changing that now? Otoh maybe it is since maybe we\u0027ll be in a state where we have property_dictionary and property_dictionary_swiss (preferably swiss_property_dictionary) for a while? (Unlike the state where we have both property_dictionary_ordered and property_dictionary_swiss which is much shorter.) So might even bite the bullet and go with property_dictionary_ordered and swiss_property_dictionary for a while :)\n\n(But no strong opinions, do whatever makes sense in your opinion.)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ae4797_88b382d2",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-04T08:20:28Z",
+      "side": 1,
+      "message": "Oops, here you\u0027re breaking the invariant that FooForTesting funcs are only called by tests (and by other BarForTesting funcs). CopyForTesting should be renamed if it\u0027s going to be used outside of tests.",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
