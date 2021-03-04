@@ -82,7 +82,7 @@ void PrintRegisters(UnoptimizedFrame* frame, std::ostream& os, bool is_input,
         Object reg_object = frame->ReadInterpreterRegister(reg_index);
         os << "      [ " << std::setw(kRegFieldWidth)
            << interpreter::Register(reg_index).ToString(
-                  bytecode_iterator.bytecode_array()->parameter_count())
+                  bytecode_iterator.bytecode_array().parameter_count())
            << kArrowDirection;
         reg_object.ShortPrint(os);
         os << " ]" << std::endl;
