@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943a92d6_d313de21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T08:45:16Z",
+      "side": 1,
+      "message": "FYI, this was probably not the culprit. I assume issue https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1163833 is back.",
+      "revId": "91f173aac6a7a0b554f240d6b2b5f454840acabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
