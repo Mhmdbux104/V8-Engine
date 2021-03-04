@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408e8f61_928e135b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-04T01:23:19Z",
+      "side": 1,
+      "message": "This is ready for review, fixing is in ia32 and x64 when avx is not supported.",
+      "revId": "cb15b06fed5b08e3449011cd94ca1a89a6441cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
