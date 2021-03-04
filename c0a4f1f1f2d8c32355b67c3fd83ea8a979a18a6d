@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bad7b3_d3016b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T13:02:38Z",
+      "side": 1,
+      "message": "For capacity reasons, maybe you could do this issue first or soon? https://crbug.com/v8/11454",
+      "revId": "c0a4f1f1f2d8c32355b67c3fd83ea8a979a18a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
