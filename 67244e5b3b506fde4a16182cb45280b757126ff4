@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7758228e_c42bd031",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-04T13:49:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c73759ba_93d1e413",
+      "range": {
+        "startLine": 4440,
+        "startChar": 11,
+        "endLine": 4440,
+        "endChar": 24
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0911c9_a02a3c04",
@@ -94,6 +118,24 @@
       "writtenOn": "2021-03-04T10:17:53Z",
       "side": 1,
       "message": "Please move no_gc out and put it near the roots.",
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bf8bc7_f812a1e1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4441,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-04T13:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0911c9_a02a3c04",
       "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -182,6 +224,30 @@
       "side": 1,
       "message": "+1\nActually, given that ShallowCopy is a part of public interface you can use it instead of CopyForTesting.",
       "parentUuid": "b8ae4797_88b382d2",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff36df7_bd7a7174",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-04T13:49:47Z",
+      "side": 1,
+      "message": "The original idea was that CopyForTesting makes stronger guarantees than ShallowCopy. But after re-designing the test suite I was just able to remove CopyForTesting alltogehter, which means that ShallowCopy takes over its place.",
+      "parentUuid": "66fa35d6_f4c30991",
       "range": {
         "startLine": 180,
         "startChar": 9,
