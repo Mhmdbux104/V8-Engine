@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ac8a3a_c31fbca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T16:01:41Z",
+      "side": 1,
+      "message": "Some suggestions, though I realized that this is probably not viable after all, as it requires the MB change and builders.pyl change. We might need to change the recipe to e.g. let the recipe detect that this third builder is just a combination of the other two and then use a different name for MB and another one for builders.pyl.",
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a341c9af_95783b7e",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T16:01:41Z",
+      "side": 1,
+      "message": "Another refactoring suggestion would be to get rid of these kwargs for readability.",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82482e35_4aebf258",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T16:01:41Z",
+      "side": 1,
+      "message": "As I argued offline (or actually also online ;) ), please keep the other two builders as it otherwise might break people\u0027s workflows (it\u0027d be strange if the bots are sometimes there, sometimes not).\n\nManipulate the CQ/not CQ state via the cq_tg and cq_td properties.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9069f97d_b2d12469",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T16:01:41Z",
+      "side": 1,
+      "message": "This raw property manipulation makes code hard to handle IMO. Before this change I\u0027d suggest a refactoring that removes raw properties from the abstraction.\nE.g. cancel stale is a default. The rest is CQ or not, location_regexp or experimental settings.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
