@@ -9,6 +9,7 @@
 #include "src/common/external-pointer-inl.h"
 #include "src/common/external-pointer.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate-utils.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions-inl.h"
@@ -585,15 +586,15 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 uint16_t String::Get(int index, Isolate* isolate) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
-  return GetImpl(index);
+  return Get(index, SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
 uint16_t String::Get(int index, LocalIsolate* local_isolate) const {
-  SharedStringAccessGuardIfNeeded scope(local_isolate);
-  return GetImpl(index);
+  return Get(index, SharedStringAccessGuardIfNeeded(local_isolate));
 }
 
-uint16_t String::GetImpl(int index) const {
+uint16_t String::Get(
+    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(index >= 0 && index < length());
 
   class StringGetDispatcher : public AllStatic {
@@ -640,18 +641,19 @@ String String::GetUnderlying() const {
   return TaggedField<String, kUnderlyingOffset>::load(*this);
 }
 
+// static
 template <class Visitor>
 ConsString String::VisitFlat(Visitor* visitor, String string,
                              const int offset) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(string));
-  return VisitFlat(visitor, string, offset,
-                   SharedStringAccessGuardIfNeeded::NotNeeded());
+  return VisitFlat(visitor, string,
+                   SharedStringAccessGuardIfNeeded::NotNeeded(), offset);
 }
 
 template <class Visitor>
 ConsString String::VisitFlat(
-    Visitor* visitor, String string, const int offset,
-    const SharedStringAccessGuardIfNeeded& access_guard) {
+    Visitor* visitor, String string,
+    const SharedStringAccessGuardIfNeeded& access_guard, const int offset) {
   DisallowGarbageCollection no_gc;
   int slice_offset = offset;
   const int length = string.length();
@@ -1066,12 +1068,12 @@ void StringCharacterStream::Reset(String string, int offset) {
   end_ = nullptr;
 
   ConsString cons_string =
-      String::VisitFlat(this, string, offset, access_guard_);
+      String::VisitFlat(this, string, access_guard_, offset);
   iter_.Reset(cons_string, offset);
   if (!cons_string.is_null()) {
     string = iter_.Next(&offset);
     if (!string.is_null())
-      String::VisitFlat(this, string, offset, access_guard_);
+      String::VisitFlat(this, string, access_guard_, offset);
   }
 }
 
@@ -1081,7 +1083,7 @@ bool StringCharacterStream::HasMore() {
   String string = iter_.Next(&offset);
   DCHECK_EQ(offset, 0);
   if (string.is_null()) return false;
-  String::VisitFlat(this, string, 0, access_guard_);
+  String::VisitFlat(this, string, access_guard_);
   DCHECK(buffer8_ != end_);
   return true;
 }

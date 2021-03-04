@@ -342,6 +342,7 @@ class JSTypedArray
 #endif
 
  private:
+  template <typename LocalIsolate>
   friend class Deserializer;
   friend class Factory;
 
