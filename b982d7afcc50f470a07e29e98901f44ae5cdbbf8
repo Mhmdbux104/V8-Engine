@@ -80,6 +80,30 @@
       },
       "revId": "b982d7afcc50f470a07e29e98901f44ae5cdbbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d60db5_afae2ff8",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-04T10:13:43Z",
+      "side": 1,
+      "message": "It\u0027s built in the same way as the BytecodeArrayIterator where Toon managed to get some 10% improvement out of it with the new approach.",
+      "parentUuid": "431f5f04_ad707c0d",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "b982d7afcc50f470a07e29e98901f44ae5cdbbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
