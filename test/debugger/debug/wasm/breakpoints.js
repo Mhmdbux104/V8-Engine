@@ -41,6 +41,8 @@ const expected_breaks = [
 ];
 let error;
 function onBreak(event, exec_state, data) {
+  let x = 0;
+  for (let i = 0; i < 1000000; i++) x += 1;
   try {
     if (event != Debug.DebugEvent.Break) return;
     if (error) return;
