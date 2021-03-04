@@ -16,6 +16,57 @@
       "message": "+Dominik for heap.",
       "revId": "783e62686c23bbfb2939d359e49cbcb87d90342b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd96d57c_89f17983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-04T13:02:47Z",
+      "side": 1,
+      "message": "Cool! LGTM with comments",
+      "revId": "783e62686c23bbfb2939d359e49cbcb87d90342b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b908bf_b12e0924",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-04T13:02:47Z",
+      "side": 1,
+      "message": "I really like your idea of using AsIsolate() to avoid the UNREACHABLE() method. Could we use AsIsolate() here as well?",
+      "revId": "783e62686c23bbfb2939d359e49cbcb87d90342b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423bd4c9_b8cfeb2d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-04T13:02:47Z",
+      "side": 1,
+      "message": "Would AsIsolate() help to get rid of this method as well?",
+      "revId": "783e62686c23bbfb2939d359e49cbcb87d90342b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
