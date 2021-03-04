@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0afb349_60cc403f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-04T16:09:44Z",
+      "side": 1,
+      "message": "nit: I\u0027d generally drop this phrase from CL descriptions. It sounds like it\u0027s up to chance or something else.\n\nThis CL adds...",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e9bf985d_39460bb9",
