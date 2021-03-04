@@ -37,6 +37,7 @@ class JSArrayBuffer
   // store pointer, backing store length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void AllocateExternalPointerEntries(LocalIsolate* isolate);
 
   // [byte_length]: length in bytes
   DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
@@ -44,6 +45,7 @@ class JSArrayBuffer
   // [backing_store]: backing memory for this array
   DECL_GETTER(backing_store, void*)
   inline void set_backing_store(Isolate* isolate, void* value);
+  inline void set_backing_store(LocalIsolate* isolate, void* value);
 
   // [extension]: extension object used for GC
   DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
@@ -274,6 +276,7 @@ class JSTypedArray
   // pointer, offset, length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void AllocateExternalPointerEntries(LocalIsolate* isolate);
 
   // The `DataPtr` is `base_ptr + external_pointer`, and `base_ptr` is nullptr
   // for off-heap typed arrays.
@@ -283,7 +286,11 @@ class JSTypedArray
   inline void* DataPtr();
 
   inline void SetOffHeapDataPtr(Isolate* isolate, void* base, Address offset);
+  inline void SetOffHeapDataPtr(LocalIsolate* isolate, void* base,
+                                Address offset);
   inline void SetOnHeapDataPtr(Isolate* isolate, HeapObject base,
+                               Address offset);
+  inline void SetOnHeapDataPtr(LocalIsolate* isolate, HeapObject base,
                                Address offset);
 
   // Whether the buffer's backing store is on-heap or off-heap.
@@ -342,6 +349,7 @@ class JSTypedArray
 #endif
 
  private:
+  template <typename LocalIsolate>
   friend class Deserializer;
   friend class Factory;
 
@@ -364,12 +372,14 @@ class JSDataView
   // [data_pointer]: pointer to the actual data.
   DECL_GETTER(data_pointer, void*)
   inline void set_data_pointer(Isolate* isolate, void* value);
+  inline void set_data_pointer(LocalIsolate* isolate, void* value);
 
   // When soft sandbox is enabled, creates entries in external pointer table for
   // all JSDataView's fields that require soft sandbox protection (data pointer,
   // offset, length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void AllocateExternalPointerEntries(LocalIsolate* isolate);
 
   // Dispatched behavior.
   DECL_PRINTER(JSDataView)
