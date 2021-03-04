@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbf217b_500c43d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-03-04T23:27:35Z",
+      "side": 1,
+      "message": "Actually, I realize that this is a general question for updating all the opcodes, is this something we should do with tighter coordination with the tools? For folks testing on canary this might ensure lesser breakage. ",
+      "revId": "c87c54fe2eca2956572e910861e4096cb5550f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4c7ee34_1baae2b3",
