@@ -283,7 +283,10 @@ void MarkerBase::FinishMarking(MarkingConfig::StackState stack_state) {
   StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
                                            StatsCollector::kAtomicMark);
   EnterAtomicPause(stack_state);
+  // auto start = v8::base::TimeTicks::Now();
   CHECK(AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX));
+  // auto end = v8::base::TimeTicks::Now();
+  // printf("time: %f\n", (end-start).InSecondsF());
   mutator_marking_state_.Publish();
   LeaveAtomicPause();
 }

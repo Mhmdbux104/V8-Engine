@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iterator>
 #include <numeric>
+#include <queue>
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/heap-consistency.h"
@@ -320,6 +321,59 @@ TEST_F(GCHeapDeathTest, LargeChainOfNewStates) {
   // Terminate() requires destructors to stop creating new state within a few
   // garbage collections.
   EXPECT_DEATH_IF_SUPPORTED(Heap::From(GetHeap())->Terminate(), "");
+}
+
+namespace {
+
+class O final : public GarbageCollected<O> {
+ public:
+  O(O* prev, O* far_prev) : prev_(prev), far_prev_(far_prev) {
+    USE(unused);
+    USE(unused2);
+  }
+
+  void Trace(Visitor* visitor) const {
+    visitor->Trace(prev_);
+    visitor->Trace(far_prev_);
+  }
+
+ private:
+  size_t unused[4];
+  Member<O> prev_;
+  size_t unused2[2];
+  Member<O> far_prev_;
+};
+
+}  // namespace
+
+TEST_F(GCHeapTest, SingleThreadedSpeed) {
+  constexpr size_t kWorkload = 100 * kMB;
+  constexpr size_t kObjectSize = sizeof(O);
+  constexpr size_t kCacheLineSize = 128;
+  constexpr size_t kObjectsPerCacheLine = kCacheLineSize / kObjectSize + 1;
+
+  O* prev = nullptr;
+  O* far_prev = nullptr;
+  std::queue<O*> q;
+  O* current = nullptr;
+  for (size_t bytes = 0; bytes < kWorkload; bytes += kObjectSize) {
+    current = MakeGarbageCollected<O>(GetAllocationHandle(), prev, far_prev);
+    // Maintain far_prev that is 2 cache line sizes away if all objects are
+    // allocated in order.
+    q.push(current);
+    if (q.size() > kObjectsPerCacheLine * 2) {
+      far_prev = q.front();
+      q.pop();
+    }
+
+    prev = current;
+  }
+  Persistent<O> holder{current};
+  printf("before last gc\n");
+  PreciseGC();
+  Heap::From(GetHeap())->sweeper().FinishIfRunning();
+  printf("Marking speed for %zu MiB: %f MiB/s\n", kWorkload / kMB,
+         Heap::From(GetHeap())->stats_collector()->prev_marking_speed_mb_s());
 }
 
 }  // namespace internal
