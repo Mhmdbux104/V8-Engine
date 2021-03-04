@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2347b81b_66c91993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-04T09:23:52Z",
+      "side": 1,
+      "message": "Thanks Patrick! Just a nit/question. :)",
+      "revId": "b982d7afcc50f470a07e29e98901f44ae5cdbbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca34b3c_b5bd552d",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-04T09:23:52Z",
+      "side": 1,
+      "message": "nit: How hot is this `ReadPosition` function? Would it be possible to read data_start_address_ lazily and avoid UpdatePointers? That would make the code a bit simpler. Note that in your while loop AdvanceToBytecodeOffset and in AdvanceToPCOffset, everything would be inlined and we would actually call GetDataStartAddress just once.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "b982d7afcc50f470a07e29e98901f44ae5cdbbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
