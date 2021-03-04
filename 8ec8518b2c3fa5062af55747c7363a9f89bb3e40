@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1259a227_18b2ae7e",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-04T09:44:19Z",
+      "side": 0,
+      "message": "This only worked for a non-mixin case, because our TraceTrait for mixin assumes that {self} is non-null when calling into the GC for the object start bitmap.",
+      "range": {
+        "startLine": 177,
+        "startChar": 20,
+        "endLine": 177,
+        "endChar": 39
+      },
+      "revId": "8ec8518b2c3fa5062af55747c7363a9f89bb3e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00504d98_73bde601",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-04T09:44:19Z",
+      "side": 0,
+      "message": "A side-effect of handling this explicitly is that we don\u0027t need the one-off TraceTrait anymore.",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 371,
+        "endChar": 17
+      },
+      "revId": "8ec8518b2c3fa5062af55747c7363a9f89bb3e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
