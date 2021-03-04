@@ -1457,7 +1457,7 @@ void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
 
   Isolate* const isolate = broker->isolate();
   auto descriptors = Handle<DescriptorArray>::cast(object());
-  CHECK_EQ(*descriptors, map->instance_descriptors(kRelaxedLoad));
+  CHECK_EQ(*descriptors, map->instance_descriptors(isolate));
 
   PropertyDescriptor d;
   d.key = broker->GetOrCreateData(descriptors->GetKey(descriptor_index));
@@ -2250,7 +2250,7 @@ void MapData::SerializeOwnDescriptor(JSHeapBroker* broker,
 
   if (instance_descriptors_ == nullptr) {
     instance_descriptors_ =
-        broker->GetOrCreateData(map->instance_descriptors(kRelaxedLoad));
+        broker->GetOrCreateData(map->instance_descriptors(broker->isolate()));
   }
 
   if (instance_descriptors()->should_access_heap()) {
@@ -2258,8 +2258,8 @@ void MapData::SerializeOwnDescriptor(JSHeapBroker* broker,
     // owner map if it is different than the current map. This is because
     // {instance_descriptors_} gets set on SerializeOwnDescriptor and otherwise
     // we risk the field owner having a null {instance_descriptors_}.
-    Handle<DescriptorArray> descriptors(map->instance_descriptors(kRelaxedLoad),
-                                        broker->isolate());
+    Handle<DescriptorArray> descriptors(
+        map->instance_descriptors(broker->isolate()), broker->isolate());
     if (descriptors->GetDetails(descriptor_index).location() == kField) {
       Handle<Map> owner(
           map->FindFieldOwner(broker->isolate(), descriptor_index),
@@ -2363,7 +2363,7 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
 
   // Check the in-object properties.
   Handle<DescriptorArray> descriptors(
-      boilerplate->map().instance_descriptors(kRelaxedLoad), isolate);
+      boilerplate->map().instance_descriptors(isolate), isolate);
   for (InternalIndex i : boilerplate->map().IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
     if (details.location() != kField) continue;

@@ -82,7 +82,8 @@ TEST(NoSideEffectsToString) {
 TEST(EnumCache) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
-  i::Factory* factory = CcTest::i_isolate()->factory();
+  i::Isolate* i_isolate = CcTest::i_isolate();
+  i::Factory* factory = i_isolate->factory();
   v8::HandleScope scope(isolate);
 
   // Create a nice transition tree:
@@ -115,14 +116,14 @@ TEST(EnumCache) {
       *env->Global()->Get(env.local(), v8_str("cc")).ToLocalChecked()));
 
   // Check the transition tree.
-  CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad),
-           b->map().instance_descriptors(kRelaxedLoad));
-  CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad),
-           c->map().instance_descriptors(kRelaxedLoad));
-  CHECK_NE(c->map().instance_descriptors(kRelaxedLoad),
-           cc->map().instance_descriptors(kRelaxedLoad));
-  CHECK_NE(b->map().instance_descriptors(kRelaxedLoad),
-           cc->map().instance_descriptors(kRelaxedLoad));
+  CHECK_EQ(a->map().instance_descriptors(i_isolate),
+           b->map().instance_descriptors(i_isolate));
+  CHECK_EQ(b->map().instance_descriptors(i_isolate),
+           c->map().instance_descriptors(i_isolate));
+  CHECK_NE(c->map().instance_descriptors(i_isolate),
+           cc->map().instance_descriptors(i_isolate));
+  CHECK_NE(b->map().instance_descriptors(i_isolate),
+           cc->map().instance_descriptors(i_isolate));
 
   // Check that the EnumLength is unset.
   CHECK_EQ(a->map().EnumLength(), kInvalidEnumCacheSentinel);
@@ -131,13 +132,13 @@ TEST(EnumCache) {
   CHECK_EQ(cc->map().EnumLength(), kInvalidEnumCacheSentinel);
 
   // Check that the EnumCache is empty.
-  CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+  CHECK_EQ(a->map().instance_descriptors(i_isolate).enum_cache(),
            *factory->empty_enum_cache());
-  CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+  CHECK_EQ(b->map().instance_descriptors(i_isolate).enum_cache(),
            *factory->empty_enum_cache());
-  CHECK_EQ(c->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+  CHECK_EQ(c->map().instance_descriptors(i_isolate).enum_cache(),
            *factory->empty_enum_cache());
-  CHECK_EQ(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+  CHECK_EQ(cc->map().instance_descriptors(i_isolate).enum_cache(),
            *factory->empty_enum_cache());
 
   // The EnumCache is shared on the DescriptorArray, creating it on {cc} has no
@@ -149,15 +150,15 @@ TEST(EnumCache) {
     CHECK_EQ(c->map().EnumLength(), kInvalidEnumCacheSentinel);
     CHECK_EQ(cc->map().EnumLength(), 3);
 
-    CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_EQ(a->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
-    CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_EQ(b->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
-    CHECK_EQ(c->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_EQ(c->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
 
     EnumCache enum_cache =
-        cc->map().instance_descriptors(kRelaxedLoad).enum_cache();
+        cc->map().instance_descriptors(i_isolate).enum_cache();
     CHECK_NE(enum_cache, *factory->empty_enum_cache());
     CHECK_EQ(enum_cache.keys().length(), 3);
     CHECK_EQ(enum_cache.indices().length(), 3);
@@ -175,18 +176,15 @@ TEST(EnumCache) {
     // The enum cache is shared on the descriptor array of maps {a}, {b} and
     // {c} only.
     EnumCache enum_cache =
-        a->map().instance_descriptors(kRelaxedLoad).enum_cache();
+        a->map().instance_descriptors(i_isolate).enum_cache();
     CHECK_NE(enum_cache, *factory->empty_enum_cache());
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              enum_cache);
-    CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(c->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
+    CHECK_EQ(a->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(b->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(c->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
 
     CHECK_EQ(enum_cache.keys().length(), 1);
     CHECK_EQ(enum_cache.indices().length(), 1);
@@ -195,12 +193,10 @@ TEST(EnumCache) {
   // Creating the EnumCache for {c} will create a new EnumCache on the shared
   // DescriptorArray.
   Handle<EnumCache> previous_enum_cache(
-      a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-      a->GetIsolate());
-  Handle<FixedArray> previous_keys(previous_enum_cache->keys(),
-                                   a->GetIsolate());
+      a->map().instance_descriptors(i_isolate).enum_cache(), i_isolate);
+  Handle<FixedArray> previous_keys(previous_enum_cache->keys(), i_isolate);
   Handle<FixedArray> previous_indices(previous_enum_cache->indices(),
-                                      a->GetIsolate());
+                                      i_isolate);
   CompileRun("var s = 0; for (let key in c) { s += c[key] };");
   {
     CHECK_EQ(a->map().EnumLength(), 1);
@@ -209,7 +205,7 @@ TEST(EnumCache) {
     CHECK_EQ(cc->map().EnumLength(), 3);
 
     EnumCache enum_cache =
-        c->map().instance_descriptors(kRelaxedLoad).enum_cache();
+        c->map().instance_descriptors(i_isolate).enum_cache();
     CHECK_NE(enum_cache, *factory->empty_enum_cache());
     // The keys and indices caches are updated.
     CHECK_EQ(enum_cache, *previous_enum_cache);
@@ -222,27 +218,23 @@ TEST(EnumCache) {
 
     // The enum cache is shared on the descriptor array of maps {a}, {b} and
     // {c} only.
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              enum_cache);
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              *previous_enum_cache);
-    CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(c->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
+    CHECK_EQ(a->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(b->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(c->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
   }
 
   // {b} can reuse the existing EnumCache, hence we only need to set the correct
   // EnumLength on the map without modifying the cache itself.
   previous_enum_cache =
-      handle(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             a->GetIsolate());
-  previous_keys = handle(previous_enum_cache->keys(), a->GetIsolate());
-  previous_indices = handle(previous_enum_cache->indices(), a->GetIsolate());
+      handle(a->map().instance_descriptors(i_isolate).enum_cache(), i_isolate);
+  previous_keys = handle(previous_enum_cache->keys(), i_isolate);
+  previous_indices = handle(previous_enum_cache->indices(), i_isolate);
   CompileRun("var s = 0; for (let key in b) { s += b[key] };");
   {
     CHECK_EQ(a->map().EnumLength(), 1);
@@ -251,7 +243,7 @@ TEST(EnumCache) {
     CHECK_EQ(cc->map().EnumLength(), 3);
 
     EnumCache enum_cache =
-        c->map().instance_descriptors(kRelaxedLoad).enum_cache();
+        c->map().instance_descriptors(i_isolate).enum_cache();
     CHECK_NE(enum_cache, *factory->empty_enum_cache());
     // The keys and indices caches are not updated.
     CHECK_EQ(enum_cache, *previous_enum_cache);
@@ -262,18 +254,15 @@ TEST(EnumCache) {
 
     // The enum cache is shared on the descriptor array of maps {a}, {b} and
     // {c} only.
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              *factory->empty_enum_cache());
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              enum_cache);
-    CHECK_NE(cc->map().instance_descriptors(kRelaxedLoad).enum_cache(),
+    CHECK_NE(cc->map().instance_descriptors(i_isolate).enum_cache(),
              *previous_enum_cache);
-    CHECK_EQ(a->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(b->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
-    CHECK_EQ(c->map().instance_descriptors(kRelaxedLoad).enum_cache(),
-             enum_cache);
+    CHECK_EQ(a->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(b->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
+    CHECK_EQ(c->map().instance_descriptors(i_isolate).enum_cache(), enum_cache);
   }
 }
 
