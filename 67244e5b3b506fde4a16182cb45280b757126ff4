@@ -18,6 +18,86 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6d35b6_f645a6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8038671a_d539ec52",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3437,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "Please also rename this to dictionary_swiss or swiss_dictionary for consistency.",
+      "range": {
+        "startLine": 3437,
+        "startChar": 4,
+        "endLine": 3437,
+        "endChar": 18
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73759ba_93d1e413",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 4440,
+        "startChar": 11,
+        "endLine": 4440,
+        "endChar": 24
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0911c9_a02a3c04",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4441,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "Please move no_gc out and put it near the roots.",
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60868554_221d3a17",
@@ -41,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b665a45d_6906e393",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "I\u0027m fine with having _swiss as a suffix. It mostly helps distinguishing what kind of property dictionary we are dealing with while the main part of the getter is that it provides access to properties_XXX backing store.\nOnce we decide to fully switch to the new dictionary we\u0027ll just have one property_dictionary accessor.",
+      "parentUuid": "60868554_221d3a17",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ae4797_88b382d2",
@@ -54,6 +158,30 @@
       "writtenOn": "2021-03-04T08:20:28Z",
       "side": 1,
       "message": "Oops, here you\u0027re breaking the invariant that FooForTesting funcs are only called by tests (and by other BarForTesting funcs). CopyForTesting should be renamed if it\u0027s going to be used outside of tests.",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fa35d6_f4c30991",
+        "filename": "src/objects/swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-04T10:17:53Z",
+      "side": 1,
+      "message": "+1\nActually, given that ShallowCopy is a part of public interface you can use it instead of CopyForTesting.",
+      "parentUuid": "b8ae4797_88b382d2",
       "range": {
         "startLine": 180,
         "startChar": 9,
