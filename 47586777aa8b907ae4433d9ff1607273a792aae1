@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae2bf74_be44afa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-04T09:55:31Z",
+      "side": 1,
+      "message": "It looks like there is an \"ExceptionHandler\" method in all macro assemblers, which calls \"JumpTarget()\" on arm64 and is a no-op otherwise.",
+      "revId": "47586777aa8b907ae4433d9ff1607273a792aae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
