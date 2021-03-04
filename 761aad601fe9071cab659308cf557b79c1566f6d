@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d40d5cd_afdb1b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-04T15:36:19Z",
+      "side": 1,
+      "message": "Jakob, this seems to give ~1% reduction on Optimize time on real-world pages. PTAL thanks.",
+      "revId": "761aad601fe9071cab659308cf557b79c1566f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
