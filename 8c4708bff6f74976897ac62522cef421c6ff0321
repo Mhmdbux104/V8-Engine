@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e029c65c_129c2d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T08:02:52Z",
+      "side": 1,
+      "message": "lgtm % CTPR teardown",
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f17c2b_41a340c2",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T08:02:52Z",
+      "side": 1,
+      "message": "I\u0027d remove \"for dangerous operations.\".",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4557888d_acfb695b",
@@ -24,6 +64,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0376d8f1_a8c2c596",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T08:02:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4557888d_acfb695b",
+      "range": {
+        "startLine": 160,
+        "startChar": 19,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73a6f40_939c62ec",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T08:02:52Z",
+      "side": 1,
+      "message": "We can also check that regular persistent and weak persistents are empty at this point.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d7f3c0a_c77bbddb",
@@ -37,6 +124,30 @@
       "writtenOn": "2021-03-04T21:55:14Z",
       "side": 1,
       "message": "I think CrossThreadPersistentRegion should be empty when it is destroyed even on the mutator thread.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d065871d_7770f9bf",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T08:02:52Z",
+      "side": 1,
+      "message": "This only holds because we execute Terminate() in Blink, which we don\u0027t generally enforce.\n\nWithout Terminate(), we should actually clear them at this point , so that any future access will see an empty CTP. (For regular Persistent, this was actually a request from PDFium)\n\nIMHO, we should just clear all nodes with holding the lock.",
+      "parentUuid": "4d7f3c0a_c77bbddb",
       "range": {
         "startLine": 100,
         "startChar": 2,
