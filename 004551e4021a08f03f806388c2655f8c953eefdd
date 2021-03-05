@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fd329e_75faf900",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-05T11:43:59Z",
+      "side": 1,
+      "message": "We\u0027ll notice that the property lost it\u0027s constness in finalization, so this is fine.",
+      "parentUuid": "b919fb98_8c50efe0",
+      "range": {
+        "startLine": 128,
+        "startChar": 56,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb15466_eed4f54d",
