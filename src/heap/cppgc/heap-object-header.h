@@ -115,13 +115,13 @@ class HeapObjectHeader {
   using UnusedField2 = MarkBitField::Next<bool, 1>;
   using SizeField = void;  // Use EncodeSize/DecodeSize instead.
 
-  static constexpr size_t DecodeSize(uint16_t encoded) {
+  static size_t DecodeSize(uint16_t encoded) {
     // Essentially, gets optimized to << 1.
     using SizeField = UnusedField2::Next<size_t, 14>;
     return SizeField::decode(encoded) * kAllocationGranularity;
   }
 
-  static constexpr uint16_t EncodeSize(size_t size) {
+  static uint16_t EncodeSize(size_t size) {
     // Essentially, gets optimized to >> 1.
     using SizeField = UnusedField2::Next<size_t, 14>;
     return SizeField::encode(size / kAllocationGranularity);
@@ -207,7 +207,7 @@ size_t HeapObjectHeader::GetSize() const {
 
 void HeapObjectHeader::SetSize(size_t size) {
   DCHECK(!IsMarked());
-  encoded_low_ |= EncodeSize(size);
+  encoded_low_ = EncodeSize(size);
 }
 
 template <AccessMode mode>
