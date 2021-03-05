@@ -8,15 +8,17 @@
 #error "Must be compiled with caged heap enabled"
 #endif
 
-#include "src/heap/cppgc/caged-heap.h"
-
 #include "include/cppgc/internal/caged-heap-local-data.h"
+#include "include/cppgc/member.h"
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/logging.h"
+#include "src/heap/cppgc/caged-heap.h"
 #include "src/heap/cppgc/globals.h"
 
 namespace cppgc {
 namespace internal {
+
+uint8_t* MemberBase::g_base_ = 0;
 
 STATIC_ASSERT(api_constants::kCagedHeapReservationSize ==
               kCagedHeapReservationSize);
@@ -52,6 +54,8 @@ CagedHeap::CagedHeap(HeapBase* heap_base, PageAllocator* platform_allocator)
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
   DCHECK_NOT_NULL(heap_base);
+
+  MemberBase::g_base_ = static_cast<uint8_t*>(reserved_area_.address());
 
   CHECK(platform_allocator->SetPermissions(
       reserved_area_.address(),
