@@ -13,7 +13,13 @@
 namespace cppgc {
 namespace internal {
 
-PersistentRegion::~PersistentRegion() { ClearAllUsedNodes(); }
+PersistentRegion::~PersistentRegion() { Destroy(); }
+
+void PersistentRegion::Destroy() {
+  if (is_destroyed_) return;
+  ClearAllUsedNodes();
+  is_destroyed_ = true;
+}
 
 void PersistentRegion::ClearAllUsedNodes() {
   for (auto& slots : nodes_) {
@@ -55,6 +61,7 @@ void PersistentRegion::EnsureNodeSlots() {
 }
 
 void PersistentRegion::Trace(Visitor* visitor) {
+  DCHECK(!is_destroyed_);
   free_list_head_ = nullptr;
   for (auto& slots : nodes_) {
     bool is_empty = true;
@@ -93,6 +100,26 @@ PersistentRegionLock::~PersistentRegionLock() {
 // static
 void PersistentRegionLock::AssertLocked() {
   return g_process_mutex.Pointer()->AssertHeld();
+}
+
+CrossThreadPersistentRegion::~CrossThreadPersistentRegion() {
+  PersistentRegionLock guard;
+  persistent_region_.Destroy();
+}
+
+void CrossThreadPersistentRegion::Trace(Visitor* visitor) {
+  PersistentRegionLock::AssertLocked();
+  return persistent_region_.Trace(visitor);
+}
+
+size_t CrossThreadPersistentRegion::NodesInUse() const {
+  // This method does not require a lock.
+  return persistent_region_.NodesInUse();
+}
+
+void CrossThreadPersistentRegion::ClearAllUsedNodes() {
+  PersistentRegionLock::AssertLocked();
+  return persistent_region_.ClearAllUsedNodes();
 }
 
 }  // namespace internal
