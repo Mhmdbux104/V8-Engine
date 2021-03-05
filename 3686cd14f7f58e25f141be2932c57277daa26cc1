@@ -16,6 +16,24 @@
       "message": "This needs to change. You may use `adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com`\nhttps://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/starlark/realms/dev.star#27\n\nOr you can mint a new one like chromium did -- up to you.",
       "revId": "3686cd14f7f58e25f141be2932c57277daa26cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28119499_33d9cfb3",
+        "filename": "generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-05T13:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96eed36b_e8b3f521",
+      "revId": "3686cd14f7f58e25f141be2932c57277daa26cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
