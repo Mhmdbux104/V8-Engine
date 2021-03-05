@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54516432_651d0042",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-05T16:18:08Z",
+      "side": 1,
+      "message": "Hey, our gcov (gcc) coverage builder is choking on this:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20gcov%20coverage\n\nThe output is:\ngenhtml: ERROR: cannot read /usr/lib/gcc/x86_64-linux-gnu/5/include/emmintrin.h\n\nCan we work around this just to make the gcov bot work again?",
+      "revId": "c91352ed7bb9cb89b5f1934fc81fdc246fe47797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
