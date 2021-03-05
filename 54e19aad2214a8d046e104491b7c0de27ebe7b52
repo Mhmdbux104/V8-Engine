@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30861f34_364c685b",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T16:54:42Z",
+      "side": 1,
+      "message": "Blink models this as an explicit Grow() and Shrink(). After looking closely, I think we can support this with just Resize() and very similar heuristics (see Shrink() call in src/).",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965e5fc1_26bd5675",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-05T16:54:42Z",
+      "side": 1,
+      "message": "This may be interesting: Even though we did not return the memory to the free list, we still want the embedder to think it worked to avoid copying memory on their side.",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
