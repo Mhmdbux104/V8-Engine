@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7c97c6_c68e2764",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-05T17:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f17c2b_41a340c2",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4557888d_acfb695b",
@@ -111,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb21349_68e4b375",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-05T17:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b73a6f40_939c62ec",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d7f3c0a_c77bbddb",
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "This only holds because we execute Terminate() in Blink, which we don\u0027t generally enforce.\n\nWithout Terminate(), we should actually clear them at this point , so that any future access will see an empty CTP. (For regular Persistent, this was actually a request from PDFium)\n\nIMHO, we should just clear all nodes with holding the lock.",
       "parentUuid": "4d7f3c0a_c77bbddb",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e57a5d_4be12477",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-05T17:27:30Z",
+      "side": 1,
+      "message": "Introduced PersistentRegion::Destroy to avoid iterating all PersistentNodes twice.",
+      "parentUuid": "d065871d_7770f9bf",
       "range": {
         "startLine": 100,
         "startChar": 2,
