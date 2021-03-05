@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b919fb98_8c50efe0",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-05T11:21:09Z",
+      "side": 1,
+      "message": "We don\u0027t seem to synchronize when we generalize other parts of the transition tree, so also updating old_map looks legitimate to me.",
+      "parentUuid": "e05a95e7_0b29531e",
+      "range": {
+        "startLine": 128,
+        "startChar": 56,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb15466_eed4f54d",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-03T15:15:14Z",
       "side": 1,
       "message": "can you add a quick sentence explaining why this is ok?",
+      "range": {
+        "startLine": 150,
+        "startChar": 65,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "004551e4021a08f03f806388c2655f8c953eefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d36f68_a24334d1",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-05T11:21:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "afb15466_eed4f54d",
       "range": {
         "startLine": 150,
         "startChar": 65,
