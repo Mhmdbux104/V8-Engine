@@ -86,6 +86,21 @@ class FunctionCallMutator extends mutator.Mutator {
             thisMutator.insertBeforeSkip(
                 path, _liftExpressionsToStatements(path, nodes));
           }
+        } else if (probability < 0.7 && thisMutator.settings.engine == 'V8') {
+          const template = babelTemplate(
+              '__V8BuiltinCompileBaseline(ID)');
+
+          const insert = _liftExpressionsToStatements(path, [
+              template({
+                ID: babelTypes.cloneDeep(path.node.callee),
+              }).expression,
+          ]);
+
+          thisMutator.annotate(
+              path.node,
+              `Compiling baseline ${path.node.callee.name}`);
+
+          thisMutator.insertAfterSkip(path, insert);
         } else if (probability < 0.85 &&
                    thisMutator.settings.engine == 'V8') {
           const template = babelTemplate(
