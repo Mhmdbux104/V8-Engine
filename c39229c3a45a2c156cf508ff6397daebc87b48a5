@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399832d4_b398bd36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-05T16:51:18Z",
+      "side": 1,
+      "message": "Is this unmodified? Please add a short sentence saying that please.",
+      "revId": "c39229c3a45a2c156cf508ff6397daebc87b48a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509ce0d3_54b7ea42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-05T16:51:18Z",
+      "side": 1,
+      "message": "Rubber-stamp LGTM. Sorry for the flake :( ",
+      "revId": "c39229c3a45a2c156cf508ff6397daebc87b48a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
