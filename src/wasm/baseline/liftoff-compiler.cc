@@ -474,7 +474,7 @@ class LiftoffCompiler {
             GetLoweredCallDescriptor(compilation_zone, call_descriptor)),
         env_(env),
         debug_sidetable_builder_(debug_sidetable_builder),
-        for_debugging_(for_debugging),
+        for_debugging_(ForDebugging::kForStepping),
         func_index_(func_index),
         out_of_line_code_(compilation_zone),
         source_position_table_builder_(compilation_zone),
@@ -964,23 +964,9 @@ class LiftoffCompiler {
     } else if (!did_function_entry_break_checks_) {
       did_function_entry_break_checks_ = true;
       DEBUG_CODE_COMMENT("check function entry break");
-      Label do_break;
+      // Label do_break;
       Label no_break;
-      Register flag = __ GetUnusedRegister(kGpReg, {}).gp();
 
-      // Check the "hook on function call" flag. If set, trigger a break.
-      LOAD_INSTANCE_FIELD(flag, HookOnFunctionCallAddress, kSystemPointerSize,
-                          {});
-      __ Load(LiftoffRegister{flag}, flag, no_reg, 0, LoadType::kI32Load8U, {});
-      // Unary "unequal" means "not equals zero".
-      __ emit_cond_jump(kUnequal, &do_break, kI32, flag);
-
-      // Check if we should stop on "script entry".
-      LOAD_INSTANCE_FIELD(flag, BreakOnEntry, kUInt8Size, {});
-      // Unary "equal" means "equals zero".
-      __ emit_cond_jump(kEqual, &no_break, kI32, flag);
-
-      __ bind(&do_break);
       EmitBreakpoint(decoder);
       __ bind(&no_break);
     } else if (dead_breakpoint_ == decoder->position()) {
