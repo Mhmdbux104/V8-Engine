@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2046c5db_470cdaf7",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-03-05T23:44:37Z",
+      "side": 1,
+      "message": "Sorry I missed this comment earlier. I\u0027ve changed the DCHECK as you requested, and eliminated the slot_offset DCHECK as it\u0027s redundant. Done",
+      "parentUuid": "84f29290_21569e4e",
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d4a24b_16d8d79b",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "Ditto. Return slots should always be caller frame slots.",
       "parentUuid": "b0d4a24b_16d8d79b",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "e60b77693be2542de9cefdd4fab73ce7cf3a23b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1774f32_1282a0de",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-03-05T23:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56576f97_3f4d485a",
       "range": {
         "startLine": 119,
         "startChar": 8,
