@@ -171,10 +171,14 @@ class Safepoint {
   static const int kNoDeoptimizationIndex = SafepointEntry::kNoDeoptIndex;
 
   void DefinePointerSlot(int index) { indexes_->push_back(index); }
+  void DefineCalleePointerSlot(int index) { callee_indexes_->push_back(index); }
 
  private:
-  explicit Safepoint(ZoneChunkList<int>* indexes) : indexes_(indexes) {}
+  explicit Safepoint(ZoneChunkList<int>* indexes,
+                     ZoneChunkList<int>* callee_indexes)
+      : indexes_(indexes), callee_indexes_(callee_indexes) {}
   ZoneChunkList<int>* const indexes_;
+  ZoneChunkList<int>* const callee_indexes_;
 
   friend class SafepointTableBuilder;
 };
@@ -212,11 +216,14 @@ class SafepointTableBuilder {
     unsigned deopt_index;
     int trampoline;
     ZoneChunkList<int>* indexes;
+    ZoneChunkList<int>* callee_indexes;
     DeoptimizationInfo(Zone* zone, unsigned pc)
         : pc(pc),
           deopt_index(Safepoint::kNoDeoptimizationIndex),
           trampoline(-1),
           indexes(zone->New<ZoneChunkList<int>>(
+              zone, ZoneChunkList<int>::StartMode::kSmall)),
+          callee_indexes(zone->New<ZoneChunkList<int>>(
               zone, ZoneChunkList<int>::StartMode::kSmall)) {}
   };
 

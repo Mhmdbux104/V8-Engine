@@ -189,6 +189,8 @@ class LiftoffAssembler : public TurboAssembler {
 
     void DefineSafepoint(Safepoint& safepoint);
 
+    void GetTaggedSpills(LiftoffRegList* spills);
+
     base::SmallVector<VarState, 8> stack_state;
     LiftoffRegList used_registers;
     uint32_t register_use_count[kAfterMaxLiftoffRegCode] = {0};
@@ -1362,6 +1364,8 @@ class LiftoffAssembler : public TurboAssembler {
                                       LiftoffRegList all_spills,
                                       LiftoffRegList ref_spills,
                                       int spill_offset);
+
+  inline void DefineSafepointForDebugBreak(Safepoint& safepoint);
 
   inline void DropStackSlotsAndRet(uint32_t num_stack_slots);
 
