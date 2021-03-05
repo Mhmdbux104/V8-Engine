@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f124ad8_1b8cb504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-05T13:14:52Z",
+      "side": 1,
+      "message": "PTAL. With this we use the same configs again as Chromium. Currently our bots got red as OS upgraded to 11.1.",
+      "revId": "452a213aadd0d8516307d33b8becc22b6481618e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
