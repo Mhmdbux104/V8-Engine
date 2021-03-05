@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8418a5_f514fa52",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3437,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-05T09:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8038671a_d539ec52",
+      "range": {
+        "startLine": 3437,
+        "startChar": 4,
+        "endLine": 3437,
+        "endChar": 18
+      },
+      "revId": "67244e5b3b506fde4a16182cb45280b757126ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73759ba_93d1e413",
