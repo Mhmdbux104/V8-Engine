@@ -92,6 +92,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b6c116_820f5733",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "AllocationSiteRef::IsFastLiteral (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3151;drc\u003da3ad3529610189bd927975c653d24310cde37ecd) calls IsInlinableFastLiteral which calls  IsFastLiteralHelper (this method). Micheal Stanton is currently working on having allocation sites be read concurrently.",
+      "parentUuid": "596279be_ace10a86",
+      "range": {
+        "startLine": 982,
+        "startChar": 53,
+        "endLine": 982,
+        "endChar": 67
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980d3c5d_41937747",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "Called from supports_fast_array_resize(), which will be moved to the background soon.",
+      "range": {
+        "startLine": 1264,
+        "startChar": 5,
+        "endLine": 1264,
+        "endChar": 31
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fedbc470_8e61f058",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3658,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "Called from the background. Now I realize that we should add a FLAG to the if in this method.",
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12a9e7a9_f26b7392",
@@ -105,6 +169,30 @@
       "writtenOn": "2021-03-05T11:09:42Z",
       "side": 1,
       "message": "Seems to be an overkill here - computing full isolate value is more expensive than the one for ptr compr.",
+      "range": {
+        "startLine": 4336,
+        "startChar": 55,
+        "endLine": 4336,
+        "endChar": 67
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e205c8_11a8e048",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4336,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "Ack, going back to the no-isolate call here.",
+      "parentUuid": "12a9e7a9_f26b7392",
       "range": {
         "startLine": 4336,
         "startChar": 55,
@@ -138,6 +226,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd070fb_3c858e5d",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "We will be calling this method on the background here soon https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3671;drc\u003d0b4497e3524b86d3ef4927f4a2341926eb0361c1",
+      "parentUuid": "6bf654fc_0dc49db2",
+      "range": {
+        "startLine": 643,
+        "startChar": 51,
+        "endLine": 643,
+        "endChar": 65
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b0d3e6_5e6057b3",
@@ -161,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57c48b7_d2adde97",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "We are calling this method on the background here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3234;drc\u003da3ad3529610189bd927975c653d24310cde37ecd",
+      "parentUuid": "a7b0d3e6_5e6057b3",
+      "range": {
+        "startLine": 653,
+        "startChar": 48,
+        "endLine": 653,
+        "endChar": 62
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c054b1_f1fc3590",
@@ -174,6 +310,30 @@
       "writtenOn": "2021-03-05T11:09:42Z",
       "side": 1,
       "message": "I think we can proceed using the non-isolatified accessors in the tests. It\u0027s critical optimization for hot code but it makes the code much less readable.",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 50
+      },
+      "revId": "881208f2ca6dd39a9b8abb6aaaecb161b326492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806bd898_e1ccbbe8",
+        "filename": "test/cctest/test-object.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T11:23:49Z",
+      "side": 1,
+      "message": "Ack, reverted these isolate changes",
+      "parentUuid": "d6c054b1_f1fc3590",
       "range": {
         "startLine": 119,
         "startChar": 41,
