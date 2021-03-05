@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a4fe67_7f5641db",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T09:39:15Z",
+      "side": 1,
+      "message": "drive-by: see the other comment in the LoadJSReceiverIdentityHash implementation below.",
+      "range": {
+        "startLine": 913,
+        "startChar": 42,
+        "endLine": 913,
+        "endChar": 46
+      },
+      "revId": "cc89d2416fb1ff09f93da74f635f2ee545e249f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57f5a01_75415419",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-05T09:39:15Z",
+      "side": 1,
+      "message": "We are loading from a JSReceiver offset, so let\u0027s make sure we have one.",
+      "range": {
+        "startLine": 1779,
+        "startChar": 10,
+        "endLine": 1779,
+        "endChar": 20
+      },
+      "revId": "cc89d2416fb1ff09f93da74f635f2ee545e249f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
