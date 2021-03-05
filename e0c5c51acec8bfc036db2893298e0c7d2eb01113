@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1ae93f_6bb94150",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-05T10:27:25Z",
+      "side": 1,
+      "message": "I think presubmit does not really check .js files.",
+      "parentUuid": "59641d58_dc39b5c5",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "e0c5c51acec8bfc036db2893298e0c7d2eb01113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c412ed22_6a3acc31",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-04T19:46:02Z",
       "side": 1,
       "message": "nit: 80col, here and below",
+      "range": {
+        "startLine": 1099,
+        "startChar": 71,
+        "endLine": 1099,
+        "endChar": 80
+      },
+      "revId": "e0c5c51acec8bfc036db2893298e0c7d2eb01113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd531482_f7bab6de",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-05T10:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c412ed22_6a3acc31",
       "range": {
         "startLine": 1099,
         "startChar": 71,
