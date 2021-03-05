@@ -1912,6 +1912,17 @@ Local<Value> UnboundScript::GetSourceMappingURL() {
 
 MaybeLocal<Value> Script::Run(Local<Context> context) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  // TODO(cbruni): remove once ablation study is completed
+  // https://crbug.com/v8/11518
+  if (i::FLAG_script_run_delay) {
+    v8::base::OS::Sleep(
+        v8::base::TimeDelta::FromMilliseconds(i::FLAG_script_run_delay));
+  }
+  if (i::FLAG_script_run_delay_once) {
+    v8::base::OS::Sleep(
+        v8::base::TimeDelta::FromMilliseconds(i::FLAG_script_run_delay_once));
+    i::FLAG_script_run_delay_once = 0;
+  }
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Script, Run, MaybeLocal<Value>(),
            InternalEscapableScope);
@@ -8484,6 +8495,17 @@ void Isolate::Initialize(Isolate* isolate,
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {
   Isolate* isolate = Allocate();
+  // TODO(cbruni): remove once ablation study is completed
+  // https://crbug.com/v8/11518
+  if (i::FLAG_isolate_new_delay) {
+    v8::base::OS::Sleep(
+        v8::base::TimeDelta::FromMilliseconds(i::FLAG_isolate_new_delay));
+  }
+  if (i::FLAG_isolate_new_delay_once) {
+    v8::base::OS::Sleep(
+        v8::base::TimeDelta::FromMilliseconds(i::FLAG_isolate_new_delay_once));
+    i::FLAG_isolate_new_delay_once = 0;
+  }
   Initialize(isolate, params);
   return isolate;
 }
