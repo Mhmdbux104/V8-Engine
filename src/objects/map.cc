@@ -2378,17 +2378,25 @@ Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
 
 int Map::Hash() {
   // For performance reasons we only hash the 3 most variable fields of a map:
-  // constructor, prototype and bit_field2. For predictability reasons we
-  // use objects' offsets in respective pages for hashing instead of raw
-  // addresses.
+  // constructor map, prototype map and bit_field2. For predictability reasons
+  // we use objects' offsets in respective pages for hashing instead of raw
+  // addresses. We use the maps of constructor/prototype because the
+  // constructor/prototype itself could be compacted, whereas the maps will not
+  // be moved.
 
   // Shift away the tag.
-  int hash = ObjectAddressForHashing(GetConstructor().ptr()) >> 2;
+  Object constructor = GetConstructor();
+  Address constructor_address =
+      (constructor.IsHeapObject() ? HeapObject::cast(constructor).map()
+                                  : constructor)
+          .ptr();
+  int hash = ObjectAddressForHashing(constructor_address) >> 2;
 
-  // XOR-ing the prototype and constructor directly yields too many zero bits
-  // when the two pointers are close (which is fairly common).
-  // To avoid this we shift the prototype bits relatively to the constructor.
-  hash ^= ObjectAddressForHashing(prototype().ptr()) << (32 - kPageSizeBits);
+  // XOR-ing the prototype and constructor maps directly yields too many zero
+  // bits when the two pointers are close (which is fairly common). To avoid
+  // this we shift the prototype map bits relatively to the constructor.
+  hash ^= ObjectAddressForHashing(prototype().map().ptr())
+          << (32 - kPageSizeBits);
 
   return hash ^ (hash >> 16) ^ bit_field2();
 }
