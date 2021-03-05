@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97dbd41_767cf09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-05T10:34:54Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "414a87a8141f4769eb85e89d4cda7d53fba19f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fba927_d333a3a7",
+        "filename": "test/cctest/test-hashcode.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-05T10:34:54Z",
+      "side": 1,
+      "message": "AFAICT this should be Capacity().\nThe tests seem to check that the property dictionary grew after additions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "414a87a8141f4769eb85e89d4cda7d53fba19f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
