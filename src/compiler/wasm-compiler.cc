@@ -79,11 +79,18 @@ MachineType assert_size(int expected_size, MachineType type) {
   (WasmInstanceObject::k##name##OffsetEnd - \
    WasmInstanceObject::k##name##Offset + 1)  // NOLINT(whitespace/indent)
 
-#define LOAD_INSTANCE_FIELD(name, type)                   \
-  gasm_->LoadFromObject(                                  \
-      assert_size(WASM_INSTANCE_OBJECT_SIZE(name), type), \
-      instance_node_.get(),                               \
+#define LOAD_INSTANCE_FIELD(name, type)                                        \
+  gasm_->LoadFromObject(                                                       \
+      assert_size(WASM_INSTANCE_OBJECT_SIZE(name), type), BuildLoadInstance(), \
       wasm::ObjectAccess::ToTagged(WasmInstanceObject::k##name##Offset))
+
+#define LOAD_ISOLATE_SLOT(name_camelcase, name_underscored)  \
+  (is_in_js_                                                 \
+       ? graph()->NewNode(mcgraph()->common()->HeapConstant( \
+             isolate_->factory()->name_underscored()))       \
+       : gasm_->LoadFromObject(                              \
+             MachineType::Pointer(), BuildLoadIsolateRoot(), \
+             IsolateData::root_slot_offset(RootIndex::k##name_camelcase)))
 
 bool ContainsSimd(const wasm::FunctionSig* sig) {
   for (auto type : sig->all()) {
@@ -233,18 +240,6 @@ class WasmGraphAssembler : public GraphAssembler {
 
   Node* LoadFromObject(MachineType type, Node* base, int offset) {
     return LoadFromObject(type, base, IntPtrConstant(offset));
-  }
-
-  Node* LoadFullPointer(Node* base, int offset) {
-    return LoadFromObject(MachineType::Pointer(), base, offset);
-  }
-
-  Node* LoadTaggedPointer(Node* base, int offset) {
-    return LoadFromObject(MachineType::TaggedPointer(), base, offset);
-  }
-
-  Node* LoadAnyTagged(Node* base, int offset) {
-    return LoadFromObject(MachineType::AnyTagged(), base, offset);
   }
 
   Node* StoreToObject(ObjectAccess access, Node* base, Node* offset,
@@ -570,9 +565,7 @@ Node* WasmGraphBuilder::EffectPhi(unsigned count, Node** effects_and_control) {
 }
 
 Node* WasmGraphBuilder::RefNull() {
-  return gasm_->LoadFullPointer(
-      BuildLoadIsolateRoot(),
-      IsolateData::root_slot_offset(RootIndex::kNullValue));
+  return LOAD_ISOLATE_SLOT(NullValue, null_value);
 }
 
 Node* WasmGraphBuilder::RefFunc(uint32_t function_index) {
@@ -591,12 +584,28 @@ Node* WasmGraphBuilder::NoContextConstant() {
   return mcgraph()->IntPtrConstant(0);
 }
 
+Node* WasmGraphBuilder::BuildLoadInstance() {
+  if (is_in_js_) {
+    Node* js_closure =
+        graph()->NewNode(mcgraph()->common()->Parameter(
+                             Linkage::kJSCallClosureParamIndex, "%closure"),
+                         graph()->start());
+    return gasm_->LoadExportedFunctionInstance(
+        gasm_->LoadFunctionDataFromJSFunction(js_closure));
+  } else {
+    return Param(wasm::kWasmInstanceParameterIndex);
+  }
+}
+
 Node* WasmGraphBuilder::BuildLoadIsolateRoot() {
-  // The IsolateRoot is loaded from the instance node so that the generated
-  // code is Isolate independent. This can be overridden by setting a specific
-  // node in {isolate_root_node_} beforehand.
-  if (isolate_root_node_.is_set()) return isolate_root_node_.get();
-  return LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
+  if (is_in_js_) {
+    DCHECK_NOT_NULL(isolate_);
+    return mcgraph()->IntPtrConstant(isolate_->isolate_root());
+  } else {
+    // For wasm functions, the IsolateRoot is loaded from the instance node so
+    // that the generated code is Isolate independent.
+    return LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
+  }
 }
 
 Node* WasmGraphBuilder::Int32Constant(int32_t value) {
@@ -2390,9 +2399,7 @@ Node* WasmGraphBuilder::LoadExceptionTagFromTable(uint32_t exception_index) {
 Node* WasmGraphBuilder::GetExceptionTag(Node* except_obj) {
   return gasm_->CallBuiltin(
       Builtins::kWasmGetOwnProperty, except_obj,
-      gasm_->LoadFullPointer(
-          BuildLoadIsolateRoot(),
-          IsolateData::root_slot_offset(RootIndex::kwasm_exception_tag_symbol)),
+      LOAD_ISOLATE_SLOT(wasm_exception_tag_symbol, wasm_exception_tag_symbol),
       LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
 }
 
@@ -2401,9 +2408,8 @@ Node* WasmGraphBuilder::GetExceptionValues(Node* except_obj,
                                            Vector<Node*> values) {
   Node* values_array = gasm_->CallBuiltin(
       Builtins::kWasmGetOwnProperty, except_obj,
-      gasm_->LoadFullPointer(BuildLoadIsolateRoot(),
-                             IsolateData::root_slot_offset(
-                                 RootIndex::kwasm_exception_values_symbol)),
+      LOAD_ISOLATE_SLOT(wasm_exception_values_symbol,
+                        wasm_exception_values_symbol),
       LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
   uint32_t index = 0;
   const wasm::WasmExceptionSig* sig = exception->sig;
@@ -2769,8 +2775,7 @@ Node* WasmGraphBuilder::BuildCallNode(const wasm::FunctionSig* sig,
                                       Node* instance_node, const Operator* op,
                                       Node* frame_state) {
   if (instance_node == nullptr) {
-    DCHECK_NOT_NULL(instance_node_);
-    instance_node = instance_node_.get();
+    instance_node = BuildLoadInstance();
   }
   needs_stack_check_ = true;
   const size_t params = sig->parameter_count();
@@ -3175,7 +3180,7 @@ Node* WasmGraphBuilder::BuildCallRef(uint32_t sig_index, Vector<Node*> args,
     // TODO(manoskouk): Find an elegant way to avoid allocating this pair for
     // every call.
     Node* function_instance_node = gasm_->CallBuiltin(
-        Builtins::kWasmAllocatePair, instance_node_.get(), callable);
+        Builtins::kWasmAllocatePair, BuildLoadInstance(), callable);
 
     gasm_->Goto(&end_label, call_target, function_instance_node);
   }
@@ -3341,7 +3346,6 @@ Node* WasmGraphBuilder::BuildConvertUint32ToSmiWithSaturation(Node* value,
 
 void WasmGraphBuilder::InitInstanceCache(
     WasmInstanceCacheNodes* instance_cache) {
-  DCHECK_NOT_NULL(instance_node_);
 
   // Load the memory start.
   instance_cache->mem_start =
@@ -3474,7 +3478,6 @@ void WasmGraphBuilder::GetGlobalBaseAndOffset(MachineType mem_type,
                                               const wasm::WasmGlobal& global,
                                               Node** base_node,
                                               Node** offset_node) {
-  DCHECK_NOT_NULL(instance_node_);
   if (global.mutability && global.imported) {
     *base_node = gasm_->LoadFromObject(
         MachineType::UintPtr(), GetImportedMutableGlobals(),
@@ -3482,9 +3485,7 @@ void WasmGraphBuilder::GetGlobalBaseAndOffset(MachineType mem_type,
     *offset_node = Int32Constant(0);
   } else {
     Node* globals_start =
-        gasm_->LoadFromObject(MachineType::UintPtr(), instance_node_.get(),
-                              Int32Constant(wasm::ObjectAccess::ToTagged(
-                                  WasmInstanceObject::kGlobalsStartOffset)));
+        LOAD_INSTANCE_FIELD(GlobalsStart, MachineType::UintPtr());
     *base_node = globals_start;
     *offset_node = Int32Constant(global.offset);
 
@@ -3558,8 +3559,9 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   DCHECK_EQ(1, fun->result_size);
   auto centry_id =
       Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit;
-  Node* centry_stub = gasm_->LoadFullPointer(
-      isolate_root, IsolateData::builtin_slot_offset(centry_id));
+  Node* centry_stub =
+      gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
+                            IsolateData::builtin_slot_offset(centry_id));
   // TODO(titzer): allow arbitrary number of runtime arguments
   // At the moment we only allow 5 parameters. If more parameters are needed,
   // increase this constant accordingly.
@@ -5397,7 +5399,7 @@ Node* WasmGraphBuilder::MemoryInit(uint32_t data_segment_index, Node* dst,
       gasm_->ExternalConstant(ExternalReference::wasm_memory_init());
 
   Node* stack_slot = StoreArgsInStackSlot(
-      {{MachineType::PointerRepresentation(), instance_node_.get()},
+      {{MachineType::PointerRepresentation(), BuildLoadInstance()},
        {MachineRepresentation::kWord32, dst},
        {MachineRepresentation::kWord32, src},
        {MachineRepresentation::kWord32,
@@ -5449,7 +5451,7 @@ Node* WasmGraphBuilder::MemoryCopy(Node* dst, Node* src, Node* size,
       gasm_->ExternalConstant(ExternalReference::wasm_memory_copy());
 
   Node* stack_slot = StoreArgsInStackSlot(
-      {{MachineType::PointerRepresentation(), instance_node_.get()},
+      {{MachineType::PointerRepresentation(), BuildLoadInstance()},
        {MachineRepresentation::kWord32, dst},
        {MachineRepresentation::kWord32, src},
        {MachineRepresentation::kWord32, size}});
@@ -5466,7 +5468,7 @@ Node* WasmGraphBuilder::MemoryFill(Node* dst, Node* value, Node* size,
       gasm_->ExternalConstant(ExternalReference::wasm_memory_fill());
 
   Node* stack_slot = StoreArgsInStackSlot(
-      {{MachineType::PointerRepresentation(), instance_node_.get()},
+      {{MachineType::PointerRepresentation(), BuildLoadInstance()},
        {MachineRepresentation::kWord32, dst},
        {MachineRepresentation::kWord32, value},
        {MachineRepresentation::kWord32, size}});
@@ -6006,13 +6008,17 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
  public:
   WasmWrapperGraphBuilder(Zone* zone, MachineGraph* mcgraph,
                           const wasm::FunctionSig* sig,
-                          const wasm::WasmModule* module,
-                          compiler::SourcePositionTable* spt,
+                          const wasm::WasmModule* module, Isolate* isolate,
+                          bool is_in_js, compiler::SourcePositionTable* spt,
                           StubCallMode stub_mode, wasm::WasmFeatures features)
       : WasmGraphBuilder(nullptr, zone, mcgraph, sig, spt),
         module_(module),
         stub_mode_(stub_mode),
-        enabled_features_(features) {}
+        enabled_features_(features) {
+    DCHECK_EQ(is_in_js, isolate != nullptr);
+    is_in_js_ = is_in_js;
+    isolate_ = isolate;
+  }
 
   CallDescriptor* GetI64ToBigIntCallDescriptor() {
     if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
@@ -6048,10 +6054,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                : gasm_->GetBuiltinPointerTarget(builtin_id);
   }
 
-  Node* BuildLoadUndefinedValueFromInstance() {
-    return gasm_->LoadFromObject(MachineType::Pointer(), BuildLoadIsolateRoot(),
-                                 Int32Constant(IsolateData::root_slot_offset(
-                                     RootIndex::kUndefinedValue)));
+  Node* UndefinedValue() {
+    return LOAD_ISOLATE_SLOT(UndefinedValue, undefined_value);
   }
 
   Node* BuildChangeInt32ToNumber(Node* value) {
@@ -6260,14 +6264,13 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildUnpackObjectWrapper(Node* input, UnpackFailureBehavior failure) {
     Node* obj = gasm_->CallBuiltin(
         Builtins::kWasmGetOwnProperty, input,
-        gasm_->LoadFullPointer(BuildLoadIsolateRoot(),
-                               IsolateData::root_slot_offset(
-                                   RootIndex::kwasm_wrapped_object_symbol)),
+        LOAD_ISOLATE_SLOT(wasm_wrapped_object_symbol,
+                          wasm_wrapped_object_symbol),
         LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
     // Invalid object wrappers (i.e. any other JS object that doesn't have the
     // magic hidden property) will return {undefined}. Map that to {null} or
     // {input}, depending on the value of {failure}.
-    Node* undefined = BuildLoadUndefinedValueFromInstance();
+    Node* undefined = UndefinedValue();
     Node* is_undefined = gasm_->WordEqual(obj, undefined);
     Diamond check(graph(), mcgraph()->common(), is_undefined,
                   BranchHint::kFalse);
@@ -6317,7 +6320,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                                wasm::ValueType type) {
     // Make sure ValueType fits in a Smi.
     STATIC_ASSERT(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
-    Node* inputs[] = {instance_node_.get(), input,
+    Node* inputs[] = {BuildLoadInstance(), input,
                       mcgraph()->IntPtrConstant(
                           IntToSmi(static_cast<int>(type.raw_bit_field())))};
 
@@ -6577,7 +6580,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     Node* jsval;
     if (sig_->return_count() == 0) {
-      jsval = BuildLoadUndefinedValueFromInstance();
+      jsval = UndefinedValue();
     } else if (sig_->return_count() == 1) {
       jsval = js_wasm_call_data && !js_wasm_call_data->result_needs_conversion()
                   ? rets[0]
@@ -6645,9 +6648,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         Node* map = gasm_->LoadFromObject(
             MachineType::TaggedPointer(), input,
             wasm::ObjectAccess::ToTagged(HeapObject::kMapOffset));
-        Node* heap_number_map = gasm_->LoadFullPointer(
-            BuildLoadIsolateRoot(),
-            IsolateData::root_slot_offset(RootIndex::kHeapNumberMap));
+        Node* heap_number_map =
+            LOAD_ISOLATE_SLOT(HeapNumberMap, heap_number_map);
         Node* is_heap_number = gasm_->WordEqual(heap_number_map, map);
         gasm_->GotoIf(is_heap_number, &done);
         gasm_->Goto(slow_path);
@@ -6687,13 +6689,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
             Linkage::GetJSCallContextParamIndex(wasm_param_count + 1),
             "%context"),
         graph()->start());
-
-    // Create the instance_node node to pass as parameter. It is loaded from
-    // an actual reference to an instance or a placeholder reference,
-    // called {WasmExportedFunction} via the {WasmExportedFunctionData}
-    // structure.
     Node* function_data = gasm_->LoadFunctionDataFromJSFunction(js_closure);
-    instance_node_.set(gasm_->LoadExportedFunctionInstance(function_data));
 
     if (!wasm::IsJSCompatibleSignature(sig_, module_, enabled_features_)) {
       // Throw a TypeError. Use the js_context of the calling javascript
@@ -6808,8 +6804,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Build the start and the parameter nodes.
     SetEffectControl(Start(wasm_count + 4));
 
-    instance_node_.set(Param(wasm::kWasmInstanceParameterIndex));
-
     Node* native_context =
         LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
 
@@ -6826,7 +6820,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // The callable is passed as the last parameter, after Wasm arguments.
     Node* callable_node = Param(wasm_count + 1);
 
-    Node* undefined_node = BuildLoadUndefinedValueFromInstance();
+    Node* undefined_node = UndefinedValue();
 
     Node* call = nullptr;
 
@@ -7070,10 +7064,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* closure = Param(Linkage::kJSCallClosureParamIndex);
     Node* context = Param(Linkage::GetJSCallContextParamIndex(wasm_count + 1));
 
-    // Since JS-to-JS wrappers are specific to one Isolate, it is OK to embed
-    // values (for undefined and root) directly into the instruction stream.
-    isolate_root_node_ = mcgraph()->IntPtrConstant(isolate->isolate_root());
-
     // Throw a TypeError if the signature is incompatible with JavaScript.
     if (!wasm::IsJSCompatibleSignature(sig_, module_, enabled_features_)) {
       BuildCallToRuntimeWithContext(Runtime::kWasmThrowJSTypeError, context,
@@ -7084,8 +7074,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     // Load the original callable from the closure.
     Node* func_data = gasm_->LoadFunctionDataFromJSFunction(closure);
-    Node* callable = gasm_->LoadAnyTagged(
-        func_data,
+    Node* callable = gasm_->LoadFromObject(
+        MachineType::AnyTagged(), func_data,
         wasm::ObjectAccess::ToTagged(WasmJSFunctionData::kCallableOffset));
 
     // Call the underlying closure.
@@ -7094,7 +7084,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     args[pos++] = gasm_->GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
     args[pos++] = callable;
     args[pos++] = Int32Constant(wasm_count);              // argument count
-    args[pos++] = BuildLoadUndefinedValueFromInstance();  // receiver
+    args[pos++] = UndefinedValue();                       // receiver
 
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
@@ -7118,7 +7108,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Convert return JS values to wasm numbers and back to JS values.
     Node* jsval;
     if (sig_->return_count() == 0) {
-      jsval = BuildLoadUndefinedValueFromInstance();
+      jsval = UndefinedValue();
     } else if (sig_->return_count() == 1) {
       jsval = ToJS(FromJS(call, context, sig_->GetReturn()), sig_->GetReturn());
     } else {
@@ -7240,11 +7230,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
 void BuildInlinedJSToWasmWrapper(
     Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
-    const wasm::WasmModule* module, compiler::SourcePositionTable* spt,
-    StubCallMode stub_mode, wasm::WasmFeatures features,
-    const JSWasmCallData* js_wasm_call_data, Node* frame_state) {
-  WasmWrapperGraphBuilder builder(zone, mcgraph, signature, module, spt,
-                                  stub_mode, features);
+    const wasm::WasmModule* module, Isolate* isolate,
+    compiler::SourcePositionTable* spt, StubCallMode stub_mode,
+    wasm::WasmFeatures features, const JSWasmCallData* js_wasm_call_data,
+    Node* frame_state) {
+  WasmWrapperGraphBuilder builder(zone, mcgraph, signature, module, isolate,
+                                  true, spt, stub_mode, features);
   builder.BuildJSToWasmWrapper(false, js_wasm_call_data, frame_state);
 }
 
@@ -7265,9 +7256,9 @@ std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
       InstructionSelector::AlignmentRequirements());
   MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
-  WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module, nullptr,
-                                  StubCallMode::kCallBuiltinPointer,
-                                  enabled_features);
+  WasmWrapperGraphBuilder builder(
+      zone.get(), mcgraph, sig, module, isolate, true, nullptr,
+      StubCallMode::kCallBuiltinPointer, enabled_features);
   builder.BuildJSToWasmWrapper(is_import);
 
   //----------------------------------------------------------------------------
@@ -7479,7 +7470,6 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
   // Set up the graph start.
   Node* start = builder.Start(static_cast<int>(sig->parameter_count() + 1 + 1));
   builder.SetEffectControl(start);
-  builder.set_instance_node(builder.Param(wasm::kWasmInstanceParameterIndex));
 
   // Generate either a unop or a binop.
   Node* node = nullptr;
@@ -7545,7 +7535,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
       source_positions ? zone.New<SourcePositionTable>(graph) : nullptr;
 
   WasmWrapperGraphBuilder builder(
-      &zone, mcgraph, sig, env->module, source_position_table,
+      &zone, mcgraph, sig, env->module, nullptr, false, source_position_table,
       StubCallMode::kCallWasmRuntimeStub, env->enabled_features);
   builder.BuildWasmToJSWrapper(kind, expected_arity);
 
@@ -7589,9 +7579,10 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine* wasm_engine,
           InstructionSelector::SupportedMachineOperatorFlags(),
           InstructionSelector::AlignmentRequirements()));
 
-  WasmWrapperGraphBuilder builder(
-      &zone, mcgraph, sig, native_module->module(), source_positions,
-      StubCallMode::kCallWasmRuntimeStub, native_module->enabled_features());
+  WasmWrapperGraphBuilder builder(&zone, mcgraph, sig, native_module->module(),
+                                  nullptr, false, source_positions,
+                                  StubCallMode::kCallWasmRuntimeStub,
+                                  native_module->enabled_features());
 
   // Set up the graph start.
   int param_count = static_cast<int>(sig->parameter_count()) +
@@ -7599,7 +7590,6 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine* wasm_engine,
                     1 /* Wasm instance */ + 1 /* kExtraCallableParam */;
   Node* start = builder.Start(param_count);
   builder.SetEffectControl(start);
-  builder.set_instance_node(builder.Param(wasm::kWasmInstanceParameterIndex));
   builder.BuildCapiCallWrapper(address);
 
   // Run the compiler pipeline to generate machine code.
@@ -7641,6 +7631,7 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
   MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
   WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, nullptr, nullptr,
+                                  false, nullptr,
                                   StubCallMode::kCallWasmRuntimeStub,
                                   wasm::WasmFeatures::FromIsolate(isolate));
   builder.BuildWasmToJSWrapper(kind, expected_arity);
@@ -7688,7 +7679,8 @@ MaybeHandle<Code> CompileJSToJSWrapper(Isolate* isolate,
       InstructionSelector::AlignmentRequirements());
   MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
-  WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module, nullptr,
+  WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module, isolate,
+                                  true, nullptr,
                                   StubCallMode::kCallBuiltinPointer,
                                   wasm::WasmFeatures::FromIsolate(isolate));
   builder.BuildJSToJSWrapper(isolate);
@@ -7735,6 +7727,7 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, const wasm::FunctionSig* sig,
   MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
   WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module, nullptr,
+                                  false, nullptr,
                                   StubCallMode::kCallBuiltinPointer,
                                   wasm::WasmFeatures::FromIsolate(isolate));
   builder.BuildCWasmEntry();
