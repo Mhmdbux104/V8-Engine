@@ -34,6 +34,24 @@
       "parentUuid": "54516432_651d0042",
       "revId": "c91352ed7bb9cb89b5f1934fc81fdc246fe47797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aece8620_af88ebb0",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-05T17:28:13Z",
+      "side": 1,
+      "message": "The compilation and tests are fine, the part of the script that is failing is \"genhtml\", it seems like it is trying to process the emmintrin.h file. I think we need to remove these headers in the \"lcov remove\" step (https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8853589554734935168/+/u/lcov_remove/stdout), it already removes /usr/include/*, so maybe /usr/lib/*.h too? Wdyt Michael?",
+      "parentUuid": "1f449bda_1d0f880a",
+      "revId": "c91352ed7bb9cb89b5f1934fc81fdc246fe47797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
