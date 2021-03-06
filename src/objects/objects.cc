@@ -73,6 +73,7 @@
 #include "src/roots/roots.h"
 #include "src/snapshot/deserializer.h"
 #include "src/utils/identity-map.h"
+#include "v8.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
 #include "src/objects/js-collator.h"
@@ -455,6 +456,12 @@ Handle<String> NoSideEffectsErrorToString(Isolate* isolate,
 Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
                                              Handle<Object> input) {
   DisallowJavascriptExecution no_js(isolate);
+  if (input->IsJSProxy()) {
+    HeapObject target = Handle<JSProxy>::cast(input)->target(isolate);
+    Object t = Object::cast(target);
+    Handle<Object> h = Handle<Object>(t, isolate);
+    return NoSideEffectsToString(isolate, h);
+  }
 
   if (input->IsString() || input->IsNumber() || input->IsOddball()) {
     return Object::ToString(isolate, input).ToHandleChecked();
