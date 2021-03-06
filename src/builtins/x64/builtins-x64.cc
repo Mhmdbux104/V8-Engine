@@ -673,6 +673,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
 
 // static
 void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
+  printf("Generate_ResumeGeneratorTrampoline\n");
   // ----------- S t a t e -------------
   //  -- rax    : the value to pass to the generator
   //  -- rdx    : the JSGeneratorObject to resume
@@ -1338,6 +1339,7 @@ static void Generate_InterpreterPushArgs(MacroAssembler* masm,
                                          Register num_args,
                                          Register start_address,
                                          Register scratch) {
+  printf("Generate_InterpreterPushArgs\n");
   // Find the argument with lowest address.
   __ movq(scratch, num_args);
   __ negq(scratch);
@@ -1908,6 +1910,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
 
 // static
 void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
+  printf("Generate_FunctionPrototypeCall\n");
   // Stack Layout:
   // rsp[0]           : Return address
   // rsp[8]           : Argument 0 (receiver: callable to call)
@@ -2060,6 +2063,7 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
 // static
 void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
+  printf("Generate_CallOrConstructVarargs\n");
   // ----------- S t a t e -------------
   //  -- rdi    : target
   //  -- rax    : number of parameters on the stack (not including the receiver)
@@ -2151,6 +2155,7 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
 void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                       CallOrConstructMode mode,
                                                       Handle<Code> code) {
+  printf("Generate_CallOrConstructForwardVarargs\n");
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments (not including the receiver)
   //  -- rdx : the new target (for [[Construct]] calls)
@@ -2369,6 +2374,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
 namespace {
 
 void Generate_PushBoundArguments(MacroAssembler* masm) {
+  printf("Generate_PushBoundArguments\n");
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments (not including the receiver)
   //  -- rdx : new.target (only in case of [[Construct]])

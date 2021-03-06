@@ -746,10 +746,11 @@ void AdjustStackPointerForTailCall(Instruction* instr,
                                    bool allow_shrinkage = true) {
   int stack_slot_delta;
   if (instr->HasCallDescriptorFlag(CallDescriptor::kIsTailCallForTierUp)) {
+    printf("tier up tail call\n");
     // For this special tail-call mode, the callee has the same arguments and
     // linkage as the caller, and arguments adapter frames must be preserved.
-    // Thus we simply have reset the stack pointer register to its original
-    // value before frame construction.
+    // Thus we simply have to reset the stack pointer to its original value
+    // before frame construction.
     // See also: AssembleConstructFrame.
     DCHECK(!info->is_osr());
     DCHECK_EQ(linkage->GetIncomingDescriptor()->CalleeSavedRegisters(), 0);
@@ -760,11 +761,14 @@ void AdjustStackPointerForTailCall(Instruction* instr,
                        -1;
     DCHECK_LE(stack_slot_delta, 0);
   } else {
+    printf("tail call\n");
     int current_sp_offset = state->GetSPToFPSlotCount() +
                             StandardFrameConstants::kFixedSlotCountAboveFp;
     stack_slot_delta = new_slot_above_sp - current_sp_offset;
   }
 
+  // stack_slot_delta = RoundUp(stack_slot_delta, 2);
+  // DCHECK_EQ(stack_slot_delta % 2, 0);
   if (stack_slot_delta > 0) {
     assembler->AllocateStackSpace(stack_slot_delta * kSystemPointerSize);
     state->IncreaseSPDelta(stack_slot_delta);
@@ -822,9 +826,19 @@ void CodeGenerator::AssembleTailCallBeforeGap(Instruction* instr,
 }
 
 void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
-                                             int first_unused_slot_offset) {
+                                             int first_unused_stack_slot) {
+  DCHECK(instr->IsTailCall());
+  // DCHECK_EQ(first_unused_stack_slot % 2, 0);
   AdjustStackPointerForTailCall(instr, tasm(), linkage(), info(),
-                                frame_access_state(), first_unused_slot_offset);
+                                frame_access_state(), first_unused_stack_slot);
+
+  InstructionOperandConverter g(this, instr);
+  int optional_padding_slot = g.InputInt32(instr->InputCount() - 2);
+  if (optional_padding_slot % 2 != 0) {
+    // __ movq(Operand(rsp, optional_padding_slot * kSystemPointerSize),
+    // Immediate(0));
+    // __ Poke(optional_padding_slot * kSystemPointerSize);
+  }
 }
 
 // Check that {kJavaScriptCallCodeStartRegister} is correct.
@@ -4447,26 +4461,28 @@ void CodeGenerator::FinishFrame(Frame* frame) {
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {
-    frame->AlignSavedCalleeRegisterSlots();
-    if (saves_fp != 0) {  // Save callee-saved XMM registers.
-      const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
-      frame->AllocateSavedCalleeRegisterSlots(
-          saves_fp_count * (kQuadWordSize / kSystemPointerSize));
-    }
+    frame->AlignSavedCalleeRegisterSlots(16);
+    // Save callee-saved XMM registers.
+    const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
+    frame->AllocateSavedCalleeRegisterSlots(
+        saves_fp_count * (kQuadWordSize / kSystemPointerSize));
   }
   const RegList saves = call_descriptor->CalleeSavedRegisters();
   if (saves != 0) {  // Save callee-saved registers.
-    int count = 0;
-    for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
-      if (((1 << i) & saves)) {
-        ++count;
-      }
-    }
-    frame->AllocateSavedCalleeRegisterSlots(count);
+    const uint32_t saves_count = base::bits::CountPopulation(saves);
+    frame->AllocateSavedCalleeRegisterSlots(saves_count);
   }
+
+  frame->AlignFrame(16);
+  printf("frame size: %i\n", frame->GetTotalFrameSlotCount());
 }
 
 void CodeGenerator::AssembleConstructFrame() {
+  __ CheckFrameAlignment(kSimd128Size);
+
+  // The frame has been previously padded in CodeGenerator::FinishFrame().
+  DCHECK_EQ(frame()->GetTotalFrameSlotCount() % 2, 0);
+
   auto call_descriptor = linkage()->GetIncomingDescriptor();
   if (frame_access_state()->has_frame()) {
     int pc_base = __ pc_offset();
@@ -4529,8 +4545,16 @@ void CodeGenerator::AssembleConstructFrame() {
   }
 
   const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const int saves_slots = base::bits::CountPopulation(saves);
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const int saves_fp_slots = base::bits::CountPopulation(saves_fp) *
+                             (kQuadWordSize / kSystemPointerSize);
+  const int callee_saved_slots = saves_slots + saves_fp_slots;
+  const int padded_callee_saved_slots = RoundUp(callee_saved_slots, 2);
+  const int return_slots = frame()->GetReturnSlotCount();
 
+  printf("callee_saved_slots: %i, padded_callee_saved_slots: %i\n",
+         callee_saved_slots, padded_callee_saved_slots);
   if (required_slots > 0) {
     DCHECK(frame_access_state()->has_frame());
 #if V8_ENABLE_WEBASSEMBLY
@@ -4564,14 +4588,17 @@ void CodeGenerator::AssembleConstructFrame() {
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-    // Skip callee-saved and return slots, which are created below.
-    required_slots -= base::bits::CountPopulation(saves);
-    required_slots -= base::bits::CountPopulation(saves_fp) *
-                      (kQuadWordSize / kSystemPointerSize);
-    required_slots -= frame()->GetReturnSlotCount();
-    if (required_slots > 0) {
-      __ AllocateStackSpace(required_slots * kSystemPointerSize);
-    }
+    // Skip callee-saved, padding, and return slots, which are created below.
+    // Preserve stack alignment.
+    required_slots -= padded_callee_saved_slots;
+    required_slots -= return_slots;
+    __ AllocateStackSpace(required_slots * kSystemPointerSize);
+  }
+
+  if (callee_saved_slots != padded_callee_saved_slots) {
+    // Push 0 as the padding slot.
+    printf("padding!\n");
+    __ Push(Immediate(0));
   }
 
   if (saves_fp != 0) {  // Save callee-saved XMM registers.
@@ -4597,30 +4624,33 @@ void CodeGenerator::AssembleConstructFrame() {
   }
 
   // Allocate return slots (located after callee-saved).
-  if (frame()->GetReturnSlotCount() > 0) {
-    __ AllocateStackSpace(frame()->GetReturnSlotCount() * kSystemPointerSize);
+  if (return_slots > 0) {
+    __ AllocateStackSpace(return_slots * kSystemPointerSize);
   }
 }
 
 void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
 
+  // Drop return slots.
+  const int return_slots = frame()->GetReturnSlotCount();
+  if (return_slots != 0) {
+    printf("drop returns\n");
+    __ addq(rsp, Immediate(return_slots * kSystemPointerSize));
+  }
   // Restore registers.
   const RegList saves = call_descriptor->CalleeSavedRegisters();
   if (saves != 0) {
-    const int returns = frame()->GetReturnSlotCount();
-    if (returns != 0) {
-      __ addq(rsp, Immediate(returns * kSystemPointerSize));
-    }
     for (int i = 0; i < Register::kNumRegisters; i++) {
       if (!((1 << i) & saves)) continue;
       __ popq(Register::from_code(i));
     }
   }
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  int stack_size = 0;
   if (saves_fp != 0) {
     const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
-    const int stack_size = saves_fp_count * kQuadWordSize;
+    stack_size = saves_fp_count * kQuadWordSize;
     // Load the registers from the stack.
     int slot_idx = 0;
     for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
@@ -4629,6 +4659,12 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
                 Operand(rsp, kQuadWordSize * slot_idx));
       slot_idx++;
     }
+  }
+  printf("stack_size: %i\n", stack_size);
+  if (stack_size) {
+    // Skip optional callee saved padding slot.
+    stack_size = RoundUp(stack_size, 16);
+    printf("rounded stack_size: %i\n", stack_size);
     // Adjust the stack pointer.
     __ addq(rsp, Immediate(stack_size));
   }
@@ -4640,6 +4676,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & r10.bit());
   X64OperandConverter g(this, nullptr);
   int parameter_slots = static_cast<int>(call_descriptor->ParameterSlotCount());
+  int padded_parameter_slots = RoundUp(parameter_slots, 2);
 
   // {aditional_pop_count} is only greater than zero if {parameter_slots = 0}.
   // Check RawMachineAssembler::PopAndReturn.
@@ -4681,6 +4718,8 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   }
 
   if (drop_jsargs) {
+    printf("drop_jsargs, parameter_slots: %i, padded_parameter_slots: %i\n",
+           parameter_slots, padded_parameter_slots);
     // We must pop all arguments from the stack (including the receiver). This
     // number of arguments is given by max(1 + argc_reg, parameter_slots).
     int parameter_slots_without_receiver =
@@ -4691,27 +4730,31 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     DCHECK_NE(argc_reg, scratch_reg);
     __ cmpq(argc_reg, Immediate(parameter_slots_without_receiver));
     __ j(greater, &mismatch_return, Label::kNear);
-    __ Ret(parameter_slots * kSystemPointerSize, scratch_reg);
+    __ Ret(padded_parameter_slots * kSystemPointerSize, scratch_reg);
     __ bind(&mismatch_return);
     __ PopReturnAddressTo(scratch_reg);
-    __ leaq(rsp, Operand(rsp, argc_reg, times_system_pointer_size,
-                         kSystemPointerSize));  // Also pop the receiver.
+    __ addq(argc_reg, Immediate(1));
+    __ andq(argc_reg, Immediate(-2));
+    __ leaq(rsp, Operand(rsp, argc_reg, times_system_pointer_size, 0));
     // We use a return instead of a jump for better return address prediction.
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
   } else if (additional_pop_count->IsImmediate()) {
     Register scratch_reg = r10;
     int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-    size_t pop_size = (parameter_slots + additional_count) * kSystemPointerSize;
-    CHECK_LE(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
-    __ Ret(static_cast<int>(pop_size), scratch_reg);
+    int pop_size = (parameter_slots + additional_count) * kSystemPointerSize;
+    printf("IsImmediate pop_size: %i\n", pop_size);
+    CHECK_LE(pop_size, std::numeric_limits<int>::max());
+    __ Ret(pop_size, scratch_reg);
   } else {
     Register pop_reg = g.ToRegister(additional_pop_count);
     Register scratch_reg = pop_reg == r10 ? rcx : r10;
-    int pop_size = static_cast<int>(parameter_slots * kSystemPointerSize);
+    int pop_size = parameter_slots * kSystemPointerSize;
+    printf("Register pop_size: %i\n", pop_size);
     __ PopReturnAddressTo(scratch_reg);
-    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
-                         static_cast<int>(pop_size)));
+    __ leaq(rsp, Operand(rsp, pop_reg,
+                         times_system_pointer_size, pop_size));
+    __ andq(rsp, Immediate(-kQuadWordSize));
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
   }

@@ -555,6 +555,18 @@ void TurboAssembler::CheckStackAlignment() {
   }
 }
 
+void TurboAssembler::CheckFrameAlignment(int frame_alignment) {
+  if (emit_debug_code()) {
+    if (frame_alignment > kSystemPointerSize) {
+      int frame_alignment_mask = frame_alignment - 1;
+      DCHECK(base::bits::IsPowerOfTwo(frame_alignment));
+      testq(rbp, Immediate(frame_alignment_mask));
+      // Abort if the frame is not aligned.
+      Check(not_zero, AbortReason::kUnexpectedStackPointer);
+    }
+  }
+}
+
 void TurboAssembler::Abort(AbortReason reason) {
 #ifdef DEBUG
   const char* msg = GetAbortReason(reason);
