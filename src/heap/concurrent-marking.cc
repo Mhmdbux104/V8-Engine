@@ -179,6 +179,12 @@ class ConcurrentMarkingVisitor final
       }
     }
 
+    void VisitMapPointer(HeapObject object) override {
+      ObjectSlot p = object.map_slot();
+      Object map = p.Relaxed_Load();
+      slot_snapshot_->add(p, map);
+    }
+
     void VisitPointers(HeapObject host, MaybeObjectSlot start,
                        MaybeObjectSlot end) override {
       // This should never happen, because we don't use snapshotting for objects
