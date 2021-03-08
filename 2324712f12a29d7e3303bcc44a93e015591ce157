@@ -16,6 +16,23 @@
       "message": "PTAL, Peter as main reviewer, Jakob for src/snapshot.",
       "revId": "2324712f12a29d7e3303bcc44a93e015591ce157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556f21d9_bcfe768e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-08T10:04:10Z",
+      "side": 1,
+      "message": "snapshot/ lgtm",
+      "revId": "2324712f12a29d7e3303bcc44a93e015591ce157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
