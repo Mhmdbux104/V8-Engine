@@ -252,6 +252,30 @@
       },
       "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeeb5d2e_da76eb9e",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:59:08Z",
+      "side": 1,
+      "message": "Done.\nGood idea. I missed that because CTRP initially didn\u0027t have access to nodes_, but since we anyway make it a friend class we can just clear nodes_ now.",
+      "parentUuid": "79bda73f_83a9223f",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "8c4708bff6f74976897ac62522cef421c6ff0321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
