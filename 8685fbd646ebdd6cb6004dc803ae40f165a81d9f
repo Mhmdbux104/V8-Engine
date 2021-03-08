@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c097a56_3f6264c6",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-08T10:53:32Z",
+      "side": 1,
+      "message": "I think we could use GetIsolate()-\u003ecounters()-\u003eworker_thread_runtime_call_stats() here\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/logging/counters.h;l\u003d1497;drc\u003d40ebe8453a4a67dd0b44c83c1b04b4dc1ca66b4a",
+      "range": {
+        "startLine": 1317,
+        "startChar": 12,
+        "endLine": 1317,
+        "endChar": 19
+      },
+      "revId": "8685fbd646ebdd6cb6004dc803ae40f165a81d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
