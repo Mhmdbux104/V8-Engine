@@ -142,6 +142,10 @@ class HeapObjectHeader {
   uint16_t encoded_low_;
 };
 
+static_assert(kAllocationGranularity == sizeof(HeapObjectHeader),
+              "sizeof(HeapObjectHeader) must match allocation granularity to "
+              "guarantee alignment");
+
 // static
 HeapObjectHeader& HeapObjectHeader::FromPayload(void* payload) {
   return *reinterpret_cast<HeapObjectHeader*>(static_cast<Address>(payload) -
