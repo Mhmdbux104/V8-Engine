@@ -364,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b92fe44_29f0750f",
+        "filename": "test/unittests/heap/cppgc/explicit-management-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-08T15:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30b4e56_0e45189e",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a44748b_22bcaf35",
