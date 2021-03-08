@@ -16,6 +16,40 @@
       "message": "rubberstamp js-inlining.cc",
       "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a30a2a_7ab7eb31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T09:51:19Z",
+      "side": 1,
+      "message": "LGTM with two naming suggestions.",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9e7207_c07889f5",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T09:51:19Z",
+      "side": 1,
+      "message": "What this really says is whether we are building isolate-dependent code or not. Can we name this \"is_isolate_dependent\" (or similar) instead?",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
