@@ -69,6 +69,24 @@
       "parentUuid": "c763e62c_c44fe135",
       "revId": "95b0112ab73bef855578e9490866cafe04933ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aaa4e9_feb60503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-08T13:00:37Z",
+      "side": 1,
+      "message": "Free list entries use the same size computation and we can have an entry \u003e kPageSize/2 in our free list, so we need 17 bits to represent them.\n\nThe size field itself has 14 actual bits.\n\nGranularity of 4 gets us to 16 bits which is not enough to represent the LAB case.",
+      "parentUuid": "fc2aea27_c2187bc0",
+      "revId": "95b0112ab73bef855578e9490866cafe04933ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
