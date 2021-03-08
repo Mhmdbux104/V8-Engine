@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "530ba8c9_56ea5d3a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-08T09:12:32Z",
+      "side": 1,
+      "message": "Right, we need to do something here, namely whatever it takes to ensure that the value with which we constant-folded the load is still the correct one.\n\nIf the property can be deleted and re-added and end up being const again, you would have to remember the value in the dependency here and check it against the current (think: new) value.\n\nIf the property can never become const again after deletion, or if deletion is impossible, then it\u0027s enough to check that the property still exists and still is const.\n\nI\u0027m not very familiar with the prototype validity cell. Perhaps you can check that?\n\nIn the existing DependOnStablePrototypeChains code, we need to install a dependency for each prototype because we use map stability to guard against (1) the value changing/disappearing, and (2) the prototype chain itself changing. While you need to guarantee the same, it\u0027s possible that you don\u0027t need a dependency for each prototype.",
+      "parentUuid": "f2ce5795_249e93a9",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f91a514_e6fc5917",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 8
