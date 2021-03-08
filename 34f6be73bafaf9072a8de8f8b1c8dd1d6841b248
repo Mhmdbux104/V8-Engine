@@ -16,6 +16,23 @@
       "message": "Hi there!\n\nI was running fuzzilli on an arm64 server over the weekend and it found this bug. It was an easy fix so I thought I\u0027d go ahead and fix it.\n\nThe regression test can reproduce the crash, however it\u0027s not super robust to future changes in generator objects. I wonder if there\u0027s a better way to make sure this doesn\u0027t regress, let me know if you can think of anything!\n\nThanks,\nPierre",
       "revId": "34f6be73bafaf9072a8de8f8b1c8dd1d6841b248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c3b041_616ee2c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-08T10:29:27Z",
+      "side": 1,
+      "message": "lgtm, sorry for the delay!",
+      "revId": "34f6be73bafaf9072a8de8f8b1c8dd1d6841b248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
