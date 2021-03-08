@@ -16,6 +16,23 @@
       "message": "Benedikt, PTAL :) ",
       "revId": "443c080a93978a68526f280ceb80dde017ca3316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c59f44_0e2cddcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-08T07:22:46Z",
+      "side": 1,
+      "message": "LGTM, thanks for fixing.",
+      "revId": "443c080a93978a68526f280ceb80dde017ca3316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
