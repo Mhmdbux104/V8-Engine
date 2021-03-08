@@ -16,6 +16,40 @@
       "message": "Thanks Igor! PTAL again! 😊",
       "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6c053a_76a7bff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-08T12:51:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bcd2a6_3341cb19",
+        "filename": "src/baseline/ia32/baseline-compiler-ia32-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-08T12:51:49Z",
+      "side": 1,
+      "message": "Not ia32-specific but it seems that it might be better code-size wise to just push all the undefined values (with or without unrolling) and then store the new_target value to the respective slot.",
+      "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
