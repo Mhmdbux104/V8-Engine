@@ -41,6 +41,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af434f91_3d376343",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-03-08T10:10:08Z",
+      "side": 1,
+      "message": "this should move to the code-assembler.h",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "275675455cd0e119a84e869e179fcb8a2260d52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a2cf86d_389fdfc7",
@@ -54,6 +77,30 @@
       "writtenOn": "2021-03-05T09:38:46Z",
       "side": 1,
       "message": "These spaces, which were already there, are added by `git cl format` and triggers a presubmit error if I don\u0027t have them...",
+      "range": {
+        "startLine": 1500,
+        "startChar": 22,
+        "endLine": 1500,
+        "endChar": 29
+      },
+      "revId": "275675455cd0e119a84e869e179fcb8a2260d52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60f75ee_0198a009",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-03-08T10:10:08Z",
+      "side": 1,
+      "message": "perhaps file a bug on git cl format?",
+      "parentUuid": "8a2cf86d_389fdfc7",
       "range": {
         "startLine": 1500,
         "startChar": 22,
