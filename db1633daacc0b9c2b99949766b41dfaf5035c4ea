@@ -16,6 +16,23 @@
       "message": "Hi Benedikt,\n\nI\u0027m fixing a null pointer dereference that I caused by a change in debug.cc. Fixed it in this CL, ptal!",
       "revId": "db1633daacc0b9c2b99949766b41dfaf5035c4ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb36a594_f55a3ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-08T07:15:52Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nI introduced a null pointer dereference through my guard with iteration 0 in FindSharedFunctionInfoForScript. I fixed it in this CL, ptal!",
+      "revId": "db1633daacc0b9c2b99949766b41dfaf5035c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
