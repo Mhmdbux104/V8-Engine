@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3f933e_6ccd1aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-08T12:21:11Z",
+      "side": 1,
+      "message": "lgtm\n\nA high-level nit: is it worthwhile to have two separate functions to simplify potential deprecation in the future? (E.g. we may want to deprecate shrinking while keeping growing)",
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66f3e66_bb400670",
