@@ -16,6 +16,23 @@
       "message": "ptal, I will add a test tomorrow in case you can still review this today :) ",
       "revId": "29d9e9ce796b4dff21945598d25c749d3a9ba210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ea1d24_fbd471dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T21:26:19Z",
+      "side": 1,
+      "message": "Awesome catch! lgtm",
+      "revId": "29d9e9ce796b4dff21945598d25c749d3a9ba210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
