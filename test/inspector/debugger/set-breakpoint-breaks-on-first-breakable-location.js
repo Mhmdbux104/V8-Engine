@@ -38,16 +38,18 @@ async function checkSetBreakpointForScript(scriptId) {
   // If we try to set a breakpoint that is inside of a function and
   // the location is breakable, setBreakpoint is expected to add
   // a breakpoint at that location.
-  InspectorTest.log('Set breakpoint at a breakable location: (4, 17).');
-  let breakable = true;
-  await checkSetBreakpointIsFirstBreakableLocation(scriptId, 4, 17, breakable);
+  // InspectorTest.log('Set breakpoint at a breakable location: (4, 17).');
+  // let breakable = true;
+  // await checkSetBreakpointIsFirstBreakableLocation(scriptId, 4, 17,
+  // breakable);
 
-  // If we try to set a breakpoint that is inside of a function and
-  // the location is not breakable, setBreakpoint is expected to add
-  // a breakpoint at the next breakable location.
-  InspectorTest.log('Set breakpoint at non-breakable location: (7, 0).')
-  breakable = false;
-  await checkSetBreakpointIsFirstBreakableLocation(scriptId, 7, 0, breakable);
+  // // If we try to set a breakpoint that is inside of a function and
+  // // the location is not breakable, setBreakpoint is expected to add
+  // // a breakpoint at the next breakable location.
+  // InspectorTest.log('Set breakpoint at non-breakable location: (7, 0).')
+  // breakable = false;
+  // await checkSetBreakpointIsFirstBreakableLocation(scriptId, 7, 0,
+  // breakable);
 }
 
 async function checkSetBreakpointIsFirstBreakableLocation(

@@ -5,6 +5,7 @@
 #include "src/debug/debug.h"
 
 #include <memory>
+#include <numeric>
 #include <unordered_set>
 
 #include "src/api/api-inl.h"
@@ -25,6 +26,7 @@
 #include "src/execution/isolate-inl.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles.h"
 #include "src/heap/heap-inl.h"  // For NextDebuggingId.
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -34,6 +36,7 @@
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-promise-inl.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/snapshot/snapshot.h"
 
@@ -655,13 +658,18 @@ bool Debug::SetBreakPointForScript(Handle<Script> script,
 
   HandleScope scope(isolate_);
 
-  // Obtain shared function info for the function.
+  // Obtain shared function info for the inner most function containing this
+  // position.
   Handle<Object> result =
-      FindSharedFunctionInfoInScript(script, *source_position);
+      FindInnermostContainingFunctionInfo(script, *source_position, false);
   if (result->IsUndefined(isolate_)) return false;
 
+  // Find the nested shared function info that is closest to the position within
+  // the containing function.
+  auto shared = FindClosestNestedSharedFunctionInfo(
+      *source_position, script, Handle<SharedFunctionInfo>::cast(result));
+
   // Set the breakpoint in the function.
-  auto shared = Handle<SharedFunctionInfo>::cast(result);
   return SetBreakpoint(shared, break_point, source_position);
 }
 
@@ -1435,8 +1443,8 @@ bool Debug::GetPossibleBreakpoints(Handle<Script> script, int start_position,
                                    int end_position, bool restrict_to_function,
                                    std::vector<BreakLocation>* locations) {
   if (restrict_to_function) {
-    Handle<Object> result =
-        FindSharedFunctionInfoInScript(script, start_position);
+    Handle<Object> result = FindInnermostContainingFunctionInfo(
+        script, start_position, restrict_to_function);
     if (result->IsUndefined(isolate_)) return false;
 
     // Make sure the function has set up the debug info.
@@ -1450,69 +1458,18 @@ bool Debug::GetPossibleBreakpoints(Handle<Script> script, int start_position,
     return true;
   }
 
-  bool candidateSubsumesRange = false;
-  bool triedTopLevelCompile = false;
-  while (true) {
-    HandleScope scope(isolate_);
-    std::vector<Handle<SharedFunctionInfo>> candidates;
-    std::vector<IsCompiledScope> compiled_scopes;
-    SharedFunctionInfo::ScriptIterator iterator(isolate_, *script);
-    for (SharedFunctionInfo info = iterator.Next(); !info.is_null();
-         info = iterator.Next()) {
-      if (info.EndPosition() < start_position ||
-          info.StartPosition() >= end_position) {
-        continue;
-      }
-      candidateSubsumesRange |= info.StartPosition() <= start_position &&
-                                info.EndPosition() >= end_position;
-      if (!info.IsSubjectToDebugging()) continue;
-      if (!info.is_compiled() && !info.allows_lazy_compilation()) continue;
-      candidates.push_back(i::handle(info, isolate_));
-    }
-
-    if (!triedTopLevelCompile && !candidateSubsumesRange &&
-        script->shared_function_infos().length() > 0) {
-      MaybeObject maybeToplevel = script->shared_function_infos().Get(0);
-      HeapObject heap_object;
-      const bool topLevelInfoExists =
-          maybeToplevel->GetHeapObject(&heap_object) &&
-          !heap_object.IsUndefined();
-      if (!topLevelInfoExists) {
-        CompileTopLevel(isolate_, script);
-        triedTopLevelCompile = true;
-        continue;
-      }
-    }
-
-    bool was_compiled = false;
-    for (const auto& candidate : candidates) {
-      IsCompiledScope is_compiled_scope(candidate->is_compiled_scope(isolate_));
-      if (!is_compiled_scope.is_compiled()) {
-        // Code that cannot be compiled lazily are internal and not debuggable.
-        DCHECK(candidate->allows_lazy_compilation());
-        if (!Compiler::Compile(isolate_, candidate, Compiler::CLEAR_EXCEPTION,
-                               &is_compiled_scope)) {
-          return false;
-        } else {
-          was_compiled = true;
-        }
-      }
-      DCHECK(is_compiled_scope.is_compiled());
-      compiled_scopes.push_back(is_compiled_scope);
-      if (!EnsureBreakInfo(candidate)) return false;
-      PrepareFunctionForDebugExecution(candidate);
-    }
-    if (was_compiled) continue;
-
-    for (const auto& candidate : candidates) {
-      CHECK(candidate->HasBreakInfo());
-      Handle<DebugInfo> debug_info(candidate->GetDebugInfo(), isolate_);
-      FindBreakablePositions(debug_info, start_position, end_position,
-                             locations);
-    }
-    return true;
+  HandleScope scope(isolate_);
+  std::vector<Handle<SharedFunctionInfo>> candidates;
+  if (!FindSharedFunctionInfosIntersectingRange(script, start_position,
+                                                end_position, &candidates)) {
+    return false;
   }
-  UNREACHABLE();
+  for (const auto& candidate : candidates) {
+    CHECK(candidate->HasBreakInfo());
+    Handle<DebugInfo> debug_info(candidate->GetDebugInfo(), isolate_);
+    FindBreakablePositions(debug_info, start_position, end_position, locations);
+  }
+  return true;
 }
 
 class SharedFunctionInfoFinder {
@@ -1578,14 +1535,109 @@ SharedFunctionInfo FindSharedFunctionInfoCandidate(int position,
 }
 }  // namespace
 
+Handle<SharedFunctionInfo> Debug::FindClosestNestedSharedFunctionInfo(
+    int position, Handle<Script> script,
+    Handle<SharedFunctionInfo> outer_shared) {
+  SharedFunctionInfo closest_candidate;
+  int start_position = outer_shared->StartPosition();
+  int end_position = outer_shared->EndPosition();
+
+  {
+    HandleScope scope(isolate_);
+    std::vector<Handle<SharedFunctionInfo>> candidates;
+    // Find all shared function infos of functions that are nested within the
+    // outer function.
+    if (!FindSharedFunctionInfosIntersectingRange(script, start_position,
+                                                  end_position, &candidates)) {
+      return outer_shared;
+    }
+
+    int closest_position = -1;
+    for (auto candidate : candidates) {
+      CHECK(candidate->HasBreakInfo());
+      Handle<DebugInfo> debug_info(candidate->GetDebugInfo(), isolate_);
+      const int candidate_position =
+          FindBreakablePosition(debug_info, position);
+      if (closest_position == -1 || (candidate_position >= position &&
+                                     candidate_position < closest_position)) {
+        closest_position = candidate_position;
+        closest_candidate = *candidate;
+      }
+    }
+  }
+  return Handle<SharedFunctionInfo>(closest_candidate, isolate_);
+}
+
+bool Debug::FindSharedFunctionInfosIntersectingRange(
+    Handle<Script> script, int start_position, int end_position,
+    std::vector<Handle<SharedFunctionInfo>>* cand) {
+  bool candidateSubsumesRange = false;
+  bool triedTopLevelCompile = false;
+
+  while (true) {
+    std::vector<Handle<SharedFunctionInfo>> candidates;
+    std::vector<IsCompiledScope> compiled_scopes;
+    SharedFunctionInfo::ScriptIterator iterator(isolate_, *script);
+    for (SharedFunctionInfo info = iterator.Next(); !info.is_null();
+         info = iterator.Next()) {
+      if (info.EndPosition() < start_position ||
+          info.StartPosition() >= end_position) {
+        continue;
+      }
+      candidateSubsumesRange |= info.StartPosition() <= start_position &&
+                                info.EndPosition() >= end_position;
+      if (!info.IsSubjectToDebugging()) continue;
+      if (!info.is_compiled() && !info.allows_lazy_compilation()) continue;
+      candidates.push_back(i::handle(info, isolate_));
+    }
+
+    if (!triedTopLevelCompile && !candidateSubsumesRange &&
+        script->shared_function_infos().length() > 0) {
+      MaybeObject maybeToplevel = script->shared_function_infos().Get(0);
+      HeapObject heap_object;
+      const bool topLevelInfoExists =
+          maybeToplevel->GetHeapObject(&heap_object) &&
+          !heap_object.IsUndefined();
+      if (!topLevelInfoExists) {
+        CompileTopLevel(isolate_, script);
+        triedTopLevelCompile = true;
+        continue;
+      }
+    }
+
+    bool was_compiled = false;
+    for (const auto& candidate : candidates) {
+      IsCompiledScope is_compiled_scope(candidate->is_compiled_scope(isolate_));
+      if (!is_compiled_scope.is_compiled()) {
+        // Code that cannot be compiled lazily are internal and not debuggable.
+        DCHECK(candidate->allows_lazy_compilation());
+        if (!Compiler::Compile(isolate_, candidate, Compiler::CLEAR_EXCEPTION,
+                               &is_compiled_scope)) {
+          return false;
+        } else {
+          was_compiled = true;
+        }
+      }
+      DCHECK(is_compiled_scope.is_compiled());
+      compiled_scopes.push_back(is_compiled_scope);
+      if (!EnsureBreakInfo(candidate)) return false;
+      PrepareFunctionForDebugExecution(candidate);
+    }
+    if (was_compiled) continue;
+    cand->insert(cand->end(), candidates.begin(), candidates.end());
+    return true;
+  }
+  return false;
+}
+
 // We need to find a SFI for a literal that may not yet have been compiled yet,
 // and there may not be a JSFunction referencing it. Find the SFI closest to
 // the given position, compile it to reveal possible inner SFIs and repeat.
 // While we are at this, also ensure code with debug break slots so that we do
 // not have to compile a SFI without JSFunction, which is paifu for those that
 // cannot be compiled without context (need to find outer compilable SFI etc.)
-Handle<Object> Debug::FindSharedFunctionInfoInScript(Handle<Script> script,
-                                                     int position) {
+Handle<Object> Debug::FindInnermostContainingFunctionInfo(
+    Handle<Script> script, int position, bool restrict_to_function) {
   for (int iteration = 0;; iteration++) {
     // Go through all shared function infos associated with this script to
     // find the inner most function containing this position.
@@ -1596,7 +1648,8 @@ Handle<Object> Debug::FindSharedFunctionInfoInScript(Handle<Script> script,
     IsCompiledScope is_compiled_scope;
     {
       shared = FindSharedFunctionInfoCandidate(position, script, isolate_);
-      if (shared.is_null() && iteration == 0) {
+      if (shared.is_null()) {
+        if (iteration > 0) break;
         // It might be that the shared function info is not available as the
         // top level functions are removed due to the GC. Try to recompile
         // the top level functions.
@@ -1611,9 +1664,9 @@ Handle<Object> Debug::FindSharedFunctionInfoInScript(Handle<Script> script,
         // function in order to create this shared function info. So there can
         // be no JSFunction referencing it. We can anticipate creating a debug
         // info while bypassing PrepareFunctionForDebugExecution.
-        if (iteration > 1) {
+        if (iteration > 1 || !restrict_to_function) {
           AllowGarbageCollection allow_before_return;
-          CreateBreakInfo(shared_handle);
+          EnsureBreakInfo(shared_handle);
         }
         return shared_handle;
       }
