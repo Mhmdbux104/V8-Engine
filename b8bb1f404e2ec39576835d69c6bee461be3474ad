@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a91e236d_1e835a37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-08T12:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0afb349_60cc403f",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e9bf985d_39460bb9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -94,6 +118,30 @@
       "writtenOn": "2021-03-04T16:01:41Z",
       "side": 1,
       "message": "As I argued offline (or actually also online ;) ), please keep the other two builders as it otherwise might break people\u0027s workflows (it\u0027d be strange if the bots are sometimes there, sometimes not).\n\nManipulate the CQ/not CQ state via the cq_tg and cq_td properties.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "b8bb1f404e2ec39576835d69c6bee461be3474ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257b0f23_7a8dc1b7",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-08T12:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82482e35_4aebf258",
       "range": {
         "startLine": 11,
         "startChar": 4,
