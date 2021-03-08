@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d66f3e66_bb400670",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "From a usage pov, would it make sense to get the overall size from the embedder and check internally that it is greater than sizeof(T)?",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe9b43d_60b68cf6",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "I would drop \"This is only relevant for growing\". We can always return false and I think it might confuse embedders.",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30861f34_364c685b",
         "filename": "include/cppgc/explicit-management.h",
         "patchSetId": 2
@@ -26,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d297bc_ba997423",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 106,
+        "endChar": 54
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "965e5fc1_26bd5675",
         "filename": "src/heap/cppgc/explicit-management.cc",
         "patchSetId": 2
@@ -42,6 +111,122 @@
         "startChar": 12,
         "endLine": 115,
         "endChar": 19
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d867634d_4589b46d",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "Are we assuming that small blocks are not likely to be reused and thus it\u0027s not worth freeing them during shrink?",
+      "parentUuid": "965e5fc1_26bd5675",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1123485_414040bf",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "I think we can easily support shrinking large objects, but we probably won\u0027t get the memory savings so I\u0027m not sure it\u0027s worth it.",
+      "range": {
+        "startLine": 130,
+        "startChar": 29,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9732f06c_de9a1697",
+        "filename": "test/unittests/heap/cppgc/explicit-management-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "Why and would that also be the case for 32bit?\nI would understand it if the first grow was to 6 bytes and the second was to 8, but. 8 is already aligned to the allocation granularity.",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a44748b_22bcaf35",
+        "filename": "test/unittests/heap/cppgc/explicit-management-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "I assume this is just so we can grow/shrink in the lab. Can we just reset the lab instead?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 22
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3846bd3e_f8ccc317",
+        "filename": "test/unittests/heap/cppgc/explicit-management-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:01:38Z",
+      "side": 1,
+      "message": "EXPECT_FALSE for freelist.Contains?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 1
       },
       "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
