@@ -60,6 +60,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/web-snapshot/web-snapshot.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -643,13 +644,81 @@ MaybeLocal<T> Shell::CompileString(Isolate* isolate, Local<Context> context,
   return result;
 }
 
+static FILE* FOpen(const char* path, const char* mode) {
+#if defined(_MSC_VER) && (defined(_WIN32) || defined(_WIN64))
+  FILE* result;
+  if (fopen_s(&result, path, mode) == 0) {
+    return result;
+  } else {
+    return nullptr;
+  }
+#else
+  FILE* file = base::Fopen(path, mode);
+  if (file == nullptr) return nullptr;
+  struct stat file_stat;
+  if (fstat(fileno(file), &file_stat) != 0) return nullptr;
+  bool is_regular_file = ((file_stat.st_mode & S_IFREG) != 0);
+  if (is_regular_file) return file;
+  base::Fclose(file);
+  return nullptr;
+#endif
+}
+
+static char* ReadChars(const char* name, int* size_out) {
+  if (Shell::options.read_from_tcp_port >= 0) {
+    return Shell::ReadCharsFromTcpPort(name, size_out);
+  }
+
+  FILE* file = FOpen(name, "rb");
+  if (file == nullptr) return nullptr;
+
+  fseek(file, 0, SEEK_END);
+  size_t size = ftell(file);
+  rewind(file);
+
+  char* chars = new char[size + 1];
+  chars[size] = '\0';
+  for (size_t i = 0; i < size;) {
+    i += fread(&chars[i], 1, size - i, file);
+    if (ferror(file)) {
+      base::Fclose(file);
+      delete[] chars;
+      return nullptr;
+    }
+  }
+  base::Fclose(file);
+  *size_out = static_cast<int>(size);
+  return chars;
+}
+
+static bool ReadLines(const char* name, std::vector<std::string>& lines) {
+  int length;
+  const char* data = reinterpret_cast<const char*>(ReadChars(name, &length));
+  if (data == nullptr) {
+    return false;
+  }
+  std::stringstream stream(data);
+  std::string line;
+  while (std::getline(stream, line, '\n')) {
+    lines.emplace_back(line);
+  }
+  return true;
+}
+
+static void WriteChars(const char* name, uint8_t* buffer, size_t buffer_size) {
+  FILE* file = base::Fopen(name, "w");
+  if (file == nullptr) return;
+  fwrite(buffer, 1, buffer_size, file);
+  base::Fclose(file);
+}
+
 // Executes a string within the current v8 context.
 bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
                           Local<Value> name, PrintResult print_result,
                           ReportExceptions report_exceptions,
                           ProcessMessageQueue process_message_queue) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (i::FLAG_parse_only) {
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::VMState<PARSER> state(i_isolate);
     i::Handle<i::String> str = Utils::OpenHandle(*(source));
 
@@ -724,6 +793,28 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       if (!HandleUnhandledPromiseRejections(isolate)) success = false;
     }
     data->realm_current_ = data->realm_switch_;
+
+    if (!i_isolate->has_pending_exception() && options.web_snapshot_config) {
+      std::vector<std::string> exports;
+      if (!ReadLines(options.web_snapshot_config, exports)) {
+        Throw(isolate, "Web snapshots: unable to read config");
+        i_isolate->PromoteScheduledException();
+        i_isolate->ReportPendingMessages();
+        return false;
+      }
+
+      uint8_t* buffer = nullptr;
+      size_t buffer_size = 0;
+      i::WebSnapshotSerializer serializer(isolate);
+      if (serializer.TakeSnapshot(context, exports, buffer, buffer_size)) {
+        DCHECK_NOT_NULL(buffer);
+        WriteChars("web.snap", buffer, buffer_size);
+      } else {
+        i_isolate->PromoteScheduledException();
+        i_isolate->ReportPendingMessages();
+        return false;
+      }
+    }
   }
   Local<Value> result;
   if (!maybe_result.ToLocal(&result)) {
@@ -2968,53 +3059,6 @@ V8_NOINLINE void FuzzerMonitor::UseOfUninitializedValue() {
 #endif
 }
 
-static FILE* FOpen(const char* path, const char* mode) {
-#if defined(_MSC_VER) && (defined(_WIN32) || defined(_WIN64))
-  FILE* result;
-  if (fopen_s(&result, path, mode) == 0) {
-    return result;
-  } else {
-    return nullptr;
-  }
-#else
-  FILE* file = base::Fopen(path, mode);
-  if (file == nullptr) return nullptr;
-  struct stat file_stat;
-  if (fstat(fileno(file), &file_stat) != 0) return nullptr;
-  bool is_regular_file = ((file_stat.st_mode & S_IFREG) != 0);
-  if (is_regular_file) return file;
-  base::Fclose(file);
-  return nullptr;
-#endif
-}
-
-static char* ReadChars(const char* name, int* size_out) {
-  if (Shell::options.read_from_tcp_port >= 0) {
-    return Shell::ReadCharsFromTcpPort(name, size_out);
-  }
-
-  FILE* file = FOpen(name, "rb");
-  if (file == nullptr) return nullptr;
-
-  fseek(file, 0, SEEK_END);
-  size_t size = ftell(file);
-  rewind(file);
-
-  char* chars = new char[size + 1];
-  chars[size] = '\0';
-  for (size_t i = 0; i < size;) {
-    i += fread(&chars[i], 1, size - i, file);
-    if (ferror(file)) {
-      base::Fclose(file);
-      delete[] chars;
-      return nullptr;
-    }
-  }
-  base::Fclose(file);
-  *size_out = static_cast<int>(size);
-  return chars;
-}
-
 void Shell::ReadBuffer(const v8::FunctionCallbackInfo<v8::Value>& args) {
   static_assert(sizeof(char) == sizeof(uint8_t),
                 "char and uint8_t should both have 1 byte");
@@ -3874,6 +3918,12 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       options.cpu_profiler = true;
       options.cpu_profiler_print = true;
       argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--web-snapshot-config=", 22) == 0) {
+      options.web_snapshot_config = argv[i] + 22;
+      argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--web-snapshot-file=", 20) == 0) {
+      options.web_snapshot_file = argv[i] + 20;
+      argv[i] = nullptr;
 #ifdef V8_FUZZILLI
     } else if (strcmp(argv[i], "--no-fuzzilli-enable-builtins-coverage") == 0) {
       options.fuzzilli_enable_builtins_coverage = false;
@@ -3967,6 +4017,30 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     }
     {
       Context::Scope cscope(context);
+
+      if (options.web_snapshot_file) {
+        i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+
+        int length;
+        uint8_t* data = reinterpret_cast<uint8_t*>(
+            ReadChars(options.web_snapshot_file, &length));
+
+        if (data == nullptr) {
+          Throw(isolate, "Error reading the web snapshot");
+          i_isolate->PromoteScheduledException();
+          i_isolate->ReportPendingMessages();
+          return 1;
+        }
+        i::WebSnapshotDeserializer deserializer(isolate);
+        bool success =
+            deserializer.UseWebSnapshot(data, static_cast<size_t>(length));
+        if (!success) {
+          i_isolate->PromoteScheduledException();
+          i_isolate->ReportPendingMessages();
+          return 1;
+        }
+      }
+
       InspectorClient inspector_client(context, options.enable_inspector);
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       if (!options.isolate_sources[0].Execute(isolate)) success = false;
