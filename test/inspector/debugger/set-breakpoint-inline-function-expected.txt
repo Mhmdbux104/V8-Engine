@@ -1,0 +1,12 @@
+Checks if we can set a breakpoint on a one-line inline functions.
+Setting breakpoint
+
+  function test() {
+    function func(a) {|_|console.log(a);}
+    func("hi");
+  }
+
+Paused on location:
+func (testFunction.js:2:22)
+test (testFunction.js:3:4)
+(anonymous) (:0:0)
