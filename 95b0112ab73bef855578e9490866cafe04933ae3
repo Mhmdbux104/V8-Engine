@@ -51,6 +51,24 @@
       "message": "There\u0027s an interesting dependency which prevents us from doing that right now:\n1. Pages are 128K right now (2^17)\n2. We have size field of 14 bits\n3. By reducing from 8 to 4 bytes granularity we get to 16 bits in size\n4. LABs are up to page size for us which means we need 17 bits to store them in the free list but only have 16 in size -\u003e boom\n\nWe still have a free bit next to size but I\u0027d liket avoid using that for now as we may need it for a marking color at some point.\n\nAbandoning for now and rewriting tests in the other CL to be bitness agnostic.",
       "revId": "95b0112ab73bef855578e9490866cafe04933ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2aea27_c2187bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:54:07Z",
+      "side": 1,
+      "message": "3. I think we get 15 bits, not 16 (2^17/4).\n4. LABs also shouldn\u0027t need more than 15 bits, even if they take up the entire page, since they reuse the size field of HeapObjectHeader. Why 17?",
+      "parentUuid": "c763e62c_c44fe135",
+      "revId": "95b0112ab73bef855578e9490866cafe04933ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
