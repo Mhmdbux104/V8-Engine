@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829de927_a45df076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-08T08:58:07Z",
+      "side": 1,
+      "message": "It would be good if we could align on the following naming standards:\n\n- integer index (what\u0027s a valid index in typed arrays, bounded by safe integer range)\n- array index (capped at max unsigned 32bit length - 1)\n- element index (internal name; which is sometimes also InternalIndex like in elements.*)\n\nProbably we should update \u003cbool is_element\u003e to \u003cbool is_array_index\u003e",
+      "revId": "0697a1b063e7660591aa7b992308c80d53e87dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
