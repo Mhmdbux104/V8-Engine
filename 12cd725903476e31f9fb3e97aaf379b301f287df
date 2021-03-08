@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7657a0c7_99af2827",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T15:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639f6a25_4175c179",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 4
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c469dec9_f395bc47",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b232848b_605b8bbf",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T15:13:03Z",
+      "side": 1,
+      "message": "It\u0027s true that TestSequence\u003cCSATestRunner\u003e repeats a lot of the work that  TestSequence\u003cRuntimeTestRunner\u003e does. The original idea was that we are able to run the tests for the C++ and CSA versions independently,  and that the fact that the latter version re-uses the former as an extra sanity check is more of an implementation detail. This manifests itself in the fact that both are actually executed by different test files (this can only be seen once the next CL lands): We can then do \n\n\ntools/run-tests.py --outdir\u003d... \"cctest/test-swiss-name-dictionary/*\" \n\nand\n\ntools/run-tests.py --outdir\u003d... \"cctest/test-swiss-name-dictionary-csa/*\" \n\nwhich can run independently.\n\nIt is not strictly necessary to use RuntimeTestRunner to mirror the modifications done by a CSATestRunner: We could omit the comparison between the table produced by the RuntimeTestRunner and the one produced by CSATestRunner, but instead just let CSATestRunner execute the CSA-functions only.\nAlso note that currently, only modifying operations are mirrored by the RuntimeTestRunner that a CSATestRunner carries along with it. But non-modifying operations (like CSATestRunner::FindEntry, ...) are just executed by the CSA version. We could in theory also compare against the C++ implementation here, but the main point of having the RuntimeTestRunner as a reference inside CSATestRunner was to detect problems during modifications as soon as possible.",
+      "parentUuid": "c469dec9_f395bc47",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fed0cd6_b6acc075",
         "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-08T14:05:47Z",
       "side": 1,
       "message": "Based on these classes \u0026 high level comments I had a misconception that there\u0027s a RuntimeTestRunner and a CSATestRunner, and the test commandeers both:\n\nruntime_runner-\u003eAdd(...);\ncsa_runner-\u003eAdd(...);\nCheckEquals(runtime_runner.table, csa_runner.table);\n\nbut this is not how it is, since the CSATestRunner holds a RuntimeTestRunner... -\u003e Could you clarify that in the comments?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 76
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba96ab8_98b6c531",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T15:13:03Z",
+      "side": 1,
+      "message": "I tried to clarify here that the fact that CSATestRunner also carries around a RuntimeTestRunner is more of an implementation detail, but not something inherently required for how the separation between RuntimeTestRunner and CSATestRunner works. We could in principle create a (less useful) version of CSATestRunner that doesn\u0027t have a RuntimeTestRunner. That\u0027s why I currently only put on the rtt member of CSATestRunner.\n\nIf you\u0027re happy with that, I can try to describe the design a bit better here.",
+      "parentUuid": "0fed0cd6_b6acc075",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -129,6 +201,30 @@
       "writtenOn": "2021-03-08T14:05:47Z",
       "side": 1,
       "message": "Surprising formatting; did git cl format allow this? Did it produce it? (Here and below)",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 5
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d41671c_4fbc3bbd",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T15:13:03Z",
+      "side": 1,
+      "message": "I produced this during a refactoring, assuming that it would be cleaned up by git cl format. Seems like it allows this \u0026 doesn\u0027t change it.",
+      "parentUuid": "bbe04593_df7aad0b",
       "range": {
         "startLine": 202,
         "startChar": 0,
