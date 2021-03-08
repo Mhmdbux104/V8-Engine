@@ -87,6 +87,24 @@
       "parentUuid": "c720f9cb_7ebce155",
       "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ae7b3f_923bf00d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T12:52:13Z",
+      "side": 1,
+      "message": "The problem is that you are accessing a method in one case and an enum value (i.e. constant) in another case. Those have different naming conventions:\nhttps://google.github.io/styleguide/cppguide.html#Constant_Names\nhttps://google.github.io/styleguide/cppguide.html#Enumerator_Names\nhttps://google.github.io/styleguide/cppguide.html#Function_Names\n\nWe could switch the factory methods to CamelCase, but since it\u0027s basically just accessors, the userscore names are actually better. So I don\u0027t see an easy fix for this.",
+      "parentUuid": "cdcdf9b5_a136cca2",
+      "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

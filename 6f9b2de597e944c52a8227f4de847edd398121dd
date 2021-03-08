@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7629d8cb_10ec9b93",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6009,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T12:52:13Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f9e7207_c07889f5",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 4
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "That is not the only difference, there is also the difference in how the Instance is accessed.",
       "parentUuid": "2f9e7207_c07889f5",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b649edd8_cd5d66dc",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T12:52:13Z",
+      "side": 1,
+      "message": "I see. I still think that we should use a more explicit name here. Without further context, I would not know what \"in js\" means here. A comment would also help, but a better method name is preferable.",
+      "parentUuid": "d1b59a5f_2e0ac5b0",
       "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
