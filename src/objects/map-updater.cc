@@ -145,8 +145,11 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
                          PropertyConstness::kMutable,
                          old_details.representation(), field_type);
     // The old_map_'s property must become mutable.
-    DCHECK_EQ(PropertyConstness::kMutable,
-              old_descriptors_->GetDetails(modified_descriptor_).constness());
+    // Note, that {old_descriptors_} will not be updated by the generalization
+    // if the map is already deprecated, but that's ok. See the comment below.
+    DCHECK_EQ(PropertyConstness::kMutable, old_map_->instance_descriptors()
+                                               .GetDetails(modified_descriptor_)
+                                               .constness());
     // Although the property in the old map is marked as mutable we still
     // treat it as constant when merging with the new path in transition tree.
     // This is fine because up until this reconfiguration the field was
