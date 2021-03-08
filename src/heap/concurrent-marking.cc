@@ -179,6 +179,10 @@ class ConcurrentMarkingVisitor final
       }
     }
 
+    void VisitMapPointer(HeapObject object) override {
+      UNREACHABLE();
+    }
+
     void VisitPointers(HeapObject host, MaybeObjectSlot start,
                        MaybeObjectSlot end) override {
       // This should never happen, because we don't use snapshotting for objects
