@@ -52,6 +52,24 @@
       "parentUuid": "1f449bda_1d0f880a",
       "revId": "c91352ed7bb9cb89b5f1934fc81fdc246fe47797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46d1d5c_ff93a6ff",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-08T08:01:49Z",
+      "side": 1,
+      "message": "Fix attempt here:\nhttps://crrev.com/c/2739686",
+      "parentUuid": "aece8620_af88ebb0",
+      "revId": "c91352ed7bb9cb89b5f1934fc81fdc246fe47797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
