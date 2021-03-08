@@ -1025,7 +1025,13 @@ class LiftoffCompiler {
                                 DebugSideTableBuilder::kAllowRegisters);
   }
 
-  void Block(FullDecoder* decoder, Control* block) {}
+  void PushControl(Control* block) {
+    // The Liftoff stack includes implicit exception refs stored for catch
+    // blocks, so that they can be rethrown.
+    block->stack_depth += num_exceptions_;
+  }
+
+  void Block(FullDecoder* decoder, Control* block) { PushControl(block); }
 
   void Loop(FullDecoder* decoder, Control* loop) {
     // Before entering a loop, spill all locals to the stack, in order to free
@@ -1047,12 +1053,15 @@ class LiftoffCompiler {
 
     // Execute a stack check in the loop header.
     StackCheck(decoder, decoder->position());
+
+    PushControl(loop);
   }
 
   void Try(FullDecoder* decoder, Control* block) {
     block->try_info = compilation_zone_->New<TryInfo>();
     block->try_info->previous_catch = current_catch_;
     current_catch_ = static_cast<int32_t>(decoder->control_depth() - 1);
+    PushControl(block);
   }
 
   void CatchException(FullDecoder* decoder,
@@ -1065,8 +1074,23 @@ class LiftoffCompiler {
     unsupported(decoder, kExceptionHandling, "delegate");
   }
 
-  void Rethrow(FullDecoder* decoder, Control* block) {
-    unsupported(decoder, kExceptionHandling, "rethrow");
+  void Rethrow(FullDecoder* decoder, Control* try_block) {
+    int index = try_block->try_info->catch_state.stack_height() - 1;
+    auto& exception = __ cache_state()->stack_state[index];
+    DCHECK_EQ(exception.kind(), kRef);
+    DEBUG_CODE_COMMENT("call WasmRethrow builtin");
+    compiler::CallDescriptor* rethrow_descriptor =
+        GetBuiltinCallDescriptor<WasmRethrowDescriptor>(compilation_zone_);
+
+    ValueKind throw_sig_reps[] = {kPointerValueType};
+    ValueKindSig rethrow_sig(0, 1, throw_sig_reps);
+
+    __ PrepareBuiltinCall(&rethrow_sig, rethrow_descriptor, {exception});
+    source_position_table_builder_.AddPosition(
+        __ pc_offset(), SourcePosition(decoder->position()), true);
+    __ CallRuntimeStub(WasmCode::kWasmRethrow);
+    DefineSafepoint();
+    EmitLandingPad(decoder);
   }
 
   void CatchAll(FullDecoder* decoder, Control* block) {
@@ -1086,6 +1110,7 @@ class LiftoffCompiler {
 
     __ bind(&block->try_info->catch_label);
     __ cache_state()->Steal(block->try_info->catch_state);
+    num_exceptions_++;
   }
 
   void If(FullDecoder* decoder, const Value& cond, Control* if_block) {
@@ -1101,6 +1126,8 @@ class LiftoffCompiler {
 
     // Store the state (after popping the value) for executing the else branch.
     if_block->else_state->state.Split(*__ cache_state());
+
+    PushControl(if_block);
   }
 
   void FallThruTo(FullDecoder* decoder, Control* c) {
@@ -1146,11 +1173,29 @@ class LiftoffCompiler {
     }
   }
 
+  void FinishTryCatch(FullDecoder* decoder, Control* c) {
+    DCHECK(c->is_try_catch() || c->is_try_catchall());
+    if (c->reachable()) {
+      if (!c->end_merge.reached) {
+        c->label_state.InitMerge(*__ cache_state(), __ num_locals(),
+                                 c->br_merge()->arity, c->stack_depth);
+      }
+      // Drop the implicit exception ref.
+      DCHECK_EQ(c->label_state.stack_height() + 1,
+                __ cache_state()->stack_height());
+      __ MergeStackWith(c->label_state, c->br_merge()->arity);
+      num_exceptions_--;
+    }
+    __ cache_state()->Steal(c->label_state);
+  }
+
   void PopControl(FullDecoder* decoder, Control* c) {
     if (c->is_loop()) return;  // A loop just falls through.
     if (c->is_onearmed_if()) {
       // Special handling for one-armed ifs.
       FinishOneArmedIf(decoder, c);
+    } else if (c->is_try_catch() || c->is_try_catchall()) {
+      FinishTryCatch(decoder, c);
     } else if (c->end_merge.reached) {
       // There is a merge already. Merge our state into that, then continue with
       // that state.
@@ -2836,39 +2881,66 @@ class LiftoffCompiler {
     // The decoder already has the results on the stack, but Liftoff has not.
     // Hence {decoder->stack_size()} can be bigger than expected. Just ignore
     // that, and use the lower part only.
-    DCHECK_LE(stack_state.size(),
+    // The Liftoff stack also contains caught exceptions that are not part of
+    // the decoder stack.
+    int num_exceptions = 0;
+#ifdef DEBUG
+    for (int i = 0; i < static_cast<int>(decoder->control_depth()); ++i) {
+      Control* control = decoder->control_at(i);
+      num_exceptions += control->is_try_catch() || control->is_try_catchall();
+    }
+#endif
+    DCHECK_LE(stack_state.size() - num_exceptions,
               decoder->num_locals() + decoder->stack_size());
 
     int index = 0;
     int decoder_stack_index = decoder->stack_size();
-    for (const auto& slot : stack_state) {
-      auto& value = values[index];
-      value.index = index;
-      ValueType type = index < static_cast<int>(__ num_locals())
-                           ? decoder->local_type(index)
-                           : decoder->stack_value(decoder_stack_index--)->type;
-      DCHECK(CheckCompatibleStackSlotTypes(slot.kind(), type.kind()));
-      value.type = type;
-      switch (slot.loc()) {
-        case kIntConst:
-          value.storage = DebugSideTable::Entry::kConstant;
-          value.i32_const = slot.i32_const();
-          break;
-        case kRegister:
-          DCHECK_NE(DebugSideTableBuilder::kDidSpill, assume_spilling);
-          if (assume_spilling == DebugSideTableBuilder::kAllowRegisters) {
-            value.storage = DebugSideTable::Entry::kRegister;
-            value.reg_code = slot.reg().liftoff_code();
+    num_exceptions = 0;
+    // Iterate the operand stack control block by control block, so that we can
+    // handle the implicit exception value for try blocks.
+    for (int j = decoder->control_depth() - 1; j >= 0; j--) {
+      Control* control = decoder->control_at(j);
+      int next_index = j > 0 ? decoder->control_at(j - 1)->stack_depth
+                             : decoder->stack_size() + decoder->num_locals();
+      bool exception = control->is_try_catch() || control->is_try_catchall();
+      for (; index < next_index + num_exceptions; ++index) {
+        // Early exit if Liftoff does not have the result of the current
+        // instruction on the stack.
+        if (index >= static_cast<int>(stack_state.size())) break;
+        auto& slot = stack_state[index];
+        auto& value = values[index];
+        value.index = index;
+        ValueType type =
+            index < static_cast<int>(__ num_locals())
+                ? decoder->local_type(index)
+                : exception ? ValueType::Ref(HeapType::kExtern, kNonNullable)
+                            : decoder->stack_value(decoder_stack_index--)->type;
+        DCHECK(CheckCompatibleStackSlotTypes(slot.kind(), type.kind()));
+        value.type = type;
+        switch (slot.loc()) {
+          case kIntConst:
+            value.storage = DebugSideTable::Entry::kConstant;
+            value.i32_const = slot.i32_const();
             break;
-          }
-          DCHECK_EQ(DebugSideTableBuilder::kAssumeSpilling, assume_spilling);
-          V8_FALLTHROUGH;
-        case kStack:
-          value.storage = DebugSideTable::Entry::kStack;
-          value.stack_offset = slot.offset();
-          break;
+          case kRegister:
+            DCHECK_NE(DebugSideTableBuilder::kDidSpill, assume_spilling);
+            if (assume_spilling == DebugSideTableBuilder::kAllowRegisters) {
+              value.storage = DebugSideTable::Entry::kRegister;
+              value.reg_code = slot.reg().liftoff_code();
+              break;
+            }
+            DCHECK_EQ(DebugSideTableBuilder::kAssumeSpilling, assume_spilling);
+            V8_FALLTHROUGH;
+          case kStack:
+            value.storage = DebugSideTable::Entry::kStack;
+            value.stack_offset = slot.offset();
+            break;
+        }
+        if (exception) {
+          num_exceptions++;
+          exception = false;
+        }
       }
-      ++index;
     }
     DCHECK_EQ(values.size(), index);
     return values;
@@ -3680,6 +3752,8 @@ class LiftoffCompiler {
     MovableLabel handler;
     int handler_offset = __ pc_offset();
 
+    LiftoffAssembler::CacheState skip_cache_state;
+    skip_cache_state.Split(*__ cache_state());
     // If we return from the throwing code normally, just skip over the handler.
     Label skip_handler;
     __ emit_jump(&skip_handler);
@@ -3687,20 +3761,21 @@ class LiftoffCompiler {
     // Handler: merge into the catch state, and jump to the catch body.
     __ bind(handler.get());
     __ ExceptionHandler();
+    __ PushException();
     handlers_.push_back({std::move(handler), handler_offset});
     Control* current_try =
         decoder->control_at(decoder->control_depth() - 1 - current_catch_);
     DCHECK_NOT_NULL(current_try->try_info);
     if (!current_try->try_info->catch_reached) {
       current_try->try_info->catch_state.InitMerge(
-          *__ cache_state(), __ num_locals(), 0,
-          current_try->try_info->catch_state.stack_height());
+          *__ cache_state(), __ num_locals(), 1, current_try->stack_depth);
       current_try->try_info->catch_reached = true;
     }
-    __ MergeStackWith(current_try->try_info->catch_state, 0);
+    __ MergeStackWith(current_try->try_info->catch_state, 1);
     __ emit_jump(&current_try->try_info->catch_label);
 
     __ bind(&skip_handler);
+    __ cache_state()->Steal(skip_cache_state);
   }
 
   void Throw(FullDecoder* decoder, const ExceptionIndexImmediate<validate>& imm,
@@ -3783,9 +3858,6 @@ class LiftoffCompiler {
     DefineSafepoint();
   }
 
-  void Rethrow(FullDecoder* decoder, const Value& exception) {
-    unsupported(decoder, kExceptionHandling, "rethrow");
-  }
   void AtomicStoreMem(FullDecoder* decoder, StoreType type,
                       const MemoryAccessImmediate<validate>& imm) {
     LiftoffRegList pinned;
@@ -5717,6 +5789,9 @@ class LiftoffCompiler {
 
   ZoneVector<HandlerInfo> handlers_;
   int handler_table_offset_ = Assembler::kNoHandlerTable;
+
+  // Current number of exception refs on the stack.
+  int num_exceptions_ = 0;
 
   bool has_outstanding_op() const {
     return outstanding_op_ != kNoOutstandingOp;

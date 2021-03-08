@@ -434,6 +434,12 @@ class LiftoffAssembler : public TurboAssembler {
     cache_state_.stack_state.emplace_back(kind, reg, NextSpillOffset(kind));
   }
 
+  void PushException() {
+    LiftoffRegister reg{kReturnRegister0};
+    cache_state_.inc_used(reg);
+    cache_state_.stack_state.emplace_back(kRef, reg, NextSpillOffset(kRef));
+  }
+
   void PushConstant(ValueKind kind, int32_t i32_const) {
     DCHECK(kind == kI32 || kind == kI64);
     cache_state_.stack_state.emplace_back(kind, i32_const,
