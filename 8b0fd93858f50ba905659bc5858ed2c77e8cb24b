@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "8b0fd93858f50ba905659bc5858ed2c77e8cb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3efd75_f5367a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-08T17:23:05Z",
+      "side": 1,
+      "message": "/cc hpayer fyi\n+1 with comment, please add the comment before you land :) ",
+      "revId": "8b0fd93858f50ba905659bc5858ed2c77e8cb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bdf0c0_462b38d7",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-08T17:23:05Z",
+      "side": 1,
+      "message": "We have a bunch of comments all over the code that this code will need to be updated once maps move. Please add something here as well; although I guess this will just break in that case...",
+      "revId": "8b0fd93858f50ba905659bc5858ed2c77e8cb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
