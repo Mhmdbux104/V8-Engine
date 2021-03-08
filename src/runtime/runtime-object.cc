@@ -1452,6 +1452,16 @@ RUNTIME_FUNCTION(Runtime_SwissTableElementsCount) {
 
 // TODO(v8:11330) This is only here while the CSA/Torque implementaton of
 // SwissNameDictionary is work in progress.
+RUNTIME_FUNCTION(Runtime_SwissTableKeyAt) {
+  HandleScope scope(isolate);
+  Handle<SwissNameDictionary> table = args.at<SwissNameDictionary>(0);
+  Handle<Smi> index = args.at<Smi>(1);
+
+  return table->KeyAt(InternalIndex(Smi::ToInt(*index)));
+}
+
+// TODO(v8:11330) This is only here while the CSA/Torque implementaton of
+// SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableValueAt) {
   HandleScope scope(isolate);
   Handle<SwissNameDictionary> table = args.at<SwissNameDictionary>(0);
