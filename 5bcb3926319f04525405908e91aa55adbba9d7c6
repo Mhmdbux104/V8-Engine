@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfde90b_95776bfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-08T13:25:52Z",
+      "side": 1,
+      "message": "Thanks Igor!",
+      "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62bcd2a6_3341cb19",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-03-08T12:51:49Z",
       "side": 1,
       "message": "Not ia32-specific but it seems that it might be better code-size wise to just push all the undefined values (with or without unrolling) and then store the new_target value to the respective slot.",
+      "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d89b97_7de59ac7",
+        "filename": "src/baseline/ia32/baseline-compiler-ia32-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-08T13:25:52Z",
+      "side": 1,
+      "message": "I\u0027ve created a bug issue to track this: https://bugs.chromium.org/p/v8/issues/detail?id\u003d11526",
+      "parentUuid": "62bcd2a6_3341cb19",
       "revId": "5bcb3926319f04525405908e91aa55adbba9d7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
