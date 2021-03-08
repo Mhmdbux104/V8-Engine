@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbcb7bf_1c6e3b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-08T10:27:14Z",
+      "side": 1,
+      "message": "Thanks a lot for the reviews! I\u0027ve added a test.",
+      "revId": "c32437837d93e04005c8df9186547cdbebc8096e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
