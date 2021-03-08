@@ -16,6 +16,23 @@
       "message": "Hello Dominik, would you please take a look at this change? Thanks!",
       "revId": "9268a4d1a589c7e7e2d722d301a911f6ceedcfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786dc321_285f2a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-08T18:43:52Z",
+      "side": 1,
+      "message": "Nice, LGTM",
+      "revId": "9268a4d1a589c7e7e2d722d301a911f6ceedcfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
