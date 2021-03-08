@@ -1,0 +1,11 @@
+Checks if we can set a breakpoint on one-line inline functions.
+{
+    breakpointId : <breakpointId>
+    locations : [
+        [0] : {
+            columnNumber : 19
+            lineNumber : 0
+            scriptId : <scriptId>
+        }
+    ]
+}
