@@ -12,6 +12,7 @@
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/x64/register-x64.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/logging/counters.h"
@@ -373,7 +374,7 @@ class LiftoffCompiler {
   struct TryInfo {
     TryInfo() = default;
     LiftoffAssembler::CacheState catch_state;
-    Label catch_label;
+    Label* catch_label;
     bool catch_reached = false;
     int32_t previous_catch = -1;
   };
@@ -1060,14 +1061,94 @@ class LiftoffCompiler {
   void Try(FullDecoder* decoder, Control* block) {
     block->try_info = compilation_zone_->New<TryInfo>();
     block->try_info->previous_catch = current_catch_;
+    block->try_info->catch_label = compilation_zone_->New<Label>();
     current_catch_ = static_cast<int32_t>(decoder->control_depth() - 1);
     PushControl(block);
+  }
+
+  // Load the exception tag in {kReturnRegister0}.
+  void GetExceptionTag(LiftoffAssembler::VarState& exception) {
+    WasmCode::RuntimeStubId target =
+        WasmCode::RuntimeStubId::kWasmGetOwnProperty;
+
+    LiftoffRegList pinned;
+    LiftoffRegister tag_symbol_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LoadExceptionTagSymbol(tag_symbol_reg.gp(), pinned);
+    LiftoffRegister context_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LOAD_TAGGED_PTR_INSTANCE_FIELD(context_reg.gp(), NativeContext, pinned);
+
+    ValueKind sig_reps[] = {kPointerValueType, kPointerValueType,
+                            kPointerValueType, kPointerValueType};
+    ValueKindSig sig(1, 3, sig_reps);
+    LiftoffAssembler::VarState tag_symbol(kPointerValueType, tag_symbol_reg, 0);
+    LiftoffAssembler::VarState context(kPointerValueType, context_reg, 0);
+
+    compiler::CallDescriptor* call_descriptor =
+        GetBuiltinCallDescriptor<WasmGetOwnPropertyDescriptor>(
+            compilation_zone_);
+    __ PrepareBuiltinCall(&sig, call_descriptor,
+                          {exception, tag_symbol, context});
+    DEBUG_CODE_COMMENT("Call builtin");
+    __ CallRuntimeStub(target);
+    DefineSafepoint();
   }
 
   void CatchException(FullDecoder* decoder,
                       const ExceptionIndexImmediate<validate>& imm,
                       Control* block, Vector<Value> values) {
-    unsupported(decoder, kExceptionHandling, "catch");
+    DCHECK(block->is_try_catch());
+
+    current_catch_ = block->try_info->previous_catch;  // Pop try scope.
+
+    __ emit_jump(block->label.get());
+
+    // The catch block is unreachable if no possible throws in the try block
+    // exist. We only build a landing pad if some node in the try block can
+    // (possibly) throw. Otherwise the catch environments remain empty.
+    if (!block->try_info->catch_reached) {
+      block->reachability = kSpecOnlyReachable;
+      return;
+    }
+
+    // Jump here to go to the first catch block from the try block, or to go to
+    // the next handler if the tag did not match in the last catch block.
+    __ bind(block->try_info->catch_label);
+    block->try_info->catch_label = compilation_zone_->New<Label>();
+
+    __ cache_state()->Steal(block->try_info->catch_state);
+
+    // Load caught exception tag.
+    DEBUG_CODE_COMMENT("load caught exception tag");
+    DCHECK_EQ(__ cache_state()->stack_state.back().kind(), kRef);
+    GetExceptionTag(__ cache_state()->stack_state.back());
+    LiftoffRegList pinned;
+    LiftoffRegister caught_tag(kReturnRegister0);
+    pinned.set(caught_tag);
+
+    // Load immediate exception tag.
+    DEBUG_CODE_COMMENT("load expected exception tag");
+    Register imm_tag = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    LOAD_TAGGED_PTR_INSTANCE_FIELD(imm_tag, ExceptionsTable, pinned);
+    __ LoadTaggedPointer(
+        imm_tag, imm_tag, no_reg,
+        wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index), {});
+
+    DEBUG_CODE_COMMENT("compare tags");
+    Label caught;
+    __ emit_cond_jump(kEqual, &caught, kI32, imm_tag, kReturnRegister0);
+    // The tags don't match, merge the current state into the catch state and
+    // jump to the next handler.
+    __ MergeFullStackWith(block->try_info->catch_state, *__ cache_state());
+    __ emit_jump(block->try_info->catch_label);
+
+    __ bind(&caught);
+    if (env_->module->exceptions[imm.index].sig->parameter_count() > 0) {
+      unsupported(decoder, kExceptionHandling, "exception with parameters");
+    }
+    num_exceptions_++;
+    // TODO(thibaudm): Unpack exception.
   }
 
   void Delegate(FullDecoder* decoder, uint32_t depth, Control* block) {
@@ -1108,7 +1189,7 @@ class LiftoffCompiler {
       return;
     }
 
-    __ bind(&block->try_info->catch_label);
+    __ bind(block->try_info->catch_label);
     __ cache_state()->Steal(block->try_info->catch_state);
     num_exceptions_++;
   }
@@ -1135,7 +1216,15 @@ class LiftoffCompiler {
       c->label_state.InitMerge(*__ cache_state(), __ num_locals(),
                                c->end_merge.arity, c->stack_depth);
     }
-    __ MergeFullStackWith(c->label_state, *__ cache_state());
+    DCHECK(!c->is_try_catchall());
+    if (c->is_try_catch()) {
+      // Drop the implicit exception ref.
+      DCHECK_EQ(c->label_state.stack_height() + 1,
+                __ cache_state()->stack_height());
+      __ MergeStackWith(c->label_state, c->br_merge()->arity);
+    } else {
+      __ MergeFullStackWith(c->label_state, *__ cache_state());
+    }
     __ emit_jump(c->label.get());
     TraceCacheState(decoder);
   }
@@ -3772,7 +3861,7 @@ class LiftoffCompiler {
       current_try->try_info->catch_reached = true;
     }
     __ MergeStackWith(current_try->try_info->catch_state, 1);
-    __ emit_jump(&current_try->try_info->catch_label);
+    __ emit_jump(current_try->try_info->catch_label);
 
     __ bind(&skip_handler);
     __ cache_state()->Steal(skip_cache_state);
@@ -5628,6 +5717,14 @@ class LiftoffCompiler {
     __ LoadTaggedPointer(null, null, no_reg,
                          IsolateData::root_slot_offset(RootIndex::kNullValue),
                          pinned);
+  }
+
+  void LoadExceptionTagSymbol(Register dst, LiftoffRegList pinned) {
+    LOAD_INSTANCE_FIELD(dst, IsolateRoot, kSystemPointerSize, pinned);
+    uint32_t offset_imm =
+        IsolateData::root_slot_offset(RootIndex::kwasm_exception_tag_symbol);
+    __ Load(LiftoffRegister(dst), dst, no_reg, offset_imm,
+            LoadType::ForValueKind(kPointerValueType), pinned);
   }
 
   void MaybeEmitNullCheck(FullDecoder* decoder, Register object,
