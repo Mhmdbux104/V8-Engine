@@ -50,6 +50,23 @@
       "message": "Can you add a regression test based on the fuzzer test case?\n\nOtherwise LGTM.",
       "revId": "db1633daacc0b9c2b99949766b41dfaf5035c4ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24543a2_61922254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-08T08:44:19Z",
+      "side": 1,
+      "message": "Thanks for the fix! Same comment as Benedikt.",
+      "revId": "db1633daacc0b9c2b99949766b41dfaf5035c4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
