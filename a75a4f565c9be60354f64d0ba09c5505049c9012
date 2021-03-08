@@ -33,6 +33,23 @@
       "message": "I think I have addressed your feedback. Please let me know if you need anything else from me.",
       "revId": "a75a4f565c9be60354f64d0ba09c5505049c9012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1916f770_bb6831ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-08T10:30:05Z",
+      "side": 1,
+      "message": "lgtm,thx!",
+      "revId": "a75a4f565c9be60354f64d0ba09c5505049c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
