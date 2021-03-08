@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ffd673ae_fd5f2ec4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T07:36:03Z",
+      "side": 1,
+      "message": "This sentenced described the \"current\" status, where current was meant to describe how things were before this series of CLs landed. Clarified this now.",
+      "parentUuid": "c146777e_fd44eaaa",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "70552a17d5550fe6c8927f76a1a151ee2591552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "002801e8_872fe875",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-05T15:08:01Z",
       "side": 1,
       "message": "Beware, the |name_index| was an index of the respective Name value in the FixedArray\u0027s \"view\" of the NameDictionary object.",
+      "range": {
+        "startLine": 9003,
+        "startChar": 58,
+        "endLine": 9003,
+        "endChar": 68
+      },
+      "revId": "70552a17d5550fe6c8927f76a1a151ee2591552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c75d7b8_9bcee64e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9003,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-08T07:36:03Z",
+      "side": 1,
+      "message": "After doing the \"rollout\" of the Torque/CSA implementation, it seems to just work that all these indices change their meaning to \"entry in the SwissNameDictionary\" once we switch the SwissNameDictionary flag on.",
+      "parentUuid": "5875e4eb_af5749f6",
       "range": {
         "startLine": 9003,
         "startChar": 58,
