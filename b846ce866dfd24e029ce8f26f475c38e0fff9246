@@ -16,6 +16,23 @@
       "message": "Antoine, the *.out files for the messages tests also need to be updated as they hardcode line numbers.\n\nNot sure what\u0027s going on with that node failure, though...",
       "revId": "b846ce866dfd24e029ce8f26f475c38e0fff9246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b303c4b_df9565c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-08T19:10:03Z",
+      "side": 1,
+      "message": "The node failure is caused by the presence of --harmony-weak-refs in test/parallel/test-weakref.js causing node to exit with a return code of 1 instead of 0.\n\nThe version of node that v8 uses in its CI is manually maintained here: https://github.com/v8/node/\n\nWhat you need to do is the PR a fix in the most recent CI branch https://github.com/v8/node/tree/node-ci-2021-02-09 so you don\u0027t need to wait for an upstream fix to merge this CL. Additionally, a permanent fix should also be PR\u0027d upstream at https://github.com/nodejs/node.\n\nSorry there\u0027s so much fuss to remove a flag.",
+      "revId": "b846ce866dfd24e029ce8f26f475c38e0fff9246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
