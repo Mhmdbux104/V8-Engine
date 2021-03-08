@@ -69,6 +69,24 @@
       "parentUuid": "efa0910d_feaaa212",
       "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcdf9b5_a136cca2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-08T11:24:21Z",
+      "side": 1,
+      "message": "Agree with these changes. Speaking of: I don\u0027t understand these inconsistencies in the naming scheme. Is there a way to write this code without both camelcase and underscore names?",
+      "parentUuid": "c720f9cb_7ebce155",
+      "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
