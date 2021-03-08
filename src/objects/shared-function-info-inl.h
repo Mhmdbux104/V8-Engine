@@ -15,8 +15,11 @@
 #include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/templates.h"
+
+#if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -619,9 +622,42 @@ void SharedFunctionInfo::flush_baseline_data() {
 }
 
 bool SharedFunctionInfo::HasAsmWasmData() const {
+  // TODO(clemensb): #if out the whole method.
+#if V8_ENABLE_WEBASSEMBLY
   return function_data(kAcquireLoad).IsAsmWasmData();
+#else
+  return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
 }
 
+bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
+  // TODO(clemensb): #if out the whole method.
+#if V8_ENABLE_WEBASSEMBLY
+  return function_data(kAcquireLoad).IsWasmExportedFunctionData();
+#else
+  return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
+}
+
+bool SharedFunctionInfo::HasWasmJSFunctionData() const {
+  // TODO(clemensb): #if out the whole method.
+#if V8_ENABLE_WEBASSEMBLY
+  return function_data(kAcquireLoad).IsWasmJSFunctionData();
+#else
+  return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
+}
+
+bool SharedFunctionInfo::HasWasmCapiFunctionData() const {
+  // TODO(clemensb): #if out the whole method.
+#if V8_ENABLE_WEBASSEMBLY
+  return function_data(kAcquireLoad).IsWasmCapiFunctionData();
+#else
+  return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
+}
+
+#if V8_ENABLE_WEBASSEMBLY
 AsmWasmData SharedFunctionInfo::asm_wasm_data() const {
   DCHECK(HasAsmWasmData());
   return AsmWasmData::cast(function_data(kAcquireLoad));
@@ -632,6 +668,24 @@ void SharedFunctionInfo::set_asm_wasm_data(AsmWasmData data) {
          HasUncompiledData() || HasAsmWasmData());
   set_function_data(data, kReleaseStore);
 }
+
+const wasm::WasmModule* SharedFunctionInfo::wasm_module() const {
+  if (!HasWasmExportedFunctionData()) return nullptr;
+  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
+  const WasmInstanceObject& wasm_instance = function_data.instance();
+  const WasmModuleObject& wasm_module_object = wasm_instance.module_object();
+  return wasm_module_object.module();
+}
+
+const wasm::FunctionSig* SharedFunctionInfo::wasm_function_signature() const {
+  const wasm::WasmModule* module = wasm_module();
+  if (!module) return nullptr;
+  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
+  DCHECK_LT(function_data.function_index(), module->functions.size());
+  return module->functions[function_data.function_index()].sig;
+}
+
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 bool SharedFunctionInfo::HasBuiltinId() const {
   return function_data(kAcquireLoad).IsSmi();
@@ -725,34 +779,6 @@ void UncompiledData::InitAfterBytecodeFlush(
                          inferred_name);
   set_start_position(start_position);
   set_end_position(end_position);
-}
-
-bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
-  return function_data(kAcquireLoad).IsWasmExportedFunctionData();
-}
-
-bool SharedFunctionInfo::HasWasmJSFunctionData() const {
-  return function_data(kAcquireLoad).IsWasmJSFunctionData();
-}
-
-const wasm::WasmModule* SharedFunctionInfo::wasm_module() const {
-  if (!HasWasmExportedFunctionData()) return nullptr;
-  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
-  const WasmInstanceObject& wasm_instance = function_data.instance();
-  const WasmModuleObject& wasm_module_object = wasm_instance.module_object();
-  return wasm_module_object.module();
-}
-
-const wasm::FunctionSig* SharedFunctionInfo::wasm_function_signature() const {
-  const wasm::WasmModule* module = wasm_module();
-  if (!module) return nullptr;
-  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
-  DCHECK_LT(function_data.function_index(), module->functions.size());
-  return module->functions[function_data.function_index()].sig;
-}
-
-bool SharedFunctionInfo::HasWasmCapiFunctionData() const {
-  return function_data(kAcquireLoad).IsWasmCapiFunctionData();
 }
 
 HeapObject SharedFunctionInfo::script() const {
