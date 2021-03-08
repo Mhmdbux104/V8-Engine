@@ -16,6 +16,23 @@
       "message": "LGTM! (But I don\u0027t have the right to +1)",
       "revId": "91e8ed3e7f57df9721d6c471c076429e13ffc1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e74dc31_7bf3c0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-08T17:21:50Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "91e8ed3e7f57df9721d6c471c076429e13ffc1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
