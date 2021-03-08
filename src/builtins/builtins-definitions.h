@@ -47,12 +47,12 @@ namespace internal {
   /* ES6 section 9.4.1.1 [[Call]] ( thisArgument, argumentsList) */            \
   ASM(CallBoundFunction, CallTrampoline)                                       \
   /* ES6 section 7.3.12 Call(F, V, [argumentsList]) */                         \
-  ASM(Call_ReceiverIsNullOrUndefined, CallTrampoline)                          \
-  ASM(Call_ReceiverIsNotNullOrUndefined, CallTrampoline)                       \
-  ASM(Call_ReceiverIsAny, CallTrampoline)                                      \
   TFC(Call_ReceiverIsNullOrUndefined_Baseline, CallTrampoline_Baseline)        \
+  ASM(Call_ReceiverIsNullOrUndefined, CallTrampoline)                          \
   TFC(Call_ReceiverIsNotNullOrUndefined_Baseline, CallTrampoline_Baseline)     \
+  ASM(Call_ReceiverIsNotNullOrUndefined, CallTrampoline)                       \
   TFC(Call_ReceiverIsAny_Baseline, CallTrampoline_Baseline)                    \
+  ASM(Call_ReceiverIsAny, CallTrampoline)                                      \
   TFC(Call_ReceiverIsNullOrUndefined_WithFeedback,                             \
       CallTrampoline_WithFeedback)                                             \
   TFC(Call_ReceiverIsNotNullOrUndefined_WithFeedback,                          \
@@ -83,6 +83,7 @@ namespace internal {
   ASM(ConstructBoundFunction, JSTrampoline)                                    \
   ASM(ConstructedNonConstructable, JSTrampoline)                               \
   /* ES6 section 7.3.13 Construct (F, [argumentsList], [newTarget]) */         \
+  TFC(Construct_Baseline, Construct_Baseline)                                  \
   ASM(Construct, JSTrampoline)                                                 \
   ASM(ConstructVarargs, ConstructVarargs)                                      \
   TFC(ConstructWithSpread, ConstructWithSpread)                                \
@@ -93,7 +94,6 @@ namespace internal {
       ConstructWithArrayLike_WithFeedback)                                     \
   ASM(ConstructForwardVarargs, ConstructForwardVarargs)                        \
   ASM(ConstructFunctionForwardVarargs, ConstructForwardVarargs)                \
-  TFC(Construct_Baseline, Construct_Baseline)                                  \
   TFC(Construct_WithFeedback, Construct_WithFeedback)                          \
   ASM(JSConstructStubGeneric, Dummy)                                           \
   ASM(JSBuiltinsConstructStub, Dummy)                                          \
@@ -552,45 +552,45 @@ namespace internal {
   CPP(JsonStringify)                                                           \
                                                                                \
   /* ICs */                                                                    \
+  TFH(LoadICBaseline, LoadBaseline)                                            \
   TFH(LoadIC, LoadWithVector)                                                  \
   TFH(LoadIC_Megamorphic, LoadWithVector)                                      \
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
-  TFH(LoadICBaseline, LoadBaseline)                                            \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
-  TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \
+  TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
+  TFH(KeyedLoadICBaseline, LoadBaseline)                                       \
   TFH(KeyedLoadIC, LoadWithVector)                                             \
   TFH(KeyedLoadIC_Megamorphic, LoadWithVector)                                 \
   TFH(KeyedLoadICTrampoline, Load)                                             \
-  TFH(KeyedLoadICBaseline, LoadBaseline)                                       \
   TFH(KeyedLoadICTrampoline_Megamorphic, Load)                                 \
+  TFH(StoreGlobalICBaseline, StoreGlobalBaseline)                              \
   TFH(StoreGlobalIC, StoreGlobalWithVector)                                    \
   TFH(StoreGlobalICTrampoline, StoreGlobal)                                    \
-  TFH(StoreGlobalICBaseline, StoreGlobalBaseline)                              \
+  TFH(StoreICBaseline, StoreBaseline)                                          \
   TFH(StoreIC, StoreWithVector)                                                \
   TFH(StoreICTrampoline, Store)                                                \
-  TFH(StoreICBaseline, StoreBaseline)                                          \
+  TFH(KeyedStoreICBaseline, StoreBaseline)                                     \
   TFH(KeyedStoreIC, StoreWithVector)                                           \
   TFH(KeyedStoreICTrampoline, Store)                                           \
-  TFH(KeyedStoreICBaseline, StoreBaseline)                                     \
-  TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
   TFH(StoreInArrayLiteralICBaseline, StoreBaseline)                            \
+  TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
   TFH(LookupContextBaseline, LookupBaseline)                                   \
   TFH(LookupContextInsideTypeofBaseline, LookupBaseline)                       \
+  TFH(LoadGlobalICBaseline, LoadGlobalBaseline)                                \
   TFH(LoadGlobalIC, LoadGlobalWithVector)                                      \
+  TFH(LoadGlobalICInsideTypeofBaseline, LoadGlobalBaseline)                    \
   TFH(LoadGlobalICInsideTypeof, LoadGlobalWithVector)                          \
   TFH(LoadGlobalICTrampoline, LoadGlobal)                                      \
-  TFH(LoadGlobalICBaseline, LoadGlobalBaseline)                                \
   TFH(LoadGlobalICInsideTypeofTrampoline, LoadGlobal)                          \
-  TFH(LoadGlobalICInsideTypeofBaseline, LoadGlobalBaseline)                    \
   TFH(LookupGlobalICBaseline, LookupBaseline)                                  \
   TFH(LookupGlobalICInsideTypeofBaseline, LookupBaseline)                      \
-  TFH(CloneObjectIC, CloneObjectWithVector)                                    \
   TFH(CloneObjectICBaseline, CloneObjectBaseline)                              \
+  TFH(CloneObjectIC, CloneObjectWithVector)                                    \
   TFH(CloneObjectIC_Slow, CloneObjectWithVector)                               \
-  TFH(KeyedHasIC, LoadWithVector)                                              \
   TFH(KeyedHasICBaseline, LoadBaseline)                                        \
+  TFH(KeyedHasIC, LoadWithVector)                                              \
   TFH(KeyedHasIC_Megamorphic, LoadWithVector)                                  \
                                                                                \
   /* IterableToList */                                                         \
