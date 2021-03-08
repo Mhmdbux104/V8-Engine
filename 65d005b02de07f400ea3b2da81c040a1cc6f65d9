@@ -16,6 +16,23 @@
       "message": "PTAL.\nI\u0027d like to get this in ASAP to pacify ClusterFuzz. I\u0027ll add a small regression test separately, if that\u0027s okay with you.",
       "revId": "65d005b02de07f400ea3b2da81c040a1cc6f65d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cbd04c_93e383b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T10:39:22Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "65d005b02de07f400ea3b2da81c040a1cc6f65d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
