@@ -16,6 +16,159 @@
       "message": "PTAL",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9608ae0_0e027099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "Thanks, the overall approach looks good!\n\nSome comments below.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edbeccb_1270a913",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "Please add a comment that the exception will be passed in the first return register by the unwinder.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be879fa3_38e5ba21",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "I assume that this register cannot be in use yet, because landing pads are always emitted right after calls, right? Please also add a short comment (and maybe a DCHECK) to explain that.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4211d24f_10916df8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "This looks dangerous, as this is a fields used by the function body decoder itself. I would have assumed changes to validation if we directly modify it. Why is this safe to do?\nDo you think we could store this separately in the Liftoff-defined {Control} struct?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14075cc3_2d6f464b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "If the end_merge was not reached before, then this is the only path that reaches that merge point, right? Can\u0027t we just keep going with the current stack then, similar to what PopControl would do?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be15b72_6c809587",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "This is more \"end_index\" than \"next_index\", right?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90b4b95_1bfbf2b1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "Can this still happen after Jakob\u0027s fix? I think also the comment above (\"The decoder already has...\") is not valid any more.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea36cc0_49fc2cda",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "This should be outside of the for loop, no?\nCan\u0027t we just do all this before that loop anyway? I.e. adding num_exceptions to the \"end_index\" or however we want to call it, and increase num_exceptions right away.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12c655e_9a4fb7bb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-08T15:43:20Z",
+      "side": 1,
+      "message": "I assume you are storing the cache state here because it will be modified below, but I don\u0027t find where it is modified. Can you add a comment?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
