@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6addc76_7f1696f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:02:37Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66f3e66_bb400670",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-08T12:01:38Z",
       "side": 1,
       "message": "From a usage pov, would it make sense to get the overall size from the embedder and check internally that it is greater than sizeof(T)?",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "54e19aad2214a8d046e104491b7c0de27ebe7b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac15859_fc80c18b",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-08T12:02:37Z",
+      "side": 1,
+      "message": "Never mind. I missed that you\u0027re using the AdditionalBytes struct. I think it makes sense as is.",
+      "parentUuid": "d66f3e66_bb400670",
       "range": {
         "startLine": 58,
         "startChar": 10,
