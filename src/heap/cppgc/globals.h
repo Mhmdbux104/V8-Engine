@@ -30,9 +30,7 @@ enum class AccessMode : uint8_t { kNonAtomic, kAtomic };
 // This means that any scalar type with stricter alignment requirements (in
 // practice: long double) cannot be used unrestricted in garbage-collected
 // objects.
-//
-// Note: We use the same allocation granularity on 32-bit and 64-bit systems.
-constexpr size_t kAllocationGranularity = 8;
+constexpr size_t kAllocationGranularity = alignof(double);
 constexpr size_t kAllocationMask = kAllocationGranularity - 1;
 
 constexpr size_t kPageSizeLog2 = 17;
