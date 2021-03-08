@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639f6a25_4175c179",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "Unnecessary",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 4
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c469dec9_f395bc47",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "What does this now verify? Is it only for verifying heap consistency?\n\nMaybe a less surprising way to organize this could be to have TestSequence hold both CSATestRunner and RuntimeTestRunner, always execute the same operations, and also verify the results.\n\nNow TestSequence\u003cCSATestRunner\u003e executes both and does the verification between them and.. I\u0027m not sure what TestSequence\u003cRuntimeTestRunner\u003e does.",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fed0cd6_b6acc075",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "Based on these classes \u0026 high level comments I had a misconception that there\u0027s a RuntimeTestRunner and a CSATestRunner, and the test commandeers both:\n\nruntime_runner-\u003eAdd(...);\ncsa_runner-\u003eAdd(...);\nCheckEquals(runtime_runner.table, csa_runner.table);\n\nbut this is not how it is, since the CSATestRunner holds a RuntimeTestRunner... -\u003e Could you clarify that in the comments?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 76
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293d1bdf_750539c9",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "Style: private members should end with _ (here and below)",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d873f47_53bfbb55",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "This name could be more descriptive; I saw it later when reading the test and had no idea what it is... (also why \"rtt\" and not \"rtr\"?)",
+      "range": {
+        "startLine": 150,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe04593_df7aad0b",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-08T14:05:47Z",
+      "side": 1,
+      "message": "Surprising formatting; did git cl format allow this? Did it produce it? (Here and below)",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 5
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
