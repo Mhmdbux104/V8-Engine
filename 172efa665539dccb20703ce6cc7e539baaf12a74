@@ -33,6 +33,24 @@
       "message": "I think \"isolate slot\" is not a common term. What about \"immutable constant\"?\nAlso, the \"name_camelcase\" is not always camelcase. Should we call it \"root_index_name\" and \"factory_method\" instead?",
       "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa0910d_feaaa212",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-08T09:54:58Z",
+      "side": 1,
+      "message": "Why not simply LoadRoot? Since it loads RootIndex::kFoo.",
+      "parentUuid": "d2f4300c_4500b30e",
+      "revId": "172efa665539dccb20703ce6cc7e539baaf12a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
