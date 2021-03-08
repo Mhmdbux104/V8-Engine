@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f189f2_36a79102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-08T16:10:54Z",
+      "side": 1,
+      "message": "Hi Mythri, PTAL at this one too. Thanks!",
+      "revId": "01731b85040ca3e755f6bbb47ade33aeb11c5ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
