@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f5dd0bd_45191868",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "Thanks, this is better. We should pick another name for the field though, to make it more obvious whether the field in ControlBase or the field in Liftoff\u0027s Control is being accessed. Maybe it would even be nicer to just store \"num_exceptions\" there?",
+      "parentUuid": "1f43c55f_c3aa6f36",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14075cc3_2d6f464b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -210,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e5f89c_db901b77",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0312e00a_7ef7c1a2",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90b4b95_1bfbf2b1",
@@ -241,6 +277,24 @@
       "side": 1,
       "message": "Right, I actually hit that issue but that must have been before rebasing on Jakob\u0027s fix. Seems to work without it now. :)",
       "parentUuid": "e90b4b95_1bfbf2b1",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bab2e1_6f4a0c19",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "287fe293_cf54ddea",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -280,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9cf526_4af78192",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "Nice, looks much simper now!",
+      "parentUuid": "ce269a3e_33ef2708",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12c655e_9a4fb7bb",
@@ -311,6 +383,24 @@
       "side": 1,
       "message": "It is modified by PushException(). However this is the only modification, so I simplified it now to just drop the top value after the handler.",
       "parentUuid": "e12c655e_9a4fb7bb",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2297dce_0e0d3166",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "ebefd0cb_44802b25",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

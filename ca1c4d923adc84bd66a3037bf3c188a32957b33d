@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea22545_63e5019b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "I you want to be modern, you could replace this by:\n  auto* dropped \u003d cache_state_.stack_state.begin() + depth;\n  std::copy(dropped + 1, cache_state_.stack_state.end(), dropped);\n\nYou could also use {dropped} instead of {slot} above, to save another line.",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 3
+      },
+      "revId": "ca1c4d923adc84bd66a3037bf3c188a32957b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70af302_404a68d2",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "This can be simplified to \"cache_state_.is_free(reg)\".",
+      "revId": "ca1c4d923adc84bd66a3037bf3c188a32957b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b50142b_824048a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T11:01:53Z",
+      "side": 1,
+      "message": "I would recommend just dropping this condition, and always set \"exception \u003d false;\".",
+      "revId": "ca1c4d923adc84bd66a3037bf3c188a32957b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
