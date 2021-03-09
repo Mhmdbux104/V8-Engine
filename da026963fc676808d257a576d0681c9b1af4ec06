@@ -33,6 +33,24 @@
       "message": "I don\u0027t think this is where we should be creating a WorkerThreadRuntimeCallStatsScope, these should only really be being created at top-level tasks that are run on background/worker threads. Could we instead have a runtime call stats table being stashed in the LocalIsolate when it is created and using that instead?",
       "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382c91b2_f2b701cf",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-09T12:19:20Z",
+      "side": 1,
+      "message": "Sorry, Nico, I was confused here. I thought worker_thread_runtime_call_stats() would be a drop-in replacement for runtime_call_stats() without WorkerThreadRuntimeCallStatsScope.\n\nI agree with Ross that WorkerThreadRuntimeCallStatsScope has too much overhead and we should create it at the top-level task.",
+      "parentUuid": "f4dd0f7c_778c7ecc",
+      "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
