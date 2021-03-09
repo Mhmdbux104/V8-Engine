@@ -16,6 +16,92 @@
       "message": "Hi Georg (and Santiago on \u0027cc),\nHere is a CL that moves boilerplate migration out to code finalization.\nIf boilerplates need to be migrated, the compile will be aborted, but all will be visited.\nI\u0027ll have to verify that performance is not affected.\nThanks,\n--Michael",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdc2a11_943bc4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-09T09:52:33Z",
+      "side": 1,
+      "message": "Thanks Michael!\nI have some drive-by comments",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6000f8e0_a7348e7d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-09T09:52:33Z",
+      "side": 1,
+      "message": "drive-by comment: Could we potentially have duplicates here? If so, maybe a ZoneSet might be better to not add the same boilerplate twice to the compilation dependencies.\nOn the other hand, it is also possible that we would also add the same boilerplate twice, in different calls to IsFastLiteralHelper, so maybe the ZoneSet is not really addressing the `issue`",
+      "range": {
+        "startLine": 938,
+        "startChar": 25,
+        "endLine": 938,
+        "endChar": 35
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5182f933_f1594835",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-09T09:52:33Z",
+      "side": 1,
+      "message": "Drive-by: Move downwards of the max_depth check in 948. Reason: Closer to the uses and we might avoid a GetIsolate call.",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 53
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fd4d6f_8bd7ae56",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-09T09:52:33Z",
+      "side": 1,
+      "message": "AllocationSiteRef::IsFastLiteral[1] calls IsInlinableFastLiteral (this method). AllocationSiteRef::IsFastLiteral will be eventually moved to the background, so this record of dependencies will happen on the background. Do we need to add this dependency \"OffTheRecord\"[2] and record it later? Or maybe add some synchronization somehow?\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3151;drc\u003da3ad3529610189bd927975c653d24310cde37ecd\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/compilation-dependencies.h;l\u003d104;drc\u003dc61832985a0d77ff5d86ce4f93e8ce72ca09f143",
+      "range": {
+        "startLine": 1022,
+        "startChar": 30,
+        "endLine": 1022,
+        "endChar": 54
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
