@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e41d8b_2921cf72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-09T10:36:03Z",
+      "side": 1,
+      "message": "PTAL. Switching now a bit more aggressively now since there were no initial problems and all data is looking good so far.",
+      "revId": "336f7689f01df073f3e64ddf523f2f08d7bfa77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f515e1_d80d1f26",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-09T10:36:03Z",
+      "side": 1,
+      "message": "This is a bit hacky. The ones without this parameter use recipe v8 (first set later within v8_builder). The parameter is used to overwrite this default.",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 38
+      },
+      "revId": "336f7689f01df073f3e64ddf523f2f08d7bfa77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
