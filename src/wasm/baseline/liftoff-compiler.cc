@@ -3693,11 +3693,12 @@ class LiftoffCompiler {
     DCHECK_NOT_NULL(current_try->try_info);
     if (!current_try->try_info->catch_reached) {
       current_try->try_info->catch_state.InitMerge(
-          *__ cache_state(), __ num_locals(), 0,
+          *__ cache_state(), __ num_locals(), current_try->br_merge()->arity,
           current_try->try_info->catch_state.stack_height());
       current_try->try_info->catch_reached = true;
     }
-    __ MergeStackWith(current_try->try_info->catch_state, 0);
+    __ MergeStackWith(current_try->try_info->catch_state,
+                      current_try->br_merge()->arity);
     __ emit_jump(&current_try->try_info->catch_label);
 
     __ bind(&skip_handler);
