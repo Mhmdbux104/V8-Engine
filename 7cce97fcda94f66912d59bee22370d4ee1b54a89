@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "7cce97fcda94f66912d59bee22370d4ee1b54a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b66b0a_08221ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-09T18:04:32Z",
+      "side": 1,
+      "message": "Looks like this has to be landed manually. Going for that option.",
+      "revId": "7cce97fcda94f66912d59bee22370d4ee1b54a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
