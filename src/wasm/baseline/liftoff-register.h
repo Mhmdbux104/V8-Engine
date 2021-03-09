@@ -153,7 +153,8 @@ class LiftoffRegister {
 
  public:
   explicit LiftoffRegister(Register reg) : LiftoffRegister(reg.code()) {
-    DCHECK_NE(0, kLiftoffAssemblerGpCacheRegs & reg.bit());
+    DCHECK(0 != (kLiftoffAssemblerGpCacheRegs & reg.bit()) ||
+           reg == kContextRegister);
     DCHECK_EQ(reg, gp());
   }
   explicit LiftoffRegister(DoubleRegister reg)
