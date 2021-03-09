@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc6f3ec_d8c3cadd",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edbeccb_1270a913",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be879fa3_38e5ba21",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-08T15:43:20Z",
       "side": 1,
       "message": "I assume that this register cannot be in use yet, because landing pads are always emitted right after calls, right? Please also add a short comment (and maybe a DCHECK) to explain that.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c57af7e_defc7a5e",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be879fa3_38e5ba21",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f43c55f_c3aa6f36",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "You\u0027re right, and I guess there are just no tests where this triggers a validation failure which is surprising. Moved to the Liftoff Control.",
+      "parentUuid": "4211d24f_10916df8",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14075cc3_2d6f464b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -99,6 +153,24 @@
       "writtenOn": "2021-03-08T15:43:20Z",
       "side": 1,
       "message": "If the end_merge was not reached before, then this is the only path that reaches that merge point, right? Can\u0027t we just keep going with the current stack then, similar to what PopControl would do?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d10c1c7_849a0984",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "Not quite because we still need to drop the exception, but it\u0027s true that a full merge is not necessary. I changed it to only remove the exception stack slot.\nAlso added a test for this, which requires making the catch opcode unreachable to skip the first merge.",
+      "parentUuid": "14075cc3_2d6f464b",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0312e00a_7ef7c1a2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "Changed. FWIW I meant it as \"stack index of the next control\". But end_index sounds equally good to me.",
+      "parentUuid": "8be15b72_6c809587",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e90b4b95_1bfbf2b1",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -133,6 +223,24 @@
       "writtenOn": "2021-03-08T15:43:20Z",
       "side": 1,
       "message": "Can this still happen after Jakob\u0027s fix? I think also the comment above (\"The decoder already has...\") is not valid any more.",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287fe293_cf54ddea",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "Right, I actually hit that issue but that must have been before rebasing on Jakob\u0027s fix. Seems to work without it now. :)",
+      "parentUuid": "e90b4b95_1bfbf2b1",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce269a3e_33ef2708",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "I simplified the whole num_exceptions logic now. I did this before I included the exception count directly in each block stack depth, but now that it\u0027s included already this is not necessary.",
+      "parentUuid": "0ea36cc0_49fc2cda",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12c655e_9a4fb7bb",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -167,6 +293,24 @@
       "writtenOn": "2021-03-08T15:43:20Z",
       "side": 1,
       "message": "I assume you are storing the cache state here because it will be modified below, but I don\u0027t find where it is modified. Can you add a comment?",
+      "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebefd0cb_44802b25",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T09:50:32Z",
+      "side": 1,
+      "message": "It is modified by PushException(). However this is the only modification, so I simplified it now to just drop the top value after the handler.",
+      "parentUuid": "e12c655e_9a4fb7bb",
       "revId": "c9ec9f43dde0a22e3ffc588ba22c7f50ccee1451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
