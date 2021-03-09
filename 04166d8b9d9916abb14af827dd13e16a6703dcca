@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008816282",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2727167?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a6077ed_98408150",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-09T15:53:35Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "04166d8b9d9916abb14af827dd13e16a6703dcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008816282",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2727167?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e3562245_765fa7f5",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-09T15:53:35Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 347,
+        "startChar": 31,
+        "endLine": 347,
+        "endChar": 36
+      },
+      "revId": "04166d8b9d9916abb14af827dd13e16a6703dcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008816282",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2727167?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b92a334a_bcfd0ba6",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-09T15:53:35Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 589,
+        "startChar": 41,
+        "endLine": 589,
+        "endChar": 46
+      },
+      "revId": "04166d8b9d9916abb14af827dd13e16a6703dcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008816282",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2727167?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa7d0241_f7c0e23c",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-09T15:53:35Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 604,
+        "startChar": 26,
+        "endLine": 604,
+        "endChar": 31
+      },
+      "revId": "04166d8b9d9916abb14af827dd13e16a6703dcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
