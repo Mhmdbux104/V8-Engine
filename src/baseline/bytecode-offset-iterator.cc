@@ -21,12 +21,32 @@ BytecodeOffsetIterator::BytecodeOffsetIterator(Handle<ByteArray> mapping_table,
                       ? LocalHeap::Current()
                       : Isolate::Current()->main_thread_local_heap()) {
   local_heap_->AddGCEpilogueCallback(UpdatePointersCallback, this);
-  current_pc_start_offset_ = ReadPosition();
-  current_pc_end_offset_ = current_pc_start_offset_ + ReadPosition();
+#ifdef DEBUG
+  // Allocations are safe in the hanldified version.
+  no_gc.Release();
+#endif
+  Initialize();
+}
+
+BytecodeOffsetIterator::BytecodeOffsetIterator(ByteArray mapping_table,
+                                               BytecodeArray bytecodes)
+    : data_start_address_(mapping_table.GetDataStartAddress()),
+      data_length_(mapping_table.length()),
+      current_index_(0),
+      bytecode_iterator_(bytecodes),
+      local_heap_(nullptr) {
+  Initialize();
 }
 
 BytecodeOffsetIterator::~BytecodeOffsetIterator() {
-  local_heap_->RemoveGCEpilogueCallback(UpdatePointersCallback, this);
+  if (!mapping_table_.is_null()) {
+    local_heap_->RemoveGCEpilogueCallback(UpdatePointersCallback, this);
+  }
+}
+
+void BytecodeOffsetIterator::Initialize() {
+  current_pc_start_offset_ = ReadPosition();
+  current_pc_end_offset_ = current_pc_start_offset_ + ReadPosition();
 }
 
 void BytecodeOffsetIterator::UpdatePointers() {

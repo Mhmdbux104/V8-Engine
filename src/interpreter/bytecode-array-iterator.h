@@ -12,15 +12,13 @@
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
+#include "src/objects/code.h"
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
 namespace internal {
-
-class BytecodeArray;
-
 namespace interpreter {
 
 class BytecodeArrayIterator;
@@ -69,8 +67,11 @@ class V8_EXPORT_PRIVATE JumpTableTargetOffsets final {
 
 class V8_EXPORT_PRIVATE BytecodeArrayIterator {
  public:
-  BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array,
-                        int initial_offset = 0);
+  explicit BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array,
+                                 int initial_offset = 0);
+  // Non-handlified version for use when no GC can happen.
+  explicit BytecodeArrayIterator(BytecodeArray bytecode_array,
+                                 int initial_offset = 0);
   ~BytecodeArrayIterator();
 
   BytecodeArrayIterator(const BytecodeArrayIterator&) = delete;
@@ -98,7 +99,11 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
     return static_cast<int>(cursor_ - start_ - prefix_size_);
   }
   OperandScale current_operand_scale() const { return operand_scale_; }
-  Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
+
+  BytecodeArray bytecode_array() const {
+    return bytecode_array_handle_.is_null() ? bytecode_array_
+                                            : *bytecode_array_handle_;
+  }
 
   uint32_t GetFlagOperand(int operand_index) const;
   uint32_t GetUnsignedImmediateOperand(int operand_index) const;
@@ -170,7 +175,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
     }
   }
 
-  Handle<BytecodeArray> bytecode_array_;
+  Handle<BytecodeArray> bytecode_array_handle_;
+  BytecodeArray bytecode_array_;
   uint8_t* start_;
   uint8_t* end_;
   // The cursor always points to the active bytecode. If there's a prefix, the
@@ -179,6 +185,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   OperandScale operand_scale_;
   int prefix_size_;
   LocalHeap* const local_heap_;
+  DISALLOW_GARBAGE_COLLECTION(no_gc)
 };
 
 }  // namespace interpreter
