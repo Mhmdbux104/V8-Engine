@@ -37,6 +37,211 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de71d22f_d9988f33",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "See my comment in the header.",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68756fb_97c06b7d",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "I believe all dependencies work with Refs at the moment, let\u0027s stick with that for now, i.e. take JSObjectRef here.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8b826f_5cf660dd",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Let\u0027s make the isolate use explicit by having Cleanup take it as argument instead of storing it when still on the background.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc666418_a73449fa",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Hmm we also need to guarantee that the current map is still the one we compiled for. If you use JSObjectRef above then that Ref will contain the map we compiled for and you can check against the current map here. But the code that records the dependency should also use the JSObjectRef instead of reading the map directly. Perhaps something to chat about.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b092a85e_7774fc5a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Maybe even MigrateInstance?",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a798d5a1_9154ff34",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Please put a SLOW_DCHECK(IsValid()); in here for consistency and extra safety.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595242d2_e2effc06",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651d711a_2fb289ac",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Let\u0027s do\n\nif (!dep-\u003eIsValid()) dep-\u003eCleanup();\n\nand then do have a DCHECK(!IsValid()) in Cleanup.\n\nI think that makes for a nicer contract.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840e9f2b_9f98c04a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "We only need to do that when CanBeDeprecated is true.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0682e114_324299bf",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "How about DependOnMapNotDeprecated or DependOnNoMigrationNeeded similar? The fact that we do migrate when we abort compilation is an implementation detail if I understand correctly.\n\nIt also sounds like this might be useful even for non-boilerplate JSObjects and from what I can tell the implementation isn\u0027t specific to boilerplates, so I\u0027d call the argument \"object\".",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbac136f_f22d3620",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "Cleanup sounds a bit like it gets called in any case. How about Abort()?",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6000f8e0_a7348e7d",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -100,6 +305,23 @@
         "endLine": 1022,
         "endChar": 54
       },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734cd266_e4287145",
+        "filename": "test/mjsunit/compiler/test-literal-map-migration.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T13:07:05Z",
+      "side": 1,
+      "message": "2021",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
