@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "cd1188284a20015288f4ef1a1ee474e962cb3070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6f1940_a783083b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-03-09T09:30:01Z",
+      "side": 1,
+      "message": "I can\u0027t tell what consequences this change will have. Can we have a flag for this? That way, we can easily disable this if we need to.\n\nAlso, if the flag is turned off, some use constraints that were working before will not be working anymore. How do we make sure that the flag can be safely turned off?",
+      "revId": "cd1188284a20015288f4ef1a1ee474e962cb3070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
