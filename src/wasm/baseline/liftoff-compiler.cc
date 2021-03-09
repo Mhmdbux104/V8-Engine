@@ -1065,12 +1065,16 @@ class LiftoffCompiler {
     PushControl(block);
   }
 
-  // Load the exception tag in {kReturnRegister0}.
-  void GetExceptionTag(LiftoffAssembler::VarState& exception) {
+  // Load the property in {kReturnRegister0}.
+  void GetExceptionProperty(LiftoffAssembler::VarState& exception,
+                            RootIndex root_index) {
+    DCHECK(root_index == RootIndex::kwasm_exception_tag_symbol ||
+           root_index == RootIndex::kwasm_exception_values_symbol);
+
     LiftoffRegList pinned;
     LiftoffRegister tag_symbol_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadExceptionTagSymbol(tag_symbol_reg.gp(), pinned);
+    LoadExceptionSymbol(tag_symbol_reg.gp(), pinned, root_index);
     LiftoffRegister context_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LOAD_TAGGED_PTR_INSTANCE_FIELD(context_reg.gp(), NativeContext, pinned);
@@ -1116,7 +1120,8 @@ class LiftoffCompiler {
 
     DEBUG_CODE_COMMENT("load caught exception tag");
     DCHECK_EQ(__ cache_state()->stack_state.back().kind(), kRef);
-    GetExceptionTag(__ cache_state()->stack_state.back());
+    GetExceptionProperty(__ cache_state()->stack_state.back(),
+                         RootIndex::kwasm_exception_tag_symbol);
     LiftoffRegList pinned;
     LiftoffRegister caught_tag(kReturnRegister0);
     pinned.set(caught_tag);
@@ -1137,10 +1142,8 @@ class LiftoffCompiler {
     __ emit_jump(block->try_info->catch_label);
 
     __ bind(&caught);
-    if (env_->module->exceptions[imm.index].sig->parameter_count() > 0) {
-      // TODO(thibaudm): Unpack exception.
-      unsupported(decoder, kExceptionHandling, "exception with parameters");
-    }
+    GetExceptionValues(decoder, __ cache_state()->stack_state.back(),
+                       imm.exception);
   }
 
   void Delegate(FullDecoder* decoder, uint32_t depth, Control* block) {
@@ -3820,12 +3823,50 @@ class LiftoffCompiler {
         tmp_reg, pinned, LiftoffAssembler::kSkipWriteBarrier);
   }
 
+  void Load32BitExceptionValue(LiftoffRegister dst,
+                               LiftoffRegister values_array, uint32_t* index,
+                               LiftoffRegList pinned) {
+    LiftoffRegister upper = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    __ LoadTaggedSignedAsInt32(
+        upper, values_array.gp(),
+        wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(*index), pinned);
+    (*index)++;
+    __ emit_i32_shli(upper.gp(), upper.gp(), 16);
+    __ LoadTaggedSignedAsInt32(
+        dst, values_array.gp(),
+        wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(*index), pinned);
+    (*index)++;
+    __ emit_i32_or(dst.gp(), upper.gp(), dst.gp());
+  }
+
   void StoreExceptionValue(ValueType type, Register values_array,
                            int* index_in_array, LiftoffRegList pinned) {
     // TODO(clemensb): Handle more types.
     DCHECK_EQ(kWasmI32, type);
     LiftoffRegister value = pinned.set(__ PopToRegister(pinned));
     Store32BitExceptionValue(values_array, index_in_array, value.gp(), pinned);
+  }
+
+  void GetExceptionValues(FullDecoder* decoder,
+                          LiftoffAssembler::VarState& exception_var,
+                          const WasmException* exception) {
+    LiftoffRegList pinned;
+    DEBUG_CODE_COMMENT("get exception values");
+    GetExceptionProperty(exception_var,
+                         RootIndex::kwasm_exception_values_symbol);
+    LiftoffRegister values_array(kReturnRegister0);
+    uint32_t index = 0;
+    const WasmExceptionSig* sig = exception->sig;
+    for (size_t i = 0; i < sig->parameter_count(); ++i) {
+      if (sig->GetParam(i) != kWasmI32) {
+        unsupported(decoder, kExceptionHandling,
+                    "unsupported type in exception payload");
+      }
+      LiftoffRegister value = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      Load32BitExceptionValue(value, values_array, &index, pinned);
+      __ PushRegister(kI32, value);
+    }
+    DCHECK_EQ(index, WasmExceptionPackage::GetEncodedSize(exception));
   }
 
   void EmitLandingPad(FullDecoder* decoder) {
@@ -5710,10 +5751,10 @@ class LiftoffCompiler {
                          pinned);
   }
 
-  void LoadExceptionTagSymbol(Register dst, LiftoffRegList pinned) {
+  void LoadExceptionSymbol(Register dst, LiftoffRegList pinned,
+                           RootIndex root_index) {
     LOAD_INSTANCE_FIELD(dst, IsolateRoot, kSystemPointerSize, pinned);
-    uint32_t offset_imm =
-        IsolateData::root_slot_offset(RootIndex::kwasm_exception_tag_symbol);
+    uint32_t offset_imm = IsolateData::root_slot_offset(root_index);
     __ Load(LiftoffRegister(dst), dst, no_reg, offset_imm,
             LoadType::ForValueKind(kPointerValueType), pinned);
   }
