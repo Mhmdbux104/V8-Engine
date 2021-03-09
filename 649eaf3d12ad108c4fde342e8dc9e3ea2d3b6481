@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f703e323_a1cbaef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-09T15:31:59Z",
+      "side": 1,
+      "message": "Andreas: PTAL.\n\nMichael: Please give OWNERS\u0027 approval for gni/.",
+      "revId": "649eaf3d12ad108c4fde342e8dc9e3ea2d3b6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
