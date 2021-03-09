@@ -1254,6 +1254,14 @@ class V8_NODISCARD WorkerThreadRuntimeCallStatsScope final {
  public:
   explicit WorkerThreadRuntimeCallStatsScope(
       WorkerThreadRuntimeCallStats* off_thread_stats);
+  WorkerThreadRuntimeCallStatsScope(const WorkerThreadRuntimeCallStatsScope&) =
+      delete;
+  WorkerThreadRuntimeCallStatsScope& operator=(
+      const WorkerThreadRuntimeCallStatsScope&) = delete;
+  WorkerThreadRuntimeCallStatsScope(WorkerThreadRuntimeCallStatsScope&& other)
+      V8_NOEXCEPT;
+  WorkerThreadRuntimeCallStatsScope& operator=(
+      WorkerThreadRuntimeCallStatsScope&& other) V8_NOEXCEPT;
   ~WorkerThreadRuntimeCallStatsScope();
 
   RuntimeCallStats* Get() const { return table_; }
