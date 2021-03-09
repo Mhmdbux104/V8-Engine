@@ -192,6 +192,13 @@ class BasicCrossThreadPersistent final : public PersistentBase,
     const void* old_value = GetValue();
     if (IsValid(old_value)) {
       PersistentRegionLock guard;
+      old_value = GetValue();
+      // The fast path check (IsValid()) does not acquire the lock. Reload
+      // the value to ensure the reference has not been cleared.
+      if (!IsValid(old_value)) {
+        CPPGC_DCHECK(!GetNode());
+        return;
+      }
       CrossThreadPersistentRegion& region =
           this->GetPersistentRegion(old_value);
       region.FreeNode(GetNode());
@@ -277,6 +284,13 @@ class BasicCrossThreadPersistent final : public PersistentBase,
     const void* old_value = GetValue();
     if (IsValid(old_value)) {
       PersistentRegionLock guard;
+      old_value = GetValue();
+      // The fast path check (IsValid()) does not acquire the lock. Reload
+      // the value to ensure the reference has not been cleared.
+      if (!IsValid(old_value)) {
+        CPPGC_DCHECK(!GetNode());
+        return;
+      }
       CrossThreadPersistentRegion& region =
           this->GetPersistentRegion(old_value);
       if (IsValid(ptr) && (&region == &this->GetPersistentRegion(ptr))) {
