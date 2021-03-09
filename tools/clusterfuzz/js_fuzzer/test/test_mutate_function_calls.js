@@ -37,7 +37,7 @@ describe('Mutate functions', () => {
 
   it('is robust without available functions', () => {
     // This chooses replacing fuctions.
-    sandbox.stub(random, 'random').callsFake(() => { return 0.4; });
+    sandbox.stub(random, 'random').callsFake(() => { return 0.3; });
 
     // We just ensure here that mutating this file doesn't throw.
     loadAndMutate('mutate_function_call.js');
@@ -45,12 +45,22 @@ describe('Mutate functions', () => {
 
   it('optimizes functions in V8', () => {
     // This omits function replacement and chooses V8 optimizations.
-    sandbox.stub(random, 'random').callsFake(() => { return 0.6; });
+    sandbox.stub(random, 'random').callsFake(() => { return 0.5; });
 
     const source = loadAndMutate('mutate_function_call.js');
     const mutated = sourceHelpers.generateCode(source);
     helpers.assertExpectedResult(
         'mutate_function_call_expected.js', mutated);
+  });
+
+  it('compiles functions in V8 to baseline', () => {
+    // This chooses V8 deoptimization.
+    sandbox.stub(random, 'random').callsFake(() => { return 0.7; });
+
+    const source = loadAndMutate('mutate_function_call.js');
+    const mutated = sourceHelpers.generateCode(source);
+    helpers.assertExpectedResult(
+        'mutate_function_call_baseline_expected.js', mutated);
   });
 
   it('deoptimizes functions in V8', () => {
