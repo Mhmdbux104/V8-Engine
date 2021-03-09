@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd53a43_788d3f85",
+        "filename": "test/unittests/heap/cppgc/marker-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-09T20:56:01Z",
+      "side": 1,
+      "message": "I think you want kNoHeapPointers here, otherwise you will see `storage` on the stack and find the object in `sotrage.object()` through stack scanning instead of by conservatively marking not fully constructed objects.",
+      "range": {
+        "startLine": 325,
+        "startChar": 53,
+        "endLine": 325,
+        "endChar": 76
+      },
+      "revId": "2b4adb199cb6631dc424f6f78de61415c3ede7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
