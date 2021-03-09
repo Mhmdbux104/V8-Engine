@@ -16,6 +16,29 @@
       "message": "PTAL, following the steps you described in https://docs.google.com/document/d/13c-xXmFOMcpUQNqo66XWQt3u46TsBjXrHrh4c045l-A/edit?disco\u003dAAAAH5w8ptM",
       "revId": "c5e021fb04922274f963b27b37592e7226163018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4969a5_c64e320e",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/function_call_mutator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-09T11:04:31Z",
+      "side": 1,
+      "message": "This seems a no-op. Note to self: This whole file deserves some re-design by now.\n\nFor now, maybe just give this an ounce of probability, maybe switch to 0.75?\n\nFor the code below maybe also add a test case like this one:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/clusterfuzz/js_fuzzer/test_data/mutate_function_call_expected.js\n\nE.g. copy this one:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/clusterfuzz/js_fuzzer/test/test_mutate_function_calls.js;l\u003d46\n(with a different fake prob that matches the choice above)\n\nThe expectations are generated with:\nhttps://chromium.googlesource.com/v8/v8.git/+/5c86b9ed5fdab5a53c326ae37b77effcef0b67ff/tools/clusterfuzz/js_fuzzer/README.md#development\n\n(Optionally, just drop changes in this file entirely and make me a TODO. The fuzzers will already pick up existing calls to this % function in existing test cases and manipulate them or the code around them)",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "c5e021fb04922274f963b27b37592e7226163018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
