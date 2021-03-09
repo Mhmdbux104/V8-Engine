@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e6bcea_ea12fa7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T19:23:08Z",
+      "side": 1,
+      "message": "Can we add this as a cctest (in test-run-wasm.cc) instead?",
+      "revId": "54d23bcfdb8f855f1a92edf9b3df28023360bd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a53b0b_08fb73df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T19:23:08Z",
+      "side": 1,
+      "message": "LGTM. A reproducer would be nice, and should be easy to add as a cctest, no?",
+      "revId": "54d23bcfdb8f855f1a92edf9b3df28023360bd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
