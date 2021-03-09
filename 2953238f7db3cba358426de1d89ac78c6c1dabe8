@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581cbc33_fa1a8a2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T18:24:30Z",
+      "side": 1,
+      "message": "Adding Jakob for advice on the property lookup, in particular if it\u0027s possible to remove the context parameter.",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44217d41_18b44610",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T18:24:30Z",
+      "side": 1,
+      "message": "We should not really need the context for the property lookup. We know that the property must exist exactly at that object.\nCan you try skipping the context from the whole WasmGetOwnProperty builtin, and maybe using a null context instead? I think you can use kNoContext in torque, I just don\u0027t know how that works with the \"implicit context\".",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce182fdd_bc695f05",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T18:24:30Z",
+      "side": 1,
+      "message": "Is this is the only reason to allocate the label in the Zone again, you should be able to replace this by:\nnew (block-\u003etry_info-\u003ecatch_label) Label();\n\nAlternatively, there are \"Unuse\" and \"UnuseNear\" methods which should reset a label to its initial state.",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd04a1c_c7842c88",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-09T18:24:30Z",
+      "side": 1,
+      "message": "The problem with this change is that the bit representation for LiftoffRegister is computed based on the registers it needs to be able to hold. So maybe we are lucky and we can encode the kContextRegister without conflicts, but this can easily break (or break for exotic platforms).\nHopefully we can remove the context from WasmGetOwnProperty, then we won\u0027t have this problem.",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
