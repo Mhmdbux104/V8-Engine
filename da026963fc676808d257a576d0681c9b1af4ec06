@@ -16,6 +16,23 @@
       "message": "Ross can you please take a look at src/logging/counters.*. Had to make WorkerThreadRuntimeCallStatsScope move-constructible to use it in a base::Optional.",
       "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dd0f7c_778c7ecc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-09T09:59:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this is where we should be creating a WorkerThreadRuntimeCallStatsScope, these should only really be being created at top-level tasks that are run on background/worker threads. Could we instead have a runtime call stats table being stashed in the LocalIsolate when it is created and using that instead?",
+      "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
