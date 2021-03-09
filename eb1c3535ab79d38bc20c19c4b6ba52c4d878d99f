@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c44a0_d7b59c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-03-09T13:43:41Z",
+      "side": 1,
+      "message": "Should we check with cloudflare if they\u0027re still using --no-harmony-weak-refs?",
+      "revId": "eb1c3535ab79d38bc20c19c4b6ba52c4d878d99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
