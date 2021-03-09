@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84870df7_0a03cfb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-09T16:32:22Z",
+      "side": 1,
+      "message": "lgtm\n\nI added a link to the I2S in the commit message.",
+      "revId": "3bd6dc6bd4045ae4e55ce1672ab9bc1e07459342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
