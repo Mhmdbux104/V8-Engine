@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec3df26_67b495b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-09T19:10:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591098b1_551d03e6",
@@ -76,6 +93,29 @@
         "startChar": 4,
         "endLine": 558,
         "endChar": 25
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555f6d65_3bb1420a",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-09T19:10:48Z",
+      "side": 1,
+      "message": "I think it would be nicer to move these entries to FOR_EACH_INTRINSIC_WASM instead of individually wrapping them in IF_WASM, but I don\u0027t feel strongly about it. Follow-up is fine too.",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 9
       },
       "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
