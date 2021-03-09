@@ -2827,6 +2827,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                           kKeyToDetailsOffset));
   }
 
+  template <>
+  TNode<Uint32T> LoadDetailsByKeyIndex(TNode<SwissNameDictionary> container,
+                                       TNode<IntPtrT> key_index) {
+    TNode<IntPtrT> capacity =
+        ChangeInt32ToIntPtr(LoadSwissNameDictionaryCapacity(container));
+    return LoadSwissNameDictionaryPropertyDetails(container, capacity,
+                                                  key_index);
+  }
+
   // Loads the value for the entry with the given key_index.
   // Returns a tagged value.
   template <class ContainerType>
@@ -2840,6 +2849,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return LoadFixedArrayElement(container, key_index, kKeyToValueOffset);
   }
 
+  template <>
+  TNode<Object> LoadValueByKeyIndex(TNode<SwissNameDictionary> container,
+                                    TNode<IntPtrT> key_index) {
+    TNode<IntPtrT> offset = SwissNameDictionaryOffsetIntoDataTableMinusTag(
+        container, key_index, SwissNameDictionary::kDataTableValueEntryIndex);
+
+    return UncheckedCast<Object>(
+        LoadFromObject(MachineType::AnyTagged(), container, offset));
+  }
+
   // Stores the details for the entry with the given key_index.
   // |details| must be a Smi.
   template <class ContainerType>
@@ -2849,6 +2868,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         (ContainerType::kEntryDetailsIndex - ContainerType::kEntryKeyIndex) *
         kTaggedSize;
     StoreFixedArrayElement(container, key_index, details, kKeyToDetailsOffset);
+  }
+
+  template <>
+  void StoreDetailsByKeyIndex(TNode<SwissNameDictionary> container,
+                              TNode<IntPtrT> key_index, TNode<Smi> details) {
+    TNode<IntPtrT> capacity =
+        ChangeInt32ToIntPtr(LoadSwissNameDictionaryCapacity(container));
+    TNode<Uint8T> details_byte = Int32ToUint8Clamped(SmiToInt32(details));
+    StoreSwissNameDictionaryPropertyDetails(container, capacity, key_index,
+                                            details_byte);
   }
 
   // Stores the value for the entry with the given key_index.
@@ -2862,6 +2891,32 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         kTaggedSize;
     StoreFixedArrayElement(container, key_index, value, write_barrier,
                            kKeyToValueOffset);
+  }
+
+  template <>
+  void StoreValueByKeyIndex(TNode<SwissNameDictionary> container,
+                            TNode<IntPtrT> key_index, TNode<Object> value,
+                            WriteBarrierMode write_barrier) {
+    TNode<IntPtrT> value_offset =
+        SwissNameDictionaryOffsetIntoDataTableMinusTag(
+            container, key_index,
+            SwissNameDictionary::kDataTableValueEntryIndex);
+
+    StoreToObjectWriteBarrier mode;
+    switch (write_barrier) {
+      case UNSAFE_SKIP_WRITE_BARRIER:
+      case SKIP_WRITE_BARRIER:
+        mode = StoreToObjectWriteBarrier::kNone;
+        break;
+      case UPDATE_WRITE_BARRIER:
+        mode = StoreToObjectWriteBarrier::kFull;
+        break;
+      default:
+        // We shouldn't see anything else.
+        CHECK(false);
+    }
+    StoreToObject(MachineRepresentation::kTagged, container, value_offset,
+                  value, mode);
   }
 
   // Calculate a valid size for the a hash table.
@@ -2882,10 +2937,27 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            num_elements_smi, SKIP_WRITE_BARRIER);
   }
 
+  template <>
+  void SetNumberOfElements(TNode<SwissNameDictionary> dictionary,
+                           TNode<Smi> num_elements_smi) {
+    TNode<IntPtrT> capacity =
+        ChangeInt32ToIntPtr(LoadSwissNameDictionaryCapacity(dictionary));
+    StoreSwissNameDictionaryNumberOfElements(dictionary, capacity,
+                                             SmiToInt32(num_elements_smi));
+  }
+
   template <class Dictionary>
   TNode<Smi> GetNumberOfDeletedElements(TNode<Dictionary> dictionary) {
     return CAST(LoadFixedArrayElement(
         dictionary, Dictionary::kNumberOfDeletedElementsIndex));
+  }
+
+  template <>
+  TNode<Smi> GetNumberOfDeletedElements(TNode<SwissNameDictionary> dictionary) {
+    TNode<IntPtrT> capacity =
+        ChangeInt32ToIntPtr(LoadSwissNameDictionaryCapacity(dictionary));
+    return SmiFromIntPtr(
+        LoadSwissNameDictionaryNumberOfDeletedElements(dictionary, capacity));
   }
 
   template <class Dictionary>
@@ -2896,10 +2968,24 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            num_deleted_smi, SKIP_WRITE_BARRIER);
   }
 
+  template <>
+  void SetNumberOfDeletedElements(TNode<SwissNameDictionary> dictionary,
+                                  TNode<Smi> num_deleted_smi) {
+    TNode<IntPtrT> capacity =
+        ChangeInt32ToIntPtr(LoadSwissNameDictionaryCapacity(dictionary));
+    StoreSwissNameDictionaryNumberOfDeletedElements(
+        dictionary, capacity, SmiToInt32(num_deleted_smi));
+  }
+
   template <class Dictionary>
   TNode<Smi> GetCapacity(TNode<Dictionary> dictionary) {
     return CAST(
         UnsafeLoadFixedArrayElement(dictionary, Dictionary::kCapacityIndex));
+  }
+
+  template <>
+  TNode<Smi> GetCapacity(TNode<SwissNameDictionary> dictionary) {
+    return SmiFromInt32(LoadSwissNameDictionaryCapacity(dictionary));
   }
 
   template <class Dictionary>
@@ -3038,13 +3124,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   TNode<IntPtrT> name_index, TNode<Uint32T>,
                                   TVariable<Object>* var_value);
 
-  void LoadPropertyFromNameDictionary(TNode<NameDictionary> dictionary,
-                                      TNode<IntPtrT> name_index,
-                                      TVariable<Uint32T>* var_details,
-                                      TVariable<Object>* var_value);
-  void LoadPropertyFromSwissNameDictionary(
-      TNode<SwissNameDictionary> dictionary, TNode<IntPtrT> name_index,
-      TVariable<Uint32T>* var_details, TVariable<Object>* var_value);
+  template <typename Dictionary>
+  void LoadPropertyFromNonGlobalDictionary(TNode<Dictionary> dictionary,
+                                           TNode<IntPtrT> name_index,
+                                           TVariable<Uint32T>* var_details,
+                                           TVariable<Object>* var_value);
   void LoadPropertyFromGlobalDictionary(TNode<GlobalDictionary> dictionary,
                                         TNode<IntPtrT> name_index,
                                         TVariable<Uint32T>* var_details,
@@ -3549,6 +3633,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool ConstexprInt32GreaterThanEqual(int32_t a, int32_t b) { return a >= b; }
   uint32_t ConstexprUint32Add(uint32_t a, uint32_t b) { return a + b; }
   int32_t ConstexprUint32Sub(uint32_t a, uint32_t b) { return a - b; }
+  int32_t ConstexprInt32Sub(int32_t a, int32_t b) { return a - b; }
+  int32_t ConstexprInt32Add(int32_t a, int32_t b) { return a + b; }
   int31_t ConstexprInt31Add(int31_t a, int31_t b) {
     int32_t val;
     CHECK(!base::bits::SignedAddOverflow32(a, b, &val));
@@ -3703,10 +3789,102 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return IntPtrConstant(FeedbackIterator::kHandlerOffset);
   }
 
+  // BEGIN SWISS TABLE FUNCTIONS
+
   TNode<SwissNameDictionary> AllocateSwissNameDictionary(
       TNode<IntPtrT> at_least_space_for);
   TNode<SwissNameDictionary> AllocateSwissNameDictionary(
       int at_least_space_for);
+
+  TNode<SwissNameDictionary> AllocateSwissNameDictionaryWithCapacity(
+      TNode<IntPtrT> capacity);
+
+  void SwissNameDictionarySetCapacity(TNode<SwissNameDictionary> table,
+                                      TNode<Int32T> capacity);
+
+  // private
+  TNode<IntPtrT> SwissNameDictionaryOffsetIntoDataTableMinusTag(
+      TNode<SwissNameDictionary> dict, TNode<IntPtrT> index, int field_index);
+
+  TNode<IntPtrT> SwissNameDictionaryOffsetIntoPropertyDetailsTableMinusTag(
+      TNode<SwissNameDictionary> dict, TNode<IntPtrT> capacity,
+      TNode<IntPtrT> index);
+
+  template <typename IntegerT>
+  TNode<Uint32T> LoadSwissNameDictionaryMetaTableEntryGeneric(
+      TNode<ByteArray> meta_table, TNode<IntPtrT> index);
+
+  // private
+  template <typename IntegerT>
+  void StoreSwissNameDictionaryMetaTableEntryGeneric(
+      TNode<ByteArray> meta_table, TNode<IntPtrT> index, TNode<IntegerT> data);
+
+  TNode<Uint32T> LoadSwissNameDictionaryMetaTableEntry(
+      TNode<ByteArray> meta_table, TNode<IntPtrT> capacity,
+      TNode<IntPtrT> index);
+
+  void StoreSwissNameDictionaryMetaTableEntry(TNode<ByteArray> meta_table,
+                                              TNode<IntPtrT> capacity,
+                                              TNode<IntPtrT> index,
+                                              TNode<Uint32T> data);
+
+  TNode<IntPtrT> LoadSwissNameDictionaryNumberOfElements(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity);
+
+  TNode<IntPtrT> LoadSwissNameDictionaryNumberOfDeletedElements(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity);
+
+  TNode<Name> LoadSwissNameDictionaryKey(TNode<SwissNameDictionary> dict,
+                                         TNode<IntPtrT> index);
+
+  void StoreSwissNameDictionaryNumberOfElements(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+      TNode<Int32T> number_elements);
+
+  void StoreSwissNameDictionaryNumberOfDeletedElements(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+      TNode<Int32T> deleted_elements);
+
+  void StoreSwissNameDictionaryEnumToEntryMapping(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+      TNode<IntPtrT> enum_index, TNode<Int32T> entry);
+
+  void StoreSwissNameDictionaryKeyAndValue(TNode<SwissNameDictionary> dict,
+                                           TNode<IntPtrT> index,
+                                           TNode<Object> key,
+                                           TNode<Object> value);
+
+  // Equivalent to SwissNameDictionary::SetCtrl, therefore preserves the copy of
+  // the first group at the end of the control table.
+  void SwissNameDictionarySetCtrl(TNode<SwissNameDictionary> table,
+                                  TNode<IntPtrT> capacity, TNode<IntPtrT> entry,
+                                  TNode<Uint8T> ctrl);
+
+  TNode<Uint8T> LoadSwissNameDictionaryPropertyDetails(
+      TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+      TNode<IntPtrT> entry);
+
+  void StoreSwissNameDictionaryPropertyDetails(TNode<SwissNameDictionary> table,
+                                               TNode<IntPtrT> capacity,
+                                               TNode<IntPtrT> entry,
+                                               TNode<Uint8T> details);
+
+  TNode<SwissNameDictionary> CopySwissNameDictionary(
+      TNode<SwissNameDictionary> original, Label* large_object_fallback);
+
+  // FIXME for Torque conversion
+  TNode<Int32T> ChangeBoolToInt32(TNode<BoolT> b) {
+    return ReinterpretCast<Int32T>(b);
+  }
+
+  // Fixme: split this up in base and offset
+  TNode<Uint64T> LoadSwissNameDictionaryCtrlTableGroup(TNode<IntPtrT> address);
+
+  // // SIMD
+  // TNode<I8x16T> SimdSplat(TNode<Int32T> value);
+  // TNode<I8x16T> SimdEqual(TNode<I8x16T> a, TNod<I8x16T> b);
+  // TNode<I8x16T> SimdLoad(TNode<RawPtrR> addr);
+  // TNode<Int32T> SimdBitmask(TNode<I8x16T> data);
 
  private:
   friend class CodeStubArguments;

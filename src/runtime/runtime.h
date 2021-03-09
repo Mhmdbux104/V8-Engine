@@ -335,7 +335,8 @@ namespace internal {
   F(SetNamedProperty, 3, 1)                                     \
   F(SetOwnPropertyIgnoreAttributes, 4, 1)                       \
   F(StoreDataPropertyInLiteral, 3, 1)                           \
-  F(ShrinkPropertyDictionary, 1, 1)                             \
+  F(ShrinkNameDictionary, 1, 1)                                 \
+  F(ShrinkSwissNameDictionary, 1, 1)                            \
   F(ToFastProperties, 1, 1)                                     \
   I(ToLength, 1, 1)                                             \
   F(ToName, 1, 1)                                               \
@@ -352,7 +353,8 @@ namespace internal {
   F(SwissTableEquals, 2, 1)                                     \
   F(SwissTableFindEntry, 2, 1)                                  \
   F(SwissTableUpdate, 4, 1)                                     \
-  F(SwissTableValueAt, 2, 1)
+  F(SwissTableValueAt, 2, 1)                                    \
+  F(SwissTableKeyAt, 2, 1)
 
 #define FOR_EACH_INTRINSIC_OPERATORS(F, I) \
   F(Add, 2, 1)                             \
