@@ -16,6 +16,52 @@
       "message": "Andreas: PTAL.\nJakob: Please approve code-assembler.h.\nClemens: FYI.",
       "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff49e25d_06f05b3f",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-09T17:35:23Z",
+      "side": 1,
+      "message": "nit: for readability you could use NodeProperties::GetControlInput(node, 0) here. Same below.",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9e3ab4_b8b54b48",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-09T17:35:23Z",
+      "side": 1,
+      "message": "Naively I thought we could have the control input only on 32-bit platforms. Maybe we could introduce new opcodes which are just meant to be placeholders on 32-bit platforms and have the control input, whereas on 64-bit platforms the existing opcodes are used without control input.",
+      "range": {
+        "startLine": 253,
+        "startChar": 43,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
