@@ -1799,9 +1799,11 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
       break;
     }
 
+// FIXME: rab gsab
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       {
         info->number_of_objects_with_fast_elements_++;
@@ -1809,6 +1811,7 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
         info->number_of_fast_used_elements_ += e.length();
         break;
       }
+
     case DICTIONARY_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS: {
       NumberDictionary dict = element_dictionary();

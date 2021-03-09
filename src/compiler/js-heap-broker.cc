@@ -561,12 +561,14 @@ class JSTypedArrayData : public JSObjectData {
   bool is_on_heap() const { return is_on_heap_; }
   size_t length() const { return length_; }
   void* data_ptr() const { return data_ptr_; }
+  bool is_variable_length() const { return is_variable_length_; }
 
   ObjectData* buffer() const { return buffer_; }
 
  private:
   bool serialized_ = false;
   bool is_on_heap_ = false;
+  bool is_variable_length_ = false;
   size_t length_ = 0;
   void* data_ptr_ = nullptr;
   ObjectData* buffer_ = nullptr;
@@ -582,6 +584,7 @@ void JSTypedArrayData::Serialize(JSHeapBroker* broker) {
   is_on_heap_ = typed_array->is_on_heap();
   length_ = typed_array->length();
   data_ptr_ = typed_array->DataPtr();
+  is_variable_length_ = typed_array->is_variable_length();
 
   if (!is_on_heap()) {
     DCHECK_NULL(buffer_);
@@ -3702,6 +3705,17 @@ size_t JSTypedArrayRef::length() const {
   return data()->AsJSTypedArray()->length();
 }
 
+bool JSTypedArrayRef::is_variable_length() const {
+  CHECK(!is_on_heap());
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    // Safe to read concurrently because:
+    // - immutable after initialization.
+    // - host object seen by serializer.
+    return object()->is_variable_length();
+  }
+  return data()->AsJSTypedArray()->is_variable_length();
+}
+
 HeapObjectRef JSTypedArrayRef::buffer() const {
   CHECK(!is_on_heap());
   if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
@@ -4585,6 +4599,11 @@ bool CanInlineElementAccess(MapRef const& map) {
   if (IsTypedArrayElementsKind(elements_kind) &&
       elements_kind != BIGUINT64_ELEMENTS &&
       elements_kind != BIGINT64_ELEMENTS) {
+    return true;
+  }
+  if (IsRabGsabTypedArrayElementsKind(elements_kind) &&
+      elements_kind != RAB_GSAB_BIGUINT64_ELEMENTS &&
+      elements_kind != RAB_GSAB_BIGINT64_ELEMENTS) {
     return true;
   }
   return false;

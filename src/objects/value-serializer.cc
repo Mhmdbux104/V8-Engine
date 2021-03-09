@@ -148,6 +148,10 @@ enum class SerializationTag : uint8_t {
   kArrayBufferView = 'V',
   // Shared array buffer. transferID:uint32_t
   kSharedArrayBuffer = 'u',
+  // ResizbleArrayBuffer. transferID:uint32_t
+  kResizableArrayBuffer = 'P',
+  // GrowableSharedArrayBuffer. transferID:uint32_t
+  kGrowableSharedArrayBuffer = 'p',
   // A wasm module object transfer. next value is its index.
   kWasmModuleTransfer = 'w',
   // The delegate is responsible for processing all following data.
@@ -206,6 +210,17 @@ enum class ArrayBufferViewTag : uint8_t {
   kFloat64Array = 'F',
   kBigInt64Array = 'q',
   kBigUint64Array = 'Q',
+  kRabGsabInt8Array = 'e',
+  kRabGsabUint8Array = 'E',
+  kRabGsabUint8ClampedArray = 'J',
+  kRabGsabInt16Array = 'v',
+  kRabGsabUint16Array = 'V',
+  kRabGsabInt32Array = 'g',
+  kRabGsabUint32Array = 'G',
+  kRabGsabFloat32Array = 'h',
+  kRabGsabFloat64Array = 'H',
+  kRabGsabBigInt64Array = 'r',
+  kRabGsabBigUint64Array = 'R',
   kDataView = '?',
 };
 
@@ -868,8 +883,9 @@ Maybe<bool> ValueSerializer::WriteJSArrayBuffer(
     Maybe<uint32_t> index = delegate_->GetSharedArrayBufferId(
         v8_isolate, Utils::ToLocalShared(array_buffer));
     RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
-
-    WriteTag(SerializationTag::kSharedArrayBuffer);
+    WriteTag(array_buffer->is_resizable()
+                 ? SerializationTag::kGrowableSharedArrayBuffer
+                 : SerializationTag::kSharedArrayBuffer);
     WriteVarint(index.FromJust());
     return ThrowIfOutOfMemory();
   }
@@ -913,6 +929,7 @@ Maybe<bool> ValueSerializer::WriteJSArrayBufferView(JSArrayBufferView view) {
     tag = ArrayBufferViewTag::k##Type##Array;     \
     break;
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     }
   } else {
@@ -1330,14 +1347,27 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return ReadJSSet();
     case SerializationTag::kArrayBuffer: {
       const bool is_shared = false;
-      return ReadJSArrayBuffer(is_shared);
+      const bool is_resizable = false;
+      return ReadJSArrayBuffer(is_shared, is_resizable);
     }
     case SerializationTag::kArrayBufferTransfer: {
       return ReadTransferredJSArrayBuffer();
     }
     case SerializationTag::kSharedArrayBuffer: {
       const bool is_shared = true;
-      return ReadJSArrayBuffer(is_shared);
+      const bool is_resizable = false;
+      return ReadJSArrayBuffer(is_shared, is_resizable);
+    }
+    case SerializationTag::kResizableArrayBuffer: {
+      const bool is_shared = false;
+      const bool is_resizable = true;
+      return ReadJSArrayBuffer(is_shared, is_resizable);
+    }
+    // FIXME: do we need kResizableArrayBufferTransfer?
+    case SerializationTag::kGrowableSharedArrayBuffer: {
+      const bool is_shared = true;
+      const bool is_resizable = true;
+      return ReadJSArrayBuffer(is_shared, is_resizable);
     }
     case SerializationTag::kError:
       return ReadJSError();
@@ -1758,7 +1788,7 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
 }
 
 MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
-    bool is_shared) {
+    bool is_shared, bool is_resizable) {
   uint32_t id = next_id_++;
   if (is_shared) {
     uint32_t clone_id;
@@ -1773,6 +1803,7 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
     }
     Handle<JSArrayBuffer> array_buffer = Utils::OpenHandle(*sab_value);
     DCHECK_EQ(is_shared, array_buffer->is_shared());
+    DCHECK_EQ(is_resizable, array_buffer->is_resizable());
     AddObjectWithID(id, array_buffer);
     return array_buffer;
   }
@@ -1781,6 +1812,8 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
       byte_length > static_cast<size_t>(end_ - position_)) {
     return MaybeHandle<JSArrayBuffer>();
   }
+  // FIXME: handling ResizableArrayBuffer here?
+  CHECK(!is_resizable);
   MaybeHandle<JSArrayBuffer> result =
       isolate_->factory()->NewJSArrayBufferAndBackingStore(
           byte_length, InitializedFlag::kUninitialized);
@@ -1843,6 +1876,7 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
     element_size = sizeof(ctype);                 \
     break;
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
   }
   if (element_size == 0 || byte_offset % element_size != 0 ||
@@ -1964,8 +1998,9 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
   }
 
   const bool is_shared = true;
+  const bool is_resizable = false;
   Handle<JSArrayBuffer> buffer;
-  if (!ReadJSArrayBuffer(is_shared).ToHandle(&buffer)) {
+  if (!ReadJSArrayBuffer(is_shared, is_resizable).ToHandle(&buffer)) {
     return MaybeHandle<WasmMemoryObject>();
   }
 

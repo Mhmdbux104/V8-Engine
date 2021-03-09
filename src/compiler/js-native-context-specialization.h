@@ -243,6 +243,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
 
   Node* BuildLoadPrototypeFromObject(Node* object, Node* effect, Node* control);
 
+  Node* LoadRabGsabTypedArrayLength(ElementsKind elements_kind, base::Optional<JSTypedArrayRef> typed_array_ref, Node* typed_array, Node*& effect, Node*& control);
+
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
 

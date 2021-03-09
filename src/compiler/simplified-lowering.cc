@@ -79,19 +79,30 @@ MachineRepresentation MachineRepresentationFromArrayType(
     case kExternalUint8Array:
     case kExternalUint8ClampedArray:
     case kExternalInt8Array:
+    case kExternalRabGsabUint8Array:
+    case kExternalRabGsabUint8ClampedArray:
+    case kExternalRabGsabInt8Array:
       return MachineRepresentation::kWord8;
     case kExternalUint16Array:
     case kExternalInt16Array:
+    case kExternalRabGsabUint16Array:
+    case kExternalRabGsabInt16Array:
       return MachineRepresentation::kWord16;
     case kExternalUint32Array:
     case kExternalInt32Array:
+    case kExternalRabGsabUint32Array:
+    case kExternalRabGsabInt32Array:
       return MachineRepresentation::kWord32;
     case kExternalFloat32Array:
+    case kExternalRabGsabFloat32Array:
       return MachineRepresentation::kFloat32;
     case kExternalFloat64Array:
+    case kExternalRabGsabFloat64Array:
       return MachineRepresentation::kFloat64;
     case kExternalBigInt64Array:
     case kExternalBigUint64Array:
+    case kExternalRabGsabBigInt64Array:
+    case kExternalRabGsabBigUint64Array:
       UNIMPLEMENTED();
   }
   UNREACHABLE();

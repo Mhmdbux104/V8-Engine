@@ -6730,6 +6730,7 @@ Reduction JSCallReducer::ReducePromiseResolveTrampoline(Node* node) {
 }
 
 // ES #sec-typedarray-constructors
+// FIXME: this needs to change
 Reduction JSCallReducer::ReduceTypedArrayConstructor(
     Node* node, const SharedFunctionInfoRef& shared) {
   JSConstructNode n(node);

@@ -1046,6 +1046,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<RawPtrT> LoadJSTypedArrayExternalPointerPtr(
       TNode<JSTypedArray> holder) {
+    // FIXME: RABs that can move - beware!
     return LoadExternalPointerFromObject(holder,
                                          JSTypedArray::kExternalPointerOffset,
                                          kTypedArrayExternalPointerTag);
@@ -1495,6 +1496,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Map> LoadSlowObjectWithNullPrototypeMap(
       TNode<NativeContext> native_context);
 
+  // FIXME: assert no rab gsab elements kinds
   TNode<Map> LoadJSArrayElementsMap(ElementsKind kind,
                                     TNode<NativeContext> native_context);
   TNode<Map> LoadJSArrayElementsMap(TNode<Int32T> kind,
@@ -1664,6 +1666,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> EnsureArrayPushable(TNode<Context> context, TNode<Map> map,
                                     Label* bailout);
 
+  // FIXME: assert no rab gsab elem kinds
   void TryStoreArrayElement(ElementsKind kind, Label* bailout,
                             TNode<FixedArrayBase> elements, TNode<BInt> index,
                             TNode<Object> value);
@@ -3204,6 +3207,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint8T> Int32ToUint8Clamped(TNode<Int32T> int32_value);
   TNode<Uint8T> Float64ToUint8Clamped(TNode<Float64T> float64_value);
 
+  // FIXME: does this need rab / gsab
   template <typename T>
   TNode<T> PrepareValueForWriteToTypedArray(TNode<Object> input,
                                             ElementsKind elements_kind,
@@ -3459,6 +3463,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<JSArrayBufferView> array_buffer_view);
   TNode<UintPtrT> LoadJSArrayBufferViewByteLength(
       TNode<JSArrayBufferView> array_buffer_view);
+  // Helper for length tracking JSTypedArrays and JSTypedArrays backed by ResizableArrayBuffer.
+  TNode<UintPtrT> LoadVariableLengthJSTypedArrayByteLength(
+      TNode<Context> context, TNode<JSTypedArray> array,
+      TNode<JSArrayBuffer> buffer);
+  // FIXME: why not uint?
+  TNode<IntPtrT> RabGsabElementsKindToElementByteSize(TNode<Int32T> elementsKind);
+
   TNode<UintPtrT> LoadJSArrayBufferViewByteOffset(
       TNode<JSArrayBufferView> array_buffer_view);
   void ThrowIfArrayBufferViewBufferIsDetached(
@@ -3467,6 +3478,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // JSTypedArray helpers
   TNode<UintPtrT> LoadJSTypedArrayLength(TNode<JSTypedArray> typed_array);
+  // Helper for length tracking JSTypedArrays and JSTypedArrays backed by ResizableArrayBuffer.
+  TNode<UintPtrT> LoadVariableLengthJSTypedArrayLength(
+      TNode<JSTypedArray> array,
+      TNode<JSArrayBuffer> buffer);
   TNode<RawPtrT> LoadJSTypedArrayDataPtr(TNode<JSTypedArray> typed_array);
   TNode<JSArrayBuffer> GetTypedArrayBuffer(TNode<Context> context,
                                            TNode<JSTypedArray> array);
