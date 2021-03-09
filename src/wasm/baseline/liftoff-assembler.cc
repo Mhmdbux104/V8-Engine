@@ -627,6 +627,18 @@ void LiftoffAssembler::DropValues(int count) {
   }
 }
 
+void LiftoffAssembler::DropValue(int depth) {
+  VarState slot = cache_state_.stack_state[depth];
+  if (slot.is_reg()) {
+    cache_state_.dec_used(slot.reg());
+  }
+  int stack_height = static_cast<int>(cache_state_.stack_height());
+  for (int i = depth; i < stack_height - 1; ++i) {
+    cache_state_.stack_state[i] = cache_state_.stack_state[i + 1];
+  }
+  cache_state_.stack_state.pop_back();
+}
+
 void LiftoffAssembler::PrepareLoopArgs(int num) {
   for (int i = 0; i < num; ++i) {
     VarState& slot = cache_state_.stack_state.end()[-1 - i];
