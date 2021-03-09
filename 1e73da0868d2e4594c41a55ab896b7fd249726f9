@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f92047d4_3fe80994",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-09T16:31:21Z",
+      "side": 1,
+      "message": "Thanks, added this. Free() seems to bail out for 0, so we should be safe. Although that should never happen, we should only allocate regular sized objects in it.",
+      "parentUuid": "75d8730c_3e2a8610",
+      "range": {
+        "startLine": 329,
+        "startChar": 43,
+        "endLine": 329,
+        "endChar": 44
+      },
+      "revId": "1e73da0868d2e4594c41a55ab896b7fd249726f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4590d13b_e5f7d51b",
         "filename": "src/heap/paged-spaces.h",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-09T15:55:22Z",
       "side": 1,
       "message": "Please add comments about the new parameter and the result.",
+      "range": {
+        "startLine": 357,
+        "startChar": 45,
+        "endLine": 357,
+        "endChar": 61
+      },
+      "revId": "1e73da0868d2e4594c41a55ab896b7fd249726f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4503555e_f4041f9c",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-09T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4590d13b_e5f7d51b",
       "range": {
         "startLine": 357,
         "startChar": 45,
