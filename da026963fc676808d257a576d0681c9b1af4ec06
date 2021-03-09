@@ -69,6 +69,24 @@
       "parentUuid": "382c91b2_f2b701cf",
       "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cd99d3_7c33a47b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-09T17:26:12Z",
+      "side": 1,
+      "message": "Okay, I stored that one in the LocalIsolate, so that we don\u0027t have to change IsTemplateFor to accept it as an argument and pass it through all the calls to that. Wdyt?",
+      "parentUuid": "7f6e054a_7496207c",
+      "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
