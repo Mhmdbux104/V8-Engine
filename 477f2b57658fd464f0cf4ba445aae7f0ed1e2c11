@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1498a204_f3a3c28b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T15:24:21Z",
+      "side": 1,
+      "message": "s/Disable/Remove/",
+      "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13358b1a_3e551308",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T15:24:21Z",
+      "side": 1,
+      "message": "I\u0027d just say that the implementation is incorrect and needs to be reworked.",
+      "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "07e9f6d1_f203e5f4",
@@ -14,6 +48,40 @@
       "writtenOn": "2021-03-09T15:14:56Z",
       "side": 1,
       "message": "Hi Georg, PTAL at this workaround, I tested with all URLs from the issue and the crash is gone.",
+      "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886bc8d6_76e208ee",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5011,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T15:24:21Z",
+      "side": 1,
+      "message": "It\u0027s not uninitialized, it\u0027s NULL-initialized. I\u0027d drop the comment.",
+      "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914e74a6_7dd5e715",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5044,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-09T15:24:21Z",
+      "side": 1,
+      "message": "// stack_slot",
       "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
