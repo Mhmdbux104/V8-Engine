@@ -22,6 +22,30 @@
       },
       "revId": "2b4adb199cb6631dc424f6f78de61415c3ede7dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3cc2e0_23edf4bd",
+        "filename": "test/unittests/heap/cppgc/marker-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-09T20:58:23Z",
+      "side": 1,
+      "message": "1) We need kMayContainHeapPointers to go throuhg MarkNotFullyConstructedObjects(), as we would otherwise just flush the objects.\n2) GCObliviousObjectStorage is using std::unique_ptr to hide a pointer to an object (void**). That\u0027s not visible to conservative stack scanning.",
+      "parentUuid": "4cd53a43_788d3f85",
+      "range": {
+        "startLine": 325,
+        "startChar": 53,
+        "endLine": 325,
+        "endChar": 76
+      },
+      "revId": "2b4adb199cb6631dc424f6f78de61415c3ede7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
