@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e9f6d1_f203e5f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-09T15:14:56Z",
+      "side": 1,
+      "message": "Hi Georg, PTAL at this workaround, I tested with all URLs from the issue and the crash is gone.",
+      "revId": "477f2b57658fd464f0cf4ba445aae7f0ed1e2c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
