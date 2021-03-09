@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a47948a_5113b549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T13:09:38Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "7973751da3fa4638fa4aa7bfe7ac59baca8b6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa259d6_c10e8802",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T13:09:38Z",
+      "side": 1,
+      "message": "This check failed on arm64 because the context register is not allocatable, but AFAICT its use is safe.\nThis happens during PrepareBuiltinCall before calling WasmGetOwnProperty, because the builtin takes an implicit context parameter. So the register does not contribute to register allocation and is only used temporarily.",
+      "revId": "7973751da3fa4638fa4aa7bfe7ac59baca8b6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
