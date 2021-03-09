@@ -51,6 +51,24 @@
       "parentUuid": "f4dd0f7c_778c7ecc",
       "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6e054a_7496207c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-09T12:58:45Z",
+      "side": 1,
+      "message": "To be clear, assuming this is the compiler thread we are already creating a WorkerThreadRuntimeScope at the top level in the optimizing compiler dispatcher, so we shouldn\u0027t need to create another one.",
+      "parentUuid": "382c91b2_f2b701cf",
+      "revId": "da026963fc676808d257a576d0681c9b1af4ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
