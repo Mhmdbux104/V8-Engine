@@ -105,6 +105,29 @@ class StableMapDependency final : public CompilationDependency {
   MapRef map_;
 };
 
+class DelayedMigrationDependency final : public CompilationDependency {
+ public:
+  explicit DelayedMigrationDependency(Isolate* isolate,
+                                      Handle<JSObject> boilerplate)
+      : isolate_(isolate), boilerplate_(boilerplate) {
+    // Map might already be deprecated.
+  }
+
+  bool IsValid() const override { return !boilerplate_->map().is_deprecated(); }
+
+  void Cleanup() const override {
+    if (!IsValid()) {
+      JSObject::TryMigrateInstance(isolate_, boilerplate_);
+    }
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {}
+
+ private:
+  Isolate* isolate_;
+  Handle<JSObject> boilerplate_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -497,6 +520,13 @@ void CompilationDependencies::DependOnElementsKind(
   }
 }
 
+void CompilationDependencies::CleanupAndClear() {
+  for (auto dep : dependencies_) {
+    dep->Cleanup();
+  }
+  dependencies_.clear();
+}
+
 bool CompilationDependencies::Commit(Handle<Code> code) {
   // Dependencies are context-dependent. In the future it may be possible to
   // restore them in the consumer native context, but for now they are
@@ -506,7 +536,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
 
   for (auto dep : dependencies_) {
     if (!dep->IsValid()) {
-      dependencies_.clear();
+      CleanupAndClear();
       return false;
     }
     dep->PrepareInstall();
@@ -520,7 +550,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
     // can call EnsureHasInitialMap, which can invalidate a StableMapDependency
     // on the prototype object's map.
     if (!dep->IsValid()) {
-      dependencies_.clear();
+      CleanupAndClear();
       return false;
     }
     dep->Install(MaybeObjectHandle::Weak(code));
@@ -541,7 +571,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
   }
 #endif
 
-  dependencies_.clear();
+  CleanupAndClear();
   return true;
 }
 
@@ -616,6 +646,12 @@ CompilationDependencies::DependOnInitialMapInstanceSizePrediction(
       function, instance_size));
   DCHECK_LE(instance_size, function.initial_map().instance_size());
   return SlackTrackingPrediction(initial_map, instance_size);
+}
+
+void CompilationDependencies::DependOnDelayedMigration(
+    Handle<JSObject> boilerplate) {
+  RecordDependency(
+      zone_->New<DelayedMigrationDependency>(broker_->isolate(), boilerplate));
 }
 
 CompilationDependency const*

@@ -79,6 +79,9 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
   // Record the assumption that {site}'s {ElementsKind} doesn't change.
   void DependOnElementsKind(const AllocationSiteRef& site);
 
+  // Record the assumption that these boilerplates do not need to be migrated.
+  void DependOnDelayedMigration(Handle<JSObject> boilerplate);
+
   // For each given map, depend on the stability of (the maps of) all prototypes
   // up to (and including) the {last_prototype}.
   template <class MapContainer>
@@ -121,6 +124,8 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
       const MapRef& map, InternalIndex descriptor) const;
 
  private:
+  void CleanupAndClear();
+
   Zone* const zone_;
   JSHeapBroker* const broker_;
   ZoneForwardList<CompilationDependency const*> dependencies_;
