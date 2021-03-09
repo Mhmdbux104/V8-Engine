@@ -3197,9 +3197,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     CallFunctionImmediate<validate> imm(this, this->pc_ + 1);
     if (!this->Validate(this->pc_ + 1, imm)) return 0;
     ArgVector args = PeekArgs(imm.sig);
+    DropArgs(imm.sig);
     ReturnVector returns = CreateReturnValues(imm.sig);
     CALL_INTERFACE_IF_REACHABLE(CallDirect, imm, args.begin(), returns.begin());
-    DropArgs(imm.sig);
     PushReturns(returns);
     return 1 + imm.length;
   }
@@ -3210,10 +3210,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     Value index = Peek(0, 0, kWasmI32);
     ArgVector args = PeekArgs(imm.sig, 1);
     ReturnVector returns = CreateReturnValues(imm.sig);
-    CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, imm, args.begin(),
-                                returns.begin());
     Drop(index);
     DropArgs(imm.sig);
+    CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, imm, args.begin(),
+                                returns.begin());
     PushReturns(returns);
     return 1 + imm.length;
   }
@@ -3228,8 +3228,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       return 0;
     }
     ArgVector args = PeekArgs(imm.sig);
-    CALL_INTERFACE_IF_REACHABLE(ReturnCall, imm, args.begin());
     DropArgs(imm.sig);
+    CALL_INTERFACE_IF_REACHABLE(ReturnCall, imm, args.begin());
     EndControl();
     return 1 + imm.length;
   }
@@ -3246,9 +3246,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
     Value index = Peek(0, 0, kWasmI32);
     ArgVector args = PeekArgs(imm.sig, 1);
-    CALL_INTERFACE_IF_REACHABLE(ReturnCallIndirect, index, imm, args.begin());
     Drop(index);
     DropArgs(imm.sig);
+    CALL_INTERFACE_IF_REACHABLE(ReturnCallIndirect, index, imm, args.begin());
     EndControl();
     return 1 + imm.length;
   }
@@ -3269,10 +3269,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     const FunctionSig* sig = this->module_->signature(func_type.ref_index());
     ArgVector args = PeekArgs(sig, 1);
     ReturnVector returns = CreateReturnValues(sig);
-    CALL_INTERFACE_IF_REACHABLE(CallRef, func_ref, sig, func_type.ref_index(),
-                                args.begin(), returns.begin());
     Drop(func_ref);
     DropArgs(sig);
+    CALL_INTERFACE_IF_REACHABLE(CallRef, func_ref, sig, func_type.ref_index(),
+                                args.begin(), returns.begin());
     PushReturns(returns);
     return 1;
   }
@@ -3293,10 +3293,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
     const FunctionSig* sig = this->module_->signature(func_type.ref_index());
     ArgVector args = PeekArgs(sig, 1);
-    CALL_INTERFACE_IF_REACHABLE(ReturnCallRef, func_ref, sig,
-                                func_type.ref_index(), args.begin());
     Drop(func_ref);
     DropArgs(sig);
+    CALL_INTERFACE_IF_REACHABLE(ReturnCallRef, func_ref, sig,
+                                func_type.ref_index(), args.begin());
     EndControl();
     return 1;
   }
