@@ -190,7 +190,7 @@ const PureOperator kPureOperators[] = {
     PURE(Word64Shl, 2, 0, 1),                 // --
     PURE(Word64Shr, 2, 0, 1),                 // --
     PURE(Word64Sar, 2, 0, 1),                 // --
-    PURE(Word64Ror, 2, 0, 1),                 // --
+    PURE(Word64Ror, 2, 1, 1),                 // --
     PURE(Word64Equal, 2, 0, 1),               // --
     PURE(Int32Add, 2, 0, 1),                  // --
     PURE(Int32Sub, 2, 0, 1),                  // --

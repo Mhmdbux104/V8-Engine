@@ -404,9 +404,11 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->Word64Sar(), a, b);
   }
   Node* Word64Ror(Node* a, Node* b) {
-    return AddNode(machine()->Word64Ror(), a, b);
+    return AddNode(machine()->Word64Ror(), a, b, graph()->start());
   }
-  Node* Word64Clz(Node* a) { return AddNode(machine()->Word64Clz(), a); }
+  Node* Word64Clz(Node* a) {
+    return AddNode(machine()->Word64Clz(), a, graph()->start());
+  }
   Node* Word64Equal(Node* a, Node* b) {
     return AddNode(machine()->Word64Equal(), a, b);
   }
