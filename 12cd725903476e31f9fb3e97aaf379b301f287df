@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b41910_bcd7267d",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-09T12:01:57Z",
+      "side": 1,
+      "message": "Current design lg, clarifying comment (maybe above CSATestRunner \u0026 RuntimeTestRunner) would be cool",
+      "parentUuid": "b232848b_605b8bbf",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 47
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fed0cd6_b6acc075",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I tried to clarify here that the fact that CSATestRunner also carries around a RuntimeTestRunner is more of an implementation detail, but not something inherently required for how the separation between RuntimeTestRunner and CSATestRunner works. We could in principle create a (less useful) version of CSATestRunner that doesn\u0027t have a RuntimeTestRunner. That\u0027s why I currently only put on the rtt member of CSATestRunner.\n\nIf you\u0027re happy with that, I can try to describe the design a bit better here.",
       "parentUuid": "0fed0cd6_b6acc075",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 76
+      },
+      "revId": "12cd725903476e31f9fb3e97aaf379b301f287df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7467235e_de9ae4b7",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-09T12:01:57Z",
+      "side": 1,
+      "message": "The current design lg",
+      "parentUuid": "2ba96ab8_98b6c531",
       "range": {
         "startLine": 116,
         "startChar": 0,
