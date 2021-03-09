@@ -241,10 +241,18 @@ class Config(object):
     self.tests.update(tests)
 
   def GetTargetCpu(self):
-    if self.arch == "android_arm": return "target_cpu = \"arm\""
-    if self.arch == "android_arm64": return "target_cpu = \"arm64\""
     cpu = "x86"
-    if "64" in self.arch or self.arch == "s390x":
+    if self.arch == "android_arm":
+      cpu = "arm"
+    elif self.arch == "android_arm64":
+      cpu = "arm64"
+    elif self.arch == "arm64" and os.uname().machine == "aarch64":
+      # arm64 build host:
+      cpu = "arm64"
+    elif self.arch == "arm" and os.uname().machine == "aarch64":
+      cpu = "arm"
+    elif "64" in self.arch or self.arch == "s390x":
+      # Native x64 or simulator build.
       cpu = "x64"
     return "target_cpu = \"%s\"" % cpu
 
@@ -261,12 +269,18 @@ class Config(object):
       return "\ntarget_os = \"android\""
     return ""
 
+  def GetSpecialCompiler(self):
+    if os.uname().machine == "aarch64":
+      # We have no prebuilt Clang for arm64. Use the system Clang instead.
+      return "\nclang_base_path = \"/usr\"\nclang_use_chrome_plugins = false"
+    return ""
+
   def GetGnArgs(self):
     # Use only substring before first '-' as the actual mode
     mode = re.match("([^-]+)", self.mode).group(1)
     template = ARGS_TEMPLATES[mode]
     arch_specific = (self.GetTargetCpu() + self.GetV8TargetCpu() +
-                     self.GetTargetOS())
+                     self.GetTargetOS() + self.GetSpecialCompiler())
     return template % arch_specific
 
   def Build(self):
