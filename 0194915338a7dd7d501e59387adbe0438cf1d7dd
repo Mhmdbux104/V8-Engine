@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151e36d5_32236381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-09T08:11:46Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0194915338a7dd7d501e59387adbe0438cf1d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8655bc_b4d657ff",
+        "filename": "src/torque/class-debug-reader-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-09T08:11:46Z",
+      "side": 1,
+      "message": "nit: I might be wrong here, is there a windgi? I only knew of wingdi, or is this a typo in the following section?",
+      "range": {
+        "startLine": 548,
+        "startChar": 16,
+        "endLine": 548,
+        "endChar": 33
+      },
+      "revId": "0194915338a7dd7d501e59387adbe0438cf1d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
