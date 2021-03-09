@@ -33,6 +33,24 @@
       "message": "Does the instance descriptor on a map ever get replaced, or is it constant after initialization?",
       "revId": "ca8e89b1dd695ddfc591d8a5570234096e39be3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0692b38_12f96d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-09T14:39:10Z",
+      "side": 1,
+      "message": "The setter is bottlenecked in Map::SetInstanceDescriptors https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map.cc;l\u003d2509;drc\u003d73ea0da2d5714866f015307ebc88186555515fb4. Most of the times we set it on map initialization.\n\nThere\u0027s one case where we do update a non-new map and it is on Map::EnsureDescriptorSlack where we replace with \"new\" descriptors which are really the old ones, but with some slack https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map.cc;l\u003d1083;drc\u003d73ea0da2d5714866f015307ebc88186555515fb4. In this case, it wouldn\u0027t matter if we saw the old or the new descriptors since the reads would be equivalent.",
+      "parentUuid": "ede1cea8_423aa6f4",
+      "revId": "ca8e89b1dd695ddfc591d8a5570234096e39be3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
