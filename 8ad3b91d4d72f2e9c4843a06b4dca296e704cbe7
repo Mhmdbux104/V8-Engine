@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e74e122_8e40f61a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T14:23:19Z",
+      "side": 1,
+      "message": "PTAL at PS8, I only reverted the DCHECK (see comment) and made some more simplifications.",
+      "revId": "8ad3b91d4d72f2e9c4843a06b4dca296e704cbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0b71c5_73bdf6ca",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-09T14:23:19Z",
+      "side": 1,
+      "message": "The DCHECK_EQ did not work despite Jakob\u0027s changes, because for function calls we already popped the arguments at this point but the decoder still has them.\nThis could be fixed by reordering things in the decoder for function calls, but this would be inconsistent and we decided that keeping the weak DCHECK is a better solution.",
+      "revId": "8ad3b91d4d72f2e9c4843a06b4dca296e704cbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
