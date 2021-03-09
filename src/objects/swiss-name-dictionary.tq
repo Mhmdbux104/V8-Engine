@@ -13,3 +13,391 @@ extern class SwissNameDictionary extends HeapObject {
   ctrl_table[Convert<intptr>(capacity) + kSwissNameDictionaryGroupWidth]: uint8;
   property_details_table[Convert<intptr>(capacity)]: uint8;
 }
+
+// FIXME: not needed, yet
+extern macro SwissNameDictionaryMapConstant(): Map;
+const kSwissNameDictionaryMap: Map = SwissNameDictionaryMapConstant();
+
+const kNoHashSentinel:
+    constexpr int32 generates 'PropertyArray::kNoHashSentinel';
+
+const kDataTableEntryCount: constexpr int32
+    generates 'SwissNameDictionary::kDataTableEntryCount';
+
+const kMax1ByteMetaTableCapacity: constexpr int32
+    generates 'SwissNameDictionary::kMax1ByteMetaTableCapacity';
+const kMax2ByteMetaTableCapacity: constexpr int32
+    generates 'SwissNameDictionary::kMax2ByteMetaTableCapacity';
+const kMax4ByteMetaTableCapacity: constexpr int32
+    generates 'SwissNameDictionary::kMax4ByteMetaTableCapacity';
+
+// TODO: move somewhere else
+extern macro IntPtrRoundUpToPowerOfTwo32(intptr): intptr;
+
+extern macro LoadNameHash(Name): uint32;
+
+extern macro Word64Clz(uint64): int64;
+
+extern macro Word64Ctz(uint64): uint64;
+
+const kHeaderSize: constexpr int32 generates 'HeapObject::kHeaderSize';
+
+extern macro LoadSwissNameDictionaryNumberOfElements(
+    SwissNameDictionary, intptr): intptr;
+extern macro LoadSwissNameDictionaryNumberOfDeletedElements(
+    SwissNameDictionary, intptr): intptr;
+
+extern macro StoreSwissNameDictionaryKeyAndValue(
+    SwissNameDictionary, intptr, Object, Object);
+
+extern macro StoreSwissNameDictionaryNumberOfElements(
+    SwissNameDictionary, intptr, int32);
+
+extern macro StoreSwissNameDictionaryNumberOfDeletedElements(
+    SwissNameDictionary, intptr, int32);
+
+extern macro
+StoreSwissNameDictionaryEnumToEntryMapping(
+    SwissNameDictionary, intptr, intptr, int32);
+
+const kEmptyPropertyDetails: constexpr uint32
+    generates 'static_cast<uint32_t>(PropertyDetails::Empty().AsSmi().value())'
+    ;
+
+namespace runtime {
+extern runtime SwissTableFindEntry(NoContext, SwissNameDictionary, Name): Smi;
+extern runtime SwissTableAdd(
+    NoContext, SwissNameDictionary, Name, Object, Smi): SwissNameDictionary;
+
+extern runtime ShrinkSwissNameDictionary(
+    NoContext, SwissNameDictionary): SwissNameDictionary;
+}
+
+namespace swiss_table {
+
+const kNotFoundSentinel:
+    constexpr int32 generates 'SwissNameDictionary::kNotFoundSentinel';
+
+@export
+macro SwissNameDictionaryCapacityFor(atLeastSpaceFor: intptr): intptr {
+  if (atLeastSpaceFor == 0) {
+    return 0;
+  } else if (atLeastSpaceFor < kSwissNameDictionaryInitialCapacity) {
+    return 4;
+  } else if (FromConstexpr<bool>(kGroupWidth == 16) && atLeastSpaceFor == 4) {
+    return 4;
+  } else if (FromConstexpr<bool>(kGroupWidth == 8) && atLeastSpaceFor == 4) {
+    return 8;
+  }
+
+  const nonNormalized = atLeastSpaceFor + atLeastSpaceFor / 7;
+  return IntPtrRoundUpToPowerOfTwo32(nonNormalized);
+}
+
+@export
+macro SwissNameDictionaryMaxUsableCapacity(capacity: int32): int32 {
+  if (FromConstexpr<bool>(kGroupWidth == 8) && capacity == 4) {
+    // If the group size is 16 we can fully utilize capacity 4: There will be
+    // enough kEmpty entries in the ctrl table.
+    return 3;
+  }
+  return capacity - capacity / 8;
+}
+
+@export
+macro SwissNameDictionarySizeFor(capacity: int32): int32 {
+  const constant: constexpr int32 = kHeaderSize + 8 + kTaggedSize;
+  const dynamic: int32 = capacity * FromConstexpr<int32>(2 * kTaggedSize + 2) +
+      FromConstexpr<int32>(kSwissNameDictionaryGroupWidth);
+  return constant + dynamic;
+}
+
+@export
+macro MyAllocateSwissNameDictionary(theCapacity: intptr): SwissNameDictionary {
+  // const hashTableSize = capacity / kSmallOrderedHashTableLoadFactor;
+  // assert(
+  //    0 <= hashTableSize && hashTableSize <=
+  //    kSmallOrderedHashTableMaxCapacity);
+  return new SwissNameDictionary{
+    map: kSwissNameDictionaryMap,
+    hash: 0,
+    capacity: Convert<int32>(theCapacity),
+    meta_table: typed_array::AllocateByteArray(
+        123),  //(Convert<uintptr>(capacity + 2)),
+    data_table: ...ConstantIterator(TheHole),
+    ctrl_table: ...ConstantIterator<uint8>(123),
+    property_details_table: ...ConstantIterator<uint8>(123)
+  };
+}
+
+const kDataTableStartOffsetMinusTag: int32 =
+    Convert<constexpr int32>(kHeaderSize) + 4 + 4 +
+    Convert<constexpr int32>(kTaggedSize) - Convert<constexpr int32>(1);
+
+@export
+macro DataTableStartOffsetMinusTag(): intptr {
+  return Convert<intptr>(kDataTableStartOffsetMinusTag);
+}
+
+@export
+macro CtrlTableStartOffsetMinusTag(capacity: int32): int32 {
+  return kDataTableStartOffsetMinusTag + 2 * kTaggedSize * capacity;
+}
+
+extern macro Word64Xor(uint64, uint64): uint64;
+
+macro Probe(hash: uint32, mask: uint32): ProbeSeq {
+  return ProbeSeq{offset: H1(hash) & mask, index: 0};
+}
+
+extern macro LoadSwissNameDictionaryKey(SwissNameDictionary, intptr): Name;
+
+extern macro LoadSwissNameDictionaryCtrlTableGroup(intptr): uint64;
+
+macro FindEntry<GroupLoader: type, Group: type>(
+    table: SwissNameDictionary, key: Name): never labels
+Found(intptr), NotFound {
+  const hash: uint32 = LoadNameHash(key);
+  const capacity: int32 = table.capacity;
+  const nonZeroCapacity: int32 = capacity | Convert<int32>(capacity == 0);
+  const mask: uint32 = Unsigned(nonZeroCapacity - 1);
+
+  const ctrlTableStart: intptr = BitcastTaggedToWordForTagAndSmiBits(table) +
+      Convert<intptr>(CtrlTableStartOffsetMinusTag(capacity));
+
+  let seq = Probe(hash, mask);
+  while (true) {
+    const group: Group =
+        GroupLoader{}.LoadGroup(ctrlTableStart + Convert<intptr>(seq.offset));
+    let match = group.Match(H2(hash));
+    // Print("outer loop");
+    while (match.HasBitsSet()) {
+      // Print("beginning inner loop");
+      const inGroupIndex = match.LowestBitSet();
+      const index = Signed(seq.Offset(mask, inGroupIndex));
+      // Print("testing index");
+      // Print(Convert<Smi>(index));
+      const candidateKey: Object =
+          LoadSwissNameDictionaryKey(table, Convert<intptr>(index));
+      if (TaggedEqual(key, candidateKey)) {  // TODO: check key matches
+                                             // Print("found");
+        goto Found(Convert<intptr>(index));
+      }
+      match = match.UnsetLowestSetBit();
+    }
+    if (group.MatchEmpty().HasBitsSet()) {
+      goto NotFound;
+    }
+    seq.Next(mask);
+  }
+
+  unreachable;
+}
+
+macro FindFirstEmpty<GroupLoader: type, Group: type>(
+    table: SwissNameDictionary, capacity: int32, hash: uint32): int32 {
+  const nonZeroCapacity: int32 = capacity | Convert<int32>(capacity == 0);
+  const mask: uint32 = Unsigned(nonZeroCapacity - 1);
+
+  const ctrlTableStart: intptr = BitcastTaggedToWordForTagAndSmiBits(table) +
+      Convert<intptr>(CtrlTableStartOffsetMinusTag(capacity));
+
+  let seq = Probe(hash, mask);
+  while (true) {
+    const group: Group =
+        GroupLoader{}.LoadGroup(ctrlTableStart + Convert<intptr>(seq.offset));
+    const match = group.MatchEmpty();
+    // Print("outer loop");
+    if (match.HasBitsSet()) {
+      const inGroupIndex = match.LowestBitSet();
+      const index = Signed(seq.Offset(mask, inGroupIndex));
+      return index;
+    }
+    seq.Next(mask);
+  }
+
+  unreachable;
+}
+
+extern macro SwissNameDictionarySetCtrl(
+    SwissNameDictionary, intptr, intptr, uint8);
+
+extern macro StoreSwissNameDictionaryPropertyDetails(
+    SwissNameDictionary, intptr, intptr, uint8);
+
+macro Add<GroupLoader: type, Group: type>(
+    table: SwissNameDictionary, key: Name, value: Object,
+    propertyDetails: uint8)
+    labels Bailout {
+  const capacity: int32 = table.capacity;
+  const maxUsable = SwissNameDictionaryMaxUsableCapacity(capacity);
+  // FIXME: load without checking capacity twice.
+  const nof =
+      LoadSwissNameDictionaryNumberOfElements(table, Convert<intptr>(capacity));
+  const nod = LoadSwissNameDictionaryNumberOfDeletedElements(
+      table, Convert<intptr>(capacity));
+  const used = Convert<int32>(nof) + Convert<int32>(nod);
+  if (used >= maxUsable) {
+    goto Bailout;
+  }
+
+  const hash: uint32 = LoadNameHash(key);
+  const newEntry = FindFirstEmpty<GroupLoader, Group>(table, capacity, hash);
+
+  StoreSwissNameDictionaryKeyAndValue(
+      table, Convert<intptr>(newEntry), key, value);
+
+  StoreSwissNameDictionaryNumberOfElements(
+      table, Convert<intptr>(capacity), Convert<int32>(nof) + 1);
+
+  const newUsed = Convert<int32>(used);
+  StoreSwissNameDictionaryEnumToEntryMapping(
+      table, Convert<intptr>(capacity), Convert<intptr>(newUsed), newEntry);
+
+  const h2 = Convert<uint8>(Convert<intptr>(H2(hash)));
+  SwissNameDictionarySetCtrl(
+      table, Convert<intptr>(capacity), Convert<intptr>(newEntry), h2);
+
+  StoreSwissNameDictionaryPropertyDetails(
+      table, Convert<intptr>(capacity), Convert<intptr>(newEntry),
+      propertyDetails);
+}
+
+@export
+macro SwissNameDictionaryDelete(table: SwissNameDictionary, entry: intptr)
+    labels
+    Shrunk(SwissNameDictionary) {
+  // FIXME: load and store capacities without checking capacity twice.
+  const capacity: int32 = table.capacity;
+  const nof =
+      LoadSwissNameDictionaryNumberOfElements(table, Convert<intptr>(capacity));
+  const newNof = nof - 1;
+  const nod = LoadSwissNameDictionaryNumberOfDeletedElements(
+      table, Convert<intptr>(capacity));
+
+  StoreSwissNameDictionaryNumberOfElements(
+      table, Convert<intptr>(capacity), Convert<int32>(newNof));
+
+  StoreSwissNameDictionaryNumberOfDeletedElements(
+      table, Convert<intptr>(capacity), Convert<int32>(nod) + 1);
+
+  StoreSwissNameDictionaryKeyAndValue(table, entry, TheHole, TheHole);
+
+  const kDeleted = FromConstexpr<uint8>(ctrl::kDeleted);
+  SwissNameDictionarySetCtrl(table, Convert<intptr>(capacity), entry, kDeleted);
+
+  // Same logic as in SwissNameDictionary::Delete
+  if (newNof < (Convert<intptr>(capacity) >> 2)) {
+    const shrunkTable = runtime::ShrinkSwissNameDictionary(kNoContext, table);
+    goto Shrunk(shrunkTable);
+  }
+}
+
+@export
+macro SwissNameDictionaryMetaTableSizePerEntryFor(capacity: intptr): intptr {
+  if (capacity <= kMax1ByteMetaTableCapacity) {
+    return 1;
+  } else if (capacity <= kMax2ByteMetaTableCapacity) {
+    return 2;
+  } else {
+    return 4;
+  }
+}
+
+@export
+macro SwissNameDictionaryMetaTableSizeFor(capacity: intptr): intptr {
+  const perEntry: intptr =
+      SwissNameDictionaryMetaTableSizePerEntryFor(capacity);
+  const maxUsable: intptr = Convert<intptr>(
+      SwissNameDictionaryMaxUsableCapacity(Convert<int32>(capacity)));
+
+  return (2 + maxUsable) * perEntry;
+}
+
+// Exports:
+
+@export
+macro SwissNameDictionaryCtrlTableStartOffset(capacity: intptr): intptr {
+  // FIXME: dont remove the tag to begin with
+  const one: intptr = FromConstexpr<intptr>(1);
+
+  const dataTableSize: intptr = capacity * Convert<intptr>(kTaggedSize) *
+      Convert<intptr>(kDataTableEntryCount);
+  return Convert<intptr>(kDataTableStartOffsetMinusTag) + one + dataTableSize;
+}
+
+@export
+macro SwissNameDictionaryFindEntry(table: SwissNameDictionary, key: Name):
+    never labels Found(intptr), NotFound {
+  try {
+    if (kUseSIMD) {
+      // TODO(vv8:11330) Not implemented in Torque, yet, doing runtime call
+      // instead.
+      const res = runtime::SwissTableFindEntry(kNoContext, table, key);
+      if (res == kNotFoundSentinel) {
+        goto NotFound;
+      } else {
+        goto Found(Convert<intptr>(res));
+      }
+    } else {
+      FindEntry<GroupLoaderPortable, GroupPortable>(table, key) otherwise Found,
+          NotFound;
+    }
+  } label Found(index: intptr) {
+    goto Found(index);
+  } label NotFound {
+    goto NotFound;
+  }
+}
+
+@export
+macro SwissNameDictionaryAdd(
+    table: SwissNameDictionary, key: Name, value: Object,
+    propertyDetails: uint8) labels Bailout {
+  try {
+    if (kUseSIMD) {
+      // TODO(vv8:11330) Not implemented in Torque, yet, doing runtime call
+      // instead. However, must bailout if the runtime call would allocate a new
+      // dictionary.
+
+      const capacity: int32 = table.capacity;
+      const maxUsable = SwissNameDictionaryMaxUsableCapacity(capacity);
+      // FIXME: load without checking capacity twice.
+      const nof = LoadSwissNameDictionaryNumberOfElements(
+          table, Convert<intptr>(capacity));
+      const nod = LoadSwissNameDictionaryNumberOfDeletedElements(
+          table, Convert<intptr>(capacity));
+      const used = Convert<int32>(nof) + Convert<int32>(nod);
+      if (used >= maxUsable) {
+        goto Bailout;
+      }
+      runtime::SwissTableAdd(
+          kNoContext, table, key, value,
+          Convert<Smi>(Convert<int32>(propertyDetails)));
+
+    } else {
+      Add<GroupLoaderPortable, GroupPortable>(
+          table, key, value, propertyDetails)
+          otherwise Bailout;
+    }
+  } label Bailout {
+    goto Bailout;
+  }
+}
+
+// For testing
+@export
+macro SwissNameDictionaryAddMayResize(
+    table: SwissNameDictionary, key: Name, value: Object,
+    propertyDetails: uint8): SwissNameDictionary {
+  try {
+    SwissNameDictionaryAdd(table, key, value, propertyDetails)
+        otherwise Runtime;
+    return table;
+  } label Runtime {
+    return runtime::SwissTableAdd(
+        kNoContext, table, key, value,
+        Convert<Smi>(Convert<uint32>(propertyDetails)));
+  }
+}
+}

@@ -282,7 +282,7 @@ declare_args() {
 
   # Experimental feature for always keeping prototypes in dict/"slow" mode
   # Sets -DV8_DICT_MODE_PROTOTYPES
-  v8_dict_mode_prototypes = false
+  v8_dict_mode_prototypes = true
 
   # If enabled then macro definitions that are used in externally visible
   # header files are placed in a separate header file v8-gn.h.
@@ -292,7 +292,7 @@ declare_args() {
   # dictionaries. Enabling this also always keeps prototypes in dict mode,
   # meaning that they are not switched to fast mode.
   # Sets -DV8_DICT_PROPERTY_CONST_TRACKING
-  v8_dict_property_const_tracking = false
+  v8_dict_property_const_tracking = true
 }
 
 # Derived defaults.
@@ -1425,6 +1425,7 @@ torque_files = [
   "src/objects/stack-frame-info.tq",
   "src/objects/string.tq",
   "src/objects/struct.tq",
+  "src/objects/swiss-hash-table-helpers.tq",
   "src/objects/swiss-name-dictionary.tq",
   "src/objects/synthetic-module.tq",
   "src/objects/template-objects.tq",
