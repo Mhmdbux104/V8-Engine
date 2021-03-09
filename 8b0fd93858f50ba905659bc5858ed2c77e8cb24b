@@ -50,6 +50,24 @@
       "message": "We have a bunch of comments all over the code that this code will need to be updated once maps move. Please add something here as well; although I guess this will just break in that case...",
       "revId": "8b0fd93858f50ba905659bc5858ed2c77e8cb24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cd9c26_96df7df8",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-09T08:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bdf0c0_462b38d7",
+      "revId": "8b0fd93858f50ba905659bc5858ed2c77e8cb24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
