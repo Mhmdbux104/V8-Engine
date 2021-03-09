@@ -2278,7 +2278,7 @@ void MapData::SerializeOwnDescriptor(JSHeapBroker* broker,
 }
 
 void MapData::SerializeRootMap(JSHeapBroker* broker) {
-  if (serialized_root_map_) return;
+  if (serialized_root_map_ || FLAG_turbo_direct_heap_access) return;
   serialized_root_map_ = true;
 
   TraceScope tracer(broker, this, "MapData::SerializeRootMap");
@@ -3667,8 +3667,11 @@ void MapRef::SerializeRootMap() {
   data()->AsMap()->SerializeRootMap(broker());
 }
 
+// TODO(solanes, v8:7790): Remove base::Optional from the return type when
+// deleting serialization.
 base::Optional<MapRef> MapRef::FindRootMap() const {
-  if (data_->should_access_heap()) {
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    // TODO(solanes, v8:7790): Consider caching the result of the root map.
     return MapRef(broker(), broker()->CanonicalPersistentHandle(
                                 object()->FindRootMap(broker()->isolate())));
   }
