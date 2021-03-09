@@ -68,6 +68,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
     {
       WorkerThreadRuntimeCallStatsScope runtime_call_stats_scope(
           worker_thread_runtime_call_stats_);
+      local_isolate.set_runtime_call_stats(runtime_call_stats_scope.Get());
       RuntimeCallTimerScope runtimeTimer(
           runtime_call_stats_scope.Get(),
           RuntimeCallCounterId::kOptimizeBackgroundDispatcherJob);
@@ -83,6 +84,9 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
 
       dispatcher_->CompileNext(dispatcher_->NextInput(&local_isolate, true),
                                runtime_call_stats_scope.Get(), &local_isolate);
+      DCHECK_EQ(local_isolate.runtime_call_stats(),
+                runtime_call_stats_scope.Get());
+      local_isolate.set_runtime_call_stats(nullptr);
     }
     {
       base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);

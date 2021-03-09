@@ -656,6 +656,21 @@ WorkerThreadRuntimeCallStatsScope::WorkerThreadRuntimeCallStatsScope(
   }
 }
 
+WorkerThreadRuntimeCallStatsScope::WorkerThreadRuntimeCallStatsScope(
+    WorkerThreadRuntimeCallStatsScope&& other) V8_NOEXCEPT : table_(nullptr) {
+  std::swap(table_, other.table_);
+}
+
+WorkerThreadRuntimeCallStatsScope& WorkerThreadRuntimeCallStatsScope::operator=(
+    WorkerThreadRuntimeCallStatsScope&& other) V8_NOEXCEPT {
+  if (this != &other) {
+    this->~WorkerThreadRuntimeCallStatsScope();
+    table_ = nullptr;
+    std::swap(table_, other.table_);
+  }
+  return *this;
+}
+
 WorkerThreadRuntimeCallStatsScope::~WorkerThreadRuntimeCallStatsScope() {
   if (V8_LIKELY(table_ == nullptr)) return;
 
