@@ -86,6 +86,23 @@
       "parentUuid": "ce9c6ab9_518ea661",
       "revId": "5e0f5a0044aaf0d73462190681d65532109f1219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0aeff7c_cdb18bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-03-09T07:48:52Z",
+      "side": 1,
+      "message": "Hi Hannes, Brice have no access to add code-review flag, but he had been added into RISCV_OWNWES. Can you help us to resolve it?",
+      "revId": "5e0f5a0044aaf0d73462190681d65532109f1219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
