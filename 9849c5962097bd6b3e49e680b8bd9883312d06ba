@@ -16,6 +16,69 @@
       "message": "This is a big chunk, but I found no easy way to untangle the changes. It\u0027s mostly mechanical though, so should be manageable.\n\nJakob K. for BUILD.gn, api, execution, ic, wasm, roots\nJakob G. for codegen, compiler, debug, regexp, snapshot\nMichael for heap\nPeter for profiler\n\nThanks in advance!",
       "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6315629_a7f01ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-09T17:49:07Z",
+      "side": 1,
+      "message": "heap/ lgtm (didn\u0027t look at the rest)",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591098b1_551d03e6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-09T17:49:07Z",
+      "side": 1,
+      "message": "nit: Same as in .h, can we merge the two #define blocks?",
+      "range": {
+        "startLine": 1358,
+        "startChar": 4,
+        "endLine": 1358,
+        "endChar": 25
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2fc174_c09c1b47",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-09T17:49:07Z",
+      "side": 1,
+      "message": "nit: Can we merge the V8_ENABLE_WEBASSEMBLY blocks?",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 25
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
