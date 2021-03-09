@@ -16,10 +16,10 @@ namespace interpreter {
 
 BytecodeArrayIterator::BytecodeArrayIterator(
     Handle<BytecodeArray> bytecode_array, int initial_offset)
-    : bytecode_array_(bytecode_array),
+    : bytecode_array_handle_(bytecode_array),
       start_(reinterpret_cast<uint8_t*>(
-          bytecode_array_->GetFirstBytecodeAddress())),
-      end_(start_ + bytecode_array_->length()),
+          bytecode_array_handle_->GetFirstBytecodeAddress())),
+      end_(start_ + bytecode_array_handle_->length()),
       cursor_(start_ + initial_offset),
       operand_scale_(OperandScale::kSingle),
       prefix_size_(0),
@@ -27,17 +27,36 @@ BytecodeArrayIterator::BytecodeArrayIterator(
                       ? LocalHeap::Current()
                       : Isolate::Current()->main_thread_local_heap()) {
   local_heap_->AddGCEpilogueCallback(UpdatePointersCallback, this);
+#ifdef DEBUG
+  // Allocations are safe in the handlified version.
+  no_gc.Release();
+#endif
+  UpdateOperandScale();
+}
+
+BytecodeArrayIterator::BytecodeArrayIterator(BytecodeArray bytecode_array,
+                                             int initial_offset)
+    : bytecode_array_(bytecode_array),
+      start_(reinterpret_cast<uint8_t*>(
+          bytecode_array_.GetFirstBytecodeAddress())),
+      end_(start_ + bytecode_array_.length()),
+      cursor_(start_ + initial_offset),
+      operand_scale_(OperandScale::kSingle),
+      prefix_size_(0),
+      local_heap_(nullptr) {
   UpdateOperandScale();
 }
 
 BytecodeArrayIterator::~BytecodeArrayIterator() {
-  local_heap_->RemoveGCEpilogueCallback(UpdatePointersCallback, this);
+  if (!bytecode_array_handle_.is_null()) {
+    local_heap_->RemoveGCEpilogueCallback(UpdatePointersCallback, this);
+  }
 }
 
 void BytecodeArrayIterator::SetOffset(int offset) {
   if (offset < 0) return;
   cursor_ = reinterpret_cast<uint8_t*>(
-      bytecode_array()->GetFirstBytecodeAddress() + offset);
+      bytecode_array().GetFirstBytecodeAddress() + offset);
   UpdateOperandScale();
 }
 
@@ -130,7 +149,7 @@ FeedbackSlot BytecodeArrayIterator::GetSlotOperand(int operand_index) const {
 }
 
 Register BytecodeArrayIterator::GetReceiver() const {
-  return Register::FromParameterIndex(0, bytecode_array()->parameter_count());
+  return Register::FromParameterIndex(0, bytecode_array().parameter_count());
 }
 
 Register BytecodeArrayIterator::GetParameter(int parameter_index) const {
@@ -138,7 +157,7 @@ Register BytecodeArrayIterator::GetParameter(int parameter_index) const {
   // The parameter indices are shifted by 1 (receiver is the
   // first entry).
   return Register::FromParameterIndex(parameter_index + 1,
-                                      bytecode_array()->parameter_count());
+                                      bytecode_array().parameter_count());
 }
 
 Register BytecodeArrayIterator::GetRegisterOperand(int operand_index) const {
@@ -210,15 +229,15 @@ Runtime::FunctionId BytecodeArrayIterator::GetIntrinsicIdOperand(
 template <typename LocalIsolate>
 Handle<Object> BytecodeArrayIterator::GetConstantAtIndex(
     int index, LocalIsolate* isolate) const {
-  return handle(bytecode_array()->constant_pool().get(index), isolate);
+  return handle(bytecode_array().constant_pool().get(index), isolate);
 }
 
 bool BytecodeArrayIterator::IsConstantAtIndexSmi(int index) const {
-  return bytecode_array()->constant_pool().get(index).IsSmi();
+  return bytecode_array().constant_pool().get(index).IsSmi();
 }
 
 Smi BytecodeArrayIterator::GetConstantAtIndexAsSmi(int index) const {
-  return Smi::cast(bytecode_array()->constant_pool().get(index));
+  return Smi::cast(bytecode_array().constant_pool().get(index));
 }
 
 template <typename LocalIsolate>
@@ -276,16 +295,16 @@ int BytecodeArrayIterator::GetAbsoluteOffset(int relative_offset) const {
 
 std::ostream& BytecodeArrayIterator::PrintTo(std::ostream& os) const {
   return BytecodeDecoder::Decode(os, cursor_ - prefix_size_,
-                                 bytecode_array()->parameter_count());
+                                 bytecode_array().parameter_count());
 }
 
 void BytecodeArrayIterator::UpdatePointers() {
   DisallowGarbageCollection no_gc;
-  uint8_t* start =
-      reinterpret_cast<uint8_t*>(bytecode_array_->GetFirstBytecodeAddress());
+  uint8_t* start = reinterpret_cast<uint8_t*>(
+      bytecode_array_handle_->GetFirstBytecodeAddress());
   if (start != start_) {
     start_ = start;
-    uint8_t* end = start + bytecode_array_->length();
+    uint8_t* end = start + bytecode_array_handle_->length();
     size_t distance_to_end = end_ - cursor_;
     cursor_ = end - distance_to_end;
     end_ = end;
