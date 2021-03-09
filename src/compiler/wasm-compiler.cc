@@ -835,15 +835,14 @@ Node* WasmGraphBuilder::Binop(wasm::WasmOpcode opcode, Node* left, Node* right,
     case wasm::kExprI64Ror:
       op = m->Word64Ror();
       right = MaskShiftCount64(right);
-      break;
+      return graph()->NewNode(op, left, right, control());
     case wasm::kExprI64Rol:
       if (m->Word64Rol().IsSupported()) {
-        op = m->Word64Rol().op();
-        right = MaskShiftCount64(right);
-        break;
+        return graph()->NewNode(m->Word64Rol().op(), left,
+                                MaskShiftCount64(right), control());
       } else if (m->Word32Rol().IsSupported()) {
-        op = m->Word64Rol().placeholder();
-        break;
+        return graph()->NewNode(m->Word64Rol().placeholder(), left, right,
+                                control());
       }
       return BuildI64Rol(left, right);
     case wasm::kExprF32CopySign:
@@ -1134,19 +1133,16 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->BitcastFloat64ToInt64();
       break;
     case wasm::kExprI64Clz:
-      op = m->Word64Clz();
-      break;
+      return graph()->NewNode(m->Word64Clz(), input, control());
     case wasm::kExprI64Ctz: {
       OptionalOperator ctz64 = m->Word64Ctz();
       if (ctz64.IsSupported()) {
-        op = ctz64.op();
-        break;
+        return graph()->NewNode(ctz64.op(), input, control());
       } else if (m->Is32() && m->Word32Ctz().IsSupported()) {
-        op = ctz64.placeholder();
-        break;
+        return graph()->NewNode(ctz64.placeholder(), input, control());
       } else if (m->Word64ReverseBits().IsSupported()) {
         Node* reversed = graph()->NewNode(m->Word64ReverseBits().op(), input);
-        Node* result = graph()->NewNode(m->Word64Clz(), reversed);
+        Node* result = graph()->NewNode(m->Word64Clz(), reversed, control());
         return result;
       } else {
         return BuildI64Ctz(input);
