@@ -342,7 +342,7 @@ if (v8_enable_heap_sandbox == "") {
   v8_enable_heap_sandbox = false
 }
 if (v8_enable_short_builtin_calls == "") {
-  v8_enable_short_builtin_calls = false
+  v8_enable_short_builtin_calls = v8_enable_pointer_compression
 }
 if (v8_enable_single_generation == "") {
   v8_enable_single_generation = v8_disable_write_barriers

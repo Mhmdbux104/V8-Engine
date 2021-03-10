@@ -225,6 +225,7 @@ void PerfJitLogger::LogRecordedBuffer(
   // We only support non-interpreted functions.
   if (!abstract_code->IsCode()) return;
   Handle<Code> code = Handle<Code>::cast(abstract_code);
+
   DCHECK(code->raw_instruction_start() == code->address() + Code::kHeaderSize);
 
   // Debug info has to be emitted first.
@@ -350,6 +351,12 @@ void PerfJitLogger::LogWriteDebugInfo(Handle<Code> code,
   if (entry_count == 0) return;
   // The WasmToJS wrapper stubs have source position entries.
   if (!shared->HasSourceCode()) return;
+
+  // When builtins un-embedding is enabled there are two code sections of that
+  // correspond to each off-heap trampoline - the embedded code and un-embedded
+  // one. Thus the debug info must be written differently. Luckily there are
+  // no debug info available for off-heap trampolines.
+  CHECK_IMPLIES(FLAG_short_builtin_calls, !code->is_off_heap_trampoline());
   Handle<Script> script(Script::cast(shared->script()), isolate_);
 
   PerfJitCodeDebugInfo debug_info;
