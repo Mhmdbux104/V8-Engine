@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "28780987_ea5cf588",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "kHas is something that I want to look into if the (little) remaining time in my internship allows it.\nStores are a bit more complex, and would require something also required for non-constant loads: Accessing the underlying dictionary directly, by remembering the index where the property is stored therein. That\u0027s also something I\u0027m interested in, but less realistic to happen soon.",
+      "parentUuid": "11fdcf37_fc46614e",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "979ac9a1_4492cf5e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc74fdd_475f7cf2",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve left a TODO here for now.",
+      "parentUuid": "ab95478f_b03282e1",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c10db2_6847e636",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Let\u0027s call this \"holder\" and the other one \"maybe_holder\".",
+      "range": {
+        "startLine": 637,
+        "startChar": 21,
+        "endLine": 637,
+        "endChar": 27
+      },
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9efb87_b2c35e37",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c10db2_6847e636",
       "range": {
         "startLine": 637,
         "startChar": 21,
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "665ce592_ec6b0bd5",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0841ebf7_06f0e18c",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c074b7ec_538e9838",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "I don\u0027t quite understand this comment. Can you rephrase it or turn it into a DCHECK if possible?\n\nAlso please have the \u0027details\u0027 declaration in the line right before the \u0027index\u0027 declaration.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ee8f2b_e5e3693a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Sorry, this comment was outdated, I removed it.",
+      "parentUuid": "c074b7ec_538e9838",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3c1f61_93c82977",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82fbf87_8330d7a9",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32152bd_996042ee",
@@ -139,6 +253,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Nit: since the if-block above is short and ends in a return, I think removing the \"else {\" will make the code easier to read.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcae3981_27427f72",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32152bd_996042ee",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca48a716_7ba0a595",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4927f0_0bd6b0bf",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b19f1be_8014eecc",
@@ -173,6 +323,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Please add a justifying comment.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08af4200_c3a32875",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also added a bailout to Accessors::IsJSObjectFieldAccessor for the dictionary map case for extra clarity. Because of that the check for dictionary mode maps here is redundant now as the function will always return Invalid(zone()) anyway. Should I remove this check here?",
+      "parentUuid": "0b19f1be_8014eecc",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +368,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f36e9c_6fcc87d8",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13cebb6f_7cbbfed6",
+      "range": {
+        "startLine": 260,
+        "startChar": 43,
+        "endLine": 260,
+        "endChar": 57
+      },
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fe42433_03aa102f",
@@ -213,6 +405,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Can we keep StableMapDependency and add a new one for the dictionary prototype case? Even if they currently end up being implemented using the same dependency group.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cec338b_0d117eee",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also renamed this to \"DictionaryPrototypeDependency\", which seems more specific now that we have to versions.",
+      "parentUuid": "6fe42433_03aa102f",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +444,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf2b389_27d80db2",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Yes, this is already the case. I\u0027ve added 2 new tests for this specific case. Also changed the comment here to reflect this.",
+      "parentUuid": "0ecc4847_94ca6780",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3473be75_683bc301",
@@ -247,6 +475,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Please add a blank line.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63569011_6d93e672",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3473be75_683bc301",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +516,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60f87f1d_80b27934",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "My main inspiration for BuildLoadDictPrototypeConstant was TryBuildLoadConstantDataField (which doesn\u0027t do an actual load either), which lead me to put the \"Load\" in the name of my function. Should I still rename it?\n\nThe return null in BuildLoadDictPrototypeConstant is indeed unhandled, sorry about that. However, AFAICT, it should never be the case that the function does actually return null: We should only get into BuildLoadDictPrototypeConstant if the property was actually found, in which case SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess ensures that the property ends up in the  own_properties_ cache used by JSObjectData::GetOwnDictionaryProperty (for the case that we cannot access the heap directly).\n\nTherefore, would you be okay with adding a CHECK to BuildLoadDictPrototypeConstant that value.has_value() holds?\n\nIn that case we wouldn\u0027t have to move the call to BuildLoadDictPrototypeConstant further up the call chain into ReduceNamedAccess, because BuildLoadDictPrototypeConstant always succeeds.",
+      "parentUuid": "8e8355e4_ed7a52f8",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57045b4b_d781dc56",
         "filename": "src/compiler/property-access-builder.h",
         "patchSetId": 11
@@ -281,6 +545,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Please separate with a blank line and add a short description.",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95146c55_b2f9e504",
+        "filename": "src/compiler/property-access-builder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "(pending discussion in other comment)",
+      "parentUuid": "57045b4b_d781dc56",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +584,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8fca41_bfd90095",
+        "filename": "src/objects/code.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done, I just changed \"prototype\" to \"object\", which was what the original comment said anyway.",
+      "parentUuid": "1f86885b_37472c03",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5caf2d7_bf5877e1",
@@ -319,6 +619,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58219aa_03b222ae",
+        "filename": "src/objects/code.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Done. I realized that changing the prototype\u0027s [[Prototype]] *does* cause a transition and clarified that. But that\u0027s indeed just extra information.",
+      "parentUuid": "f5caf2d7_bf5877e1",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54594fef_2d924628",
@@ -332,6 +650,24 @@
       "writtenOn": "2021-03-08T09:12:32Z",
       "side": 1,
       "message": "Do I understand correctly that any change to the value of such a property is guaranteed to go through this path?",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6524dd09_27af7306",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "Yes, indeed. See my new long Gerrit comment in PrototypeShapeDependency (now renamed to DictionaryPrototypeDependency) in compilation-dependencies.cc for a description of how this is supposed to trigger all the necessary deopts.",
+      "parentUuid": "54594fef_2d924628",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

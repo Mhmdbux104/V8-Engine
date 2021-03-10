@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abe6dc0c_a8c39197",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-10T18:10:04Z",
+      "side": 1,
+      "message": "I claim that in the current version of my code, we already detect all relevant changes to prototypes on the prototype chain: We install a kPrototypeCheckGroup dependency on each prototype between the receiver and the holder, and InvalidateOnePrototypeValidityCellInternal triggers a deopt for all relevant changes to a prototype.\n\nThe only caveat is that we only detect those changes correctly once we have actually installed those dependencies. I suspect that it is currently possible that during background compilation, we run ComputePropertyAccessInfo, detect that we access a dictionary prototype\u0027s constant property, but then *before* installing the dependencies some other thread invalidates some of our assumptions (e.g., by overwriting the constant property such that it becomes non-constant). I suspect that the current version of my code is not able to detect this. Do you have an idea of how to address this?\n\nRegarding prototype validity cells: These are essentially just small, mutable objects that act as a boolean flag. They get invalidated (\u003d set to false) at exactly the same time as we currently trigger the deopts for kPrototypeCheckGroup in InvalidateOnePrototypeValidityCellInternal, meaning that they already do exactly what we need (in fact, prototype validity cells are exactly the mechanism that IC handlers use for detecting when cached constants become invalidated).\n\nThis means that we could use them to solve the problem with background compilation described above, which would roughly work like this: When running ComputePropertyAccessInfo, we could reset (\u003d set to true) the validity cell of any dictionary prototype that we will later install a kPrototypeCheckGroup dependency on. Just before actually installing the prototype dependencies, we check that the given validity cell is still \"true\". If not, we know that the prototype was modified/invalidated between running ComputePropertyAccessInfo but before we could install the dependency. The reason why I haven\u0027t implemented a solution based on this immediately is that I expect using (and changing!) these mutable objects while background compiling is difficult, both when using serialization and when using direct heap access. That\u0027s why I\u0027m hoping to find a simpler solution than using the validity cells.\n\n\n\nRegarding your point about not having to install dependencies on *all* prototypes between the receiver and the holder in our case: That is true, with the only caveat being that we need to trigger the lazy creation of the prototype chain cache. We currently sidestep any problems with that by installing dependencies on all prototypes, and plan to do this more efficiently (by installing only one dependency) in the future, once the current version has landed.",
+      "parentUuid": "530ba8c9_56ea5d3a",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f91a514_e6fc5917",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 8
