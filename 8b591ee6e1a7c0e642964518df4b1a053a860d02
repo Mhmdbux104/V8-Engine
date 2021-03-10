@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28dd10a_ea64ab41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-10T15:34:05Z",
+      "side": 1,
+      "message": "Hey Philip,\n\nHere\u0027s the V8 side of things. Pretty straightforward.\nOnce the dust settles we should probably rewrite the inspector tests...\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "8b591ee6e1a7c0e642964518df4b1a053a860d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
