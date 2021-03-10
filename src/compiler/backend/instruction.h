@@ -1270,6 +1270,15 @@ class StateValueList {
     ZoneVector<StateValueList*>::iterator nested_iterator;
   };
 
+  struct Slice {
+    Slice(iterator start, size_t fields, size_t nested)
+        : start_position(start), fields_count(fields), nested_count(nested) {}
+
+    iterator start_position;
+    size_t fields_count;
+    size_t nested_count;
+  };
+
   void ReserveSize(size_t size) { fields_.reserve(size); }
 
   StateValueList* PushRecursiveField(Zone* zone, size_t id) {
@@ -1292,6 +1301,30 @@ class StateValueList {
   }
   void PushOptimizedOut(size_t num = 1) {
     fields_.insert(fields_.end(), num, StateValueDescriptor::OptimizedOut());
+  }
+  void PushCachedSlice(const Slice& cached) {
+    const auto& cached_fields = cached.start_position.field_iterator;
+    const auto& cached_nested = cached.start_position.nested_iterator;
+    fields_.insert(fields_.end(), cached_fields,
+                   cached_fields + cached.fields_count);
+    nested_.insert(nested_.end(), cached_nested,
+                   cached_nested + cached.nested_count);
+  }
+
+  std::pair<size_t, size_t> current_position() const {
+    return std::make_pair(fields_.size(), nested_.size());
+  }
+
+  // Returns a Slice representing the StateValueList from initial_position to
+  // the current end position.
+  Slice MakeSlice(std::pair<size_t, size_t> initial_position) {
+    size_t fields_start = initial_position.first;
+    size_t nested_start = initial_position.second;
+    size_t fields_count = fields_.size() - fields_start;
+    size_t nested_count = nested_.size() - nested_start;
+    return Slice(iterator(fields_.begin() + fields_start,
+                          nested_.begin() + nested_start),
+                 fields_count, nested_count);
   }
 
   iterator begin() { return iterator(fields_.begin(), nested_.begin()); }
