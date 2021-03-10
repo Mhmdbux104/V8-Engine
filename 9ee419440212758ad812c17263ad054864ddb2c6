@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b147ae5_3a5b11d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T09:57:05Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d25c020d_a7b1fb6a",
@@ -48,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d212bb9_b06578bf",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T09:57:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06ac3485_f0d9c5b1",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 25
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2616fb69_4a772ee0",
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "No, we still create JSBoundFunctionData (because we need to create JSObjectData).",
       "parentUuid": "2616fb69_4a772ee0",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 43
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9195a1_e8dea58e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T09:57:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcc0398a_6ab76a78",
       "range": {
         "startLine": 641,
         "startChar": 4,
