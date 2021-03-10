@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "716fcb69_92585cd4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-10T13:35:17Z",
+      "side": 1,
+      "message": "It\u0027s complicated :-)\n\nFor now, I recommend to keep this as is, even though we know that the Context won\u0027t actually be used by the callee.\n\nUsing kNoContext should work, but it\u0027s a bit of effort because Torque\u0027s type system ensures that only valid contexts are being passed around. As a quick hack, raw casts let us sidestep those protections, but that\u0027s not a proper long-term solution. We\u0027d have to update the entire property lookup machinery in Torque/CSA to take type `Context|Smi` (or `Context|NoContext`) for the \"context\" parameter, and cast it to `Context` only where necessary. I\u0027d do that separately, if at all.\n\nAn alternative would be to specialize the WasmGetOwnProperty builtin more, so that it actually only supports symbol-named (\u003d\u003d no array indices or non-internalized strings) own (\u003d\u003d not on the prototype) data (\u003d\u003d not getter) properties on regular objects (\u003d\u003d not proxies or API objects). (As you can see, property lookup is complicated.) The cost of that solution is some code duplication (of a particularly nasty kind; we generally try hard to have as few implementations of the property lookup code as possible) and possibly some binary size increase (https://chromium-review.googlesource.com/c/v8/v8/+/2181642 was able to save almost a kilobyte by switching to what we currently do; though with more specialization the size cost is hopefully smaller than that). On the bright side, we\u0027d then never have to pass in a Context, and we might even see minor perf improvements. That approach, too, sounds very much like a separate follow-up to me.",
+      "parentUuid": "44217d41_18b44610",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce182fdd_bc695f05",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
