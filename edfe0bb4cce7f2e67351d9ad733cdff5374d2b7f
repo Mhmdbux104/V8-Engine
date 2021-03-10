@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75a5442_3e0cbaf3",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T18:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fb4a50_56c537e9",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8455f346_5c41c839",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "Sorry, I still don\u0027t understand. Say we have a StoreToObject[Word16]. I believe the generated code on x64 will do a MOV with either a 16-bit immediate or a 16-bit register as source. In what sense are we storing \"a 64 or 32 bit number\" then? Maybe you are talking about the fact that the input value in the graph at the CsaLoadElimination time may be outside of the 16-bit range?\n\nYou talk about a store, but as you pointed out in the other comment we might be looking at two loads here.\n\nHere\u0027s how I understand the code (feel free to reword):\n\n// 1st case: We want to eliminate a signed 8/16-bit load using the value\n// from a previous subsuming load or store. Since that value might be\n// outside 8/16-bit range, we first truncate it accordingly. Then we\n// sign-extend the result to 32-bit.\n\n// 2nd case: We want to eliminate an unsigned 8/16-bit load using the\n// value from a previous subsuming load or store. Since that value might\n// be outside 8/16-bit range, we first truncate it accordingly.",
       "parentUuid": "d9b826d2_9ec92987",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b372cf_c894611e",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T18:57:16Z",
+      "side": 1,
+      "message": "Maybe I don\u0027t understand how representation and semantic play to a type. A StoreToObject takes a MachineType as argument, i.e. StoreToObject(MachineType::Int16), where MachineType::Int16 \u003d\u003d MachineType(MachineRepresentation::kWord16, MachineSemantic::kInt32). I thought this meant that the store was happening from a 32-bit register, whose 16 LSBs were stored. In any case, your comment does reflect what is happening, so I will adopt it.",
+      "parentUuid": "8e37c7a4_8682af38",
       "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

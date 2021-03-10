@@ -33,6 +33,24 @@
       "message": "Nice! It would be good to also add a test where the stored value is a constant and the truncation/extension operations are optimized away.",
       "revId": "1cb5b6292be4e4cf5d85c1e0114742a2fc3550a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1e7fab_d951d5a7",
+        "filename": "test/unittests/compiler/csa-load-elimination-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T18:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6797ff_80739f8f",
+      "revId": "1cb5b6292be4e4cf5d85c1e0114742a2fc3550a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
