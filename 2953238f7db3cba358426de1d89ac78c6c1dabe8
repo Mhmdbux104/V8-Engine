@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "450b4c7c_b4dd1175",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T14:49:17Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation!\nLong-term it would be nice to have a slim builtin which supports exactly the own-property symbol lookups that we require, but if this has a risk of introducing inconsistency or code duplication I see that this might not be the right step right now.\n\nThe main problem we are facing is that on arm64 it is currently not possible to pass something in the context register to a builtin. I am not sure though if there is a reason to not just make the context register allocatable in wasm. I uploaded a CL to try this, let\u0027s see if the bots like it: https://crrev.com/c/2748585",
+      "parentUuid": "716fcb69_92585cd4",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce182fdd_bc695f05",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
