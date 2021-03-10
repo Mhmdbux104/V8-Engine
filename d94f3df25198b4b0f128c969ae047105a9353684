@@ -33,6 +33,23 @@
       "message": "Sigurd, PTAL.",
       "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f3c8db_ee3c7718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-03-10T15:38:48Z",
+      "side": 1,
+      "message": "Thanks Thibaud, could you please CC me on the bug?",
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
