@@ -3,12 +3,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load(
-    "//lib/lib.star",
-    "tryserver_acls",
-    "waterfall_acls",
-)
-
 # Enable LUCI Realms support.
 lucicfg.enable_experiment("crbug.com/1085650")
 
@@ -72,11 +66,40 @@ luci.project(
 
 luci.logdog(gs_bucket = "chromium-luci-logdog")
 
-luci.bucket(name = "ci", acls = waterfall_acls)
-luci.bucket(name = "try", acls = tryserver_acls)
-luci.bucket(name = "try.triggered", acls = tryserver_acls)
-luci.bucket(name = "ci.br.beta", acls = waterfall_acls)
-luci.bucket(name = "ci.br.stable", acls = waterfall_acls)
+ci_bindigs = [
+    luci.binding(
+        realm = "ci",
+        roles = "role/buildbucket.triggerer",
+        groups = [
+            "service-account-v8-bot"
+        ],
+        users = [
+            "luci-scheduler@appspot.gserviceaccount.com",
+            "v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+        ]
+    )
+]
+
+try_bindings = [
+    luci.binding(
+        realm = "ci",
+        roles = "role/buildbucket.triggerer",
+        groups = [
+            "service-account-cq",
+            "project-v8-tryjob-access",
+            "service-account-v8-bot",
+        ],
+        users = [
+            "luci-scheduler@appspot.gserviceaccount.com",
+        ],
+    )
+]
+
+luci.bucket(name = "ci", bindings = ci_bindigs)
+luci.bucket(name = "ci.br.beta", bindings = ci_bindigs)
+luci.bucket(name = "ci.br.stable", bindings = ci_bindigs)
+luci.bucket(name = "try", bindings = try_bindings)
+luci.bucket(name = "try.triggered", bindings = try_bindings)
 
 exec("//lib/recipes.star")
 
