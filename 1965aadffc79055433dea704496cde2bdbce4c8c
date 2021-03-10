@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca86b96_f86584a4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "\u003e  Anything else I missed?\n\nNope.\n\n\u003e I am not sure what\u0027s the right place, but it\u0027s possibly good to record these somewhere? Maybe in cl description?\n\n\nDone",
+      "parentUuid": "2039ae2c_c8c194ad",
+      "revId": "1965aadffc79055433dea704496cde2bdbce4c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00314862_506c1347",

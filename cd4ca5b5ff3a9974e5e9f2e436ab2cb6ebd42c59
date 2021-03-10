@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575cbe32_be66952d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d002637_172c0811",
+      "range": {
+        "startLine": 2484,
+        "startChar": 0,
+        "endLine": 2484,
+        "endChar": 76
+      },
+      "revId": "cd4ca5b5ff3a9974e5e9f2e436ab2cb6ebd42c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bc2b955_2c5cb073",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b10bd9e_d52917f6",
+        "filename": "test/mjsunit/ic-megadom.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "Good point. I disabled this IC for fuzzers for now.",
+      "parentUuid": "5bc2b955_2c5cb073",
+      "revId": "cd4ca5b5ff3a9974e5e9f2e436ab2cb6ebd42c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87616c6f_de4a353e",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-02T15:06:02Z",
       "side": 1,
       "message": "let\u0027s also make a version in a function and force optimize it.\n\n+ in both cases try with a completely separate object without the property / {nodeType: \u0027test\u0027} or so?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "cd4ca5b5ff3a9974e5e9f2e436ab2cb6ebd42c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945fc72a_76af2987",
+        "filename": "test/mjsunit/ic-megadom.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87616c6f_de4a353e",
       "range": {
         "startLine": 31,
         "startChar": 0,

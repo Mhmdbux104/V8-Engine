@@ -281,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76624611_5e6a50b4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "Will handle this in a follow on patch.",
+      "parentUuid": "57ab7472_770e3ddd",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a3262d_6a413ca0",
@@ -401,6 +419,24 @@
       "side": 1,
       "message": "Thanks! Could you add a TODO for this maybe in UpdateMegaDomIC?",
       "parentUuid": "6885e296_ca68399d",
+      "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6837b38b_99ad7c26",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-03-10T10:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326bcc03_a741c423",
       "revId": "a15abcb193aaa13f363a05b57a0b3257fbb7f4bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
