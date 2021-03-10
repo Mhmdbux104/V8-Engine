@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "308333c3b2f191f4fc8089b78807a863d96f1278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6d7678_ebf09121",
+        "filename": "src/interpreter/bytecode-array-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-10T09:29:00Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this being a runtime check. Could we get away with using \"fake\" handles (i.e. handles where we manually pass in the location, to an on-stack Object)?",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "308333c3b2f191f4fc8089b78807a863d96f1278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
