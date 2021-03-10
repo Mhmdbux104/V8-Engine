@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3fb4a50_56c537e9",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-10T16:52:11Z",
+      "side": 1,
+      "message": "I don\u0027t think they do. When reading call sites one doesn\u0027t see the original parameter names and intuitively \"IsCompatible\" suggests a symmetric relation.\n\nYou\u0027re of course right about my mistake. How about \"Subsumes\"?",
+      "parentUuid": "e5acd7fa_827878ae",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8455f346_5c41c839",
         "filename": "src/compiler/csa-load-elimination.cc",
         "patchSetId": 3
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "My point is, all types\u0027 semantics are either 32 or 64 bit, even if their representation is 16 or 8 bits. Hopefully this version is clearer.",
       "parentUuid": "eb21bda4_2b0703dc",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e37c7a4_8682af38",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-10T16:52:11Z",
+      "side": 1,
+      "message": "Sorry, I still don\u0027t understand. Say we have a StoreToObject[Word16]. I believe the generated code on x64 will do a MOV with either a 16-bit immediate or a 16-bit register as source. In what sense are we storing \"a 64 or 32 bit number\" then? Maybe you are talking about the fact that the input value in the graph at the CsaLoadElimination time may be outside of the 16-bit range?\n\nYou talk about a store, but as you pointed out in the other comment we might be looking at two loads here.\n\nHere\u0027s how I understand the code (feel free to reword):\n\n// 1st case: We want to eliminate a signed 8/16-bit load using the value\n// from a previous subsuming load or store. Since that value might be\n// outside 8/16-bit range, we first truncate it accordingly. Then we\n// sign-extend the result to 32-bit.\n\n// 2nd case: We want to eliminate an unsigned 8/16-bit load using the\n// value from a previous subsuming load or store. Since that value might\n// be outside 8/16-bit range, we first truncate it accordingly.",
+      "parentUuid": "d9b826d2_9ec92987",
       "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
