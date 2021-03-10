@@ -9,6 +9,9 @@ load(
     "waterfall_acls",
 )
 
+# Enable LUCI Realms support.
+lucicfg.enable_experiment("crbug.com/1085650")
+
 lucicfg.config(
     config_dir = "generated",
     tracked_files = [
@@ -19,6 +22,7 @@ lucicfg.config(
         "luci-scheduler.cfg",
         "luci-notify.cfg",
         "project.cfg",
+        "realms.cfg",
     ],
     fail_on_warnings = True,
 )
