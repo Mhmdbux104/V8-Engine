@@ -738,8 +738,10 @@ TEST_F(Int64LoweringTest, I64ReinterpretF64) {
 }
 
 TEST_F(Int64LoweringTest, I64Clz) {
-  LowerGraph(graph()->NewNode(machine()->Word64Clz(), Int64Constant(value(0))),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Clz(), Int64Constant(value(0)),
+                                graph()->start()),
+      MachineRepresentation::kWord64);
 
   Capture<Node*> branch_capture;
   Matcher<Node*> branch_matcher = IsBranch(
@@ -761,9 +763,10 @@ TEST_F(Int64LoweringTest, I64Clz) {
 }
 
 TEST_F(Int64LoweringTest, I64Ctz) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ctz().placeholder(),
-                              Int64Constant(value(0))),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ctz().placeholder(),
+                                Int64Constant(value(0)), graph()->start()),
+      MachineRepresentation::kWord64);
   Capture<Node*> branch_capture;
   Matcher<Node*> branch_matcher = IsBranch(
       IsWord32Equal(IsInt32Constant(low_word_value(0)), IsInt32Constant(0)),
@@ -813,9 +816,10 @@ TEST_F(Int64LoweringTest, I64Popcnt) {
 }
 
 TEST_F(Int64LoweringTest, I64Ror) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ror(), Int64Constant(value(0)),
-                              Parameter(0)),
-             MachineRepresentation::kWord64, MachineRepresentation::kWord64, 1);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ror(), Int64Constant(value(0)),
+                                Parameter(0), graph()->start()),
+      MachineRepresentation::kWord64, MachineRepresentation::kWord64, 1);
 
   Matcher<Node*> branch_lt32_matcher =
       IsBranch(IsInt32LessThan(IsParameter(0), IsInt32Constant(32)), start());
@@ -854,9 +858,10 @@ TEST_F(Int64LoweringTest, I64Ror) {
 }
 
 TEST_F(Int64LoweringTest, I64Ror_0) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ror(), Int64Constant(value(0)),
-                              Int32Constant(0)),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ror(), Int64Constant(value(0)),
+                                Int32Constant(0), graph()->start()),
+      MachineRepresentation::kWord64);
 
   EXPECT_THAT(graph()->end()->InputAt(1),
               IsReturn2(IsInt32Constant(low_word_value(0)),
@@ -864,9 +869,10 @@ TEST_F(Int64LoweringTest, I64Ror_0) {
 }
 
 TEST_F(Int64LoweringTest, I64Ror_32) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ror(), Int64Constant(value(0)),
-                              Int32Constant(32)),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ror(), Int64Constant(value(0)),
+                                Int32Constant(32), graph()->start()),
+      MachineRepresentation::kWord64);
 
   EXPECT_THAT(graph()->end()->InputAt(1),
               IsReturn2(IsInt32Constant(high_word_value(0)),
@@ -874,9 +880,10 @@ TEST_F(Int64LoweringTest, I64Ror_32) {
 }
 
 TEST_F(Int64LoweringTest, I64Ror_11) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ror(), Int64Constant(value(0)),
-                              Int32Constant(11)),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ror(), Int64Constant(value(0)),
+                                Int32Constant(11), graph()->start()),
+      MachineRepresentation::kWord64);
 
   EXPECT_THAT(
       graph()->end()->InputAt(1),
@@ -892,9 +899,10 @@ TEST_F(Int64LoweringTest, I64Ror_11) {
 }
 
 TEST_F(Int64LoweringTest, I64Ror_43) {
-  LowerGraph(graph()->NewNode(machine()->Word64Ror(), Int64Constant(value(0)),
-                              Int32Constant(43)),
-             MachineRepresentation::kWord64);
+  LowerGraph(
+      graph()->NewNodeUnchecked(machine()->Word64Ror(), Int64Constant(value(0)),
+                                Int32Constant(43), graph()->start()),
+      MachineRepresentation::kWord64);
 
   EXPECT_THAT(
       graph()->end()->InputAt(1),
