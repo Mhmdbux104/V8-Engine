@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76e8b752_e6e6f0ee",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-10T07:07:57Z",
+      "side": 1,
+      "message": "You could change this to ValueInputCount \u003d\u003d 2 for a perhaps more meaningful check, same below. And consider checking ControlInputCount in a separate DCHECK.",
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff49e25d_06f05b3f",
         "filename": "src/compiler/int64-lowering.cc",
         "patchSetId": 2
@@ -31,6 +48,30 @@
       "writtenOn": "2021-03-09T17:35:23Z",
       "side": 1,
       "message": "nit: for readability you could use NodeProperties::GetControlInput(node, 0) here. Same below.",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9d088b_11b8953c",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-10T07:07:57Z",
+      "side": 1,
+      "message": "+1 let\u0027s please not propagate the InputAt(\u003cliteral int\u003e) style in new code. Just `NodeProperties::GetControlInput(node)` is fine (0 is the default value).",
+      "parentUuid": "ff49e25d_06f05b3f",
       "range": {
         "startLine": 771,
         "startChar": 19,
@@ -60,6 +101,23 @@
         "endLine": 253,
         "endChar": 44
       },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba0af13_b8a6094e",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-10T07:07:57Z",
+      "side": 1,
+      "message": "Other examples with control inputs like Word64Div don\u0027t add a dummy input here. See also the comment at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/raw-machine-assembler.cc;l\u003d869;drc\u003d8c1c8ec9bdb2d084a0e2224fbdac083e4ffb9d33.",
       "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
