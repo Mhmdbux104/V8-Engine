@@ -29,37 +29,31 @@ luci.project(
     notify = "luci-notify.appspot.com",
     scheduler = "luci-scheduler",
     swarming = "chromium-swarm.appspot.com",
-    acls = [
-        acl.entry(
-            [
-                acl.BUILDBUCKET_READER,
-                acl.LOGDOG_READER,
-                acl.PROJECT_CONFIGS_READER,
-                acl.SCHEDULER_READER,
+    bindings = [
+        luci.binding(
+            roles = [
+                "role/buildbucket.reader",
+                "role/logdog.reader",
+                "role/projectConfig.reader",
+                "role/scheduler.reader",
             ],
-            groups = ["all"],
+            groups = "all",
         ),
-        acl.entry(
-            [acl.SCHEDULER_OWNER],
-            groups = [
-                "project-v8-sheriffs",
-            ],
+        luci.binding(
+            roles = "role/scheduler.owner",
+            groups = "project-v8-sheriffs",
         ),
-        acl.entry(
-            [acl.LOGDOG_WRITER],
-            groups = ["luci-logdog-chromium-writers"],
+        luci.binding(
+            roles = "role/logdog.writer",
+            groups = "luci-logdog-chromium-writers",
         ),
-        acl.entry(
-            [acl.CQ_COMMITTER],
-            groups = [
-                "project-v8-committers",
-            ],
+        luci.binding(
+            roles = "role/cq.committer",
+            groups = "project-v8-committers",
         ),
-        acl.entry(
-            [acl.CQ_DRY_RUNNER],
-            groups = [
-                "project-v8-tryjob-access",
-            ],
+        luci.binding(
+            roles = "role/cq.dryRunner",
+            groups = "project-v8-tryjob-access",
         ),
     ],
 )
@@ -71,13 +65,13 @@ ci_bindigs = [
         realm = "ci",
         roles = "role/buildbucket.triggerer",
         groups = [
-            "service-account-v8-bot"
+            "service-account-v8-bot",
         ],
         users = [
             "luci-scheduler@appspot.gserviceaccount.com",
             "v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
-        ]
-    )
+        ],
+    ),
 ]
 
 try_bindings = [
@@ -92,7 +86,7 @@ try_bindings = [
         users = [
             "luci-scheduler@appspot.gserviceaccount.com",
         ],
-    )
+    ),
 ]
 
 luci.bucket(name = "ci", bindings = ci_bindigs)

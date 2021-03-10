@@ -8,7 +8,7 @@ luci.cq(
     status_host = "chromium-cq-status.appspot.com",
 )
 
-luci.cq_group(
+luci.cq_group( # Error: at least one CQ_COMMITTER acl.entry must be specified (either here or in luci.project)
     name = "infra-cq",
     watch = cq.refset(
         repo = "https://chromium.googlesource.com/v8/v8",
@@ -28,7 +28,7 @@ luci.cq_group(
     )],
 )
 
-luci.cq_group(
+luci.cq_group( # Error: at least one CQ_COMMITTER acl.entry must be specified (either here or in luci.project)
     name = "v8-cq",
     watch = cq.refset(
         repo = "https://chromium.googlesource.com/v8/v8",
