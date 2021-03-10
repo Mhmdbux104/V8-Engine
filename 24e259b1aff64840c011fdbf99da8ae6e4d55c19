@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39085974_5e1c03f4",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T16:40:16Z",
+      "side": 1,
+      "message": "But these are properties of the operator, whereas I really want to check the node.",
+      "parentUuid": "76e8b752_e6e6f0ee",
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff49e25d_06f05b3f",
         "filename": "src/compiler/int64-lowering.cc",
         "patchSetId": 2
@@ -84,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f230d37_2833e425",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T16:40:16Z",
+      "side": 1,
+      "message": "I ended up keeping the literal index style so that the tests run on 64-bit platforms, where the operator with the extra control input is technically invalid. Alternatively, I could make the lowering itself run differently in 64-bit, but I don\u0027t now if that makes sense, since outside of tests it should not run there. WDYT?",
+      "parentUuid": "fa9d088b_11b8953c",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a9e3ab4_b8b54b48",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 2
@@ -95,6 +137,30 @@
       "writtenOn": "2021-03-09T17:35:23Z",
       "side": 1,
       "message": "Naively I thought we could have the control input only on 32-bit platforms. Maybe we could introduce new opcodes which are just meant to be placeholders on 32-bit platforms and have the control input, whereas on 64-bit platforms the existing opcodes are used without control input.",
+      "range": {
+        "startLine": 253,
+        "startChar": 43,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690c1784_58133865",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T16:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9e3ab4_b8b54b48",
       "range": {
         "startLine": 253,
         "startChar": 43,
@@ -118,6 +184,24 @@
       "writtenOn": "2021-03-10T07:07:57Z",
       "side": 1,
       "message": "Other examples with control inputs like Word64Div don\u0027t add a dummy input here. See also the comment at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/raw-machine-assembler.cc;l\u003d869;drc\u003d8c1c8ec9bdb2d084a0e2224fbdac083e4ffb9d33.",
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3a7cbf_5e0f2ac3",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T16:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba0af13_b8a6094e",
       "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
