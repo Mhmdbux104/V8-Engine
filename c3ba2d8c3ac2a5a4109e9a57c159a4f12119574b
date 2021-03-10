@@ -16,6 +16,23 @@
       "message": "+Vadim",
       "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0644cbe9_e4fd6a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-10T21:32:14Z",
+      "side": 1,
+      "message": "PTAL\nThanks!",
+      "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
