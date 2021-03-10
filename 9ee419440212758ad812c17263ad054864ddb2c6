@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25c020d_a7b1fb6a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T09:45:56Z",
+      "side": 1,
+      "message": "What\u0027s preventing us from moving JSBoundFunction to kNeverSerialized? Are we calling some JSObject methods that need serialization through a JSBoundFunctionRef?",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 25
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2616fb69_4a772ee0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T09:45:56Z",
+      "side": 1,
+      "message": "We add these DCHECKs at the constructor (i.e. JSBoundFunctionData::JSBoundFunctionData). Can we move them there?",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 43
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
