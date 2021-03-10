@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37aae82_d49109c4",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-10T09:37:12Z",
+      "side": 1,
+      "message": "+1 moving the WorkerThreadRuntimeCallStatsScope to the toplevel should be fine.",
+      "parentUuid": "774ae65a_d5183c37",
+      "range": {
+        "startLine": 71,
+        "startChar": 43,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "20e04950fe1d557da227b57d29c9d3793c32f55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be7f1cde_a0a186c7",
         "filename": "src/objects/objects.cc",
         "patchSetId": 24
