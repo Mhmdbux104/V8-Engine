@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7544f20_b4d7aac2",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-10T08:51:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure. My understanding is that this additional scope for the top part of the function is on purpose and the construction (destruction) order of TimerScope, TimerStatsScope and LocalIsolate was important. One reason for me thinking that was this CL https://codereview.chromium.org/836413005 with the description\n\"Make sure that the TimerEventScope is destroyed before we signal completion\n\nOtherwise, the isolate that is referenced by the scope might already be\ngone\".\n\nThis CL is pretty old though, so maybe this requirement no longer holds.",
+      "parentUuid": "827ce964_be5a4eaf",
+      "range": {
+        "startLine": 71,
+        "startChar": 43,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "20e04950fe1d557da227b57d29c9d3793c32f55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be7f1cde_a0a186c7",
         "filename": "src/objects/objects.cc",
         "patchSetId": 24
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-10T08:29:39Z",
       "side": 1,
       "message": "This can be null.\n\nI think we need to use base::Optional\u003cRuntimeCallTimerScope\u003e and emplace there conditionally.",
+      "range": {
+        "startLine": 1317,
+        "startChar": 12,
+        "endLine": 1317,
+        "endChar": 78
+      },
+      "revId": "20e04950fe1d557da227b57d29c9d3793c32f55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c8906d_c63bd8a6",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-10T08:51:57Z",
+      "side": 1,
+      "message": "That should be okay, RuntimeCallTimerScope can handle a nullptr stats argument, in which case it just is a nop.",
+      "parentUuid": "be7f1cde_a0a186c7",
       "range": {
         "startLine": 1317,
         "startChar": 12,
