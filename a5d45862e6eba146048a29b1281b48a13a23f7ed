@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1901af_b88d4b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115898
+      },
+      "writtenOn": "2021-03-10T18:45:48Z",
+      "side": 1,
+      "message": "LG - should also free up a register.\nNotes: With integer multiplies, lanes only work with 2 or 4 bytes, not 1 byte.\nWith fp16 the indexed register needs to be 0 to 15.\nLanes work with MUL, MLA and FMA.\nIf you implement MLA for arm32 float or arm32/64 int, you can also combine the ADD to get MLA lane.\n",
+      "revId": "a5d45862e6eba146048a29b1281b48a13a23f7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
