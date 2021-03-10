@@ -98,6 +98,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
     return static_cast<int>(cursor_ - start_ - prefix_size_);
   }
   OperandScale current_operand_scale() const { return operand_scale_; }
+
   Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
 
   uint32_t GetFlagOperand(int operand_index) const;
