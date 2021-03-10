@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c3028f_d12cb14c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_mutate_function_calls.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-10T14:45:34Z",
+      "side": 1,
+      "message": "Removed the comments",
+      "parentUuid": "81a5bfe8_b5cf4a05",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "375dc2eca4afa196cf2d3724946e8a23076045a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e951753_0d1f5685",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-10T12:46:26Z",
       "side": 1,
       "message": "I wonder if this is a meaningful pattern. The code orients on the code for deopt I think. But maybe it should orient more on the code for OptimizeFunctionOnNextCall? In the mutator the code above.\n\nAt the very least, shouldn\u0027t the call to CompileBaseline come before the method call? I guess there\u0027s no feedback collection, so maybe we don\u0027t need to call f more than once.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "375dc2eca4afa196cf2d3724946e8a23076045a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c62789_aa010a34",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_function_call_baseline_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-10T14:45:34Z",
+      "side": 1,
+      "message": "You\u0027re right, I swapped them around.",
+      "parentUuid": "0e951753_0d1f5685",
       "range": {
         "startLine": 10,
         "startChar": 0,
