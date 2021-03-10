@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3047b7e4_8d119bae",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d996d96d_93f64b41",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8f73e3_91e59111",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-09T08:42:12Z",
       "side": 1,
       "message": "It would be good to highlight the new lack of symmetry in the name. Can we call it IsStoreCompatibleWithLoad or similar?",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5acd7fa_827878ae",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "This would not be accurate as {from} can refer to a previous load. Hopefully the parameter names provide enough clarity?",
+      "parentUuid": "da8f73e3_91e59111",
       "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4316c568_17b51a52",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8455f346_5c41c839",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb21bda4_2b0703dc",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-03-09T08:42:12Z",
       "side": 1,
       "message": "I don\u0027t quite get this comment and the one below. We don\u0027t necessarily store a (U)Int64/(U)Int32.",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b826d2_9ec92987",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "My point is, all types\u0027 semantics are either 32 or 64 bit, even if their representation is 16 or 8 bits. Hopefully this version is clearer.",
+      "parentUuid": "eb21bda4_2b0703dc",
       "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "993c79d5_5da040aa",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c578c1_dce76b62",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 10
+      },
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318f8e7f_e00b5d3a",
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98129211_e1f7f443",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318f8e7f_e00b5d3a",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2975709_b85de94f",
@@ -139,6 +253,24 @@
       "writtenOn": "2021-03-09T08:42:12Z",
       "side": 1,
       "message": "Is there an easy description of the remaining cases that you can DCHECK here?",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dc9da3_9faddd7f",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-10T14:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2975709_b85de94f",
       "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
