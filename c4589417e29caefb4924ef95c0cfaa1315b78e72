@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3593fa43_f5dfc90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T11:05:29Z",
+      "side": 1,
+      "message": "Friendly ping @Camillo for src/profiler review.",
+      "revId": "c4589417e29caefb4924ef95c0cfaa1315b78e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
