@@ -24,6 +24,7 @@
 
 #include "include/libplatform/libplatform.h"
 #include "include/libplatform/v8-tracing.h"
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
 #include "src/api/api-inl.h"
@@ -2524,6 +2525,9 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
     global_template->Set(isolate, "os", Shell::CreateOSTemplate(isolate));
   }
   global_template->Set(isolate, "d8", Shell::CreateD8Template(isolate));
+  if (i::FLAG_turbo_fast_api_calls) {
+    global_template->Set(isolate, "api", Shell::CreateApiTemplate(isolate));
+  }
 
 #ifdef V8_FUZZILLI
   global_template->Set(
@@ -2655,6 +2659,61 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
     d8_template->Set(isolate, "test", test_template);
   }
   return d8_template;
+}
+
+namespace {
+bool IsValidUnwrapObject(v8::Object* object) {
+  i::Address addr = *reinterpret_cast<i::Address*>(object);
+  auto instance_type = i::Internals::GetInstanceType(addr);
+  return (instance_type == i::Internals::kJSObjectType ||
+          instance_type == i::Internals::kJSApiObjectType ||
+          instance_type == i::Internals::kJSSpecialApiObjectType);
+}
+
+struct EmbedderObject {
+  static double AddPrimitiveFastCallback(v8::ApiObject receiver, double arg0,
+                                         double arg1,
+                                         v8::FastApiCallbackOptions& options) {
+    v8::Object* receiver_obj = reinterpret_cast<v8::Object*>(&receiver);
+    if (!IsValidUnwrapObject(receiver_obj)) {
+      options.fallback = 1;
+      return 0;
+    }
+
+    return arg0 + arg1;
+  }
+  static void AddPrimitiveSlowCallback(
+      const v8::FunctionCallbackInfo<v8::Value>& args) {
+    Isolate* isolate = args.GetIsolate();
+    if (args.Length() != 2 || !args[0]->IsNumber() || !args[1]->IsNumber()) {
+      Throw(isolate, "Expected two numbers as arguments.");
+      return;
+    }
+    HandleScope handle_scope(isolate);
+
+    // TODO(mslekova): Those should use ConvertJSValue from test-api.h instead
+    // and generalise this for other primitive types.
+    double arg0 = args[0]->NumberValue(isolate->GetCurrentContext()).FromJust();
+    double arg1 = args[1]->NumberValue(isolate->GetCurrentContext()).FromJust();
+
+    args.GetReturnValue().Set(v8::Number::New(isolate, arg0 + arg1));
+  }
+};
+}  // namespace
+
+Local<ObjectTemplate> Shell::CreateApiTemplate(Isolate* isolate) {
+  Local<ObjectTemplate> api_template = ObjectTemplate::New(isolate);
+  {
+    v8::CFunction c_func =
+        v8::CFunction::Make(EmbedderObject::AddPrimitiveFastCallback);
+    api_template->Set(isolate, "add_primitive",
+                      FunctionTemplate::New(
+                          isolate, EmbedderObject::AddPrimitiveSlowCallback,
+                          v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+                          v8::ConstructorBehavior::kAllow,
+                          v8::SideEffectType::kHasSideEffect, &c_func));
+  }
+  return api_template;
 }
 
 static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
