@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7721a413_cd1d555d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T11:49:47Z",
+      "side": 1,
+      "message": "Georg PTAL\n\nAs an FYI, since we are returning a MapRef in FindRootMap, we still have to call MapRef::SerializeRootMap to make sure it is serialized for the methods that are not directly accessing the heap. That method would stop being called[1] when we move map to kNeverSerialized, which would be in-line with this method.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3667;drc\u003d73ea0da2d5714866f015307ebc88186555515fb4\n\n",
+      "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe19787_1b523954",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-10T11:49:47Z",
+      "side": 1,
+      "message": "Map::FindRootMap[1] goes through the backpointer chain similarly to Map::FindFieldOwner[2], which we already made sure to be safe.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map.cc;l\u003d634;drc\u003d88bf59144269a1addde4ba13cd930c327a4aacc4\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map.cc;l\u003d651;drc\u003d88bf59144269a1addde4ba13cd930c327a4aacc4",
+      "range": {
+        "startLine": 3678,
+        "startChar": 22,
+        "endLine": 3678,
+        "endChar": 33
+      },
+      "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
