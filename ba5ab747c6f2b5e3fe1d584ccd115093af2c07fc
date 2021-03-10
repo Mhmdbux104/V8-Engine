@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed40f52_5bac4739",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-10T15:07:51Z",
+      "side": 0,
+      "message": "this is a noop for a ~2 years now. Can be safely removed (separate CL is also fine)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "ba5ab747c6f2b5e3fe1d584ccd115093af2c07fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

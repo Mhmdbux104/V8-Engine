@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532c8eba_eca445aa",
+        "filename": "main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-10T15:07:51Z",
+      "side": 1,
+      "message": "This is not necessary for ~2 years (LUCI scheduler operating in the context of V8 project always can trigger V8 builds). Same for `Try` below.",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 57
+      },
+      "revId": "1d0e4e5a95edbb8f2f49d52326fb1a0583e260b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
