@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827ce964_be5a4eaf",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-10T08:29:39Z",
+      "side": 1,
+      "message": "Can we move this to the outer scope and pass it into the constructor of LocalIsolate (removing the setter)?",
+      "range": {
+        "startLine": 71,
+        "startChar": 43,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "20e04950fe1d557da227b57d29c9d3793c32f55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7f1cde_a0a186c7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-10T08:29:39Z",
+      "side": 1,
+      "message": "This can be null.\n\nI think we need to use base::Optional\u003cRuntimeCallTimerScope\u003e and emplace there conditionally.",
+      "range": {
+        "startLine": 1317,
+        "startChar": 12,
+        "endLine": 1317,
+        "endChar": 78
+      },
+      "revId": "20e04950fe1d557da227b57d29c9d3793c32f55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
