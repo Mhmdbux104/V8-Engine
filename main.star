@@ -9,6 +9,9 @@ load(
     "waterfall_acls",
 )
 
+# Enable LUCI Realms support.
+lucicfg.enable_experiment("crbug.com/1085650")
+
 lucicfg.config(
     config_dir = "generated",
     tracked_files = [
@@ -19,6 +22,7 @@ lucicfg.config(
         "luci-scheduler.cfg",
         "luci-notify.cfg",
         "project.cfg",
+        "realms.cfg",
     ],
     fail_on_warnings = True,
 )
@@ -64,6 +68,34 @@ luci.project(
             ],
         ),
     ],
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolOwner",
+            users = "v8-infra@google.com",
+        ),
+        luci.binding(
+            roles = "role/swarming.poolViewer",
+            groups = "project-v8-committers",
+        ),
+    ],
+)
+
+luci.realm(
+    name = "pools/ci",
+    bindings = [ luci.binding(
+        realm = "pools/ci",
+        roles = "role/swarming.poolUser",
+        groups = "project-v8-led-users",
+    )],
+)
+
+luci.realm(
+    name = "pools/try",
+    bindings =  [ luci.binding(
+        realm = "pools/try",
+        roles = "role/swarming.poolUser",
+        groups = "project-v8-led-users",
+    )],
 )
 
 luci.logdog(gs_bucket = "chromium-luci-logdog")
