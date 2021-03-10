@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12709ff4_5ec816c3",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-10T14:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02032ba_9ff49a5b",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 364,
+        "endChar": 19
+      },
+      "revId": "5f09e18b4bb3bf5cf25bb192c7cf75fef6f2fadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aebad12_f0565baa",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-10T13:39:44Z",
       "side": 1,
       "message": "Why is this private with friend? The whole embedder heap tracer interface is exposed and we require to call things in the right order.",
+      "range": {
+        "startLine": 177,
+        "startChar": 25,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "5f09e18b4bb3bf5cf25bb192c7cf75fef6f2fadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c91f87d_9a6e5846",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-10T14:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aebad12_f0565baa",
       "range": {
         "startLine": 177,
         "startChar": 25,
