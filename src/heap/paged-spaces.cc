@@ -4,6 +4,8 @@
 
 #include "src/heap/paged-spaces.h"
 
+#include <utility>
+
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
@@ -312,7 +314,9 @@ Page* PagedSpace::AllocatePage() {
 
 Page* PagedSpace::Expand() {
   Page* page = AllocatePage();
-  if (page == nullptr) return nullptr;
+  if (page == nullptr) {
+    return nullptr;
+  }
   ConcurrentAllocationMutex guard(this);
   AddPage(page);
   Free(page->area_start(), page->area_size(),
@@ -592,7 +596,7 @@ base::Optional<std::pair<Address, size_t>> PagedSpace::RawRefillLabBackground(
   }
 
   if (heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap) &&
-      heap()->CanExpandOldGenerationBackground(AreaSize())) {
+      heap()->CanExpandOldGenerationBackground(local_heap, AreaSize())) {
     auto result = ExpandBackground(local_heap, max_size_in_bytes);
     if (result) {
       DCHECK_EQ(Heap::GetFillToAlign(result->first, alignment), 0);

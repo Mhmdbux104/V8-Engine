@@ -46,7 +46,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState current = state_relaxed();
 
-    if (V8_UNLIKELY(current == ThreadState::SafepointRequested)) {
+    if (V8_UNLIKELY(current == ThreadState::SafepointRequested ||
+                    current == ThreadState::CollectionRequested)) {
       SafepointSlowPath();
     }
   }
@@ -129,7 +130,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   bool is_main_thread() const { return is_main_thread_; }
 
   // Requests GC and blocks until the collection finishes.
-  void PerformCollection();
+  bool PerformCollection();
 
   // Adds a callback that is invoked with the given |data| after each GC.
   // The callback is invoked on the main thread before any background thread
@@ -157,6 +158,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
     // path. It prevents Unpark() to succeed before the safepoint operation is
     // finished.
     ParkedSafepoint,
+    CollectionRequested,
+    ParkedCollectionRequested,
   };
 
   ThreadState state_relaxed() { return state_.load(std::memory_order_relaxed); }
@@ -168,8 +171,22 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park();
-  void Unpark();
+  void Park() {
+    ThreadState expected = ThreadState::Running;
+    if (!state_.compare_exchange_strong(expected, ThreadState::Parked)) {
+      ParkSlowPath(expected);
+    }
+  }
+
+  void Unpark() {
+    ThreadState expected = ThreadState::Parked;
+    if (!state_.compare_exchange_strong(expected, ThreadState::Running)) {
+      UnparkSlowPath();
+    }
+  }
+
+  void ParkSlowPath(ThreadState state);
+  void UnparkSlowPath();
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
 
@@ -183,6 +200,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   std::atomic<ThreadState> state_;
 
   bool allocation_failed_;
+  bool main_thread_parked_;
 
   LocalHeap* prev_;
   LocalHeap* next_;

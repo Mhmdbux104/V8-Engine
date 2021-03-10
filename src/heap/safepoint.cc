@@ -38,6 +38,10 @@ void GlobalSafepoint::EnterSafepointScope() {
   for (LocalHeap* local_heap = local_heaps_head_; local_heap;
        local_heap = local_heap->next_) {
     if (local_heap->is_main_thread()) {
+      LocalHeap::ThreadState current_state = local_heap->state_relaxed();
+      CHECK(current_state == LocalHeap::ThreadState::Running ||
+            current_state == LocalHeap::ThreadState::CollectionRequested ||
+            current_state == LocalHeap::ThreadState::ParkedCollectionRequested);
       continue;
     }
     DCHECK(!local_heap->is_main_thread());
@@ -75,6 +79,20 @@ void GlobalSafepoint::LeaveSafepointScope() {
   for (LocalHeap* local_heap = local_heaps_head_; local_heap;
        local_heap = local_heap->next_) {
     if (local_heap->is_main_thread()) {
+      LocalHeap::ThreadState current_state = local_heap->state_relaxed();
+
+      if (current_state == LocalHeap::ThreadState::CollectionRequested ||
+          current_state == LocalHeap::ThreadState::ParkedCollectionRequested) {
+        LocalHeap::ThreadState next_state =
+            current_state == LocalHeap::ThreadState::CollectionRequested
+                ? LocalHeap::ThreadState::Running
+                : LocalHeap::ThreadState::Parked;
+        CHECK(local_heap->state_.compare_exchange_strong(current_state,
+                                                         next_state));
+      } else {
+        CHECK_EQ(current_state, LocalHeap::ThreadState::Running);
+      }
+
       continue;
     }
 
