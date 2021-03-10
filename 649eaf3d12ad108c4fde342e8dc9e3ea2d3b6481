@@ -33,6 +33,29 @@
       "message": "Great, thanks! This is very useful",
       "revId": "649eaf3d12ad108c4fde342e8dc9e3ea2d3b6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c401da1_d75e1f4c",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-10T14:06:17Z",
+      "side": 1,
+      "message": "For readability I suggest to turn all methods used in line 282 to return lists of arguments like here:\n[\"clang_base_path \u003d \\\"/usr\\\"\", \"clang_use_chrome_plugins \u003d false\"]\nAnd then after adding it up use \"\\n\".join(all args)",
+      "range": {
+        "startLine": 275,
+        "startChar": 42,
+        "endLine": 275,
+        "endChar": 44
+      },
+      "revId": "649eaf3d12ad108c4fde342e8dc9e3ea2d3b6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
