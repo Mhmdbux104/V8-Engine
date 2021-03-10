@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06ac3485_f0d9c5b1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-10T09:50:14Z",
+      "side": 1,
+      "message": "Yes that can happen, for example we might be looking up a property on a JSBoundFunction.",
+      "parentUuid": "d25c020d_a7b1fb6a",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 25
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2616fb69_4a772ee0",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-10T09:45:56Z",
       "side": 1,
       "message": "We add these DCHECKs at the constructor (i.e. JSBoundFunctionData::JSBoundFunctionData). Can we move them there?",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 43
+      },
+      "revId": "9ee419440212758ad812c17263ad054864ddb2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc0398a_6ab76a78",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-10T09:50:14Z",
+      "side": 1,
+      "message": "No, we still create JSBoundFunctionData (because we need to create JSObjectData).",
+      "parentUuid": "2616fb69_4a772ee0",
       "range": {
         "startLine": 641,
         "startChar": 4,
