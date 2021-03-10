@@ -93,6 +93,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb10c21c_0fe29b94",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-10T15:41:43Z",
+      "side": 1,
+      "message": "you don\u0027t want to print \"Proxy\" or anything like that, for proxies? Proxies are definitely observable for keyed loads off anything other than undefined (e.g. if they swap in a different toPrimitive implementation), and they might be interesting elsewhere where NoSideEffectsToString is called.",
+      "parentUuid": "1e49540d_19bbf047",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
