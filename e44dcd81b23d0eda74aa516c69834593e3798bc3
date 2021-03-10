@@ -117,6 +117,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e63ff48_03f387d2",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1491742
+      },
+      "writtenOn": "2021-03-10T20:39:36Z",
+      "side": 1,
+      "message": "The whole point of using a Proxy is that it should be completely transparent that it\u0027s being used. From the original spec on exposing Proxies being exposed (https://web.archive.org/web/20161223072156/http://wiki.ecmascript.org/doku.php?id\u003dharmony:proxies):\n\n\u003e\u003e\u003e The current consensus is not to provide this method as it directly breaks “transparent” virtualization of objects (i.e. it makes it easy to write brittle code that might break when substituting some objects with proxies or vice versa).\n\nIn my opinion a Proxy should behave 100% the same as its target Object, and should not be observable (FWIW, this is the case in SpiderMonkey). You are right that Proxies are leaking right now in some other places (like stack traces), that would require additional fixes. But the toString() leak should be completely fixed with this patch.",
+      "parentUuid": "bb10c21c_0fe29b94",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
