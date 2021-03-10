@@ -2552,7 +2552,6 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
     global_template->Set(isolate, "os", Shell::CreateOSTemplate(isolate));
   }
   global_template->Set(isolate, "d8", Shell::CreateD8Template(isolate));
-
 #ifdef V8_FUZZILLI
   global_template->Set(
       String::NewFromUtf8(isolate, "fuzzilli", NewStringType::kNormal)
