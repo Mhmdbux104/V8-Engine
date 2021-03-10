@@ -68,6 +68,12 @@ void BytecodeFlushEventRecord::UpdateCodeMap(CodeMap* code_map) {
   code_map->ClearCodesInRange(instruction_start, instruction_start + 1);
 }
 
+void CodeDeleteEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  // TODO(acomminos): safe to delete if this is called.
+  code_map->ClearCodesInRange(entry->instruction_start(),
+                              entry->instruction_start() + 1);
+}
+
 void SamplingEventsProcessor::FinishTickSample() {
   ticks_buffer_.FinishEnqueue();
 }

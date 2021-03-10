@@ -11,6 +11,7 @@
 #include "include/v8-profiler.h"
 #include "src/logging/code-events.h"
 #include "src/profiler/profile-generator.h"
+#include "src/profiler/weak-code-registry.h"
 
 namespace v8 {
 namespace internal {
@@ -24,10 +25,12 @@ class CodeEventObserver {
   virtual ~CodeEventObserver() = default;
 };
 
-class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener {
+class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener,
+                                           public WeakCodeRegistry::Listener {
  public:
   ProfilerListener(Isolate*, CodeEventObserver*,
                    StringsStorage& function_and_resource_names,
+                   WeakCodeRegistry& weak_code_registry,
                    CpuProfilingNamingMode mode = kDebugNaming);
   ~ProfilerListener() override;
   ProfilerListener(const ProfilerListener&) = delete;
@@ -64,6 +67,11 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener {
                                  const char* reason) override {}
   void BytecodeFlushEvent(Address compiled_data_start) override;
 
+  void OnHeapObjectDeletion(CodeEntry*) override;
+
+  // Invoked after a mark-sweep cycle.
+  void CodeSweepEvent();
+
   const char* GetName(Name name) {
     return function_and_resource_names_.GetName(name);
   }
@@ -92,6 +100,7 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener {
   Isolate* isolate_;
   CodeEventObserver* observer_;
   StringsStorage& function_and_resource_names_;
+  WeakCodeRegistry& weak_code_registry_;
   const CpuProfilingNamingMode naming_mode_;
 };
 
