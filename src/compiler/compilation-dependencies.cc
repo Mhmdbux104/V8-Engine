@@ -105,6 +105,27 @@ class StableMapDependency final : public CompilationDependency {
   MapRef map_;
 };
 
+class DictionaryPrototypeDependency final : public CompilationDependency {
+ public:
+  explicit DictionaryPrototypeDependency(const MapRef& map) : map_(map) {
+    DCHECK(map_.is_dictionary_map());
+    DCHECK(map_.is_prototype_map());
+  }
+
+  // FIXME: Question for review: In the case of a dictionary mode prototype, we
+  // do not detect invalidation here, meaning that IsValid is always true. Is
+  // that okay?  this always returns true for dict mode prototypes. That okay?
+  bool IsValid() const override { return true; }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    DependentCode::InstallDependency(map_.isolate(), code, map_.object(),
+                                     DependentCode::kPrototypeCheckGroup);
+  }
+
+ private:
+  MapRef map_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -402,6 +423,12 @@ void CompilationDependencies::DependOnStableMap(const MapRef& map) {
   }
 }
 
+void CompilationDependencies::DependOnDictionaryPrototypeShape(
+    const MapRef& map) {
+  DCHECK(!map.IsNeverSerializedHeapObject());
+  RecordDependency(zone_->New<DictionaryPrototypeDependency>(map));
+}
+
 AllocationType CompilationDependencies::DependOnPretenureMode(
     const AllocationSiteRef& site) {
   DCHECK(!site.IsNeverSerializedHeapObject());
@@ -547,8 +574,8 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
 
 namespace {
 // This function expects to never see a JSProxy.
-void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
-                                  base::Optional<JSObjectRef> last_prototype) {
+void DependOnPrototypeChain(CompilationDependencies* deps, MapRef map,
+                            base::Optional<JSObjectRef> last_prototype) {
   while (true) {
     HeapObjectRef proto = map.prototype();
     if (!proto.IsJSObject()) {
@@ -556,19 +583,26 @@ void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
       break;
     }
     map = proto.map();
-    deps->DependOnStableMap(map);
+    if (map.is_dictionary_map()) {
+      deps->DependOnDictionaryPrototypeShape(map);
+    } else {
+      deps->DependOnStableMap(map);
+    }
     if (last_prototype.has_value() && proto.equals(*last_prototype)) break;
   }
 }
 }  // namespace
 
 template <class MapContainer>
-void CompilationDependencies::DependOnStablePrototypeChains(
+void CompilationDependencies::DependOnPrototypeChains(
     MapContainer const& receiver_maps, WhereToStart start,
     base::Optional<JSObjectRef> last_prototype) {
   for (auto map : receiver_maps) {
     MapRef receiver_map(broker_, map);
-    if (start == kStartAtReceiver) DependOnStableMap(receiver_map);
+    if (start == kStartAtReceiver) {
+      DCHECK(!receiver_map.is_dictionary_map());
+      DependOnStableMap(receiver_map);
+    }
     if (receiver_map.IsPrimitiveMap()) {
       // Perform the implicit ToObject for primitives here.
       // Implemented according to ES6 section 7.3.2 GetV (V, P).
@@ -576,13 +610,13 @@ void CompilationDependencies::DependOnStablePrototypeChains(
           broker_->target_native_context().GetConstructorFunction(receiver_map);
       if (constructor.has_value()) receiver_map = constructor->initial_map();
     }
-    DependOnStablePrototypeChain(this, receiver_map, last_prototype);
+    DependOnPrototypeChain(this, receiver_map, last_prototype);
   }
 }
-template void CompilationDependencies::DependOnStablePrototypeChains(
+template void CompilationDependencies::DependOnPrototypeChains(
     ZoneVector<Handle<Map>> const& receiver_maps, WhereToStart start,
     base::Optional<JSObjectRef> last_prototype);
-template void CompilationDependencies::DependOnStablePrototypeChains(
+template void CompilationDependencies::DependOnPrototypeChains(
     ZoneHandleSet<Map> const& receiver_maps, WhereToStart start,
     base::Optional<JSObjectRef> last_prototype);
 
