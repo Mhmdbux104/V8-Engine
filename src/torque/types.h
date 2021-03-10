@@ -785,6 +785,15 @@ inline std::ostream& operator<<(std::ostream& os, const Type& t) {
   return os;
 }
 
+template <bool success = false>
+std::ostream& operator<<(std::ostream& os, const Type* t) {
+  static_assert(success,
+                "Using Type* with an ostream is usually a mistake. Did you "
+                "mean to use Type& instead? If you actually intended to print "
+                "a pointer, use static_cast<void*>.");
+  return os;
+}
+
 class VisitResult {
  public:
   VisitResult() = default;
