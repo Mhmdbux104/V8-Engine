@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "791d905d_6034bcd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "Thanks for the reviews so far.\n\nPeter is still OOO, so adding Camillo for src/profiler.\nAlso +Toon for src/parsing.",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28546feb_35128520",
@@ -82,6 +99,24 @@
       "writtenOn": "2021-03-10T07:26:59Z",
       "side": 1,
       "message": "I like the UNREACHABLE check you added elsewhere, wdyt of keeping it here too?",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdd305a_c3ea431f",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "The kCallWasmRuntimeStub enum value does not exist any more, so there is nothing we could check for here.",
+      "parentUuid": "28546feb_35128520",
       "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c22212_96a9bea3",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "No, that warning only triggers if there is an assignment in the condition (like \"if (x \u003d y)\").",
+      "parentUuid": "6b6eeba9_82cde133",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12a7bce4_bdda9e26",
@@ -120,6 +173,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedc6232_61c9211a",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "No, not needed. Those constants don\u0027t use anything from src/wasm, so we don\u0027t need to exclude them as part of this CL.\nThey will be unused without wasm of course, similar to some TF operators. Those can be cleaned up later. Doing this here would unnecessarily make this CL a lot bigger.",
+      "parentUuid": "12a7bce4_bdda9e26",
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591098b1_551d03e6",
@@ -133,6 +204,30 @@
       "writtenOn": "2021-03-09T17:49:07Z",
       "side": 1,
       "message": "nit: Same as in .h, can we merge the two #define blocks?",
+      "range": {
+        "startLine": 1358,
+        "startChar": 4,
+        "endLine": 1358,
+        "endChar": 25
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0996ad6_8fc857d9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591098b1_551d03e6",
       "range": {
         "startLine": 1358,
         "startChar": 4,
@@ -168,6 +263,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "60bb0d6e_b6cb2a56",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a2fc174_c09c1b47",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 25
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "555f6d65_3bb1420a",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 3
@@ -179,6 +298,30 @@
       "writtenOn": "2021-03-09T19:10:48Z",
       "side": 1,
       "message": "I think it would be nicer to move these entries to FOR_EACH_INTRINSIC_WASM instead of individually wrapping them in IF_WASM, but I don\u0027t feel strongly about it. Follow-up is fine too.",
+      "range": {
+        "startLine": 477,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 9
+      },
+      "revId": "9849c5962097bd6b3e49e680b8bd9883312d06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e0260f_54019deb",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-10T13:44:50Z",
+      "side": 1,
+      "message": "Ack, let\u0027s do this as a follow-up cleanup.",
+      "parentUuid": "555f6d65_3bb1420a",
       "range": {
         "startLine": 477,
         "startChar": 2,
