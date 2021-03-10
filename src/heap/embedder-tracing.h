@@ -143,6 +143,8 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
                              WrapperDescriptor::kUnknownEmbedderId);
   }
 
+  void UpdateRemoteStats(size_t, double);
+
   Isolate* const isolate_;
   EmbedderHeapTracer* remote_tracer_ = nullptr;
 
@@ -172,6 +174,7 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   WrapperDescriptor wrapper_descriptor_ = GetDefaultWrapperDescriptor();
 
   friend class EmbedderStackStateScope;
+  friend class internal::CppHeap;
 };
 
 class V8_EXPORT_PRIVATE V8_NODISCARD EmbedderStackStateScope final {
