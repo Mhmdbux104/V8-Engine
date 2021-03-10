@@ -30,15 +30,37 @@ class V8_EXPORT RegisteredGCInfoIndex final {
 
 // Trait determines how the garbage collector treats objects wrt. to traversing,
 // finalization, and naming.
-template <typename T>
+template <typename T, typename ParentMostGarbageCollectedType = T>
 struct GCInfoTrait {
   static GCInfoIndex Index() {
     static_assert(sizeof(T), "T must be fully defined");
     static const RegisteredGCInfoIndex registered_index(
-        FinalizerTrait<T>::kCallback, TraceTrait<T>::Trace,
-        NameTrait<T>::GetName, std::is_polymorphic<T>::value);
+        FinalizerTrait<Type>::kCallback, TraceTrait<Type>::Trace,
+        NameTrait<Type>::GetName, std::is_polymorphic<Type>::value);
     return registered_index.GetIndex();
   }
+
+ private:
+  // Fold types based on finalizer behavior. Note that finalizer characteristics
+  // align with trace behavior, i.e., destructors are virtual when trace methods
+  // are and vice versa. Folding regresses name resolution.
+  struct Folding {
+    static constexpr bool kHasVirtualDestructorAtBase =
+        std::has_virtual_destructor<ParentMostGarbageCollectedType>::value;
+    static constexpr bool kBothTypesAreTriviallyDestructible =
+        std::is_trivially_destructible<ParentMostGarbageCollectedType>::value &&
+        std::is_trivially_destructible<T>::value;
+    static constexpr bool kHasCustomFinalizerDispatchAtBase =
+        internal::HasFinalizeGarbageCollectedObject<
+            ParentMostGarbageCollectedType>::value;
+
+    using Type = std::conditional_t<kHasVirtualDestructorAtBase ||
+                                        kBothTypesAreTriviallyDestructible ||
+                                        kHasCustomFinalizerDispatchAtBase,
+                                    ParentMostGarbageCollectedType, T>;
+  };
+
+  using Type = typename Folding::Type;
 };
 
 }  // namespace internal
