@@ -16,6 +16,23 @@
       "message": "Hi Benedikt, this is the fix we discussed.",
       "revId": "fd6445c912b116f50ee42377ea17433e6d64906e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef47a380_e652c888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-11T05:37:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fd6445c912b116f50ee42377ea17433e6d64906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
