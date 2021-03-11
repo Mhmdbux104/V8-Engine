@@ -39,6 +39,30 @@
       },
       "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ac3b6f_f1df3daf",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T10:10:20Z",
+      "side": 1,
+      "message": "Is the DCHECK_LE in FindRootMap okay as well? I don\u0027t remember how the descriptor array can change.",
+      "parentUuid": "9fe19787_1b523954",
+      "range": {
+        "startLine": 3678,
+        "startChar": 22,
+        "endLine": 3678,
+        "endChar": 33
+      },
+      "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
