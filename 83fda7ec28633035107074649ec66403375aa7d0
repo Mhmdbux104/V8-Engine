@@ -16,6 +16,23 @@
       "message": "Hi Benedikt, hi Leszek!\n\nHere\u0027s a CL that 1) fixes a breakpoint bug that we saw for inlined one-liner functions, and that 2) refactors a bit of the debug.cc code that is related to set breakpoints / get possible breakpoints.\n\nThe main thought is: we should consider the breakable locations when selecting the shared function\ninfo for setting a breakpoint. Previously, we just took the innermost shared function info that\nwould contain the position requested.\n\nMore information on the approach is given in the CL description, ptal!",
       "revId": "83fda7ec28633035107074649ec66403375aa7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e93bf9_2e82616f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-11T08:08:56Z",
+      "side": 1,
+      "message": "LGTM from my end, modulo the un-handlified script iterator loop.",
+      "revId": "83fda7ec28633035107074649ec66403375aa7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
