@@ -1,0 +1,13 @@
+Tests GC within DebugBreak
+
+Running test: test
+Waiting for wasm scripts to be parsed.
+Ignoring script with url v8://test/instantiate
+Got wasm script: wasm://wasm/38e28046
+paused No 1
+Script wasm://wasm/38e28046 byte offset 51: Wasm opcode 0x20 (kExprLocalGet)
+Debugger.resume
+Hello World (v8://test/instantiate:11:37)
+    at bar (v8://test/instantiate:11:37)
+    exports.main returned!
+
