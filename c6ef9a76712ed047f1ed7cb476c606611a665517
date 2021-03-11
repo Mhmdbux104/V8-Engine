@@ -16,6 +16,132 @@
       "message": "PTAL.",
       "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1eb2d3_47f88de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "LGTM with nits and questions.",
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cd16a7_127aff21",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "same here, the trapping_condition is already encoded in the node opcode. We could just get it from there.",
+      "range": {
+        "startLine": 161,
+        "startChar": 52,
+        "endLine": 161,
+        "endChar": 75
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29abbd66_664b01ef",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "I guess here you connect the TrapIf node directly to the end, because everything in between is dead. Is it always correct to have the Int32Constant(0) here? I have to admit I don\u0027t know the setup of a Return node well.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 48
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fe29c3_cf8b9a19",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "The node opcode would already contain the information about the trapping_condition, it would not be needed as a parameter.",
+      "range": {
+        "startLine": 480,
+        "startChar": 44,
+        "endLine": 480,
+        "endChar": 67
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85c1a3f_d74198b6",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "same question here.",
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8547d331_4e88427f",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T15:28:37Z",
+      "side": 1,
+      "message": "this else would not be needed.",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 10
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
