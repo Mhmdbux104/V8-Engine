@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5107de5d_c20c5c61",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T10:56:55Z",
+      "side": 1,
+      "message": "This issue is about the way how 64-bit instructions in WebAssembly are implemented on 32-bit platforms. What we do is that even on 32-bit platforms we first build the same graph as on 64-bit platforms, with nodes like kWord64And. Then we run the int64-lowering over that graph and replace all 64-bit specific nodes by a set of 32-bit nodes. In the example of kWord64And the replacement would just be two kWord32Ands.\nThe problem Manos is facing right now is that the replacement of e.g. Word64CTZ needs a diamond: if (low-word !\u003d 0) return Word32CTZ(low-word); else return Word32CTZ(high-word) + 32; This diamond needs a control input, and it is not clear where this control input should come from. Up until now we just used `start()` as the control input, but that does not work anymore with the new loop unrolling. The idea we had was that on 32-bit platforms we could just add a control input to Word64CTZ and co, so the control input is available in the int64-lowering.\nNote that on 32-bit platforms the Word64CTZ node is just a placeholder that will always get replaced in the int64-lowering. That\u0027s why I thought it\u0027s fine to just add an additional input, as it would not have any effect on scheduling.",
+      "parentUuid": "e3bea513_d05a5c88",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a9e3ab4_b8b54b48",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 2
