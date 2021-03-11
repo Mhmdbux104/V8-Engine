@@ -16,6 +16,23 @@
       "message": "Georg PTAL",
       "revId": "9004fed45f9ba85d13bf369df2da4fe12956d355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830d386b_66333632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T16:41:05Z",
+      "side": 1,
+      "message": "If bitfield is immutable after construction then we should make all bitfield accesses non-atomic. We only have to make sure that every \"publishing\" of a newly created map involves a release-store before the compiler can find it. I think we want that anyways (perhaps it\u0027s already true).",
+      "revId": "9004fed45f9ba85d13bf369df2da4fe12956d355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
