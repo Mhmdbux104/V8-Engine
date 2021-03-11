@@ -33,6 +33,24 @@
       "message": "Hey Seth, I like the idea of protecting against hat.\n\nNot a fan of the additional casts, though 😊\n\nI thought about a way to disable operator\u003c\u003c in general, but still provide access for [D]CHECK stuff and came up with an idea to use a dedicated type for the check macros\u0027 stream to allow re-enabling for this particular use.\n\nCrafted a quick draft here: https://chromium-review.googlesource.com/c/v8/v8/+/2752157\n\nLet me know what you think of that? Is it too much of a change to such a core file for this small issue?",
       "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc08861_c5054291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-03-11T17:04:51Z",
+      "side": 1,
+      "message": "I like it! The core file change is pretty non-intrusive, and it gives us an easy way to distinguish between CHECK printing and other printing. (Of course we\u0027d also need a src/base owner to agree with us that this is a good idea 😊.) The other option I considered was adding a `const Type*` overload that acts the same as `const Type\u0026`, but I see a consistent pattern of overloading only for reference types and I was hesitant about adding a potentially-surprising overload.",
+      "parentUuid": "1cb6d16a_4d7306c0",
+      "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
