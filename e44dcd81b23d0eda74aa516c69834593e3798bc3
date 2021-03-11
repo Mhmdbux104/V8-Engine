@@ -237,6 +237,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2a9582_beecf5bf",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1491742
+      },
+      "writtenOn": "2021-03-11T15:14:34Z",
+      "side": 1,
+      "message": "Exactly, see here some utility code that we wrote: https://github.com/berstend/puppeteer-extra/blob/master/packages/puppeteer-extra-plugin-stealth/evasions/_utils/index.js\n\nJS Proxies are the perfect solution for a use case like this, if only we could fix these small observability issues.",
+      "parentUuid": "9b8144c9_1acc684e",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
