@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc2155c_9c284a5b",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-11T09:35:24Z",
+      "side": 1,
+      "message": "# of GCInfo objects is the same, indeed.\n\nA large part of the binary size regression is not the folded infos though but how Allocate* functions are inlined and aliased which depend on where the folding is resolved. (Not everything is inlined.)",
+      "parentUuid": "9c0747b9_864e3ea3",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "10d174d9f43a0e63e53346bfbfff73a051bae861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f10c5e6_1159c2e1",
@@ -95,6 +119,30 @@
       "writtenOn": "2021-03-11T09:22:45Z",
       "side": 1,
       "message": "Can we drop the default here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "10d174d9f43a0e63e53346bfbfff73a051bae861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c424506a_1942309e",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-11T09:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f10c5e6_1159c2e1",
       "range": {
         "startLine": 34,
         "startChar": 61,
