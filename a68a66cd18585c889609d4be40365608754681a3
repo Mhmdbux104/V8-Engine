@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14341866_b9911125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-11T12:19:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a68a66cd18585c889609d4be40365608754681a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55216f8d_d3d5fbdb",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-11T12:19:53Z",
+      "side": 1,
+      "message": "Why do we need move constructor and assignment operator?",
+      "range": {
+        "startLine": 659,
+        "startChar": 35,
+        "endLine": 659,
+        "endChar": 68
+      },
+      "revId": "a68a66cd18585c889609d4be40365608754681a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
