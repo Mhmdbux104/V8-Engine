@@ -16,6 +16,23 @@
       "message": "Hi Nico, could you please let me know what you think of this change? Thanks!",
       "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb6d16a_4d7306c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-11T11:58:56Z",
+      "side": 1,
+      "message": "Hey Seth, I like the idea of protecting against hat.\n\nNot a fan of the additional casts, though 😊\n\nI thought about a way to disable operator\u003c\u003c in general, but still provide access for [D]CHECK stuff and came up with an idea to use a dedicated type for the check macros\u0027 stream to allow re-enabling for this particular use.\n\nCrafted a quick draft here: https://chromium-review.googlesource.com/c/v8/v8/+/2752157\n\nLet me know what you think of that? Is it too much of a change to such a core file for this small issue?",
+      "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
