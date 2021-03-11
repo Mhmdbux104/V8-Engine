@@ -281,6 +281,9 @@ void TurboAssembler::DecompressTaggedSigned(Register destination,
                                             Operand field_operand) {
   RecordComment("[ DecompressTaggedSigned");
   movl(destination, field_operand);
+  if (FLAG_debug_code) {
+    addq(destination, kPointerCageBaseRegister);
+  }
   RecordComment("]");
 }
 
