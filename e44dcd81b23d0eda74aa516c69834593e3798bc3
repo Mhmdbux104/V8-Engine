@@ -189,6 +189,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f148c1_ec97e07c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1491742
+      },
+      "writtenOn": "2021-03-11T13:20:24Z",
+      "side": 1,
+      "message": "Thanks for looking into this. I guess the spec is a bit vague and open for different interpretations. I would argue that the whole idea of Proxy is to be completely unobservable. But *if* it has to be observable, then a more specific printout would be preferred.\n\nJust a FYI why this interests me: in browser automation, JS Proxies are heavily used to spoof \"unchangeable\" objects like navigator.userAgent. The fact that they are currently to easily detectable makes them not valuable for this use-case.",
+      "parentUuid": "c09473ee_e4e2895d",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
