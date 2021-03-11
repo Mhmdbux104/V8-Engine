@@ -165,6 +165,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09473ee_e4e2895d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-11T10:07:13Z",
+      "side": 1,
+      "message": "I\u0027m not convinced we should change the behavior here. Afaics, this function is only used in error messages and in the inspector, and there it might be beneficial to have the Proxy appear in the message. Error messages are also not specced so we can do whatever. (Follow-up Q: is there a case where V8 violates the spec in terms of having a Proxy observable like this?)\n\nThe error messages from the commit message in other engines:\n\nV8:\nCannot read property \u0027function toString() { [native code] }\u0027 of undefined\nCannot read property \u0027[object Function]\u0027 of undefined\n\nSpiderMonkey:\nundefined has no properties\nundefined has no properties\n\nJavaScriptCore:\nundefined is not an object (evaluating \u0027undefined[Function.prototype.toString]\u0027)\nundefined is not an object (evaluating \u0027undefined[new Proxy(Function.prototype.toString, {})]\u0027)\n\nNone of the other engines prints out which property you\u0027re trying to read from (except JSC indirectly as part of the string that was being evaluated).\n\nAn alternative would also be to make the printout more useful by printing Proxy(\u003ctostring of the wrapped object\u003e) (as suggested by Leszek offline).",
+      "parentUuid": "ae238d2d_22aa1d16",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
