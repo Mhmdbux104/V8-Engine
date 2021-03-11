@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7a76c5d_33d7b7b2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-11T13:01:09Z",
+      "side": 1,
+      "message": "Before landing, you might want to rewrite this using the new signature builder:\nauto sig \u003d MakeSig().Returns(kPointerKind).Params(kPointerKind, kPointerKind, kPointerKind);",
+      "revId": "249995f30b223c8af4fe32cd3c2a3ca7a356f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd9c6a2d_ea726a29",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 7
