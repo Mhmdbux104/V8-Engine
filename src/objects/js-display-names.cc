@@ -6,22 +6,22 @@
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
 
+#include "src/objects/js-display-names.h"
+
 #include <memory>
 #include <vector>
-
-#include "src/objects/js-display-names-inl.h"
-#include "src/objects/js-display-names.h"
 
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
 #include "src/objects/intl-objects.h"
+#include "src/objects/js-display-names-inl.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects-inl.h"
-
 #include "unicode/dtfmtsym.h"
 #include "unicode/dtptngen.h"
 #include "unicode/localebuilder.h"
 #include "unicode/locdspnm.h"
+#include "unicode/measfmt.h"
 #include "unicode/timezone.h"
 #include "unicode/tznames.h"
 #include "unicode/uloc.h"
@@ -41,11 +41,9 @@ enum class Type {
   kRegion,
   kScript,
   kCurrency,
-  kWeekday,
-  kMonth,
-  kQuarter,
-  kDayPeriod,
-  kDateTimeField
+  kCalendar,
+  kDateTimeField,
+  kUnit,
 };
 
 bool IsUnicodeScriptSubtag(const std::string& value) {
@@ -192,13 +190,33 @@ class ScriptNames : public LocaleDisplayNamesCommon {
   }
 };
 
-class CurrencyNames : public LocaleDisplayNamesCommon {
+class KeyValueDisplayNames : public LocaleDisplayNamesCommon {
+ public:
+  KeyValueDisplayNames(const icu::Locale& locale, JSDisplayNames::Style style,
+                       bool fallback, const char* key)
+      : LocaleDisplayNamesCommon(locale, style, fallback), key_(key) {}
+  ~KeyValueDisplayNames() override = default;
+  const char* type() const override { return key_.c_str(); }
+  Maybe<icu::UnicodeString> of(Isolate* isolate,
+                               const char* code) const override {
+    std::string code_str(code);
+    icu::UnicodeString result;
+    locale_display_names()->keyValueDisplayName(key_.c_str(), code_str.c_str(),
+                                                result);
+
+    return Just(result);
+  }
+
+ private:
+  std::string key_;
+};
+
+class CurrencyNames : public KeyValueDisplayNames {
  public:
   CurrencyNames(const icu::Locale& locale, JSDisplayNames::Style style,
                 bool fallback)
-      : LocaleDisplayNamesCommon(locale, style, fallback) {}
+      : KeyValueDisplayNames(locale, style, fallback, "currency") {}
   ~CurrencyNames() override = default;
-  const char* type() const override { return "currency"; }
   Maybe<icu::UnicodeString> of(Isolate* isolate,
                                const char* code) const override {
     std::string code_str(code);
@@ -207,13 +225,16 @@ class CurrencyNames : public LocaleDisplayNamesCommon {
           isolate, NewRangeError(MessageTemplate::kInvalidArgument),
           Nothing<icu::UnicodeString>());
     }
-
-    icu::UnicodeString result;
-    locale_display_names()->keyValueDisplayName("currency", code_str.c_str(),
-                                                result);
-
-    return Just(result);
+    return KeyValueDisplayNames::of(isolate, code);
   }
+};
+
+class CalendarNames : public KeyValueDisplayNames {
+ public:
+  CalendarNames(const icu::Locale& locale, JSDisplayNames::Style style,
+                bool fallback)
+      : KeyValueDisplayNames(locale, style, fallback, "calendar") {}
+  ~CalendarNames() override = default;
 };
 
 UDateTimePGDisplayWidth StyleToUDateTimePGDisplayWidth(
@@ -266,6 +287,53 @@ UDateTimePatternField StringToUDateTimePatternField(const char* code) {
   UNREACHABLE();
 }
 
+UMeasureFormatWidth StyleToUMeasureFormatWidth(JSDisplayNames::Style style) {
+  switch (style) {
+    case JSDisplayNames::Style::kLong:
+      return UMEASFMT_WIDTH_WIDE;
+    case JSDisplayNames::Style::kShort:
+      return UMEASFMT_WIDTH_SHORT;
+    case JSDisplayNames::Style::kNarrow:
+      return UMEASFMT_WIDTH_NARROW;
+  }
+  UNREACHABLE();
+}
+
+class UnitNames : public DisplayNamesInternal {
+ public:
+  UnitNames(const icu::Locale& locale, JSDisplayNames::Style style)
+      : locale_(locale), fmt_(nullptr) {
+    UErrorCode status = U_ZERO_ERROR;
+    fmt_.reset(new icu::MeasureFormat(locale, StyleToUMeasureFormatWidth(style),
+                                      status));
+    CHECK(U_SUCCESS(status));
+  }
+  ~UnitNames() override = default;
+  const char* type() const override { return "unit"; }
+  icu::Locale locale() const override { return locale_; }
+  Maybe<icu::UnicodeString> of(Isolate* isolate,
+                               const char* code) const override {
+    icu::MeasureUnit unit = Intl::IsSanctionedUnitIdentifier(code);
+    icu::MeasureUnit none = icu::MeasureUnit();
+    if (unit == none) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate, NewRangeError(MessageTemplate::kInvalidArgument),
+          Nothing<icu::UnicodeString>());
+    }
+    UErrorCode status = U_ZERO_ERROR;
+    icu::UnicodeString name = fmt_->getUnitDisplayName(unit, status);
+    if (U_SUCCESS(status)) {
+      return Just(name);
+    }
+    // fallback
+    return Just(icu::UnicodeString(code));
+  }
+
+ private:
+  icu::Locale locale_;
+  std::unique_ptr<icu::MeasureFormat> fmt_;
+};
+
 class DateTimeFieldNames : public DisplayNamesInternal {
  public:
   DateTimeFieldNames(const icu::Locale& locale, JSDisplayNames::Style style)
@@ -294,22 +362,6 @@ class DateTimeFieldNames : public DisplayNamesInternal {
   UDateTimePGDisplayWidth width_;
   std::unique_ptr<icu::DateTimePatternGenerator> generator_;
 };
-
-icu::DateFormatSymbols::DtWidthType StyleToDtWidthType(
-    JSDisplayNames::Style style, Type type) {
-  switch (style) {
-    case JSDisplayNames::Style::kLong:
-      return icu::DateFormatSymbols::WIDE;
-    case JSDisplayNames::Style::kShort:
-      return icu::DateFormatSymbols::SHORT;
-    case JSDisplayNames::Style::kNarrow:
-      if (type == Type::kQuarter) {
-        return icu::DateFormatSymbols::ABBREVIATED;
-      } else {
-        return icu::DateFormatSymbols::NARROW;
-      }
-  }
-}
 
 class DateFormatSymbolsNames : public DisplayNamesInternal {
  public:
@@ -372,98 +424,6 @@ class WeekdayNames : public DateFormatSymbolsNames {
   }
 };
 
-class MonthNames : public DateFormatSymbolsNames {
- public:
-  MonthNames(const char* type, const icu::Locale& locale,
-             const icu::UnicodeString* array, int32_t length,
-             const char* calendar)
-      : DateFormatSymbolsNames(type, locale, array, length, calendar) {}
-  ~MonthNames() override = default;
-
-  int32_t ComputeIndex(const char* code) const override {
-    return atoi(code) - 1;
-  }
-};
-
-class QuarterNames : public DateFormatSymbolsNames {
- public:
-  QuarterNames(const char* type, const icu::Locale& locale,
-               const icu::UnicodeString* array, int32_t length,
-               const char* calendar)
-      : DateFormatSymbolsNames(type, locale, array, length, calendar) {}
-  ~QuarterNames() override = default;
-
-  int32_t ComputeIndex(const char* code) const override {
-    return atoi(code) - 1;
-  }
-};
-
-class DayPeriodNames : public DateFormatSymbolsNames {
- public:
-  DayPeriodNames(const char* type, const icu::Locale& locale,
-                 const icu::UnicodeString* array, int32_t length,
-                 const char* calendar)
-      : DateFormatSymbolsNames(type, locale, array, length, calendar) {}
-  ~DayPeriodNames() override = default;
-
-  int32_t ComputeIndex(const char* code) const override {
-    if (strcmp("am", code) == 0) {
-      return 0;
-    } else if (strcmp("pm", code) == 0) {
-      return 1;
-    } else {
-      return -1;
-    }
-  }
-};
-
-const char* gWeekday = "weekday";
-const char* gMonth = "month";
-const char* gQuarter = "quarter";
-const char* gDayPeriod = "dayPeriod";
-
-DateFormatSymbolsNames* CreateDateFormatSymbolsNames(
-    const icu::Locale& locale, JSDisplayNames::Style style, Type type) {
-  UErrorCode status = U_ZERO_ERROR;
-  std::unique_ptr<icu::DateFormatSymbols> symbols(
-      icu::DateFormatSymbols::createForLocale(locale, status));
-  if (U_FAILURE(status)) {
-    return nullptr;
-  }
-  icu::DateFormatSymbols::DtWidthType width_type =
-      StyleToDtWidthType(style, type);
-  int32_t count = 0;
-  std::string calendar =
-      locale.getUnicodeKeywordValue<std::string>("ca", status);
-
-  switch (type) {
-    case Type::kMonth:
-      return new MonthNames(
-          gMonth, locale,
-          symbols->getMonths(count, icu::DateFormatSymbols::STANDALONE,
-                             width_type),
-          count, calendar.c_str());
-    case Type::kWeekday:
-      return new WeekdayNames(
-          gWeekday, locale,
-          symbols->getWeekdays(count, icu::DateFormatSymbols::STANDALONE,
-                               width_type),
-          count, calendar.c_str());
-    case Type::kQuarter:
-      return new QuarterNames(
-          gQuarter, locale,
-          symbols->getQuarters(count, icu::DateFormatSymbols::STANDALONE,
-                               width_type),
-          count, calendar.c_str());
-    case Type::kDayPeriod:
-      return new DayPeriodNames(gDayPeriod, locale,
-                                symbols->getAmPmStrings(count), count,
-                                calendar.c_str());
-    default:
-      UNREACHABLE();
-  }
-}
-
 DisplayNamesInternal* CreateInternal(const icu::Locale& locale,
                                      JSDisplayNames::Style style, Type type,
                                      bool fallback) {
@@ -476,13 +436,12 @@ DisplayNamesInternal* CreateInternal(const icu::Locale& locale,
       return new ScriptNames(locale, style, fallback);
     case Type::kCurrency:
       return new CurrencyNames(locale, style, fallback);
+    case Type::kCalendar:
+      return new CalendarNames(locale, style, fallback);
     case Type::kDateTimeField:
       return new DateTimeFieldNames(locale, style);
-    case Type::kMonth:
-    case Type::kWeekday:
-    case Type::kQuarter:
-    case Type::kDayPeriod:
-      return CreateDateFormatSymbolsNames(locale, style, type);
+    case Type::kUnit:
+      return new UnitNames(locale, style);
     default:
       UNREACHABLE();
   }
@@ -526,7 +485,7 @@ MaybeHandle<JSDisplayNames> JSDisplayNames::New(Isolate* isolate,
   Intl::MatcherOption matcher = maybe_locale_matcher.FromJust();
 
   std::unique_ptr<char[]> calendar_str = nullptr;
-  if (FLAG_harmony_intl_displaynames_date_types) {
+  if (FLAG_harmony_intl_displaynames_v2) {
     const std::vector<const char*> empty_values = {};
     // Let calendar be ? GetOption(options, "calendar",
     //    "string", undefined, undefined).
@@ -560,8 +519,8 @@ MaybeHandle<JSDisplayNames> JSDisplayNames::New(Isolate* isolate,
   Maybe<Intl::ResolvedLocale> maybe_resolve_locale = Intl::ResolveLocale(
       isolate, JSDisplayNames::GetAvailableLocales(), requested_locales,
       matcher,
-      FLAG_harmony_intl_displaynames_date_types ? relevant_extension_keys_ca
-                                                : relevant_extension_keys);
+      FLAG_harmony_intl_displaynames_v2 ? relevant_extension_keys_ca
+                                        : relevant_extension_keys);
   if (maybe_resolve_locale.IsNothing()) {
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
                     JSDisplayNames);
@@ -587,24 +546,22 @@ MaybeHandle<JSDisplayNames> JSDisplayNames::New(Isolate* isolate,
   // 11. Set displayNames.[[Style]] to style.
 
   // 12. Let type be ? GetOption(options, "type", "string", « "language",
-  //     "region", "script", "currency", "weekday", "month", "quarter",
-  //     "dayPeriod", "dateTimeField" », undefined).
+  // "region", "script", "currency" , "calendar", "dateTimeField", "unit"»,
+  // undefined).
   Maybe<Type> maybe_type =
-      FLAG_harmony_intl_displaynames_date_types
+      FLAG_harmony_intl_displaynames_v2
           ? Intl::GetStringOption<Type>(
                 isolate, options, "type", service,
-                {"language", "region", "script", "currency", "weekday", "month",
-                 "quarter", "dayPeriod", "dateTimeField"},
+                {"language", "region", "script", "currency", "calendar",
+                 "dateTimeField", "unit"},
                 {
                     Type::kLanguage,
                     Type::kRegion,
                     Type::kScript,
                     Type::kCurrency,
-                    Type::kWeekday,
-                    Type::kMonth,
-                    Type::kQuarter,
-                    Type::kDayPeriod,
+                    Type::kCalendar,
                     Type::kDateTimeField,
+                    Type::kUnit,
                 },
                 Type::kUndefined)
           : Intl::GetStringOption<Type>(
