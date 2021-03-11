@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f274915_a48bfe1a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T16:25:23Z",
+      "side": 1,
+      "message": "TF compilation has three parts: Prepare, Execute, Finalize. Execute typically runs in the background. This has been the case for years and is independent of the concurrency project we work on these days (which is about moving most work from Prepare to Execute).\n\nThe dependency recording you are doing is happening in Prepare or Execute. In Finalize (back on the main thread) we check if these dependencies have been invalidated in the meantime. If yes, we abort. If not, we install them on the newly-created code object so that deopts can happen when they get invalidated in the future.\n\nSo yes, your suspicion is correct.\n\nHere\u0027s my suggestion:\n\n1. Let\u0027s keep the old DependOnStablePrototypeChain and use that when v8_dict_property_const_tracking is off.\n\n2. When v8_dict_property_const_tracking is on, we use a new DependOnConstantInDictionaryPrototypeChain function that records a new ConstantInDictionaryPrototypeChainDependency. This dependency remembers each prototype (say o1, o2, ..., o9) as well as the name of the property. Its IsValid method checks that the current prototype chain starting at o1 corresponds (still or again) to the remembered one and that the property is const in o9. (If that doesn\u0027t imply that the value is the same we saw earlier, then you need to remember that value as well and compare it against the current one). Its Install method installs the kPrototypeCheckGroup code dependencies on all the prototype maps.\n\nYou could also split ConstantInDictionaryPrototypeChainDependency into a DictionaryPrototypeChainDependency and a separate ConstantInDictionaryPrototypeDependency. The DictionaryPrototypeChainDependency would be useful on its own once you want to support more than constant-folding.\n\nYou could go further and split even the DictionaryPrototypeChainDependency into a separate dependency for each prototype (similar to what you have now) but I\u0027m not sure it\u0027s useful.",
+      "parentUuid": "abe6dc0c_a8c39197",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f91a514_e6fc5917",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 8

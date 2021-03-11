@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31e2d3f3_2d322c71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T16:25:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28780987_ea5cf588",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "979ac9a1_4492cf5e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -347,6 +365,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e5bf5be_a46a3b6e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T16:25:23Z",
+      "side": 1,
+      "message": "Yes please.",
+      "parentUuid": "08af4200_c3a32875",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13cebb6f_7cbbfed6",
         "filename": "src/compiler/access-info.h",
         "patchSetId": 11
@@ -528,6 +564,24 @@
       "side": 1,
       "message": "My main inspiration for BuildLoadDictPrototypeConstant was TryBuildLoadConstantDataField (which doesn\u0027t do an actual load either), which lead me to put the \"Load\" in the name of my function. Should I still rename it?\n\nThe return null in BuildLoadDictPrototypeConstant is indeed unhandled, sorry about that. However, AFAICT, it should never be the case that the function does actually return null: We should only get into BuildLoadDictPrototypeConstant if the property was actually found, in which case SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess ensures that the property ends up in the  own_properties_ cache used by JSObjectData::GetOwnDictionaryProperty (for the case that we cannot access the heap directly).\n\nTherefore, would you be okay with adding a CHECK to BuildLoadDictPrototypeConstant that value.has_value() holds?\n\nIn that case we wouldn\u0027t have to move the call to BuildLoadDictPrototypeConstant further up the call chain into ReduceNamedAccess, because BuildLoadDictPrototypeConstant always succeeds.",
       "parentUuid": "8e8355e4_ed7a52f8",
+      "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b618865_6a2b4ffa",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T16:25:23Z",
+      "side": 1,
+      "message": "Yes please rename it to something like FoldLoadDictPrototypeConstant, and if you don\u0027t mind the other one to TryFoldLoadConstantDataField.\n\nRegarding totality of the function I agree. You can simply do\n  return jsgraph()-\u003eConstant(value.value());\nin there, that implicitly CHECKs has_value().",
+      "parentUuid": "60f87f1d_80b27934",
       "revId": "9761ff4a9e1b439c61c7209946f0bc3c22d8c247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
