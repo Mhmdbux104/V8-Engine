@@ -141,6 +141,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae238d2d_22aa1d16",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-11T09:18:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by a \"toString\" leak, do you mean something related to `Function.prototype.toString` or the NoSideEffectsToString method you\u0027re modifying? If it\u0027s the former, then it\u0027s not invoked here at all, if it\u0027s the latter then that\u0027s only really used for printing errors anyway so it can be useful to inform the user that this was a proxy (maybe).\n\nNote that my original message about this being a potential spec violation was incorrect, since afaik this behaviour isn\u0027t specced at all. +marja as a language reviewer for this.",
+      "parentUuid": "0e63ff48_03f387d2",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
