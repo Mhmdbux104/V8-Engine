@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830f013a_8e0cf250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-11T09:47:59Z",
+      "side": 1,
+      "message": "Blink expects\n  Grow(nullptr, size) -\u003e false\n  Shrink(nullptr, size) -\u003e true ( false could also work I guess)\n\nLet\u0027s add the nullptr checks on the caller layer and keep the library simple.",
+      "revId": "3b8c7c4e909ffab2d9a1b983ca23b275b1a75d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
