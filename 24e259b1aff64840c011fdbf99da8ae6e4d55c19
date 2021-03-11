@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7320be7_68c636e0",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T11:40:59Z",
+      "side": 1,
+      "message": "So personally I\u0027d still go for consistent behavior across platforms. Either by always adding the control input to these operators, or by adding a new operator that for the special case of word64 rol/ror/clz/ctz on 32-bit platforms in wasm.\n\nDo we know what kind of impact the added control dep has on x64? If it\u0027s 0 or close to 0, then it\u0027d be good to avoid the implementation complexity.\n\nWould appreciate other opinions as well though since I don\u0027t have a lot of experience here, neis could you ptal? I\u0027m okay with whatever you folks agree on (I\u0027m OOO tomorrow so don\u0027t wait for me).",
+      "parentUuid": "5107de5d_c20c5c61",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a9e3ab4_b8b54b48",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 2
