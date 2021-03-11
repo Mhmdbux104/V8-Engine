@@ -94,6 +94,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756aaf02_501421f0",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-11T10:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a7c42f_b58721fd",
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff49e25d_06f05b3f",
@@ -179,6 +197,30 @@
       "side": 1,
       "message": "I guess I don\u0027t understand the concept of this change then. It\u0027s surprising to have a magic control input that exists only on 32-bit. Looks like you implemented that in the latest patchsets? My vote would be for consistently having a control input or not, everywhere. And using GetControlInput to reference it.\n\nFor my understanding, what was the motivation for the 32-bit-only change?",
       "parentUuid": "5f230d37_2833e425",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bea513_d05a5c88",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-11T10:45:34Z",
+      "side": 1,
+      "message": "Yes, I did implement it in the latest patchsets, as Andreas asked. The motivation was to not introduce additional constraints in the 64-bit graphs that are not needed and might hinder optimizations. I reintroduced GetControlInput by deactivating the offending tests in 64-bit platforms. This is obviously not an ideal solution, but neither would be having artificial constraints. I have no strong feelings either way, I think more experienced Turbofan developers should decide.",
+      "parentUuid": "9c179774_6f1669e1",
       "range": {
         "startLine": 771,
         "startChar": 19,

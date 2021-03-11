@@ -50,6 +50,24 @@
       "message": "You could move the test to this area here and only run it on 32-bit platforms. Then you can use `NodeProperties::GetControlInput(node)` in int64-lowering.cc",
       "revId": "c4a8f57b3ebda58595e8bb508ca91eaac8367d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79d9bed_d92bd872",
+        "filename": "test/unittests/compiler/int64-lowering-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-11T10:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30548308_03a667b3",
+      "revId": "c4a8f57b3ebda58595e8bb508ca91eaac8367d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
