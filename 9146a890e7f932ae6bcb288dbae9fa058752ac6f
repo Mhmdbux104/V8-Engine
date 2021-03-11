@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafc4fc9_456a4668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-11T10:28:37Z",
+      "side": 1,
+      "message": "Oops, forgot to finish writing my message. General +1, but with a couple of comments",
+      "revId": "9146a890e7f932ae6bcb288dbae9fa058752ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6481f34_37ca6c42",
