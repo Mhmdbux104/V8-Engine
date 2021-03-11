@@ -33,6 +33,98 @@
       "message": "PTAL\nThanks!",
       "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5e0a52_6cd0591f",
+        "filename": "main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-11T19:17:21Z",
+      "side": 1,
+      "message": "This is a group, not a user. Also v8-infra is not exported to chrome-infra-auth. Perhaps you can use https://chrome-infra-auth.appspot.com/auth/groups/mdb/v8-infra instead?\n\n  groups \u003d \"mdb/v8\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32cc652_61660d74",
+        "filename": "main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-11T19:17:21Z",
+      "side": 1,
+      "message": "It means no one else will be able to see v8 bots. This is a significant change compared to the current state where all v8 bots are publicly explorable. Consider using \n\n  groups \u003d \"all\"\n\nto keep them publicly visible",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acc6f45_58b6b6be",
+        "filename": "main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-11T19:17:21Z",
+      "side": 1,
+      "message": "v8",
+      "range": {
+        "startLine": 85,
+        "startChar": 54,
+        "endLine": 85,
+        "endChar": 58
+      },
+      "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af70b9d_7349b25d",
+        "filename": "main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-11T19:17:21Z",
+      "side": 1,
+      "message": "This is not sufficient to allow to use LED or Debug button. \n\nSwarming tasks have a realm associated with them (e.g. \"ci\" for tasks in \"ci\" bucket). This realm defines ACLs for the task (who can see it, who can cancel it), and also indicates what service accounts the task can run as (e.g. \"ci-builder@...\", this is controlled by taskServiceAccount and builderServiceAccount bindings).\n\nSwarming pools also have realms associated with them. They define who is allowed to submit tasks to this pool at all, who can see bots there, etc.\n\nA user U is allowed to launch a Swarming task associated with realm TR in a pool with realm PR if:\n  1. U is allowed to use the pool at all. This is what poolUser role in PR specifies.\n  2. U is allowed to associate tasks with TR (and thus allowed to use service accounts there). This is what taskTriggerer role in TR is for. And it is lacking here.\n\nSee also go/luci-authorization#swarming-permissions\n\nSince it appears you want project-v8-led-users to be able to use LED in any v8 pool with any v8 builder, it might be simpler just to specify project-v8-led-users alongside v8-infra in the @root realm binding (so it gets inherited by everything in v8 project).\n\nIf you need a more fine grain control, something like this can be used:\n\n  def led_users(*, pool_realm, builder_realm, groups):\n    luci.binding(\n        realm \u003d pool_realm,\n        roles \u003d \"role/swarming.poolUser\",\n        groups \u003d groups,\n    )\n    luci.binding(\n        realm \u003d builder_realm,\n        roles \u003d \"role/swarming.taskTriggerer\",\n        groups \u003d groups,\n    )\n\n  led_users(\n    pool_realm \u003d \"pools/ci\",\n    builder_realm \u003d \"ci\",\n    groups \u003d \"projcect-v8-ci-led-users\" # just an example\n  )\n\nUnfortunately neither lucicfg, nor Swarming, nor Buildbucket can currently derive this relation automatically. No system have a complete view of all necessary configs to detect that e.g. builders in \"ci\" bucket are hitting a Swarming pool with \"pools/ci\" realm. So it has to be redundantly manually specified in the configs. This will improve in the future once led will use Buildbucket to trigger builds.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 1
+      },
+      "revId": "c3ba2d8c3ac2a5a4109e9a57c159a4f12119574b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
