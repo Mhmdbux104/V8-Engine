@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe3819f_e4ae58a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-11T21:20:00Z",
+      "side": 1,
+      "message": "I think Andreas\u0027 fix is better: https://chromium-review.googlesource.com/c/v8/v8/+/2752884",
+      "revId": "4f882ae837df4d2e1b694effc2b2b2aba676b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79e0555b_342b3adb",
