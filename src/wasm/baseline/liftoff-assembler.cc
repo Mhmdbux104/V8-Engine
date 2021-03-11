@@ -538,10 +538,45 @@ void LiftoffAssembler::CacheState::GetTaggedSlotsForOOLCode(
 void LiftoffAssembler::CacheState::DefineSafepoint(Safepoint& safepoint) {
   for (const auto& slot : stack_state) {
     DCHECK(!slot.is_reg());
-
     if (is_reference(slot.kind())) {
       safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
     }
+  }
+}
+
+void LiftoffAssembler::CacheState::DefineSafepointForDebugBreak(
+    Safepoint& safepoint) {
+  // 1) Define all pointer slots on the stack.
+  for (const auto& slot : stack_state) {
+    if (slot.is_stack() && is_reference(slot.kind())) {
+      safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
+    }
+  }
+
+  // 2) Define all registers that contain references.
+  LiftoffRegList reference_registers;
+  for (const auto& slot : stack_state) {
+    if (!is_reference(slot.kind())) continue;
+
+    if (slot.is_reg()) {
+      reference_registers.set(slot.reg());
+    }
+  }
+
+  // Registers get recorded in the order of how they get spilled on the stack.
+  int reg_index = 0;
+#ifdef V8_TARGET_ARCH_ARM64
+  // Arm64 had a padding slot for stack alignment.
+  reg_index++;
+#endif
+  LiftoffRegList all_spills = kGpCacheRegList;
+  while (!all_spills.is_empty()) {
+    LiftoffRegister reg = all_spills.GetLastRegSet();
+    if (reference_registers.has(reg)) {
+      safepoint.DefineRegister(reg_index);
+    }
+    all_spills.clear(reg);
+    ++reg_index;
   }
 }
 
