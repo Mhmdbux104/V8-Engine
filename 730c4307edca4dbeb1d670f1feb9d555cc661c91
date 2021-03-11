@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3058fd8a_5d4c93f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-11T13:45:23Z",
+      "side": 1,
+      "message": "The fix was removing a \"!\" in a condition in pipeline.cc :( \nRe-landing with TBR to avoid another unnecessary round of reviews. Added CSA-verifier bots to the CQ to make sure the error is fixed.",
+      "revId": "730c4307edca4dbeb1d670f1feb9d555cc661c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
