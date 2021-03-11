@@ -591,7 +591,7 @@ DEFINE_UINT_READONLY(max_minimorphic_map_checks, 4,
 // The scale factor determines the interrupt budget when tiering up from
 // Turboprop to TurboFan. The default of 10 is approximately the ratio of
 // Turboprop to the TurboFan interrupt budget.
-DEFINE_INT(interrupt_budget_scale_factor_for_top_tier, 10,
+DEFINE_INT(interrupt_budget_scale_factor_for_top_tier, 12,
            "scale factor for profiler ticks when tiering up from midtier")
 
 // Flags for Sparkplug
