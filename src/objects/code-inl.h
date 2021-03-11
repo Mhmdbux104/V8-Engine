@@ -361,14 +361,24 @@ int Code::GetBytecodeOffsetForBaselinePC(Address baseline_pc,
   return offset_iterator.current_bytecode_offset();
 }
 
-uintptr_t Code::GetBaselinePCForBytecodeOffset(int bytecode_offset,
-                                               BytecodeArray bytecodes) {
+uintptr_t Code::GetBaselineStartPCForBytecodeOffset(int bytecode_offset,
+                                                    BytecodeArray bytecodes) {
   DisallowGarbageCollection no_gc;
   CHECK_EQ(kind(), CodeKind::BASELINE);
   baseline::BytecodeOffsetIterator offset_iterator(
       ByteArray::cast(bytecode_offset_table()), bytecodes);
   offset_iterator.AdvanceToBytecodeOffset(bytecode_offset);
   return offset_iterator.current_pc_start_offset();
+}
+
+uintptr_t Code::GetBaselineEndPCForBytecodeOffset(int bytecode_offset,
+                                                  BytecodeArray bytecodes) {
+  DisallowGarbageCollection no_gc;
+  CHECK_EQ(kind(), CodeKind::BASELINE);
+  baseline::BytecodeOffsetIterator offset_iterator(
+      ByteArray::cast(bytecode_offset_table()), bytecodes);
+  offset_iterator.AdvanceToBytecodeOffset(bytecode_offset);
+  return offset_iterator.current_pc_end_offset();
 }
 
 void Code::initialize_flags(CodeKind kind, bool is_turbofanned, int stack_slots,
@@ -392,6 +402,11 @@ inline bool Code::is_interpreter_trampoline_builtin() const {
          (index == Builtins::kInterpreterEntryTrampoline ||
           index == Builtins::kInterpreterEnterBytecodeAdvance ||
           index == Builtins::kInterpreterEnterBytecodeDispatch);
+}
+
+inline bool Code::is_baseline_trampoline_builtin() const {
+  return builtin_index() == Builtins::kBaselineEntryTrampoline ||
+         builtin_index() == Builtins::kBaselineEnterNextBytecode;
 }
 
 inline bool Code::is_baseline_leave_frame_builtin() const {

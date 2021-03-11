@@ -105,6 +105,9 @@ class BaselineCompiler {
   void LoadFeedbackVector(Register output);
   void LoadClosureFeedbackArray(Register output);
 
+  // Sets position after prologue for re-entry at the start after
+  // deoptimization.
+  void SetPositionAfterPrologue();
   // Position mapping.
   void AddPosition();
 
