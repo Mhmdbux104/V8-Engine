@@ -16,6 +16,40 @@
       "message": "Thanks, I rebased this to include Clemens\u0027 fix now. PTAL.\nI also added two fixes:\n- Only increment {num_exceptions_} on the first catch block\n- Do not treat unwind blocks specially. Although we can\u0027t explicitly rethrow the exception, it still needs to rethrow implicitly at the end of the block.",
       "revId": "249995f30b223c8af4fe32cd3c2a3ca7a356f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf0e9cd_2682ad37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-11T09:50:45Z",
+      "side": 1,
+      "message": "Looks like we also need to include x7 on arm 😊\nLGTM otherwise, with a nit.",
+      "revId": "249995f30b223c8af4fe32cd3c2a3ca7a356f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9c6a2d_ea726a29",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-11T09:50:45Z",
+      "side": 1,
+      "message": "Can we remove this change? Or do you prefer the additional parentheses?",
+      "revId": "249995f30b223c8af4fe32cd3c2a3ca7a356f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
