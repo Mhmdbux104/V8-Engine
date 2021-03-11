@@ -16,6 +16,24 @@
       "message": "PTAL, somewhat random but involving SmallVector.",
       "revId": "58e815c77ef4baee70c5a71eff3dd98f6a85d759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139b3005_815fd523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T14:37:16Z",
+      "side": 1,
+      "message": "The motivation was that these zone allocations show up frequently on speedometer traces, and the 8KB minimum segment size is overkill here.",
+      "parentUuid": "f2636082_24d361dd",
+      "revId": "58e815c77ef4baee70c5a71eff3dd98f6a85d759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
