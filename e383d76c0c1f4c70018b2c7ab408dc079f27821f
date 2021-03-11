@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8f503a_4f7dca52",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-11T20:41:53Z",
+      "side": 1,
+      "message": "Drive-by-comment: this seems to be a feature starting from python3.3 and python2 complains here. How about changing the #!/usr/.. line?",
+      "range": {
+        "startLine": 249,
+        "startChar": 44,
+        "endLine": 249,
+        "endChar": 52
+      },
+      "revId": "e383d76c0c1f4c70018b2c7ab408dc079f27821f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
