@@ -63,6 +63,30 @@
       },
       "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e4128f_291e4cd7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-11T10:35:12Z",
+      "side": 1,
+      "message": "The synchronization point is map\u0027s numberOfOwnDescriptors.\n\nSetting and getting the numberOfOwnDescriptors from the map is with release/acquire. When appending a descriptor, we append the descriptor first, and then we do a release store of the numberOfOwnDescriptors[1]. When checking the DCHECK_LE we do it in the reverse order: first we load numberOfOwnDescriptors with acquire, so the descriptor array\u0027s number_of_descriptors can be relaxed.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map-inl.h;l\u003d623;drc\u003d73ea0da2d5714866f015307ebc88186555515fb4\n\nThe other place where we change the descriptor array\u0027s number_of_descriptors is when trimming it[2]. When this happens, we set it to the exact same value of the map\u0027s NumberOfOwnDescriptors so the DCHECK will still be valid.\n\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/mark-compact.cc;l\u003d2395;drc\u003d73ea0da2d5714866f015307ebc88186555515fb4",
+      "parentUuid": "31ac3b6f_f1df3daf",
+      "range": {
+        "startLine": 3678,
+        "startChar": 22,
+        "endLine": 3678,
+        "endChar": 33
+      },
+      "revId": "de90ed534f5db41d50d5d607e800362b11934d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
