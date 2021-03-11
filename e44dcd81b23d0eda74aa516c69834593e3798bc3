@@ -213,6 +213,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8144c9_1acc684e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-11T14:11:41Z",
+      "side": 1,
+      "message": "That\u0027s an interesting use-case; I\u0027d be interested in understanding it better. If you\u0027re spoofing objects, then are you still wrapping them? Are you using Proxies as a \u0027security boundary\u0027, and this is the reason why you don\u0027t want them to be detectable?",
+      "parentUuid": "01f148c1_ec97e07c",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
