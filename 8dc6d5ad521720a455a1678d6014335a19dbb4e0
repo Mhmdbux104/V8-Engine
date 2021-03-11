@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7aa068_c06f13b1",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-11T10:01:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64edaba6_7ed9ab86",
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "748b2701_429e5b4a",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c061c6a_b1e0408b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-11T10:01:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748b2701_429e5b4a",
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae21eeef_95e7457f",
@@ -100,6 +136,30 @@
       "writtenOn": "2021-03-11T08:07:24Z",
       "side": 1,
       "message": "Just `zone`. Or is the use of `this-\u003ezone()` here significant? If so, please add a comment.",
+      "range": {
+        "startLine": 727,
+        "startChar": 59,
+        "endLine": 727,
+        "endChar": 71
+      },
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe348fe_92450f12",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-11T10:01:21Z",
+      "side": 1,
+      "message": "Yes this-\u003ezone() is significant (to be in the per-phase temp zone rather than the longer lived instruction zone, which is passed as zone). Added a comment.",
+      "parentUuid": "ae21eeef_95e7457f",
       "range": {
         "startLine": 727,
         "startChar": 59,
