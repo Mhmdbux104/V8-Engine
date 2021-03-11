@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3399514b_824a9fd0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-11T09:12:44Z",
+      "side": 1,
+      "message": "Thanks for the insights, Jakob. And thanks for fixing the arm64 register issue, Clemens. Leaving the context for now then, since not using it sounds out of the scope of this CL, and the only blocker is fixed.",
+      "parentUuid": "450b4c7c_b4dd1175",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce182fdd_bc695f05",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 6
@@ -84,6 +102,24 @@
       "writtenOn": "2021-03-09T18:24:30Z",
       "side": 1,
       "message": "Is this is the only reason to allocate the label in the Zone again, you should be able to replace this by:\nnew (block-\u003etry_info-\u003ecatch_label) Label();\n\nAlternatively, there are \"Unuse\" and \"UnuseNear\" methods which should reset a label to its initial state.",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1facfa3c_5019543c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-11T09:12:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ce182fdd_bc695f05",
       "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,24 @@
       "writtenOn": "2021-03-09T18:24:30Z",
       "side": 1,
       "message": "The problem with this change is that the bit representation for LiftoffRegister is computed based on the registers it needs to be able to hold. So maybe we are lucky and we can encode the kContextRegister without conflicts, but this can easily break (or break for exotic platforms).\nHopefully we can remove the context from WasmGetOwnProperty, then we won\u0027t have this problem.",
+      "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3274afb_56a30ff6",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-11T09:12:44Z",
+      "side": 1,
+      "message": "Reverted, this should work after rebasing on your fix.",
+      "parentUuid": "0fd04a1c_c7842c88",
       "revId": "2953238f7db3cba358426de1d89ac78c6c1dabe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
