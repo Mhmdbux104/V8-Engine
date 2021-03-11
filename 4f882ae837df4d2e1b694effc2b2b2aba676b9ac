@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4f882ae837df4d2e1b694effc2b2b2aba676b9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b3d8b3_011ebb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-11T20:43:17Z",
+      "side": 1,
+      "message": "LGTM. I\u0027ll take your word for the test\u0027s expected output :-)\n\nAny chance to harden this against future breakage? Maybe a STATIC_ASSERT that at least the number of kLiftoffAssemblerGpCacheRegs is what we expect?",
+      "revId": "4f882ae837df4d2e1b694effc2b2b2aba676b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
