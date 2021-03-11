@@ -93,9 +93,11 @@ class WasmCompileLazyFrameConstants : public TypedFrameConstants {
 // registers (see liftoff-assembler-defs.h).
 class WasmDebugBreakFrameConstants : public TypedFrameConstants {
  public:
-  // {x0 .. x28} \ {x16, x17, x18, x26, x27}
+  // x16: ip0, x17: ip1, x18: platform register, x26: root, x28: base, x29: fp,
+  // x30: lr, x31: xzr.
+  // {x0 .. x27} \ {x16, x17, x18, x26}
   static constexpr uint32_t kPushedGpRegs =
-      (1 << 29) - 1 - (1 << 16) - (1 << 17) - (1 << 18) - (1 << 26) - (1 << 27);
+      (1 << 28) - 1 - (1 << 16) - (1 << 17) - (1 << 18) - (1 << 26);
   // {d0 .. d29}; {d15} is not used, but we still keep it for alignment reasons
   // (the frame size needs to be a multiple of 16).
   static constexpr uint32_t kPushedFpRegs = (1 << 30) - 1;
