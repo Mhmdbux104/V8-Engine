@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b246bfc2_50a2888e",
+        "filename": "src/compiler/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T10:14:17Z",
+      "side": 1,
+      "message": "thanks :)",
+      "range": {
+        "startLine": 70,
+        "startChar": 67,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e8b752_e6e6f0ee",
@@ -49,6 +72,24 @@
       "side": 1,
       "message": "But these are properties of the operator, whereas I really want to check the node.",
       "parentUuid": "76e8b752_e6e6f0ee",
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a7c42f_b58721fd",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T10:14:17Z",
+      "side": 1,
+      "message": "Ack. Although I wonder when we would run into a mismatch between operator and node inputs. It sounds like that should never happen. Is it due to the 32-bit-only logic (see the other comment)?\n\nWe could still add a ValueInputCount DCHECK to clarify, in addition to the InputCount DCHECK. As you like..",
+      "parentUuid": "39085974_5e1c03f4",
       "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -114,6 +155,30 @@
       "side": 1,
       "message": "I ended up keeping the literal index style so that the tests run on 64-bit platforms, where the operator with the extra control input is technically invalid. Alternatively, I could make the lowering itself run differently in 64-bit, but I don\u0027t now if that makes sense, since outside of tests it should not run there. WDYT?",
       "parentUuid": "fa9d088b_11b8953c",
+      "range": {
+        "startLine": 771,
+        "startChar": 19,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "24e259b1aff64840c011fdbf99da8ae6e4d55c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c179774_6f1669e1",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T10:14:17Z",
+      "side": 1,
+      "message": "I guess I don\u0027t understand the concept of this change then. It\u0027s surprising to have a magic control input that exists only on 32-bit. Looks like you implemented that in the latest patchsets? My vote would be for consistently having a control input or not, everywhere. And using GetControlInput to reference it.\n\nFor my understanding, what was the motivation for the 32-bit-only change?",
+      "parentUuid": "5f230d37_2833e425",
       "range": {
         "startLine": 771,
         "startChar": 19,
