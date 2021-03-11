@@ -16,6 +16,40 @@
       "message": "Thanks for the reviews. There are still a couple of pending questions.",
       "revId": "c4a8f57b3ebda58595e8bb508ca91eaac8367d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165028de_58218142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T07:23:26Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "c4a8f57b3ebda58595e8bb508ca91eaac8367d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30548308_03a667b3",
+        "filename": "test/unittests/compiler/int64-lowering-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-11T07:23:26Z",
+      "side": 1,
+      "message": "You could move the test to this area here and only run it on 32-bit platforms. Then you can use `NodeProperties::GetControlInput(node)` in int64-lowering.cc",
+      "revId": "c4a8f57b3ebda58595e8bb508ca91eaac8367d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
