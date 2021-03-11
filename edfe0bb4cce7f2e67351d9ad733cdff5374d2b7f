@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6413b3ee_c3f9a766",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-11T08:48:02Z",
+      "side": 1,
+      "message": "Like I said a while ago, I don\u0027t really understand the choice of MachineSemantic for the (U)Int8/16 types. Regarding StoreToObject, the MachineSemantic is ignored anyways by MemoryLowering. InstructionSelector looks at the representation.",
+      "parentUuid": "66b372cf_c894611e",
+      "revId": "edfe0bb4cce7f2e67351d9ad733cdff5374d2b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c578c1_dce76b62",
