@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7558c01_f4690207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T08:07:24Z",
+      "side": 1,
+      "message": "Noticed your latest comments just now after finishing the review :) I\u0027ll +1 once you\u0027re ready, here are my comments in the meantime.",
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64edaba6_7ed9ab86",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T08:07:24Z",
+      "side": 1,
+      "message": "Please add a short comment how CanCache relates to nested_count.",
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748b2701_429e5b4a",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T08:07:24Z",
+      "side": 1,
+      "message": "Imo a brief version of the CL message would be helpful here or at some other relevant spot (SV processing is expensive, lots of repeated work without caching, high cache hit rates).",
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae21eeef_95e7457f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-11T08:07:24Z",
+      "side": 1,
+      "message": "Just `zone`. Or is the use of `this-\u003ezone()` here significant? If so, please add a comment.",
+      "range": {
+        "startLine": 727,
+        "startChar": 59,
+        "endLine": 727,
+        "endChar": 71
+      },
+      "revId": "8dc6d5ad521720a455a1678d6014335a19dbb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
