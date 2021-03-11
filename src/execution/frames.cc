@@ -225,10 +225,16 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
       isolate->builtins()->builtin(Builtins::kInterpreterEnterBytecodeAdvance);
   Code interpreter_bytecode_dispatch =
       isolate->builtins()->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
+  Code baseline_entry_trampoline =
+      isolate->builtins()->builtin(Builtins::kBaselineEntryTrampoline);
+  Code baseline_enter_next_bytecode =
+      isolate->builtins()->builtin(Builtins::kBaselineEnterNextBytecode);
 
   if (interpreter_entry_trampoline.contains(pc) ||
       interpreter_bytecode_advance.contains(pc) ||
-      interpreter_bytecode_dispatch.contains(pc)) {
+      interpreter_bytecode_dispatch.contains(pc) ||
+      baseline_entry_trampoline.contains(pc) ||
+      baseline_enter_next_bytecode.contains(pc)) {
     return true;
   } else if (FLAG_interpreted_frames_native_stack) {
     intptr_t marker = Memory<intptr_t>(
@@ -587,7 +593,10 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       switch (code_obj.kind()) {
         case CodeKind::BUILTIN:
           if (StackFrame::IsTypeMarker(marker)) break;
-          if (code_obj.is_interpreter_trampoline_builtin()) {
+          if (code_obj.is_interpreter_trampoline_builtin() ||
+              // Frames for baseline entry trampolines on the stack are still
+              // interpreted frames.
+              code_obj.is_baseline_trampoline_builtin()) {
             return INTERPRETED;
           }
           if (code_obj.is_baseline_leave_frame_builtin()) {
@@ -1799,8 +1808,8 @@ int BaselineFrame::GetBytecodeOffset() const {
 }
 
 intptr_t BaselineFrame::GetPCForBytecodeOffset(int bytecode_offset) const {
-  return LookupCode().GetBaselinePCForBytecodeOffset(bytecode_offset,
-                                                     GetBytecodeArray());
+  return LookupCode().GetBaselineStartPCForBytecodeOffset(bytecode_offset,
+                                                          GetBytecodeArray());
 }
 
 void BaselineFrame::PatchContext(Context value) {
