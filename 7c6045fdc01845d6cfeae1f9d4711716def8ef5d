@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d893a62_d29b5c62",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-11T16:16:58Z",
+      "side": 0,
+      "message": "Moved it downwards to finalize the map before setting it as the initial_map",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 2
+      },
+      "revId": "7c6045fdc01845d6cfeae1f9d4711716def8ef5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
