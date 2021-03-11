@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d7a0ae_21c3dd58",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-11T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a9d21a_ce448c39",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "cc62b3f3d43afbea04041a332072f78bfed611dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e3a8dc_9b4e9b80",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-10T15:03:47Z",
       "side": 1,
       "message": "nit: do this before AddGCEpilogueCallback; or change no_gc into a base::Optional\u003cDisallowGarbageCollection\u003e field that is conditionally initialised rather than conditionally released.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "cc62b3f3d43afbea04041a332072f78bfed611dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6097c30d_c96a600a",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-11T09:11:25Z",
+      "side": 1,
+      "message": "I like your suggestion, to use an Optional. Changed.",
+      "parentUuid": "04e3a8dc_9b4e9b80",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d8cab16_a61eec3a",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-11T09:11:25Z",
+      "side": 1,
+      "message": "Hmm... But if the iterator is allocated on the heap, it could escape the external DisallowGarbageCollection scope. So this wouldn\u0027t be as safe?",
+      "parentUuid": "fa820362_2b5827dd",
+      "range": {
+        "startLine": 32,
+        "startChar": 70,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "cc62b3f3d43afbea04041a332072f78bfed611dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccf61a97_3a446722",
         "filename": "src/baseline/bytecode-offset-iterator.cc",
         "patchSetId": 7
@@ -117,6 +189,30 @@
       "writtenOn": "2021-03-10T15:03:47Z",
       "side": 1,
       "message": "Hm, you could put bytecode_handle_storage_ in a union with mapping_table_, since you only ever have one or the other, but it\u0027s probably not worth the type confusion risk...",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "cc62b3f3d43afbea04041a332072f78bfed611dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b49a5a9_00e9c342",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-11T09:11:25Z",
+      "side": 1,
+      "message": "Ack\nI agree that it is probably not worth it.",
+      "parentUuid": "ccf61a97_3a446722",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -140,6 +236,30 @@
       "writtenOn": "2021-03-10T15:03:47Z",
       "side": 1,
       "message": "consider just checking `local_heap_ !\u003d nullptr`",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "cc62b3f3d43afbea04041a332072f78bfed611dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8c2ec8_e75b3d68",
+        "filename": "src/baseline/bytecode-offset-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-11T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f0a742_ba0a8497",
       "range": {
         "startLine": 47,
         "startChar": 6,
