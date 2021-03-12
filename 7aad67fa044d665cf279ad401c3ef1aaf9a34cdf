@@ -102,6 +102,30 @@
       },
       "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f55396_6650b94c",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-12T08:41:55Z",
+      "side": 1,
+      "message": "It was fairly randomly chosen as the upper limit for a reasonably sized single object with quite a few properties. Yes with larger numbers we could avoid more mallocs; but remember: once we see more than 16, that means we\u0027re already doing quite a bit of parsing work to fill up that data, and the cost of malloc is probably amortized. We could experiment a bit more but I think it\u0027s an ok place to start.",
+      "parentUuid": "25e0d0d7_7f0badbd",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
