@@ -2296,20 +2296,52 @@ void TurboAssembler::I32x4ExtMul(XMMRegister dst, XMMRegister src1,
   }
 }
 
-void TurboAssembler::I16x8ExtMul(XMMRegister dst, XMMRegister src1,
-                                 XMMRegister src2, bool low, bool is_signed) {
-  if (low) {
-    is_signed ? Pmovsxbw(kScratchDoubleReg, src1)
-              : Pmovzxbw(kScratchDoubleReg, src1);
-    is_signed ? Pmovsxbw(dst, src2) : Pmovzxbw(dst, src2);
-    Pmullw(dst, kScratchDoubleReg);
+void TurboAssembler::I16x8ExtMulLow(XMMRegister dst, XMMRegister src1,
+                                    XMMRegister src2, bool is_signed) {
+  is_signed ? Pmovsxbw(kScratchDoubleReg, src1)
+            : Pmovzxbw(kScratchDoubleReg, src1);
+  is_signed ? Pmovsxbw(dst, src2) : Pmovzxbw(dst, src2);
+  Pmullw(dst, kScratchDoubleReg);
+}
+
+void TurboAssembler::I16x8ExtMulHigh(XMMRegister dst, XMMRegister src1,
+                                     XMMRegister src2, bool is_signed) {
+  if (is_signed) {
+    if (CpuFeatures::IsSupported(AVX)) {
+      CpuFeatureScope avx_scope(this, AVX);
+      vpunpckhbw(kScratchDoubleReg, src1, src1);
+      vpsraw(kScratchDoubleReg, kScratchDoubleReg, 8);
+      vpunpckhbw(dst, src2, src2);
+      vpsraw(dst, dst, 8);
+      vpmullw(dst, dst, kScratchDoubleReg);
+    } else {
+      if (dst != src1) {
+        movaps(dst, src1);
+      }
+      movaps(kScratchDoubleReg, src2);
+      punpckhbw(dst, dst);
+      psraw(dst, 8);
+      punpckhbw(kScratchDoubleReg, kScratchDoubleReg);
+      psraw(kScratchDoubleReg, 8);
+      pmullw(dst, kScratchDoubleReg);
+    }
   } else {
-    Palignr(kScratchDoubleReg, src1, uint8_t{8});
-    is_signed ? Pmovsxbw(kScratchDoubleReg, kScratchDoubleReg)
-              : Pmovzxbw(kScratchDoubleReg, kScratchDoubleReg);
-    Palignr(dst, src2, uint8_t{8});
-    is_signed ? Pmovsxbw(dst, dst) : Pmovzxbw(dst, dst);
-    Pmullw(dst, kScratchDoubleReg);
+    if (CpuFeatures::IsSupported(AVX)) {
+      CpuFeatureScope avx_scope(this, AVX);
+      vpxor(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg);
+      vpunpckhbw(dst, src1, kScratchDoubleReg);
+      vpunpckhbw(kScratchDoubleReg, src2, kScratchDoubleReg);
+      vpmullw(dst, dst, kScratchDoubleReg);
+    } else {
+      if (dst != src1) {
+        movaps(dst, src1);
+      }
+      xorps(kScratchDoubleReg, kScratchDoubleReg);
+      punpckhbw(dst, kScratchDoubleReg);
+      punpckhbw(kScratchDoubleReg, src2);
+      psrlw(kScratchDoubleReg, 8);
+      pmullw(dst, kScratchDoubleReg);
+    }
   }
 }
 
