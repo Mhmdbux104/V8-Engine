@@ -285,6 +285,30 @@
       },
       "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b26fb4_c868f270",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1491742
+      },
+      "writtenOn": "2021-03-12T13:07:01Z",
+      "side": 1,
+      "message": "Thanks! I have added the test now. Let me know if you need any other changes.",
+      "parentUuid": "6d84394c_e922bc08",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e44dcd81b23d0eda74aa516c69834593e3798bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
