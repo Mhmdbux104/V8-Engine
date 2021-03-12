@@ -1026,8 +1026,7 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), true);
     __ CallRuntimeStub(WasmCode::kWasmDebugBreak);
-    // TODO(ahaas): Define a proper safepoint here.
-    safepoint_table_builder_.DefineSafepoint(&asm_);
+    DefineSafepoint(LiftoffAssembler::CacheState::kDoRecordRegisters);
     RegisterDebugSideTableEntry(decoder,
                                 DebugSideTableBuilder::kAllowRegisters);
   }
@@ -5784,9 +5783,11 @@ class LiftoffCompiler {
     os << "\n";
   }
 
-  void DefineSafepoint() {
+  void DefineSafepoint(
+      LiftoffAssembler::CacheState::RecordRegisters record_regs =
+          LiftoffAssembler::CacheState::kDontRecordRegisters) {
     Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
-    __ cache_state()->DefineSafepoint(safepoint);
+    __ cache_state()->DefineSafepoint(safepoint, record_regs);
   }
 
   Register LoadInstanceIntoRegister(LiftoffRegList pinned, Register fallback) {

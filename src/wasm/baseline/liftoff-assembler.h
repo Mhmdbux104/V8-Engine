@@ -191,7 +191,8 @@ class LiftoffAssembler : public TurboAssembler {
                                   /*out*/ LiftoffRegList* spills,
                                   SpillLocation spill_location);
 
-    void DefineSafepoint(Safepoint& safepoint);
+    enum RecordRegisters { kDoRecordRegisters, kDontRecordRegisters };
+    void DefineSafepoint(Safepoint& safepoint, RecordRegisters record_regs);
 
     base::SmallVector<VarState, 8> stack_state;
     LiftoffRegList used_registers;

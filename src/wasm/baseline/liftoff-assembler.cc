@@ -535,12 +535,15 @@ void LiftoffAssembler::CacheState::GetTaggedSlotsForOOLCode(
   }
 }
 
-void LiftoffAssembler::CacheState::DefineSafepoint(Safepoint& safepoint) {
+void LiftoffAssembler::CacheState::DefineSafepoint(
+    Safepoint& safepoint, RecordRegisters record_regs) {
   for (const auto& slot : stack_state) {
-    DCHECK(!slot.is_reg());
-
-    if (is_reference(slot.kind())) {
+    if (!is_reference(slot.kind())) continue;
+    if (slot.is_stack()) {
       safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
+    } else if (slot.is_reg()) {
+      DCHECK_EQ(record_regs, kDoRecordRegisters);
+      safepoint.DefineRegister(slot.reg().gp().code());
     }
   }
 }
