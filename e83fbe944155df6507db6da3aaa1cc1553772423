@@ -33,6 +33,24 @@
       "message": "Looks like it is partially restoring this CL: https://chromium-review.googlesource.com/c/v8/v8/+/1529007/4 ?\n\nI don\u0027t remember what was the scenario when the concurrent marker accesses the prototype_slot with ptrcompr. Igor, do you remember? If not, we could try to remove the relaxed accessor and see what TSAN says.\n\nIn any case, the GC part lgtm as it is restoring a previous state.",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3420378_61b978b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T11:05:54Z",
+      "side": 1,
+      "message": "That\u0027s correct.\n\nI am getting some TSAN errors on the bots. For example, set_has_non_instance_prototype (main thread, relaxed) and is_undetectable (bg thread, non-atomic). Since we write the whole byte and not individual bits we have to do them all or nothing?\n\nI am thinking we didn\u0027t hit these cases before since we had less concurrency going on and were reading less from the background.",
+      "parentUuid": "72f4f455_e5b768a8",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
