@@ -4,6 +4,72 @@
 
 namespace string {
 
+const kFlagStringSlices: constexpr bool generates 'FLAG_string_slices';
+
+macro OneByteStringFromSingleCharCode(charCode: char8|
+                                      char16): String labels TwoByteCharCode {
+  if (charCode <= kMaxOneByteCharCode) deferred {
+      let result =
+  &kSingleCharacterStringCache.objects[Convert<uintptr>(charCode)];
+      if (*result == Undefined) {
+        *result = AllocateNonEmptySeqOneByteString(
+            1, ConstantIterator(%RawDownCast<char8>(charCode)));
+      }
+      return UnsafeCast<String>(*result);
+    }
+  goto TwoByteCharCode;
+}
+
+@export
+macro StringFromSingleCharCode(charCode: char8|char16): String {
+  return OneByteStringFromSingleCharCode(charCode)
+      otherwise return AllocateNonEmptySeqTwoByteString(
+      1, ConstantIterator(%RawDownCast<char16>(charCode)));
+}
+
+macro SubstringInline(string: String, from: uintptr, to: uintptr): String {
+  const length = Convert<intptr>(to - from);
+  assert(from <= to && length <= string.length_intptr);
+  if (length == string.length_intptr) return string;
+  if (length == 0) return kEmptyString;
+
+  const slice = string.Slice(from, to);
+  if constexpr (kFlagStringSlices) {
+    if (slice.length >= kSlicedStringMinLength) {
+      return new SlicedString{
+        map: slice.isOneByte ? kSlicedOneByteStringMap : kSlicedStringMap,
+        raw_hash_field: kNameEmptyHashField,
+        length: Convert<int32>(slice.length),
+        parent: slice.root,
+        offset: Convert<Smi>(slice.rootOffset)
+      };
+    }
+  }
+
+  if (slice.length == 1) {
+    try {
+      return OneByteStringFromSingleCharCode(slice.AtIndex(0))
+          otherwise TwoByteCharCode;
+    } label TwoByteCharCode {}
+  }
+
+  const lengthUint32 = Convert<uint32>(Unsigned(slice.length));
+  try {
+    slice.Chars() otherwise OneByte, TwoByte;
+  } label OneByte(s: ConstSlice<char8>) {
+    return AllocateNonEmptySeqOneByteString(lengthUint32, s);
+  } label TwoByte(s: ConstSlice<char16>) {
+    return AllocateNonEmptySeqTwoByteString(lengthUint32, s);
+  }
+}
+
+// Return a new string object which holds a substring containing the range
+// [from,to[ of string.
+builtin StringSubstring(implicit context: Context)(
+    s: String, from: uintptr, to: uintptr): String {
+  return SubstringInline(s, from, to);
+}
+
 // ES6 #sec-string.prototype.substring
 transitioning javascript builtin StringPrototypeSubstring(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
@@ -24,6 +90,6 @@ transitioning javascript builtin StringPrototypeSubstring(
     end = start;
     start = tmp;
   }
-  return SubString(string, start, end);
+  return SubstringInline(string, start, end);
 }
 }

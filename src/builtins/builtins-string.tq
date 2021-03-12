@@ -43,9 +43,6 @@ transitioning builtin ToString(context: Context, o: JSAny): String {
   return ToStringImpl(context, o);
 }
 
-extern macro StringBuiltinsAssembler::SubString(
-    String, uintptr, uintptr): String;
-
 // ES6 #sec-string.prototype.tostring
 transitioning javascript builtin
 StringPrototypeToString(
@@ -138,7 +135,7 @@ transitioning javascript builtin StringPrototypeCharAt(
         otherwise IfInBounds, IfOutOfBounds;
   } label IfInBounds(string: String, index: uintptr, _length: uintptr) {
     const code: char16 = StringCharCodeAt(string, index);
-    return StringFromSingleCharCode(code);
+    return string::StringFromSingleCharCode(code);
   } label IfOutOfBounds {
     return kEmptyString;
   }
@@ -250,6 +247,6 @@ builtin StringCharAt(implicit context: Context)(
   // Load the character code at the {position} from the {receiver}.
   const code: char16 = StringCharCodeAt(receiver, position);
   // And return the single character string with only that {code}
-  return StringFromSingleCharCode(code);
+  return string::StringFromSingleCharCode(code);
 }
 }
