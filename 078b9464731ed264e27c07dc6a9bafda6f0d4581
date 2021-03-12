@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed29a2c_3d4be7fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-12T06:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efcbbb59_5705d915",
+      "revId": "078b9464731ed264e27c07dc6a9bafda6f0d4581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674a3b7b_1416b256",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-11T08:08:56Z",
       "side": 1,
       "message": "This is un-handlified. Probably safe today, but I think it\u0027d be better to make this explicit, i.e.\n\n```\nstd::vector\u003cIsCompiledScope\u003e compiled_scopes\n{\n  DisallowGarbageCollection no_gc;\n  SharedFunctionInfo::ScriptIterator iterator(isolate_, *script);\n  for (...) {\n    ...\n  }\n}\n```",
+      "revId": "078b9464731ed264e27c07dc6a9bafda6f0d4581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5332a943_6bcd8bbb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-12T06:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674a3b7b_1416b256",
       "revId": "078b9464731ed264e27c07dc6a9bafda6f0d4581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

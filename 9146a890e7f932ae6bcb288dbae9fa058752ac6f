@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8214af7_3b1ae1c9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-12T06:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6481f34_37ca6c42",
+      "range": {
+        "startLine": 658,
+        "startChar": 41,
+        "endLine": 658,
+        "endChar": 51
+      },
+      "revId": "9146a890e7f932ae6bcb288dbae9fa058752ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b43c63d_da7dfa68",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6c20106_f2cb6039",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-12T06:51:38Z",
+      "side": 1,
+      "message": "Yes, we can; I\u0027ve added that check inside of this function now (with the thought that this function knows what to do for checking this, so that the logic is kept in one place).",
+      "parentUuid": "4b43c63d_da7dfa68",
+      "range": {
+        "startLine": 666,
+        "startChar": 16,
+        "endLine": 666,
+        "endChar": 57
+      },
+      "revId": "9146a890e7f932ae6bcb288dbae9fa058752ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3322872a_e5c52ddc",
         "filename": "src/debug/debug.cc",
         "patchSetId": 13
@@ -94,6 +142,30 @@
       "writtenOn": "2021-03-11T10:28:14Z",
       "side": 1,
       "message": "should we not rather search up to the first appropriate breakable position in outer_shared? Something like `FindBreakablePosition(outer_shared-\u003edebug_info(), position)`?",
+      "range": {
+        "startLine": 1545,
+        "startChar": 66,
+        "endLine": 1545,
+        "endChar": 78
+      },
+      "revId": "9146a890e7f932ae6bcb288dbae9fa058752ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519df695_6689cf3c",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-12T06:51:38Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right! Changed it, thanks!",
+      "parentUuid": "3322872a_e5c52ddc",
       "range": {
         "startLine": 1545,
         "startChar": 66,
