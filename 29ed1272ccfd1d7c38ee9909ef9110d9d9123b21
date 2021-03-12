@@ -16,6 +16,303 @@
       "message": "I cleaned up the implementation so that the safepoint encodes register codes now instead of stack offsets. PTAL.",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770cf4d2_db249730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Nice, a single CL to fix a very complex problem :) \n\nLeft some comments to clean a few things up, but the general approach LGTM.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa6dbf4_4b0524a6",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "nit: no need for a local variable here.",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611709b4_b1ce23e2",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Is this a reasonable check? Or should we just compare against zero, to see if any bits have been set? Or can we skip the whole has_register_bits method, and just unconditionally call register_bits in callers?",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c727d0_ccdf35d0",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "It should be faster to make this:\nwhile (register_bits !\u003d 0) {\n  int reg_code \u003d base::bits::CountTrailingZeros(register_bits);\n  register_bits \u0026\u003d ~(1 \u003c\u003c reg_code);",
+      "range": {
+        "startLine": 1985,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 50
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0730d0_d47e8662",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Wait, we only have the parameter for this DCHECK? WDYT about splitting \"DefineSafepoint\" in liftoff-compiler into \"DefineSafepoint\" and \"DefineSafepointWithCalleeSavedRegisters\", and making the first DCHECK that there are no registers recorded in the safepoint?",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae93648_312954c4",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Usage of this enum becomes a bit easier of you use \"bool\" as the underlying type:\n    enum RecordRegisters : bool { kDoRecordRegisters \u003d true, kDontRecordRegisters \u003d false };",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440ae851_70cdc1fc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Shorter: \"(register_bits \u003e\u003e i) \u0026 1\"",
+      "range": {
+        "startLine": 429,
+        "startChar": 16,
+        "endLine": 429,
+        "endChar": 53
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18446a9_d82e5845",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Weird that clang-format cannot format this appropriately. Can you align the comments manually then?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ab0c32_6122a94b",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Let\u0027s initialize this with 0 here.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae978c76_7a93be73",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 83
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c545597d_f371b7c5",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "Looks unused (apart from the assignment in the test).",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0b5854_471f2599",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "This can be skipped if we initialize above.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2e18c1_962ac130",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "no need for all those parentheses. Just \"x \u003d\u003e console.log(x.val)\".",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8dc8ac_23abe765",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "This can be removed if you add an \"await\" at the WasmInspectorTest.instantiate call above.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8bd3d1_5a0b2ce3",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T11:09:17Z",
+      "side": 1,
+      "message": "same here: needed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 58,
+        "endLine": 59,
+        "endChar": 88
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
