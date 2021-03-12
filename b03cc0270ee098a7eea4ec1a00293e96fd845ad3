@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cf0de2_df63b1b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "Very nice! LGTM with a few comments.",
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5c2957_2b28e33b",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "Is there a particular reason this isn\u0027t using bits in a single uint32_t directly? You could do the `1u \u003c\u003c index` conversion in DefineRegister instead of SafepointTable::Emit().",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 46
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee6d167_1669d462",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "Same question here.",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 17
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3721f30_741618d4",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "I am surprised :-)\nI thought we always decompress when loading from memory, and wouldn\u0027t have thought it\u0027s possible to squeeze a breakpoint between the load and the decompression. But I guess you\u0027ve actually seen this happen in testing?",
+      "range": {
+        "startLine": 1992,
+        "startChar": 7,
+        "endLine": 1992,
+        "endChar": 48
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadee812_28baa9c4",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "We don\u0027t need to visit Smi values either, so you could turn this into:\n\n  if (HAS_SMI_TAG(compressed_value)) continue;\n  // Otherwise decompress and fall through to {VisitRootPointer()}.",
+      "range": {
+        "startLine": 2001,
+        "startChar": 9,
+        "endLine": 2001,
+        "endChar": 44
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8f4143_1d3b90ba",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-12T19:46:57Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 8,
+        "startChar": 80,
+        "endLine": 8,
+        "endChar": 90
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
