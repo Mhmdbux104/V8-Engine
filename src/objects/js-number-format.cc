@@ -224,17 +224,21 @@ class UnitFactory {
   std::map<const std::string, icu::MeasureUnit> map_;
 };
 
+}  // anonymous namespace
+
 // ecma402 #sec-issanctionedsimpleunitidentifier
-icu::MeasureUnit IsSanctionedUnitIdentifier(const std::string& unit) {
+icu::MeasureUnit Intl::IsSanctionedUnitIdentifier(const std::string& unit) {
   static base::LazyInstance<UnitFactory>::type factory =
       LAZY_INSTANCE_INITIALIZER;
   return factory.Pointer()->create(unit);
 }
 
+namespace {
+
 // ecma402 #sec-iswellformedunitidentifier
 Maybe<std::pair<icu::MeasureUnit, icu::MeasureUnit>> IsWellFormedUnitIdentifier(
     Isolate* isolate, const std::string& unit) {
-  icu::MeasureUnit result = IsSanctionedUnitIdentifier(unit);
+  icu::MeasureUnit result = Intl::IsSanctionedUnitIdentifier(unit);
   icu::MeasureUnit none = icu::MeasureUnit();
   // 1. If the result of IsSanctionedUnitIdentifier(unitIdentifier) is true,
   // then
@@ -256,7 +260,7 @@ Maybe<std::pair<icu::MeasureUnit, icu::MeasureUnit>> IsWellFormedUnitIdentifier(
   std::string numerator = unit.substr(0, first_per);
 
   // 4. If the result of IsSanctionedUnitIdentifier(numerator) is false, then
-  result = IsSanctionedUnitIdentifier(numerator);
+  result = Intl::IsSanctionedUnitIdentifier(numerator);
   if (result == none) {
     // a. Return false.
     return Nothing<std::pair<icu::MeasureUnit, icu::MeasureUnit>>();
@@ -266,7 +270,7 @@ Maybe<std::pair<icu::MeasureUnit, icu::MeasureUnit>> IsWellFormedUnitIdentifier(
   std::string denominator = unit.substr(first_per + 5);
 
   // 6. If the result of IsSanctionedUnitIdentifier(denominator) is false, then
-  icu::MeasureUnit den_result = IsSanctionedUnitIdentifier(denominator);
+  icu::MeasureUnit den_result = Intl::IsSanctionedUnitIdentifier(denominator);
   if (den_result == none) {
     // a. Return false.
     return Nothing<std::pair<icu::MeasureUnit, icu::MeasureUnit>>();
