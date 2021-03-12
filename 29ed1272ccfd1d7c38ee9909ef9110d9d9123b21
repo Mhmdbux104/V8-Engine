@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa129511_ef6fe577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T10:24:36Z",
+      "side": 1,
+      "message": "I cleaned up the implementation so that the safepoint encodes register codes now instead of stack offsets. PTAL.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
