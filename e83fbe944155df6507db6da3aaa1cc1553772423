@@ -69,6 +69,24 @@
       "parentUuid": "c3420378_61b978b5",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f753882e_2da2bcb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T11:13:05Z",
+      "side": 1,
+      "message": "Ulan, the issue was that\n1) for ptr-compr we needed the exact header size in order to figure out whether we have any embedder fields in JSObject because they have to be iterated specially: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/objects-body-descriptors-inl.h;l\u003d76?q\u003dJSObject::GetHeaderSize\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\n2) the JSFunction::has_prototype_slot bit controls the size of the JSFunction header - it might or might not contain the prototype field. See https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/js-objects.cc;l\u003d2220?q\u003dJSFunction::GetHeaderSize\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "ab0710a4_4355e672",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
