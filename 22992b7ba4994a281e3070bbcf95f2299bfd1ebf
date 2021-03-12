@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15099e66_39e9a76e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-12T15:17:46Z",
+      "side": 1,
+      "message": "Still +1, one more comment but you don\u0027t need to wait for another review cycle after resolving it.",
+      "revId": "22992b7ba4994a281e3070bbcf95f2299bfd1ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9b53b0_cb211f91",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-12T15:17:46Z",
+      "side": 1,
+      "message": "this might have to be end_position if closest_position \u003d\u003d 0 (i.e. no breakpoint was found in the outer function)",
+      "range": {
+        "startLine": 1556,
+        "startChar": 28,
+        "endLine": 1556,
+        "endChar": 44
+      },
+      "revId": "22992b7ba4994a281e3070bbcf95f2299bfd1ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

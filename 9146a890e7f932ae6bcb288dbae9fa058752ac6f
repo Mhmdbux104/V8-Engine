@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4173724_0fffaff7",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-12T15:17:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6c20106_f2cb6039",
+      "range": {
+        "startLine": 666,
+        "startChar": 16,
+        "endLine": 666,
+        "endChar": 57
+      },
+      "revId": "9146a890e7f932ae6bcb288dbae9fa058752ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3322872a_e5c52ddc",
