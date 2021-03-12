@@ -50,6 +50,23 @@
       "message": "\u003e Patch Set 11: Auto-Submit+1\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e This change is ready for review.L\n\nLGTM\n",
       "revId": "3ccfe64aa9c35d31ae72eae06d27adef4c8c0d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bcfde7_2c450627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-03-12T13:49:37Z",
+      "side": 1,
+      "message": "LGTM. Sorry for the high commit latency.",
+      "revId": "3ccfe64aa9c35d31ae72eae06d27adef4c8c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
