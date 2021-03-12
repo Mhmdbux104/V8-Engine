@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "e3bb7e19ec5553539d566c600b389bfaf77107a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2bdd73_35a7cd4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T12:18:17Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "e3bb7e19ec5553539d566c600b389bfaf77107a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988248dc_9b671f51",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T12:18:17Z",
+      "side": 1,
+      "message": "This was already checked before. Did you mean to check \"target\" instead?",
+      "revId": "e3bb7e19ec5553539d566c600b389bfaf77107a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
