@@ -401,6 +401,10 @@ class ShellOptions {
       "fuzzy-module-file-extensions", true};
   DisallowReassignment<bool> enable_system_instrumentation = {
       "enable-system-instrumentation", false};
+  DisallowReassignment<const char*> web_snapshot_config = {
+      "web-snapshot-config", nullptr};
+  DisallowReassignment<const char*> web_snapshot_file = {"web-snapshot-file",
+                                                         nullptr};
 };
 
 class Shell : public i::AllStatic {
