@@ -83,6 +83,17 @@ experiment_builder_pair(
     to_notify = ["skyostil@google.com"],
 )
 
+experiment_builder_pair(
+    name = "V8 Linux64 Example",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.DEFAULT,
+    close_tree = True,
+    to_notify = ["example@google.com"],
+)
+
 experiment_builder(
     name = "V8 Linux64 gcc - debug",
     bucket = "ci",
