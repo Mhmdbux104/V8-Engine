@@ -256,6 +256,30 @@
       },
       "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4ffbc6_4aa951f4",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1152130
+      },
+      "writtenOn": "2021-03-12T12:27:03Z",
+      "side": 1,
+      "message": "I think in this specific example it does not matter because all branches are small and everything is readable. In cases of bigger branches I think not having the else and the additional indentation is more readable, because deeper levels of indentations in general make code less readable. In short, in bigger branches I prefer to avoid the else because it\u0027s more readable, and in smaller branches I also prefer to avoid the else for consistency. I think Clemens even sent me a link to a coding style guide once about this topic, but I cannot find it anymore.\n\nThat being said, since I cannot refer to the coding style guide, this is personal preference, so whatever you decide to do is fine.",
+      "parentUuid": "e7a03002_5c390858",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 10
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
