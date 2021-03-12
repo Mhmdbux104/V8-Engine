@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faca9c0a_a56a2080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-03-12T10:11:38Z",
+      "side": 1,
+      "message": "Hello! This change seems to have broken the V8 build for Apple M1. I found out while trying to integrate the latest lkgr with Node.js\n\nOpened https://bugs.chromium.org/p/v8/issues/detail?id\u003d11553",
+      "revId": "3094d59889a19e61eb993e206f3db7b5918ce0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
