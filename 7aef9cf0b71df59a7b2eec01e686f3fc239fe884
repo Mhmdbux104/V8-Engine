@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf00cb5_a9d20b20",
+        "filename": "src/objects/object-macros-undef.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T11:36:37Z",
+      "side": 1,
+      "message": "Some of these are unrelated but I run the .py script and got added.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "7aef9cf0b71df59a7b2eec01e686f3fc239fe884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

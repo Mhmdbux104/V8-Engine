@@ -105,6 +105,24 @@
       "parentUuid": "f753882e_2da2bcb6",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9fb633_58d3bfc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T11:36:37Z",
+      "side": 1,
+      "message": "\u003e If some of them mutate while the bg thread is running, then yes: the store should be atomic.\n\nBased on that, we can change some of the writes to be non-atomic, but all reads must be atomic. I introduced a new macro that allows us to do this.",
+      "parentUuid": "1febf649_08f3d183",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
