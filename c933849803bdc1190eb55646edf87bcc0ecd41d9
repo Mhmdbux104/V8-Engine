@@ -16,6 +16,510 @@
       "message": "otherwise lgtm (some comments still open)",
       "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01c52d9_51f6ddd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "first round of comments.\n\nNon-enforcing suggestion: I like the idea but I\u0027d rather consider defining the runners in their respective .cc files (test/cctest/test-swiss-name-dictionary-runtime.cc and test/cctest/test-swiss-name-dictionary-csa.cc).\nSince runner is a template parameter the TestSequence doesn\u0027t have to know anything about it until you instantiate the TestSequence template.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f584f340_c1b81358",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Here and in other SwissTable-related functions around, please use CONVERT_ARG_HANDLE_CHECKED.",
+      "range": {
+        "startLine": 1457,
+        "startChar": 38,
+        "endLine": 1457,
+        "endChar": 67
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6891641a_5e0499ba",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "CamelCasePlease.",
+      "range": {
+        "startLine": 12,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f305670a_9b568838",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Strange formatting.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a72136_3fb6ba80",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "It\u0027s simpler to deal with Symbols because they don\u0027t need to be put/searched into the internalized string table and thus you can safely set whatever hash you want.\nFor the testing purposes Symbols are acceptable too. \nSee NewNameWithHash() and maybe even use it here.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d861fb7_d2a60261",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Please add {} below and here for consistency and readability.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026f3975_80d3aa5c",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "It looks like you wanted to rename the file.",
+      "range": {
+        "startLine": 5,
+        "startChar": 34,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e40223_6a96832f",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Style: here and below - please add k to constant names: kNoValue.",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045d3eb1_d0869b52",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Please add a comment, it\u0027s not clear what does it do.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a765211_ca7a1232",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Please pass values bigger than 1 word by const reference.",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ffc5c9_c012f997",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "It should rather be a CamelCaseNamed function defined outside of this class. I guess it\u0027s not supposed to be redefined in other runners anyway.\nIt could probably even be an instance method of the TestSequence.",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d9f500_061a4e41",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Here and below, please pass structs as a const reference to avoid unnecessary copying: const Key\u0026 key.",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a32d8b_0a70a798",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c435d7ac_301b9036",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 14
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ec3698_0146b075",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Maybe also CHECK(entry.found())?",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e055cad5_e70f7abe",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ac8426_9d91aa29",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Strange formatting.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3f7835_8e2d4926",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Can it be empty?",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6510aff8_09c2c5a9",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Maybe also CHECK(entry.found())?",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931476f9_0e4c709f",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 250,
+        "startChar": 19,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbe6e3f_e2296109",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777edf6f_afbb406b",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 299,
+        "startChar": 22,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f78eec2_77a6b7c0",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Const reference please.",
+      "range": {
+        "startLine": 318,
+        "startChar": 29,
+        "endLine": 318,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3b9646_5ae2b187",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T22:55:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 365,
+        "startChar": 6,
+        "endLine": 365,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
