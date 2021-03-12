@@ -33,6 +33,23 @@
       "message": "LGTM thanks.",
       "revId": "90c338368da3aacf744574101b3e91ef53eca197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1a5375_1abb7511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-12T09:12:53Z",
+      "side": 1,
+      "message": "Lgtm but we may want to adjust 12 back down to 4 once Sparkplug lands despite the better Octane score with 12. At least speedometer improves more with a lower factor and that\u0027s much more important. We can reevaluate later though.",
+      "revId": "90c338368da3aacf744574101b3e91ef53eca197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
