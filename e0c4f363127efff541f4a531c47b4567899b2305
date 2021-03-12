@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fa3f69_55594492",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:09:16Z",
+      "side": 1,
+      "message": "note that we need the ` - builder` suffix",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "e0c4f363127efff541f4a531c47b4567899b2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b3f09d_bb731a5a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:09:16Z",
+      "side": 1,
+      "message": "see how https://crrev.com/c/2756209 for how to add the CQ counterpart.",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "e0c4f363127efff541f4a531c47b4567899b2305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
