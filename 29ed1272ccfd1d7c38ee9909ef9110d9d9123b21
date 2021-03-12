@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0373402c_3949f7d8",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T15:58:49Z",
+      "side": 1,
+      "message": "Can we then at least DCHECK that we don\u0027t accidentally generate kNoDeoptIndex as the register bit mask? Or would it work to always set deopt index 0 for wasm code (which would be interpreted as an empty register mask)?",
+      "parentUuid": "046e1675_0ec64494",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35c727d0_ccdf35d0",
         "filename": "src/execution/frames.cc",
         "patchSetId": 7
@@ -195,6 +213,24 @@
       "side": 1,
       "message": "What do you mean by \"making the first DCHECK that there are no registers recorded in the safepoint\"? It is not possible at the moment to inspect the safepoint to check if registers are recorded there. I\u0027m also not sure if adding such a function is better than passing the parameter here.\n\nMy solution now is to just have both DefineSafepoint and DefineSafepointWithCalleeSavedRegisters. DefineSafepoint is actually quite small, so it\u0027s not much code duplication.",
       "parentUuid": "1c0730d0_d47e8662",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e86716_0995a6b8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T15:58:49Z",
+      "side": 1,
+      "message": "Yeah, I thought we could just inspect the generated Safepoint and check that there are no registers. But the current solution also looks good!",
+      "parentUuid": "02612bb9_0ff20e96",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -599,6 +635,30 @@
       "side": 1,
       "message": "I don\u0027t know why but this cannot be removed.",
       "parentUuid": "0a8bd3d1_5a0b2ce3",
+      "range": {
+        "startLine": 59,
+        "startChar": 58,
+        "endLine": 59,
+        "endChar": 88
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fecf2b_005c46d3",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T15:58:49Z",
+      "side": 1,
+      "message": "Ah, this is installing the \"console namespace\": https://console.spec.whatwg.org/#console-namespace\nThat why it\u0027s needed here :)",
+      "parentUuid": "ce0cf40d_79394fb9",
       "range": {
         "startLine": 59,
         "startChar": 58,

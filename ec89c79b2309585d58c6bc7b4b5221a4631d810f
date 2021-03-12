@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1578557_53e9d762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T15:58:49Z",
+      "side": 1,
+      "message": "LGTM, even thought the potential conflict between kNoDeoptIndex and our register mask worries me. Let\u0027s see what Jakob thinks about this.",
+      "revId": "ec89c79b2309585d58c6bc7b4b5221a4631d810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d9a63a_9a4cc646",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T15:58:49Z",
+      "side": 1,
+      "message": "Can we move this *after* the printing of the current position (the next two lines)? That makes the order of things more obvious in the output.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "ec89c79b2309585d58c6bc7b4b5221a4631d810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
