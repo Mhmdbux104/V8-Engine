@@ -16,6 +16,23 @@
       "message": "Nico PTAL",
       "revId": "a21ee4818c0151b51acc026e84f737f505458da4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7abe604_b4db4d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-12T14:07:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a21ee4818c0151b51acc026e84f737f505458da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
