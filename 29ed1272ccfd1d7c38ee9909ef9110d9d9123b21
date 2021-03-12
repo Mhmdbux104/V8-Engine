@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1e8089_56b1162b",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa6dbf4_4b0524a6",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611709b4_b1ce23e2",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "Is this a reasonable check? Or should we just compare against zero, to see if any bits have been set? Or can we skip the whole has_register_bits method, and just unconditionally call register_bits in callers?",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046e1675_0ec64494",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "The problem is that kNoDeoptIndex is the default value when no safepoint is stored in the code. This happens e.g. when all safepoints are empty and therefore get eliminated.",
+      "parentUuid": "611709b4_b1ce23e2",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7953e665_0917c9ab",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c727d0_ccdf35d0",
+      "range": {
+        "startLine": 1985,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 50
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0730d0_d47e8662",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "Wait, we only have the parameter for this DCHECK? WDYT about splitting \"DefineSafepoint\" in liftoff-compiler into \"DefineSafepoint\" and \"DefineSafepointWithCalleeSavedRegisters\", and making the first DCHECK that there are no registers recorded in the safepoint?",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02612bb9_0ff20e96",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "What do you mean by \"making the first DCHECK that there are no registers recorded in the safepoint\"? It is not possible at the moment to inspect the safepoint to check if registers are recorded there. I\u0027m also not sure if adding such a function is better than passing the parameter here.\n\nMy solution now is to just have both DefineSafepoint and DefineSafepointWithCalleeSavedRegisters. DefineSafepoint is actually quite small, so it\u0027s not much code duplication.",
+      "parentUuid": "1c0730d0_d47e8662",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0db751_68e4d8a5",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ae93648_312954c4",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "440ae851_70cdc1fc",
@@ -145,6 +247,30 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "Shorter: \"(register_bits \u003e\u003e i) \u0026 1\"",
+      "range": {
+        "startLine": 429,
+        "startChar": 16,
+        "endLine": 429,
+        "endChar": 53
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79569162_6e3021f2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440ae851_70cdc1fc",
       "range": {
         "startLine": 429,
         "startChar": 16,
@@ -178,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0caa00da_e70290e9",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e18446a9_d82e5845",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ab0c32_6122a94b",
@@ -191,6 +341,24 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "Let\u0027s initialize this with 0 here.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9da0f09_6dea65b4",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "I removed the whole breakCount.",
+      "parentUuid": "66ab0c32_6122a94b",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +386,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e3af92_730f9fcc",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "I just copied the code, I don\u0027t know what it is doing...",
+      "parentUuid": "ae978c76_7a93be73",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 83
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c545597d_f371b7c5",
@@ -235,6 +427,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68670a5_4b04eb87",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c545597d_f371b7c5",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0b5854_471f2599",
@@ -248,6 +458,24 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "This can be skipped if we initialize above.",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9463831_758c9112",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0b5854_471f2599",
       "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +503,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f121d1_859b4f4b",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2e18c1_962ac130",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8dc8ac_23abe765",
@@ -292,6 +544,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1493c724_6e854b91",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8dc8ac_23abe765",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8bd3d1_5a0b2ce3",
@@ -305,6 +575,30 @@
       "writtenOn": "2021-03-12T11:09:17Z",
       "side": 1,
       "message": "same here: needed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 58,
+        "endLine": 59,
+        "endChar": 88
+      },
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0cf40d_79394fb9",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T15:10:51Z",
+      "side": 1,
+      "message": "I don\u0027t know why but this cannot be removed.",
+      "parentUuid": "0a8bd3d1_5a0b2ce3",
       "range": {
         "startLine": 59,
         "startChar": 58,
