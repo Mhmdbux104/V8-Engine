@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39abc8ee_9f425f65",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:09:49Z",
+      "side": 1,
+      "message": "CI builders are usually created as builder-tester pairs. If there is no abstraction for that you might need to create them separately. You can also choose in which console you want the builder to be in.",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "78182afad6ce771b786d9d6511e3a2b2324ed8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6089090_90f4c390",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:09:49Z",
+      "side": 1,
+      "message": "The Naming convention is usually as follows: \"V8 [OS] [Builder Feature]\" with capitalisation of the first letter of each word.",
+      "range": {
+        "startLine": 179,
+        "startChar": 16,
+        "endLine": 179,
+        "endChar": 32
+      },
+      "revId": "78182afad6ce771b786d9d6511e3a2b2324ed8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb02334_bcc5b5fa",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:09:49Z",
+      "side": 1,
+      "message": "CI builders that are tree closers usually have CQ builder counterparts (so we can catch issues before they land if possible). It has the same notes as in https://crrev.com/c/2756207.",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "78182afad6ce771b786d9d6511e3a2b2324ed8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
