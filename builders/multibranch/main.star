@@ -175,6 +175,10 @@ in_category(
         dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
     ),
+    main_multibranch_builder_pair(
+        name = "V8 Linux Example",
+        dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    ),
     main_multibranch_builder(
         name = "V8 Linux - debug",
         triggered_by_gitiles = False,
