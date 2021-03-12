@@ -1,0 +1,9 @@
+Tests GC within DebugBreak
+
+Running test: test
+GC triggered
+Debugger.resume
+Hello World (v8://test/instantiate:11:36)
+    at bar (v8://test/instantiate:11:36)
+exports.main returned!
+
