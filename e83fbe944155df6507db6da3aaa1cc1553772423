@@ -51,6 +51,24 @@
       "parentUuid": "72f4f455_e5b768a8",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0710a4_4355e672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-12T11:08:37Z",
+      "side": 1,
+      "message": "\u003e Since we write the whole byte and not individual bits we have to do them all or nothing?\n\nIf some of them mutate while the bg thread is running, then yes: the store should be atomic.",
+      "parentUuid": "c3420378_61b978b5",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
