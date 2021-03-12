@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d109ee_db0f8a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-03-12T18:39:50Z",
+      "side": 1,
+      "message": "\u003e Let me see if I understood correctly: Are we seeing a LdrLiteralW in Arm64 not because we are loading a constant from the constant pool, but because we are decoding a constant from the constant pool which happens to have a pc that\u0027s a LdrLiteralW?\n\nYes, that\u0027s what\u0027s happening AFAICT. When you run it, the DCHECK fires in the middle of printing a constant pool. And if you look at `LdrLiteralW`, it\u0027s just checking against a mask for the opcode:\n\n```\nenum LoadLiteralOp : uint32_t {\n  LoadLiteralFixed \u003d 0x18000000,\n  LoadLiteralFMask \u003d 0x3B000000,\n  LoadLiteralMask \u003d 0xFF000000,\n  LDR_w_lit \u003d LoadLiteralFixed | 0x00000000,\n  LDR_x_lit \u003d LoadLiteralFixed | 0x40000000,\n  LDRSW_x_lit \u003d LoadLiteralFixed | 0x80000000,\n  PRFM_lit \u003d LoadLiteralFixed | 0xC0000000,\n  LDR_s_lit \u003d LoadLiteralFixed | 0x04000000,\n  LDR_d_lit \u003d LoadLiteralFixed | 0x44000000\n};\n```\n\nSo I\u0027m actually surprised this hasn\u0027t been hit before given the mask is just a few bits (0x1800000000). I would guess that it also happens with compressed pointers, but in this case the DCHECK passes and we return true, when in fact this isn\u0027t a real LDR instruction. But I suppose the worse that can happen is we print something strange to stdout :-).\n\n\u003e It could be that the DCHECK is wrong, since it seems to need the --print-code flag on to repro. Could this be a legitimate reason for seeing a LdrLiteralW in Arm64?\n\nI\u0027m not sure I follow, the DCHECK looks right to me, AFAIK, the only place we ever generate literal loads is for constant pools, so we shouldn\u0027t be seeing any in other places. When I first encountered the crash, I removed the DCHECK and dumped the disassembly to try and find an offending pc-relative ldr_w, but couldn\u0027t see any.",
+      "parentUuid": "5a3029f1_61d8d116",
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc906ad_ec6cb493",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9d7e18a_ca6ae62a",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-03-12T18:39:50Z",
+      "side": 1,
+      "message": "Oh yeah that would be simpler, I\u0027ll do that!",
+      "parentUuid": "4dc906ad_ec6cb493",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7743c8e5_04d1b8a1",
         "filename": "src/diagnostics/disassembler.cc",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-12T17:40:24Z",
       "side": 1,
       "message": "I\u0027m not understanding this sentence.",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 397,
+        "endChar": 38
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f000444_6ebd77f4",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-03-12T18:39:50Z",
+      "side": 1,
+      "message": "Yeah, I was trying to explain that the encoding of constants could accidentally match with the bit-pattern that `IsInConstantPool()` expects below. I\u0027ll try and rephrase it.",
+      "parentUuid": "7743c8e5_04d1b8a1",
       "range": {
         "startLine": 396,
         "startChar": 20,
