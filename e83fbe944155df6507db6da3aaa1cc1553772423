@@ -123,6 +123,24 @@
       "parentUuid": "1febf649_08f3d183",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34849c13_2db19fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-12T14:56:43Z",
+      "side": 1,
+      "message": "Sgtm although I am not sure if we should make all of them relaxed by default.",
+      "parentUuid": "dd9fb633_58d3bfc4",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
