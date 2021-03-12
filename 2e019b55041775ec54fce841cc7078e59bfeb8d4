@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157df7d7_b1a7cf24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T18:09:15Z",
+      "side": 1,
+      "message": "LGTM with one suggestion.",
+      "revId": "2e019b55041775ec54fce841cc7078e59bfeb8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b259bd72_7c1cd891",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-12T18:09:15Z",
+      "side": 1,
+      "message": "A std::vector looks overkill. Can we just allocate a Node* array in the zone? And then either keep it 0-initialized, and add nodes in the Param method, or pre-populate with all parameter nodes. With pre-populating we would lose debugging names, which sounds acceptable.",
+      "revId": "2e019b55041775ec54fce841cc7078e59bfeb8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
