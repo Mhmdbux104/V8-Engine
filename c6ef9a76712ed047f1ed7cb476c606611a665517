@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f59118_d742fd34",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-12T10:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46cd16a7_127aff21",
+      "range": {
+        "startLine": 161,
+        "startChar": 52,
+        "endLine": 161,
+        "endChar": 75
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29abbd66_664b01ef",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-11T15:28:37Z",
       "side": 1,
       "message": "I guess here you connect the TrapIf node directly to the end, because everything in between is dead. Is it always correct to have the Int32Constant(0) here? I have to admit I don\u0027t know the setup of a Return node well.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 48
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc24618d_7217f1e7",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-12T10:39:00Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, at least that\u0027s what we do in the wasm compiler: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;drc\u003d2b66ba5d6b5ca7528c63500b66c04127fe19bb2f;l\u003d1363",
+      "parentUuid": "29abbd66_664b01ef",
       "range": {
         "startLine": 175,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906bad3a_fd13d107",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-12T10:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fe29c3_cf8b9a19",
+      "range": {
+        "startLine": 480,
+        "startChar": 44,
+        "endLine": 480,
+        "endChar": 67
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85c1a3f_d74198b6",
@@ -121,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62118d91_3f159676",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-12T10:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85c1a3f_d74198b6",
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8547d331_4e88427f",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-03-11T15:28:37Z",
       "side": 1,
       "message": "this else would not be needed.",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 10
+      },
+      "revId": "c6ef9a76712ed047f1ed7cb476c606611a665517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a03002_5c390858",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-12T10:39:00Z",
+      "side": 1,
+      "message": "I understand it is not needed (and neither is the previous one), but in my opinion the code is more readable this way: you can see the tree options indentation-wise.",
+      "parentUuid": "8547d331_4e88427f",
       "range": {
         "startLine": 500,
         "startChar": 4,
