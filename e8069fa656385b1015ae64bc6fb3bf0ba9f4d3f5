@@ -16,6 +16,69 @@
       "message": "Hi there!\n\nI recently was working on a build of V8 for arm64 with full pointers, and tripped on the DCHECK added here: https://chromium-review.googlesource.com/c/v8/v8/+/2187622/7/src/codegen/arm64/assembler-arm64.cc:\n\n\n    $ d8 --test test/mjsunit/mjsunit.js test/mjsunit/code-comments.js --random-seed\u003d-853580100 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner --stress-opt --no-liftoff --stress-lazy-source-positions --code-comments --print-code\n\n    ...\n    0xffff6cfc49fc   29c  580005df       constant pool begin (num_const \u003d 46)    ;; constant pool\n    0xffff6cfc4a00   2a0  d63f03e0       constant\n    0xffff6cfc4a04   2a4  d503201f       constant\n    0xffff6cfc4a08   2a8  21721db9       constant\n    0xffff6cfc4a0c   2ac  08000897       constant\n\n\n    #\n    # Fatal error in ../../src/codegen/arm64/assembler-arm64.cc, line 206\n    # Debug check failed: instr-\u003eIsLdrLiteralW() implies COMPRESS_POINTERS_BOOL.\n    #\n\nIt seems we\u0027re trying to match for a load literal while disassembling through a constant pool, and a constant accidentally matched with the instruction pattern, ooops! :-)\n\nSo here\u0027s a fix that checks if we\u0027re currently decoding constants instead of instructions.\n\nWDYT?\n\nThanks,\nPierre",
       "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3029f1_61d8d116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T17:40:24Z",
+      "side": 1,
+      "message": "Let me see if I understood correctly: Are we seeing a LdrLiteralW in Arm64 not because we are loading a constant from the constant pool, but because we are decoding a constant from the constant pool which happens to have a pc that\u0027s a LdrLiteralW?\n\nIt could be that the DCHECK is wrong, since it seems to need the --print-code flag on to repro. Could this be a legitimate reason for seeing a LdrLiteralW in Arm64?\n\nAs a note, it reproes consistently with less flags: `out/arm64-nonpc.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/code-comments.js --random-seed\u003d-853580100 --stress-opt --print-code`",
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc906ad_ec6cb493",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T17:40:24Z",
+      "side": 1,
+      "message": "WDYT about\n  const bool decoding_constant_from_the_pool \u003d constants \u003e 0;\n? And then use the `!decoding_constant_from_the_pool` downwards in the if guard. Willing to bikeshed the name.",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7743c8e5_04d1b8a1",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-12T17:40:24Z",
+      "side": 1,
+      "message": "I\u0027m not understanding this sentence.",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 397,
+        "endChar": 38
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
