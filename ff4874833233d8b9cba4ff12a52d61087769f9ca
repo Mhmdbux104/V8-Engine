@@ -1,6 +1,114 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87587994_f90856be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "first round of comments",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e91acf_6223ae85",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 31,
+        "startChar": 70,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff9b98f_e19018ee",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "It\u0027ll be simpler to use just size_t as an index type.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bd89fa_ee6662a7",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "Please check that adding to the empty_XXX_dictionary allocates a new dictionary to ensure that it\u0027s safe to use the shared empty_XXX_dictionary.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bd47a4_68905579",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "TODO() enable when implemented? or are they already implemented in a follow-up CL? If you already have the CL then please ignore this.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab88bae_37994632",
+        "filename": "test/cctest/test-swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-12T23:41:38Z",
+      "side": 1,
+      "message": "You could probably just instantiate it here instead.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33080b38_bf8f2a62",
