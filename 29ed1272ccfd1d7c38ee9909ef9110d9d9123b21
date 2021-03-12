@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "190f448c_ca5a6d40",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-12T16:25:16Z",
+      "side": 1,
+      "message": "I check now that we never record a register with index 31 so that it is not possible to generate kNoDeoptIndex.",
+      "parentUuid": "0373402c_3949f7d8",
+      "revId": "29ed1272ccfd1d7c38ee9909ef9110d9d9123b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c727d0_ccdf35d0",
