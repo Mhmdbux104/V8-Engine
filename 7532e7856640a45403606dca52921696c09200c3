@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c62ad6a_06fb7b04",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-12T23:34:29Z",
+      "side": 1,
+      "message": "you need to add this attribute in order for the CI builder not to close the tree. Otherwise it function the same as https://crrev.com/c/2757692 but without the CQ counterpart.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "7532e7856640a45403606dca52921696c09200c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
