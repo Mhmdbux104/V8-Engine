@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743edae8_76479095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-12T08:24:40Z",
+      "side": 1,
+      "message": "lgtm! nice small cl! we could potentially use SmallVector for tag names in the html parser.\nI have a couple of follow up questions... 😊",
+      "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de47bcf0_83f5f2c8",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-12T08:24:40Z",
+      "side": 1,
+      "message": "q: Is this vector usually bigger than 16? So we don\u0027t get the small vector speed up?",
+      "range": {
+        "startLine": 688,
+        "startChar": 2,
+        "endLine": 688,
+        "endChar": 43
+      },
+      "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac10c3a_81dc6f0e",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-12T08:24:40Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "range": {
+        "startLine": 834,
+        "startChar": 10,
+        "endLine": 834,
+        "endChar": 52
+      },
+      "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e0d0d7_7f0badbd",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-03-12T08:24:40Z",
+      "side": 1,
+      "message": "q: Was 16 randomly chosen? Or did you run some tests to find out the sweet spot? Would 32 avoid less malloc\u0027ed data?",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "7aad67fa044d665cf279ad401c3ef1aaf9a34cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
