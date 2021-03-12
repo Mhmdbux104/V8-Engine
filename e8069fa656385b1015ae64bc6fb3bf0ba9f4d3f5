@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8548729d_ad39a6e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-03-12T16:49:28Z",
+      "side": 1,
+      "message": "Hi there!\n\nI recently was working on a build of V8 for arm64 with full pointers, and tripped on the DCHECK added here: https://chromium-review.googlesource.com/c/v8/v8/+/2187622/7/src/codegen/arm64/assembler-arm64.cc:\n\n\n    $ d8 --test test/mjsunit/mjsunit.js test/mjsunit/code-comments.js --random-seed\u003d-853580100 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner --stress-opt --no-liftoff --stress-lazy-source-positions --code-comments --print-code\n\n    ...\n    0xffff6cfc49fc   29c  580005df       constant pool begin (num_const \u003d 46)    ;; constant pool\n    0xffff6cfc4a00   2a0  d63f03e0       constant\n    0xffff6cfc4a04   2a4  d503201f       constant\n    0xffff6cfc4a08   2a8  21721db9       constant\n    0xffff6cfc4a0c   2ac  08000897       constant\n\n\n    #\n    # Fatal error in ../../src/codegen/arm64/assembler-arm64.cc, line 206\n    # Debug check failed: instr-\u003eIsLdrLiteralW() implies COMPRESS_POINTERS_BOOL.\n    #\n\nIt seems we\u0027re trying to match for a load literal while disassembling through a constant pool, and a constant accidentally matched with the instruction pattern, ooops! :-)\n\nSo here\u0027s a fix that checks if we\u0027re currently decoding constants instead of instructions.\n\nWDYT?\n\nThanks,\nPierre",
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
