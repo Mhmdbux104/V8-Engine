@@ -2888,7 +2888,6 @@ VISIT_ATOMIC_BINOP(Xor)
   V(I16x8ExtMulLowI8x16S)          \
   V(I16x8ExtMulHighI8x16S)         \
   V(I16x8ExtMulLowI8x16U)          \
-  V(I16x8ExtMulHighI8x16U)         \
   V(I16x8Q15MulRSatS)              \
   V(I8x16SConvertI16x8)            \
   V(I8x16UConvertI16x8)            \
@@ -3708,6 +3707,20 @@ void InstructionSelector::VisitI64x2Abs(Node* node) {
   } else {
     Emit(kX64I64x2Abs, g.DefineSameAsFirst(node),
          g.UseRegister(node->InputAt(0)));
+  }
+}
+
+void InstructionSelector::VisitI16x8ExtMulHighI8x16U(Node* node) {
+  X64OperandGenerator g(this);
+  // Requires dst != src2.
+  if (IsSupported(AVX)) {
+    Emit(kX64I16x8ExtMulHighI8x16U, g.DefineAsRegister(node),
+         g.UseRegister(node->InputAt(0)),
+         g.UseUniqueRegister(node->InputAt(1)));
+  } else {
+    Emit(kX64I16x8ExtMulHighI8x16U, g.DefineSameAsFirst(node),
+         g.UseRegister(node->InputAt(0)),
+         g.UseUniqueRegister(node->InputAt(1)));
   }
 }
 
