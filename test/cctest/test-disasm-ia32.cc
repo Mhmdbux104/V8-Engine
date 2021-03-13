@@ -593,14 +593,11 @@ TEST(DisasmIa320) {
   }
 
   {
-    if (CpuFeatures::IsSupported(SSE3)) {
-      CpuFeatureScope scope(&assm, SSE3);
-      __ haddps(xmm1, xmm0);
-      __ haddps(xmm1, Operand(ebx, ecx, times_4, 10000));
-      __ movddup(xmm1, Operand(eax, 5));
-      __ movddup(xmm1, xmm2);
-      __ movshdup(xmm1, xmm2);
-    }
+    __ haddps(xmm1, xmm0);
+    __ haddps(xmm1, Operand(ebx, ecx, times_4, 10000));
+    __ movddup(xmm1, Operand(eax, 5));
+    __ movddup(xmm1, xmm2);
+    __ movshdup(xmm1, xmm2);
   }
 
 #define EMIT_SSE34_INSTR(instruction, notUsed1, notUsed2, notUsed3, notUsed4) \

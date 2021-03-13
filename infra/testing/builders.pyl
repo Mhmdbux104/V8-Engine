@@ -174,30 +174,30 @@
       {'name': 'd8testing', 'variant': 'code_serializer', 'shards': 1},
       {'name': 'mozilla', 'variant': 'code_serializer', 'shards': 1},
       {'name': 'test262', 'variant': 'code_serializer', 'shards': 1},
-      # No SSE3.
+      # No SSSE3.
       {
         'name': 'mozilla',
-        'suffix': 'nosse3',
+        'suffix': 'nossse3',
         'test_args': [
           '--extra-flags',
-          '--noenable-sse3 --noenable-ssse3 --noenable-sse4-1 --noenable-avx',
+          '--noenable-ssse3 --noenable-sse4-1 --noenable-avx',
         ],
       },
       {
         'name': 'test262',
-        'suffix': 'nosse3',
+        'suffix': 'nossse3',
         'variant': 'default',
         'test_args': [
           '--extra-flags',
-          '--noenable-sse3 --noenable-ssse3 --noenable-sse4-1 --noenable-avx',
+          '--noenable-ssse3 --noenable-sse4-1 --noenable-avx',
         ],
       },
       {
         'name': 'v8testing',
-        'suffix': 'nosse3',
+        'suffix': 'nossse3',
         'test_args': [
           '--extra-flags',
-          '--noenable-sse3 --noenable-ssse3 --noenable-sse4-1 --noenable-avx',
+          '--noenable-ssse3 --noenable-sse4-1 --noenable-avx',
         ],
         'shards': 3,
       },

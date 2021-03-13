@@ -508,15 +508,12 @@ TEST(DisasmX64) {
   }
 
   {
-    if (CpuFeatures::IsSupported(SSE3)) {
-      CpuFeatureScope scope(&assm, SSE3);
-      __ haddps(xmm1, xmm0);
-      __ haddps(xmm1, Operand(rbx, rcx, times_4, 10000));
-      __ lddqu(xmm1, Operand(rdx, 4));
-      __ movddup(xmm1, Operand(rax, 5));
-      __ movddup(xmm1, xmm2);
-      __ movshdup(xmm1, xmm2);
-    }
+    __ haddps(xmm1, xmm0);
+    __ haddps(xmm1, Operand(rbx, rcx, times_4, 10000));
+    __ lddqu(xmm1, Operand(rdx, 4));
+    __ movddup(xmm1, Operand(rax, 5));
+    __ movddup(xmm1, xmm2);
+    __ movshdup(xmm1, xmm2);
   }
 
 #define EMIT_SSE34_INSTR(instruction, notUsed1, notUsed2, notUsed3, notUsed4) \
