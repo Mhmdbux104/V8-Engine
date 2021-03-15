@@ -4443,7 +4443,7 @@ static const int kQuadWordSize = 16;
 }  // namespace
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  CallDescriptor* call_descriptor = linkage()->GetIncomingDescriptor();
+  auto* call_descriptor = linkage()->GetIncomingDescriptor();
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {
@@ -4463,6 +4463,11 @@ void CodeGenerator::FinishFrame(Frame* frame) {
       }
     }
     frame->AllocateSavedCalleeRegisterSlots(count);
+  }
+
+  if (call_descriptor->IsWasmFunctionCall() ||
+      call_descriptor->IsWasmImportWrapper()) {
+    frame->AlignFrame(kSimd128Size);
   }
 }
 
@@ -4702,6 +4707,15 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   } else if (additional_pop_count->IsImmediate()) {
     Register scratch_reg = r10;
     int additional_count = g.ToConstant(additional_pop_count).ToInt32();
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      int padding_slots =
+          RoundUp(parameter_slots, kAlignmentInSlots) - parameter_slots;
+      if (padding_slots > 0) {
+        additional_count += padding_slots;
+      }
+    }
     size_t pop_size = (parameter_slots + additional_count) * kSystemPointerSize;
     CHECK_LE(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
     __ Ret(static_cast<int>(pop_size), scratch_reg);

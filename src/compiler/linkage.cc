@@ -29,6 +29,18 @@ inline LinkageLocation regloc(DoubleRegister reg, MachineType type) {
   return LinkageLocation::ForRegister(reg.code(), type);
 }
 
+int AddArgumentPaddingSlots(const CallDescriptor* call_descriptor,
+                            int param_slots) {
+  // All Wasm frames have 16-byte alignment.
+  if (call_descriptor->IsWasmFunctionCall() ||
+      call_descriptor->IsWasmImportWrapper()) {
+    constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+    return RoundUp(param_slots, kAlignmentInSlots);
+  }
+  // Default to the alignment of the platform.
+  return v8::internal::AddArgumentPaddingSlots(param_slots);
+}
+
 }  // namespace
 
 
@@ -92,9 +104,10 @@ int CallDescriptor::GetStackParameterDelta(
   if (IsTailCallForTierUp()) return 0;
 
   // Add padding if necessary before computing the stack parameter delta.
-  int callee_slots_above_sp = AddArgumentPaddingSlots(GetOffsetToReturns());
+  int callee_slots_above_sp =
+      AddArgumentPaddingSlots(this, GetOffsetToReturns());
   int tail_caller_slots_above_sp =
-      AddArgumentPaddingSlots(tail_caller->GetOffsetToReturns());
+      AddArgumentPaddingSlots(tail_caller, tail_caller->GetOffsetToReturns());
   int stack_param_delta = callee_slots_above_sp - tail_caller_slots_above_sp;
   DCHECK(!ShouldPadArguments(stack_param_delta));
   return stack_param_delta;
@@ -132,7 +145,7 @@ int CallDescriptor::GetOffsetToReturns() const {
   // Otherwise, return the first slot after the parameters area, including
   // optional padding slots.
   int last_argument_slot = GetOffsetToFirstUnusedStackSlot() - 1;
-  offset = AddArgumentPaddingSlots(last_argument_slot);
+  offset = AddArgumentPaddingSlots(this, last_argument_slot);
 
   DCHECK_IMPLIES(offset == 0, ParameterSlotCount() == 0);
   return offset;
