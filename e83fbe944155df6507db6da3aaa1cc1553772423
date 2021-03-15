@@ -141,6 +141,24 @@
       "parentUuid": "dd9fb633_58d3bfc4",
       "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919631e8_c1b4476c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-15T10:43:24Z",
+      "side": 1,
+      "message": "From that subgroup, all are called through MapRefs except has_named_interceptor which is called by ComputePropertyAccessInfo so I\u0027d keep the getters as relaxed.",
+      "parentUuid": "34849c13_2db19fe6",
+      "revId": "e83fbe944155df6507db6da3aaa1cc1553772423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
