@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "52df15b9c0e5dc86c9b13bf3ea6c93a52db91394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3485dd5f_a0191f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T13:14:05Z",
+      "side": 1,
+      "message": "LGTM, thanks for splitting this out. :)",
+      "revId": "52df15b9c0e5dc86c9b13bf3ea6c93a52db91394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
