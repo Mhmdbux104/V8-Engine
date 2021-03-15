@@ -1822,6 +1822,15 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      int arg_count = static_cast<int>(arguments->size());
+      if (arg_count % 2 != 0) {
+        Emit(kX64Push, g.NoOutput(), g.UseImmediate(kSystemPointerSize),
+             g.UseImmediate(0));
+      }
+    }
+
     // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
     int stack_decrement = 0;
