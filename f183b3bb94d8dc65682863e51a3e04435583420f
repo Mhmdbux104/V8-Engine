@@ -68,6 +68,24 @@
       "parentUuid": "8c4777cb_0306e25e",
       "revId": "f183b3bb94d8dc65682863e51a3e04435583420f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712057fb_ba802501",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T15:10:38Z",
+      "side": 1,
+      "message": "I see. No, leaving it here is fine, I just missed that there were call sites where this was not checked.",
+      "parentUuid": "69c6f804_f71a7b28",
+      "revId": "f183b3bb94d8dc65682863e51a3e04435583420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
