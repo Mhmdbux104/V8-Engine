@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619e2da9_875ef40f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-15T19:28:58Z",
+      "side": 0,
+      "message": "The visitor doesn\u0027t actually reset LABs",
+      "range": {
+        "startLine": 481,
+        "startChar": 5,
+        "endLine": 481,
+        "endChar": 11
+      },
+      "revId": "f02aba9498f6a39aaba569570febbf206e711343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
