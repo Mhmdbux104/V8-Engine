@@ -4518,6 +4518,39 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
   }
 }
 
+#ifdef V8_INTL_SUPPORT
+
+void Genesis::InitializeGlobal_harmony_intl_number_format_v3() {
+  if (!FLAG_harmony_intl_number_format_v3) return;
+
+  Handle<JSObject> intl = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(),
+          Handle<JSReceiver>(native_context()->global_object(), isolate()),
+          factory()->InternalizeUtf8String("Intl"))
+          .ToHandleChecked());
+
+  Handle<JSObject> number_format_object = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(), Handle<JSReceiver>(JSReceiver::cast(*intl), isolate()),
+          factory()->InternalizeUtf8String("NumberFormat"))
+          .ToHandleChecked());
+
+  Handle<JSFunction> number_format_constructor =
+      Handle<JSFunction>(JSFunction::cast(*number_format_object), isolate());
+
+  Handle<JSObject> prototype(
+      JSObject::cast(number_format_constructor->prototype()), isolate());
+
+  SimpleInstallFunction(isolate(), prototype, "formatRange",
+                        Builtins::kNumberFormatPrototypeFormatRange, 2, false);
+  SimpleInstallFunction(isolate(), prototype, "formatRangeToParts",
+                        Builtins::kNumberFormatPrototypeFormatRangeToParts, 2,
+                        false);
+}
+
+#endif  // V8_INTL_SUPPORT
+
 Handle<JSFunction> Genesis::CreateArrayBuffer(
     Handle<String> name, ArrayBufferKind array_buffer_kind) {
   // Create the %ArrayBufferPrototype%
