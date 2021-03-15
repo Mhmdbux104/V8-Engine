@@ -3044,6 +3044,8 @@ void Isolate::Deinit() {
 
   ReleaseSharedPtrs();
 
+  main_thread_local_heap()->Park();
+
   string_table_.reset();
   builtins_.TearDown();
   bootstrapper_->TearDown();
