@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f183b3bb94d8dc65682863e51a3e04435583420f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bba7988_ab49f976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T13:52:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f183b3bb94d8dc65682863e51a3e04435583420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4777cb_0306e25e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T13:52:38Z",
+      "side": 1,
+      "message": "Can this happen? We already check this in PublishCodeLocked before calling this function.",
+      "revId": "f183b3bb94d8dc65682863e51a3e04435583420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
