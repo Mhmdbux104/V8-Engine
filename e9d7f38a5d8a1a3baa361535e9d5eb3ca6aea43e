@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15e3c8a_8f3c136a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-15T10:15:20Z",
+      "side": 1,
+      "message": "LG, with code improvement suggestion below. Please land fist after the bug I suggested for freeing more capacity.",
+      "revId": "e9d7f38a5d8a1a3baa361535e9d5eb3ca6aea43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77040ac8_ec374e08",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-15T10:15:20Z",
+      "side": 1,
+      "message": "does this work to copy dict?\ncq_exp \u003d dict(cq_tg)",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "e9d7f38a5d8a1a3baa361535e9d5eb3ca6aea43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
