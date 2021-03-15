@@ -16,6 +16,23 @@
       "message": "Jakob PTAL, the rebase diff is between PS1 and PS2, thanks.",
       "revId": "58455e792fdb49abd4ccdff06fbfb7205c6f71a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1a05d8_d58f5036",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T06:48:50Z",
+      "side": 1,
+      "message": "Unrelated: Looking at this, I wonder how large objects_ gets and whether it should be an unordered_set.",
+      "revId": "58455e792fdb49abd4ccdff06fbfb7205c6f71a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
