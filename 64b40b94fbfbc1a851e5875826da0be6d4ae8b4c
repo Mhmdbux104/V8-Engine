@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f03570_52decf44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T13:29:29Z",
+      "side": 1,
+      "message": "Thanks, comments addressed.",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d3c06e_3b7916eb",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-03-15T12:30:18Z",
       "side": 1,
       "message": "nit: putting the whole statement into the ifdefs is a lot easier to read for me:\n\n#ifdef wasm\n if (!normal \u0026\u0026 !wasm) continue;\n#else\n if (!normal) continue;\n#endif\n\n(optional)",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74271c5_7d68e183",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T13:29:29Z",
+      "side": 1,
+      "message": "Ack, refactor it as proposed.",
+      "parentUuid": "21d3c06e_3b7916eb",
       "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabc4833_4d5a746e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T13:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153b6ffd_27ff012f",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fedc36d_90bc5c95",
@@ -82,6 +135,24 @@
       "writtenOn": "2021-03-15T12:30:18Z",
       "side": 1,
       "message": "For these kinds of changes, you probably considered leaving them defined but unused instead of adding these ifdefs; why did you decide to go this way? It seems more invasive, e.g. the changes in the .cc file.",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7b891c_a76896df",
+        "filename": "src/objects/script.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T13:29:29Z",
+      "side": 1,
+      "message": "Yes, for most changes there are these two options. I decided to generally try to ifdef out the whole definition, such that we need to also change all use sites. This makes it obvious there that there is (partially) statically unreachable code, and often allows to ifdef out more code there. For many of the use sites, the compiler would not be able to determine that this situation cannot happen in no-wasm builds if we leave the code there.",
+      "parentUuid": "0fedc36d_90bc5c95",
       "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
