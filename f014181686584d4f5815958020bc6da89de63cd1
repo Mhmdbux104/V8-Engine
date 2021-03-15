@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca44585_83c2281d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "Please describe briefly how it works here (the feedback vector exception, the case where the fn is materialized, the new builtins, etc.)",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2b91def8_8af9db79",
@@ -14,6 +31,159 @@
       "writtenOn": "2021-03-11T12:17:40Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e50112b_0af7d9e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "Had a quick look at all except builtins, will do that tomorrow. Georg ptal at the comment below.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad6cd73_1642dbe1",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "nit: usually we use namespace {} instead of static for new code.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16ee96a_aabc3468",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "nit: move closer to the first use please.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e76910_4ccde7d5",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "nit: const please if possible.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e46102b_84ac0657",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "neis PTAL this probably clashes with CFI (jumping into the middle of code objects).",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df1a3d0_11bfbe18",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "Suggestion: Get the builtin Code object and check against the builtin_index instead of repeating range checks. See TryLookupCode.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47b6638_caa73950",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "Just curious, do you usually refer to \u0027bytecode\u0027 even in the SP world?",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4980591c_4802d4df",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "As discussed offline: I\u0027m not sure \u0027baseline_trampoline\u0027 and \u0027interpreter_trampoline\u0027 refer to the same concept. The former are trampolines called during deoptimization, the latter seems a bit more like baseline_prologue.\n\nThe existing related builtins are InterpreterEnterBytecodeDispatch and InterpreterEnterBytecodeAdvance, right? Let\u0027s please pick some consistent naming scheme.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e354c1e_d6277ca7",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T14:27:28Z",
+      "side": 1,
+      "message": "Seems worth a short comment describing \u0027end of bytecode\u0027 and why we need it (\u003d deopting to the next bytecode).\n\nJust curious, how to you handle deopting jumps (where the next bytecode isn\u0027t current_offset+1)?",
       "revId": "f014181686584d4f5815958020bc6da89de63cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
