@@ -474,6 +474,16 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
 #define THREAD_LOCAL_TOP_ADDRESS(type, name) \
   type* name##_address() { return &thread_local_top()->name##_; }
 
+#define PROMISE_HOOK_FLAG_FIELDS(V, _)                                        \
+  V(HasIsolatePromiseHook, bool, 1, _)                                        \
+  V(HasContextPromiseHook, bool, 1, _)                                        \
+  V(HasAsyncEventDelegate, bool, 1, _)                                        \
+  V(IsDebugActive, bool, 1, _)                                                \
+  V(HasAnyPromiseHook, bool, 1, _)                                            \
+  V(HasIsolatePromiseHookOrAsyncEventDelegate, bool, 1, _)                    \
+  V(HasIsolatePromiseHookOrAsyncEventDelegateOrDebugIsActive, bool, 1, _)     \
+  V(HasAnyPromiseHookOrAsyncEventDelegateOrDebugIsActive, bool, 1, _)
+
 // HiddenFactory exists so Isolate can privately inherit from it without making
 // Factory's members available to Isolate directly.
 class V8_EXPORT_PRIVATE HiddenFactory : private Factory {};
@@ -1417,21 +1427,21 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 #endif
 
+  void SetContextPromiseHooks(bool context_promise_hook) {
+    SetHasContextPromiseHook(context_promise_hook);
+    PromiseHookStateUpdated();
+  }
+
+  Address promise_hook_flags_address() {
+    return reinterpret_cast<Address>(&promise_hook_flags_);
+  }
+
   Address promise_hook_address() {
     return reinterpret_cast<Address>(&promise_hook_);
   }
 
   Address async_event_delegate_address() {
     return reinterpret_cast<Address>(&async_event_delegate_);
-  }
-
-  Address promise_hook_or_async_event_delegate_address() {
-    return reinterpret_cast<Address>(&promise_hook_or_async_event_delegate_);
-  }
-
-  Address promise_hook_or_debug_is_active_or_async_event_delegate_address() {
-    return reinterpret_cast<Address>(
-        &promise_hook_or_debug_is_active_or_async_event_delegate_);
   }
 
   Address handle_scope_implementer_address() {
@@ -1449,6 +1459,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void SetPromiseHook(PromiseHook hook);
   void RunPromiseHook(PromiseHookType type, Handle<JSPromise> promise,
                       Handle<Object> parent);
+  void RunAllPromiseHooks(PromiseHookType type, Handle<JSPromise> promise,
+                          Handle<Object> parent);
+  void UpdatePromiseHookProtector();
   void PromiseHookStateUpdated();
 
   void AddDetachedContext(Handle<Context> context);
@@ -1687,6 +1700,22 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return reinterpret_cast<Address>(&isolate_data_.external_pointer_table_);
   }
 #endif
+
+  struct PromiseHookFields {
+    DEFINE_BIT_FIELDS(PROMISE_HOOK_FLAG_FIELDS)
+  };
+
+#define PROMISE_HOOK_FLAG_GET_SET(NAME, TYPE, SIZE, _)            \
+  TYPE NAME() const {                                             \
+    return PromiseHookFields::NAME::decode(promise_hook_flags_);  \
+  }                                                               \
+  void Set##NAME(TYPE value) {                                   \
+    promise_hook_flags_ = PromiseHookFields::NAME::update(        \
+        promise_hook_flags_, value);                              \
+  }
+
+  PROMISE_HOOK_FLAG_FIELDS(PROMISE_HOOK_FLAG_GET_SET, _)
+#undef PROMISE_HOOK_FLAG_GET_SET
 
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
@@ -2021,8 +2050,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   debug::ConsoleDelegate* console_delegate_ = nullptr;
 
   debug::AsyncEventDelegate* async_event_delegate_ = nullptr;
-  bool promise_hook_or_async_event_delegate_ = false;
-  bool promise_hook_or_debug_is_active_or_async_event_delegate_ = false;
+  uint32_t promise_hook_flags_;
   int async_task_count_ = 0;
 
   std::unique_ptr<LocalIsolate> main_thread_local_isolate_;
@@ -2080,6 +2108,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
 #undef FIELD_ACCESSOR
 #undef THREAD_LOCAL_TOP_ACCESSOR
+#undef PROMISE_HOOK_FLAG_FIELDS
 
 class PromiseOnStack {
  public:
