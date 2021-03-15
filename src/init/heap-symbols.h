@@ -26,6 +26,7 @@
   V(_, day_string, "day")                                           \
   V(_, dayPeriod_string, "dayPeriod")                               \
   V(_, decimal_string, "decimal")                                   \
+  V(_, dotted_string, "dotted")                                     \
   V(_, endRange_string, "endRange")                                 \
   V(_, engineering_string, "engineering")                           \
   V(_, era_string, "era")                                           \
@@ -70,8 +71,11 @@
   V(_, minimumSignificantDigits_string, "minimumSignificantDigits") \
   V(_, minusSign_string, "minusSign")                               \
   V(_, minute_string, "minute")                                     \
+  V(_, microsecond_string, "micorsecond")                           \
+  V(_, millisecond_string, "millisecond")                           \
   V(_, month_string, "month")                                       \
   V(_, nan_string, "nan")                                           \
+  V(_, nanosecond_string, "nanosecond")                             \
   V(_, narrowSymbol_string, "narrowSymbol")                         \
   V(_, never_string, "never")                                       \
   V(_, none_string, "none")                                         \
