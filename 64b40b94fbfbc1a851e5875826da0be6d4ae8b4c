@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c524aac_7d80dd0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T12:30:18Z",
+      "side": 1,
+      "message": "lgtm with comments, ty!",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d3c06e_3b7916eb",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T12:30:18Z",
+      "side": 1,
+      "message": "nit: putting the whole statement into the ifdefs is a lot easier to read for me:\n\n#ifdef wasm\n if (!normal \u0026\u0026 !wasm) continue;\n#else\n if (!normal) continue;\n#endif\n\n(optional)",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153b6ffd_27ff012f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T12:30:18Z",
+      "side": 1,
+      "message": "Same here (as in the next comment, reviewing in reverse ;).",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fedc36d_90bc5c95",
+        "filename": "src/objects/script.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-15T12:30:18Z",
+      "side": 1,
+      "message": "For these kinds of changes, you probably considered leaving them defined but unused instead of adding these ifdefs; why did you decide to go this way? It seems more invasive, e.g. the changes in the .cc file.",
+      "revId": "64b40b94fbfbc1a851e5875826da0be6d4ae8b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
