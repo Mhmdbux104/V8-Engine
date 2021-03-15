@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de98cf39_328df651",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3825,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T14:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3af415b1_3f8be627",
+      "range": {
+        "startLine": 3825,
+        "startChar": 7,
+        "endLine": 3825,
+        "endChar": 30
+      },
+      "revId": "d69e4bcc2d45f1f0f5487612d51566dfc30bbb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304dbdab_7a56fb0c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-12T12:15:24Z",
       "side": 1,
       "message": "WDYT about making GetExceptionProperty return \"LiftoffRegister{kReturnRegister0}\"? That would read nicer at call sites IMO.",
+      "range": {
+        "startLine": 3850,
+        "startChar": 0,
+        "endLine": 3852,
+        "endChar": 51
+      },
+      "revId": "d69e4bcc2d45f1f0f5487612d51566dfc30bbb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c32c07a_5013817c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3852,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T14:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304dbdab_7a56fb0c",
       "range": {
         "startLine": 3850,
         "startChar": 0,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e2d54e_fcc378cb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3855,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T14:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865bfb2e_a1347e2c",
+      "revId": "d69e4bcc2d45f1f0f5487612d51566dfc30bbb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75dcf878_2b25ddfc",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-03-12T12:15:24Z",
       "side": 1,
       "message": "Pinning values in a loop can easily fail. We should either unpin at the end of the loop, or pin outside of the loop.",
+      "revId": "d69e4bcc2d45f1f0f5487612d51566dfc30bbb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62509067_dce6fd8a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-15T14:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75dcf878_2b25ddfc",
       "revId": "d69e4bcc2d45f1f0f5487612d51566dfc30bbb84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
