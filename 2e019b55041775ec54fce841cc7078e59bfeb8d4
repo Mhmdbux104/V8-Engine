@@ -102,6 +102,24 @@
       "parentUuid": "b259bd72_7c1cd891",
       "revId": "2e019b55041775ec54fce841cc7078e59bfeb8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958a604e_c9c81534",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T12:26:10Z",
+      "side": 1,
+      "message": "I also don\u0027t mind a ZoneVector, but since it does not need to be able to grow and the size is statically known I really just meant a plain array :)",
+      "parentUuid": "b79d25f0_996a452d",
+      "revId": "2e019b55041775ec54fce841cc7078e59bfeb8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
