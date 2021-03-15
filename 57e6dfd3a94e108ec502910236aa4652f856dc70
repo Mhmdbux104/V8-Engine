@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "57e6dfd3a94e108ec502910236aa4652f856dc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd311f3_d8cfec72",
+        "filename": "test/mjsunit/baseline/verify-bytecode-offsets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-15T08:55:36Z",
+      "side": 1,
+      "message": "such an important use-case :P",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "57e6dfd3a94e108ec502910236aa4652f856dc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
