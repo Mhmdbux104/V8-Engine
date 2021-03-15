@@ -16,6 +16,24 @@
       "message": "This eager rejection code was causing result_promise to remain unhandled and d8 to error out with an \"unhandled promises\" error.\n\nThe code below does the correct resolution; I didn\u0027t see any reason why we need an eager rejection.",
       "revId": "f86e6c15d0557cc4f074c19796fcba1cd94c6151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec5cbe9_60e3f5f8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-15T09:20:56Z",
+      "side": 0,
+      "message": "this seems weird, maybe it was just intended as as shortcut?",
+      "parentUuid": "bb0839d4_c56bbfb3",
+      "revId": "f86e6c15d0557cc4f074c19796fcba1cd94c6151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
