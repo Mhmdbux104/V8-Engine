@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9b7dde_36038db5",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-15T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5c2957_2b28e33b",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 46
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee6d167_1669d462",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-12T19:46:57Z",
       "side": 1,
       "message": "Same question here.",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 17
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cd119d_2126a235",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-15T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee6d167_1669d462",
       "range": {
         "startLine": 239,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1f5d7f_27a4afab",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-15T08:37:15Z",
+      "side": 1,
+      "message": "No, I just did a copy-paste of the code from IterateCompiledFrame. I should not be possible that we can squeeze a breakpoint between the load and the decompression, at least for externref.",
+      "parentUuid": "e3721f30_741618d4",
+      "range": {
+        "startLine": 1992,
+        "startChar": 7,
+        "endLine": 1992,
+        "endChar": 48
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadee812_28baa9c4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ba8a3b_6ec9947b",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-15T08:37:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cadee812_28baa9c4",
+      "range": {
+        "startLine": 2001,
+        "startChar": 9,
+        "endLine": 2001,
+        "endChar": 44
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8f4143_1d3b90ba",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-03-12T19:46:57Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 8,
+        "startChar": 80,
+        "endLine": 8,
+        "endChar": 90
+      },
+      "revId": "b03cc0270ee098a7eea4ec1a00293e96fd845ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c30cd3_ce2b6f81",
+        "filename": "test/inspector/debugger/wasm-gc-in-debug-break.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-15T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8f4143_1d3b90ba",
       "range": {
         "startLine": 8,
         "startChar": 80,
