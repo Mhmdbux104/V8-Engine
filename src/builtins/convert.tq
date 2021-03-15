@@ -161,6 +161,9 @@ Convert<uintptr, uint32>(ui: uint32): uintptr {
 Convert<uint64, uint32>(ui: uint32): uint64 {
   return ChangeUint32ToUint64(ui);
 }
+Convert<uintptr, char16|char8>(i: char16|char8): uintptr {
+  return ChangeUint32ToWord(i);
+}
 Convert<intptr, uint16>(ui: uint16): intptr {
   return Signed(ChangeUint32ToWord(ui));
 }
