@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3762a5_477f4d2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "overall looks good, just nits.\n\nI have a feeling that it might be simpler to have a testing harness that creates V8 objects as keys/values in the first place and stores them in the parallel \"expected\" structures instead of dealing with std::strings. But your implementation sgtm too.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94e91acf_6223ae85",
@@ -88,6 +105,229 @@
       "writtenOn": "2021-03-12T23:41:38Z",
       "side": 1,
       "message": "TODO() enable when implemented? or are they already implemented in a follow-up CL? If you already have the CL then please ignore this.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2233e3b_d2721075",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "How much time does it take to run this test on x64.optdebug mode? If more than 20-30 seconds I\u0027d suggest that you should add some randomized filtering of the exponent values you are using.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f61609b_f25565a3",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 422,
+        "startChar": 14,
+        "endLine": 422,
+        "endChar": 18
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7909dbbb_1cc17f68",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "Here, above and below: maybe IndexOpt{} as a shorter alternative?",
+      "range": {
+        "startLine": 434,
+        "startChar": 35,
+        "endLine": 434,
+        "endChar": 66
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687c6507_03b1034d",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "I think the surrounding .erase() call is no-op since remove() will return the end() iterator, so it should be enough to do just \n  std::remove(expected_keys.begin(), expected_keys.end(), \"key0\");\n  std::remove(expected_keys.begin(), expected_keys.end(), \"key1\");\n  std::remove(expected_keys.begin(), expected_keys.end(), last_key);\nHowever, std::remove() seems to be a C++20 feature, while we are still stuck with C++14.\n\nAnother alternative might be to delete by index or index range:\n  expected_keys.erase(expected_keys.begin() + i - 1);\n  expected_keys.erase(expected_keys.begin(), expected_keys.begin() + 1);",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b632d4_42edb7c7",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "How about also\n  s.CheckEnumerationOrder()?",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00ee834_20c9d0ed",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "Please add {} for readability.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43404dac_052e1aa9",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "In order to really stress-test the in-place rehashing we could have changed the hash codes of the strings.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9821154_c64d65b1",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "Just a TODO.",
+      "range": {
+        "startLine": 672,
+        "startChar": 7,
+        "endLine": 672,
+        "endChar": 12
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84b77b1_f2c4757a",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "TODO",
+      "range": {
+        "startLine": 697,
+        "startChar": 7,
+        "endLine": 697,
+        "endChar": 12
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0ffd27_2a9d8beb",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "Extra space.",
+      "range": {
+        "startLine": 713,
+        "startChar": 54,
+        "endLine": 713,
+        "endChar": 56
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a9e623_788f1a29",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-15T15:52:05Z",
+      "side": 1,
+      "message": "against?",
+      "range": {
+        "startLine": 734,
+        "startChar": 40,
+        "endLine": 734,
+        "endChar": 45
+      },
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
