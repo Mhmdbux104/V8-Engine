@@ -132,7 +132,11 @@ int CallDescriptor::GetOffsetToReturns() const {
   // Otherwise, return the first slot after the parameters area, including
   // optional padding slots.
   int last_argument_slot = GetOffsetToFirstUnusedStackSlot() - 1;
-  offset = AddArgumentPaddingSlots(last_argument_slot);
+  if (IsWasmFunctionCall() || IsWasmImportWrapper()) {
+    offset = RoundUp(last_argument_slot, 2);
+  } else {
+    offset = AddArgumentPaddingSlots(last_argument_slot);
+  }
 
   DCHECK_IMPLIES(offset == 0, ParameterSlotCount() == 0);
   return offset;
