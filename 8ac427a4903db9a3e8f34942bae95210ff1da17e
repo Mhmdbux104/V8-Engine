@@ -16,6 +16,40 @@
       "message": "PTAL at PS9. It adds a separate LoadFullPointer function that allows loading an uncompressed pointer from a negative offset. This is needed on arm to load the exception tag symbol.",
       "revId": "8ac427a4903db9a3e8f34942bae95210ff1da17e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d648db62_4a9403ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T10:59:54Z",
+      "side": 1,
+      "message": "LGTM (with a minor nit).\nIt looks like we should also implement LoadTaggedPointer on arm directly, instead of delegating to LoadInternal, but that\u0027s unrelated, so can be fixed separately.",
+      "revId": "8ac427a4903db9a3e8f34942bae95210ff1da17e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c5c9ca_e4007f7c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-15T10:59:54Z",
+      "side": 1,
+      "message": "This is unusual syntax. You could just inline this below: \nmov(dst, Operand{src_addr, offset_imm});\n\nAlternativly, call the constructor directly:\nOperand src_op{src_addr, offset_imm};\nmov(dst, src_op);",
+      "revId": "8ac427a4903db9a3e8f34942bae95210ff1da17e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
