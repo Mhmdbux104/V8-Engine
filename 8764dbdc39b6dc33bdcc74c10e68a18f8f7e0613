@@ -16,6 +16,23 @@
       "message": "Thanks for the reviews. The problems seem to be fixed having imposed uniqueness of parameter nodes. I also replied to your comments. Unless you have something further to add, I plan to submit later today.",
       "revId": "8764dbdc39b6dc33bdcc74c10e68a18f8f7e0613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8522bcb5_da592985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-16T14:21:58Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "8764dbdc39b6dc33bdcc74c10e68a18f8f7e0613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
