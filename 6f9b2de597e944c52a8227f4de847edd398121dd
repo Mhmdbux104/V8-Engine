@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded599af_319df709",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6009,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-16T14:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7629d8cb_10ec9b93",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7207_c07889f5",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I see. I still think that we should use a more explicit name here. Without further context, I would not know what \"in js\" means here. A comment would also help, but a better method name is preferable.",
       "parentUuid": "d1b59a5f_2e0ac5b0",
+      "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11ebb09_5d00489d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-16T14:11:38Z",
+      "side": 1,
+      "message": "Hope this works.",
+      "parentUuid": "b649edd8_cd5d66dc",
       "revId": "6f9b2de597e944c52a8227f4de847edd398121dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
