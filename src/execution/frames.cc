@@ -981,11 +981,11 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
       case STUB:
       case INTERNAL:
       case CONSTRUCT:
-      case JS_TO_WASM:
       case C_WASM_ENTRY:
       case WASM_DEBUG_BREAK:
         frame_header_size = TypedFrameConstants::kFixedFrameSizeFromFp;
         break;
+      case JS_TO_WASM:
       case WASM_TO_JS:
       case WASM:
       case WASM_COMPILE_LAZY:
@@ -1954,8 +1954,10 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
   //   fp-p |- - - - - - - - -|                     |
   //        |  frame marker   |                     | no GC scan
   //  fp-2p |- - - - - - - - -|                     |
-  //        |   scan_count    |                     |
+  //        |  wasm instance  |                     |
   //  fp-3p |- - - - - - - - -|  -------------------|
+  //        |   scan_count    |                     |
+  //  fp-4p |- - - - - - - - -|  -------------------|
   //        |      ....       | <- spill_slot_limit |
   //        |   spill slots   |                     | GC scan scan_count slots
   //        |      ....       | <- spill_slot_base--|
@@ -1967,10 +1969,10 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
     IterateCompiledFrame(v);
     return;
   }
-  // The [fp - 2*kSystemPointerSize] on the stack is a value indicating how
+  // The [fp - 3*kSystemPointerSize] on the stack is a value indicating how
   // many values should be scanned from the top.
   intptr_t scan_count =
-      *reinterpret_cast<intptr_t*>(fp() - 2 * kSystemPointerSize);
+      *reinterpret_cast<intptr_t*>(fp() - 3 * kSystemPointerSize);
 
   FullObjectSlot spill_slot_base(&Memory<Address>(sp()));
   FullObjectSlot spill_slot_limit(

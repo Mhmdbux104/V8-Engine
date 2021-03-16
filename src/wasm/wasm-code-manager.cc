@@ -1416,7 +1416,11 @@ void NativeModule::AddCodeSpace(
     Address builtin_addresses[WasmCode::kRuntimeStubCount];
     for (int i = 0; i < WasmCode::kRuntimeStubCount; ++i) {
       Builtins::Name builtin = stub_names[i];
-      builtin_addresses[i] = embedded_data.InstructionStartOfBuiltin(builtin);
+      if (FLAG_short_builtin_calls) {
+        builtin_addresses[i] = builtin;
+      } else {
+        builtin_addresses[i] = embedded_data.InstructionStartOfBuiltin(builtin);
+      }
     }
     JumpTableAssembler::GenerateFarJumpTable(
         far_jump_table->instruction_start(), builtin_addresses,

@@ -6,6 +6,7 @@
 #define V8_WASM_JUMP_TABLE_ASSEMBLER_H_
 
 #include "src/codegen/macro-assembler.h"
+#include "src/execution/isolate-data.h"
 
 namespace v8 {
 namespace internal {
@@ -135,10 +136,19 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
       DCHECK_EQ(offset, FarJumpSlotIndexToOffset(index));
       // Functions slots initially jump to themselves. They are patched before
       // being used.
-      Address target =
-          index < num_runtime_slots ? stub_targets[index] : base + offset;
-      jtasm.EmitFarJumpSlot(target);
-      offset += kFarJumpTableSlotSize;
+      if (FLAG_short_builtin_calls && index < num_runtime_slots) {
+        Builtins::Name builtin =
+            static_cast<Builtins::Name>(stub_targets[index]);
+        int builtin_entry_slot_offset =
+            IsolateData::builtin_entry_slot_offset(builtin);
+        jtasm.EmitFarBuiltinJumpSlot(builtin_entry_slot_offset);
+        offset += kFarJumpTableSlotSize;
+      } else {
+        Address target =
+            index < num_runtime_slots ? stub_targets[index] : base + offset;
+        jtasm.EmitFarJumpSlot(target);
+        offset += kFarJumpTableSlotSize;
+      }
       DCHECK_EQ(offset, jtasm.pc_offset());
     }
     FlushInstructionCache(base, table_size);
@@ -243,6 +253,8 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
 
   // Returns {true} if the jump fits in the jump table slot, {false} otherwise.
   bool EmitJumpSlot(Address target);
+
+  void EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset);
 
   // Initially emit a far jump slot.
   void EmitFarJumpSlot(Address target);
