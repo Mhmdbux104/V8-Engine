@@ -281,6 +281,9 @@ class WasmGraphBuilder {
   Node* BranchNoHint(Node* cond, Node** true_node, Node** false_node);
   Node* BranchExpectFalse(Node* cond, Node** true_node, Node** false_node);
 
+  Node* SelectOrPhi(Node *cond, Node* true_node, Node* false_node,
+                    wasm::ValueType type);
+
   Node* TrapIfTrue(wasm::TrapReason reason, Node* cond,
                    wasm::WasmCodePosition position);
   Node* TrapIfFalse(wasm::TrapReason reason, Node* cond,

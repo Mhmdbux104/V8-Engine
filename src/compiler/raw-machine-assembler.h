@@ -837,6 +837,12 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Word64ReverseBytes(Node* a) {
     return AddNode(machine()->Word64ReverseBytes(), a);
   }
+  Node* Float32Select(Node* condition, Node* b, Node* c) {
+    return AddNode(machine()->Float32Select().op(), condition, b, c);
+  }
+  Node* Float64Select(Node* condition, Node* b, Node* c) {
+    return AddNode(machine()->Float64Select().op(), condition, b, c);
+  }
 
   // Float64 bit operations.
   Node* Float64ExtractLowWord32(Node* a) {

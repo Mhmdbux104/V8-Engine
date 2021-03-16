@@ -400,6 +400,155 @@ TEST(RunWord64Popcnt) {
 
 #endif  // V8_TARGET_ARCH_64_BIT
 
+TEST(RunFloat32SelectRegFloatCompare) {
+  BufferedRawMachineAssemblerTester<float> m;
+  if (!m.machine()->Float32Select().IsSupported()) {
+    return;
+  }
+
+  float input_a = 0.0;
+  float input_b = 0.0;
+  Node* a = m.LoadFromPointer(&input_a, MachineType::Float32());
+  Node* b = m.LoadFromPointer(&input_b, MachineType::Float32());
+  Node* cmp = m.Float32Equal(a, b);
+  m.Return(m.Float32Select(cmp, a, b));
+
+  CompareWrapper cmp_helper(IrOpcode::kFloat32Equal);
+  FOR_FLOAT32_INPUTS(pl) {
+    FOR_FLOAT32_INPUTS(pr) {
+      input_a = pl;
+      input_b = pr;
+      float expected_result =
+        cmp_helper.Float32Compare(input_a, input_b) ? pl : pr;
+      CHECK_FLOAT_EQ(expected_result, m.Call());
+    }
+  }
+}
+
+TEST(RunFloat64SelectRegFloatCompare) {
+  BufferedRawMachineAssemblerTester<double> m;
+  if (!m.machine()->Float64Select().IsSupported()) {
+    return;
+  }
+
+  double input_a = 0.0;
+  double input_b = 0.0;
+  Node* a = m.LoadFromPointer(&input_a, MachineType::Float64());
+  Node* b = m.LoadFromPointer(&input_b, MachineType::Float64());
+  Node* cmp = m.Float64LessThan(a, b);
+  m.Return(m.Float64Select(cmp, a, b));
+
+  CompareWrapper cmp_helper(IrOpcode::kFloat64LessThan);
+  FOR_FLOAT64_INPUTS(pl) {
+    FOR_FLOAT64_INPUTS(pr) {
+      input_a = pl;
+      input_b = pr;
+      double expected_result =
+        cmp_helper.Float64Compare(input_a, input_b) ? pl : pr;
+      CHECK_DOUBLE_EQ(expected_result, m.Call());
+    }
+  }
+}
+
+TEST(RunFloat32SelectImmediateOnLeftFloatCompare) {
+  BufferedRawMachineAssemblerTester<float> m;
+  if (!m.machine()->Float32Select().IsSupported()) {
+    return;
+  }
+
+  float input_a = -5.0;
+  float input_b = 0.0;
+  Node* a = m.Float32Constant(input_a);
+  Node* b = m.LoadFromPointer(&input_b, MachineType::Float32());
+  Node* cmp = m.Float32LessThan(a, b);
+  m.Return(m.Float32Select(cmp, a, b));
+
+  CompareWrapper cmp_helper(IrOpcode::kFloat32LessThan);
+  FOR_FLOAT32_INPUTS(pr) {
+    input_b = pr;
+    float expected_result =
+      cmp_helper.Float32Compare(input_a, pr) ? input_a : pr;
+    CHECK_FLOAT_EQ(expected_result, m.Call());
+  }
+}
+
+TEST(RunFloat64SelectImmediateOnRightFloatCompare) {
+  BufferedRawMachineAssemblerTester<double> m;
+  if (!m.machine()->Float64Select().IsSupported()) {
+    return;
+  }
+
+  double input_a = 0.0;
+  double input_b = 5.0;
+  Node* a = m.LoadFromPointer(&input_a, MachineType::Float64());
+  Node* b = m.Float64Constant(input_b);
+  Node* cmp = m.Float64LessThanOrEqual(a, b);
+  m.Return(m.Float64Select(cmp, a, b));
+
+  CompareWrapper cmp_helper(IrOpcode::kFloat64LessThanOrEqual);
+  FOR_FLOAT32_INPUTS(pl) {
+    input_a = pl;
+    double expected_result =
+      cmp_helper.Float64Compare(pl, input_b) ? pl : input_b;
+    CHECK_DOUBLE_EQ(expected_result, m.Call());
+  }
+}
+
+TEST(RunFloat32SelectImmediateIntCompare) {
+  BufferedRawMachineAssemblerTester<float> m;
+  if (!m.machine()->Float32Select().IsSupported()) {
+    return;
+  }
+
+  int32_t input_a = 0;
+  int32_t input_b = 0;
+  Node* a = m.LoadFromPointer(&input_a, MachineType::Int32());
+  Node* b = m.LoadFromPointer(&input_b, MachineType::Int32());
+  Node* cmp = m.Int32LessThanOrEqual(a, b);
+  float tval = -1.0;
+  float fval = 1.0;
+  m.Return(m.Float64Select(cmp, m.Float32Constant(tval),
+                           m.Float32Constant(fval)));
+
+  CompareWrapper cmp_helper(IrOpcode::kInt32LessThanOrEqual);
+  FOR_INT32_INPUTS(pl) {
+    FOR_INT32_INPUTS(pr) {
+      input_a = pl;
+      input_b = pr;
+      float expected_result =
+        cmp_helper.Int32Compare(input_a, input_b) ? tval : fval;
+      CHECK_FLOAT_EQ(expected_result, m.Call());
+    }
+  }
+}
+
+TEST(RunFloat64SelectImmediateIntCompare) {
+  BufferedRawMachineAssemblerTester<double> m;
+  if (!m.machine()->Float64Select().IsSupported()) {
+    return;
+  }
+
+  int64_t input_a = 0;
+  int64_t input_b = 0;
+  Node* a = m.LoadFromPointer(&input_a, MachineType::Int64());
+  Node* b = m.LoadFromPointer(&input_b, MachineType::Int64());
+  Node* cmp = m.Int64LessThan(a, b);
+  double tval = -1.0;
+  double fval = 1.0;
+  m.Return(m.Float64Select(cmp, m.Float64Constant(tval),
+                           m.Float64Constant(fval)));
+
+  CompareWrapper cmp_helper(IrOpcode::kInt64LessThan);
+  FOR_INT64_INPUTS(pl) {
+    FOR_INT64_INPUTS(pr) {
+      input_a = pl;
+      input_b = pr;
+      double expected_result =
+        cmp_helper.Int64Compare(input_a, input_b) ? tval : fval;
+      CHECK_DOUBLE_EQ(expected_result, m.Call());
+    }
+  }
+}
 
 static Node* Int32Input(RawMachineAssemblerTester<int32_t>* m, int index) {
   switch (index) {
