@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3e0a6e_1d6062b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-16T09:08:13Z",
+      "side": 1,
+      "message": "LGTM with nits as a bug fix, but as I explain in a comment below, I don\u0027t think this should be the long-term solution.",
+      "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92397fe1_c86808a1",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-16T09:08:13Z",
+      "side": 1,
+      "message": "small nit: just print \"(optional chain link)\" when this is true, and nothing otherwise, to keep the debug print uncluttered in the common case.",
+      "range": {
+        "startLine": 1342,
+        "startChar": 25,
+        "endLine": 1342,
+        "endChar": 52
+      },
+      "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a872dcf5_337420d6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-16T09:08:13Z",
+      "side": 1,
+      "message": "should we then DCHECK that the runtime function\u0027s context index is indeed Context::REFLECT_APPLY_INDEX?\n\nIdeally, tbh, we would get rid of this transformation entirely on the parser side, and deal with spreads in the bytecode generator. Then CallRuntime wouldn\u0027t have to be optional-chain-aware. That\u0027s probably outside of the scope of this bug fix, but maybe it\u0027d be good to also add a DCHECK for the context index in the CallRuntime constructor, and add a TODO to remove the optional chain field once spread desugaring is entirely in the bytecode generator.",
+      "range": {
+        "startLine": 5325,
+        "startChar": 0,
+        "endLine": 5326,
+        "endChar": 75
+      },
+      "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
