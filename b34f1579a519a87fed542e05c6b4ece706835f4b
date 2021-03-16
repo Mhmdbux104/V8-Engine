@@ -16,6 +16,29 @@
       "message": "Nico PTAL",
       "revId": "b34f1579a519a87fed542e05c6b4ece706835f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236798cb_e267cf7b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-16T09:00:22Z",
+      "side": 1,
+      "message": "why not *this here like in the old implementation?",
+      "range": {
+        "startLine": 3064,
+        "startChar": 25,
+        "endLine": 3064,
+        "endChar": 42
+      },
+      "revId": "b34f1579a519a87fed542e05c6b4ece706835f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
