@@ -3,20 +3,20 @@
 // found in the LICENSE file.
 
 bitfield struct MapBitFields1 extends uint8 {
-  has_non_instance_prototype: bool: 1 bit;
+  new_target_is_base: bool: 1 bit;
+  is_immutable_prototype: bool: 1 bit;
   is_callable: bool: 1 bit;
   has_named_interceptor: bool: 1 bit;
   has_indexed_interceptor: bool: 1 bit;
   is_undetectable: bool: 1 bit;
   is_access_check_needed: bool: 1 bit;
-  is_constructor: bool: 1 bit;
-  has_prototype_slot: bool: 1 bit;
+  unused: bool: 1 bit;
 }
 
 bitfield struct MapBitFields2 extends uint8 {
-  new_target_is_base: bool: 1 bit;
-  is_immutable_prototype: bool: 1 bit;
-  unused: bool: 1 bit;
+  has_non_instance_prototype: bool: 1 bit;
+  has_prototype_slot: bool: 1 bit;
+  is_constructor: bool: 1 bit;
   elements_kind: ElementsKind: 5 bit;
 }
 

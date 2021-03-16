@@ -1495,8 +1495,8 @@ void MacroAssembler::AssertConstructor(Register object) {
     Register temp = temps.AcquireX();
 
     LoadMap(temp, object);
-    Ldrb(temp, FieldMemOperand(temp, Map::kBitFieldOffset));
-    Tst(temp, Operand(Map::Bits1::IsConstructorBit::kMask));
+    Ldrb(temp, FieldMemOperand(temp, Map::kBitField2Offset));
+    Tst(temp, Operand(Map::Bits2::IsConstructorBit::kMask));
 
     Check(ne, AbortReason::kOperandIsNotAConstructor);
   }

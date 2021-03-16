@@ -3468,7 +3468,7 @@ BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field3, NumberOfOwnDescriptors,
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field3, is_migration_target,
                              Map::Bits3::IsMigrationTargetBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, has_prototype_slot,
-                             Map::Bits1::HasPrototypeSlotBit)
+                             Map::Bits2::HasPrototypeSlotBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_access_check_needed,
                              Map::Bits1::IsAccessCheckNeededBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_callable,
@@ -3476,7 +3476,7 @@ BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_callable,
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, has_indexed_interceptor,
                              Map::Bits1::HasIndexedInterceptorBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_constructor,
-                             Map::Bits1::IsConstructorBit)
+                             Map::Bits2::IsConstructorBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_undetectable,
                              Map::Bits1::IsUndetectableBit)
 BIMODAL_ACCESSOR_C(Map, int, instance_size)

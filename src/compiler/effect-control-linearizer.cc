@@ -3180,11 +3180,11 @@ Node* EffectControlLinearizer::LowerObjectIsConstructor(Node* node) {
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_bit_field =
-      __ LoadField(AccessBuilder::ForMapBitField(), value_map);
+      __ LoadField(AccessBuilder::ForMapBitField2(), value_map);
   Node* vfalse = __ Word32Equal(
-      __ Int32Constant(Map::Bits1::IsConstructorBit::kMask),
+      __ Int32Constant(Map::Bits2::IsConstructorBit::kMask),
       __ Word32And(value_bit_field,
-                   __ Int32Constant(Map::Bits1::IsConstructorBit::kMask)));
+                   __ Int32Constant(Map::Bits2::IsConstructorBit::kMask)));
   __ Goto(&done, vfalse);
 
   __ Bind(&if_smi);

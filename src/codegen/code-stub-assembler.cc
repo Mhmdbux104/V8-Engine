@@ -2692,38 +2692,38 @@ TNode<BoolT> CodeStubAssembler::IsGeneratorFunction(
 TNode<BoolT> CodeStubAssembler::IsJSFunctionWithPrototypeSlot(
     TNode<HeapObject> object) {
   // Only JSFunction maps may have HasPrototypeSlotBit set.
-  return IsSetWord32<Map::Bits1::HasPrototypeSlotBit>(
-      LoadMapBitField(LoadMap(object)));
+  return IsSetWord32<Map::Bits2::HasPrototypeSlotBit>(
+      LoadMapBitField2(LoadMap(object)));
 }
 
 void CodeStubAssembler::BranchIfHasPrototypeProperty(
-    TNode<JSFunction> function, TNode<Int32T> function_map_bit_field,
+    TNode<JSFunction> function, TNode<Int32T> function_map_bit_field2,
     Label* if_true, Label* if_false) {
   // (has_prototype_slot() && IsConstructor()) ||
   // IsGeneratorFunction(shared()->kind())
-  uint32_t mask = Map::Bits1::HasPrototypeSlotBit::kMask |
-                  Map::Bits1::IsConstructorBit::kMask;
+  uint32_t mask = Map::Bits2::HasPrototypeSlotBit::kMask |
+                  Map::Bits2::IsConstructorBit::kMask;
 
-  GotoIf(IsAllSetWord32(function_map_bit_field, mask), if_true);
+  GotoIf(IsAllSetWord32(function_map_bit_field2, mask), if_true);
   Branch(IsGeneratorFunction(function), if_true, if_false);
 }
 
 void CodeStubAssembler::GotoIfPrototypeRequiresRuntimeLookup(
     TNode<JSFunction> function, TNode<Map> map, Label* runtime) {
   // !has_prototype_property() || has_non_instance_prototype()
-  TNode<Int32T> map_bit_field = LoadMapBitField(map);
+  TNode<Int32T> map_bit_field2 = LoadMapBitField2(map);
   Label next_check(this);
-  BranchIfHasPrototypeProperty(function, map_bit_field, &next_check, runtime);
+  BranchIfHasPrototypeProperty(function, map_bit_field2, &next_check, runtime);
   BIND(&next_check);
-  GotoIf(IsSetWord32<Map::Bits1::HasNonInstancePrototypeBit>(map_bit_field),
+  GotoIf(IsSetWord32<Map::Bits2::HasNonInstancePrototypeBit>(map_bit_field2),
          runtime);
 }
 
 TNode<HeapObject> CodeStubAssembler::LoadJSFunctionPrototype(
     TNode<JSFunction> function, Label* if_bailout) {
   CSA_ASSERT(this, IsFunctionWithPrototypeSlotMap(LoadMap(function)));
-  CSA_ASSERT(this, IsClearWord32<Map::Bits1::HasNonInstancePrototypeBit>(
-                       LoadMapBitField(LoadMap(function))));
+  CSA_ASSERT(this, IsClearWord32<Map::Bits2::HasNonInstancePrototypeBit>(
+                       LoadMapBitField2(LoadMap(function))));
   TNode<HeapObject> proto_or_map = LoadObjectField<HeapObject>(
       function, JSFunction::kPrototypeOrInitialMapOffset);
   GotoIf(IsTheHole(proto_or_map), if_bailout);
@@ -5980,7 +5980,7 @@ TNode<BoolT> CodeStubAssembler::IsCallable(TNode<HeapObject> object) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsConstructorMap(TNode<Map> map) {
-  return IsSetWord32<Map::Bits1::IsConstructorBit>(LoadMapBitField(map));
+  return IsSetWord32<Map::Bits2::IsConstructorBit>(LoadMapBitField2(map));
 }
 
 TNode<BoolT> CodeStubAssembler::IsConstructor(TNode<HeapObject> object) {
@@ -5988,7 +5988,7 @@ TNode<BoolT> CodeStubAssembler::IsConstructor(TNode<HeapObject> object) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsFunctionWithPrototypeSlotMap(TNode<Map> map) {
-  return IsSetWord32<Map::Bits1::HasPrototypeSlotBit>(LoadMapBitField(map));
+  return IsSetWord32<Map::Bits2::HasPrototypeSlotBit>(LoadMapBitField2(map));
 }
 
 TNode<BoolT> CodeStubAssembler::IsSpecialReceiverInstanceType(

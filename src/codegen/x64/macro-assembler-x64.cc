@@ -2995,8 +2995,8 @@ void MacroAssembler::AssertConstructor(Register object) {
     Check(not_equal, AbortReason::kOperandIsASmiAndNotAConstructor);
     Push(object);
     LoadMap(object, object);
-    testb(FieldOperand(object, Map::kBitFieldOffset),
-          Immediate(Map::Bits1::IsConstructorBit::kMask));
+    testb(FieldOperand(object, Map::kBitField2Offset),
+          Immediate(Map::Bits2::IsConstructorBit::kMask));
     Pop(object);
     Check(not_zero, AbortReason::kOperandIsNotAConstructor);
   }

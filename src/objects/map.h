@@ -136,19 +136,19 @@ using MapHandles = std::vector<Handle<Map>>;
 //      | Short    | [instance_type]                                 |
 //      +----------+-------------------------------------------------+
 //      | Byte     | [bit_field]                                     |
-//      |          |   - has_non_instance_prototype (bit 0)          |
-//      |          |   - is_callable (bit 1)                         |
-//      |          |   - has_named_interceptor (bit 2)               |
-//      |          |   - has_indexed_interceptor (bit 3)             |
-//      |          |   - is_undetectable (bit 4)                     |
-//      |          |   - is_access_check_needed (bit 5)              |
-//      |          |   - is_constructor (bit 6)                      |
-//      |          |   - has_prototype_slot (bit 7)                  |
-//      +----------+-------------------------------------------------+
-//      | Byte     | [bit_field2]                                    |
 //      |          |   - new_target_is_base (bit 0)                  |
 //      |          |   - is_immutable_proto (bit 1)                  |
-//      |          |   - unused bit (bit 2)                          |
+//      |          |   - is_callable (bit 2)                         |
+//      |          |   - has_named_interceptor (bit 3)               |
+//      |          |   - has_indexed_interceptor (bit 4)             |
+//      |          |   - is_undetectable (bit 5)                     |
+//      |          |   - is_access_check_needed (bit 6)              |
+//      |          |   - unused bit (bit 7)                          |
+//      +----------+-------------------------------------------------+
+//      | Byte     | [bit_field2]                                    |
+//      |          |   - has_non_instance_prototype (bit 0)          |
+//      |          |   - has_prototype_slot (bit 1)                  |
+//      |          |   - is_constructor (bit 2)                      |
 //      |          |   - elements_kind (bits 3..7)                   |
 // +----+----------+-------------------------------------------------+
 // | Int           | [bit_field3]                                    |
@@ -245,8 +245,6 @@ class Map : public HeapObject {
   // Bit field.
   //
   DECL_PRIMITIVE_ACCESSORS(bit_field, byte)
-  // Atomic accessors, used for allowlisting legitimate concurrent accesses.
-  DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field, byte)
 
   // Bit positions for |bit_field|.
   struct Bits1 {
@@ -257,6 +255,8 @@ class Map : public HeapObject {
   // Bit field 2.
   //
   DECL_PRIMITIVE_ACCESSORS(bit_field2, byte)
+  // Atomic accessors, used for allowlisting legitimate concurrent accesses.
+  DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field2, byte)
 
   // Bit positions for |bit_field2|.
   struct Bits2 {

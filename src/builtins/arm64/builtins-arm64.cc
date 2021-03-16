@@ -2448,8 +2448,8 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
     Label new_target_constructor, new_target_not_constructor;
     __ JumpIfSmi(x3, &new_target_not_constructor);
     __ LoadTaggedPointerField(x5, FieldMemOperand(x3, HeapObject::kMapOffset));
-    __ Ldrb(x5, FieldMemOperand(x5, Map::kBitFieldOffset));
-    __ TestAndBranchIfAnySet(x5, Map::Bits1::IsConstructorBit::kMask,
+    __ Ldrb(x5, FieldMemOperand(x5, Map::kBitField2Offset));
+    __ TestAndBranchIfAnySet(x5, Map::Bits2::IsConstructorBit::kMask,
                              &new_target_constructor);
     __ Bind(&new_target_not_constructor);
     {
@@ -2875,8 +2875,8 @@ void Builtins::Generate_Construct(MacroAssembler* masm) {
 
   // Check if target has a [[Construct]] internal method.
   __ LoadTaggedPointerField(x4, FieldMemOperand(x1, HeapObject::kMapOffset));
-  __ Ldrb(x2, FieldMemOperand(x4, Map::kBitFieldOffset));
-  __ TestAndBranchIfAllClear(x2, Map::Bits1::IsConstructorBit::kMask,
+  __ Ldrb(x2, FieldMemOperand(x4, Map::kBitField2Offset));
+  __ TestAndBranchIfAllClear(x2, Map::Bits2::IsConstructorBit::kMask,
                              &non_constructor);
 
   // Dispatch based on instance type.

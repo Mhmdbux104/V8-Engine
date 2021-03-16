@@ -2024,8 +2024,8 @@ void BaselineCompiler::VisitThrowIfNotSuperConstructor() {
   LoadRegister(reg, 0);
   Register map_bit_field = scratch_scope.AcquireScratch();
   __ LoadMap(map_bit_field, reg);
-  __ LoadByteField(map_bit_field, map_bit_field, Map::kBitFieldOffset);
-  __ Test(map_bit_field, Map::Bits1::IsConstructorBit::kMask);
+  __ LoadByteField(map_bit_field, map_bit_field, Map::kBitField2Offset);
+  __ Test(map_bit_field, Map::Bits2::IsConstructorBit::kMask);
   __ JumpIf(Condition::kNotZero, &done, Label::kNear);
 
   CallRuntime(Runtime::kThrowNotSuperConstructor, reg, __ FunctionOperand());

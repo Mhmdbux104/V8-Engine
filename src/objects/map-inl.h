@@ -58,36 +58,31 @@ ACCESSORS_CHECKED(Map, prototype_info, Object,
                   kTransitionsOrPrototypeInfoOffset, this->is_prototype_map())
 
 // |bit_field| fields.
+BIT_FIELD_ACCESSORS(Map, bit_field, new_target_is_base,
+                    Map::Bits1::NewTargetIsBaseBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, is_immutable_proto,
+                    Map::Bits1::IsImmutablePrototypeBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, is_callable, Map::Bits1::IsCallableBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, has_named_interceptor,
+                    Map::Bits1::HasNamedInterceptorBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, has_indexed_interceptor,
+                    Map::Bits1::HasIndexedInterceptorBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, is_undetectable,
+                    Map::Bits1::IsUndetectableBit)
+BIT_FIELD_ACCESSORS(Map, bit_field, is_access_check_needed,
+                    Map::Bits1::IsAccessCheckNeededBit)
+
+// |bit_field2| fields.
 // Concurrent access to |has_prototype_slot| and |has_non_instance_prototype|
 // is explicitly allowlisted here. The former is never modified after the map
 // is setup but it's being read by concurrent marker when pointer compression
 // is enabled. The latter bit can be modified on a live objects.
-BIT_FIELD_ACCESSORS(Map, relaxed_bit_field, has_non_instance_prototype,
-                    Map::Bits1::HasNonInstancePrototypeBit)
-BIT_FIELD_ACCESSORS(Map, relaxed_bit_field, has_prototype_slot,
-                    Map::Bits1::HasPrototypeSlotBit)
-
-// These are fine to be written as non-atomic since we don't have data races.
-// However, they have to be read atomically from the background since the
-// |bit_field| as a whole can mutate when using the above setters.
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, is_callable,
-                     Map::Bits1::IsCallableBit)
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, has_named_interceptor,
-                     Map::Bits1::HasNamedInterceptorBit)
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, has_indexed_interceptor,
-                     Map::Bits1::HasIndexedInterceptorBit)
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, is_undetectable,
-                     Map::Bits1::IsUndetectableBit)
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, is_access_check_needed,
-                     Map::Bits1::IsAccessCheckNeededBit)
-BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field, bit_field, is_constructor,
-                     Map::Bits1::IsConstructorBit)
-
-// |bit_field2| fields.
-BIT_FIELD_ACCESSORS(Map, bit_field2, new_target_is_base,
-                    Map::Bits2::NewTargetIsBaseBit)
-BIT_FIELD_ACCESSORS(Map, bit_field2, is_immutable_proto,
-                    Map::Bits2::IsImmutablePrototypeBit)
+BIT_FIELD_ACCESSORS(Map, relaxed_bit_field2, has_non_instance_prototype,
+                    Map::Bits2::HasNonInstancePrototypeBit)
+BIT_FIELD_ACCESSORS(Map, relaxed_bit_field2, has_prototype_slot,
+                    Map::Bits2::HasPrototypeSlotBit)
+BIT_FIELD_ACCESSORS(Map, bit_field2, is_constructor,
+                    Map::Bits2::IsConstructorBit)
 
 // |bit_field3| fields.
 BIT_FIELD_ACCESSORS(Map, bit_field3, owns_descriptors,
@@ -448,12 +443,12 @@ void Map::set_bit_field(byte value) {
   WriteField<byte>(kBitFieldOffset, value);
 }
 
-byte Map::relaxed_bit_field() const {
-  return RELAXED_READ_BYTE_FIELD(*this, kBitFieldOffset);
+byte Map::relaxed_bit_field2() const {
+  return RELAXED_READ_BYTE_FIELD(*this, kBitField2Offset);
 }
 
-void Map::set_relaxed_bit_field(byte value) {
-  RELAXED_WRITE_BYTE_FIELD(*this, kBitFieldOffset, value);
+void Map::set_relaxed_bit_field2(byte value) {
+  RELAXED_WRITE_BYTE_FIELD(*this, kBitField2Offset, value);
 }
 
 byte Map::bit_field2() const {
