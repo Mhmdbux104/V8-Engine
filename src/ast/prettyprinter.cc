@@ -1333,13 +1333,14 @@ void AstPrinter::VisitThrow(Throw* node) {
 }
 
 void AstPrinter::VisitOptionalChain(OptionalChain* node) {
-  IndentedScope indent(this, "OPTIONAL_CHAIN", node->position());
+  IndentedScope indent(this, "OPTIONAL CHAIN", node->position());
   Visit(node->expression());
 }
 
 void AstPrinter::VisitProperty(Property* node) {
   EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "PROPERTY");
+  SNPrintF(buf, "PROPERTY (optional chain link = %s)",
+           node->is_optional_chain_link() ? "true" : "false");
   IndentedScope indent(this, buf.begin(), node->position());
 
   Visit(node->obj());
@@ -1378,7 +1379,8 @@ void AstPrinter::VisitProperty(Property* node) {
 
 void AstPrinter::VisitCall(Call* node) {
   EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "CALL");
+  SNPrintF(buf, "CALL (optional chain link = %s)",
+           node->is_optional_chain_link() ? "true" : "false");
   IndentedScope indent(this, buf.begin());
 
   Visit(node->expression());
@@ -1395,8 +1397,9 @@ void AstPrinter::VisitCallNew(CallNew* node) {
 
 void AstPrinter::VisitCallRuntime(CallRuntime* node) {
   EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "CALL RUNTIME %s%s", node->debug_name(),
-           node->is_jsruntime() ? " (JS function)" : "");
+  SNPrintF(buf, "CALL RUNTIME %s%s (optional chain link = %s)",
+           node->debug_name(), node->is_jsruntime() ? " (JS function)" : "",
+           node->is_optional_chain_link() ? "true" : "false");
   IndentedScope indent(this, buf.begin(), node->position());
   PrintArguments(node->arguments());
 }

@@ -197,9 +197,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitCondition(Expression* expr);
 
   // Visit the arguments expressions in |args| and store them in |args_regs|,
-  // growing |args_regs| for each argument visited.
+  // growing |args_regs| for each argument visited, starting at |start_pos|.
   void VisitArguments(const ZonePtrList<Expression>* args,
-                      RegisterList* arg_regs);
+                      RegisterList* arg_regs, int start_pos = 0);
 
   // Visit a keyed super property load. The optional
   // |opt_receiver_out| register will have the receiver stored to it
