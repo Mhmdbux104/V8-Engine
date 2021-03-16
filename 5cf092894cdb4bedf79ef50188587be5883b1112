@@ -16,6 +16,29 @@
       "message": "This is a small change that allows us to see interpreted functions on the JS call stack. They will appear in the callstack with the prefix InterpretedFunction.",
       "revId": "5cf092894cdb4bedf79ef50188587be5883b1112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84b0728_bbbe1ca9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-16T13:19:10Z",
+      "side": 1,
+      "message": "We have similar issues when using llprof and linux perf where we assume the programmer knows how to enable it.\n\nThis does come at a slight performance hit, since we create more code-objects.\n\nAnyway, for now this is probably what you want here 😊",
+      "range": {
+        "startLine": 3962,
+        "startChar": 0,
+        "endLine": 3962,
+        "endChar": 53
+      },
+      "revId": "5cf092894cdb4bedf79ef50188587be5883b1112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
