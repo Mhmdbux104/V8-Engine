@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c6b371_55fc38aa",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-16T15:27:22Z",
+      "side": 1,
+      "message": "DBC: I\u0027d like to protect the design outlined in (https://docs.google.com/document/d/1N-D3Ljk8KdiLiDa9JTMiMAOzH_GfT1OG1UuKFlXoUO8/edit?usp\u003dsharing), and I\u0027ll bet we could find ways to do it.",
+      "parentUuid": "fc181389_404777e0",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df1a3d0_11bfbe18",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
