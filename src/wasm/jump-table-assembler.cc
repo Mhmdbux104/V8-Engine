@@ -29,6 +29,18 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   return true;
 }
 
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // 4 bytes
+  movq(kScratchRegister, Operand(rbp, WasmFrameConstants::kWasmInstanceOffset));
+  // 4 bytes
+  movq(kScratchRegister,
+       FieldOperand(kScratchRegister, WasmInstanceObject::kIsolateRootOffset));
+  // 6 bytes
+  jmp(Operand(kScratchRegister, builtin_entry_slot_offset));
+  // 1 byte
+  Nop(1);
+}
+
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
   Label data;
   int start_offset = pc_offset();
@@ -71,6 +83,11 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   return true;
 }
 
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
+}
+
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
   jmp(target, RelocInfo::NONE);
 }
@@ -106,6 +123,11 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   Move32BitImmediate(pc, Operand(target, RelocInfo::WASM_CALL));
   CheckConstPool(true, false);  // force emit of const pool
   return true;
+}
+
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
 }
 
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
@@ -152,6 +174,27 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
 
   Jump(target, RelocInfo::NONE);
   return true;
+}
+
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // This code uses hard-coded registers and instructions (and avoids
+  // {UseScratchRegisterScope} or {InstructionAccurateScope}) because this code
+  // will only be called for the very specific runtime slot table, and we want
+  // to have maximum control over the generated code.
+  // Do not reuse this code without validating that the same assumptions hold.
+  CodeEntry();  // 0-1 instructions
+  constexpr Register kTmpReg = x16;
+  DCHECK(TmpList()->IncludesAliasOf(kTmpReg));
+  Ldr(kTmpReg, MemOperand(fp, WasmFrameConstants::kWasmInstanceOffset));
+  Ldr(kTmpReg,
+      FieldMemOperand(kTmpReg, WasmInstanceObject::kIsolateRootOffset));
+  Ldr(kTmpReg, MemOperand(kTmpReg, builtin_entry_slot_offset));
+  br(kTmpReg);
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+  nop();  // To keep the slot size equal to kFarJumpTableSlotSize
+#endif
+  const int kSlotCount = ENABLE_CONTROL_FLOW_INTEGRITY_BOOL ? 6 : 4;
+  STATIC_ASSERT(kFarJumpTableSlotSize == kSlotCount * kInstrSize);
 }
 
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
@@ -216,6 +259,11 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   return true;
 }
 
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
+}
+
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
   JumpToInstructionStream(target);
 }
@@ -249,6 +297,11 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
   PatchAndJump(target);
   return true;
+}
+
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
 }
 
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
@@ -290,6 +343,11 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   return true;
 }
 
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
+}
+
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
   JumpToInstructionStream(target);
 }
@@ -322,6 +380,11 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
   PatchAndJump(target);
   return true;
+}
+
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // Not used on this architecture.
+  UNREACHABLE();
 }
 
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {

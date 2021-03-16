@@ -2832,8 +2832,10 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // of values on the top of the stack that have to be scanned before calling
   // the Wasm function.
   constexpr int kFrameMarkerOffset = -kSystemPointerSize;
-  constexpr int kGCScanSlotCountOffset =
+  constexpr int kWasmInstanceObjectOffset =
       kFrameMarkerOffset - kSystemPointerSize;
+  constexpr int kGCScanSlotCountOffset =
+      kWasmInstanceObjectOffset - kSystemPointerSize;
   // The number of parameters passed to this function.
   constexpr int kInParamCountOffset =
       kGCScanSlotCountOffset - kSystemPointerSize;
@@ -2847,7 +2849,7 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   constexpr int kFunctionDataOffset =
       kValueTypesArrayStartOffset - kSystemPointerSize;
   constexpr int kLastSpillOffset = kFunctionDataOffset;
-  constexpr int kNumSpillSlots = 6;
+  constexpr int kNumSpillSlots = 7;
   __ subq(rsp, Immediate(kNumSpillSlots * kSystemPointerSize));
   // Put the in_parameter count on the stack, we only  need it at the very end
   // when we pop the parameters off the stack.
@@ -2878,6 +2880,8 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
       wasm_instance,
       MemOperand(function_data,
                  WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag));
+
+  __ movq(MemOperand(rbp, kWasmInstanceObjectOffset), wasm_instance);
 
   // -------------------------------------------
   // Decrement the budget of the generic wrapper in function data.
