@@ -32,7 +32,7 @@
 # Flag completion rule for bash.
 # To load in your shell, "source path/to/this/file".
 
-v8_source=$(readlink -f $(dirname $BASH_SOURCE)/..)
+v8_source="$(realpath "$(dirname "$BASH_SOURCE")"/..)"
 
 _v8_flag() {
   local cur defines targets
@@ -56,4 +56,4 @@ _v8_flag() {
   return 0
 }
 
-complete -F _v8_flag -f d8
+complete -F _v8_flag -f d8 v8 v8-debug
