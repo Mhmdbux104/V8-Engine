@@ -131,8 +131,7 @@ int CallDescriptor::GetOffsetToReturns() const {
 
   // Otherwise, return the first slot after the parameters area, including
   // optional padding slots.
-  int last_argument_slot = GetOffsetToFirstUnusedStackSlot() - 1;
-  offset = AddArgumentPaddingSlots(last_argument_slot);
+  offset = GetOffsetToFirstUnusedStackSlot() - 1;
 
   DCHECK_IMPLIES(offset == 0, ParameterSlotCount() == 0);
   return offset;
