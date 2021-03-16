@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2397bf5e_43218d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-16T12:51:08Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nPlease rebase onto https://chromium-review.googlesource.com/c/v8/v8/+/2762139 (currently in CQ).",
+      "revId": "357a23917ce6830c58ff802e557250a1b0819906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
