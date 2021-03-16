@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f77d1a_792b4953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-16T11:47:31Z",
+      "side": 1,
+      "message": "Georg PTAL",
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81e8865_585f06b3",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-16T11:47:31Z",
+      "side": 1,
+      "message": "Doing this change now even though it\u0027s the initial map and not the object map (e.g via migration) to have the same guarantee regarding constructors on JSFunctions\u0027s initial_map",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 1
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e6cd64_48b578e4",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-16T11:47:31Z",
+      "side": 1,
+      "message": "drive-by: We already CHECKed that value.IsMap two lines above.",
+      "range": {
+        "startLine": 679,
+        "startChar": 1,
+        "endLine": 679,
+        "endChar": 2
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
