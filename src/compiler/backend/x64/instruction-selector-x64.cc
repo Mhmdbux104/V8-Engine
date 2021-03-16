@@ -1822,6 +1822,16 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
+    // Skip padding slots for Wasm.
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      const int param_slots = static_cast<int>(arguments->size());
+      if (param_slots % 2 != 0) {
+        Emit(kX64Push, g.NoOutput(), g.UseImmediate(kSystemPointerSize),
+             g.UseImmediate(0));
+      }
+    }
+
     // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
     int stack_decrement = 0;

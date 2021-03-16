@@ -1395,6 +1395,19 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
+    // Skip padding slots for Wasm.
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      const int param_slots = static_cast<int>(arguments->size());
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      int padding = RoundUp(param_slots, kAlignmentInSlots) - param_slots;
+      while (padding) {
+        Emit(kIA32Push, g.NoOutput(), g.UseImmediate(kSystemPointerSize),
+             g.UseImmediate(0));
+        padding--;
+      }
+    }
+
     // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
     int stack_decrement = 0;
