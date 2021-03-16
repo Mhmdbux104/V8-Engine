@@ -298,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd0a248_24c494d1",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-16T10:40:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed7451be_739fb397",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4980591c_4802d4df",
@@ -335,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5853928_dfe44501",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-16T10:40:05Z",
+      "side": 1,
+      "message": "Personally I wouldn\u0027t mind changing the interpreter builtins as well, I\u0027ve always struggled a bit with those names. That\u0027s a topic for interpreter folks though. In the interest of consistency, +1 from my side.",
+      "parentUuid": "8c8899a2_4661e5da",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e354c1e_d6277ca7",
         "filename": "src/objects/code.h",
         "patchSetId": 3
@@ -364,6 +400,24 @@
       "side": 1,
       "message": "Comment added.\n\nAbout handling deopting jumps: This cannot happen? We only continue at the end of the current bytecode for lazy deopts or non-topmost frames.  IIUC lazy deopts can only be triggered by a function that we call (i.e. the current bytecode for the function to deopt lazily is always some sort of call). And for non-topmost frames, the currently executed bytecode is also always some sort of call (otherwise the frame can only be topmost). Am I overlooking something?",
       "parentUuid": "1e354c1e_d6277ca7",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3895082d_70c80a11",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-16T10:40:05Z",
+      "side": 1,
+      "message": "Sounds reasonable, thanks for checking.",
+      "parentUuid": "1d741807_a7546314",
       "revId": "f014181686584d4f5815958020bc6da89de63cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
