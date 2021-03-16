@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "390bb950_2a6da34c",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-16T09:42:47Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "34e631e2_28f3824e",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7743c8e5_04d1b8a1",
@@ -161,6 +185,30 @@
       "side": 1,
       "message": "Yeah, I was trying to explain that the encoding of constants could accidentally match with the bit-pattern that `IsInConstantPool()` expects below. I\u0027ll try and rephrase it.",
       "parentUuid": "7743c8e5_04d1b8a1",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 397,
+        "endChar": 38
+      },
+      "revId": "e8069fa656385b1015ae64bc6fb3bf0ba9f4d3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b504c54c_1d8fce3a",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-16T09:42:47Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "6f000444_6ebd77f4",
       "range": {
         "startLine": 396,
         "startChar": 20,
