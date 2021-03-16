@@ -92,9 +92,8 @@ int CallDescriptor::GetStackParameterDelta(
   if (IsTailCallForTierUp()) return 0;
 
   // Add padding if necessary before computing the stack parameter delta.
-  int callee_slots_above_sp = AddArgumentPaddingSlots(GetOffsetToReturns());
-  int tail_caller_slots_above_sp =
-      AddArgumentPaddingSlots(tail_caller->GetOffsetToReturns());
+  int callee_slots_above_sp = GetOffsetToReturns();
+  int tail_caller_slots_above_sp = tail_caller->GetOffsetToReturns();
   int stack_param_delta = callee_slots_above_sp - tail_caller_slots_above_sp;
   DCHECK(!ShouldPadArguments(stack_param_delta));
   return stack_param_delta;
@@ -132,7 +131,12 @@ int CallDescriptor::GetOffsetToReturns() const {
   // Otherwise, return the first slot after the parameters area, including
   // optional padding slots.
   int last_argument_slot = GetOffsetToFirstUnusedStackSlot() - 1;
-  offset = AddArgumentPaddingSlots(last_argument_slot);
+  if (IsWasmFunctionCall() || IsWasmImportWrapper()) {
+    constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+    offset = RoundUp(last_argument_slot, kAlignmentInSlots);
+  } else {
+    offset = AddArgumentPaddingSlots(last_argument_slot);
+  }
 
   DCHECK_IMPLIES(offset == 0, ParameterSlotCount() == 0);
   return offset;
