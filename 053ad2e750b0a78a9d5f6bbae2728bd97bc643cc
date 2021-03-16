@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7214469c_539e0b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-16T09:52:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "053ad2e750b0a78a9d5f6bbae2728bd97bc643cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb48ce07_a7a24f02",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-03-16T09:39:29Z",
       "side": 1,
       "message": "nit: We could also repoison free memory (just in case). If everything is working as expected it should have no effect. If there are issues it might flash them out.",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "053ad2e750b0a78a9d5f6bbae2728bd97bc643cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dafe666_36f9777d",
+        "filename": "src/heap/cppgc/object-poisoner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-16T09:52:10Z",
+      "side": 1,
+      "message": "We try to only zap/poison once (or when needed) and use that consistently. \n\nRedoing \"just in case\" makes refactorings harder and in this particular case also slows down ASAN unnecessarily.",
+      "parentUuid": "bb48ce07_a7a24f02",
       "range": {
         "startLine": 24,
         "startChar": 16,
