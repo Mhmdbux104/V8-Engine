@@ -9,13 +9,15 @@
 namespace v8 {
 namespace internal {
 
-TEST(Minimal) {
+namespace {
+
+void TestWebSnapshot(const char* snapshot_source, const char* test_source, const char* expected_result, uint32_t string_count, uint32_t map_count, uint32_t object_count, uint32_t function_count) {
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
   v8::Local<v8::Context> context = isolate->GetCurrentContext();
 
-  CompileRun("var foo = {'key': 'lol'}");
+  CompileRun(snapshot_source);
   WebSnapshotData snapshot_data;
   {
     std::vector<std::string> exports;
@@ -24,11 +26,10 @@ TEST(Minimal) {
     CHECK(serializer.TakeSnapshot(context, exports, snapshot_data));
     CHECK(!serializer.has_error());
     CHECK_NOT_NULL(snapshot_data.buffer);
-    // Strings: 'foo', 'key', 'lol'
-    CHECK_EQ(3, serializer.string_count());
-    CHECK_EQ(1, serializer.map_count());
-    CHECK_EQ(1, serializer.object_count());
-    CHECK_EQ(0, serializer.function_count());
+    CHECK_EQ(string_count, serializer.string_count());
+    CHECK_EQ(map_count, serializer.map_count());
+    CHECK_EQ(object_count, serializer.object_count());
+    CHECK_EQ(function_count, serializer.function_count());
   }
 
   {
@@ -38,54 +39,53 @@ TEST(Minimal) {
     CHECK(deserializer.UseWebSnapshot(snapshot_data.buffer,
                                       snapshot_data.buffer_size));
     CHECK(!deserializer.has_error());
-    v8::Local<v8::String> result = CompileRun("foo.key").As<v8::String>();
-    CHECK(result->Equals(new_context, v8_str("lol")).FromJust());
-    CHECK_EQ(3, deserializer.string_count());
-    CHECK_EQ(1, deserializer.map_count());
-    CHECK_EQ(1, deserializer.object_count());
-    CHECK_EQ(0, deserializer.function_count());
+    v8::Local<v8::String> result = CompileRun(test_source).As<v8::String>();
+    CHECK(result->Equals(new_context, v8_str(expected_result)).FromJust());
+    CHECK_EQ(string_count, deserializer.string_count());
+    CHECK_EQ(map_count, deserializer.map_count());
+    CHECK_EQ(object_count, deserializer.object_count());
+    CHECK_EQ(function_count, deserializer.function_count());
   }
 }
 
+}  // namespace
+
+TEST(Minimal) {
+  const char* snapshot_source = "var foo = {'key': 'lol'};";
+  const char* test_source = "foo.key";
+  const char* expected_result = "lol";
+  uint32_t kStringCount = 3; // 'foo', 'key', 'lol'
+  uint32_t kMapCount = 1;
+  uint32_t kObjectCount = 1;
+  uint32_t kFunctionCount = 0;
+  TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount, kMapCount, kObjectCount, kFunctionCount);
+}
+
 TEST(Function) {
-  CcTest::InitializeVM();
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope scope(isolate);
-  v8::Local<v8::Context> context = isolate->GetCurrentContext();
+  const char* snapshot_source = "var foo = {'key': function() { return '11525'; }};";
+  const char* test_source = "foo.key()";
+  const char* expected_result = "11525";
+  uint32_t kStringCount = 3; // 'foo', 'key', function source code
+  uint32_t kMapCount = 1;
+  uint32_t kObjectCount = 1;
+  uint32_t kFunctionCount = 1;
+  TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount, kMapCount, kObjectCount, kFunctionCount);
+}
 
-  CompileRun("var foo = {'key': function() { return '11525'; }}");
-  WebSnapshotData snapshot_data;
-  {
-    std::vector<std::string> exports;
-    exports.push_back("foo");
-    WebSnapshotSerializer serializer(isolate);
-    CHECK(serializer.TakeSnapshot(context, exports, snapshot_data));
-    CHECK(!serializer.has_error());
-    CHECK_NOT_NULL(snapshot_data.buffer);
-    // Strings: 'foo', 'key', function source code
-    CHECK_EQ(3, serializer.string_count());
-    CHECK_EQ(1, serializer.map_count());
-    CHECK_EQ(1, serializer.object_count());
-    CHECK_EQ(1, serializer.function_count());
-  }
-
-  {
-    v8::Local<v8::Context> new_context = CcTest::NewContext();
-    v8::Context::Scope context_scope(new_context);
-    WebSnapshotDeserializer deserializer(isolate);
-    CHECK(deserializer.UseWebSnapshot(snapshot_data.buffer,
-                                      snapshot_data.buffer_size));
-    CHECK(!deserializer.has_error());
-    v8::Local<v8::Function> function = CompileRun("foo.key").As<v8::Function>();
-    v8::Local<v8::Value> result =
-        function->Call(new_context, new_context->Global(), 0, nullptr)
-            .ToLocalChecked();
-    CHECK(result->Equals(new_context, v8_str("11525")).FromJust());
-    CHECK_EQ(3, deserializer.string_count());
-    CHECK_EQ(1, deserializer.map_count());
-    CHECK_EQ(1, deserializer.object_count());
-    CHECK_EQ(1, deserializer.function_count());
-  }
+TEST(InnerFunctionWithContext) {
+  const char* snapshot_source = "var foo = {'key': (function() {\n"
+             "                     let result = '11525';\n"
+             "                     function inner() { return result; }\n"
+             "                     return inner;\n"
+             "                   })()};";
+  const char* test_source = "foo.key()";
+  const char* expected_result = "11525";
+  // Strings: 'foo', 'key', function source code, 'result', '11525'
+  uint32_t kStringCount = 5;
+  uint32_t kMapCount = 1;
+  uint32_t kObjectCount = 1;
+  uint32_t kFunctionCount = 1;
+  TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount, kMapCount, kObjectCount, kFunctionCount);
 }
 
 }  // namespace internal

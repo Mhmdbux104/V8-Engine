@@ -33,11 +33,13 @@ WebSnapshotSerializer::WebSnapshotSerializer(v8::Isolate* isolate)
           reinterpret_cast<v8::internal::Isolate*>(isolate)),
       string_serializer_(isolate_, nullptr),
       map_serializer_(isolate_, nullptr),
+      context_serializer_(isolate_, nullptr),
       function_serializer_(isolate_, nullptr),
       object_serializer_(isolate_, nullptr),
       export_serializer_(isolate_, nullptr),
       string_ids_(isolate_->heap()),
       map_ids_(isolate_->heap()),
+      context_ids_(isolate_->heap()),
       function_ids_(isolate_->heap()),
       object_ids_(isolate_->heap()) {}
 
@@ -97,6 +99,9 @@ uint32_t WebSnapshotSerializer::object_count() const {
 // - Shape count
 // - For each shape:
 //   - Serialized shape
+// - Context count
+// - For each context:
+//   - Serialized context
 // - Function count
 // - For each function:
 //   - Serialized function
@@ -117,8 +122,9 @@ void WebSnapshotSerializer::WriteSnapshot(uint8_t*& buffer,
   ValueSerializer total_serializer(isolate_, nullptr);
   size_t needed_size =
       string_serializer_.buffer_size_ + map_serializer_.buffer_size_ +
-      function_serializer_.buffer_size_ + object_serializer_.buffer_size_ +
-      export_serializer_.buffer_size_ + 4 * sizeof(uint32_t);
+      context_serializer_.buffer_size_ + function_serializer_.buffer_size_ +
+      object_serializer_.buffer_size_ + export_serializer_.buffer_size_ +
+      5 * sizeof(uint32_t);
   if (total_serializer.ExpandBuffer(needed_size).IsNothing()) {
     Throw("Web snapshot: Out of memory");
     return;
@@ -130,8 +136,10 @@ void WebSnapshotSerializer::WriteSnapshot(uint8_t*& buffer,
   total_serializer.WriteUint32(static_cast<uint32_t>(map_ids_.size()));
   total_serializer.WriteRawBytes(map_serializer_.buffer_,
                                  map_serializer_.buffer_size_);
-  total_serializer.WriteUint32(static_cast<uint32_t>(function_ids_.size()));
-  total_serializer.WriteRawBytes(function_serializer_.buffer_,
+  total_serializer.WriteUint32(static_cast<uint32_t>(context_ids_.size()));
+  total_serializer.WriteRawBytes(context_serializer_.buffer_,
+                                 context_serializer_.buffer_size_);
+  total_serializer.WriteUint32(static_cast<uint32_t>(function_ids_.size()));  total_serializer.WriteRawBytes(function_serializer_.buffer_,
                                  function_serializer_.buffer_size_);
   total_serializer.WriteUint32(static_cast<uint32_t>(object_ids_.size()));
   total_serializer.WriteRawBytes(object_serializer_.buffer_,
@@ -233,6 +241,7 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map, uint32_t& id) {
 }
 
 // Format (serialized function):
+// - 0 if there's no context, 1 + context id otherwise
 // - String id (source string)
 void WebSnapshotSerializer::SerializeJSFunction(Handle<JSFunction> function,
                                                 uint32_t& id) {
@@ -244,6 +253,17 @@ void WebSnapshotSerializer::SerializeJSFunction(Handle<JSFunction> function,
     Throw("Web snapshot: Function without source code");
     return;
   }
+
+  Handle<Context> context(function->context(), isolate_);
+  if (context->IsNativeContext()) {
+    function_serializer_.WriteUint32(0);
+  } else {
+    DCHECK(context->IsFunctionContext());
+    uint32_t context_id = 0;
+    SerializeContext(context, context_id);
+    function_serializer_.WriteUint32(context_id + 1);
+  }
+
   // TODO(v8:11525): For inner functions, create a "substring" type, so that we
   // don't need to serialize the same content twice.
   Handle<String> full_source(
@@ -257,8 +277,48 @@ void WebSnapshotSerializer::SerializeJSFunction(Handle<JSFunction> function,
   SerializeString(source, source_id);
   function_serializer_.WriteUint32(source_id);
 
+  printf("function source index is %u\n", source_id);
+
   // TODO(v8:11525): Serialize .prototype.
   // TODO(v8:11525): Support properties in functions.
+}
+
+// Format (serialized context):
+// - 0 if there's no parent context, 1 + parent context id otherwise
+// - Variable count
+// - For each variable:
+//   - String id (name)
+//   - Serialized value
+void WebSnapshotSerializer::SerializeContext(Handle<Context> context,
+                                             uint32_t& id) {
+  // Make sure the parent context is serialized first.
+  uint32_t parent_context_id = 0;
+  if (!context->previous().IsNativeContext()) {
+    SerializeContext(handle(context->previous(), isolate_), parent_context_id);
+    ++parent_context_id;
+  }
+
+  if (InsertIntoIndexMap(context_ids_, context, id)) {
+    return;
+  }
+
+  context_serializer_.WriteUint32(parent_context_id);
+
+  Handle<ScopeInfo> scope_info(context->scope_info(), isolate_);
+  int count = scope_info->ContextLocalCount();
+  context_serializer_.WriteUint32(count);
+
+  for (int i = 0; i < count; ++i) {
+    // TODO(v8:11525): support parameters
+    // TODO(v8:11525): distinguish variable modes?
+    Handle<String> name(scope_info->context_local_names(i), isolate_);
+    uint32_t string_id = 0;
+    SerializeString(name, string_id);
+    context_serializer_.WriteUint32(string_id);
+    Handle<Object> value(context->get(scope_info->ContextHeaderLength() + i),
+                         isolate_);
+    WriteValue(value, context_serializer_);
+  }
 }
 
 void WebSnapshotSerializer::SerializeJSObject(Handle<JSObject> object,
@@ -378,6 +438,7 @@ bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
   size_t ix = 0;
   DeserializeStrings(data, ix, buffer_size);
   DeserializeMaps(data, ix, buffer_size);
+  DeserializeContexts(data, ix, buffer_size);
   DeserializeFunctions(data, ix, buffer_size);
   DeserializeObjects(data, ix, buffer_size);
   DeserializeExports(data, ix, buffer_size);
@@ -468,6 +529,137 @@ void WebSnapshotDeserializer::DeserializeMaps(const uint8_t* data, size_t& ix,
   ix = deserializer.position_ - data;
 }
 
+void WebSnapshotDeserializer::DeserializeContexts(const uint8_t* data,
+                                                  size_t& ix, size_t size) {
+  ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
+  uint32_t count;
+  if (!deserializer.ReadUint32(&count)) {
+    Throw("Web snapshot: Malformed context table");
+    return;
+  }
+  printf("ctxt count %u\n", count);
+  for (uint32_t i = 0; i < count; ++i) {
+    printf("saw ctxt\n");
+    uint32_t parent_context_id;
+    // Parent context is serialized before child context. Note: not >= on purpose, we're going to subtract 1 later.
+    if (!deserializer.ReadUint32(&parent_context_id) ||
+        parent_context_id > contexts_.size()) {
+      printf("parent ix %u\n", parent_context_id);
+      Throw("Web snapshot: Malformed context");
+      return;
+    }
+    printf("parent ix %u\n", parent_context_id);
+    Handle<Context> parent;
+    if (parent_context_id > 0) {
+      parent = contexts_[parent_context_id - 1];
+    } else {
+      parent = handle(isolate_->context(), isolate_);
+    }
+
+    uint32_t variable_count;
+    if (!deserializer.ReadUint32(&variable_count)) {
+      Throw("Web snapshot: Malformed context");
+      return;
+    }
+    printf("var count %u\n", variable_count);
+    const int length = ScopeInfo::kVariablePartIndex + 2 * variable_count;
+    // TODO(v8:11525): Enforce upper limit for variable count.
+    Handle<ScopeInfo> scope_info = isolate_->factory()->NewScopeInfo(length);
+    // TODO(v8:11525): Decide how to handle language modes. (The code below sets the language mode as strict.)
+    // TODO(v8:11525): Support context-allocating receiver.
+    int flags =
+        ScopeInfo::ScopeTypeBits::encode(ScopeType::FUNCTION_SCOPE) |
+        ScopeInfo::SloppyEvalCanExtendVarsBit::encode(false) |
+        ScopeInfo::LanguageModeBit::encode(LanguageMode::kStrict) |
+        ScopeInfo::DeclarationScopeBit::encode(true) |
+        ScopeInfo::ReceiverVariableBits::encode(VariableAllocationInfo::STACK) |
+        ScopeInfo::HasClassBrandBit::encode(false) |
+        ScopeInfo::HasSavedClassVariableIndexBit::encode(false) |
+        ScopeInfo::HasNewTargetBit::encode(false) |
+        ScopeInfo::FunctionVariableBits::encode(VariableAllocationInfo::STACK) |
+        ScopeInfo::HasInferredFunctionNameBit::encode(false) |
+        ScopeInfo::IsAsmModuleBit::encode(false) |
+        ScopeInfo::HasSimpleParametersBit::encode(true) |
+        ScopeInfo::FunctionKindBits::encode(FunctionKind::kNormalFunction) |
+        ScopeInfo::HasOuterScopeInfoBit::encode(false) |
+        ScopeInfo::IsDebugEvaluateScopeBit::encode(false) |
+        ScopeInfo::ForceContextAllocationBit::encode(false) |
+        ScopeInfo::PrivateNameLookupSkipsOuterClassBit::encode(false) |
+        ScopeInfo::HasContextExtensionSlotBit::encode(false) |
+        ScopeInfo::IsReplModeScopeBit::encode(false) |
+        ScopeInfo::HasLocalsBlockListBit::encode(false);
+    scope_info->set_flags(flags);
+
+    scope_info->set_context_local_count(variable_count);
+    // TODO(v8:11525): Support parameters.
+    scope_info->set_parameter_count(0);
+    Handle<Context> context =
+        isolate_->factory()->NewFunctionContext(parent, scope_info);
+    contexts_.emplace_back(context);
+
+    const int context_local_base = ScopeInfo::kVariablePartIndex;
+    const int context_local_info_base = context_local_base + variable_count;
+    for (int variable_index = 0; variable_index < static_cast<int>(variable_count);
+         ++variable_index) {
+      uint32_t string_id;
+      if (!deserializer.ReadUint32(&string_id) ||
+          string_id >= strings_.size()) {
+        Throw("Web snapshot: Malformed context");
+        return;
+      }
+      Handle<String> name = strings_[string_id];
+      printf("name\n");
+      name->Print();
+      scope_info->set(context_local_base + variable_index, *name);
+
+      // TODO(v8:11525): Support variable modes etc.
+      uint32_t info =
+          ScopeInfo::VariableModeBits::encode(VariableMode::kLet) |
+          ScopeInfo::InitFlagBit::encode(InitializationFlag::kNeedsInitialization) |
+          ScopeInfo::MaybeAssignedFlagBit::encode(MaybeAssignedFlag::kMaybeAssigned) |
+          ScopeInfo::ParameterNumberBits::encode(ScopeInfo::ParameterNumberBits::kMax) |
+          ScopeInfo::IsStaticFlagBit::encode(IsStaticFlag::kNotStatic);
+      scope_info->set(context_local_info_base + variable_index, Smi::FromInt(info));
+
+      Handle<Object> value;
+      uint32_t value_type;
+      if (!deserializer.ReadUint32(&value_type)) {
+        Throw("Web snapshot: Malformed context variable");
+        return;
+      }
+      switch (value_type) {
+        case ValueType::STRING_ID: {
+          printf("reading string value for variable\n");
+          uint32_t string_id;
+          if (!deserializer.ReadUint32(&string_id) ||
+              string_id >= strings_.size()) {
+            Throw("Web snapshot: Malformed context variable");
+            return;
+          }
+          value = strings_[string_id];
+          value->Print();
+          break;
+        }
+        case ValueType::OBJECT_ID:
+          // TODO(v8:11525): Handle objects.
+          UNREACHABLE();
+          break;
+        case ValueType::FUNCTION_ID:
+          // TODO(v8:11525): Handle functions.
+          UNREACHABLE();
+          break;
+        default:
+          // TODO(v8:11525): Handle other value types.
+          Throw("Web snapshot: Unsupported value type");
+          return;
+      }
+      context->set(scope_info->ContextHeaderLength() + variable_index, *value);
+    }
+  }
+  printf("done reading context\n");
+  ix = deserializer.position_ - data;
+}
+
 void WebSnapshotDeserializer::DeserializeFunctions(const uint8_t* data,
                                                    size_t& ix, size_t size) {
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
@@ -476,24 +668,61 @@ void WebSnapshotDeserializer::DeserializeFunctions(const uint8_t* data,
     Throw("Web snapshot: Malformed function table");
     return;
   }
+  printf("function count %u\n", count);
   for (uint32_t i = 0; i < count; ++i) {
-    uint32_t source_id;
-    if (!deserializer.ReadUint32(&source_id) || source_id >= strings_.size()) {
+    uint32_t context_id;
+    // Note: > (not >= on purpose, we will subtract 1).
+    if (!deserializer.ReadUint32(&context_id) ||
+        context_id > contexts_.size()) {
       Throw("Web snapshot: Malformed function");
       return;
     }
+    printf("context index %u\n", context_id);
+    uint32_t source_id;
+    if (!deserializer.ReadUint32(&source_id) ||
+        source_id >= strings_.size()) {
+      Throw("Web snapshot: Malformed function");
+      return;
+    }
+    printf("source index %u\n", source_id);
     Handle<String> source = strings_[source_id];
 
     // See CreateDynamicFunction which builds the function in a similar way.
-    IncrementalStringBuilder builder(isolate_);
-    builder.AppendCString("(function anonymous");
+    /*IncrementalStringBuilder builder(isolate_);
+    builder.AppendCString("function anonymous");
     builder.AppendString(source);
-    builder.AppendCString(")");
+    //builder.AppendCString(")");
     MaybeHandle<String> maybe_source = builder.Finish();
     if (!maybe_source.ToHandle(&source)) {
       Throw("Web snapshot: Error when creating function");
       return;
     }
+    source->Print();*/
+
+    // TODO(v8:11525): Support other function kinds.
+    // FIXME: also treat some as toplevel
+    Handle<Script> script = isolate_->factory()->NewScript(source);
+    Handle<SharedFunctionInfo> shared = isolate_->factory()->NewSharedFunctionInfo(isolate_->factory()->empty_string(), MaybeHandle<Code>(),
+                            Builtins::kCompileLazy, FunctionKind::kNormalFunction);
+    shared->set_function_literal_id(1);
+    shared->set_language_mode(LanguageMode::kStrict);
+    shared->set_uncompiled_data(
+      *isolate_->factory()->NewUncompiledDataWithoutPreparseData(
+          ReadOnlyRoots(isolate_).empty_string_handle(), 0, source->length()));
+    shared->set_script(*script);
+    Handle<WeakFixedArray> infos(isolate_->factory()->NewWeakFixedArray(3, AllocationType::kOld));
+    infos->Set(1, HeapObjectReference::Weak(*shared));
+    script->set_shared_function_infos(*infos);
+
+
+  /*UnoptimizedCompileState compile_state(isolate_);
+      UnoptimizedCompileFlags flags =
+          UnoptimizedCompileFlags::ForScriptCompile(isolate_, *script);
+    ParseInfo info(isolate_, flags, &compile_state);
+    //info.set_is_toplevel(false);
+    ParseFunction(&info, shared, isolate_, parsing::ReportStatisticsMode::kNo);
+*/
+/*
     Handle<JSFunction> function_from_string;
     if (!Compiler::GetFunctionFromString(
              handle(isolate_->context().native_context(), isolate_), source,
@@ -510,9 +739,23 @@ void WebSnapshotDeserializer::DeserializeFunctions(const uint8_t* data,
       return;
     }
     Handle<JSFunction> function = Handle<JSFunction>::cast(result);
+    */
+  //shared->set_function_literal_id(1);
+   shared->Print();
+   Handle<JSFunction> function = Factory::JSFunctionBuilder(isolate_, shared, isolate_->native_context()).Build();
+    if (context_id > 0) {
+      DCHECK_LT(context_id - 1, contexts_.size());
+      Handle<Context> context = contexts_[context_id - 1];
+      //context->Print();
+      // Maybe we need to create a ScopeInfo?
+      // FIXME: set outer scope info of shared
+      function->set_context(*context);
+      shared->set_outer_scope_info(context->scope_info());
+    }
     functions_.emplace_back(function);
   }
   ix = deserializer.position_ - data;
+  // FIXME: make sure references to global variables work too! Currently they don't.
 }
 
 void WebSnapshotDeserializer::DeserializeObjects(const uint8_t* data,
