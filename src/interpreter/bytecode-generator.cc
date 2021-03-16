@@ -5027,17 +5027,54 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     return VisitCallSuper(expr);
   }
 
+  const int arguments_count = expr->arguments()->length();
+  int first_spread_index = 0;
+  for (; first_spread_index < arguments_count; first_spread_index++) {
+    if (expr->arguments()->at(first_spread_index)->IsSpread()) break;
+  }
+
+  // If there is a non-final spread, we rewrite calls like
+  //     f(1, ...x, 2)
+  // to
+  //     %reflect_apply(f, receiver, [1, ...x, 2])
+  //
+  // Since Reflect.apply always takes 3 args, allocate the registers up front.
+  const bool build_reflect_apply = first_spread_index < arguments_count - 1;
+  base::Optional<RegisterList> apply_args;
+  Register callee;
+  if (build_reflect_apply) {
+    apply_args.emplace(register_allocator()->NewRegisterList(3));
+    callee = (*apply_args)[0];
+  } else {
+    callee = register_allocator()->NewRegister();
+  }
+
   // Grow the args list as we visit receiver / arguments to avoid allocating all
   // the registers up-front. Otherwise these registers are unavailable during
   // receiver / argument visiting and we can end up with memory leaks due to
   // registers keeping objects alive.
-  Register callee = register_allocator()->NewRegister();
   RegisterList args = register_allocator()->NewGrowableRegisterList();
+
+  auto getReceiverRegister = [&]() {
+    if (build_reflect_apply) return (*apply_args)[1];
+    if (args.register_count() == 0) {
+      return register_allocator()->GrowRegisterList(&args);
+    }
+    return args.first_register();
+  };
+  auto visitForReceiver = [&](Expression* expr) {
+    if (build_reflect_apply) {
+      VisitForRegisterValue(expr, (*apply_args)[1]);
+    } else {
+      VisitAndPushIntoRegisterList(expr, &args);
+    }
+  };
 
   bool implicit_undefined_receiver = false;
   // When a call contains a spread, a Call AST node is only created if there is
   // exactly one spread, and it is the last argument.
-  bool is_spread_call = expr->only_last_arg_is_spread();
+  // TODO(syg): remove only_last_arg_is_spread?
+  // bool is_spread_call = expr->only_last_arg_is_spread();
   bool optimize_as_one_shot = ShouldOptimizeAsOneShot();
 
   // TODO(petermarshall): We have a lot of call bytecodes that are very similar,
@@ -5051,18 +5088,19 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     case Call::KEYED_PROPERTY_CALL:
     case Call::PRIVATE_CALL: {
       Property* property = callee_expr->AsProperty();
-      VisitAndPushIntoRegisterList(property->obj(), &args);
-      VisitPropertyLoadForRegister(args.last_register(), property, callee);
+      visitForReceiver(property->obj());
+      VisitPropertyLoadForRegister(getReceiverRegister(), property, callee);
       break;
     }
     case Call::GLOBAL_CALL: {
       // Receiver is undefined for global calls.
-      if (!is_spread_call && !optimize_as_one_shot) {
+      if (first_spread_index == arguments_count && !optimize_as_one_shot) {
         implicit_undefined_receiver = true;
       } else {
         // TODO(leszeks): There's no special bytecode for tail calls or spread
         // calls with an undefined receiver, so just push undefined ourselves.
-        BuildPushUndefinedIntoRegisterList(&args);
+        builder()->LoadUndefined().StoreAccumulatorInRegister(
+            getReceiverRegister());
       }
       // Load callee as a global variable.
       VariableProxy* proxy = callee_expr->AsVariableProxy();
@@ -5072,7 +5110,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
       break;
     }
     case Call::WITH_CALL: {
-      Register receiver = register_allocator()->GrowRegisterList(&args);
+      Register receiver = getReceiverRegister();
       DCHECK(callee_expr->AsVariableProxy()->var()->IsLookupSlot());
       {
         RegisterAllocationScope inner_register_scope(this);
@@ -5093,25 +5131,26 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     }
     case Call::OTHER_CALL: {
       // Receiver is undefined for other calls.
-      if (!is_spread_call && !optimize_as_one_shot) {
+      if (first_spread_index == arguments_count && !optimize_as_one_shot) {
         implicit_undefined_receiver = true;
       } else {
         // TODO(leszeks): There's no special bytecode for tail calls or spread
         // calls with an undefined receiver, so just push undefined ourselves.
-        BuildPushUndefinedIntoRegisterList(&args);
+        builder()->LoadUndefined().StoreAccumulatorInRegister(
+            getReceiverRegister());
       }
       VisitForRegisterValue(callee_expr, callee);
       break;
     }
     case Call::NAMED_SUPER_PROPERTY_CALL: {
-      Register receiver = register_allocator()->GrowRegisterList(&args);
+      Register receiver = getReceiverRegister();
       Property* property = callee_expr->AsProperty();
       VisitNamedSuperPropertyLoad(property, receiver);
       builder()->StoreAccumulatorInRegister(callee);
       break;
     }
     case Call::KEYED_SUPER_PROPERTY_CALL: {
-      Register receiver = register_allocator()->GrowRegisterList(&args);
+      Register receiver = getReceiverRegister();
       Property* property = callee_expr->AsProperty();
       VisitKeyedSuperPropertyLoad(property, receiver);
       builder()->StoreAccumulatorInRegister(callee);
@@ -5123,8 +5162,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
       OptionalChain* chain = callee_expr->AsOptionalChain();
       Property* property = chain->expression()->AsProperty();
       BuildOptionalChain([&]() {
-        VisitAndPushIntoRegisterList(property->obj(), &args);
-        VisitPropertyLoad(args.last_register(), property);
+        visitForReceiver(property->obj());
+        VisitPropertyLoad(getReceiverRegister(), property);
       });
       builder()->StoreAccumulatorInRegister(callee);
       break;
@@ -5142,16 +5181,30 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     BuildIncrementBlockCoverageCounterIfEnabled(right_range);
   }
 
+  // If there is a non-final spread, we rewrite calls like
+  //     f(1, ...x, 2)
+  // to
+  //     %reflect_apply(f, receiver, [1, ...x, 2])
+  //
+  // The callee and receiver code above already loaded them into the correct
+  // registers in apply_args.
+  if (build_reflect_apply) {
+    DCHECK(!implicit_undefined_receiver);
+    BuildCreateArrayLiteral(expr->arguments(), nullptr);
+    builder()->StoreAccumulatorInRegister((*apply_args)[2]);
+    builder()->CallJSRuntime(Context::REFLECT_APPLY_INDEX, *apply_args);
+    return;
+  }
+
   // Evaluate all arguments to the function call and store in sequential args
   // registers.
   VisitArguments(expr->arguments(), &args);
   int receiver_arg_count = implicit_undefined_receiver ? 0 : 1;
-  CHECK_EQ(receiver_arg_count + expr->arguments()->length(),
-           args.register_count());
+  CHECK_EQ(receiver_arg_count + arguments_count, args.register_count());
 
   // Resolve callee for a potential direct eval call. This block will mutate the
   // callee value.
-  if (expr->is_possibly_eval() && expr->arguments()->length() > 0) {
+  if (expr->is_possibly_eval() && arguments_count > 0) {
     RegisterAllocationScope inner_register_scope(this);
     // Set up arguments for ResolvePossiblyDirectEval by copying callee, source
     // strings and function closure, and loading language and
@@ -5177,7 +5230,9 @@ void BytecodeGenerator::VisitCall(Call* expr) {
 
   builder()->SetExpressionPosition(expr);
 
-  if (is_spread_call) {
+  if (first_spread_index == arguments_count - 1) {
+    // If there is only one spread and it's the last argument, there is a
+    // specialized bytecode.
     DCHECK(!implicit_undefined_receiver);
     builder()->CallWithSpread(callee, args,
                               feedback_index(feedback_spec()->AddCallICSlot()));
