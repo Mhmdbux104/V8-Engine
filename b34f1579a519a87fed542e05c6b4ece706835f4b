@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51628058_15c735bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-16T10:09:00Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "b34f1579a519a87fed542e05c6b4ece706835f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236798cb_e267cf7b",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "The old implementation was:\n  for (MapRef prototype_map \u003d *this;;) {\n    // This if is always false\n    if (prototype_maps \u003d\u003d nullptr) prototype_map.SerializePrototype(); \n    prototype_map \u003d prototype_map.prototype().AsHeapObject().map();\n  [...]\n\nThen, we have:\n  for (MapRef prototype_map \u003d *this;;) {\n    // `AsHeapObject()` is also redundant due to prototype() being a HeapObjectRef\n    prototype_map \u003d prototype_map.prototype().AsHeapObject().map();\n\nThen, we have `prototype_map \u003d this-\u003eprototype().map()` for the first round.\n\nThis also makes the loop more legible in my opinion since we start with the map\u0027s prototype\u0027s map until we hit null and we check the prototype maps along the way, instead of using an infinite loop with two break statements.",
       "parentUuid": "236798cb_e267cf7b",
+      "range": {
+        "startLine": 3064,
+        "startChar": 25,
+        "endLine": 3064,
+        "endChar": 42
+      },
+      "revId": "b34f1579a519a87fed542e05c6b4ece706835f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93275f1b_8893ea48",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-16T10:09:00Z",
+      "side": 1,
+      "message": "Oh yes right, I missed that. Sorry!",
+      "parentUuid": "f9496d78_2bf4efb3",
       "range": {
         "startLine": 3064,
         "startChar": 25,
