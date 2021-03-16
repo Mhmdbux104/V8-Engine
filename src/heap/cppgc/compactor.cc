@@ -465,13 +465,14 @@ void Compactor::InitializeIfShouldCompact(
   compaction_worklists_ = std::make_unique<CompactionWorklists>();
 
   is_enabled_ = true;
-  enable_for_next_gc_for_testing_ = false;
 }
 
 bool Compactor::CancelIfShouldNotCompact(
     GarbageCollector::Config::MarkingType marking_type,
     GarbageCollector::Config::StackState stack_state) {
-  if (!is_enabled_ || ShouldCompact(marking_type, stack_state)) return false;
+  if (!is_enabled_ || ShouldCompact(marking_type, stack_state)) {
+    return false;
+  }
 
   DCHECK_NOT_NULL(compaction_worklists_);
   compaction_worklists_->movable_slots_worklist()->Clear();
@@ -501,6 +502,7 @@ Compactor::CompactableSpaceHandling Compactor::CompactSpacesIfEnabled() {
     CompactSpace(space, movable_references);
   }
 
+  enable_for_next_gc_for_testing_ = false;
   is_enabled_ = false;
   return CompactableSpaceHandling::kIgnore;
 }
