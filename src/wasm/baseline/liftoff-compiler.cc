@@ -3900,6 +3900,13 @@ class LiftoffCompiler {
         Store64BitExceptionValue(values_array, index_in_array, value, pinned);
         break;
       }
+      case kF64: {
+        LiftoffRegister gp_reg =
+            pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+        __ emit_type_conversion(kExprI64ReinterpretF64, gp_reg, value, nullptr);
+        Store64BitExceptionValue(values_array, index_in_array, gp_reg, pinned);
+        break;
+      }
       default:
         UNREACHABLE();
     }
@@ -3999,7 +4006,8 @@ class LiftoffCompiler {
     for (size_t param_idx = sig->parameter_count(); param_idx > 0;
          --param_idx) {
       ValueType type = sig->GetParam(param_idx - 1);
-      if (type != kWasmI32 && type != kWasmI64 && type != kWasmF32) {
+      if (type != kWasmI32 && type != kWasmI64 && type != kWasmF32 &&
+          type != kWasmF64) {
         unsupported(decoder, kExceptionHandling,
                     "unsupported type in exception payload");
         return;
