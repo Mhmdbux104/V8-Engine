@@ -1395,9 +1395,18 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
+    int stack_decrement = 0;
+    // Skip padding slots for Wasm.
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      const int param_slots = static_cast<int>(arguments->size());
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      const int padding = RoundUp(param_slots, kAlignmentInSlots) - param_slots;
+      stack_decrement = padding * kSystemPointerSize;
+    }
+
     // Push any stack arguments.
     int effect_level = GetEffectLevel(node);
-    int stack_decrement = 0;
     for (PushParameter input : base::Reversed(*arguments)) {
       stack_decrement += kSystemPointerSize;
       // Skip holes in the param array. These represent both extra slots for
