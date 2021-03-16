@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9971befb_4b2d0930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-16T09:18:05Z",
+      "side": 1,
+      "message": "a cool bug \u0026 fix :)\n\n(+1 to Leszek\u0027s comments obvsly too)",
+      "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92397fe1_c86808a1",
