@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb7dade_02de55c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-16T09:39:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "053ad2e750b0a78a9d5f6bbae2728bd97bc643cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb48ce07_a7a24f02",
+        "filename": "src/heap/cppgc/object-poisoner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-16T09:39:29Z",
+      "side": 1,
+      "message": "nit: We could also repoison free memory (just in case). If everything is working as expected it should have no effect. If there are issues it might flash them out.",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "053ad2e750b0a78a9d5f6bbae2728bd97bc643cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
