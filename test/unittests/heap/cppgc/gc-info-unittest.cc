@@ -32,9 +32,10 @@ TEST(GCInfoTableTest, ResizeToMaxIndex) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
   GCInfo info = GetEmptyGCInfo();
+  std::atomic<GCInfoIndex> registered_index;
   for (GCInfoIndex i = GCInfoTable::kMinIndex; i < GCInfoTable::kMaxIndex;
        i++) {
-    GCInfoIndex index = table.RegisterNewGCInfo(info);
+    GCInfoIndex index = table.RegisterNewGCInfo(registered_index, info);
     EXPECT_EQ(i, index);
   }
 }
@@ -43,18 +44,21 @@ TEST(GCInfoTableDeathTest, MoreThanMaxIndexInfos) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
   GCInfo info = GetEmptyGCInfo();
+  std::atomic<GCInfoIndex> registered_index;
   // Create GCInfoTable::kMaxIndex entries.
   for (GCInfoIndex i = GCInfoTable::kMinIndex; i < GCInfoTable::kMaxIndex;
        i++) {
-    table.RegisterNewGCInfo(info);
+    table.RegisterNewGCInfo(registered_index, info);
   }
-  EXPECT_DEATH_IF_SUPPORTED(table.RegisterNewGCInfo(info), "");
+  EXPECT_DEATH_IF_SUPPORTED(table.RegisterNewGCInfo(registered_index, info),
+                            "");
 }
 
 TEST(GCInfoTableDeathTest, OldTableAreaIsReadOnly) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
   GCInfo info = GetEmptyGCInfo();
+  std::atomic<GCInfoIndex> registered_index;
   // Use up all slots until limit.
   GCInfoIndex limit = table.LimitForTesting();
   // Bail out if initial limit is already the maximum because of large committed
@@ -63,10 +67,10 @@ TEST(GCInfoTableDeathTest, OldTableAreaIsReadOnly) {
     return;
   }
   for (GCInfoIndex i = GCInfoTable::kMinIndex; i < limit; i++) {
-    table.RegisterNewGCInfo(info);
+    table.RegisterNewGCInfo(registered_index, info);
   }
   EXPECT_EQ(limit, table.LimitForTesting());
-  table.RegisterNewGCInfo(info);
+  table.RegisterNewGCInfo(registered_index, info);
   EXPECT_NE(limit, table.LimitForTesting());
   // Old area is now read-only.
   auto& first_slot = table.TableSlotForTesting(GCInfoTable::kMinIndex);
@@ -85,8 +89,9 @@ class ThreadRegisteringGCInfoObjects final : public v8::base::Thread {
 
   void Run() final {
     GCInfo info = GetEmptyGCInfo();
+    std::atomic<GCInfoIndex> registered_index;
     for (GCInfoIndex i = 0; i < num_registrations_; i++) {
-      table_->RegisterNewGCInfo(info);
+      table_->RegisterNewGCInfo(registered_index, info);
     }
   }
 
@@ -110,8 +115,10 @@ TEST(GCInfoTableTest, MultiThreadedResizeToMaxIndex) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
   GCInfo info = GetEmptyGCInfo();
+  std::atomic<GCInfoIndex> registered_index;
+
   for (size_t i = 0; i < main_thread_initialized; i++) {
-    table.RegisterNewGCInfo(info);
+    table.RegisterNewGCInfo(registered_index, info);
   }
 
   v8::base::Thread* threads[num_threads];
