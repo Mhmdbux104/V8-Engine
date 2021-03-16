@@ -1732,10 +1732,15 @@ class CallRuntime final : public Expression {
   const ZonePtrList<Expression>* arguments() const { return &arguments_; }
   bool is_jsruntime() const { return function_ == nullptr; }
 
+  bool is_optional_chain_link() const {
+    return IsOptionalChainLinkField::decode(bit_field_);
+  }
+
   int context_index() const {
     DCHECK(is_jsruntime());
     return context_index_;
   }
+
   const Runtime::Function* function() const {
     DCHECK(!is_jsruntime());
     return function_;
@@ -1748,16 +1753,24 @@ class CallRuntime final : public Expression {
   friend Zone;
 
   CallRuntime(Zone* zone, const Runtime::Function* function,
-              const ScopedPtrList<Expression>& arguments, int pos)
+              const ScopedPtrList<Expression>& arguments, int pos,
+              bool optional_chain)
       : Expression(pos, kCallRuntime),
         function_(function),
-        arguments_(arguments.ToConstVector(), zone) {}
+        arguments_(arguments.ToConstVector(), zone) {
+    bit_field_ |= IsOptionalChainLinkField::encode(optional_chain);
+  }
   CallRuntime(Zone* zone, int context_index,
-              const ScopedPtrList<Expression>& arguments, int pos)
+              const ScopedPtrList<Expression>& arguments, int pos,
+              bool optional_chain)
       : Expression(pos, kCallRuntime),
         context_index_(context_index),
         function_(nullptr),
-        arguments_(arguments.ToConstVector(), zone) {}
+        arguments_(arguments.ToConstVector(), zone) {
+    bit_field_ |= IsOptionalChainLinkField::encode(optional_chain);
+  }
+
+  using IsOptionalChainLinkField = Expression::NextBitField<bool, 1>;
 
   int context_index_;
   const Runtime::Function* function_;
@@ -3084,21 +3097,23 @@ class AstNodeFactory final {
 
   CallRuntime* NewCallRuntime(Runtime::FunctionId id,
                               const ScopedPtrList<Expression>& arguments,
-                              int pos) {
+                              int pos, bool optional_chain = false) {
     return zone_->New<CallRuntime>(zone_, Runtime::FunctionForId(id), arguments,
-                                   pos);
+                                   pos, optional_chain);
   }
 
   CallRuntime* NewCallRuntime(const Runtime::Function* function,
                               const ScopedPtrList<Expression>& arguments,
-                              int pos) {
-    return zone_->New<CallRuntime>(zone_, function, arguments, pos);
+                              int pos, bool optional_chain = false) {
+    return zone_->New<CallRuntime>(zone_, function, arguments, pos,
+                                   optional_chain);
   }
 
   CallRuntime* NewCallRuntime(int context_index,
                               const ScopedPtrList<Expression>& arguments,
-                              int pos) {
-    return zone_->New<CallRuntime>(zone_, context_index, arguments, pos);
+                              int pos, bool optional_chain = false) {
+    return zone_->New<CallRuntime>(zone_, context_index, arguments, pos,
+                                   optional_chain);
   }
 
   UnaryOperation* NewUnaryOperation(Token::Value op,

@@ -5012,9 +5012,9 @@ void BytecodeGenerator::VisitProperty(Property* expr) {
 }
 
 void BytecodeGenerator::VisitArguments(const ZonePtrList<Expression>* args,
-                                       RegisterList* arg_regs) {
+                                       RegisterList* arg_regs, int start_pos) {
   // Visit arguments.
-  for (int i = 0; i < static_cast<int>(args->length()); i++) {
+  for (int i = start_pos; i < static_cast<int>(args->length()); i++) {
     VisitAndPushIntoRegisterList(args->at(i), arg_regs);
   }
 }
@@ -5319,14 +5319,28 @@ void BytecodeGenerator::VisitCallNew(CallNew* expr) {
 }
 
 void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
+  int start_pos = 0;
+  RegisterList args = register_allocator()->NewGrowableRegisterList();
+
+  // Optional spread calls like f?.(...args, more_arg) are rewritten to
+  // Reflect.apply(f, ...args, more_arg). The first argument is the callee.
+  if (expr->is_optional_chain_link()) {
+    DCHECK_NOT_NULL(optional_chaining_null_labels_);
+    VisitAndPushIntoRegisterList(expr->arguments()->at(0), &args);
+    Register callee = args.first_register();
+    int right_range =
+        AllocateBlockCoverageSlotIfEnabled(expr, SourceRangeKind::kRight);
+    builder()->LoadAccumulatorWithRegister(callee).JumpIfUndefinedOrNull(
+        optional_chaining_null_labels_->New());
+    BuildIncrementBlockCoverageCounterIfEnabled(right_range);
+    start_pos = 1;
+  }
+
+  VisitArguments(expr->arguments(), &args, start_pos);
+
   if (expr->is_jsruntime()) {
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
-    VisitArguments(expr->arguments(), &args);
     builder()->CallJSRuntime(expr->context_index(), args);
   } else {
-    // Evaluate all arguments to the runtime call.
-    RegisterList args = register_allocator()->NewGrowableRegisterList();
-    VisitArguments(expr->arguments(), &args);
     Runtime::FunctionId function_id = expr->function()->function_id;
     builder()->CallRuntime(function_id, args);
   }

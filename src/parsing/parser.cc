@@ -3395,9 +3395,9 @@ Expression* Parser::SpreadCall(Expression* function,
       VariableProxy* obj = factory()->NewVariableProxy(temp);
       Assignment* assign_obj = factory()->NewAssignment(
           Token::ASSIGN, obj, function->AsProperty()->obj(), kNoSourcePosition);
-      function =
-          factory()->NewProperty(assign_obj, function->AsProperty()->key(),
-                                 kNoSourcePosition, optional_chain);
+      function = factory()->NewProperty(
+          assign_obj, function->AsProperty()->key(), kNoSourcePosition,
+          function->AsProperty()->is_optional_chain_link());
       args.Add(function);
       obj = factory()->NewVariableProxy(temp);
       args.Add(obj);
@@ -3408,7 +3408,8 @@ Expression* Parser::SpreadCall(Expression* function,
     args.Add(factory()->NewUndefinedLiteral(kNoSourcePosition));
   }
   args.Add(ArrayLiteralFromListWithSpread(args_list));
-  return factory()->NewCallRuntime(Context::REFLECT_APPLY_INDEX, args, pos);
+  return factory()->NewCallRuntime(Context::REFLECT_APPLY_INDEX, args, pos,
+                                   optional_chain);
 }
 
 Expression* Parser::SpreadCallNew(Expression* function,
