@@ -62,7 +62,7 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
  */
 template <typename T>
 class MakeGarbageCollectedTraitBase
-    : private internal::MakeGarbageCollectedTraitInternal {
+    : public internal::MakeGarbageCollectedTraitInternal {
  private:
   static_assert(internal::IsGarbageCollectedType<T>::value,
                 "T needs to be a garbage collected object");
@@ -114,10 +114,11 @@ class MakeGarbageCollectedTraitBase
    *
    * \param payload The base pointer the object is allocated at.
    */
-  static void MarkObjectAsFullyConstructed(const void* payload) {
-    internal::MakeGarbageCollectedTraitInternal::MarkObjectAsFullyConstructed(
-        payload);
-  }
+  // using MakeGarbageCollectedTraitInternal::MarkObjectAsFullyConstructed;
+  // static void MarkObjectAsFullyConstructed(const void* payload) {
+  //   internal::MakeGarbageCollectedTraitInternal::MarkObjectAsFullyConstructed(
+  //       payload);
+  // }
 };
 
 /**
@@ -160,12 +161,15 @@ struct AdditionalBytes {
 template <typename T>
 class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
  public:
+  using internal::MakeGarbageCollectedTraitInternal::
+      MarkObjectAsFullyConstructed;
+
   template <typename... Args>
   static T* Call(AllocationHandle& handle, Args&&... args) {
     void* memory =
         MakeGarbageCollectedTraitBase<T>::Allocate(handle, sizeof(T));
     T* object = ::new (memory) T(std::forward<Args>(args)...);
-    MakeGarbageCollectedTraitBase<T>::MarkObjectAsFullyConstructed(object);
+    MarkObjectAsFullyConstructed(object);
     return object;
   }
 
@@ -175,7 +179,7 @@ class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
     void* memory = MakeGarbageCollectedTraitBase<T>::Allocate(
         handle, sizeof(T) + additional_bytes.value);
     T* object = ::new (memory) T(std::forward<Args>(args)...);
-    MakeGarbageCollectedTraitBase<T>::MarkObjectAsFullyConstructed(object);
+    MarkObjectAsFullyConstructed(object);
     return object;
   }
 };
