@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "548367d4_970b760e",
+        "filename": "tools/bash-completion.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-16T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3bfc81_a8dc53e7",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "c3385effa68a83a3560cec7f5d367bcb38e75ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b48bfbf1_76cf19fe",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3fee61_3f1dcc10",
+        "filename": "tools/bash-completion.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-16T12:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48bfbf1_76cf19fe",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "c3385effa68a83a3560cec7f5d367bcb38e75ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b38440_40236009",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-03-16T09:59:23Z",
       "side": 1,
       "message": "I think you need a bail out that says:\n\nelif [ $have_args -eq 1 ]; then\n  break\nfi\n\nOtherwise if I write:\n\ngdb -args foo d8\n\nit will give d8 completions.\n\nAt which point, it\u0027s probably easier to wrap the final 3 elif-blocks in a single:\nelif [ $have_args -eq 1 ]; then",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 8
+      },
+      "revId": "c3385effa68a83a3560cec7f5d367bcb38e75ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c625bfe_b650cbb6",
+        "filename": "tools/bash-completion.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-16T12:48:30Z",
+      "side": 1,
+      "message": "Done.\n\nI was aware of the limitation you pointed out, but figured it was good enough. Changed it now to require our binaries to come right after `-args`.",
+      "parentUuid": "37b38440_40236009",
       "range": {
         "startLine": 108,
         "startChar": 5,
