@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accd1b46_ddbe7b69",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-03-16T17:08:05Z",
+      "side": 1,
+      "message": "This isn\u0027t really necessary anymore; you can just use direct comparisons rather than these IsInRange* functions.",
+      "revId": "9ea8ebfed72dc7bf5edce6350bccf3533db8ef45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
