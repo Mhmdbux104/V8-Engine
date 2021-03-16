@@ -1698,6 +1698,15 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
+    int stack_decrement = 0;
+    // Skip padding slots for Wasm.
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      int param_slots = static_cast<int>(arguments->size());
+      const int padding = RoundUp(param_slots, kAlignmentInSlots) - param_slots;
+      stack_decrement += padding * kSystemPointerSize;
+    }
     // Push any stack arguments.
     int stack_decrement = 0;
     for (PushParameter input : base::Reversed(*arguments)) {

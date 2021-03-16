@@ -3147,6 +3147,9 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ addq(current_int_param_slot, Immediate(kSystemPointerSize));
   __ addq(current_float_param_slot, Immediate(kSystemPointerSize));
 
+  // Optional padding!
+  __ andq(rsp, Immediate(-kSimd128Size));
+
   // -------------------------------------------
   // Final stack parameters loop.
   // -------------------------------------------
