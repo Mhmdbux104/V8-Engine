@@ -45,18 +45,16 @@ void GlobalSafepoint::EnterSafepointScope() {
     LocalHeap::ThreadState expected = local_heap->state_relaxed();
 
     while (true) {
-      CHECK(expected == LocalHeap::ThreadState::Parked ||
-            expected == LocalHeap::ThreadState::Running);
-      LocalHeap::ThreadState new_state =
-          expected == LocalHeap::ThreadState::Parked
-              ? LocalHeap::ThreadState::ParkedSafepoint
-              : LocalHeap::ThreadState::SafepointRequested;
+      CHECK(expected == LocalHeap::kParked || expected == LocalHeap::kRunning);
+      LocalHeap::ThreadState new_state = expected == LocalHeap::kParked
+                                             ? LocalHeap::kParkedSafepoint
+                                             : LocalHeap::kSafepointRequested;
 
       if (local_heap->state_.compare_exchange_strong(expected, new_state)) {
-        if (expected == LocalHeap::ThreadState::Running) {
+        if (expected == LocalHeap::kRunning) {
           running++;
         } else {
-          CHECK_EQ(expected, LocalHeap::ThreadState::Parked);
+          CHECK_EQ(expected, LocalHeap::kParked);
         }
         break;
       }
@@ -85,9 +83,9 @@ void GlobalSafepoint::LeaveSafepointScope() {
     // to be waked up before the main thread can start the next safepoint.
 
     LocalHeap::ThreadState old_state =
-        local_heap->state_.exchange(LocalHeap::ThreadState::Parked);
-    CHECK(old_state == LocalHeap::ThreadState::ParkedSafepoint ||
-          old_state == LocalHeap::ThreadState::Safepoint);
+        local_heap->state_.exchange(LocalHeap::kParked);
+    CHECK(old_state == LocalHeap::kParkedSafepoint ||
+          old_state == LocalHeap::kSafepoint);
   }
 
   barrier_.Disarm();
