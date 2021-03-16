@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27674d0e_60db8cb6",
+        "filename": "test/unittests/heap/cppgc/compactor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-16T17:13:06Z",
+      "side": 0,
+      "message": "This test is not possible anymore since we can\u0027t cancel (due to non-empty stack) when forcing compaction for testing.",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 47
+      },
+      "revId": "f80b29204ccba5953307139c8ad3c304b2554fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

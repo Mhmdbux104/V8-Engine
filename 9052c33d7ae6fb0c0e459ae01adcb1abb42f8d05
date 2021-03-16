@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f906f32a_0b4c22fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-16T17:13:06Z",
+      "side": 1,
+      "message": "Now the CL noly fixes the for testing flag issue.",
+      "revId": "9052c33d7ae6fb0c0e459ae01adcb1abb42f8d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
