@@ -29,6 +29,18 @@ bool JumpTableAssembler::EmitJumpSlot(Address target) {
   return true;
 }
 
+void JumpTableAssembler::EmitFarBuiltinJumpSlot(int builtin_entry_slot_offset) {
+  // 4 bytes
+  movq(kScratchRegister, Operand(rbp, WasmFrameConstants::kWasmInstanceOffset));
+  // 4 bytes
+  movq(kScratchRegister,
+       FieldOperand(kScratchRegister, WasmInstanceObject::kIsolateRootOffset));
+  // 6 bytes
+  jmp(Operand(kScratchRegister, builtin_entry_slot_offset));
+  // 1 byte
+  Nop(1);
+}
+
 void JumpTableAssembler::EmitFarJumpSlot(Address target) {
   Label data;
   int start_offset = pc_offset();

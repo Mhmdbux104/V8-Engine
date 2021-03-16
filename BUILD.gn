@@ -343,6 +343,7 @@ if (v8_enable_heap_sandbox == "") {
 }
 if (v8_enable_short_builtin_calls == "") {
   v8_enable_short_builtin_calls = false
+  v8_enable_short_builtin_calls = v8_enable_pointer_compression
 }
 assert(!v8_enable_short_builtin_calls || v8_enable_pointer_compression,
        "Short builtin calls feature requires pointer compression")
