@@ -41,6 +41,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "930194aa_0083e4eb",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-16T17:00:42Z",
+      "side": 1,
+      "message": "This predicate depends on object\u0027s map, you\u0027d have to do something like\n  new_map.is_dictionary_map()\ninstead.",
+      "range": {
+        "startLine": 4430,
+        "startChar": 49,
+        "endLine": 4430,
+        "endChar": 76
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919f8aa5_cd6c1307",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-16T17:00:42Z",
+      "side": 1,
+      "message": "These getters expect object to have a dictionary map (at least via DCHECK).",
+      "range": {
+        "startLine": 4447,
+        "startChar": 22,
+        "endLine": 4447,
+        "endChar": 51
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00e6cd64_48b578e4",
