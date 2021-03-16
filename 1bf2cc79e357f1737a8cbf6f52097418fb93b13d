@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1bf2cc79e357f1737a8cbf6f52097418fb93b13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ee419a_99ac0b12",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-16T13:41:32Z",
+      "side": 1,
+      "message": "nit: no need for parentheses.",
+      "revId": "1bf2cc79e357f1737a8cbf6f52097418fb93b13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
