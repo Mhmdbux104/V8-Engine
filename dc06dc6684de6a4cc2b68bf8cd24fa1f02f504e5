@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e7ca8d_09f44e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-03-16T20:00:48Z",
+      "side": 1,
+      "message": "Hello,\n\nI know that this CL isn\u0027t yet open for review, but I\u0027d like to add my feedback so I don\u0027t forget later. Microsoft uses V8 in several programs, but I\u0027ll just talk about the Edge browser since it\u0027s the one I\u0027m most familiar with. Edge needs to work on any computer that runs a supported version of Windows, and Windows doesn\u0027t require SSE3. Thus far, we\u0027ve avoided forking V8 or floating patches on it, but this change would force us to diverge. I know that V8 supports a wider variety of architectures and build configurations than Chromium does, because it has many embedders other than Chromium, so I think there is some precedent for this request: would you consider leaving this code for non-SSE3 machines in place?\n\nAlso, have there been any public discussions or announcements regarding this change? I checked the v8-dev and v8-users groups and didn\u0027t see anything. I doubt we\u0027re the only embedder that has different hardware support requirements than Chrome.\n\nThanks for your consideration.",
+      "revId": "dc06dc6684de6a4cc2b68bf8cd24fa1f02f504e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
