@@ -230,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc181389_404777e0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-16T11:27:54Z",
+      "side": 1,
+      "message": "There is v8_control_flow_integrity, implemented so far on arm64 and that would break. (We have a bot too but I don\u0027t know if it runs sparkplug/future).",
+      "parentUuid": "c876ebab_eea49fa6",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df1a3d0_11bfbe18",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
