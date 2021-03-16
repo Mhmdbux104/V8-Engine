@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd54a58_afd368f7",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 6588,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-16T14:19:17Z",
+      "side": 0,
+      "message": "Drive-by clean-up: This has been removed recently. This builder landed later. Not sure how it has passed presubmit.",
+      "range": {
+        "startLine": 6588,
+        "startChar": 132,
+        "endLine": 6588,
+        "endChar": 162
+      },
+      "revId": "560c4002fe127c3e842e9995020952379a5f4f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
