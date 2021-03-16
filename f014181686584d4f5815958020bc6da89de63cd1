@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d89f8d3_0d5c0047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca44585_83c2281d",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b91def8_8af9db79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1581fcde_701c0798",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad6cd73_1642dbe1",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16ee96a_aabc3468",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2099ec_0b959610",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16ee96a_aabc3468",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e76910_4ccde7d5",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-03-15T14:27:28Z",
       "side": 1,
       "message": "nit: const please if possible.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8546599e_2ae102d9",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e76910_4ccde7d5",
       "revId": "f014181686584d4f5815958020bc6da89de63cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c876ebab_eea49fa6",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Thanks for pointing this out.\nWhat is the current state of CFI? is it active in any build configuration?\nIf not, I would like to address this in a follow-up.",
+      "parentUuid": "cff8809a_b45ccaf7",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df1a3d0_11bfbe18",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
@@ -151,6 +241,24 @@
       "writtenOn": "2021-03-15T14:27:28Z",
       "side": 1,
       "message": "Suggestion: Get the builtin Code object and check against the builtin_index instead of repeating range checks. See TryLookupCode.",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388bc4a3_e04c1b1d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df1a3d0_11bfbe18",
       "revId": "f014181686584d4f5815958020bc6da89de63cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed7451be_739fb397",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Interesting question.\nMy thought on this: SP generated code is a 1:1 mapping to bytecodes, so current/next \u0027bytecode\u0027 makes sense also in SP code.\nIndependent of my opinion, the flag description for --trace-baseline-exec (\"trace the bytecodes executed by the baseline code\"), indicates that \u0027bytecode\u0027 in the SP world is accepted terminology.",
+      "parentUuid": "b47b6638_caa73950",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4980591c_4802d4df",
         "filename": "src/objects/code.h",
         "patchSetId": 3
@@ -191,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c8899a2_4661e5da",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Correct, the existing related builtins are the ones you mentioned.\n\nHowever I disagree, that the concepts are different.\nNote: is_interpreter_trampoline() checks for InterpreterEntryTrampoline, InterpreterEnterBytecodeDispatch or InterpreterEnterBytecodeAdvance. Which makes sense, since all 3 builtins are trampolines to the interpreter.\nSo I think the name is_baseline_trampoline_builtin() is consistent with is_interpreter_trampoline_builtin(), but to match it 1:1 is_baseline_trampoline_builtin() should also check for BaselineOutOfLinePrologue (making is_baseline_prologue() obsolete).\n\nIf your comment is more about the naming of \u0027BaselineEntryTrampoline\u0027 and \u0027BaselineEnterNextBytecode\u0027, you are right that \u0027BaselineEntryTrampoline\u0027 is not the same as \u0027InterpreterEntryTrampoline\u0027.\n\u0027BaselineEntryTrampoline\u0027 corresponds to \u0027InterpreterEnterBytecodeDispatch\u0027.\nChanging the name to \u0027BaselineEnterBytecodeDispatch\u0027 makes no sense IMO, since there is no dispatch.\nI think \u0027BaselineEnterAtBytecode\u0027 (instead of BaselineEntryTrampoline) and BaselineEnterAtNextBytecode\u0027 (instead of BaselineEnterNextBytecode) are good names describing the functions. And I think those names for the respective Interpreter functions would also be fitting. But changing the existing, well known names for the interpreter might be too obtrusive?",
+      "parentUuid": "4980591c_4802d4df",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e354c1e_d6277ca7",
         "filename": "src/objects/code.h",
         "patchSetId": 3
@@ -202,6 +346,24 @@
       "writtenOn": "2021-03-15T14:27:28Z",
       "side": 1,
       "message": "Seems worth a short comment describing \u0027end of bytecode\u0027 and why we need it (\u003d deopting to the next bytecode).\n\nJust curious, how to you handle deopting jumps (where the next bytecode isn\u0027t current_offset+1)?",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d741807_a7546314",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-16T10:28:44Z",
+      "side": 1,
+      "message": "Comment added.\n\nAbout handling deopting jumps: This cannot happen? We only continue at the end of the current bytecode for lazy deopts or non-topmost frames.  IIUC lazy deopts can only be triggered by a function that we call (i.e. the current bytecode for the function to deopt lazily is always some sort of call). And for non-topmost frames, the currently executed bytecode is also always some sort of call (otherwise the frame can only be topmost). Am I overlooking something?",
+      "parentUuid": "1e354c1e_d6277ca7",
       "revId": "f014181686584d4f5815958020bc6da89de63cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
