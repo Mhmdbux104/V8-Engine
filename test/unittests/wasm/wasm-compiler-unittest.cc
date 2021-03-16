@@ -95,15 +95,15 @@ TEST_F(WasmCallDescriptorTest, Regress_1174500) {
   EXPECT_EQ(MachineType::Float32(), last_param.GetType());
   EXPECT_EQ(-1, last_param.GetLocation());
 
-  // The stack return slot should be right above our last parameter, and any
-  // argument padding slots. The return slot itself should not be padded.
-  const int padding = ShouldPadArguments(1);
-  const int first_return_slot = -1 - (padding + 1);
+  // The stack return slot should be right above our last parameter, plus 1
+  // argument padding slot. The return slot itself should not be padded.
+  constexpr int kPadding = 1;
+  constexpr int kFirstReturnSlot = -1 - (kPadding + 1);
   compiler::LinkageLocation return_location =
       desc->GetReturnLocation(kReturns - 1);
   EXPECT_TRUE(return_location.IsCallerFrameSlot());
   EXPECT_EQ(MachineType::Simd128(), return_location.GetType());
-  EXPECT_EQ(first_return_slot, return_location.GetLocation());
+  EXPECT_EQ(kFirstReturnSlot, return_location.GetLocation());
 }
 
 }  // namespace wasm
