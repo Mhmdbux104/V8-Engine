@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc5ffed_89c66fed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2021-03-16T12:22:55Z",
+      "side": 1,
+      "message": "I\u0027ve been doing some benchmarking and seeing where v8/node performance lags behind native. I\u0027ve ported over a bunch of benchmarks from the llvm test suite and found that the bullet physics engine runs particularly poorly and missing fcsel support is one of the causes. This gives a 2-3% speedup depending on the core.",
+      "parentUuid": "ef68870d_1890fa43",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e3ecdee_98c2ea82",
