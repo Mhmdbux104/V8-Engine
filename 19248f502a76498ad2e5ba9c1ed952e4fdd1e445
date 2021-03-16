@@ -79,6 +79,30 @@
       },
       "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1044498_d029a939",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5326,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-16T16:19:05Z",
+      "side": 1,
+      "message": "I like that suggestion. Ideally ideally the parser code itself should discourage folks from writing transformations that output CallRuntime nodes in the future. Let me give this a think.",
+      "parentUuid": "a872dcf5_337420d6",
+      "range": {
+        "startLine": 5325,
+        "startChar": 0,
+        "endLine": 5326,
+        "endChar": 75
+      },
+      "revId": "19248f502a76498ad2e5ba9c1ed952e4fdd1e445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
