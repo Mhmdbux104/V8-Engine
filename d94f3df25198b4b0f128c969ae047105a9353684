@@ -67,6 +67,69 @@
       "message": "Ping. :) Please let me know if you have any question.",
       "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6674f25e_964d1bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-03-17T13:52:19Z",
+      "side": 1,
+      "message": "Thanks for the offline discussion, LGTM % some questions/comments.",
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d025a4b_be4b12e0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-03-17T13:52:19Z",
+      "side": 1,
+      "message": "Maybe we can have a map from TLLR to this slot? The map would be sparse, and we wouldn\u0027t have to add the field here.",
+      "range": {
+        "startLine": 810,
+        "startChar": 6,
+        "endLine": 810,
+        "endChar": 37
+      },
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15686d10_54eaf4a9",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-03-17T13:52:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment that we are doing this for simplicity at every instruction (instead of once) since this case seems to be rare.",
+      "range": {
+        "startLine": 1786,
+        "startChar": 8,
+        "endLine": 1786,
+        "endChar": 77
+      },
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
