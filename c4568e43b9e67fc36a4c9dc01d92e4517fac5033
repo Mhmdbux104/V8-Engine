@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ee5d5b_0a425bfb",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-17T13:45:02Z",
+      "side": 0,
+      "message": "How about we only strip platform from the deps here. The main idea is to avoid the HeapBase dependency and only keep what is necessary. I think this was well done so far. (With exception of a few back refs.)",
+      "range": {
+        "startLine": 534,
+        "startChar": 46,
+        "endLine": 534,
+        "endChar": 54
+      },
+      "revId": "c4568e43b9e67fc36a4c9dc01d92e4517fac5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e73b312_11106f04",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-17T13:45:02Z",
+      "side": 0,
+      "message": "Scopes could have actually reffered to stats_collector_.",
+      "range": {
+        "startLine": 544,
+        "startChar": 60,
+        "endLine": 544,
+        "endChar": 75
+      },
+      "revId": "c4568e43b9e67fc36a4c9dc01d92e4517fac5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
