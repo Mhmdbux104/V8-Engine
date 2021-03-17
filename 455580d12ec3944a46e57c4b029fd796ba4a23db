@@ -16,6 +16,64 @@
       "message": "It turns out building an array literal in BytecodeGenerator without an Expression generates less efficient bytecode than building an array with an Expression. Something to do with boilerplates. Leszek, do you think this is acceptable for the cleaner architecture? FWIW, this bytecode now mirrors the bytecode generated for super(...spread).\n\nIncidentally it also lets us fix some cases of a 3-year old bug with direct eval + spread.",
       "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f6806d_efb4a116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T09:28:20Z",
+      "side": 1,
+      "message": "I generally like this, comments inline. Also, +Ross.",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc1a896_8b96e564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T09:28:20Z",
+      "side": 1,
+      "message": "Interesting; it\u0027d be a shame to pessimise performance here. I suppose there\u0027s nothing _really_ stopping the bytecode generator from allocating its own ArrayLiteral, and with it, its own boilerplate. +Ross for thoughts.",
+      "parentUuid": "772164d3_ffe150cb",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc94030_423635f8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T09:28:20Z",
+      "side": 1,
+      "message": "nit: this could be a method on CallExpr.",
+      "range": {
+        "startLine": 5031,
+        "startChar": 6,
+        "endLine": 5031,
+        "endChar": 24
+      },
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
