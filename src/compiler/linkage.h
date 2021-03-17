@@ -294,8 +294,15 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // Returns {true} if this descriptor is a call to a WebAssembly function.
   bool IsWasmFunctionCall() const { return kind_ == kCallWasmFunction; }
 
-  // Returns {true} if this descriptor is a call to a WebAssembly function.
+  // Returns {true} if this descriptor is a call to a WebAssembly import
+  // wrapper.
   bool IsWasmImportWrapper() const { return kind_ == kCallWasmImportWrapper; }
+
+  // Returns {true} if this descriptor is a call to a WebAssembly function or
+  // import wrapper.
+  bool IsInternalWasmCall() const {
+    return kind_ == kCallWasmFunction || kind_ == kCallWasmImportWrapper;
+  }
 
   // Returns {true} if this descriptor is a call to a Wasm C API function.
   bool IsWasmCapiFunction() const { return kind_ == kCallWasmCapiFunction; }

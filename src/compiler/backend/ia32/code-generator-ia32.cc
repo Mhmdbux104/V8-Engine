@@ -4588,7 +4588,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
 //                                            ^ esp                        ^ ebp
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  auto call_descriptor = linkage()->GetIncomingDescriptor();
+  auto* call_descriptor = linkage()->GetIncomingDescriptor();
   const RegList saves = call_descriptor->CalleeSavedRegisters();
   if (saves != 0) {  // Save callee-saved registers.
     DCHECK(!info()->is_osr());
@@ -4598,6 +4598,10 @@ void CodeGenerator::FinishFrame(Frame* frame) {
       ++pushed;
     }
     frame->AllocateSavedCalleeRegisterSlots(pushed);
+  }
+
+  if (call_descriptor->IsInternalWasmCall()) {
+    frame->AlignFrame(kSimd128Size);
   }
 }
 
@@ -4798,10 +4802,17 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
   } else if (additional_pop_count->IsImmediate()) {
-    Register scratch_reg = ecx;
-    int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-    size_t pop_size = (parameter_slots + additional_count) * kSystemPointerSize;
+    DCHECK_EQ(Constant::kInt32, g.ToConstant(additional_pop_count).type());
+    const int additional_count = g.ToConstant(additional_pop_count).ToInt32();
+    int total_slots = parameter_slots + additional_count;
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      total_slots = RoundUp(total_slots, kAlignmentInSlots);
+    }
+    size_t pop_size = total_slots * kSystemPointerSize;
     CHECK_LE(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
+    const Register scratch_reg = ecx;
     __ Ret(static_cast<int>(pop_size), scratch_reg);
   } else {
     Register pop_reg = g.ToRegister(additional_pop_count);

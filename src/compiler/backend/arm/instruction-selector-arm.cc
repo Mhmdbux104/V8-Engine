@@ -1698,8 +1698,15 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
-    // Push any stack arguments.
     int stack_decrement = 0;
+    // Skip padding slots for Wasm.
+    if (call_descriptor->IsInternalWasmCall()) {
+      const int param_slots = static_cast<int>(arguments->size());
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      const int padding = RoundUp(param_slots, kAlignmentInSlots) - param_slots;
+      stack_decrement = padding * kSystemPointerSize;
+    }
+    // Push any stack arguments.
     for (PushParameter input : base::Reversed(*arguments)) {
       stack_decrement += kSystemPointerSize;
       // Skip any alignment holes in pushed nodes.

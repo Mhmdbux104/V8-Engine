@@ -3707,7 +3707,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
 }
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  auto call_descriptor = linkage()->GetIncomingDescriptor();
+  auto* call_descriptor = linkage()->GetIncomingDescriptor();
 
   const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
   if (saves_fp != 0) {
@@ -3727,6 +3727,10 @@ void CodeGenerator::FinishFrame(Frame* frame) {
   if (saves != 0) {
     // Save callee-saved registers.
     frame->AllocateSavedCalleeRegisterSlots(base::bits::CountPopulation(saves));
+  }
+
+  if (call_descriptor->IsInternalWasmCall()) {
+    frame->AlignFrame(kSimd128Size);
   }
 }
 
@@ -3946,8 +3950,14 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     __ Drop(argc_reg);
   } else if (additional_pop_count->IsImmediate()) {
     DCHECK_EQ(Constant::kInt32, g.ToConstant(additional_pop_count).type());
-    int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-    __ Drop(parameter_slots + additional_count);
+    const int additional_count = g.ToConstant(additional_pop_count).ToInt32();
+    int total_slots = parameter_slots + additional_count;
+    if (call_descriptor->IsWasmFunctionCall() ||
+        call_descriptor->IsWasmImportWrapper()) {
+      constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+      total_slots = RoundUp(total_slots, kAlignmentInSlots);
+    }
+    __ Drop(total_slots);
   } else if (parameter_slots == 0) {
     __ Drop(g.ToRegister(additional_pop_count));
   } else {

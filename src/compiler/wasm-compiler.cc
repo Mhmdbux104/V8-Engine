@@ -8024,7 +8024,9 @@ CallDescriptor* GetWasmCallDescriptor(
         kJSFunctionRegister.code(), MachineType::TaggedPointer()));
   }
 
-  int parameter_slots = AddArgumentPaddingSlots(params.NumStackSlots());
+  // Wasm frames are aligned to SIMD size by padding arguments.
+  constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+  int parameter_slots = RoundUp(params.NumStackSlots(), kAlignmentInSlots);
 
   // Add return location(s).
   LinkageLocationAllocator rets(wasm::kGpReturnRegisters,
@@ -8125,7 +8127,9 @@ CallDescriptor* ReplaceTypeInCallDescriptorWith(
         kJSFunctionRegister.code(), MachineType::TaggedPointer()));
   }
 
-  int parameter_slots = AddArgumentPaddingSlots(params.NumStackSlots());
+  // Wasm frames are aligned to SIMD size by padding arguments.
+  constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+  int parameter_slots = RoundUp(params.NumStackSlots(), kAlignmentInSlots);
 
   LinkageLocationAllocator rets(wasm::kGpReturnRegisters,
                                 wasm::kFpReturnRegisters, parameter_slots);
