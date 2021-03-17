@@ -100,6 +100,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b08f33a_16fa0af4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "I guess this should be the first statement before doing any work?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 3
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5e61d9_6b54f823",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "future work: sorry, random side comments: this should probably be directly \n\n  SerializeString(export_name, string_id);\n\nand avoid needless conversions.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 29
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b89c5b_410fe865",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "future work: runtime call stats?",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 3
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2c5401_43cc3dbe",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "no longer needed",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 58
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4d6bb0_01ce2217",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "future work: maybe we should systematically enforce upper bounds on input data to prevent potential overflows from corrupted input data\n\n ReadUint32\u003ckVariableLimit\u003e(deserializer)\n\nProbably the only valid unbound ReadUint32 is for IDs.",
+      "range": {
+        "startLine": 538,
+        "startChar": 9,
+        "endLine": 538,
+        "endChar": 49
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a7715d_89b919b4",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -169,6 +284,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d31a153_2b234161",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "missing error handling?",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 60
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f298150_680ee392",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "\"V8_WARN_UNUSED_RESULT bool\" since the callers should also handle errors",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 4
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6105b7a4_2ff85b9e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "Might warrant adding a ReadByte, for performance (and not wasting this single bit for the varint encoding)",
+      "range": {
+        "startLine": 764,
+        "startChar": 20,
+        "endLine": 764,
+        "endChar": 30
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3bf674_fa7fa6c9",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "here and below:\n\n  return false",
+      "range": {
+        "startLine": 766,
+        "startChar": 4,
+        "endLine": 766,
+        "endChar": 10
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b898a5f_b3413573",
         "filename": "src/web-snapshot/web-snapshot.h",
         "patchSetId": 4
@@ -185,6 +392,29 @@
         "startChar": 7,
         "endLine": 143,
         "endChar": 25
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b9ca76_3c145474",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T18:32:25Z",
+      "side": 1,
+      "message": "future-work: depending on the memory impact these should probably be Handle\u003cFixedArray\u003e or so, at least for the ones that don\u0027t grow anymore after initial bulk-deserialization.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 41
       },
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
