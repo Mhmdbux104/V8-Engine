@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac5360d_945c3e9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "I\u0027m confused, is it? It looks enabled through BUILD.gn for ptr cmpr.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c2eaef9d_327e8236",
@@ -14,6 +31,211 @@
       "writtenOn": "2021-03-16T21:39:53Z",
       "side": 1,
       "message": "Jakob, PTAL @ src/shapshot\nUlan, PTAL @ src/heap",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8628ee3d_6bd2c525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "I did a full review since it mostly changes areas I\u0027m responsible for.",
+      "parentUuid": "c2eaef9d_327e8236",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d60129f_1502dcef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "As a permanent change I wouldn\u0027t be happy with this, but lgtm as a temporary solution since it has such positive perf impact on some platforms. Please keep a good path for a future revert in mind.\n\nLGTM with comments and % the red bot.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbcb96f_47d1a884",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "embedded",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dfb880_130198a0",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "The name is confusing; is this an address or a hash? `PcAddressForHashing` implies address, `hash` implies hash.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f893a4a2_81c6b852",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "Should be moved to line 22?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312d6f0a_c38ed125",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fe1675_1de4138b",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "Like in the previous CL, does this ever happen?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec184d9_2f1be23c",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "Not too happy about these additions, especially as additional overloads of the above. I\u0027m okay with it since we plan to remove them soonish. Could you add a TODO for that?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ce72e5_98882c25",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "This one is nice though, looks like a common pattern from all the callsites. 👍",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80a3860_e114031f",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "Same q here and below.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabc73e6_34dc5013",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "nit: `return cond`",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e21277_f1e91621",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T07:36:33Z",
+      "side": 1,
+      "message": "Please clarify, what\u0027s a \u0027hashable value\u0027? Also please move this down next to \u0027AddressForHashing\u0027.",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
