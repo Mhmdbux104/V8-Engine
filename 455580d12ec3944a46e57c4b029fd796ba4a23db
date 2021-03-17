@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b10d8a57_22ef980b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T20:41:17Z",
+      "side": 1,
+      "message": "That should work. I think I had confused myself combining your suggestion + Leszek\u0027s, and was working off the constraint that there should be a single VisitArguments for the argument list.",
+      "parentUuid": "932f14c0_f5816958",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70fb477c_5c112b0d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
