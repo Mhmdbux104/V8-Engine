@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "c3704e6582d4a876d76df2a96798055e8d972ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd7bb0c_83603ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-17T11:53:02Z",
+      "side": 1,
+      "message": "LGTM with one suggestion.",
+      "revId": "c3704e6582d4a876d76df2a96798055e8d972ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ff80bf_09f91659",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-17T11:53:02Z",
+      "side": 1,
+      "message": "Can\u0027t we just call Load16BitExceptionValue here (and 5 lines below)?",
+      "revId": "c3704e6582d4a876d76df2a96798055e8d972ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
