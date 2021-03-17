@@ -16,6 +16,23 @@
       "message": "@Georg: Thanks for the review. I hope my explanations are enough. There is still one pending question.",
       "revId": "c8e50b1e0df67eb4a3fc365fa4995fb9ed063330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60f7414_4f036ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T11:46:22Z",
+      "side": 1,
+      "message": "Thanks for the reviews. I will submit soon.",
+      "revId": "c8e50b1e0df67eb4a3fc365fa4995fb9ed063330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
