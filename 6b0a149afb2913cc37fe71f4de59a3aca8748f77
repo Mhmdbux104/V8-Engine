@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e4d1b_8e4bd014",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba5daf9_0e244d32",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23252ec_8f13f558",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-17T10:34:35Z",
       "side": 1,
       "message": "In some other cases we try to quit early here:\n\n  // If we do not know anything about the predecessor, do not propagate just\n  // yet because we will have to recompute anyway once we compute the\n  // predecessor.\n  if (!reduced_.Get(branch)) {\n    return NoChange();\n  }",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d214969_d8862e12",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23252ec_8f13f558",
       "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d8be54f_b989383d",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "For MergeControToEnd: TrapIf/Unless are not permitted as graph terminators. Should we add them to the graph terminator list?\nFor Replace(dead)()): The trap itself cannot be reduced to dead() since it still needs to trap. Its control outputs are dead though.",
+      "parentUuid": "bbaf1366_bec8e70a",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36ac2565_c01e6236",
         "filename": "src/compiler/branch-elimination.cc",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2021-03-17T10:34:35Z",
       "side": 1,
       "message": "Is this needed? If you add it here then I would even call this function in ReduceTrap for uniformity.",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ddf43c_fd79c19e",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "This is needed because traps cannot be marked as safety checks, and this function can be called down the line from another {node}. For the same reason it makes no sense to call it from ReduceTrap.",
+      "parentUuid": "36ac2565_c01e6236",
       "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2021-03-17T10:34:35Z",
       "side": 1,
       "message": "Same comments as above.",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b693c3c4_3197461d",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd264d7a_c24e4cf1",
       "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fa31cb_117c559e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-17T10:53:13Z",
+      "side": 1,
+      "message": "@Georg: Thanks for the review. I hope my explanations are enough. There is still one pending question.",
+      "revId": "c8e50b1e0df67eb4a3fc365fa4995fb9ed063330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
