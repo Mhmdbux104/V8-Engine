@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa5d1c8d_20b26946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T19:41:06Z",
+      "side": 1,
+      "message": "Ack, follow up it is.",
+      "parentUuid": "127de5a8_38580a93",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbc94030_423635f8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -126,6 +144,30 @@
       "side": 1,
       "message": "+1, and if possible, only do the loop if we know we have a Spread argument (assuming that\u0027s possible to know ahead of time?)",
       "parentUuid": "dbc94030_423635f8",
+      "range": {
+        "startLine": 5031,
+        "startChar": 6,
+        "endLine": 5031,
+        "endChar": 24
+      },
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b07797_f1a9b462",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T19:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4f8a47_9009bdf3",
       "range": {
         "startLine": 5031,
         "startChar": 6,
@@ -173,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b007c3c_6de954fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T19:41:06Z",
+      "side": 1,
+      "message": "Ross: That pushes the complexity into BuildCreateArrayLiteral, as that would need to have a new mode where it takes a RegisterList of the already visited arguments. That might be preferable to the complexity in Call, but I feel like it\u0027s a wash. I\u0027ll try it out.\n\nLeszek: I don\u0027t see how to make that work -- the %reflect_apply path currently doesn\u0027t give each argument a register; it builds an array literal. I think the only merge story that works here is Ross\u0027s idea of emitting a bunch of register moves.",
+      "parentUuid": "dfc35296_69b9a370",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70fb477c_5c112b0d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -184,6 +244,30 @@
       "writtenOn": "2021-03-17T10:44:24Z",
       "side": 1,
       "message": "literal",
+      "range": {
+        "startLine": 5198,
+        "startChar": 7,
+        "endLine": 5198,
+        "endChar": 14
+      },
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde23b9f_208ade37",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5198,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T19:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70fb477c_5c112b0d",
       "range": {
         "startLine": 5198,
         "startChar": 7,
