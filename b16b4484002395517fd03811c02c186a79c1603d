@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "b16b4484002395517fd03811c02c186a79c1603d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32798848_12ec6c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-03-17T06:34:38Z",
+      "side": 1,
+      "message": "Hi Clemens and Lutz,\n\nZhao Jiazhong a is mips owner, who reviewed and submitted my mips-only changes in last a few month, but this CL could not be submitted although he is still in the mips owner file and has give a LGTM.\n\nCould you help to review this CL and find out why Zhao Jiazhong could not submit it?\n\nThanks!",
+      "revId": "b16b4484002395517fd03811c02c186a79c1603d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
