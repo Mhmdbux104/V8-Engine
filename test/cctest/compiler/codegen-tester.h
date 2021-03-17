@@ -368,6 +368,22 @@ class CompareWrapper {
         return machine->Uint32LessThan();
       case IrOpcode::kUint32LessThanOrEqual:
         return machine->Uint32LessThanOrEqual();
+      case IrOpcode::kWord64Equal:
+        return machine->Word64Equal();
+      case IrOpcode::kInt64LessThan:
+        return machine->Int64LessThan();
+      case IrOpcode::kInt64LessThanOrEqual:
+        return machine->Int64LessThanOrEqual();
+      case IrOpcode::kUint64LessThan:
+        return machine->Uint64LessThan();
+      case IrOpcode::kUint64LessThanOrEqual:
+        return machine->Uint64LessThanOrEqual();
+      case IrOpcode::kFloat32Equal:
+        return machine->Float32Equal();
+      case IrOpcode::kFloat32LessThan:
+        return machine->Float32LessThan();
+      case IrOpcode::kFloat32LessThanOrEqual:
+        return machine->Float32LessThanOrEqual();
       case IrOpcode::kFloat64Equal:
         return machine->Float64Equal();
       case IrOpcode::kFloat64LessThan:
@@ -392,6 +408,38 @@ class CompareWrapper {
         return static_cast<uint32_t>(a) < static_cast<uint32_t>(b);
       case IrOpcode::kUint32LessThanOrEqual:
         return static_cast<uint32_t>(a) <= static_cast<uint32_t>(b);
+      default:
+        UNREACHABLE();
+    }
+    return false;
+  }
+
+  bool Int64Compare(int64_t a, int64_t b) {
+    switch (opcode) {
+      case IrOpcode::kWord64Equal:
+        return a == b;
+      case IrOpcode::kInt64LessThan:
+        return a < b;
+      case IrOpcode::kInt64LessThanOrEqual:
+        return a <= b;
+      case IrOpcode::kUint64LessThan:
+        return static_cast<uint64_t>(a) < static_cast<uint64_t>(b);
+      case IrOpcode::kUint64LessThanOrEqual:
+        return static_cast<uint64_t>(a) <= static_cast<uint64_t>(b);
+      default:
+        UNREACHABLE();
+    }
+    return false;
+  }
+
+  bool Float32Compare(float a, float b) {
+    switch (opcode) {
+      case IrOpcode::kFloat32Equal:
+        return a == b;
+      case IrOpcode::kFloat32LessThan:
+        return a < b;
+      case IrOpcode::kFloat32LessThanOrEqual:
+        return a <= b;
       default:
         UNREACHABLE();
     }
