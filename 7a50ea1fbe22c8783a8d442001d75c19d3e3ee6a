@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87cb2cc_9ba7b8a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "Ack. Please add the [arm64] tag.",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e3ecdee_98c2ea82",
@@ -49,6 +66,108 @@
       "writtenOn": "2021-03-16T11:04:01Z",
       "side": 1,
       "message": "Hello! This is my first patch so sorry if I\u0027ve asked for the attention of the wrong people or in the incorrect way.",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafbe6c7_4737781c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "I\u0027ve skimmed the changes and left minor comments, Georg ptal for the rest since I\u0027ll be OOO.",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ba1dee_5054d010",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "Suggest DCHECK \u003d\u003d 3 (or 4?), and simply using actual indices below.",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d66c4ac_f45058c4",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "nit: please add a trailing \u0027,\u0027 to make future diffs cleaner",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a12137_2f8d5d1e",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "Maybe we could pick up bits 18 and 19",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade9505e_b0e1f08c",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "nit: There\u0027s probably a better section than \u0027conversions\u0027 (see line 698).",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f3dad6_2fe402ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:13Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027 at sentence end",
       "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
