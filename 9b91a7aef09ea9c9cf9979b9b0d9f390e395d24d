@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbfbd08_91168b15",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T13:13:03Z",
+      "side": 1,
+      "message": "Thanks, for your suggestions, I\u0027ve implemented them now using the ConstantInDictionaryPrototypeChainDependency you suggested.\n\nOne consequence is that there are a few things now that we can\u0027t support anymore (in the presence of dictionary mode objects on the prototype, so this isn\u0027t a general regression, I just mean not being able to things that the earlier version of this CL was supporting, albeit incorrectly). For example inlining the knowledge that a property is absent if there are dictionary mode prototypes on the chain. This would require a separate form of dependency that we would have to create, which checks that a certain property was *not* added to a certain dictionary mode property. Let\u0027s leave that out for now. I\u0027ve marked all these places with TODOs.",
+      "parentUuid": "4f274915_a48bfe1a",
+      "revId": "9b91a7aef09ea9c9cf9979b9b0d9f390e395d24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f91a514_e6fc5917",
