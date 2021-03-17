@@ -87,6 +87,30 @@
       },
       "revId": "89b0e540fb0539b4b963b128b609fb25be7a2367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ec3702_6f655978",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-17T16:54:21Z",
+      "side": 1,
+      "message": "Both are fine for me.\nIn patchset 2 Sweeper remains a \"pure\" proxy and has no dependency on HeapBase.\nPatchset 3 break that, but keeps the callsites cleaner and simpler (I dislike explicitly passing platform to Sweeper::Start).\nSince we already have patchset 3, let\u0027s just go with that.",
+      "parentUuid": "b2b07b0c_67009f91",
+      "range": {
+        "startLine": 24,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "89b0e540fb0539b4b963b128b609fb25be7a2367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
