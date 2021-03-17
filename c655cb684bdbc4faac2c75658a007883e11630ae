@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "770fc941_2a0cd683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T16:51:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f730f0c4_8f526100",
+      "revId": "c655cb684bdbc4faac2c75658a007883e11630ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1acfca36_4b40e906",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b50f4d_68523880",
+        "filename": "src/baseline/arm/baseline-assembler-arm-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T16:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acfca36_4b40e906",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 34
+      },
+      "revId": "c655cb684bdbc4faac2c75658a007883e11630ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4dd68d5_11098edd",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-17T09:13:08Z",
       "side": 1,
       "message": "it doesn\u0027t massively matter, but there\u0027s no need to do these two-arg pushes and j+\u003d2 -- they become two strs anyway when it\u0027s the same register, so we can just do one push and the more obvious j++",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "c655cb684bdbc4faac2c75658a007883e11630ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e251d04d_890c7407",
+        "filename": "src/baseline/arm/baseline-compiler-arm-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T16:51:07Z",
+      "side": 1,
+      "message": "Right. Although, we could have used two or more properly ordered temp registers to generate less pushes.\nDone.",
+      "parentUuid": "c4dd68d5_11098edd",
       "range": {
         "startLine": 72,
         "startChar": 17,
