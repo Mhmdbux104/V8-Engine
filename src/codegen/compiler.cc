@@ -3077,6 +3077,8 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   if (maybe_result.is_null()) {
     // No cache entry found, finalize compilation of the script and add it to
     // the isolate cache.
+    ParseInfo* parse_info = task->info();
+    DCHECK_EQ(parse_info->flags().is_module(), origin_options.IsModule());
 
     Handle<Script> script;
     if (FLAG_finalize_streaming_on_background && !origin_options.IsModule()) {
@@ -3106,9 +3108,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
                                       MaybeObjectHandle::Weak(script));
       isolate->heap()->SetRootScriptList(*scripts);
     } else {
-      ParseInfo* parse_info = task->info();
       DCHECK(parse_info->flags().is_toplevel());
-      DCHECK_EQ(parse_info->flags().is_module(), origin_options.IsModule());
 
       script = parse_info->CreateScript(isolate, source, kNullMaybeHandle,
                                         origin_options);
