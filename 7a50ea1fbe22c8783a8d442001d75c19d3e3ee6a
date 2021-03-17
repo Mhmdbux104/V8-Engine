@@ -105,6 +105,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4702a235_43ddb8bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "Very nice CL, thank you. I think an immediate follow-up work will be to use CMOV on x64.",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ba1dee_5054d010",
@@ -175,6 +192,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "543ad966_9ee4b09c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "I think it should be possible to just use\nmcgraph()-\u003egraph()-\u003eNewNode(m-\u003eFloat64Select().op(), cond, true_node, false_node);\n\nsee https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/graph.h;l\u003d74;drc\u003d70365c5dbd0628df048dcc4e81740b3932411574",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7f3dad6_2fe402ed",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -186,6 +220,92 @@
       "writtenOn": "2021-03-17T08:51:13Z",
       "side": 1,
       "message": "nit: \u0027.\u0027 at sentence end",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8072f5aa_6ac2ea13",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "Nit: I think you could just call it select, because it\u0027s for the select instruction. I\u0027m not sure the additional \"OrPhi\" gives useful information here.",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 19
+      },
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5890b35c_8d762962",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "You could also pass the two float values as parameters, like it is done in other tests, e.g. right above in RunWord64Popcnt.\n\nThe same everywhere below.",
+      "range": {
+        "startLine": 411,
+        "startChar": 14,
+        "endLine": 411,
+        "endChar": 29
+      },
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ca5d53_3809ad3a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "Why don\u0027t you just write `input_a \u003d\u003d input_b`? Same everywhere below where you use the CompareWrapper.\n\nThe same everywhere below.",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 422,
+        "endChar": 51
+      },
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47839e1e_c33e2c26",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-17T11:51:32Z",
+      "side": 1,
+      "message": "It seems like if you just had two copies of this code here, instead of the code sharing, the resulting code would not be much longer, and it would be a lot easier to read. It\u0027s also not so likely that the code sharing has value here for future refactorings.",
       "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
