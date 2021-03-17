@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81392e34_6de15d04",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-17T16:10:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "25ee5d5b_0a425bfb",
+      "range": {
+        "startLine": 534,
+        "startChar": 46,
+        "endLine": 534,
+        "endChar": 54
+      },
+      "revId": "c4568e43b9e67fc36a4c9dc01d92e4517fac5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e73b312_11106f04",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-17T13:45:02Z",
       "side": 0,
       "message": "Scopes could have actually reffered to stats_collector_.",
+      "range": {
+        "startLine": 544,
+        "startChar": 60,
+        "endLine": 544,
+        "endChar": 75
+      },
+      "revId": "c4568e43b9e67fc36a4c9dc01d92e4517fac5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b911b76a_8a573804",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-17T16:10:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9e73b312_11106f04",
       "range": {
         "startLine": 544,
         "startChar": 60,
