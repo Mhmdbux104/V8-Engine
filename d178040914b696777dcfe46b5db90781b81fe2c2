@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "d178040914b696777dcfe46b5db90781b81fe2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f12249_15de45b9",
+        "filename": "src/baseline/arm/baseline-assembler-arm-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T09:13:08Z",
+      "side": 1,
+      "message": "this is only for arm64 (because of padding), for arm you could count pushes as part of PushAll and simply return that (see x64 version). Then you can get rid of CountPushHelper.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 20
+      },
+      "revId": "d178040914b696777dcfe46b5db90781b81fe2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
