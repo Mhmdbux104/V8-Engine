@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "932f14c0_f5816958",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T20:08:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow how any extra complexity ends up in the BuildCreateArrayLiteral, I don\u0027t think any changes would be necessary there? To be clear I was suggesting removing all the logic regarding apply_args, and then in changing the reflect call codgen to be:\n\n  } else if (build_reflect_apply) {\n    RegisterList runtime_args \u003d register_allocator()-\u003eNewRegisterList(3);\n    builder()-\u003eMoveRegister(callee, runtime_args[0])\n              .MoveRegister(args[0], runtime_args[1])\n              .MoveRegister(args[1], runtime_args[2]);\n    builder()-\u003eCallJSRuntime(Context::REFLECT_APPLY_INDEX, *apply_args);\n  } \n\nwhere args[1] holds the reference to the array built by BuildCreateArrayLiteral. Would this not work?",
+      "parentUuid": "3b007c3c_6de954fd",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70fb477c_5c112b0d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
