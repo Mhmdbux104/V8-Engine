@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7e95f886d66b4e17db1583f153b949740141ee13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eab56f5_5ab0c4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-17T18:27:42Z",
+      "side": 1,
+      "message": "Ping (probably slipped through because it looks similar so the first one - and it is!)",
+      "revId": "7e95f886d66b4e17db1583f153b949740141ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
