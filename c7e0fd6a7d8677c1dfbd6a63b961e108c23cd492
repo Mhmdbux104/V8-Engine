@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06291a73_28e3359b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:11:47Z",
+      "side": 1,
+      "message": "Ah I missed that it\u0027s a copy in this path. But I like new version more. Thanks!",
+      "parentUuid": "b79d13f2_406875a2",
+      "range": {
+        "startLine": 4430,
+        "startChar": 49,
+        "endLine": 4430,
+        "endChar": 76
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919f8aa5_cd6c1307",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 2
