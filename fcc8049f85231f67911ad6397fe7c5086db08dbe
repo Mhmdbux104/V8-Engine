@@ -273,6 +273,40 @@
       "message": "Please clarify, what\u0027s a \u0027hashable value\u0027? Also please move this down next to \u0027AddressForHashing\u0027.",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4458831b_4e38eba9",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T10:16:48Z",
+      "side": 1,
+      "message": "Please add a comment what this means vs. using the FromBlob factory fns. It\u0027s a bit subtle that there are now two code blobs.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bef5f9c_4db9f922",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T10:16:48Z",
+      "side": 1,
+      "message": "Offline discussion: we could use FromBlob(isolate) here. Then callers don\u0027t need to check CurrentEmbeddedBlob() !\u003d nullptr.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
