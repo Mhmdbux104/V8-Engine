@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d7bcf6_9a3ed4c8",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f584f340_c1b81358",
+      "range": {
+        "startLine": 1457,
+        "startChar": 38,
+        "endLine": 1457,
+        "endChar": 67
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6891641a_5e0499ba",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "CamelCasePlease.",
+      "range": {
+        "startLine": 12,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bf2382_f6963972",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6891641a_5e0499ba",
       "range": {
         "startLine": 12,
         "startChar": 29,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de968b59_cd5dfdf5",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f305670a_9b568838",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a72136_3fb6ba80",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "It\u0027s simpler to deal with Symbols because they don\u0027t need to be put/searched into the internalized string table and thus you can safely set whatever hash you want.\nFor the testing purposes Symbols are acceptable too. \nSee NewNameWithHash() and maybe even use it here.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70be4150_8e0cecfb",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "I updated the function to create symbols and set the description to the originally requested string.\n\nDo you mean NewNameWithHash defined in test-descriptor-array.cc? That creates Strings instead of Symbols, doesn\u0027t it?",
+      "parentUuid": "c3a72136_3fb6ba80",
       "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "427df9bc_87b8fe9d",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "I would prefer them to stay optional. Note that Key objects are created in test cases directly. Making the two override fields optional means that we can write both Key{\"bla1\"} and Key{\"bla2\", some_fake_h1} and Key{\"bla3\", some_fake_h1, some_fake_h2}.\n\nIn other words, not filing in something for the override seems to be the simplest way of indicating \"I don\u0027t care about the value of the hash, fill in the normal hash here that this object would receive.\"",
+      "parentUuid": "a8958d9a_55faa5ce",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d861fb7_d2a60261",
         "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
         "patchSetId": 3
@@ -151,6 +259,24 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Please add {} below and here for consistency and readability.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0256f6f_db290304",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d861fb7_d2a60261",
       "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +294,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "It looks like you wanted to rename the file.",
+      "range": {
+        "startLine": 5,
+        "startChar": 34,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9654b52b_49e3d79b",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "026f3975_80d3aa5c",
       "range": {
         "startLine": 5,
         "startChar": 34,
@@ -201,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4facc8ff_16d44926",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e40223_6a96832f",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "045d3eb1_d0869b52",
@@ -218,6 +392,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec1fdb2_2763f316",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "045d3eb1_d0869b52",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a765211_ca7a1232",
@@ -231,6 +423,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Please pass values bigger than 1 word by const reference.",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1b799a_5a669a10",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a765211_ca7a1232",
       "range": {
         "startLine": 99,
         "startChar": 29,
@@ -264,6 +480,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7030c0b2_1315139d",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Good point, done. Originally, I put it into the TestSequence, but the RuntimeTestRunner needs access to it, but the design is currently such that the runners don\u0027t need to know anything about the TestSequence. So making it a namespace function seems to be the right choice.",
+      "parentUuid": "f2ffc5c9_c012f997",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d9f500_061a4e41",
@@ -277,6 +517,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Here and below, please pass structs as a const reference to avoid unnecessary copying: const Key\u0026 key.",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a10a04c_59354e51",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d9f500_061a4e41",
       "range": {
         "startLine": 107,
         "startChar": 45,
@@ -310,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ad7ce6_e743974a",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a32d8b_0a70a798",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c435d7ac_301b9036",
@@ -323,6 +611,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 14
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a662b3b_7554d5a1",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c435d7ac_301b9036",
       "range": {
         "startLine": 200,
         "startChar": 11,
@@ -350,6 +662,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "353f6f4d_acfc100f",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ec3698_0146b075",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e055cad5_e70f7abe",
@@ -363,6 +693,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7f69ad_f5064f25",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e055cad5_e70f7abe",
       "range": {
         "startLine": 228,
         "startChar": 19,
@@ -390,6 +744,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c460f9_437ef188",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ac8426_9d91aa29",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3f7835_8e2d4926",
@@ -403,6 +775,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Can it be empty?",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344d9fc6_132d3459",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "no, this being optional was a leftover. Made non-optional. Thanks!",
+      "parentUuid": "fe3f7835_8e2d4926",
       "range": {
         "startLine": 235,
         "startChar": 8,
@@ -430,6 +826,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e0859b_ddd155d4",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6510aff8_09c2c5a9",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "931476f9_0e4c709f",
@@ -443,6 +857,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 250,
+        "startChar": 19,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe33cc20_cffce827",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931476f9_0e4c709f",
       "range": {
         "startLine": 250,
         "startChar": 19,
@@ -476,6 +914,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa53b68_d4d32685",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbe6e3f_e2296109",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777edf6f_afbb406b",
@@ -489,6 +951,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 299,
+        "startChar": 22,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775136c8_a8556999",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777edf6f_afbb406b",
       "range": {
         "startLine": 299,
         "startChar": 22,
@@ -522,6 +1008,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cde73c_764c7bfa",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f78eec2_77a6b7c0",
+      "range": {
+        "startLine": 318,
+        "startChar": 29,
+        "endLine": 318,
+        "endChar": 53
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b9646_5ae2b187",
@@ -535,6 +1045,30 @@
       "writtenOn": "2021-03-12T22:55:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 365,
+        "startChar": 6,
+        "endLine": 365,
+        "endChar": 22
+      },
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e216ab77_a9558ab0",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3b9646_5ae2b187",
       "range": {
         "startLine": 365,
         "startChar": 6,
@@ -562,6 +1096,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a43e1a_3b5ca151",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeed76fc_4df3ee75",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d19d970_458a7f69",
@@ -575,6 +1127,24 @@
       "writtenOn": "2021-03-12T23:42:05Z",
       "side": 1,
       "message": "\"const int\" as it\u0027s not supposed to be changed by tests.",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbbe5db8_c42a71bf",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-17T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d19d970_458a7f69",
       "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
