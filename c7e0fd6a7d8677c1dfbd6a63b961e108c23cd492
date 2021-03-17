@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b79d13f2_406875a2",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-17T09:55:27Z",
+      "side": 1,
+      "message": "I think it is fine to keep as new_map is a copy of object-\u003emap().\n\nIn any case, what we wanted to do was finalize the map before the migration. We can shuffle the code around to achieve this: create the map and finalize it, migrate the object and then do this part (lines 4430-4449). Uploaded a new patchset with this solution. WDYT?",
+      "parentUuid": "930194aa_0083e4eb",
+      "range": {
+        "startLine": 4430,
+        "startChar": 49,
+        "endLine": 4430,
+        "endChar": 76
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919f8aa5_cd6c1307",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 2
@@ -77,6 +101,30 @@
       "writtenOn": "2021-03-16T17:00:42Z",
       "side": 1,
       "message": "These getters expect object to have a dictionary map (at least via DCHECK).",
+      "range": {
+        "startLine": 4447,
+        "startChar": 22,
+        "endLine": 4447,
+        "endChar": 51
+      },
+      "revId": "c7e0fd6a7d8677c1dfbd6a63b961e108c23cd492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5a4523_c146503c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-17T09:55:27Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "919f8aa5_cd6c1307",
       "range": {
         "startLine": 4447,
         "startChar": 22,
