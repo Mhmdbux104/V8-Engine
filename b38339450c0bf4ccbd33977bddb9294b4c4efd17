@@ -33,6 +33,161 @@
       "message": "(adding syg too)",
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a06ad5f_77c72355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "ok, did the useless/easy part, nitting about code :P\n",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef5f8f0_8badd3af",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "I\u0027m confused, shouldn\u0027t this be 6? One uint32 for the size of every buffer.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed40e251_28847015",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "not sure if more maintenance friendly, but you have the accessors as well:  \n\n  total_serializer.WriteUint32(context_count());",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a7715d_89b919b4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "nit: should be create separate deserializeXXX functions to make such code a bit more readable at some point?",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 0
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9ee0ff_89ad1f54",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "nit: this would make a nice helper (and similar for other ID reads from difference serializer spaces)\n\n if (!ReadStringId(deserializer, \u0026string_id)) return;",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 7
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6841b95_cd5e0b29",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "Would it make sense to introduce some END debug markers so we make future debugging a bit easier?\n\n #if DEBUG\n if (FLAG_websnapshot_debug) ExpectMarker(deserializer, kContextEnd);\n #endif\n\nI guess with the separate snapshot spaces you\u0027ll have already quite some guarantees.",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 5
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b898a5f_b3413573",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-17T17:50:14Z",
+      "side": 1,
+      "message": "unrelated nit: DeserializeObjects vs DeserializeJSObjects to match the serialize methods above? (SerializeJSObject)",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
