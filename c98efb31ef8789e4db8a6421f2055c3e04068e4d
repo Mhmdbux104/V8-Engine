@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf647ed_4d233e24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-17T11:11:28Z",
+      "side": 1,
+      "message": "CFI is now working with the latest PS.\nLeszek, PTAL at baseline changes.",
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
