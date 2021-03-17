@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77e26096_104e1f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T10:44:24Z",
+      "side": 1,
+      "message": "I guess the idea is that we augment BuildCreateArrayLiteral to enable it to allocate it\u0027s own ArrayLiteral boilerplate? Sounds reasonable to me (and fine to do as a followup).",
+      "parentUuid": "3fc1a896_8b96e564",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbc94030_423635f8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -71,6 +89,70 @@
         "startChar": 6,
         "endLine": 5031,
         "endChar": 24
+      },
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4f8a47_9009bdf3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T10:44:24Z",
+      "side": 1,
+      "message": "+1, and if possible, only do the loop if we know we have a Spread argument (assuming that\u0027s possible to know ahead of time?)",
+      "parentUuid": "dbc94030_423635f8",
+      "range": {
+        "startLine": 5031,
+        "startChar": 6,
+        "endLine": 5031,
+        "endChar": 24
+      },
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f547f7ac_3f6c4f45",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T10:44:24Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on this logic to seperate out which registers we push callee / receiver into. Given reflect_apply isn\u0027t really a fast-path in any case, I\u0027d much rather we just optimized this for the default case, and used register moves just before calling REFLECT_APPLY_INDEX (or when building the array) to move them into the correct registers for the runtime call.",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fb477c_5c112b0d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5198,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T10:44:24Z",
+      "side": 1,
+      "message": "literal",
+      "range": {
+        "startLine": 5198,
+        "startChar": 7,
+        "endLine": 5198,
+        "endChar": 14
       },
       "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
