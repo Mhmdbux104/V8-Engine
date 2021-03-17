@@ -50,6 +50,24 @@
       "message": "Can\u0027t we just call Load16BitExceptionValue here (and 5 lines below)?",
       "revId": "c3704e6582d4a876d76df2a96798055e8d972ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916aa071_89e4d44a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-17T12:37:01Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "30ff80bf_09f91659",
+      "revId": "c3704e6582d4a876d76df2a96798055e8d972ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
