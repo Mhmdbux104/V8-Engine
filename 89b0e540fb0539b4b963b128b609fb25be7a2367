@@ -39,6 +39,30 @@
       },
       "revId": "89b0e540fb0539b4b963b128b609fb25be7a2367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23fc5f3_2b64e7a5",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-17T16:38:24Z",
+      "side": 1,
+      "message": "Is patchset 3 what you meant?",
+      "parentUuid": "b7e5fa0e_dca511dd",
+      "range": {
+        "startLine": 24,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "89b0e540fb0539b4b963b128b609fb25be7a2367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
