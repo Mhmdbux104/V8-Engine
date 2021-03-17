@@ -7,6 +7,7 @@
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/member.h"
 #include "include/cppgc/persistent.h"
+#include "include/cppgc/prefinalizer.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap.h"
 #include "test/unittests/heap/cppgc/tests.h"
@@ -174,6 +175,83 @@ TEST_F(MarkingVerifierDeathTest, DieOnUnmarkedWeakMember) {
                                           StackState::kNoHeapPointers),
                             "");
 }
+
+namespace {
+
+class ResurrectingPreFinalizer
+    : public GarbageCollected<ResurrectingPreFinalizer> {
+  CPPGC_USING_PRE_FINALIZER(ResurrectingPreFinalizer, Dispose);
+
+ public:
+  enum TestType {
+    kMember,
+    kWeakMember,
+  };
+
+  class Storage : public GarbageCollected<Storage> {
+   public:
+    void Trace(Visitor* visitor) const {
+      visitor->Trace(strong);
+      visitor->Trace(weak);
+    }
+
+    Member<GCed> strong;
+    WeakMember<GCed> weak;
+  };
+
+  ResurrectingPreFinalizer(TestType test_type, Storage* storage,
+                           GCed* object_that_dies)
+      : test_type_(test_type),
+        storage_(storage),
+        object_that_dies_(object_that_dies) {}
+
+  void Trace(Visitor* visitor) const {
+    visitor->Trace(storage_);
+    visitor->Trace(object_that_dies_);
+  }
+
+ private:
+  void Dispose() {
+    switch (test_type_) {
+      case TestType::kMember:
+        storage_->strong = object_that_dies_;
+        break;
+      case TestType::kWeakMember:
+        storage_->weak = object_that_dies_;
+        break;
+    }
+  }
+
+  TestType test_type_;
+  Member<Storage> storage_;
+  Member<GCed> object_that_dies_;
+};
+
+}  // namespace
+
+#if DEBUG
+TEST_F(MarkingVerifierDeathTest, DiesOnResurrectedMember) {
+  Persistent<ResurrectingPreFinalizer::Storage> storage(
+      MakeGarbageCollected<ResurrectingPreFinalizer::Storage>(
+          GetAllocationHandle()));
+  MakeGarbageCollected<ResurrectingPreFinalizer>(
+      GetAllocationHandle(), ResurrectingPreFinalizer::kMember, storage.Get(),
+      MakeGarbageCollected<GCed>(GetAllocationHandle()));
+  ASSERT_DEATH_IF_SUPPORTED(PreciseGC(),
+                            "MarkingVerifier: Encountered unmarked object.");
+}
+
+TEST_F(MarkingVerifierDeathTest, DiesOnResurrectedWeakMember) {
+  Persistent<ResurrectingPreFinalizer::Storage> storage(
+      MakeGarbageCollected<ResurrectingPreFinalizer::Storage>(
+          GetAllocationHandle()));
+  MakeGarbageCollected<ResurrectingPreFinalizer>(
+      GetAllocationHandle(), ResurrectingPreFinalizer::kWeakMember,
+      storage.Get(), MakeGarbageCollected<GCed>(GetAllocationHandle()));
+  ASSERT_DEATH_IF_SUPPORTED(PreciseGC(),
+                            "MarkingVerifier: Encountered unmarked object.");
+}
+#endif  // DEBUG
 
 }  // namespace internal
 }  // namespace cppgc
