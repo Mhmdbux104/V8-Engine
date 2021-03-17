@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b04a354_1b4e67e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Sorry for confusion. I\u0027ll remove it before landing. It\u0027s enabled temporarily just to test the feature on the bots.",
+      "parentUuid": "6ac5360d_945c3e9b",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c2eaef9d_327e8236",
@@ -122,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4aa3aee_9e14a460",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbcb96f_47d1a884",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5dfb880_130198a0",
@@ -135,6 +171,24 @@
       "writtenOn": "2021-03-17T07:36:33Z",
       "side": 1,
       "message": "The name is confusing; is this an address or a hash? `PcAddressForHashing` implies address, `hash` implies hash.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8138d0_2d4f3813",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Renamed the var and added nicer comment.",
+      "parentUuid": "d5dfb880_130198a0",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f97bde8_d6930471",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f893a4a2_81c6b852",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "312d6f0a_c38ed125",
@@ -169,6 +241,24 @@
       "writtenOn": "2021-03-17T07:36:33Z",
       "side": 1,
       "message": "leftover?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed50689d_b4f91234",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Yeah, VSCode likes to add includes ))\nDone.",
+      "parentUuid": "312d6f0a_c38ed125",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1681b6_1775709c",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Indeed, given that we are using updated GetEmbeddedDataForPC() this is not necessary.",
+      "parentUuid": "c7fe1675_1de4138b",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ec184d9_2f1be23c",
@@ -203,6 +311,24 @@
       "writtenOn": "2021-03-17T07:36:33Z",
       "side": 1,
       "message": "Not too happy about these additions, especially as additional overloads of the above. I\u0027m okay with it since we plan to remove them soonish. Could you add a TODO for that?",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e71b69_645a7d5e",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec184d9_2f1be23c",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +367,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c4ab42_957b11a6",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Mksnapshot calls this during interation of the reloc-infos of the compiled builtins and therefore the embedded blob is not available yet.",
+      "parentUuid": "d80a3860_e114031f",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eabc73e6_34dc5013",
@@ -254,6 +398,24 @@
       "writtenOn": "2021-03-17T07:36:33Z",
       "side": 1,
       "message": "nit: `return cond`",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4c614f_ffbd9e12",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabc73e6_34dc5013",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +437,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6b70af_eb6af67b",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e21277_f1e91621",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4458831b_4e38eba9",
@@ -292,6 +472,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1571d35d_272c62a7",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4458831b_4e38eba9",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bef5f9c_4db9f922",
@@ -305,6 +503,24 @@
       "writtenOn": "2021-03-17T10:16:48Z",
       "side": 1,
       "message": "Offline discussion: we could use FromBlob(isolate) here. Then callers don\u0027t need to check CurrentEmbeddedBlob() !\u003d nullptr.",
+      "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fce09e_4ca64f83",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-17T13:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bef5f9c_4db9f922",
       "revId": "fcc8049f85231f67911ad6397fe7c5086db08dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
