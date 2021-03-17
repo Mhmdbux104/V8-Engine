@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772164d3_ffe150cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-17T02:24:22Z",
+      "side": 1,
+      "message": "It turns out building an array literal in BytecodeGenerator without an Expression generates less efficient bytecode than building an array with an Expression. Something to do with boilerplates. Leszek, do you think this is acceptable for the cleaner architecture? FWIW, this bytecode now mirrors the bytecode generated for super(...spread).\n\nIncidentally it also lets us fix some cases of a 3-year old bug with direct eval + spread.",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
