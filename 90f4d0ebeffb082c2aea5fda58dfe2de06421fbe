@@ -86,6 +86,24 @@
       "message": "Just found that there is a has_output_operator trait in base/template-utils.h that is used in check macro printing to dispatch to the best suited template specialization. I think if we want to provide a dedicated ostream subclass for check macro streaming we should define a special trait that checks for such an operator\u003c\u003c, so that our const Type* is also covered.\n\nLet me know if you need any help with that!",
       "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bc0321_63e6a0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-03-17T17:55:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure I correctly understood what you meant here, but I\u0027ve added a template parameter to has_output_operator so we can now ask the question \"will `os \u003c\u003c val` compile, where os is CheckMessageStream\u0026 and val is T\", rather than \"will `os \u003c\u003c val` compile, where os is std::ostream\u0026 and val is T\".",
+      "parentUuid": "afac6300_652d0744",
+      "revId": "90f4d0ebeffb082c2aea5fda58dfe2de06421fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
