@@ -51,6 +51,23 @@
       "parentUuid": "79291583_3f2d3a38",
       "revId": "7b8cda3efdae37ec919f462d9f8482af2b26ab3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389c7f78_e66aed5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-17T16:26:53Z",
+      "side": 1,
+      "message": "Stamping this CL to get it through the CQ",
+      "revId": "7b8cda3efdae37ec919f462d9f8482af2b26ab3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
