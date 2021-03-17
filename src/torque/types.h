@@ -410,7 +410,8 @@ class V8_EXPORT_PRIVATE UnionType final : public Type {
 
   base::Optional<const Type*> GetSingleMember() const {
     if (types_.size() == 1) {
-      DCHECK_EQ(*types_.begin(), parent());
+      DCHECK_EQ(static_cast<const void*>(*types_.begin()),
+                static_cast<const void*>(parent()));
       return *types_.begin();
     }
     return base::nullopt;
@@ -782,6 +783,15 @@ class ClassType final : public AggregateType {
 
 inline std::ostream& operator<<(std::ostream& os, const Type& t) {
   os << t.ToString();
+  return os;
+}
+
+template <bool success = false>
+std::ostream& operator<<(std::ostream& os, const Type* t) {
+  static_assert(success,
+                "Using Type* with an ostream is usually a mistake. Did you "
+                "mean to use Type& instead? If you actually intended to print "
+                "a pointer, use static_cast<const void*>.");
   return os;
 }
 

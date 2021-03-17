@@ -475,7 +475,7 @@ void CallBuiltinPointerInstruction::TypeInstruction(
   if (argument_types != LowerParameterTypes(f->parameter_types())) {
     ReportError("wrong argument types");
   }
-  DCHECK_EQ(type, f);
+  DCHECK_EQ(static_cast<const void*>(type), static_cast<const void*>(f));
   // TODO(turbofan): Only invalidate transient types if the function pointer
   // type is transitioning.
   InvalidateTransientTypes(stack);

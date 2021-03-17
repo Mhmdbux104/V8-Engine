@@ -1072,7 +1072,8 @@ VisitResult ProjectStructField(VisitResult structure,
 
 namespace {
 void AppendLoweredTypes(const Type* type, std::vector<const Type*>* result) {
-  DCHECK_NE(type, TypeOracle::GetNeverType());
+  DCHECK_NE(static_cast<const void*>(type),
+            static_cast<const void*>(TypeOracle::GetNeverType()));
   if (type->IsConstexpr()) return;
   if (type == TypeOracle::GetVoidType()) return;
   if (base::Optional<const StructType*> s = type->StructSupertype()) {
