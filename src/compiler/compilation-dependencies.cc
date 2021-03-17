@@ -105,6 +105,123 @@ class StableMapDependency final : public CompilationDependency {
   MapRef map_;
 };
 
+class ConstantInDictionaryPrototypeChainDependency final
+    : public CompilationDependency {
+ public:
+  explicit ConstantInDictionaryPrototypeChainDependency(
+      const MapRef receiver_map, const Handle<JSObject> holder,
+      const Handle<Name> property_name, const ObjectRef constant)
+      : receiver_map_(receiver_map),
+        holder_{holder},
+        property_name_{property_name},
+        constant_{constant} {
+    DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
+    DCHECK(holder->map().is_dictionary_map());
+    DCHECK(holder->map().is_prototype_map());
+  }
+
+  // Checks that |constant_| is still the value of accessing |property_name_|
+  // starting at |receiver_map_|.
+  bool IsValid() const override {
+    DisallowGarbageCollection no_gc;
+    Isolate* isolate = receiver_map_.isolate();
+
+    HeapObject prototype = receiver_map_.object()->prototype();
+
+    while (prototype.IsJSObject()) {
+      // We only care about JSObjects because that's the only type of holder
+      // (and types of prototypes on the chain to the holder) that
+      // AccessInfoFactory::ComputePropertyAccessInfo allows.
+      JSObject object = JSObject::cast(prototype);
+
+      enum class ValidationResult { kFoundCorrect, kFoundIncorrect, kNotFound };
+
+      auto try_load = [&](auto dictionary) {
+        InternalIndex entry = dictionary.FindEntry(isolate, property_name_);
+        if (entry.is_not_found()) {
+          return ValidationResult::kNotFound;
+        }
+
+        PropertyDetails details = dictionary.DetailsAt(entry);
+        if (details.constness() != PropertyConstness::kConst) {
+          return ValidationResult::kFoundIncorrect;
+        }
+
+        Object value = dictionary.ValueAt(entry);
+        return value == *constant_.object() ? ValidationResult::kFoundCorrect
+                                            : ValidationResult::kFoundIncorrect;
+      };
+
+      ValidationResult res;
+      if (object.HasFastProperties()) {
+        // TODO(v8:11248) While the dictionary prototypes work is in progress,
+        // we may still have fast mode prototypes around, even if
+        // V8_DICT_PROPERTY_CONST_TRACKING is enabled.
+
+        LookupIterator it(isolate, handle(object, isolate), property_name_,
+                          LookupIterator::OWN);
+
+        // The property wasn't held by a fast mode object before, so if it is
+        // now then things have been invalidated.
+        res = it.IsFound() ? ValidationResult::kFoundIncorrect
+                           : ValidationResult::kNotFound;
+      } else {
+        res = V8_DICT_MODE_PROTOTYPES_BOOL
+                  ? try_load(object.property_dictionary_swiss())
+                  : try_load(object.property_dictionary());
+      }
+
+      if (res == ValidationResult::kFoundCorrect) {
+        // FIXME Question for review: We don't actually care if the holder is
+        // still the original one. However, we need to know the holder to know
+        // when to stop the loop in Install. We may as well leave |holder_|
+        // null  until IsValid is called and set the holder inside IsValid,
+        // instead of carrying around the holder from the beginning and checking
+        // against it here. However, this is a const function, so we can't do
+        // this without making |holder_| mutable, which seems ugly. Thoughts?
+        return *holder_ == object;
+      } else if (res == ValidationResult::kFoundIncorrect) {
+        return false;
+      }
+
+      // In case of kNotFound, continue walking up the chain.
+      prototype = object.map().prototype();
+    }
+
+    return false;
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    SLOW_DCHECK(IsValid());
+    Isolate* isolate = receiver_map_.isolate();
+    Handle<Map> map = receiver_map_.object();
+
+    // FIXME Question for review: Instead of walking the prototype chain again,
+    // we could fill a vector containg the chain in IsValid and using it here.
+    // Unclear to me if that would actually have a performance advantage, but we
+    // would have to make that vector mutable due to IsValid being const.
+
+    bool found_holder = false;
+    while (!found_holder) {
+      // Due to IsValid holding, we must hit |holder_| on the prototype chain
+      // eventually.
+      found_holder = (map->prototype() == *holder_);
+
+      map = handle(map->prototype().map(), isolate);
+
+      DCHECK(map->IsJSObjectMap());  // Due to IsValid holding.
+      DependentCode::InstallDependency(isolate, code, map,
+                                       DependentCode::kPrototypeCheckGroup);
+    }
+  }
+
+ private:
+  MapRef receiver_map_;
+  Handle<JSObject> holder_;
+  Handle<Name> property_name_;
+  ObjectRef constant_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -394,12 +511,20 @@ ObjectRef CompilationDependencies::DependOnPrototypeProperty(
 }
 
 void CompilationDependencies::DependOnStableMap(const MapRef& map) {
+  DCHECK(!map.is_dictionary_map());
   DCHECK(!map.IsNeverSerializedHeapObject());
   if (map.CanTransition()) {
     RecordDependency(zone_->New<StableMapDependency>(map));
   } else {
     DCHECK(map.is_stable());
   }
+}
+
+void CompilationDependencies::DependOnConstantInDictionaryPrototypeChain(
+    const MapRef& receiver_map, const Handle<JSObject> holder,
+    const Handle<Name> property_name, const ObjectRef constant) {
+  RecordDependency(zone_->New<ConstantInDictionaryPrototypeChainDependency>(
+      receiver_map, holder, property_name, constant));
 }
 
 AllocationType CompilationDependencies::DependOnPretenureMode(

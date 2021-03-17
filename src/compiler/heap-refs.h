@@ -346,6 +346,13 @@ class JSObjectRef : public JSReceiverRef {
       Representation field_representation, FieldIndex index,
       SerializationPolicy policy =
           SerializationPolicy::kAssumeSerialized) const;
+
+  // Return the value of the dictionary property at {index} in the dictionary
+  // if {index} is known to be an own data property of the object.
+  base::Optional<ObjectRef> GetOwnDictionaryProperty(
+      InternalIndex index, SerializationPolicy policy =
+                               SerializationPolicy::kAssumeSerialized) const;
+
   base::Optional<FixedArrayBaseRef> elements() const;
   void SerializeElements();
   void EnsureElementsTenured();
@@ -675,6 +682,7 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   bool CanTransition() const;
   bool IsInobjectSlackTrackingInProgress() const;
   bool is_dictionary_map() const;
+  bool is_prototype_map() const;
   bool IsFixedCowArrayMap() const;
   bool IsPrimitiveMap() const;
   bool is_undetectable() const;
