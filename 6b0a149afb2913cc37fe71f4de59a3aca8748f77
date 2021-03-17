@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba5daf9_0e244d32",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:34:35Z",
+      "side": 1,
+      "message": "Nit: ReduceTrapConditional, analogous to ReduceDeoptimizeConditional.",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23252ec_8f13f558",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:34:35Z",
+      "side": 1,
+      "message": "In some other cases we try to quit early here:\n\n  // If we do not know anything about the predecessor, do not propagate just\n  // yet because we will have to recompute anyway once we compute the\n  // predecessor.\n  if (!reduced_.Get(branch)) {\n    return NoChange();\n  }",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbaf1366_bec8e70a",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:34:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part. Can\u0027t you do NodeProperties::MergeControlToEnd (similar to ReduceDeoptimizeConditional) and return Replace(dead())?",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ac2565_c01e6236",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:34:35Z",
+      "side": 1,
+      "message": "Is this needed? If you add it here then I would even call this function in ReduceTrap for uniformity.",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd264d7a_c24e4cf1",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-17T10:34:35Z",
+      "side": 1,
+      "message": "Same comments as above.",
+      "revId": "6b0a149afb2913cc37fe71f4de59a3aca8748f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
