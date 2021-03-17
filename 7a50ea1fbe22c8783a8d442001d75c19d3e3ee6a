@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1854db83_9fe3157f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T08:51:53Z",
+      "side": 1,
+      "message": "I see, thanks; could you mention some of that in the CL message, and if there will be future related work, create+link a tracking bug?",
+      "parentUuid": "cdc5ffed_89c66fed",
+      "revId": "7a50ea1fbe22c8783a8d442001d75c19d3e3ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e3ecdee_98c2ea82",
