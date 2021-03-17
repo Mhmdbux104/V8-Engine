@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127de5a8_38580a93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T14:09:04Z",
+      "side": 1,
+      "message": "+1 to a followup; it\u0027ll mean wiring the AstValueFactory through to the bytecode generator, which is a bit of a layering violation but an acceptable one IMO.",
+      "parentUuid": "77e26096_104e1f24",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbc94030_423635f8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -131,6 +149,24 @@
       "writtenOn": "2021-03-17T10:44:24Z",
       "side": 1,
       "message": "I\u0027m not super keen on this logic to seperate out which registers we push callee / receiver into. Given reflect_apply isn\u0027t really a fast-path in any case, I\u0027d much rather we just optimized this for the default case, and used register moves just before calling REFLECT_APPLY_INDEX (or when building the array) to move them into the correct registers for the runtime call.",
+      "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc35296_69b9a370",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-17T14:09:04Z",
+      "side": 1,
+      "message": "Given that the REFLECT_APPLY_INDEX path doesn\u0027t even use `args` (afaict), I think we could merge these two code paths by putting callee in args, making args\u003d\u003d\u003dapply_args, and using args-\u003ePopLeft() for the non-REFLECT_APPLY_INDEX path. Could even simplify the vararg call bytecodes to expect a single register list ([callable, args...]) rather splitting these into (callable, [args...])",
+      "parentUuid": "f547f7ac_3f6c4f45",
       "revId": "455580d12ec3944a46e57c4b029fd796ba4a23db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
