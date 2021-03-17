@@ -344,7 +344,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                           RoundingMode, SSE4_1)
 #undef AVX_OP3_WITH_TYPE_SCOPE
 
-// SSE/SSE2 instructions with AVX version.
+// SSE/SSE2/SSE3 instructions with AVX version.
 #define AVX_OP2_WITH_TYPE(macro_name, name, dst_type, src_type) \
   void macro_name(dst_type dst, src_type src) {                 \
     if (CpuFeatures::IsSupported(AVX)) {                        \
@@ -388,6 +388,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   AVX_OP2_WITH_TYPE(Movmskps, movmskps, Register, XMMRegister)
   AVX_OP2_WITH_TYPE(Movlps, movlps, Operand, XMMRegister)
   AVX_OP2_WITH_TYPE(Movhps, movhps, Operand, XMMRegister)
+  AVX_OP2_WITH_TYPE(Movddup, movddup, XMMRegister, XMMRegister)
+  AVX_OP2_WITH_TYPE(Movddup, movddup, XMMRegister, Operand)
+  AVX_OP2_WITH_TYPE(Movshdup, movshdup, XMMRegister, XMMRegister)
 
 #undef AVX_OP2_WITH_TYPE
 
@@ -402,6 +405,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
       name(dst, src);                                           \
     }                                                           \
   }
+
 #define AVX_OP3_XO(macro_name, name)                            \
   AVX_OP3_WITH_TYPE(macro_name, name, XMMRegister, XMMRegister) \
   AVX_OP3_WITH_TYPE(macro_name, name, XMMRegister, Operand)
@@ -436,6 +440,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   AVX_OP3_WITH_TYPE(Movhlps, movhlps, XMMRegister, XMMRegister)
   AVX_OP3_WITH_TYPE(Psraw, psraw, XMMRegister, uint8_t)
   AVX_OP3_WITH_TYPE(Psrlq, psrlq, XMMRegister, uint8_t)
+  AVX_OP3_WITH_TYPE(Haddps, haddps, XMMRegister, Operand)
 
 #undef AVX_OP3_XO
 #undef AVX_OP3_WITH_TYPE
@@ -575,13 +580,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     }                                                                 \
     UNREACHABLE();                                                    \
   }
-#define AVX_OP2_XO_SSE3(macro_name, name)                                   \
-  AVX_OP2_WITH_TYPE_SCOPE(macro_name, name, XMMRegister, XMMRegister, SSE3) \
-  AVX_OP2_WITH_TYPE_SCOPE(macro_name, name, XMMRegister, Operand, SSE3)
-  AVX_OP2_XO_SSE3(Movddup, movddup)
-  AVX_OP2_WITH_TYPE_SCOPE(Movshdup, movshdup, XMMRegister, XMMRegister, SSE3)
-
-#undef AVX_OP2_XO_SSE3
 
 #define AVX_OP2_XO_SSSE3(macro_name, name)                                   \
   AVX_OP2_WITH_TYPE_SCOPE(macro_name, name, XMMRegister, XMMRegister, SSSE3) \
@@ -627,7 +625,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   AVX_OP3_WITH_TYPE_SCOPE(macro_name, name, XMMRegister, XMMRegister, SSE4_1) \
   AVX_OP3_WITH_TYPE_SCOPE(macro_name, name, XMMRegister, Operand, SSE4_1)
 
-  AVX_OP3_WITH_TYPE_SCOPE(Haddps, haddps, XMMRegister, Operand, SSE3)
   AVX_OP3_XO_SSE4(Pmaxsd, pmaxsd)
   AVX_OP3_XO_SSE4(Pminsb, pminsb)
   AVX_OP3_XO_SSE4(Pmaxsb, pmaxsb)

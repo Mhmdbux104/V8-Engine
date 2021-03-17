@@ -4,7 +4,7 @@
 
 // Flags: --experimental-wasm-type-reflection --experimental-wasm-simd
 // SIMD in Liftoff only works with these cpu features, force them on.
-// Flags: --enable-sse3 --enable-ssse3 --enable-sse4-1
+// Flags: --enable-ssse3 --enable-sse4-1
 
 utils.load('test/inspector/wasm-inspector-test.js');
 

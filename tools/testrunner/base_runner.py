@@ -639,9 +639,7 @@ class BaseTestRunner(object):
       self.build_config.mips_arch_variant)
 
     no_simd_sse = any(
-        i in options.extra_flags for i in ['--noenable-sse3',
-                                           '--no-enable-sse3'
-                                           '--noenable-ssse3',
+        i in options.extra_flags for i in ['--noenable-ssse3',
                                            '--no-enable-ssse3',
                                            '--noenable-sse4-1',
                                            '--no-enable-sse4_1'])
