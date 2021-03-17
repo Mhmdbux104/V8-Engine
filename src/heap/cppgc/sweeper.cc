@@ -531,25 +531,22 @@ class PrepareForSweepVisitor final
 
 class Sweeper::SweeperImpl final {
  public:
-  SweeperImpl(RawHeap* heap, cppgc::Platform* platform,
-              StatsCollector* stats_collector)
-      : heap_(heap),
-        stats_collector_(stats_collector),
-        space_states_(heap->size()),
-        platform_(platform) {}
+  explicit SweeperImpl(HeapBase& heap)
+      : heap_(heap), space_states_(heap.raw_heap().size()) {}
 
   ~SweeperImpl() { CancelSweepers(); }
 
   void Start(SweepingConfig config) {
-    StatsCollector::EnabledScope stats_scope(heap_->heap()->stats_collector(),
+    StatsCollector::EnabledScope stats_scope(heap_.stats_collector(),
                                              StatsCollector::kAtomicSweep);
     is_in_progress_ = true;
+    platform_ = heap_.platform();
 #if DEBUG
     // Verify bitmap for all spaces regardless of |compactable_space_handling|.
-    ObjectStartBitmapVerifier().Verify(heap_);
+    ObjectStartBitmapVerifier().Verify(&heap_.raw_heap());
 #endif
     PrepareForSweepVisitor(&space_states_, config.compactable_space_handling)
-        .Traverse(heap_);
+        .Traverse(&heap_.raw_heap());
 
     if (config.sweeping_type == SweepingConfig::SweepingType::kAtomic) {
       Finish();
@@ -568,10 +565,10 @@ class Sweeper::SweeperImpl final {
     // allocate new memory.
     if (is_sweeping_on_mutator_thread_) return false;
 
-    StatsCollector::EnabledScope stats_scope(heap_->heap()->stats_collector(),
+    StatsCollector::EnabledScope stats_scope(heap_.stats_collector(),
                                              StatsCollector::kIncrementalSweep);
     StatsCollector::EnabledScope inner_scope(
-        heap_->heap()->stats_collector(), StatsCollector::kSweepOnAllocation);
+        heap_.stats_collector(), StatsCollector::kSweepOnAllocation);
     MutatorThreadSweepingScope sweeping_in_progresss(*this);
 
     SpaceState& space_state = space_states_[space->index()];
@@ -607,8 +604,8 @@ class Sweeper::SweeperImpl final {
 
     {
       StatsCollector::EnabledScope stats_scope(
-          heap_->heap()->stats_collector(), StatsCollector::kIncrementalSweep);
-      StatsCollector::EnabledScope inner_scope(heap_->heap()->stats_collector(),
+          heap_.stats_collector(), StatsCollector::kIncrementalSweep);
+      StatsCollector::EnabledScope inner_scope(heap_.stats_collector(),
                                                StatsCollector::kSweepFinalize);
       if (concurrent_sweeper_handle_ && concurrent_sweeper_handle_->IsValid() &&
           concurrent_sweeper_handle_->UpdatePriorityEnabled()) {
@@ -639,6 +636,7 @@ class Sweeper::SweeperImpl final {
   void FinalizeSweep() {
     // Synchronize with the concurrent sweeper and call remaining finalizers.
     SynchronizeAndFinalizeConcurrentSweeping();
+    platform_ = nullptr;
     is_in_progress_ = false;
     notify_done_pending_ = true;
   }
@@ -647,7 +645,7 @@ class Sweeper::SweeperImpl final {
     DCHECK(!is_in_progress_);
     DCHECK(notify_done_pending_);
     notify_done_pending_ = false;
-    stats_collector_->NotifySweepingCompleted();
+    heap_.stats_collector()->NotifySweepingCompleted();
   }
 
   void NotifyDoneIfNeeded() {
@@ -708,15 +706,15 @@ class Sweeper::SweeperImpl final {
       bool sweep_complete;
       {
         StatsCollector::EnabledScope stats_scope(
-            sweeper_->heap_->heap()->stats_collector(),
+            sweeper_->heap_.stats_collector(),
             StatsCollector::kIncrementalSweep);
 
         MutatorThreadSweeper sweeper(&sweeper_->space_states_,
                                      sweeper_->platform_);
         {
           StatsCollector::EnabledScope stats_scope(
-              sweeper_->heap_->heap()->stats_collector(),
-              StatsCollector::kSweepIdleStep, "idleDeltaInSeconds",
+              sweeper_->heap_.stats_collector(), StatsCollector::kSweepIdleStep,
+              "idleDeltaInSeconds",
               (deadline_in_seconds -
                sweeper_->platform_->MonotonicallyIncreasingTime()));
 
@@ -752,7 +750,7 @@ class Sweeper::SweeperImpl final {
 
     concurrent_sweeper_handle_ = platform_->PostJob(
         cppgc::TaskPriority::kUserVisible,
-        std::make_unique<ConcurrentSweepTask>(*heap_->heap(), &space_states_));
+        std::make_unique<ConcurrentSweepTask>(heap_, &space_states_));
   }
 
   void CancelSweepers() {
@@ -768,8 +766,7 @@ class Sweeper::SweeperImpl final {
     finalizer.FinalizeHeap(&space_states_);
   }
 
-  RawHeap* heap_;
-  StatsCollector* stats_collector_;
+  HeapBase& heap_;
   SpaceStates space_states_;
   cppgc::Platform* platform_;
   IncrementalSweepTask::Handle incremental_sweeper_handle_;
@@ -782,9 +779,7 @@ class Sweeper::SweeperImpl final {
   bool is_sweeping_on_mutator_thread_ = false;
 };
 
-Sweeper::Sweeper(RawHeap* heap, cppgc::Platform* platform,
-                 StatsCollector* stats_collector)
-    : impl_(std::make_unique<SweeperImpl>(heap, platform, stats_collector)) {}
+Sweeper::Sweeper(HeapBase& heap) : impl_(std::make_unique<SweeperImpl>(heap)) {}
 
 Sweeper::~Sweeper() = default;
 
