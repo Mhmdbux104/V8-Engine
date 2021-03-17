@@ -16,6 +16,24 @@
       "message": "Hi Victor, before I go on vacation tomorrow, I\u0027m curious what the plan/motivation for this is :)",
       "revId": "d27a582d53aaeff9e3d10ef05e4db7f0e7ad9df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb2209c_fd72c50b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-03-17T08:08:01Z",
+      "side": 1,
+      "message": "go/4240-merge explains why we are merging back to M86. TL;DR we are running a pilot for the M86 LTS.",
+      "parentUuid": "51ab30d7_ddd3e0f8",
+      "revId": "d27a582d53aaeff9e3d10ef05e4db7f0e7ad9df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
