@@ -16,6 +16,97 @@
       "message": "CFI is now working with the latest PS.\nLeszek, PTAL at baseline changes.",
       "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0d4cd0_96544ac9",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T11:21:54Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1041,
+        "startChar": 14,
+        "endLine": 1041,
+        "endChar": 23
+      },
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a830ab_4b8cf9ba",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T11:21:54Z",
+      "side": 1,
+      "message": "This is now also const.",
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d2df52_70dc4da0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T11:21:54Z",
+      "side": 1,
+      "message": "nit: could be refactored to\n\n Code dispatch_builtin \u003d builtins-\u003ebuiltin(DispatchBuiltinFor(is_baseline, advance_bc));\n\nor similar.",
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac8a8a0_366eff08",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T11:21:54Z",
+      "side": 1,
+      "message": "Are these const? Let\u0027s move them close to the use-sites / inline if appropriate. So line 1268?",
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca91b6c6_7200458d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-17T11:21:54Z",
+      "side": 1,
+      "message": "Maybe a conflict with ishell\u0027s changes?",
+      "revId": "c98efb31ef8789e4db8a6421f2055c3e04068e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
