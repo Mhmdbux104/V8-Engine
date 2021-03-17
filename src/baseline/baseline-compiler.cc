@@ -385,6 +385,9 @@ void BaselineCompiler::SelectBooleanConstant(
 
 void BaselineCompiler::AddPosition() {
   bytecode_offset_table_builder_.AddPosition(__ pc_offset());
+  // Mark position as valid jump target for the deoptimizer. This is required
+  // when CFI is enabled.
+  __ JumpTarget();
 }
 
 void BaselineCompiler::PreVisitSingleBytecode() {
