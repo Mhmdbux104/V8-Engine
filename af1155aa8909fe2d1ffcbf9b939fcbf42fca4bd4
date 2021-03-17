@@ -16,6 +16,40 @@
       "message": "Thibaud: PTAL.\n\nClemens: FYI.\n\nNo idea why ClusterFuzz blamed this on my CL...\n\nI do wonder whether there is any room for strategic improvements that would make it easier for all of us to get the value stack handling right. Anecdotally, I\u0027ve spent *many* hours in the past couple of weeks debugging the value stack.",
       "revId": "af1155aa8909fe2d1ffcbf9b939fcbf42fca4bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5bd164_7ed0e3c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-17T09:53:44Z",
+      "side": 1,
+      "message": "Thanks for the fix! LGTM (with a super-mini-nit, only address if it\u0027s no hassle).",
+      "revId": "af1155aa8909fe2d1ffcbf9b939fcbf42fca4bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a322ab2_ad8dd407",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-17T09:53:44Z",
+      "side": 1,
+      "message": "super-mini-nit: Can we add locals before the body? This is how other tests do it, and it matches the declaration order in wasm.",
+      "revId": "af1155aa8909fe2d1ffcbf9b939fcbf42fca4bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
