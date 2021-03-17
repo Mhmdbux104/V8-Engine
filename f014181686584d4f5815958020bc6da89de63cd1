@@ -266,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35f2ca5d_2c371113",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-17T08:54:56Z",
+      "side": 1,
+      "message": "An update after the offline discussion with Georg:\nThe fix for B2 (referring to the design doc linked by Michael above) could be to always use the builtins (that are currently only used when the function is materialized). In addition we would need to add BTI Instructions at the beginning of every bytecode we emit in the baseline compiler (as the address at the beginning of a bytecode is a potential jump target for the builtins).\nIIUC this was the only issue directly related to this CL. The solutions proposed for the other issues by Georg should also work for baseline code.",
+      "parentUuid": "b6c6b371_55fc38aa",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df1a3d0_11bfbe18",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
