@@ -114,7 +114,8 @@ bool CodeSerializer::SerializeReadOnlyObject(Handle<HeapObject> obj) {
     if (chunk == page) break;
     ++chunk_index;
   }
-  uint32_t chunk_offset = static_cast<uint32_t>(chunk->Offset(address));
+  uint32_t chunk_offset =
+      static_cast<uint32_t>(chunk->Offset(Heap::StripJSAsanTag(address)));
   sink_.Put(kReadOnlyHeapRef, "ReadOnlyHeapRef");
   sink_.PutInt(chunk_index, "ReadOnlyHeapRefChunkIndex");
   sink_.PutInt(chunk_offset, "ReadOnlyHeapRefChunkOffset");

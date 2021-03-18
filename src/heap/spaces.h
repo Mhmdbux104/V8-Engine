@@ -221,10 +221,11 @@ class Page : public MemoryChunk {
   // from [page_addr .. page_addr + kPageSize[. This only works if the object
   // is in fact in a page.
   static Page* FromAddress(Address addr) {
-    return reinterpret_cast<Page*>(addr & ~kPageAlignmentMask);
+    return reinterpret_cast<Page*>(
+        Heap::StripJSAsanTag(addr & ~kPageAlignmentMask));
   }
   static Page* FromHeapObject(HeapObject o) {
-    return reinterpret_cast<Page*>(o.ptr() & ~kAlignmentMask);
+    return Page::FromAddress(o.address());
   }
 
   // Returns the page containing the address provided. The address can
@@ -363,7 +364,10 @@ class LinearAllocationArea {
   LinearAllocationArea()
       : start_(kNullAddress), top_(kNullAddress), limit_(kNullAddress) {}
   LinearAllocationArea(Address top, Address limit)
-      : start_(top), top_(top), limit_(limit) {}
+      : start_(top), top_(top), limit_(limit) {
+    DCHECK(!Heap::IsJSAsanTagged(top));
+    DCHECK(!Heap::IsJSAsanTagged(limit));
+  }
 
   void Reset(Address top, Address limit) {
     start_ = top;
@@ -377,19 +381,27 @@ class LinearAllocationArea {
 
   V8_INLINE void set_top(Address top) {
     SLOW_DCHECK(top == kNullAddress || (top & kHeapObjectTagMask) == 0);
+    DCHECK(!Heap::IsJSAsanTagged(top));
     top_ = top;
   }
 
   V8_INLINE Address top() const {
     SLOW_DCHECK(top_ == kNullAddress || (top_ & kHeapObjectTagMask) == 0);
+    DCHECK(!Heap::IsJSAsanTagged(top_));
     return top_;
   }
 
   Address* top_address() { return &top_; }
 
-  V8_INLINE void set_limit(Address limit) { limit_ = limit; }
+  V8_INLINE void set_limit(Address limit) {
+    DCHECK(!Heap::IsJSAsanTagged(limit));
+    limit_ = limit;
+  }
 
-  V8_INLINE Address limit() const { return limit_; }
+  V8_INLINE Address limit() const {
+    DCHECK(!Heap::IsJSAsanTagged(limit_));
+    return limit_;
+  }
 
   Address* limit_address() { return &limit_; }
 

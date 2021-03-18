@@ -383,7 +383,7 @@ HEAP_TEST(InvalidatedSlotsCleanupEachObject) {
   InvalidatedSlotsCleanup cleanup = InvalidatedSlotsCleanup::OldToNew(page);
 
   for (size_t i = 0; i < byte_arrays.size(); i++) {
-    Address free_start = byte_arrays[i].address();
+    Address free_start = Heap::StripJSAsanTag(byte_arrays[i].address());
     Address free_end = free_start + byte_arrays[i].Size();
     cleanup.Free(free_start, free_end);
   }
@@ -407,7 +407,8 @@ HEAP_TEST(InvalidatedSlotsCleanupRightTrim) {
 
   // Free memory at end of invalidated object
   InvalidatedSlotsCleanup cleanup = InvalidatedSlotsCleanup::OldToNew(page);
-  Address free_start = invalidated.address() + invalidated.Size();
+  Address free_start =
+      Heap::StripJSAsanTag(invalidated.address()) + invalidated.Size();
   cleanup.Free(free_start, page->area_end());
 
   // After cleanup the invalidated object should be smaller

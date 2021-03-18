@@ -127,7 +127,7 @@ void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
        LiveObjectRange<kAllLiveObjects>(page, bitmap(page))) {
     HeapObject object = object_and_size.first;
     size_t size = object_and_size.second;
-    Address current = object.address();
+    Address current = Heap::StripJSAsanTag(object.address());
     if (current < start) continue;
     if (current >= end) break;
     CHECK(IsMarked(object));
@@ -282,7 +282,7 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
 
   void VerifyRoots();
-  void VerifyEvacuationOnPage(Address start, Address end);
+  void VerifyEvacuationOnPage(const Page* page, Address start, Address end);
   void VerifyEvacuation(NewSpace* new_space);
   void VerifyEvacuation(PagedSpace* paged_space);
 
@@ -293,10 +293,11 @@ void EvacuationVerifier::VerifyRoots() {
   heap_->IterateRoots(this, base::EnumSet<SkipRoot>{SkipRoot::kWeak});
 }
 
-void EvacuationVerifier::VerifyEvacuationOnPage(Address start, Address end) {
+void EvacuationVerifier::VerifyEvacuationOnPage(const Page* page, Address start,
+                                                Address end) {
   Address current = start;
   while (current < end) {
-    HeapObject object = HeapObject::FromAddress(current);
+    HeapObject object = HeapObject::FromAddress(page->ReadJSAsanTag(current));
     if (!object.IsFreeSpaceOrFiller()) object.Iterate(this);
     current += object.Size();
   }
@@ -309,7 +310,7 @@ void EvacuationVerifier::VerifyEvacuation(NewSpace* space) {
     Address current = page->area_start();
     Address limit = it != range.end() ? page->area_end() : space->top();
     CHECK(limit == space->top() || !page->Contains(space->top()));
-    VerifyEvacuationOnPage(current, limit);
+    VerifyEvacuationOnPage(page, current, limit);
   }
 }
 
@@ -322,7 +323,7 @@ void EvacuationVerifier::VerifyEvacuation(PagedSpace* space) {
           space->top(), static_cast<int>(space->limit() - space->top()),
           ClearRecordedSlots::kNo);
     }
-    VerifyEvacuationOnPage(p->area_start(), p->area_end());
+    VerifyEvacuationOnPage(p, p->area_start(), p->area_end());
   }
 }
 
@@ -1795,18 +1796,25 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
          local_marking_worklists()->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
     // worklist. Ignore these objects.
-    if (object.IsFreeSpaceOrFiller()) {
-      // Due to copying mark bits and the fact that grey and black have their
-      // first bit set, one word fillers are always black.
-      DCHECK_IMPLIES(
-          object.map() == ReadOnlyRoots(heap()).one_pointer_filler_map(),
-          marking_state()->IsBlack(object));
-      // Other fillers may be black or grey depending on the color of the object
-      // that was trimmed.
-      DCHECK_IMPLIES(
-          object.map() != ReadOnlyRoots(heap()).one_pointer_filler_map(),
-          marking_state()->IsBlackOrGrey(object));
-      continue;
+    {
+      // We need to re-apply the JSAsan tag to make sure this isn't
+      // detected as a use-after-free.
+      HeapObject free_object = HeapObject::FromAddress(
+          MemoryChunk::FromHeapObject(object)->ReadJSAsanTag(
+              Heap::StripJSAsanTag(object.address())));
+      if (free_object.IsFreeSpaceOrFiller()) {
+        // Due to copying mark bits and the fact that grey and black have their
+        // first bit set, one word fillers are always black.
+        DCHECK_IMPLIES(
+            free_object.map() == ReadOnlyRoots(heap()).one_pointer_filler_map(),
+            marking_state()->IsBlack(free_object));
+        // Other fillers may be black or grey depending on the color of the
+        // object that was trimmed.
+        DCHECK_IMPLIES(
+            free_object.map() != ReadOnlyRoots(heap()).one_pointer_filler_map(),
+            marking_state()->IsBlackOrGrey(free_object));
+        continue;
+      }
     }
     DCHECK(object.IsHeapObject());
     DCHECK(heap()->Contains(object));
@@ -3341,7 +3349,8 @@ bool LiveObjectVisitor::VisitBlackObjects(MemoryChunk* chunk,
       if (iteration_mode == kClearMarkbits) {
         marking_state->bitmap(chunk)->ClearRange(
             chunk->AddressToMarkbitIndex(chunk->area_start()),
-            chunk->AddressToMarkbitIndex(object.address()));
+            chunk->AddressToMarkbitIndex(
+                Heap::StripJSAsanTag(object.address())));
         *failed_object = object;
       }
       return false;
@@ -3580,7 +3589,7 @@ class ToSpaceUpdatingItem : public UpdatingItem {
     PointersUpdatingVisitor visitor(
         GetIsolateForPtrComprFromOnHeapAddress(start_));
     for (Address cur = start_; cur < end_;) {
-      HeapObject object = HeapObject::FromAddress(cur);
+      HeapObject object = HeapObject::FromAddress(chunk_->ReadJSAsanTag(cur));
       Map map = object.map();
       int size = object.SizeFromMap(map);
       object.IterateBodyFast(map, size, &visitor);
@@ -3993,10 +4002,11 @@ void MarkCompactCollector::PostProcessEvacuationCandidates() {
                                                 failed_object.address());
 
     // Remove invalidated slots.
-    if (failed_object.address() > page->area_start()) {
+    if (Heap::StripJSAsanTag(failed_object.address()) > page->area_start()) {
       InvalidatedSlotsCleanup old_to_new_cleanup =
           InvalidatedSlotsCleanup::OldToNew(page);
-      old_to_new_cleanup.Free(page->area_start(), failed_object.address());
+      old_to_new_cleanup.Free(page->area_start(),
+                              Heap::StripJSAsanTag(failed_object.address()));
     }
 
     // Recompute live bytes.
@@ -4555,7 +4565,7 @@ void MinorMarkCompactCollector::MakeIterable(
        LiveObjectRange<kGreyObjects>(p, marking_state()->bitmap(p))) {
     HeapObject const object = object_and_size.first;
     DCHECK(non_atomic_marking_state()->IsGrey(object));
-    Address free_end = object.address();
+    Address free_end = Heap::StripJSAsanTag(object.address());
     if (free_end != free_start) {
       CHECK_GT(free_end, free_start);
       size_t size = static_cast<size_t>(free_end - free_start);

@@ -464,11 +464,18 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
         Address new_space_top = heap_->new_space()->original_top_acquire();
         Address new_space_limit = heap_->new_space()->original_limit_relaxed();
         Address new_large_object = heap_->new_lo_space()->pending_object();
-        Address addr = object.address();
+        Address addr = Heap::StripJSAsanTag(object.address());
         if ((new_space_top <= addr && addr < new_space_limit) ||
-            addr == new_large_object) {
+            object.address() == new_large_object) {
           local_marking_worklists.PushOnHold(object);
         } else {
+          // Left trimming may result in filler objects on the marking
+          // worklist. It means we need to re-apply the JSAsan tag.
+          BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(object);
+          if (!chunk->InReadOnlySpace()) {
+            object = HeapObject::FromAddress(
+                chunk->ReadJSAsanTag(Heap::StripJSAsanTag(addr)));
+          }
           Map map = object.synchronized_map(isolate);
           if (is_per_context_mode) {
             Address context;

@@ -117,6 +117,8 @@ enum ExternalBackingStoreType { kArrayBuffer, kExternalString, kNumTypes };
 
 enum class RetainingPathOption { kDefault, kTrackEphemeronPath };
 
+enum class JSAsanResetTags { kYes, kNo };
+
 enum class AllocationOrigin {
   kGeneratedCode = 0,
   kRuntime = 1,
@@ -529,11 +531,17 @@ class Heap {
   // when introducing gaps within pages. If slots could have been recorded in
   // the freed area, then pass ClearRecordedSlots::kYes as the mode. Otherwise,
   // pass ClearRecordedSlots::kNo. Clears memory if clearing slots.
+  // By default, if ENABLE_JSASAN_BOOL is true, this will also clear the JSAsan
+  // tags, marking the memory as free, thereby invalidating any object pointers
+  // into it. Pass JSAsanResetTags::kNo if you know the tags are already
+  // cleared or the page does not support JSAsan.
   V8_EXPORT_PRIVATE HeapObject CreateFillerObjectAt(
-      Address addr, int size, ClearRecordedSlots clear_slots_mode);
+      Address addr, int size, ClearRecordedSlots clear_slots_mode,
+      JSAsanResetTags jsasan_reset_tags = JSAsanResetTags::kYes);
 
-  void CreateFillerObjectAtBackground(Address addr, int size,
-                                      ClearFreedMemoryMode clear_memory_mode);
+  void CreateFillerObjectAtBackground(
+      Address addr, int size, ClearFreedMemoryMode clear_memory_mode,
+      JSAsanResetTags jsasan_reset_tags = JSAsanResetTags::kYes);
 
   template <typename T>
   void CreateFillerForArray(T object, int elements_to_trim, int bytes_to_trim);
@@ -1568,6 +1576,37 @@ class Heap {
 
   void UpdateEpochFull();
 
+  // ===========================================================================
+  // JSAsan support. ===========================================================
+  // ===========================================================================
+
+  static bool IsJSAsanTagged(Address address) {
+    return static_cast<byte>(address >> kJSAsanTagShift) != 0;
+  }
+
+  static Address StripJSAsanTag(Address addr) {
+    if (ENABLE_JSASAN_TAG_STRIPPING_BOOL) {
+      return addr & ~kJSAsanTagMask;
+    }
+    return addr;
+  }
+
+  template <typename T>
+  static T* StripJSAsanTag(T* addr) {
+    return reinterpret_cast<T*>(
+        StripJSAsanTag(reinterpret_cast<Address>(addr)));
+  }
+
+  // Generate a new tag.
+  inline Address JSAsanTagObject(Address addr, int size);
+  // Use the given tag.
+  static inline Address JSAsanTagObject(Address addr, int size, int tag);
+
+  byte GenerateInitialJSAsanTag();
+  byte GetCurrentJSAsanTag() const { return jsasan_allocation_tag_; }
+
+  byte* JSAsanAllocationTagAddress() { return &jsasan_allocation_tag_; }
+
  private:
   using ExternalStringTableUpdaterCallback = String (*)(Heap* heap,
                                                         FullObjectSlot pointer);
@@ -1733,10 +1772,15 @@ class Heap {
   // when introducing gaps within pages. If the memory after the object header
   // of the filler should be cleared, pass in kClearFreedMemory. The default is
   // kDontClearFreedMemory.
+  // By default, if ENABLE_JSASAN_BOOL is true, this will also clear the JSAsan
+  // tags, marking the memory as free, thereby invalidating any object pointers
+  // into it. Pass JSAsanResetTags::kNo if you know the tags are already
+  // cleared or the page does not support JSAsan.
   V8_EXPORT_PRIVATE static HeapObject CreateFillerObjectAt(
       ReadOnlyRoots roots, Address addr, int size,
       ClearFreedMemoryMode clear_memory_mode =
-          ClearFreedMemoryMode::kDontClearFreedMemory);
+          ClearFreedMemoryMode::kDontClearFreedMemory,
+      JSAsanResetTags jsasan_reset_tags = JSAsanResetTags::kYes);
 
   // Range write barrier implementation.
   template <int kModeMask, typename TSlot>
@@ -2350,6 +2394,8 @@ class Heap {
   // marking.
   CollectionEpoch epoch_young_ = 0;
   CollectionEpoch epoch_full_ = 0;
+
+  byte jsasan_allocation_tag_ = 0;
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;

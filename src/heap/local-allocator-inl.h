@@ -83,6 +83,7 @@ AllocationResult EvacuationAllocator::AllocateInLAB(
 
 bool EvacuationAllocator::NewLocalAllocationBuffer() {
   if (lab_allocation_will_fail_) return false;
+  // TODO(jsasan): We might not want to set tags here as this is free memory.
   AllocationResult result =
       new_space_->AllocateRawSynchronized(kLabSize, kWordAligned);
   if (result.IsRetry()) {

@@ -108,6 +108,24 @@ STATIC_ASSERT(V8_DEFAULT_STACK_SIZE_KB* KB +
 #endif
 #endif
 
+#ifdef V8_ENABLE_JSASAN
+#define ENABLE_JSASAN_BOOL true
+#else
+#define ENABLE_JSASAN_BOOL false
+#endif
+
+#ifdef V8_ENABLE_JSASAN_TAG_STRIPPING
+#define ENABLE_JSASAN_TAG_STRIPPING_BOOL true
+#else
+#define ENABLE_JSASAN_TAG_STRIPPING_BOOL false
+#endif
+
+#ifdef V8_ENABLE_JSASAN_TAG_CHECKING
+#define ENABLE_JSASAN_TAG_CHECKING_BOOL true
+#else
+#define ENABLE_JSASAN_TAG_CHECKING_BOOL false
+#endif
+
 // Determine whether dict mode prototypes feature is enabled.
 #ifdef V8_DICT_MODE_PROTOTYPES
 #define V8_DICT_MODE_PROTOTYPES_BOOL true

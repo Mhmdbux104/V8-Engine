@@ -39,6 +39,7 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
     // BasicMemoryChunk fields:
     FIELD(size_t, Size),
     FIELD(uintptr_t, Flags),
+    FIELD(byte*, JSAsanTagMap),
     FIELD(Heap*, Heap),
     FIELD(Address, AreaStart),
     FIELD(Address, AreaEnd),

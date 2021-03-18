@@ -1073,6 +1073,68 @@ void CodeStubAssembler::GotoIfForceSlowPath(Label* if_true) {
 #endif
 }
 
+TNode<IntPtrT> CodeStubAssembler::JSAsanTagAllocation(
+    TNode<IntPtrT> address, TNode<IntPtrT> size_in_bytes) {
+  if (!ENABLE_JSASAN_BOOL) return address;
+  // Load and update the current tag.
+  TNode<ExternalReference> jsasan_tag_address = ExternalConstant(
+      ExternalReference::jsasan_allocation_tag_address(isolate()));
+  TNode<Int32T> jsasan_tag =
+      UncheckedCast<Int32T>(Load(MachineType::Uint8(), jsasan_tag_address));
+
+  {
+    TVARIABLE(Int32T, new_jsasan_tag);
+    Label do_store(this, &new_jsasan_tag);
+    Label inc(this);
+    Label max(this);
+
+    // Avoid zero as a tag by overflowing kJSAsanTagMax to 1.
+    Branch(Word32Equal(jsasan_tag, Int32Constant(kJSAsanTagMax)), &max, &inc);
+
+    BIND(&max);
+    new_jsasan_tag = Int32Constant(1);
+    Goto(&do_store);
+
+    BIND(&inc);
+    new_jsasan_tag = Int32Add(jsasan_tag, Int32Constant(1));
+    Goto(&do_store);
+
+    BIND(&do_store);
+    StoreNoWriteBarrier(MachineRepresentation::kWord8, jsasan_tag_address,
+                        new_jsasan_tag.value());
+  }
+
+  // Compute tag index.
+  TNode<IntPtrT> page = PageFromAddress(address);
+  TNode<RawPtrT> jsasan_tag_map = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), page,
+           IntPtrConstant(MemoryChunk::kJSAsanTagMapOffset)));
+  TNode<IntPtrT> index = UncheckedCast<IntPtrT>(Signed(
+      WordSar(IntPtrSub(address, page), IntPtrConstant(kTaggedSizeLog2))));
+
+  // Write tags to memory at index.
+  // TODO(jsasan): We could unroll this.
+  TVARIABLE(IntPtrT, field, IntPtrConstant(0));
+  Label done(this), loop(this, &field);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    GotoIfNot(IntPtrLessThan(field.value(), size_in_bytes), &done);
+    StoreNoWriteBarrier(
+        MachineRepresentation::kWord8, jsasan_tag_map,
+        IntPtrAdd(index, UncheckedCast<IntPtrT>(Signed(WordSar(
+                             field.value(), IntPtrConstant(kTaggedSizeLog2))))),
+        jsasan_tag);
+    field = IntPtrAdd(field.value(), IntPtrConstant(kTaggedSizeLog2));
+    Goto(&loop);
+  }
+  BIND(&done);
+
+  // Apply tag.
+  return Signed(WordOr(address, WordShl(ChangeInt32ToIntPtr(jsasan_tag),
+                                        IntPtrConstant(kJSAsanTagShift))));
+}
+
 TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
                                                  AllocationFlags flags,
                                                  TNode<RawPtrT> top_address,
@@ -1169,14 +1231,16 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
 
     TVARIABLE(IntPtrT, address, UncheckedCast<IntPtrT>(top));
 
+    address = JSAsanTagAllocation(address.value(), adjusted_size.value());
+
     if (needs_double_alignment) {
       Label next(this);
       GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
 
       // Store a filler and increase the address by 4.
-      StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+      StoreNoWriteBarrier(MachineRepresentation::kTagged, address.value(),
                           OnePointerFillerMapConstant());
-      address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
+      address = IntPtrAdd(address.value(), IntPtrConstant(4));
       Goto(&next);
 
       BIND(&next);
@@ -4139,8 +4203,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
 
 #ifndef V8_ENABLE_SINGLE_GENERATION
 #ifdef DEBUG
-    TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
-    TNode<IntPtrT> object_page = PageFromAddress(object_word);
+    TNode<IntPtrT> object_page = PageFromHeapObject(to_elements);
     TNode<IntPtrT> page_flags =
         Load<IntPtrT>(object_page, IntPtrConstant(Page::kFlagsOffset));
     CSA_ASSERT(
@@ -4573,10 +4636,9 @@ void CodeStubAssembler::FillFixedDoubleArrayWithZero(
 }
 
 void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
-    TNode<Object> object, Label* interesting) {
+    TNode<HeapObject> object, Label* interesting) {
   Label finished(this);
-  TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
-  TNode<IntPtrT> object_page = PageFromAddress(object_word);
+  TNode<IntPtrT> object_page = PageFromHeapObject(object);
   TNode<IntPtrT> page_flags = UncheckedCast<IntPtrT>(Load(
       MachineType::IntPtr(), object_page, IntPtrConstant(Page::kFlagsOffset)));
   Branch(
@@ -10772,7 +10834,7 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
                                               Label* memento_found) {
   Comment("[ TrapAllocationMemento");
   Label no_memento_found(this);
-  Label top_check(this), map_check(this);
+  Label top_check(this), tag_check(this), map_check(this);
 
   TNode<ExternalReference> new_space_top_address = ExternalConstant(
       ExternalReference::new_space_allocation_top_address(isolate()));
@@ -10781,7 +10843,7 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
       kMementoMapOffset + AllocationMemento::kSize - kTaggedSize;
 
   // Bail out if the object is not in new space.
-  TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
+  TNode<IntPtrT> object_word = StripJSAsanTag(BitcastTaggedToWord(object));
   TNode<IntPtrT> object_page = PageFromAddress(object_word);
   {
     TNode<IntPtrT> page_flags =
@@ -10813,7 +10875,7 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   // The object is on a different page than allocation top. Bail out if the
   // object sits on the page boundary as no memento can follow and we cannot
   // touch the memory following it.
-  Branch(WordEqual(object_page, memento_last_word_page), &map_check,
+  Branch(WordEqual(object_page, memento_last_word_page), &tag_check,
          &no_memento_found);
 
   // If top is on the same page as the current object, we need to check whether
@@ -10821,7 +10883,32 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   BIND(&top_check);
   {
     Branch(UintPtrGreaterThanOrEqual(memento_last_word, new_space_top),
-           &no_memento_found, &map_check);
+           &no_memento_found, &tag_check);
+  }
+
+  BIND(&tag_check);
+  if (ENABLE_JSASAN_BOOL) {
+    // If the JSAsan tags do not match then we know we do not have a memento,
+    // since mementos are in the same allocation as their object.
+    // TODO(jsasan): Can we avoid reading the tags here?
+    TNode<RawPtrT> jsasan_tag_map = UncheckedCast<RawPtrT>(
+        Load(MachineType::Pointer(), object_page,
+             IntPtrConstant(MemoryChunk::kJSAsanTagMapOffset)));
+    TNode<IntPtrT> memento_word =
+        IntPtrAdd(object_word, IntPtrConstant(kMementoMapOffset));
+    TNode<IntPtrT> index = UncheckedCast<IntPtrT>(
+        Signed(WordSar(IntPtrSub(memento_word, object_page),
+                       IntPtrConstant(kTaggedSizeLog2))));
+    TNode<Int32T> allocation_tag = UncheckedCast<Int32T>(
+        Load(MachineType::Uint8(), jsasan_tag_map, index));
+    TNode<Int32T> pointer_tag = TruncateIntPtrToInt32(
+        Signed(WordAnd(WordSar(BitcastTaggedToWordForTagAndSmiBits(object),
+                               IntPtrConstant(kJSAsanTagShift)),
+                       IntPtrConstant(0xff))));
+    Branch(Word32Equal(allocation_tag, pointer_tag), &map_check,
+           &no_memento_found);
+  } else {
+    Goto(&map_check);
   }
 
   // Memento map check.
@@ -10837,6 +10924,11 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
 
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
   return WordAnd(address, IntPtrConstant(~kPageAlignmentMask));
+}
+
+TNode<IntPtrT> CodeStubAssembler::PageFromHeapObject(TNode<HeapObject> object) {
+  TNode<IntPtrT> word = BitcastTaggedToWord(object);
+  return PageFromAddress(StripJSAsanTag(word));
 }
 
 TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(

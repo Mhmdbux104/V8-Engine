@@ -28,8 +28,19 @@ STATIC_ASSERT(BasicMemoryChunk::kHeapOffset ==
 BasicMemoryChunk::BasicMemoryChunk(size_t size, Address area_start,
                                    Address area_end) {
   size_ = size;
+  if (ENABLE_JSASAN_BOOL) {
+    jsasan_tagmap_ =
+        static_cast<byte*>(base::Calloc(1, size >> kTaggedSizeLog2));
+  }
   area_start_ = area_start;
   area_end_ = area_end;
+}
+
+void BasicMemoryChunk::ReleaseJSAsanTagmap() {
+  if (!ENABLE_JSASAN_BOOL) return;
+  DCHECK_NOT_NULL(jsasan_tagmap_);
+  free(jsasan_tagmap_);
+  jsasan_tagmap_ = nullptr;
 }
 
 // static
@@ -75,6 +86,8 @@ class BasicMemoryChunkValidator {
                 offsetof(BasicMemoryChunk, size_));
   STATIC_ASSERT(BasicMemoryChunk::kFlagsOffset ==
                 offsetof(BasicMemoryChunk, flags_));
+  STATIC_ASSERT(BasicMemoryChunk::kJSAsanTagMapOffset ==
+                offsetof(BasicMemoryChunk, jsasan_tagmap_));
   STATIC_ASSERT(BasicMemoryChunk::kHeapOffset ==
                 offsetof(BasicMemoryChunk, heap_));
   STATIC_ASSERT(offsetof(BasicMemoryChunk, size_) ==

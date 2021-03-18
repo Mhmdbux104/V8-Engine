@@ -6,6 +6,7 @@
 #define V8_HEAP_PAGED_SPACES_INL_H_
 
 #include "src/common/globals.h"
+#include "src/heap/basic-memory-chunk-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/paged-spaces.h"
@@ -29,7 +30,8 @@ HeapObject PagedSpaceObjectIterator::Next() {
 
 HeapObject PagedSpaceObjectIterator::FromCurrentPage() {
   while (cur_addr_ != cur_end_) {
-    HeapObject obj = HeapObject::FromAddress(cur_addr_);
+    Page* page = Page::FromAddress(cur_addr_);
+    HeapObject obj = HeapObject::FromAddress(page->ReadJSAsanTag(cur_addr_));
     const int obj_size = obj.Size();
     cur_addr_ += obj_size;
     DCHECK_LE(cur_addr_, cur_end_);
@@ -81,7 +83,8 @@ size_t PagedSpace::RelinkFreeListCategories(Page* page) {
 
 bool PagedSpace::TryFreeLast(HeapObject object, int object_size) {
   if (allocation_info_.top() != kNullAddress) {
-    const Address object_address = object.address();
+    // TODO(jsasan): Should probably reset the tags here.
+    const Address object_address = Heap::StripJSAsanTag(object.address());
     if ((allocation_info_.top() - object_size) == object_address) {
       allocation_info_.set_top(object_address);
       return true;
@@ -104,8 +107,11 @@ AllocationResult PagedSpace::AllocateFastUnaligned(int size_in_bytes) {
     return AllocationResult::Retry(identity());
   DCHECK_LE(new_top, allocation_info_.limit());
   allocation_info_.set_top(new_top);
-
-  return AllocationResult(HeapObject::FromAddress(current_top));
+  Address obj = current_top;
+  if (SupportsJSAsan()) {
+    obj = heap()->JSAsanTagObject(obj, size_in_bytes);
+  }
+  return AllocationResult(HeapObject::FromAddress(obj));
 }
 
 AllocationResult PagedSpace::AllocateFastAligned(
@@ -121,12 +127,16 @@ AllocationResult PagedSpace::AllocateFastAligned(
   allocation_info_.set_top(new_top);
   if (aligned_size_in_bytes)
     *aligned_size_in_bytes = filler_size + size_in_bytes;
+  Address obj = current_top + filler_size;
+  if (SupportsJSAsan()) {
+    obj = heap()->JSAsanTagObject(obj, size_in_bytes);
+  }
   if (filler_size > 0) {
     Heap::PrecedeWithFiller(ReadOnlyRoots(heap()),
                             HeapObject::FromAddress(current_top), filler_size);
   }
 
-  return AllocationResult(HeapObject::FromAddress(current_top + filler_size));
+  return AllocationResult(HeapObject::FromAddress(obj));
 }
 
 AllocationResult PagedSpace::AllocateRawUnaligned(int size_in_bytes,

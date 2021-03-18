@@ -144,13 +144,16 @@ AllocationResult LocalAllocationBuffer::AllocateRawAligned(
   if (new_top > allocation_info_.limit()) return AllocationResult::Retry();
 
   allocation_info_.set_top(new_top);
+  // It's OK to unconditionally tag the allocation, given the the
+  // LocalAllocationBuffer is only used for the NEW_SPACE and OLD_SPACE.
+  Address obj =
+      heap_->JSAsanTagObject(current_top + filler_size, size_in_bytes);
   if (filler_size > 0) {
-    return Heap::PrecedeWithFiller(ReadOnlyRoots(heap_),
-                                   HeapObject::FromAddress(current_top),
-                                   filler_size);
+    Heap::PrecedeWithFiller(ReadOnlyRoots(heap_),
+                            HeapObject::FromAddress(current_top), filler_size);
   }
 
-  return AllocationResult(HeapObject::FromAddress(current_top));
+  return AllocationResult(HeapObject::FromAddress(obj));
 }
 
 LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
@@ -161,7 +164,7 @@ LocalAllocationBuffer LocalAllocationBuffer::FromResult(Heap* heap,
   bool ok = result.To(&obj);
   USE(ok);
   DCHECK(ok);
-  Address top = HeapObject::cast(obj).address();
+  Address top = Heap::StripJSAsanTag(HeapObject::cast(obj).address());
   return LocalAllocationBuffer(heap, LinearAllocationArea(top, top + size));
 }
 
@@ -177,7 +180,8 @@ bool LocalAllocationBuffer::TryMerge(LocalAllocationBuffer* other) {
 
 bool LocalAllocationBuffer::TryFreeLast(HeapObject object, int object_size) {
   if (IsValid()) {
-    const Address object_address = object.address();
+    // TODO(jsasan): Should probably reset the tags here.
+    const Address object_address = Heap::StripJSAsanTag(object.address());
     if ((allocation_info_.top() - object_size) == object_address) {
       allocation_info_.set_top(object_address);
       return true;

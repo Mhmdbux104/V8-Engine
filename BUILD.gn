@@ -300,6 +300,19 @@ declare_args() {
   # meaning that they are not switched to fast mode.
   # Sets -DV8_DICT_PROPERTY_CONST_TRACKING
   v8_dict_property_const_tracking = false
+
+  # Enable JSAsan, a JavaScript Address Sanitizer. It works on top of Arm64's
+  # Top-byte-ignore feature, which allows the top 8 bits of pointers to be used
+  # for metadata.
+  v8_enable_jsasan = v8_current_cpu == "arm64" && !target_is_simulator
+
+  # Enable tag-stripping operations, on if v8_enable_jsasan is true. Enable on
+  # its own for measuring performance.
+  v8_enable_jsasan_tag_stripping = ""
+
+  # Enable tag checks, on if v8_enable_jsasan is true. Disable for measuring
+  # performance.
+  v8_enable_jsasan_tag_checking = ""
 }
 
 # Derived defaults.
@@ -329,8 +342,8 @@ if (v8_enable_snapshot_native_code_counters == "") {
   v8_enable_snapshot_native_code_counters = v8_enable_debugging_features
 }
 if (v8_enable_pointer_compression == "") {
-  v8_enable_pointer_compression =
-      v8_current_cpu == "arm64" || v8_current_cpu == "x64"
+  v8_enable_pointer_compression = (v8_current_cpu == "arm64" &&
+                                   !v8_enable_jsasan) || v8_current_cpu == "x64"
 }
 if (v8_enable_pointer_compression_shared_cage == "") {
   v8_enable_pointer_compression_shared_cage = v8_enable_pointer_compression
@@ -369,6 +382,21 @@ assert(!v8_enable_trace_ignition || v8_enable_trace_unoptimized,
        "Ignition tracing requires unoptimized tracing to be enabled.")
 assert(!v8_enable_trace_baseline_exec || v8_enable_trace_unoptimized,
        "Baseline tracing requires unoptimized tracing to be enabled.")
+
+if (v8_enable_jsasan_tag_stripping == "") {
+  v8_enable_jsasan_tag_stripping = v8_enable_jsasan
+}
+assert(!v8_enable_jsasan || v8_enable_jsasan_tag_stripping,
+       "JSASan requires JSAsan tag stripping")
+
+if (v8_enable_jsasan_tag_checking == "") {
+  v8_enable_jsasan_tag_checking = v8_enable_jsasan
+}
+assert(!v8_enable_jsasan_tag_checking || v8_enable_jsasan,
+       "JSASan tag checks requires JSAsan")
+
+assert(v8_current_cpu == "arm64" || !v8_enable_jsasan,
+       "JSAsan is only supported on arm64")
 
 # Toggle pointer compression for correctness fuzzing when building the
 # clang_x64_pointer_compression toolchain. We'll correctness-compare the
@@ -770,6 +798,15 @@ config("features") {
   }
   if (v8_control_flow_integrity) {
     defines += [ "V8_ENABLE_CONTROL_FLOW_INTEGRITY" ]
+  }
+  if (v8_enable_jsasan) {
+    defines += [ "V8_ENABLE_JSASAN" ]
+  }
+  if (v8_enable_jsasan_tag_stripping) {
+    defines += [ "V8_ENABLE_JSASAN_TAG_STRIPPING" ]
+  }
+  if (v8_enable_jsasan_tag_checking) {
+    defines += [ "V8_ENABLE_JSASAN_TAG_CHECKING" ]
   }
   if (v8_enable_wasm_gdb_remote_debugging) {
     defines += [ "V8_ENABLE_WASM_GDB_REMOTE_DEBUGGING" ]
@@ -2545,6 +2582,7 @@ v8_header_set("v8_internal_headers") {
     "src/heap/array-buffer-sweeper.h",
     "src/heap/barrier.h",
     "src/heap/base-space.h",
+    "src/heap/basic-memory-chunk-inl.h",
     "src/heap/basic-memory-chunk.h",
     "src/heap/code-object-registry.h",
     "src/heap/code-stats.h",

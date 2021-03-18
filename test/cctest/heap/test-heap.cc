@@ -5073,7 +5073,7 @@ TEST(Regress388880) {
 
   // Ensure that the object allocated where we need it.
   Page* page = Page::FromHeapObject(*o);
-  CHECK_EQ(desired_offset, page->Offset(o->address()));
+  CHECK_EQ(desired_offset, page->Offset(Heap::StripJSAsanTag(o->address())));
 
   // Now we have an object right at the end of the page.
 
@@ -6011,8 +6011,8 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
       marking->non_atomic_marking_state();
   CHECK(marking_state->IsBlack(*array));
   CHECK(marking_state->bitmap(page)->AllBitsSetInRange(
-      page->AddressToMarkbitIndex(start_address),
-      page->AddressToMarkbitIndex(end_address)));
+      page->AddressToMarkbitIndex(Heap::StripJSAsanTag(start_address)),
+      page->AddressToMarkbitIndex(Heap::StripJSAsanTag(end_address))));
   CHECK(heap->old_space()->Contains(*array));
 
   FixedArrayBase previous = *array;
@@ -6021,7 +6021,9 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
   // First trim in one word steps.
   for (int i = 0; i < 10; i++) {
     trimmed = heap->LeftTrimFixedArray(previous, 1);
-    HeapObject filler = HeapObject::FromAddress(previous.address());
+    // TODO(jsasan): This assumes the free tag is zero.
+    HeapObject filler =
+        HeapObject::FromAddress(Heap::StripJSAsanTag(previous.address()));
     CHECK(filler.IsFreeSpaceOrFiller());
     CHECK(marking_state->IsBlack(trimmed));
     CHECK(marking_state->IsBlack(previous));
@@ -6032,7 +6034,9 @@ TEST(ContinuousLeftTrimFixedArrayInBlackArea) {
   for (int i = 2; i <= 3; i++) {
     for (int j = 0; j < 10; j++) {
       trimmed = heap->LeftTrimFixedArray(previous, i);
-      HeapObject filler = HeapObject::FromAddress(previous.address());
+      // TODO(jsasan): This assumes the free tag is zero.
+      HeapObject filler =
+          HeapObject::FromAddress(Heap::StripJSAsanTag(previous.address()));
       CHECK(filler.IsFreeSpaceOrFiller());
       CHECK(marking_state->IsBlack(trimmed));
       CHECK(marking_state->IsBlack(previous));
@@ -6081,15 +6085,16 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
   CHECK(marking_state->IsBlack(*array));
 
   CHECK(marking_state->bitmap(page)->AllBitsSetInRange(
-      page->AddressToMarkbitIndex(start_address),
-      page->AddressToMarkbitIndex(end_address)));
+      page->AddressToMarkbitIndex(Heap::StripJSAsanTag(start_address)),
+      page->AddressToMarkbitIndex(Heap::StripJSAsanTag(end_address))));
   CHECK(heap->old_space()->Contains(*array));
 
   // Trim it once by one word to make checking for white marking color uniform.
   Address previous = end_address - kTaggedSize;
   isolate->heap()->RightTrimFixedArray(*array, 1);
 
-  HeapObject filler = HeapObject::FromAddress(previous);
+  // TODO(jsasan): This assumes the free tag is zero.
+  HeapObject filler = HeapObject::FromAddress(Heap::StripJSAsanTag(previous));
   CHECK(filler.IsFreeSpaceOrFiller());
   CHECK(marking_state->IsImpossible(filler));
 
@@ -6098,7 +6103,9 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
     for (int j = 0; j < 10; j++) {
       previous -= kTaggedSize * i;
       isolate->heap()->RightTrimFixedArray(*array, i);
-      HeapObject filler = HeapObject::FromAddress(previous);
+      // TODO(jsasan): This assumes the free tag is zero.
+      HeapObject filler =
+          HeapObject::FromAddress(Heap::StripJSAsanTag(previous));
       CHECK(filler.IsFreeSpaceOrFiller());
       CHECK(marking_state->IsWhite(filler));
     }

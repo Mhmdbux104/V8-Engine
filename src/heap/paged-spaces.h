@@ -328,6 +328,11 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   bool SupportsConcurrentAllocation() { return !is_local_space(); }
 
+  // TODO(jsasan): Tag code and read only space.
+  bool SupportsJSAsan() {
+    return (identity() != CODE_SPACE) && (identity() != RO_SPACE);
+  }
+
   // Set space linear allocation area.
   void SetTopAndLimit(Address top, Address limit);
   void DecreaseLimit(Address new_limit);

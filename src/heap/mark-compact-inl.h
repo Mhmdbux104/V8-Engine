@@ -189,7 +189,8 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         // last word is a one word filler, we are not allowed to advance. In
         // that case we can return immediately.
         if (!it_.Advance()) {
-          DCHECK(HeapObject::FromAddress(addr).map() == one_word_filler_map_);
+          DCHECK_EQ(HeapObject::FromAddress(chunk_->ReadJSAsanTag(addr)).map(),
+                    one_word_filler_map_);
           current_object_ = HeapObject();
           return;
         }
@@ -204,8 +205,10 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         // We found a black object. If the black object is within a black area,
         // make sure that we skip all set bits in the black area until the
         // object ends.
-        HeapObject black_object = HeapObject::FromAddress(addr);
-        Object map_object = ObjectSlot(addr).Acquire_Load();
+        HeapObject black_object =
+            HeapObject::FromAddress(chunk_->ReadJSAsanTag(addr));
+        Object map_object =
+            ObjectSlot(chunk_->ReadJSAsanTag(addr)).Acquire_Load();
         CHECK(map_object.IsMap());
         map = Map::cast(map_object);
         size = black_object.SizeFromMap(map);
@@ -235,7 +238,8 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
           object = black_object;
         }
       } else if ((mode == kGreyObjects || mode == kAllLiveObjects)) {
-        Object map_object = ObjectSlot(addr).Acquire_Load();
+        Object map_object =
+            ObjectSlot(chunk_->ReadJSAsanTag(addr)).Acquire_Load();
         CHECK(map_object.IsMap());
         map = Map::cast(map_object);
         object = HeapObject::FromAddress(addr);

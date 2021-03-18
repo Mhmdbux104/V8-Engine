@@ -778,7 +778,12 @@ DEFINE_BOOL(turbo_loop_variable, true, "Turbofan loop variable optimization")
 DEFINE_BOOL(turbo_loop_rotation, true, "Turbofan loop rotation")
 DEFINE_BOOL(turbo_cf_optimization, true, "optimize control flow in TurboFan")
 DEFINE_BOOL(turbo_escape, true, "enable escape analysis")
+// TODO(jsasan): Add support for folded allocations.
+#ifdef V8_ENABLE_JSASAN
+DEFINE_BOOL(turbo_allocation_folding, false, "Turbofan allocation folding")
+#else
 DEFINE_BOOL(turbo_allocation_folding, true, "Turbofan allocation folding")
+#endif
 DEFINE_BOOL(turbo_instruction_scheduling, false,
             "enable instruction scheduling in TurboFan")
 DEFINE_BOOL(turbo_stress_instruction_scheduling, false,

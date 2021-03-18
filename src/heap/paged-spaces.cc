@@ -687,7 +687,7 @@ void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
     Address top = page->area_end();
 
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
-      CHECK(end_of_previous_object <= object.address());
+      CHECK(end_of_previous_object <= Heap::StripJSAsanTag(object.address()));
 
       // The first word should be a map, and we expect all map pointers to
       // be in map space.
@@ -709,8 +709,8 @@ void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
       // All the interior pointers should be contained in the heap.
       int size = object.Size();
       object.IterateBody(map, size, visitor);
-      CHECK(object.address() + size <= top);
-      end_of_previous_object = object.address() + size;
+      CHECK(Heap::StripJSAsanTag(object.address()) + size <= top);
+      end_of_previous_object = Heap::StripJSAsanTag(object.address()) + size;
 
       if (object.IsExternalString()) {
         ExternalString external_string = ExternalString::cast(object);

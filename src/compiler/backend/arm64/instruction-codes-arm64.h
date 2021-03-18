@@ -94,6 +94,7 @@ namespace compiler {
   V(Arm64PokePair)                          \
   V(Arm64Peek)                              \
   V(Arm64Prfm)                              \
+  V(Arm64JSAsanTagCheck)                    \
   V(Arm64Float32Cmp)                        \
   V(Arm64Float32Add)                        \
   V(Arm64Float32Sub)                        \
@@ -451,6 +452,15 @@ namespace compiler {
   V(Operand2_R_SXTH)  /* %r0 SXTH (signed extend halfword) */   \
   V(Operand2_R_SXTW)  /* %r0 SXTW (signed extend word) */       \
   V(Root)             /* [%rr + K] */
+
+enum class Arm64JSAsanCheck : uint8_t {
+  kOn,  // Enable tag check unconditionally, this assumes we know the memory
+        // access is on the JS heap.
+  kSkipIfZero,  // Skip the tag check if the top byte of the pointer is zero. We
+                // do this when we don't know where the pointer points to. This
+                // assumes that C++ pointers are canonical and so is
+                // incompatible with HWASAN.
+};
 
 }  // namespace compiler
 }  // namespace internal

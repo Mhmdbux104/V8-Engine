@@ -1122,7 +1122,19 @@ void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
   }
   // We need to wipe out the header fields *after* wiping out the
   // relocations, because some of these fields are needed for the latter.
-  off_heap_code.WipeOutHeader();
+  // TODO(jsasan): We cannot use Code object methods here, as they will perform
+  // a JSAsan check, which assumes the object is on the JS heap, and we've
+  // broken this assumption here. We should find a better way to do this, either
+  // via a new OffHeapCode object, or a mechanism to temporarily disable tag
+  // checks at runtime, maybe using a scope.
+  *reinterpret_cast<Tagged_t*>(off_heap_code.address() +
+                               Code::kRelocationInfoOffset) = 0;
+  *reinterpret_cast<Tagged_t*>(off_heap_code.address() +
+                               Code::kDeoptimizationDataOffset) = 0;
+  *reinterpret_cast<Tagged_t*>(off_heap_code.address() +
+                               Code::kPositionTableOffset) = 0;
+  *reinterpret_cast<Tagged_t*>(off_heap_code.address() +
+                               Code::kCodeDataContainerOffset) = 0;
 
   // Initially skip serializing the code header. We'll serialize it after the
   // Code body, so that the various fields the Code needs for iteration are

@@ -19,16 +19,17 @@ namespace internal {
 
 bool InvalidatedSlotsFilter::IsValid(Address slot) {
 #ifdef DEBUG
-  DCHECK_LT(slot, sentinel_);
+  DCHECK_LT(Heap::StripJSAsanTag(slot), sentinel_);
   // Slots must come in non-decreasing order.
-  DCHECK_LE(last_slot_, slot);
-  last_slot_ = slot;
+  DCHECK_LE(last_slot_, Heap::StripJSAsanTag(slot));
+  last_slot_ = Heap::StripJSAsanTag(slot);
 #endif
-  if (slot < invalidated_start_) {
+  if (Heap::StripJSAsanTag(slot) < Heap::StripJSAsanTag(invalidated_start_)) {
     return true;
   }
 
-  while (slot >= next_invalidated_start_) {
+  while (Heap::StripJSAsanTag(slot) >=
+         Heap::StripJSAsanTag(next_invalidated_start_)) {
     NextInvalidatedObject();
   }
 
@@ -39,7 +40,8 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
     invalidated_size_ = invalidated_object.Size();
   }
 
-  int offset = static_cast<int>(slot - invalidated_start_);
+  int offset = static_cast<int>(Heap::StripJSAsanTag(slot) -
+                                Heap::StripJSAsanTag(invalidated_start_));
   DCHECK_GT(offset, 0);
   if (offset < invalidated_size_)
     return invalidated_object.IsValidSlot(invalidated_object.map(), offset);
@@ -71,14 +73,14 @@ void InvalidatedSlotsCleanup::Free(Address free_start, Address free_end) {
   if (iterator_ == iterator_end_) return;
 
   // Ignore invalidated objects that start before free region
-  while (invalidated_start_ < free_start) {
+  while (Heap::StripJSAsanTag(invalidated_start_) < free_start) {
     ++iterator_;
     NextInvalidatedObject();
   }
 
   // Remove all invalidated objects that start within
   // free region.
-  while (invalidated_start_ < free_end) {
+  while (Heap::StripJSAsanTag(invalidated_start_) < free_end) {
     iterator_ = invalidated_slots_->erase(iterator_);
     NextInvalidatedObject();
   }

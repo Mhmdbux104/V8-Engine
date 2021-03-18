@@ -72,7 +72,8 @@ HeapObject SemiSpaceObjectIterator::Next() {
       current_ = page->area_start();
       if (current_ == limit_) return HeapObject();
     }
-    HeapObject object = HeapObject::FromAddress(current_);
+    Page* page = Page::FromAllocationAreaAddress(current_);
+    HeapObject object = HeapObject::FromAddress(page->ReadJSAsanTag(current_));
     current_ += object.Size();
     if (!object.IsFreeSpaceOrFiller()) {
       return object;
@@ -113,7 +114,8 @@ AllocationResult NewSpace::AllocateFastUnaligned(int size_in_bytes,
     return AllocationResult::Retry();
   }
 
-  HeapObject obj = HeapObject::FromAddress(top);
+  HeapObject obj =
+      HeapObject::FromAddress(heap()->JSAsanTagObject(top, size_in_bytes));
   allocation_info_.set_top(top + size_in_bytes);
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
@@ -138,23 +140,26 @@ AllocationResult NewSpace::AllocateFastAligned(
     return AllocationResult::Retry();
   }
 
-  HeapObject obj = HeapObject::FromAddress(top);
   allocation_info_.set_top(top + aligned_size_in_bytes);
   if (result_aligned_size_in_bytes)
     *result_aligned_size_in_bytes = aligned_size_in_bytes;
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
+  Address obj = top + filler_size;
+  obj = heap()->JSAsanTagObject(obj, size_in_bytes);
+
   if (filler_size > 0) {
-    obj = Heap::PrecedeWithFiller(ReadOnlyRoots(heap()), obj, filler_size);
+    Heap::PrecedeWithFiller(ReadOnlyRoots(heap()), HeapObject::FromAddress(top),
+                            filler_size);
   }
 
-  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size_in_bytes);
+  MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj, size_in_bytes);
 
   if (FLAG_trace_allocations_origins) {
     UpdateAllocationOrigins(origin);
   }
 
-  return obj;
+  return HeapObject::FromAddress(obj);
 }
 
 V8_WARN_UNUSED_RESULT inline AllocationResult NewSpace::AllocateRawSynchronized(

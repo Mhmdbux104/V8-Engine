@@ -5,9 +5,9 @@
 #ifndef V8_OBJECTS_TAGGED_FIELD_INL_H_
 #define V8_OBJECTS_TAGGED_FIELD_INL_H_
 
-#include "src/objects/tagged-field.h"
-
 #include "src/common/ptr-compr-inl.h"
+#include "src/heap/basic-memory-chunk-inl.h"
+#include "src/objects/tagged-field.h"
 
 namespace v8 {
 namespace internal {
@@ -15,7 +15,21 @@ namespace internal {
 // static
 template <typename T, int kFieldOffset>
 Address TaggedField<T, kFieldOffset>::address(HeapObject host, int offset) {
-  return host.address() + kFieldOffset + offset;
+  Address addr = host.address() + kFieldOffset + offset;
+  if (!ENABLE_JSASAN_TAG_CHECKING_BOOL) return addr;
+  // We intercept the address calculation here and perform a JSAsan tag check.
+  // We make sure the JSAsan tag in addr matches that of the tag map referenced
+  // from the page.
+
+  // Note here 'offset' might be out-of-range of the regular page size if this
+  // is a large object, so we need to use host pointer, and not addr.
+  BasicMemoryChunk* chunk = reinterpret_cast<BasicMemoryChunk*>(
+      BasicMemoryChunk::BaseAddress(host.address()));
+
+  // Strip and re-apply the tag, then abort on mis-match!
+  Address expected_addr = chunk->ReadJSAsanTag(addr & ~kJSAsanTagMask);
+  CHECK_EQ(addr, expected_addr);
+  return addr;
 }
 
 // static

@@ -382,7 +382,7 @@ int Sweeper::RawSweep(
     if (code_object_registry)
       code_object_registry->RegisterAlreadyExistingCodeObject(object.address());
     DCHECK(marking_state_->IsBlack(object));
-    Address free_end = object.address();
+    Address free_end = Heap::StripJSAsanTag(object.address());
     if (free_end != free_start) {
       max_freed_bytes =
           std::max(max_freed_bytes,

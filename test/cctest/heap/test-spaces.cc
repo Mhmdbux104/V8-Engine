@@ -603,7 +603,8 @@ HEAP_TEST(Regress777177) {
         old_space->AllocateRaw(max_object_size, kWordAligned);
     HeapObject obj = result.ToObjectChecked();
     // Simulate allocation folding moving the top pointer back.
-    old_space->SetTopAndLimit(obj.address(), old_space->limit());
+    old_space->SetTopAndLimit(Heap::StripJSAsanTag(obj.address()),
+                              old_space->limit());
   }
 
   {
@@ -643,7 +644,7 @@ HEAP_TEST(Regress791582) {
     heap->CreateFillerObjectAt(obj.address(), until_page_end,
                                ClearRecordedSlots::kNo);
     // Simulate allocation folding moving the top pointer back.
-    *new_space->allocation_top_address() = obj.address();
+    *new_space->allocation_top_address() = Heap::StripJSAsanTag(obj.address());
   }
 
   {
@@ -675,7 +676,11 @@ TEST(ShrinkPageToHighWaterMarkFreeSpaceEnd) {
   old_space->FreeLinearAllocationArea();
   old_space->ResetFreeList();
 
-  HeapObject filler = HeapObject::FromAddress(array->address() + array->Size());
+  // At this point the array was freed so this is a use-after-free. We need to
+  // reset the tag.
+  // TODO(jsasan): Do not assume freed memory has a tag 0.
+  HeapObject filler = HeapObject::FromAddress(
+      Heap::StripJSAsanTag(array->address()) + array->Size());
   CHECK(filler.IsFreeSpace());
   size_t shrunk = old_space->ShrinkPageToHighWaterMark(page);
   size_t should_have_shrunk = RoundDown(
@@ -697,7 +702,8 @@ TEST(ShrinkPageToHighWaterMarkNoFiller) {
       heap::FillOldSpacePageWithFixedArrays(CcTest::heap(), kFillerSize);
   Handle<FixedArray> array = arrays.back();
   Page* page = Page::FromHeapObject(*array);
-  CHECK_EQ(page->area_end(), array->address() + array->Size() + kFillerSize);
+  CHECK_EQ(page->area_end(), Heap::StripJSAsanTag(array->address()) +
+                                 array->Size() + kFillerSize);
 
   // Reset space so high water mark and fillers are consistent.
   PagedSpace* old_space = CcTest::heap()->old_space();
@@ -721,14 +727,19 @@ TEST(ShrinkPageToHighWaterMarkOneWordFiller) {
       heap::FillOldSpacePageWithFixedArrays(CcTest::heap(), kFillerSize);
   Handle<FixedArray> array = arrays.back();
   Page* page = Page::FromHeapObject(*array);
-  CHECK_EQ(page->area_end(), array->address() + array->Size() + kFillerSize);
+  CHECK_EQ(page->area_end(), Heap::StripJSAsanTag(array->address()) +
+                                 array->Size() + kFillerSize);
 
   // Reset space so high water mark and fillers are consistent.
   PagedSpace* old_space = CcTest::heap()->old_space();
   old_space->FreeLinearAllocationArea();
   old_space->ResetFreeList();
 
-  HeapObject filler = HeapObject::FromAddress(array->address() + array->Size());
+  // At this point the array was freed so this is a use-after-free. We need to
+  // reset the tag.
+  // TODO(jsasan): Do not assume freed memory has a tag 0.
+  HeapObject filler = HeapObject::FromAddress(
+      Heap::StripJSAsanTag(array->address()) + array->Size());
   CHECK_EQ(filler.map(),
            ReadOnlyRoots(CcTest::heap()).one_pointer_filler_map());
 
@@ -749,14 +760,19 @@ TEST(ShrinkPageToHighWaterMarkTwoWordFiller) {
       heap::FillOldSpacePageWithFixedArrays(CcTest::heap(), kFillerSize);
   Handle<FixedArray> array = arrays.back();
   Page* page = Page::FromHeapObject(*array);
-  CHECK_EQ(page->area_end(), array->address() + array->Size() + kFillerSize);
+  CHECK_EQ(page->area_end(), Heap::StripJSAsanTag(array->address()) +
+                                 array->Size() + kFillerSize);
 
   // Reset space so high water mark and fillers are consistent.
   PagedSpace* old_space = CcTest::heap()->old_space();
   old_space->FreeLinearAllocationArea();
   old_space->ResetFreeList();
 
-  HeapObject filler = HeapObject::FromAddress(array->address() + array->Size());
+  // At this point the array was freed so this is a use-after-free. We need to
+  // reset the tag.
+  // TODO(jsasan): Do not assume freed memory has a tag 0.
+  HeapObject filler = HeapObject::FromAddress(
+      Heap::StripJSAsanTag(array->address()) + array->Size());
   CHECK_EQ(filler.map(),
            ReadOnlyRoots(CcTest::heap()).two_pointer_filler_map());
 

@@ -12,6 +12,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
 #include "src/compiler/simplified-operator.h"
+#include "src/heap/heap-inl.h"  // crbug.com/v8/8499
 #include "src/roots/roots-inl.h"
 
 namespace v8 {
@@ -257,6 +258,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
           __ UintLessThan(size, __ IntPtrConstant(kMaxRegularHeapObjectSize)),
           &call_runtime);
     }
+    top = JSAsanTagAllocation(top, size);
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              top_address, __ IntPtrConstant(0), new_top);
@@ -287,6 +289,75 @@ Reduction MemoryLowering::ReduceAllocateRaw(
   }
 
   return Replace(value);
+}
+
+Node* MemoryLowering::JSAsanTagAllocation(Node* address, Node* size) {
+  if (!ENABLE_JSASAN_BOOL) return address;
+  // Load and update the current tag.
+  Node* jsasan_tag_address = __ ExternalConstant(
+      ExternalReference::jsasan_allocation_tag_address(isolate()));
+  Node* jsasan_tag =
+      __ Load(MachineType::Uint8(), jsasan_tag_address, __ IntPtrConstant(0));
+  {
+    auto do_store = __ MakeLabel(MachineRepresentation::kWord32);
+    auto is_max = __ MakeLabel();
+
+    // Avoid zero as a tag by overflowing kJSAsanTagMax to 1.
+    __ GotoIf(__ Word32Equal(jsasan_tag, __ Int32Constant(kJSAsanTagMax)),
+              &is_max);
+    __ Goto(&do_store, __ Int32Add(jsasan_tag, __ Int32Constant(1)));
+
+    __ Bind(&is_max);
+    __ Goto(&do_store, __ Int32Constant(1));
+
+    __ Bind(&do_store);
+    __ Store(
+        StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
+        jsasan_tag_address, __ IntPtrConstant(0), do_store.PhiAt(0));
+  }
+
+  // Compute tag index.
+  Node* page = __ WordAnd(address, __ IntPtrConstant(~kPageAlignmentMask));
+  Node* jsasan_tag_map =
+      __ Load(MachineType::Pointer(), page,
+              __ IntPtrConstant(MemoryChunk::kJSAsanTagMapOffset));
+  Node* index =
+      __ WordSar(__ IntSub(address, page), __ IntPtrConstant(kTaggedSizeLog2));
+
+  // Write tags to memory at index.
+  IntPtrMatcher m(size);
+  if (m.IsInRange(0, kMaxRegularHeapObjectSize)) {
+    for (int slot = 0; slot < (m.ResolvedValue() / kTaggedSize); slot++) {
+      __ Store(
+          StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
+          jsasan_tag_map, __ IntAdd(index, __ IntPtrConstant(slot)),
+          jsasan_tag);
+    }
+  } else {
+    auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
+    auto next = __ MakeLabel();
+    __ Goto(&loop, __ IntPtrConstant(0));
+    __ Bind(&loop);
+    {
+      Node* field = loop.PhiAt(0);
+      __ GotoIfNot(__ UintLessThan(field, size), &next);
+
+      __ Store(
+          StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
+          jsasan_tag_map,
+          __ IntAdd(index,
+                    __ WordSar(field, __ IntPtrConstant(kTaggedSizeLog2))),
+          jsasan_tag);
+
+      field = __ IntAdd(field, __ IntPtrConstant(kTaggedSize));
+      __ Goto(&loop, field);
+    }
+    __ Bind(&next);
+  }
+
+  // Apply tag.
+  return __ WordOr(address, __ WordShl(__ ChangeInt32ToInt64(jsasan_tag),
+                                       __ IntPtrConstant(kJSAsanTagShift)));
 }
 
 Reduction MemoryLowering::ReduceLoadFromObject(Node* node) {

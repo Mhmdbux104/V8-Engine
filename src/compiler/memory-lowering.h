@@ -105,6 +105,7 @@ class MemoryLowering final : public Reducer {
 
  private:
   Reduction ReduceAllocateRaw(Node* node);
+  Node* JSAsanTagAllocation(Node* address, Node* size);
   WriteBarrierKind ComputeWriteBarrierKind(Node* node, Node* object,
                                            Node* value,
                                            AllocationState const* state,

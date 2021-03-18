@@ -9,6 +9,7 @@
 #include <stack>
 
 #include "src/base/atomic-utils.h"
+#include "src/heap/heap.h"
 #include "src/objects/heap-object.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
@@ -16,11 +17,17 @@
 namespace v8 {
 namespace internal {
 
+struct InvalidatedSlotsComparer {
+  bool operator()(const Object a, const Object b) const {
+    return Heap::StripJSAsanTag(a.ptr()) < Heap::StripJSAsanTag(b.ptr());
+  }
+};
+
 // This data structure stores objects that went through object layout change
 // that potentially invalidates slots recorded concurrently. The second part
 // of each element is the size of the corresponding object before the layout
 // change.
-using InvalidatedSlots = std::set<HeapObject, Object::Comparer>;
+using InvalidatedSlots = std::set<HeapObject, InvalidatedSlotsComparer>;
 
 // This class provides IsValid predicate that takes into account the set
 // of invalidated objects in the given memory chunk.

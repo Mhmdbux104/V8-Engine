@@ -346,7 +346,8 @@ void ReadOnlySpace::RepairFreeSpacesAfterDeserialization() {
     // and the end of the allocatable area.
     if (start < end) {
       heap()->CreateFillerObjectAt(start, static_cast<int>(end - start),
-                                   ClearRecordedSlots::kNo);
+                                   ClearRecordedSlots::kNo,
+                                   JSAsanResetTags::kNo);
     }
   }
 }
@@ -574,7 +575,7 @@ void ReadOnlySpace::FreeLinearAllocationArea() {
       page->AddressToMarkbitIndex(top_), page->AddressToMarkbitIndex(limit_));
 
   heap()->CreateFillerObjectAt(top_, static_cast<int>(limit_ - top_),
-                               ClearRecordedSlots::kNo);
+                               ClearRecordedSlots::kNo, JSAsanResetTags::kNo);
 
   BasicMemoryChunk::UpdateHighWaterMark(top_);
 
@@ -602,7 +603,7 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   heap()->CreateFillerObjectAt(chunk->area_start(),
                                static_cast<int>(chunk->area_size()),
-                               ClearRecordedSlots::kNo);
+                               ClearRecordedSlots::kNo, JSAsanResetTags::kNo);
 
   top_ = chunk->area_start();
   limit_ = chunk->area_end();
@@ -710,7 +711,7 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
     heap()->CreateFillerObjectAt(
         filler.address(),
         static_cast<int>(area_end() - filler.address() - unused),
-        ClearRecordedSlots::kNo);
+        ClearRecordedSlots::kNo, JSAsanResetTags::kNo);
     heap()->memory_allocator()->PartialFreeMemory(
         this, address() + size() - unused, unused, area_end() - unused);
     if (filler.address() != area_end()) {
@@ -725,7 +726,7 @@ void ReadOnlySpace::ShrinkPages() {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   BasicMemoryChunk::UpdateHighWaterMark(top_);
   heap()->CreateFillerObjectAt(top_, static_cast<int>(limit_ - top_),
-                               ClearRecordedSlots::kNo);
+                               ClearRecordedSlots::kNo, JSAsanResetTags::kNo);
 
   for (ReadOnlyPage* chunk : pages_) {
     DCHECK(chunk->IsFlagSet(Page::NEVER_EVACUATE));

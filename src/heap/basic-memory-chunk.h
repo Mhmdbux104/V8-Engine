@@ -120,7 +120,10 @@ class BasicMemoryChunk {
   Address address() const { return reinterpret_cast<Address>(this); }
 
   // Returns the offset of a given address to this page.
-  inline size_t Offset(Address a) { return static_cast<size_t>(a - address()); }
+  inline size_t Offset(Address a) {
+    DCHECK(!Heap::IsJSAsanTagged(a));
+    return static_cast<size_t>(a - address());
+  }
 
   // Some callers rely on the fact that this can operate on both
   // tagged and aligned object addresses.
@@ -253,14 +256,26 @@ class BasicMemoryChunk {
   bool IsPinned() const { return IsFlagSet(PINNED); }
 
   bool Contains(Address addr) const {
+    DCHECK(!Heap::IsJSAsanTagged(addr));
     return addr >= area_start() && addr < area_end();
   }
 
   // Checks whether |addr| can be a limit of addresses in this page. It's a
   // limit if it's in the page, or if it's just after the last byte of the page.
   bool ContainsLimit(Address addr) const {
+    DCHECK(!Heap::IsJSAsanTagged(addr));
     return addr >= area_start() && addr <= area_end();
   }
+
+  // Take an address and commit its JSAsan tag, at bits kJSAsanTagShift, to the
+  // tag map associated with the page the address belongs to.
+  inline void WriteJSAsanTag(Address address);
+
+  // Take a canonical address, with no JSAsan tag, and return the same address
+  // but with its associated JSAsan tag applied to it.
+  inline Address ReadJSAsanTag(Address address) const;
+
+  void ReleaseJSAsanTagmap();
 
   static BasicMemoryChunk* Initialize(Heap* heap, Address base, size_t size,
                                       Address area_start, Address area_end,
@@ -273,6 +288,8 @@ class BasicMemoryChunk {
 
   static const intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
   static const intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
+  static const intptr_t kJSAsanTagMapOffset =
+      MemoryChunkLayout::kJSAsanTagMapOffset;
   static const intptr_t kHeapOffset = MemoryChunkLayout::kHeapOffset;
   static const intptr_t kAreaStartOffset = MemoryChunkLayout::kAreaStartOffset;
   static const intptr_t kAreaEndOffset = MemoryChunkLayout::kAreaEndOffset;
@@ -283,12 +300,15 @@ class BasicMemoryChunk {
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
   static BasicMemoryChunk* FromAddress(Address a) {
+    if (ENABLE_JSASAN_TAG_STRIPPING_BOOL) {
+      a &= ~kJSAsanTagMask;
+    }
     return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
   }
 
   // Only works if the object is in the first kPageSize of the MemoryChunk.
   static BasicMemoryChunk* FromHeapObject(HeapObject o) {
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
+    return FromAddress(o.ptr());
   }
 
   template <AccessMode mode>
@@ -343,6 +363,8 @@ class BasicMemoryChunk {
   size_t size_;
 
   uintptr_t flags_ = NO_FLAGS;
+
+  byte* jsasan_tagmap_ = nullptr;
 
   // TODO(v8:7464): Find a way to remove this.
   // This goes against the spirit for the BasicMemoryChunk, but until C++14/17

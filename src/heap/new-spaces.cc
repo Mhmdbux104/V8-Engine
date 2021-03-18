@@ -594,6 +594,7 @@ bool NewSpace::EnsureAllocation(int size_in_bytes,
 void NewSpace::MaybeFreeUnusedLab(LinearAllocationArea info) {
   if (info.limit() != kNullAddress && info.limit() == top()) {
     DCHECK_NE(info.top(), kNullAddress);
+    DCHECK(!Heap::IsJSAsanTagged(info.top()));
     allocation_info_.set_top(info.top());
     allocation_info_.MoveStartToTop();
     original_top_.store(info.top(), std::memory_order_release);
@@ -701,7 +702,8 @@ void NewSpace::Verify(Isolate* isolate) {
       CHECK(!Page::FromAllocationAreaAddress(current)->ContainsLimit(top()) ||
             current < top());
 
-      HeapObject object = HeapObject::FromAddress(current);
+      Page* page = Page::FromAddress(current);
+      HeapObject object = HeapObject::FromAddress(page->ReadJSAsanTag(current));
 
       // The first word should be a map, and we expect all map pointers to
       // be in map space or read-only space.

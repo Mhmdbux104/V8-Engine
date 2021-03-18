@@ -119,11 +119,13 @@ UNINITIALIZED_TEST(PagePromotion_NewToNew) {
     Handle<FixedArray> last_object = handles.back();
     Page* to_be_promoted_page = Page::FromHeapObject(*last_object);
     CHECK(!to_be_promoted_page->Contains(heap->new_space()->age_mark()));
-    CHECK(to_be_promoted_page->Contains(last_object->address()));
+    CHECK(to_be_promoted_page->Contains(
+        Heap::StripJSAsanTag(last_object->address())));
     CHECK(heap->new_space()->ToSpaceContainsSlow(last_object->address()));
     heap::GcAndSweep(heap, OLD_SPACE);
     CHECK(heap->new_space()->ToSpaceContainsSlow(last_object->address()));
-    CHECK(to_be_promoted_page->Contains(last_object->address()));
+    CHECK(to_be_promoted_page->Contains(
+        Heap::StripJSAsanTag(last_object->address())));
   }
   isolate->Dispose();
 }
@@ -150,11 +152,13 @@ UNINITIALIZED_HEAP_TEST(Regress658718) {
       Handle<FixedArray> last_object = handles.back();
       Page* to_be_promoted_page = Page::FromHeapObject(*last_object);
       CHECK(!to_be_promoted_page->Contains(heap->new_space()->age_mark()));
-      CHECK(to_be_promoted_page->Contains(last_object->address()));
+      CHECK(to_be_promoted_page->Contains(
+          Heap::StripJSAsanTag(last_object->address())));
       CHECK(heap->new_space()->ToSpaceContainsSlow(last_object->address()));
       heap->CollectGarbage(OLD_SPACE, i::GarbageCollectionReason::kTesting);
       CHECK(heap->new_space()->ToSpaceContainsSlow(last_object->address()));
-      CHECK(to_be_promoted_page->Contains(last_object->address()));
+      CHECK(to_be_promoted_page->Contains(
+          Heap::StripJSAsanTag(last_object->address())));
     }
     heap->CollectGarbage(NEW_SPACE, i::GarbageCollectionReason::kTesting);
     heap->new_space()->Shrink();

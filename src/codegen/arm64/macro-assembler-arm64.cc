@@ -2879,7 +2879,11 @@ void TurboAssembler::CheckPageFlag(const Register& object, int mask,
                                    Condition cc, Label* condition_met) {
   UseScratchRegisterScope temps(this);
   Register scratch = temps.AcquireX();
-  And(scratch, object, ~kPageAlignmentMask);
+  if (ENABLE_JSASAN_TAG_STRIPPING_BOOL) {
+    And(scratch, object, ~(kPageAlignmentMask | kJSAsanTagMask));
+  } else {
+    And(scratch, object, ~kPageAlignmentMask);
+  }
   Ldr(scratch, MemOperand(scratch, BasicMemoryChunk::kFlagsOffset));
   if (cc == eq) {
     TestAndBranchIfAnySet(scratch, mask, condition_met);

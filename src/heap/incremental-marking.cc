@@ -301,8 +301,9 @@ void IncrementalMarking::EnsureBlackAllocated(Address allocated, size_t size) {
       if (heap_->IsLargeObject(object)) {
         marking_state()->WhiteToBlack(object);
       } else {
-        Page::FromAddress(allocated)->CreateBlackArea(allocated,
-                                                      allocated + size);
+        Page::FromAddress(allocated)->CreateBlackArea(
+            Heap::StripJSAsanTag(allocated),
+            Heap::StripJSAsanTag(allocated) + size);
       }
     }
   }
@@ -429,6 +430,9 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
           minor_marking_state,
 #endif
           filler_map](HeapObject obj, HeapObject* out) -> bool {
+        obj = HeapObject::FromAddress(
+            MemoryChunk::FromHeapObject(obj)->ReadJSAsanTag(
+                Heap::StripJSAsanTag(obj.address())));
         DCHECK(obj.IsHeapObject());
         // Only pointers to from space have to be updated.
         if (Heap::InFromPage(obj)) {

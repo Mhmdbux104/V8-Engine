@@ -409,7 +409,7 @@ void SpaceWithLinearArea::InvokeAllocationObservers(
 
   if (allocation_size >= allocation_counter_.NextBytes()) {
     // Only the first object in a LAB should reach the next step.
-    DCHECK_EQ(soon_object,
+    DCHECK_EQ(Heap::StripJSAsanTag(soon_object),
               allocation_info_.start() + aligned_size_in_bytes - size_in_bytes);
 
     // Right now the LAB only contains that one object.
@@ -422,7 +422,7 @@ void SpaceWithLinearArea::InvokeAllocationObservers(
       heap()->UnprotectAndRegisterMemoryChunk(chunk);
     }
     heap_->CreateFillerObjectAt(soon_object, static_cast<int>(size_in_bytes),
-                                ClearRecordedSlots::kNo);
+                                ClearRecordedSlots::kNo, JSAsanResetTags::kNo);
 
 #if DEBUG
     // Ensure that allocation_info_ isn't modified during one of the

@@ -253,7 +253,7 @@ TEST(Regress2060a) {
       Handle<JSObject> object =
           factory->NewJSObject(function, AllocationType::kOld);
       CHECK(!Heap::InYoungGeneration(*object));
-      CHECK(!first_page->Contains(object->address()));
+      CHECK(!first_page->Contains(Heap::StripJSAsanTag(object->address())));
       int32_t hash = key->GetOrCreateHash(isolate).value();
       JSWeakCollection::Set(weakmap, key, object, hash);
     }
@@ -292,7 +292,7 @@ TEST(Regress2060b) {
   for (int i = 0; i < 32; i++) {
     keys[i] = factory->NewJSObject(function, AllocationType::kOld);
     CHECK(!Heap::InYoungGeneration(*keys[i]));
-    CHECK(!first_page->Contains(keys[i]->address()));
+    CHECK(!first_page->Contains(Heap::StripJSAsanTag(keys[i]->address())));
   }
   Handle<JSWeakMap> weakmap = isolate->factory()->NewJSWeakMap();
   for (int i = 0; i < 32; i++) {

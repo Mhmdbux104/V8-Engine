@@ -213,8 +213,8 @@ class MemoryAllocator {
   // Returns an indication of whether a pointer is in a space that has
   // been allocated by this MemoryAllocator.
   V8_INLINE bool IsOutsideAllocatedSpace(Address address) const {
-    return address < lowest_ever_allocated_ ||
-           address >= highest_ever_allocated_;
+    return Heap::StripJSAsanTag(address) < lowest_ever_allocated_ ||
+           Heap::StripJSAsanTag(address) >= highest_ever_allocated_;
   }
 
   // Returns a BasicMemoryChunk in which the memory region from commit_area_size

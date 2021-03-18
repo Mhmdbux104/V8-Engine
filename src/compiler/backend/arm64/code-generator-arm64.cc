@@ -1787,6 +1787,57 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArm64U64MoveFloat64:
       __ Fmov(i.OutputRegister(), i.InputDoubleRegister(0));
       break;
+    case kArm64JSAsanTagCheck: {
+      Arm64JSAsanCheck mode =
+          static_cast<Arm64JSAsanCheck>(MiscField::decode(opcode));
+
+      MemOperand memop = i.MemoryOperand();
+      UseScratchRegisterScope top_scope(tasm());
+      Label skip;
+
+      Register scratch0 = top_scope.AcquireX();
+
+      if (mode == Arm64JSAsanCheck::kSkipIfZero) {
+        __ Lsr(scratch0, memop.base(), kJSAsanTagShift);
+        __ Cbz(scratch0, &skip);
+      }
+
+      __ RecordComment("-- JSAsan tag check --");
+
+      Register slot = scratch0;
+
+      // Get the slot address.
+      __ Add(slot, memop.base(), memop.OffsetAsOperand());
+      __ And(slot, slot, ~kJSAsanTagMask);
+
+      Register scratch1 = top_scope.AcquireX();
+
+      // Get the page address.
+      Register page = scratch1;
+      __ And(page, memop.base(), ~(kPageAlignmentMask | kJSAsanTagMask));
+
+      // Get the index into the tagmap.
+      Register index = slot;
+      __ Sub(slot, slot, page);
+      __ Asr(index, slot, kTaggedSizeLog2);
+
+      // Read the tag from memory.
+      Register allocation_tag = page.W();
+      __ Ldr(page, MemOperand(page, MemoryChunk::kJSAsanTagMapOffset));
+      __ Ldrb(allocation_tag, MemOperand(page, index));
+
+      // Read the tag from the base pointer
+      Register tag = scratch0;
+      __ Lsr(tag, memop.base(), kJSAsanTagShift);
+
+      // Crash if they don't match.
+      __ Cmp(tag.W(), allocation_tag);
+      __ Check(eq, AbortReason::kJSAsanTagMismatch);
+
+      __ RecordComment("--");
+      __ Bind(&skip);
+      break;
+    }
     case kArm64Ldrb:
       EmitOOLTrapIfNeeded(zone(), this, opcode, instr, __ pc_offset());
       __ Ldrb(i.OutputRegister(), i.MemoryOperand());

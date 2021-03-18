@@ -479,7 +479,8 @@ bool Heap::ShouldBePromoted(Address old_address) {
   Page* page = Page::FromAddress(old_address);
   Address age_mark = new_space_->age_mark();
   return page->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK) &&
-         (!page->ContainsLimit(age_mark) || old_address < age_mark);
+         (!page->ContainsLimit(age_mark) ||
+          Heap::StripJSAsanTag(old_address) < age_mark);
 }
 
 void Heap::CopyBlock(Address dst, Address src, int byte_size) {
@@ -496,6 +497,20 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
   if (!Page::OnSamePage(object_address, last_memento_word_address)) {
     return AllocationMemento();
   }
+  Page* object_page = Page::FromAddress(object_address);
+  if (ENABLE_JSASAN_BOOL) {
+    // If the JSAsan tags do not match then we know we do not have a memento,
+    // since mementos are in the same allocation as their object.
+    // TODO(jsasan): Can we avoid reading the tags here?
+    byte memento_tag =
+        object_page->ReadJSAsanTag(Heap::StripJSAsanTag(memento_address)) >>
+        kJSAsanTagShift;
+    byte object_tag = object_address >> kJSAsanTagShift;
+    if (memento_tag != object_tag) {
+      return AllocationMemento();
+    }
+  }
+
   HeapObject candidate = HeapObject::FromAddress(memento_address);
   ObjectSlot candidate_map_slot = candidate.map_slot();
   // This fast check may peek at an uninitialized word. However, the slow check
@@ -509,7 +524,6 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
 
   // Bail out if the memento is below the age mark, which can happen when
   // mementos survived because a page got moved within new space.
-  Page* object_page = Page::FromAddress(object_address);
   if (object_page->IsFlagSet(Page::NEW_SPACE_BELOW_AGE_MARK)) {
     Address age_mark =
         reinterpret_cast<SemiSpace*>(object_page->owner())->age_mark();
@@ -517,7 +531,7 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
       return AllocationMemento();
     }
     // Do an exact check in the case where the age mark is on the same page.
-    if (object_address < age_mark) {
+    if (Heap::StripJSAsanTag(object_address) < age_mark) {
       return AllocationMemento();
     }
   }
@@ -536,10 +550,12 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
       // another object of at least word size (the header map word) following
       // it, so suffices to compare ptr and top here.
       top = NewSpaceTop();
-      DCHECK(memento_address == top ||
-             memento_address + HeapObject::kHeaderSize <= top ||
+      DCHECK(Heap::StripJSAsanTag(memento_address) == top ||
+             Heap::StripJSAsanTag(memento_address) + HeapObject::kHeaderSize <=
+                 top ||
              !Page::OnSamePage(memento_address, top - 1));
-      if ((memento_address != top) && memento_candidate.IsValid()) {
+      if ((Heap::StripJSAsanTag(memento_address) != top) &&
+          memento_candidate.IsValid()) {
         return memento_candidate;
       }
       return AllocationMemento();
@@ -576,7 +592,7 @@ void Heap::UpdateAllocationSite(Map map, HeapObject object,
 
 bool Heap::IsPendingAllocation(HeapObject object) {
   // TODO(ulan): Optimize this function to perform 3 loads at most.
-  Address addr = object.address();
+  Address addr = Heap::StripJSAsanTag(object.address());
   Address top = new_space_->original_top_acquire();
   Address limit = new_space_->original_limit_relaxed();
   if (top <= addr && addr < limit) return true;
@@ -676,6 +692,45 @@ void Heap::DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
 
 bool Heap::HasDirtyJSFinalizationRegistries() {
   return !dirty_js_finalization_registries_list().IsUndefined(isolate());
+}
+
+Address Heap::JSAsanTagObject(Address addr, int size) {
+  if (!ENABLE_JSASAN_BOOL) return addr;
+
+  // Generate a new tag.
+  int tag = jsasan_allocation_tag_;
+  if (tag == kJSAsanTagMax) {
+    jsasan_allocation_tag_ = 1;
+  } else {
+    jsasan_allocation_tag_++;
+  }
+
+  return JSAsanTagObject(addr, size, tag);
+}
+
+// static
+Address Heap::JSAsanTagObject(Address addr, int size, int tag) {
+  if (!ENABLE_JSASAN_BOOL) return addr;
+  DCHECK_GE(tag, 0);
+
+  // Apply the tag and write it into the JSAsan tag map.
+
+  // Using metadata in pointers is only supported on Arm64, but we also need to
+  // support cross-compiling which will run mksnapshot with JSAsan enabled on
+  // the host.
+  // TODO(jsasan): It would be better to disable jsasan for mksnapshot in the
+  // build system if possible.
+#ifdef V8_HOST_ARCH_ARM64
+  CHECK_EQ(addr >> kJSAsanTagShift, 0);
+  addr |= (uint64_t{tag} << kJSAsanTagShift);
+#endif
+
+  Page* page = Page::FromAddress(addr);
+  for (int g = 0; g < size; g += kTaggedSize) {
+    page->WriteJSAsanTag(addr + g);
+  }
+
+  return addr;
 }
 
 AlwaysAllocateScope::AlwaysAllocateScope(Heap* heap) : heap_(heap) {

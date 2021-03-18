@@ -29,8 +29,8 @@ class RememberedSetOperations {
   // remembered set.
   template <AccessMode access_mode>
   static void Insert(SlotSet* slot_set, MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
-    uintptr_t offset = slot_addr - chunk->address();
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
+    uintptr_t offset = Heap::StripJSAsanTag(slot_addr) - chunk->address();
     slot_set->Insert<access_mode>(offset);
   }
 
@@ -39,15 +39,25 @@ class RememberedSetOperations {
                      SlotSet::EmptyBucketMode mode) {
     int slots = 0;
     if (slot_set != nullptr) {
-      slots += slot_set->Iterate(chunk->address(), 0, chunk->buckets(),
-                                 callback, mode);
+      slots += slot_set->Iterate(
+          chunk->address(), 0, chunk->buckets(),
+          [chunk, callback](MaybeObjectSlot slot) {
+            // Users will need to derefence the slot, and storing it in the
+            // set will have stripped its JSAsan tag, so we need to re-apply it
+            // here.
+            // TODO(jsasan): Investigate an alternative design where tag checks
+            // are disabled temporarily during a GC.
+            Address address = chunk->ReadJSAsanTag(slot.address());
+            return callback(MaybeObjectSlot(address));
+          },
+          mode);
     }
     return slots;
   }
 
   static void Remove(SlotSet* slot_set, MemoryChunk* chunk, Address slot_addr) {
     if (slot_set != nullptr) {
-      uintptr_t offset = slot_addr - chunk->address();
+      uintptr_t offset = Heap::StripJSAsanTag(slot_addr) - chunk->address();
       slot_set->Remove(offset);
     }
   }
@@ -55,8 +65,8 @@ class RememberedSetOperations {
   static void RemoveRange(SlotSet* slot_set, MemoryChunk* chunk, Address start,
                           Address end, SlotSet::EmptyBucketMode mode) {
     if (slot_set != nullptr) {
-      uintptr_t start_offset = start - chunk->address();
-      uintptr_t end_offset = end - chunk->address();
+      uintptr_t start_offset = Heap::StripJSAsanTag(start) - chunk->address();
+      uintptr_t end_offset = Heap::StripJSAsanTag(end) - chunk->address();
       DCHECK_LT(start_offset, end_offset);
       slot_set->RemoveRange(static_cast<int>(start_offset),
                             static_cast<int>(end_offset), chunk->buckets(),
@@ -72,7 +82,9 @@ class RememberedSetOperations {
       // juggling to make sure we get the right bucket even if the end address
       // is at the start of a bucket.
       size_t end_bucket =
-          SlotSet::BucketForSlot(end - chunk->address() - kTaggedSize) + 1;
+          SlotSet::BucketForSlot(Heap::StripJSAsanTag(end) - chunk->address() -
+                                 kTaggedSize) +
+          1;
       slot_set->Iterate(
           chunk->address(), start_bucket, end_bucket,
           [start, end](MaybeObjectSlot slot) {
@@ -92,7 +104,7 @@ class RememberedSet : public AllStatic {
   // remembered set.
   template <AccessMode access_mode>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
     SlotSet* slot_set = chunk->slot_set<type, access_mode>();
     if (slot_set == nullptr) {
       slot_set = chunk->AllocateSlotSet<type>();
@@ -103,7 +115,7 @@ class RememberedSet : public AllStatic {
   // Given a page and a slot in that page, this function returns true if
   // the remembered set contains the slot.
   static bool Contains(MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
     SlotSet* slot_set = chunk->slot_set<type>();
     if (slot_set == nullptr) {
       return false;
@@ -121,7 +133,7 @@ class RememberedSet : public AllStatic {
   // the remembered set.
   // If the slot was never added, then the function does nothing.
   static void Remove(MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
     SlotSet* slot_set = chunk->slot_set<type>();
     RememberedSetOperations::Remove(slot_set, chunk, slot_addr);
   }
@@ -187,9 +199,18 @@ class RememberedSet : public AllStatic {
     if (slot_set != nullptr) {
       PossiblyEmptyBuckets* possibly_empty_buckets =
           chunk->possibly_empty_buckets();
-      slots += slot_set->IterateAndTrackEmptyBuckets(chunk->address(), 0,
-                                                     chunk->buckets(), callback,
-                                                     possibly_empty_buckets);
+      slots += slot_set->IterateAndTrackEmptyBuckets(
+          chunk->address(), 0, chunk->buckets(),
+          [chunk, callback](MaybeObjectSlot slot) {
+            // Users will need to derefence the slot, and storing it in the
+            // set will have stripped its JSAsan tag, so we need to re-apply it
+            // here.
+            // TODO(jsasan): Investigate an alternative design where tag checks
+            // are disabled temporarily during a GC.
+            Address address = chunk->ReadJSAsanTag(slot.address());
+            return callback(MaybeObjectSlot(address));
+          },
+          possibly_empty_buckets);
       if (!possibly_empty_buckets->IsEmpty()) empty_chunks.Push(chunk);
     }
     return slots;
@@ -353,7 +374,7 @@ class RememberedSetSweeping {
  public:
   template <AccessMode access_mode>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
     SlotSet* slot_set = chunk->sweeping_slot_set<access_mode>();
     if (slot_set == nullptr) {
       slot_set = chunk->AllocateSweepingSlotSet();
@@ -362,7 +383,7 @@ class RememberedSetSweeping {
   }
 
   static void Remove(MemoryChunk* chunk, Address slot_addr) {
-    DCHECK(chunk->Contains(slot_addr));
+    DCHECK(chunk->Contains(Heap::StripJSAsanTag(slot_addr)));
     SlotSet* slot_set = chunk->sweeping_slot_set<AccessMode::ATOMIC>();
     RememberedSetOperations::Remove(slot_set, chunk, slot_addr);
   }

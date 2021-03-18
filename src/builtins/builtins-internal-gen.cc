@@ -124,7 +124,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
   }
 
   TNode<BoolT> IsPageFlagSet(TNode<IntPtrT> object, int mask) {
-    TNode<IntPtrT> page = PageFromAddress(object);
+    TNode<IntPtrT> page = PageFromAddress(StripJSAsanTag(object));
     TNode<IntPtrT> flags = UncheckedCast<IntPtrT>(
         Load(MachineType::Pointer(), page,
              IntPtrConstant(BasicMemoryChunk::kFlagsOffset)));
@@ -145,7 +145,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 
   void GetMarkBit(TNode<IntPtrT> object, TNode<IntPtrT>* cell,
                   TNode<IntPtrT>* mask) {
-    TNode<IntPtrT> page = PageFromAddress(object);
+    TNode<IntPtrT> page = PageFromAddress(StripJSAsanTag(object));
     TNode<IntPtrT> bitmap =
         IntPtrAdd(page, IntPtrConstant(MemoryChunk::kMarkingBitmapOffset));
 
@@ -234,7 +234,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
   void InsertIntoRememberedSetAndGotoSlow(TNode<IntPtrT> object,
                                           TNode<IntPtrT> slot, TNode<Smi> mode,
                                           Label* next) {
-    TNode<IntPtrT> page = PageFromAddress(object);
+    TNode<IntPtrT> page = PageFromAddress(StripJSAsanTag(object));
     TNode<ExternalReference> function =
         ExternalConstant(ExternalReference::insert_remembered_set_function());
     CallCFunction2WithCallerSavedRegistersMode<Int32T, IntPtrT, IntPtrT>(
@@ -245,11 +245,11 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
                                       TNode<IntPtrT> slot, TNode<Smi> mode,
                                       Label* next) {
     Label slow_path(this);
-    TNode<IntPtrT> page = PageFromAddress(object);
+    TNode<IntPtrT> page = PageFromAddress(StripJSAsanTag(object));
 
     // Load address of SlotSet
     TNode<IntPtrT> slot_set = LoadSlotSet(page, &slow_path);
-    TNode<IntPtrT> slot_offset = IntPtrSub(slot, page);
+    TNode<IntPtrT> slot_offset = IntPtrSub(StripJSAsanTag(slot), page);
 
     // Load bucket
     TNode<IntPtrT> bucket = LoadBucket(slot_set, slot_offset, &slow_path);

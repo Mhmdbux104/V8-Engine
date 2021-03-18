@@ -74,6 +74,9 @@ InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
           continue;
       }
     }
+#ifdef V8_TARGET_ARCH_ARM64
+    if (instr->arch_opcode() == kArm64JSAsanTagCheck) continue;
+#endif
     if (mode == kAllExceptNopInstructions && instr->arch_opcode() == kArchNop) {
       continue;
     }

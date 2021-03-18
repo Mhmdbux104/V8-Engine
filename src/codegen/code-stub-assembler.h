@@ -1990,7 +1990,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       HoleConversionMode convert_holes = HoleConversionMode::kDontConvert,
       TVariable<BoolT>* var_holes_converted = nullptr);
 
-  void JumpIfPointersFromHereAreInteresting(TNode<Object> object,
+  void JumpIfPointersFromHereAreInteresting(TNode<HeapObject> object,
                                             Label* interesting);
 
   // Efficiently copy elements within a single array. The regions
@@ -3247,6 +3247,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void TrapAllocationMemento(TNode<JSObject> object, Label* memento_found);
 
   TNode<IntPtrT> PageFromAddress(TNode<IntPtrT> address);
+  TNode<IntPtrT> PageFromHeapObject(TNode<HeapObject> object);
 
   // Store a weak in-place reference into the FeedbackVector.
   TNode<MaybeObject> StoreWeakReferenceInFeedbackVector(
@@ -3708,10 +3709,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<SwissNameDictionary> AllocateSwissNameDictionary(
       int at_least_space_for);
 
+  TNode<IntPtrT> StripJSAsanTag(TNode<IntPtrT> address) {
+    if (ENABLE_JSASAN_TAG_STRIPPING_BOOL) {
+      return WordAnd(address, IntPtrConstant(~kJSAsanTagMask));
+    }
+    return address;
+  }
+
  private:
   friend class CodeStubArguments;
 
   void HandleBreakOnNode();
+
+  TNode<IntPtrT> JSAsanTagAllocation(TNode<IntPtrT> address,
+                                     TNode<IntPtrT> size_in_bytes);
 
   TNode<HeapObject> AllocateRawDoubleAligned(TNode<IntPtrT> size_in_bytes,
                                              AllocationFlags flags,

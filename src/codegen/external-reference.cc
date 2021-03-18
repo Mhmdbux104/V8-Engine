@@ -470,6 +470,11 @@ ExternalReference ExternalReference::old_space_allocation_limit_address(
   return ExternalReference(isolate->heap()->OldSpaceAllocationLimitAddress());
 }
 
+ExternalReference ExternalReference::jsasan_allocation_tag_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->heap()->JSAsanAllocationTagAddress());
+}
+
 ExternalReference ExternalReference::handle_scope_level_address(
     Isolate* isolate) {
   return ExternalReference(HandleScope::current_level_address(isolate));

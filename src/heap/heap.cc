@@ -2921,8 +2921,15 @@ void Heap::FlushNumberStringCache() {
 namespace {
 
 HeapObject CreateFillerObjectAtImpl(ReadOnlyRoots roots, Address addr, int size,
-                                    ClearFreedMemoryMode clear_memory_mode) {
+                                    ClearFreedMemoryMode clear_memory_mode,
+                                    JSAsanResetTags jsasan_reset_tags) {
   if (size == 0) return HeapObject();
+  // Optionally clear the tags.
+  if (jsasan_reset_tags == JSAsanResetTags::kYes) {
+    // TODO(jsasan): We should allocate a new random tag here instead of 0.
+    addr = Heap::StripJSAsanTag(addr);
+    addr = Heap::JSAsanTagObject(addr, size, 0);
+  }
   HeapObject filler = HeapObject::FromAddress(addr);
   if (size == kTaggedSize) {
     filler.set_map_after_allocation(roots.unchecked_one_pointer_filler_map(),
@@ -2973,29 +2980,34 @@ void VerifyNoNeedToClearSlots(Address start, Address end) {}
 // static
 HeapObject Heap::CreateFillerObjectAt(ReadOnlyRoots roots, Address addr,
                                       int size,
-                                      ClearFreedMemoryMode clear_memory_mode) {
+                                      ClearFreedMemoryMode clear_memory_mode,
+                                      JSAsanResetTags jsasan_reset_tags) {
   // TODO(leszeks): Verify that no slots need to be recorded.
-  HeapObject filler =
-      CreateFillerObjectAtImpl(roots, addr, size, clear_memory_mode);
+  HeapObject filler = CreateFillerObjectAtImpl(
+      roots, addr, size, clear_memory_mode, jsasan_reset_tags);
   VerifyNoNeedToClearSlots(addr, addr + size);
   return filler;
 }
 
 void Heap::CreateFillerObjectAtBackground(
-    Address addr, int size, ClearFreedMemoryMode clear_memory_mode) {
-  CreateFillerObjectAtImpl(ReadOnlyRoots(this), addr, size, clear_memory_mode);
+    Address addr, int size, ClearFreedMemoryMode clear_memory_mode,
+    JSAsanResetTags jsasan_reset_tags) {
+  CreateFillerObjectAtImpl(ReadOnlyRoots(this), addr, size, clear_memory_mode,
+                           jsasan_reset_tags);
   // Do not verify whether slots are cleared here: the concurrent sweeper is not
   // allowed to access the main thread's remembered set.
 }
 
 HeapObject Heap::CreateFillerObjectAt(Address addr, int size,
-                                      ClearRecordedSlots clear_slots_mode) {
+                                      ClearRecordedSlots clear_slots_mode,
+                                      JSAsanResetTags jsasan_reset_tags) {
   if (size == 0) return HeapObject();
   HeapObject filler = CreateFillerObjectAtImpl(
       ReadOnlyRoots(this), addr, size,
       clear_slots_mode == ClearRecordedSlots::kYes
           ? ClearFreedMemoryMode::kClearFreedMemory
-          : ClearFreedMemoryMode::kDontClearFreedMemory);
+          : ClearFreedMemoryMode::kDontClearFreedMemory,
+      jsasan_reset_tags);
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
       ClearRecordedSlotRange(addr, addr + size);
@@ -3269,8 +3281,9 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
         incremental_marking()->marking_state()->IsBlackOrGrey(filler)) {
       Page* page = Page::FromAddress(new_end);
       incremental_marking()->marking_state()->bitmap(page)->ClearRange(
-          page->AddressToMarkbitIndex(new_end),
-          page->AddressToMarkbitIndex(new_end + bytes_to_trim));
+          page->AddressToMarkbitIndex(Heap::StripJSAsanTag(new_end)),
+          page->AddressToMarkbitIndex(Heap::StripJSAsanTag(new_end) +
+                                      bytes_to_trim));
     }
   } else if (clear_slots) {
     // Large objects are not swept, so it is not necessary to clear the
@@ -4405,7 +4418,12 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
  private:
   inline void FixHandle(FullObjectSlot p) {
     if (!(*p).IsHeapObject()) return;
-    HeapObject current = HeapObject::cast(*p);
+    // We do not know if the slot is stale or not so we have to unconditionally
+    // re-apply the tags to avoid a mismatch.
+    Address address = HeapObject::cast(*p).address();
+    HeapObject current = HeapObject::FromAddress(
+        BasicMemoryChunk::FromAddress(address)->ReadJSAsanTag(
+            Heap::StripJSAsanTag(address)));
     if (!current.map_word().IsForwardingAddress() &&
         current.IsFreeSpaceOrFiller()) {
 #ifdef DEBUG
@@ -4421,6 +4439,10 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
         } else {
           next += current.Size();
         }
+        // We may have found the object after the filler, read the tag to avoid
+        // a mismatch when checking.
+        next = BasicMemoryChunk::FromAddress(next)->ReadJSAsanTag(
+            Heap::StripJSAsanTag(next));
         current = HeapObject::cast(Object(next));
       }
       DCHECK(current.map_word().IsForwardingAddress() ||
@@ -5131,6 +5153,14 @@ HeapObject Heap::AllocateRawWithRetryOrFailSlowPath(
   return HeapObject();
 }
 
+byte Heap::GenerateInitialJSAsanTag() {
+  byte tag = 0;
+  do {
+    isolate()->random_number_generator()->NextBytes(&tag, 1);
+  } while (tag == 0);
+  return tag % kJSAsanTagMax;
+}
+
 void Heap::SetUp() {
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   allocation_timeout_ = NextAllocationTimeout();
@@ -5176,6 +5206,8 @@ void Heap::SetUp() {
   for (int i = FIRST_SPACE; i <= LAST_SPACE; i++) {
     space_[i] = nullptr;
   }
+
+  jsasan_allocation_tag_ = GenerateInitialJSAsanTag();
 }
 
 void Heap::SetUpFromReadOnlyHeap(ReadOnlyHeap* ro_heap) {

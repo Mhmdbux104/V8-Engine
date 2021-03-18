@@ -17,7 +17,11 @@ namespace heap {
 static Address AllocateLabBackingStore(Heap* heap, intptr_t size_in_bytes) {
   AllocationResult result = heap->old_space()->AllocateRaw(
       static_cast<int>(size_in_bytes), kDoubleAligned);
-  Address adr = result.ToObjectChecked().address();
+  // TODO(jsasan): An API to request zero-tagged memory would be useful here, so
+  // we do not allocate a new JSAsan tag and then clear it.
+  Address adr = Heap::StripJSAsanTag(result.ToObjectChecked().address());
+  heap->CreateFillerObjectAt(adr, static_cast<int>(size_in_bytes),
+                             ClearRecordedSlots::kNo);
   return adr;
 }
 

@@ -27,7 +27,8 @@ template <typename ConcreteState, AccessMode access_mode>
 class MarkingStateBase {
  public:
   V8_INLINE MarkBit MarkBitFrom(HeapObject obj) {
-    return MarkBitFrom(BasicMemoryChunk::FromHeapObject(obj), obj.ptr());
+    return MarkBitFrom(BasicMemoryChunk::FromHeapObject(obj),
+                       Heap::StripJSAsanTag(obj.address()));
   }
 
   // {addr} may be tagged or aligned.
@@ -70,7 +71,7 @@ class MarkingStateBase {
 
   V8_INLINE bool GreyToBlack(HeapObject obj) {
     BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
-    MarkBit markbit = MarkBitFrom(chunk, obj.address());
+    MarkBit markbit = MarkBitFrom(chunk, Heap::StripJSAsanTag(obj.address()));
     if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
     static_cast<ConcreteState*>(this)->IncrementLiveBytes(
         MemoryChunk::cast(chunk), obj.Size());
