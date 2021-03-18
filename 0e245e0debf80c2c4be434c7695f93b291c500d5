@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989242f1_a74a65c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "I like this a lot! LGTM with comments from me, wait for Ross\u0027s lgtm too though.",
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57353bc2_e8ad8691",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "should this return -1 if there\u0027s no first spread? I guess that messes with checks against arguments_length. We could return MAX_INT and expose a constant kNoSpreadIndex\u003dMAX_INT? Alternatively, DCHECK(has_spread()) here and require callers to check has_spread first?",
+      "range": {
+        "startLine": 948,
+        "startChar": 9,
+        "endLine": 948,
+        "endChar": 25
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07db3d97_03fcd5c4",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "nit: document what happens when there is no spread (whatever you choose to do, see comment below)",
+      "range": {
+        "startLine": 1668,
+        "startChar": 6,
+        "endLine": 1668,
+        "endChar": 29
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd43ef8_21e3bd39",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "nit: comment that this uses arguments_count - 1 because there\u0027s a special bytecode for last-argument spread calls. Maybe even re-expose \u0027is_spread_call\u0027, with a more suitable name?",
+      "range": {
+        "startLine": 5034,
+        "startChar": 13,
+        "endLine": 5034,
+        "endChar": 32
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710fb228_f54bbb12",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "small comment that the callee is in the args list to make passing it to Reflect.apply simpler?",
+      "range": {
+        "startLine": 5041,
+        "startChar": 11,
+        "endLine": 5041,
+        "endChar": 17
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b5e05b_75d5bfe7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5045,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "nit: out-of-date comment",
+      "range": {
+        "startLine": 5044,
+        "startChar": 0,
+        "endLine": 5045,
+        "endChar": 53
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5df7e95_18caaf20",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-18T09:08:31Z",
+      "side": 1,
+      "message": "DCHECK(!build_reflect_apply) too?",
+      "range": {
+        "startLine": 5218,
+        "startChar": 4,
+        "endLine": 5218,
+        "endChar": 10
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
