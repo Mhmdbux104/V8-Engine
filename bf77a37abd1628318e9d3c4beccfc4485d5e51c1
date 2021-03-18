@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1024adb7_7c6d59c0",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T14:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7977bd_2b724ec6",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a35bd43_39382f49",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-18T10:25:41Z",
       "side": 1,
       "message": "All dependencies currently go through the Ref classes. Please take holder and name as JSObjectRef and NameRef here.",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5018c9_48f533b8",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T14:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a35bd43_39382f49",
       "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627a6756_ac4d8588",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T14:55:57Z",
+      "side": 1,
+      "message": "Done, I\u0027ve changed AccessInfoFactory::ComputePropertyAccessInfo such that in case of a fast mode prototype followed by a dictionary mode holder on the chain, we don\u0027t try to optimize. This means that in here, we don\u0027t have to handle this.",
+      "parentUuid": "ee6ddfdc_942d8447",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c9cb91_493c606a",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1867504_5a79b1e5",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T14:55:57Z",
+      "side": 1,
+      "message": "It seems like we can\u0027t fully combine the checking and dependency installation part: We need to check the entire chain before knowing that things are valid and start actually installing things. So I\u0027ve pulled what was IsValid before into a helper get_holder, which does the validation and if things are valid, returns the holder to be used by Install.",
+      "parentUuid": "93c9cb91_493c606a",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d245272d_156009f7",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-03-18T10:25:41Z",
       "side": 1,
       "message": "This seems unused.",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04adb2ed_314cd518",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T14:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d245272d_156009f7",
       "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
