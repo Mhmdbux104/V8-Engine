@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f613c3e_7dcc0d97",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "sorry, I removed the old check earlier because the GetHolderIfValid() call below fails if IsValid is false. Re-added it now.",
+      "parentUuid": "3aaef048_259837a0",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920dbf9f_5a500cbb",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "419b2227_57feb78a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Hm, I previously went through a few alternatives with this and couldn\u0027t come up with a variant that I\u0027m completely happy with. One hand hand, once map-\u003eprototype() \u003d\u003d *holder holds (i.e., the loop condition you suggest is false), we still want to execute one last iteration of the loop, since we must also install a dependency on the holder itself. So we can\u0027t just change the condition of the while loop to map-\u003eprototype() !\u003d *holder and be done. \n\nSo we could do a do-while loop, but then we can\u0027t use map-\u003eprototype() anymore to refer to the object to check *holder against, because we moved |map| up one entry in the chain at this point. So we would have to create a Handle for each map-\u003eprototype(), to get a grip on the object to compare *holder against. I\u0027m assuming here that DependentCode::InstallDependency may allocate and we need to use Handles.\n\nOr am I overlooking something simpler?\n\nFor now I\u0027ve settled with just doing a final call to InstallDependency after the loop terminates. Are you okay with that?",
+      "parentUuid": "920dbf9f_5a500cbb",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bb4532c_715a7052",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 15
@@ -65,6 +101,24 @@
       "writtenOn": "2021-03-18T16:22:04Z",
       "side": 1,
       "message": "Please put a TODO(neis) here that we could avoid duplicate work by letting IsValid change the state or by merging IsValid and Install.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ad86b0_199a137d",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb4532c_715a7052",
       "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a124aa_013b0942",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4433cf_5ffd51e5",
+      "range": {
+        "startLine": 146,
+        "startChar": 24,
+        "endLine": 146,
+        "endChar": 34
+      },
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6109da2e_4cc3f0d3",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-03-18T16:22:04Z",
       "side": 1,
       "message": "I\u0027d prefer if you move this out of the loop for clarity.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea8d7c2_b286aaba",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6109da2e_4cc3f0d3",
       "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +245,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0c5f84_aec3f326",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7d4de05_6fd08160",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ca4cee_35c1bfd9",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5281b3ec_487a0e5d",
+      "range": {
+        "startLine": 182,
+        "startChar": 23,
+        "endLine": 182,
+        "endChar": 26
+      },
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e883618f_2ed4c0c5",
@@ -162,6 +300,24 @@
       "writtenOn": "2021-03-18T15:58:06Z",
       "side": 1,
       "message": "Let\u0027s assert what the result is, here and elsewhere.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323b0900_551ae51d",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e883618f_2ed4c0c5",
       "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +339,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4400ce51_e687bf4f",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af4278c3_e1464ef4",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1cd4486_22e2aebe",
@@ -196,6 +370,24 @@
       "writtenOn": "2021-03-18T15:58:06Z",
       "side": 1,
       "message": "Let\u0027s enable the test except for the part that doesn\u0027t yet hold.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9bfc95_9037cb04",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1cd4486_22e2aebe",
       "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -219,6 +411,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "046b5ee4_94766622",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "I\u0027ve added the rationale for not allowing this to the comment However, I\u0027m not sure how to write a test that would exhibit the problem. The current implementation will simply not allow constant-folding in this case. Should I investigate this further?",
+      "parentUuid": "56db1cfa_1ef9d334",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9938f77e_941e8d46",
         "filename": "test/mjsunit/const-dict-tracking.js",
         "patchSetId": 15
@@ -230,6 +440,24 @@
       "writtenOn": "2021-03-18T15:58:06Z",
       "side": 1,
       "message": "Linewrap please.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07eecbfb_9c96dbfa",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9938f77e_941e8d46",
       "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
