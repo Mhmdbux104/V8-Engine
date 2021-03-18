@@ -199,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09d6478_9e85a9fe",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:08:59Z",
+      "side": 1,
+      "message": "Ah. I was sure we are using Symbols there. Then your code is better.",
+      "parentUuid": "70be4150_8e0cecfb",
+      "revId": "c933849803bdc1190eb55646edf87bcc0ecd41d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8958d9a_55faa5ce",
