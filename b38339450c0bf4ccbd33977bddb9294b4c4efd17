@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8658c77e_31f163c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-18T08:43:14Z",
+      "side": 1,
+      "message": "Interesting! I\u0027ll need to investigate this closer.\n\nI had thought it\u0027s uncommon to have both the top-level function and the inner function occur in the snapshot, and if that happens, we can live with the fact that the connection is lost.\n\nWhat\u0027s the main concern regarding losing the connection? Creating duplicate SFIs which take up memory? Duplicating the source string (ditto)? Something else?\n\nI could assume folks use inner functions in order to create a function+context pair; I\u0027ll need to look closer into the use cases which involve inner functions.\n\n(Are you OK with landing this version which loses the connection and looking into it as a follow-up?)\n\nRe: shapes of contexts. V8 currently allocates sub-optimally (see example in the doc https://docs.google.com/document/d/1Qierkg3b3klIwCQt-oZCHqhcc1_9DXNIErBwvdpD4wU/edit?pli\u003d1# (page 7), so we def cannot push that algo on other browsers. So we need to deal with the snapshot containing contexts which are set up differently than what V8 would do, somehow.",
+      "parentUuid": "3dfd6339_09abefbf",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ef5f8f0_8badd3af",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
