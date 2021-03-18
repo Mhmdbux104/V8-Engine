@@ -9,6 +9,7 @@
 
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/local-handles.h"
@@ -138,6 +139,7 @@ bool LocalHeap::IsParked() {
 }
 
 void LocalHeap::Park() {
+  DCHECK(AllowSafepoints::IsAllowed());
   ThreadState expected = ThreadState::Running;
   if (!state_.compare_exchange_strong(expected, ThreadState::Parked)) {
     CHECK_EQ(expected, ThreadState::SafepointRequested);
