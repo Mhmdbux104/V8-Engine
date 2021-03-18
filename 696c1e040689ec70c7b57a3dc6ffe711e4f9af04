@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a4580f_337e9992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afa1d32a_dd20bc6a",
@@ -36,6 +53,208 @@
         "startChar": 13,
         "endLine": 1049,
         "endChar": 22
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cef943_accea5be",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "BTW, is it supported everywhere?",
+      "parentUuid": "afa1d32a_dd20bc6a",
+      "range": {
+        "startLine": 1049,
+        "startChar": 13,
+        "endLine": 1049,
+        "endChar": 22
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67e980b_bee0f53d",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Please add a comment about the C++ sibling.",
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32eac899_bbbf5a16",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Why didn\u0027t you add mask as another struct field? Torque structs is just a convenience way of passing several TNodes around together.",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1648a4_2d209782",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "() don\u0027t seem necessary here or you could combine the following line into this one.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3ef05e_c1d763a5",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Is it supposed to be negative? It seems that it should also be uint32 like on C++ side.",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28c150a_02adbd51",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Probably we should have made bit-countinting operations returning unsigned values...",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee640be_5edd6086",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Maybe ClearLowestSetBit?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3824c7_cc72327f",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Maybe also name it \"mask\" to match the C++ implementation.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 6
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68d0de2_7933d6d2",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T17:05:28Z",
+      "side": 1,
+      "message": "Here and in H1 please define constants kH2Bits and kH2Mask via \"generates `((1 \u003c\u003c kH2Bits) - 1)`\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 20
       },
       "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
