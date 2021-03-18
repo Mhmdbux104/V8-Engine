@@ -105,6 +105,102 @@ class StableMapDependency final : public CompilationDependency {
   MapRef map_;
 };
 
+class ConstantInDictionaryPrototypeChainDependency final
+    : public CompilationDependency {
+ public:
+  explicit ConstantInDictionaryPrototypeChainDependency(
+      const MapRef receiver_map, const NameRef property_name,
+      const ObjectRef constant)
+      : receiver_map_(receiver_map),
+        property_name_{property_name},
+        constant_{constant} {
+    DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
+  }
+
+  // Checks that |constant_| is still the value of accessing |property_name_|
+  // starting at |receiver_map_|.
+  bool IsValid() const override { return !get_holder().is_null(); }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    Isolate* isolate = receiver_map_.isolate();
+    Handle<JSObject> holder = get_holder().ToHandleChecked();
+    Handle<Map> map = receiver_map_.object();
+
+    bool found_holder = false;
+    while (!found_holder) {
+      // Due to IsValid holding, we must hit |holder_| on the prototype chain
+      // eventually.
+      found_holder = (map->prototype() == *holder);
+
+      map = handle(map->prototype().map(), isolate);
+
+      DCHECK(map->IsJSObjectMap());  // Due to IsValid holding.
+      DependentCode::InstallDependency(isolate, code, map,
+                                       DependentCode::kPrototypeCheckGroup);
+    }
+  }
+
+ private:
+  // If the dependency is still valid, returns holder of the constant. Otherwise
+  // returns null.
+  MaybeHandle<JSObject> get_holder() const {
+    Isolate* isolate = receiver_map_.isolate();
+
+    Handle<Object> holder;
+    HeapObject prototype = receiver_map_.object()->prototype();
+
+    DisallowGarbageCollection no_gc;
+    while (prototype.IsJSObject()) {
+      // We only care about JSObjects because that's the only type of holder
+      // (and types of prototypes on the chain to the holder) that
+      // AccessInfoFactory::ComputePropertyAccessInfo allows.
+      JSObject object = JSObject::cast(prototype);
+
+      enum class ValidationResult { kFoundCorrect, kFoundIncorrect, kNotFound };
+
+      auto try_load = [&](auto dictionary) {
+        InternalIndex entry =
+            dictionary.FindEntry(isolate, property_name_.object());
+        if (entry.is_not_found()) {
+          return ValidationResult::kNotFound;
+        }
+
+        PropertyDetails details = dictionary.DetailsAt(entry);
+        if (details.constness() != PropertyConstness::kConst) {
+          return ValidationResult::kFoundIncorrect;
+        }
+
+        Object value = dictionary.ValueAt(entry);
+        return value == *constant_.object() ? ValidationResult::kFoundCorrect
+                                            : ValidationResult::kFoundIncorrect;
+      };
+
+      // We only support dictionary mode prototypes on the chain for this kind
+      // of dependency.
+      CHECK(!object.HasFastProperties());
+
+      ValidationResult res = V8_DICT_MODE_PROTOTYPES_BOOL
+                                 ? try_load(object.property_dictionary_swiss())
+                                 : try_load(object.property_dictionary());
+
+      if (res == ValidationResult::kFoundCorrect) {
+        return handle(object, isolate);
+      } else if (res == ValidationResult::kFoundIncorrect) {
+        return MaybeHandle<JSObject>();
+      }
+
+      // In case of kNotFound, continue walking up the chain.
+      prototype = object.map().prototype();
+    }
+
+    return MaybeHandle<JSObject>();
+  }
+
+  MapRef receiver_map_;
+  NameRef property_name_;
+  ObjectRef constant_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -394,12 +490,20 @@ ObjectRef CompilationDependencies::DependOnPrototypeProperty(
 }
 
 void CompilationDependencies::DependOnStableMap(const MapRef& map) {
+  DCHECK(!map.is_dictionary_map());
   DCHECK(!map.IsNeverSerializedHeapObject());
   if (map.CanTransition()) {
     RecordDependency(zone_->New<StableMapDependency>(map));
   } else {
     DCHECK(map.is_stable());
   }
+}
+
+void CompilationDependencies::DependOnConstantInDictionaryPrototypeChain(
+    const MapRef& receiver_map, const NameRef& property_name,
+    const ObjectRef& constant) {
+  RecordDependency(zone_->New<ConstantInDictionaryPrototypeChainDependency>(
+      receiver_map, property_name, constant));
 }
 
 AllocationType CompilationDependencies::DependOnPretenureMode(
