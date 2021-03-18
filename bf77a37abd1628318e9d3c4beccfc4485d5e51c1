@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7977bd_2b724ec6",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T10:25:41Z",
+      "side": 1,
+      "message": "Please make this return Handle\u003cName\u003e.",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a35bd43_39382f49",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T10:25:41Z",
+      "side": 1,
+      "message": "All dependencies currently go through the Ref classes. Please take holder and name as JSObjectRef and NameRef here.",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6ddfdc_942d8447",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T10:25:41Z",
+      "side": 1,
+      "message": "This makes things more complex than I had hoped for. Do we need to optimize in these cases?",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c9cb91_493c606a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T10:25:41Z",
+      "side": 1,
+      "message": "We can think about changing CompilationDependencies to avoid the extra computation but for this CL I suggest writing a single function that supports two modes - validation and installation - and then calling that function both in IsValid and in Install (and not storing a particular holder in the dependency).",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d245272d_156009f7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T10:25:41Z",
+      "side": 1,
+      "message": "This seems unused.",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
