@@ -3056,11 +3056,13 @@ void Isolate::Deinit() {
   FreeThreadResources();
   logger_->StopProfilerThread();
 
+  heap_.VerifyBeforeStartTearDown();
+
+  ReleaseSharedPtrs();
+
   // We start with the heap tear down so that releasing managed objects does
   // not cause a GC.
   heap_.StartTearDown();
-
-  ReleaseSharedPtrs();
 
   string_table_.reset();
   builtins_.TearDown();
