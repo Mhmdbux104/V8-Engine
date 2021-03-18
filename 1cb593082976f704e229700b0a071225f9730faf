@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dc2523_e86812c2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T11:04:13Z",
+      "side": 1,
+      "message": "directly",
+      "range": {
+        "startLine": 1041,
+        "startChar": 14,
+        "endLine": 1041,
+        "endChar": 23
+      },
+      "revId": "1cb593082976f704e229700b0a071225f9730faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
