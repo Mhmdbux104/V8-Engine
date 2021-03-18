@@ -45,13 +45,17 @@ class V8_EXPORT_PRIVATE BytecodeOffsetIterator {
   }
 
   inline void AdvanceToPCOffset(Address pc_offset) {
+    // If pc_offset is before the first recorded bytecode offset, we are in the
+    // middle of the prologue. In that case, current_bytecode_offset() should
+    // return kFunctionEntryOffset.
+    if (V8_UNLIKELY(pc_offset <= current_pc_start_offset())) {
+      inside_prologue_ = true;
+      return;
+    }
     while (current_pc_end_offset() < pc_offset) {
       Advance();
     }
-    // pc could be inside the baseline prologue, wich means we didn't record any
-    // position for it.
-    DCHECK(pc_offset > current_pc_start_offset() ||
-           current_bytecode_offset() == 0);
+    DCHECK_GT(pc_offset, current_pc_start_offset());
     DCHECK_LE(pc_offset, current_pc_end_offset());
   }
 
@@ -68,6 +72,9 @@ class V8_EXPORT_PRIVATE BytecodeOffsetIterator {
   }
 
   inline int current_bytecode_offset() const {
+    if (V8_UNLIKELY(inside_prologue_)) {
+      return kFunctionEntryBytecodeOffset;
+    }
     return bytecode_iterator_.current_offset();
   }
 
@@ -89,6 +96,7 @@ class V8_EXPORT_PRIVATE BytecodeOffsetIterator {
   int current_index_;
   Address current_pc_start_offset_;
   Address current_pc_end_offset_;
+  bool inside_prologue_;
   BytecodeArray bytecode_handle_storage_;
   interpreter::BytecodeArrayIterator bytecode_iterator_;
   LocalHeap* local_heap_;
