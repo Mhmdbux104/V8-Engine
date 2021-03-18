@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb737f3e_7ad0420b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Yes, it is supported everywhere. That\u0027s also the reason why it\u0027s not renamed: Word64CountTrailingZeros provides the fallback layer on top of Word64Ctz in case the latter is not  supported. However, given that Word64Clz is not optional, there is no fallback here.",
+      "parentUuid": "35cef943_accea5be",
+      "range": {
+        "startLine": 1049,
+        "startChar": 13,
+        "endLine": 1049,
+        "endChar": 22
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67e980b_bee0f53d",
@@ -95,6 +119,24 @@
       "writtenOn": "2021-03-18T17:05:28Z",
       "side": 1,
       "message": "Please add a comment about the C++ sibling.",
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b171cb_5e5a0f14",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67e980b_bee0f53d",
       "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4ce191_d92f678a",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32eac899_bbbf5a16",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1648a4_2d209782",
@@ -135,6 +201,30 @@
       "writtenOn": "2021-03-18T17:05:28Z",
       "side": 1,
       "message": "() don\u0027t seem necessary here or you could combine the following line into this one.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4eadc5_628c2793",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1648a4_2d209782",
       "range": {
         "startLine": 31,
         "startChar": 18,
@@ -170,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8a1ce52_468f2dd3",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "it\u0027s not supposed to be negative, but the |index| parameter of swiss_table::ProbeSequence::offset in C++ is signed, too. It\u0027s just the index_ member that is unsigned. Should I leave it like that?",
+      "parentUuid": "6b3ef05e_c1d763a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c28c150a_02adbd51",
         "filename": "src/objects/swiss-hash-table-helpers.tq",
         "patchSetId": 1
@@ -181,6 +295,30 @@
       "writtenOn": "2021-03-18T17:05:28Z",
       "side": 1,
       "message": "Probably we should have made bit-countinting operations returning unsigned values...",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e78b41_e9cae3bb",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Yes, but the existing Word*Clz were already returning signed ints, and I wanted to make that consisteny. Okay?",
+      "parentUuid": "c28c150a_02adbd51",
       "range": {
         "startLine": 54,
         "startChar": 47,
@@ -214,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c47452_a222161e",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee640be_5edd6086",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3824c7_cc72327f",
@@ -237,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5364785_67b7aa87",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3824c7_cc72327f",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 6
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a68d0de2_7933d6d2",
@@ -250,6 +436,30 @@
       "writtenOn": "2021-03-18T17:05:28Z",
       "side": 1,
       "message": "Here and in H1 please define constants kH2Bits and kH2Mask via \"generates `((1 \u003c\u003c kH2Bits) - 1)`\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbf0b7d_bd1d7a7b",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T20:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68d0de2_7933d6d2",
       "range": {
         "startLine": 70,
         "startChar": 16,
