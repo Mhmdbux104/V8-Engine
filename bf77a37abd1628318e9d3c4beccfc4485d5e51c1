@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941691ea_738612a5",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T16:22:04Z",
+      "side": 1,
+      "message": "I had in mind a function that collects the prototypes in a vector or so. But your code is fine with me too.",
+      "parentUuid": "a1867504_5a79b1e5",
+      "revId": "bf77a37abd1628318e9d3c4beccfc4485d5e51c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d245272d_156009f7",
