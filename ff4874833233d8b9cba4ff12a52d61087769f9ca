@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7eeaa3_f59ca38b",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e91acf_6223ae85",
+      "range": {
+        "startLine": 31,
+        "startChar": 70,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff9b98f_e19018ee",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a94ddc_b7249d11",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "(this is gone now anyway)",
+      "parentUuid": "0ff9b98f_e19018ee",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bd89fa_ee6662a7",
@@ -88,6 +130,24 @@
       "writtenOn": "2021-03-12T23:41:38Z",
       "side": 1,
       "message": "Please check that adding to the empty_XXX_dictionary allocates a new dictionary to ensure that it\u0027s safe to use the shared empty_XXX_dictionary.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9368884_5a2baf33",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bd89fa_ee6662a7",
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9d7497b_10de79cc",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "There\u0027s currently no plan to implement CSA/Torque versions of these, as deletions requiring shrinking go to the runtime (this is the same for NameDictionary) and inplace rehashing isn\u0027t needed for any dictionary operations implemented in Torque/CSA.",
+      "parentUuid": "95bd47a4_68905579",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2233e3b_d2721075",
         "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
         "patchSetId": 1
@@ -128,6 +206,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9d48725_8761547f",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "On 24 threads, running all tests takes 13 seconds, which is also the duration of the longest individual test.",
+      "parentUuid": "c2233e3b_d2721075",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f61609b_f25565a3",
         "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
         "patchSetId": 1
@@ -139,6 +235,30 @@
       "writtenOn": "2021-03-15T15:52:05Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 422,
+        "startChar": 14,
+        "endLine": 422,
+        "endChar": 18
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d8a325_a84c9475",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "(gone already)",
+      "parentUuid": "7f61609b_f25565a3",
       "range": {
         "startLine": 422,
         "startChar": 14,
@@ -172,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d8d0cb_b5967c05",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "I already introduced kIndexUnknown as a readable shortcut for this during my cleanup",
+      "parentUuid": "7909dbbb_1cc17f68",
+      "range": {
+        "startLine": 434,
+        "startChar": 35,
+        "endLine": 434,
+        "endChar": 66
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "687c6507_03b1034d",
@@ -185,6 +329,24 @@
       "writtenOn": "2021-03-15T15:52:05Z",
       "side": 1,
       "message": "I think the surrounding .erase() call is no-op since remove() will return the end() iterator, so it should be enough to do just \n  std::remove(expected_keys.begin(), expected_keys.end(), \"key0\");\n  std::remove(expected_keys.begin(), expected_keys.end(), \"key1\");\n  std::remove(expected_keys.begin(), expected_keys.end(), last_key);\nHowever, std::remove() seems to be a C++20 feature, while we are still stuck with C++14.\n\nAnother alternative might be to delete by index or index range:\n  expected_keys.erase(expected_keys.begin() + i - 1);\n  expected_keys.erase(expected_keys.begin(), expected_keys.begin() + 1);",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790824be_2bce5a6f",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "No, this interface is so horrible that it has its own wiki article ;)\nhttps://en.wikipedia.org/wiki/Erase%E2%80%93remove_idiom\n\nremove just reorders the elements and erase actually deletes them.\n\nI feel like the current version is more explicit in showing what\u0027s happening than doing some magic with iterators directly. I\u0027ve changed this to use a predicate and delete everything in one go.",
+      "parentUuid": "687c6507_03b1034d",
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8627e9d0_13741942",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b632d4_42edb7c7",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c00ee834_20c9d0ed",
@@ -219,6 +399,24 @@
       "writtenOn": "2021-03-15T15:52:05Z",
       "side": 1,
       "message": "Please add {} for readability.",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebc9c11_f1b5aef6",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "(was done already)",
+      "parentUuid": "c00ee834_20c9d0ed",
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +440,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25a4b776_1e5bfb34",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Hm, the current test framework doesn\u0027t allow this. However, there are some tests that check the general re-hashing for the snapshot, like test-serialize/ReinitializeHashSeedRehashable.\n\nWhen v8_dict_mode_prototypes is enabled (\u003d we use SwissNameDictionary instead of NameDictionary), this tests the inplace rehashing with the hashes themselves changing, too. Is that good enough?",
+      "parentUuid": "43404dac_052e1aa9",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9821154_c64d65b1",
         "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
         "patchSetId": 1
@@ -253,6 +469,30 @@
       "writtenOn": "2021-03-15T15:52:05Z",
       "side": 1,
       "message": "Just a TODO.",
+      "range": {
+        "startLine": 672,
+        "startChar": 7,
+        "endLine": 672,
+        "endChar": 12
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9848da6_8c24094a",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "removed this altogether in the meantime, because after doing the rollout I know that there is no need for a CSA/Torque version of Shrink.",
+      "parentUuid": "c9821154_c64d65b1",
       "range": {
         "startLine": 672,
         "startChar": 7,
@@ -286,6 +526,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e4920d_f85af5a2",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "same here.",
+      "parentUuid": "c84b77b1_f2c4757a",
+      "range": {
+        "startLine": 697,
+        "startChar": 7,
+        "endLine": 697,
+        "endChar": 12
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc0ffd27_2a9d8beb",
@@ -299,6 +563,30 @@
       "writtenOn": "2021-03-15T15:52:05Z",
       "side": 1,
       "message": "Extra space.",
+      "range": {
+        "startLine": 713,
+        "startChar": 54,
+        "endLine": 713,
+        "endChar": 56
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718ae30b_b5ac63d5",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0ffd27_2a9d8beb",
       "range": {
         "startLine": 713,
         "startChar": 54,
@@ -332,6 +620,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e811d0_b9783c62",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a9e623_788f1a29",
+      "range": {
+        "startLine": 734,
+        "startChar": 40,
+        "endLine": 734,
+        "endChar": 45
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab88bae_37994632",
@@ -349,6 +661,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2877a7_9a50ad7a",
+        "filename": "test/cctest/test-swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "(this is gone now after moving things around)",
+      "parentUuid": "6ab88bae_37994632",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33080b38_bf8f2a62",
@@ -362,6 +692,30 @@
       "writtenOn": "2021-03-09T12:02:50Z",
       "side": 1,
       "message": "Should this be test-swiss-name-dictionary-shared-tests.h?",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5dc3b6_4d3bf8ce",
+        "filename": "test/cctest/test-swiss-name-dictionary.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-18T17:35:50Z",
+      "side": 1,
+      "message": "yes, thanks",
+      "parentUuid": "33080b38_bf8f2a62",
       "range": {
         "startLine": 86,
         "startChar": 33,
