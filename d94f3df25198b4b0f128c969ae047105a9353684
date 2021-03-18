@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "098222fe_b1d433f1",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-18T12:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d025a4b_be4b12e0",
+      "range": {
+        "startLine": 810,
+        "startChar": 6,
+        "endLine": 810,
+        "endChar": 37
+      },
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15686d10_54eaf4a9",
@@ -122,6 +146,30 @@
       "writtenOn": "2021-03-17T13:52:19Z",
       "side": 1,
       "message": "Let\u0027s add a comment that we are doing this for simplicity at every instruction (instead of once) since this case seems to be rare.",
+      "range": {
+        "startLine": 1786,
+        "startChar": 8,
+        "endLine": 1786,
+        "endChar": 77
+      },
+      "revId": "d94f3df25198b4b0f128c969ae047105a9353684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65de21d6_fe89d4cf",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-18T12:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15686d10_54eaf4a9",
       "range": {
         "startLine": 1786,
         "startChar": 8,
