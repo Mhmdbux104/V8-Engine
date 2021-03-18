@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa425904_898439a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "The tri-state enum is nicely encapsulated and should be clean enough for everyone\u0027s tastes.",
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57353bc2_e8ad8691",
@@ -82,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae187e3_466b09dd",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489080b2_d88a0a81",
+      "range": {
+        "startLine": 948,
+        "startChar": 9,
+        "endLine": 948,
+        "endChar": 25
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07db3d97_03fcd5c4",
@@ -95,6 +136,30 @@
       "writtenOn": "2021-03-18T09:08:31Z",
       "side": 1,
       "message": "nit: document what happens when there is no spread (whatever you choose to do, see comment below)",
+      "range": {
+        "startLine": 1668,
+        "startChar": 6,
+        "endLine": 1668,
+        "endChar": 29
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a82cdc5_12e068e5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Came up with a much cleaner way to address this and most of the other comments below by eagerly computing a tri-state enum.\n\nThere\u0027s no reason to be lazy with the computation, the spread position is always needed in the bytecode generator anyways.",
+      "parentUuid": "07db3d97_03fcd5c4",
       "range": {
         "startLine": 1668,
         "startChar": 6,
@@ -128,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b168aa8d_e75eefb2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd43ef8_21e3bd39",
+      "range": {
+        "startLine": 5034,
+        "startChar": 13,
+        "endLine": 5034,
+        "endChar": 32
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710fb228_f54bbb12",
@@ -141,6 +230,30 @@
       "writtenOn": "2021-03-18T09:08:31Z",
       "side": 1,
       "message": "small comment that the callee is in the args list to make passing it to Reflect.apply simpler?",
+      "range": {
+        "startLine": 5041,
+        "startChar": 11,
+        "endLine": 5041,
+        "endChar": 17
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2200411_581d0f82",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5041,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710fb228_f54bbb12",
       "range": {
         "startLine": 5041,
         "startChar": 11,
@@ -174,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c64212_e7435a2f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5045,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b5e05b_75d5bfe7",
+      "range": {
+        "startLine": 5044,
+        "startChar": 0,
+        "endLine": 5045,
+        "endChar": 53
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71b432b_043615a3",
@@ -187,6 +324,30 @@
       "writtenOn": "2021-03-18T10:24:17Z",
       "side": 1,
       "message": "Can we make this a has_spread_arg boolean to be clearer",
+      "range": {
+        "startLine": 5065,
+        "startChar": 11,
+        "endLine": 5065,
+        "endChar": 46
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3e68ca_bbc2dce7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5065,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71b432b_043615a3",
       "range": {
         "startLine": 5065,
         "startChar": 11,
@@ -214,6 +375,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19e6fc6_6958c995",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5151,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75229ef9_e70f36d9",
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5df7e95_18caaf20",
@@ -227,6 +406,30 @@
       "writtenOn": "2021-03-18T09:08:31Z",
       "side": 1,
       "message": "DCHECK(!build_reflect_apply) too?",
+      "range": {
+        "startLine": 5218,
+        "startChar": 4,
+        "endLine": 5218,
+        "endChar": 10
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9deb45f1_c6a317d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T20:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5df7e95_18caaf20",
       "range": {
         "startLine": 5218,
         "startChar": 4,
