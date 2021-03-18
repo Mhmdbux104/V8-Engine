@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20059b1_7adb5741",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:35:22Z",
+      "side": 1,
+      "message": "Ok, let\u0027s leave it as is for now and see if it makes sense to turn to uint32 in the follow-up CL.",
+      "parentUuid": "e8a1ce52_468f2dd3",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c28c150a_02adbd51",
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "Yes, but the existing Word*Clz were already returning signed ints, and I wanted to make that consisteny. Okay?",
       "parentUuid": "c28c150a_02adbd51",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8644952_1c8e5adf",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:35:22Z",
+      "side": 1,
+      "message": "Definitely not for this CL. I was just thinking out loud.",
+      "parentUuid": "62e78b41_e9cae3bb",
       "range": {
         "startLine": 54,
         "startChar": 47,
