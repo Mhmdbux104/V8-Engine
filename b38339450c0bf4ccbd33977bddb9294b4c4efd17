@@ -89,6 +89,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5366e42_f0de0367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "My main concern is divergence between source text and their snapshots that may result in incorrectness or surprising DX when debugging. I think I\u0027m convinced that not deduplicating here doesn\u0027t result in any incorrectness.\n\nWhether, and how to deduplicate is certainly a follow-up concern. I\u0027m perfectly happy with landing this version.",
+      "parentUuid": "8658c77e_31f163c5",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd0f67a_329d5dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "Looks mostly fine to me. I\u0027m not going to be picky for this to land, but I\u0027d like to see the comments addressed and do a once over before lgtm\u0027ing.",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ef5f8f0_8badd3af",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -129,6 +164,23 @@
         "endLine": 123,
         "endChar": 73
       },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6237d6_3875c684",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "There are two design choices here:\n\n1. Serialize a whole realm, including all things reachable from its global scope like all the intrinsics, or \n\n2. Serialize a subset of non-builtin things.\n\nIt\u0027s worth calling out that the choice of 2 here is a conscious design decision. It\u0027s the right choice IMO, that a snapshot deserializes into an existing global, not create its own. This gives the developer much more freedom: setting up a realm ahead of time with embedder-specific stuff that\u0027s hard to serialize, loading multiple snapshots into a single realm, etc.",
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -186,6 +238,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "future work: sorry, random side comments: this should probably be directly \n\n  SerializeString(export_name, string_id);\n\nand avoid needless conversions.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 29
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efa75de_d830b344",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4b5e61d9_6b54f823",
       "range": {
         "startLine": 350,
         "startChar": 0,
@@ -261,6 +337,23 @@
         "endLine": 538,
         "endChar": 49
       },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defae280_69491344",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "Man, that\u0027s a lot of flags, and not very readable. There\u0027s no flags constructor helper I guess?",
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -370,6 +463,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "\"V8_WARN_UNUSED_RESULT bool\" since the callers should also handle errors",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 4
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c29e1a_da86bcad",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T22:06:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "9f298150_680ee392",
       "range": {
         "startLine": 760,
         "startChar": 0,
