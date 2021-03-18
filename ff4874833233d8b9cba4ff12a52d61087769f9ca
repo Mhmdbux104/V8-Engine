@@ -187,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b8dab6_91c32bb6",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:23:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9d7497b_10de79cc",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2233e3b_d2721075",
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "On 24 threads, running all tests takes 13 seconds, which is also the duration of the longest individual test.",
       "parentUuid": "c2233e3b_d2721075",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc108f2_fc09bb0b",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:23:10Z",
+      "side": 1,
+      "message": "Ok, that\u0027s not much, let\u0027s keep it this way.",
+      "parentUuid": "b9d48725_8761547f",
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +387,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eff4371_74f1313a",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:23:10Z",
+      "side": 1,
+      "message": "Oh my. Thanks for info! ))",
+      "parentUuid": "790824be_2bce5a6f",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b632d4_42edb7c7",
@@ -452,6 +506,24 @@
       "side": 1,
       "message": "Hm, the current test framework doesn\u0027t allow this. However, there are some tests that check the general re-hashing for the snapshot, like test-serialize/ReinitializeHashSeedRehashable.\n\nWhen v8_dict_mode_prototypes is enabled (\u003d we use SwissNameDictionary instead of NameDictionary), this tests the inplace rehashing with the hashes themselves changing, too. Is that good enough?",
       "parentUuid": "43404dac_052e1aa9",
+      "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191a8a1e_58644975",
+        "filename": "test/cctest/test-swiss-name-dictionary-shared-tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-18T21:23:10Z",
+      "side": 1,
+      "message": "ok, sgtm.",
+      "parentUuid": "25a4b776_1e5bfb34",
       "revId": "ff4874833233d8b9cba4ff12a52d61087769f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
