@@ -2215,6 +2215,14 @@ void JSDisplayNames::JSDisplayNamesPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintBody(os, *this);
 }
 
+void JSDurationFormat::JSDurationFormatPrint(std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSDurationFormat");
+  os << "\n - locale: " << Brief(locale());
+  os << "\n - icu format: " << Brief(icu_format());
+  os << "\n - style: " << StyleAsString();
+  JSObjectPrintBody(os, *this);
+}
+
 void JSListFormat::JSListFormatPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, *this, "JSListFormat");
   os << "\n - locale: " << Brief(locale());

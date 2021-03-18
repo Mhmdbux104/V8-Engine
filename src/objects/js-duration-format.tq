@@ -1,0 +1,28 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-duration-format.h'
+
+type JSDurationFormatStyle extends int32 constexpr 'JSDurationFormat::Style';
+bitfield struct JSDurationFormatFlags extends uint31 {
+  style: JSDurationFormatStyle: 2 bit;
+  is_years: bool: 1 bit;
+  is_months: bool: 1 bit;
+  is_weeks: bool: 1 bit;
+  is_days: bool: 1 bit;
+  is_hours: bool: 1 bit;
+  is_minutes: bool: 1 bit;
+  is_seconds: bool: 1 bit;
+  is_milliseconds: bool: 1 bit;
+  is_microseconds: bool: 1 bit;
+  is_nanoseconds: bool: 1 bit;
+}
+
+@generateCppClass
+extern class JSDurationFormat extends JSObject {
+  locale: String;
+  numberingSystem: String;
+  icu_format: Foreign;  // Managed<icu::MeasureFormat>
+  flags: SmiTagged<JSDurationFormatFlags>;
+}
