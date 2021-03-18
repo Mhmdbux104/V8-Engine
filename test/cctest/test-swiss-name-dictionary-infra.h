@@ -29,6 +29,7 @@ static const ValueOpt kNoValue;
 static const PropertyDetailsOpt kNoDetails;
 static const base::Optional<int> kNoInt;
 static const IndexOpt kNoIndex;
+static const IndexOpt kIndexUnknown = IndexOpt();
 
 static const std::vector<int> interesting_initial_capacities = {
     4,
