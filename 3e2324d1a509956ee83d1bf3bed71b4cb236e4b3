@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e883618f_2ed4c0c5",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T15:58:06Z",
+      "side": 1,
+      "message": "Let\u0027s assert what the result is, here and elsewhere.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4278c3_e1464ef4",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T15:58:06Z",
+      "side": 1,
+      "message": "It would be good to test assertOptimized(read_x) before line 288.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cd4486_22e2aebe",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T15:58:06Z",
+      "side": 1,
+      "message": "Let\u0027s enable the test except for the part that doesn\u0027t yet hold.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56db1cfa_1ef9d334",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T15:58:06Z",
+      "side": 1,
+      "message": "It would be good to state why that matters. Perhaps you could even write the test such that it would demonstrate incorrect behavior if we accidentally constant-folded non-prototype loads as well.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9938f77e_941e8d46",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-18T15:58:06Z",
+      "side": 1,
+      "message": "Linewrap please.",
+      "revId": "3e2324d1a509956ee83d1bf3bed71b4cb236e4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
