@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679f85d0_7a09ddd2",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-18T17:35:48Z",
+      "side": 0,
+      "message": "We can probably remove more dead code, ptal https://chromium-review.googlesource.com/c/v8/v8/+/2543167 for the arm64 changes, in particular this enum can be removed too. I don\u0027t mind keeping some of these around, since arm64 seems to have a fuller set of supported assembler functions where not everything is used.",
+      "range": {
+        "startLine": 884,
+        "startChar": 12,
+        "endLine": 884,
+        "endChar": 29
+      },
+      "revId": "310210a368d6408ea8ecd23e9e172eca144470e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487122e9_e3e353b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-18T17:35:48Z",
+      "side": 1,
+      "message": "Suggestion for arm64, we can probably remove more unused code. And also ptal test-disasm-arm64 and disasm-arm64, we added prefetch there, can remove those too.",
+      "revId": "57b6412b7161b345a3df3604d0e09212e41b3caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
