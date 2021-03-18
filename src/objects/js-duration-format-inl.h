@@ -22,37 +22,30 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDurationFormat)
 
-// Base measure format accessors.
-ACCESSORS(JSDurationFormat, icu_format, Managed<icu::MeasureFormat>,
-          kIcuFormatOffset)
+ACCESSORS(JSDurationFormat, icu_number_formatter,
+          Managed<icu::number::LocalizedNumberFormatter>,
+          kIcuNumberFormatterOffset)
 
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, years,
-                    JSDurationFormat::IsYearsBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, months,
-                    JSDurationFormat::IsMonthsBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, weeks,
-                    JSDurationFormat::IsWeeksBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, days, JSDurationFormat::IsDaysBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, hours,
-                    JSDurationFormat::IsHoursBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, minutes,
-                    JSDurationFormat::IsMinutesBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, seconds,
-                    JSDurationFormat::IsSecondsBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, milliseconds,
-                    JSDurationFormat::IsMillisecondsBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, microseconds,
-                    JSDurationFormat::IsMicrosecondsBit)
-BIT_FIELD_ACCESSORS(JSDurationFormat, flags, nanoseconds,
-                    JSDurationFormat::IsNanosecondsBit)
-
-inline void JSDurationFormat::set_style(Style style) {
-  DCHECK_GE(StyleBits::kMax, style);
-  set_flags(StyleBits::update(flags(), style));
+inline void JSDurationFormat::set_largest_unit(Field largest_unit) {
+  DCHECK_GE(LargestUnitBits::kMax, largest_unit);
+  int hints = flags();
+  hints = LargestUnitBits::update(hints, largest_unit);
+  set_flags(hints);
 }
 
-inline JSDurationFormat::Style JSDurationFormat::style() const {
-  return StyleBits::decode(flags());
+inline JSDurationFormat::Field JSDurationFormat::largest_unit() const {
+  return LargestUnitBits::decode(flags());
+}
+
+inline void JSDurationFormat::set_smallest_unit(Field smallest_unit) {
+  DCHECK_GE(SmallestUnitBits::kMax, smallest_unit);
+  int hints = flags();
+  hints = SmallestUnitBits::update(hints, smallest_unit);
+  set_flags(hints);
+}
+
+inline JSDurationFormat::Field JSDurationFormat::smallest_unit() const {
+  return SmallestUnitBits::decode(flags());
 }
 
 }  // namespace internal
