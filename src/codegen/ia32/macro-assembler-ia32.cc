@@ -1106,7 +1106,6 @@ void TurboAssembler::I64x2Abs(XMMRegister dst, XMMRegister src,
     vpsubq(tmp, tmp, src);
     vblendvpd(dst, src, tmp, src);
   } else {
-    CpuFeatureScope sse_scope(this, SSE3);
     movshdup(scratch, src);
     if (dst != src) {
       movaps(dst, src);
@@ -1127,7 +1126,6 @@ void TurboAssembler::I64x2GtS(XMMRegister dst, XMMRegister src0,
     DCHECK_EQ(dst, src0);
     pcmpgtq(dst, src1);
   } else {
-    CpuFeatureScope sse_scope(this, SSE3);
     DCHECK_NE(dst, src0);
     DCHECK_NE(dst, src1);
     movaps(dst, src1);
@@ -1159,7 +1157,6 @@ void TurboAssembler::I64x2GeS(XMMRegister dst, XMMRegister src0,
     pcmpeqd(scratch, scratch);
     xorps(dst, scratch);
   } else {
-    CpuFeatureScope sse_scope(this, SSE3);
     DCHECK_NE(dst, src0);
     DCHECK_NE(dst, src1);
     movaps(dst, src0);
@@ -2227,7 +2224,7 @@ void TurboAssembler::Palignr(XMMRegister dst, Operand src, uint8_t imm8) {
     palignr(dst, src, imm8);
     return;
   }
-  FATAL("no AVX or SSE3 support");
+  FATAL("no AVX or SSSE3 support");
 }
 
 void TurboAssembler::Pextrd(Register dst, XMMRegister src, uint8_t imm8) {

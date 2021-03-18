@@ -17,7 +17,6 @@ enum CpuFeature {
   SSE4_2,
   SSE4_1,
   SSSE3,
-  SSE3,
   SAHF,
   AVX,
   AVX2,
@@ -81,9 +80,9 @@ enum CpuFeature {
 // CpuFeatures keeps track of which features are supported by the target CPU.
 // Supported features must be enabled by a CpuFeatureScope before use.
 // Example:
-//   if (assembler->IsSupported(SSE3)) {
-//     CpuFeatureScope fscope(assembler, SSE3);
-//     // Generate code containing SSE3 instructions.
+//   if (assembler->IsSupported(SSSE3)) {
+//     CpuFeatureScope fscope(assembler, SSSE3);
+//     // Generate code containing SSSE3 instructions.
 //   } else {
 //     // Generate alternative code.
 //   }

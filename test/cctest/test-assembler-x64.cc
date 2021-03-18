@@ -915,7 +915,6 @@ TEST(AssemblerX64SSE) {
 
 TEST(AssemblerX64SSE3) {
   CcTest::InitializeVM();
-  if (!CpuFeatures::IsSupported(SSE3)) return;
 
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
@@ -923,7 +922,6 @@ TEST(AssemblerX64SSE3) {
   MacroAssembler masm(isolate, v8::internal::CodeObjectRequired::kYes,
                       ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
-    CpuFeatureScope fscope(&masm, SSE3);
     __ shufps(xmm0, xmm0, 0x0);  // brocast first argument
     __ shufps(xmm1, xmm1, 0x0);  // brocast second argument
     __ haddps(xmm1, xmm0);

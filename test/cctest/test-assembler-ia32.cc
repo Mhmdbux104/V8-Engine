@@ -544,7 +544,6 @@ TEST(AssemblerIa32SSE) {
 
 TEST(AssemblerIa32SSE3) {
   CcTest::InitializeVM();
-  if (!CpuFeatures::IsSupported(SSE3)) return;
 
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
@@ -552,7 +551,6 @@ TEST(AssemblerIa32SSE3) {
   MacroAssembler assm(isolate, v8::internal::CodeObjectRequired::kYes,
                       ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
-    CpuFeatureScope fscope(&assm, SSE3);
     __ movss(xmm0, Operand(esp, kSystemPointerSize));
     __ movss(xmm1, Operand(esp, 2 * kSystemPointerSize));
     __ shufps(xmm0, xmm0, 0x0);

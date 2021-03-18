@@ -93,7 +93,6 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
     supported_ |= 1u << SSSE3;
   }
   if (cpu.has_ssse3() && FLAG_enable_ssse3) supported_ |= 1u << SSSE3;
-  if (cpu.has_sse3() && FLAG_enable_sse3) supported_ |= 1u << SSE3;
   // SAHF is not generally available in long mode.
   if (cpu.has_sahf() && FLAG_enable_sahf) supported_ |= 1u << SAHF;
   if (cpu.has_avx() && FLAG_enable_avx && cpu.has_osxsave() &&
@@ -127,18 +126,16 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
 void CpuFeatures::PrintTarget() {}
 void CpuFeatures::PrintFeatures() {
   printf(
-      "SSE3=%d SSSE3=%d SSE4_1=%d SSE4_2=%d SAHF=%d AVX=%d AVX2=%d FMA3=%d "
-      "BMI1=%d "
+      "SSSE3=%d SSE4_1=%d SSE4_2=%d SAHF=%d AVX=%d AVX2=%d FMA3=%d BMI1=%d "
       "BMI2=%d "
       "LZCNT=%d "
       "POPCNT=%d ATOM=%d\n",
-      CpuFeatures::IsSupported(SSE3), CpuFeatures::IsSupported(SSSE3),
-      CpuFeatures::IsSupported(SSE4_1), CpuFeatures::IsSupported(SSE4_2),
-      CpuFeatures::IsSupported(SAHF), CpuFeatures::IsSupported(AVX),
-      CpuFeatures::IsSupported(AVX2), CpuFeatures::IsSupported(FMA3),
-      CpuFeatures::IsSupported(BMI1), CpuFeatures::IsSupported(BMI2),
-      CpuFeatures::IsSupported(LZCNT), CpuFeatures::IsSupported(POPCNT),
-      CpuFeatures::IsSupported(ATOM));
+      CpuFeatures::IsSupported(SSSE3), CpuFeatures::IsSupported(SSE4_1),
+      CpuFeatures::IsSupported(SSE4_2), CpuFeatures::IsSupported(SAHF),
+      CpuFeatures::IsSupported(AVX), CpuFeatures::IsSupported(AVX2),
+      CpuFeatures::IsSupported(FMA3), CpuFeatures::IsSupported(BMI1),
+      CpuFeatures::IsSupported(BMI2), CpuFeatures::IsSupported(LZCNT),
+      CpuFeatures::IsSupported(POPCNT), CpuFeatures::IsSupported(ATOM));
 }
 
 // -----------------------------------------------------------------------------
@@ -2443,7 +2440,6 @@ void Assembler::fistp_s(Operand adr) {
 }
 
 void Assembler::fisttp_s(Operand adr) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit_optional_rex_32(adr);
   emit(0xDB);
@@ -2451,7 +2447,6 @@ void Assembler::fisttp_s(Operand adr) {
 }
 
 void Assembler::fisttp_d(Operand adr) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit_optional_rex_32(adr);
   emit(0xDD);
@@ -3351,7 +3346,6 @@ void Assembler::cvtsd2siq(Register dst, XMMRegister src) {
 }
 
 void Assembler::haddps(XMMRegister dst, XMMRegister src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF2);
   emit_optional_rex_32(dst, src);
@@ -3361,7 +3355,6 @@ void Assembler::haddps(XMMRegister dst, XMMRegister src) {
 }
 
 void Assembler::haddps(XMMRegister dst, Operand src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF2);
   emit_optional_rex_32(dst, src);
@@ -4153,7 +4146,6 @@ void Assembler::sse4_2_instr(XMMRegister dst, Operand src, byte prefix,
 }
 
 void Assembler::lddqu(XMMRegister dst, Operand src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF2);
   emit_optional_rex_32(dst, src);
@@ -4163,7 +4155,6 @@ void Assembler::lddqu(XMMRegister dst, Operand src) {
 }
 
 void Assembler::movddup(XMMRegister dst, XMMRegister src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF2);
   emit_optional_rex_32(dst, src);
@@ -4173,7 +4164,6 @@ void Assembler::movddup(XMMRegister dst, XMMRegister src) {
 }
 
 void Assembler::movddup(XMMRegister dst, Operand src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF2);
   emit_optional_rex_32(dst, src);
@@ -4183,7 +4173,6 @@ void Assembler::movddup(XMMRegister dst, Operand src) {
 }
 
 void Assembler::movshdup(XMMRegister dst, XMMRegister src) {
-  DCHECK(IsEnabled(SSE3));
   EnsureSpace ensure_space(this);
   emit(0xF3);
   emit_optional_rex_32(dst, src);

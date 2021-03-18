@@ -791,7 +791,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void fistp_s(Operand adr);
   void fistp_d(Operand adr);
 
-  // The fisttp instructions require SSE3.
   void fisttp_s(Operand adr);
   void fisttp_d(Operand adr);
 

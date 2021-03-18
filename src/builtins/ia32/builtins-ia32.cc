@@ -3056,11 +3056,8 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ push(save_reg);
 
   __ mov(scratch1, mantissa_operand);
-  if (CpuFeatures::IsSupported(SSE3)) {
-    CpuFeatureScope scope(masm, SSE3);
-    // Load x87 register with heap number.
-    __ fld_d(mantissa_operand);
-  }
+  // Load x87 register with heap number.
+  __ fld_d(mantissa_operand);
   __ mov(ecx, exponent_operand);
 
   __ and_(ecx, HeapNumber::kExponentMask);
@@ -3071,9 +3068,7 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
 
   // Result is entirely in lower 32-bits of mantissa
   int delta = HeapNumber::kExponentBias + Double::kPhysicalSignificandSize;
-  if (CpuFeatures::IsSupported(SSE3)) {
-    __ fstp(0);
-  }
+  __ fstp(0);
   __ sub(ecx, Immediate(delta));
   __ xor_(result_reg, result_reg);
   __ cmp(ecx, Immediate(31));
@@ -3082,29 +3077,13 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ jmp(&check_negative);
 
   __ bind(&process_64_bits);
-  if (CpuFeatures::IsSupported(SSE3)) {
-    CpuFeatureScope scope(masm, SSE3);
-    // Reserve space for 64 bit answer.
-    __ AllocateStackSpace(kDoubleSize);  // Nolint.
-    // Do conversion, which cannot fail because we checked the exponent.
-    __ fisttp_d(Operand(esp, 0));
-    __ mov(result_reg, Operand(esp, 0));  // Load low word of answer as result
-    __ add(esp, Immediate(kDoubleSize));
-    __ jmp(&done);
-  } else {
-    // Result must be extracted from shifted 32-bit mantissa
-    __ sub(ecx, Immediate(delta));
-    __ neg(ecx);
-    __ mov(result_reg, exponent_operand);
-    __ and_(result_reg,
-            Immediate(static_cast<uint32_t>(Double::kSignificandMask >> 32)));
-    __ add(result_reg,
-           Immediate(static_cast<uint32_t>(Double::kHiddenBit >> 32)));
-    __ shrd_cl(scratch1, result_reg);
-    __ shr_cl(result_reg);
-    __ test(ecx, Immediate(32));
-    __ cmov(not_equal, scratch1, result_reg);
-  }
+  // Reserve space for 64 bit answer.
+  __ AllocateStackSpace(kDoubleSize);  // Nolint.
+  // Do conversion, which cannot fail because we checked the exponent.
+  __ fisttp_d(Operand(esp, 0));
+  __ mov(result_reg, Operand(esp, 0));  // Load low word of answer as result
+  __ add(esp, Immediate(kDoubleSize));
+  __ jmp(&done);
 
   // If the double was negative, negate the integer result.
   __ bind(&check_negative);
