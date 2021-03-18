@@ -514,10 +514,6 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   V(F64x2ConvertLowI32x4S, 0xfdfe, s_s)      \
   V(F64x2ConvertLowI32x4U, 0xfdff, s_s)
 
-#define FOREACH_SIMD_POST_MVP_MEM_OPCODE(V) \
-  V(PrefetchT, 0xfdc5, v_i)                 \
-  V(PrefetchNT, 0xfdc6, v_i)
-
 #define FOREACH_SIMD_POST_MVP_OPCODE(V) \
   V(F32x4Qfma, 0xfdaf, s_sss)           \
   V(F32x4Qfms, 0xfdb0, s_sss)           \
@@ -558,7 +554,6 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   FOREACH_SIMD_MASK_OPERAND_OPCODE(V)  \
   FOREACH_SIMD_MEM_OPCODE(V)           \
   FOREACH_SIMD_MEM_1_OPERAND_OPCODE(V) \
-  FOREACH_SIMD_POST_MVP_MEM_OPCODE(V)  \
   FOREACH_SIMD_CONST_OPCODE(V)
 
 #define FOREACH_NUMERIC_OPCODE(V)                         \

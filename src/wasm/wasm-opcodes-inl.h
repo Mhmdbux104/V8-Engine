@@ -357,9 +357,6 @@ constexpr const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
     CASE_SIGN_OP(I32x4, ExtAddPairwiseI16x8, "extadd_pairwise_i16x8")
     CASE_SIGN_OP(I16x8, ExtAddPairwiseI8x16, "extadd_pairwise_i8x6")
 
-    CASE_OP(PrefetchT, "prefetch_t")
-    CASE_OP(PrefetchNT, "prefetch_nt")
-
     CASE_F64x2_OP(ConvertLowI32x4S, "convert_low_i32x4_s")
     CASE_F64x2_OP(ConvertLowI32x4U, "convert_low_i32x4_u")
     CASE_I32x4_OP(TruncSatF64x2SZero, "trunc_sat_f64x2_s_zero")

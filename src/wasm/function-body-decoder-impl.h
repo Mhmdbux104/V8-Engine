@@ -1886,13 +1886,6 @@ class WasmDecoder : public Decoder {
           FOREACH_SIMD_1_OPERAND_OPCODE(DECLARE_OPCODE_CASE)
             return length + 1;
           FOREACH_SIMD_MEM_OPCODE(DECLARE_OPCODE_CASE)
-          case kExprPrefetchT:
-          case kExprPrefetchNT: {
-            MemoryAccessImmediate<validate> imm(decoder, pc + length,
-                                                UINT32_MAX,
-                                                kConservativelyAssumeMemory64);
-            return length + imm.length;
-          }
           FOREACH_SIMD_MEM_1_OPERAND_OPCODE(DECLARE_OPCODE_CASE) {
             MemoryAccessImmediate<validate> imm(
                 decoder, pc + length, UINT32_MAX,
@@ -3991,12 +3984,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       }
       case kExprS128Const:
         return SimdConstOp(opcode_length);
-      case kExprPrefetchT: {
-        return SimdPrefetch(opcode_length, /*temporal=*/true);
-      }
-      case kExprPrefetchNT: {
-        return SimdPrefetch(opcode_length, /*temporal=*/false);
-      }
       default: {
         const FunctionSig* sig = WasmOpcodes::Signature(opcode);
         if (!VALIDATE(sig != nullptr)) {
