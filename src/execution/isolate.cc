@@ -4079,19 +4079,36 @@ void Isolate::FireCallCompletedCallback(MicrotaskQueue* microtask_queue) {
   }
 }
 
-void Isolate::PromiseHookStateUpdated() {
-  bool promise_hook_or_async_event_delegate =
-      promise_hook_ || async_event_delegate_;
-  bool promise_hook_or_debug_is_active_or_async_event_delegate =
-      promise_hook_or_async_event_delegate || debug()->is_active();
-  if (promise_hook_or_debug_is_active_or_async_event_delegate &&
-      Protectors::IsPromiseHookIntact(this)) {
+void Isolate::UpdatePromiseHookProtector() {
+  if (Protectors::IsPromiseHookIntact(this)) {
     HandleScope scope(this);
     Protectors::InvalidatePromiseHook(this);
   }
-  promise_hook_or_async_event_delegate_ = promise_hook_or_async_event_delegate;
-  promise_hook_or_debug_is_active_or_async_event_delegate_ =
-      promise_hook_or_debug_is_active_or_async_event_delegate;
+}
+
+void Isolate::PromiseHookStateUpdated() {
+  bool context_promise_hook = PromiseHookFields::HasContextPromiseHook::decode(
+    promise_hook_flags_);
+  bool promise_hook = promise_hook_ != nullptr;
+  bool async_event_delegate = async_event_delegate_ != nullptr;
+  bool debug_is_active = debug()->is_active();
+
+  bool any_promise_hook_or_debug_is_active_or_async_event_delegate =
+      context_promise_hook ||
+      promise_hook ||
+      async_event_delegate ||
+      debug_is_active;
+
+  if (any_promise_hook_or_debug_is_active_or_async_event_delegate) {
+    UpdatePromiseHookProtector();
+  }
+
+  promise_hook_flags_ = PromiseHookFields::HasIsolatePromiseHook::update(
+      promise_hook_flags_, promise_hook);
+  promise_hook_flags_ = PromiseHookFields::HasAsyncEventDelegate::update(
+      promise_hook_flags_, async_event_delegate);
+  promise_hook_flags_ = PromiseHookFields::IsDebugActive::update(
+      promise_hook_flags_, debug_is_active);
 }
 
 namespace {
@@ -4389,6 +4406,13 @@ void Isolate::RunAtomicsWaitCallback(v8::Isolate::AtomicsWaitEvent event,
 void Isolate::SetPromiseHook(PromiseHook hook) {
   promise_hook_ = hook;
   PromiseHookStateUpdated();
+}
+
+void Isolate::RunAllPromiseHooks(PromiseHookType type,
+                                 Handle<JSPromise> promise,
+                                 Handle<Object> parent) {
+  native_context()->RunPromiseHook(type, promise, parent);
+  RunPromiseHook(type, promise, parent);
 }
 
 void Isolate::RunPromiseHook(PromiseHookType type, Handle<JSPromise> promise,
