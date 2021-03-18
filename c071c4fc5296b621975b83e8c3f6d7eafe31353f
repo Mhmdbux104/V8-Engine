@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c0fcb1c3_03f2fb13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:20:55Z",
+      "side": 1,
+      "message": "(also i don\u0027t have lgtm rights here)",
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7eadf96b_a4854ebd",
         "filename": "generated/realms.cfg",
         "patchSetId": 6
@@ -71,6 +88,24 @@
       "writtenOn": "2021-03-18T06:19:56Z",
       "side": 1,
       "message": "i think we need user:v8-try-builder@chops-service-accounts.iam.gserviceaccount.com\nhere.",
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e2c749_1c5d78db",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:20:55Z",
+      "side": 1,
+      "message": "nvm, i see that `https://chrome-infra-auth.appspot.com/auth/lookup?p\u003duser%3Av8-try-builder%40chops-service-accounts.iam.gserviceaccount.com` is inlcuded in tryjob-access group, which is why your prior cr-buildbucket.cfg worked.",
+      "parentUuid": "ec29b7fb_46bb6535",
       "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
