@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcb5333_36874b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-18T10:24:17Z",
+      "side": 1,
+      "message": "+1 to Leszek\u0027s comments, and a couple of my own, but I like this too, LGTM thanks.",
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57353bc2_e8ad8691",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-03-18T09:08:31Z",
       "side": 1,
       "message": "should this return -1 if there\u0027s no first spread? I guess that messes with checks against arguments_length. We could return MAX_INT and expose a constant kNoSpreadIndex\u003dMAX_INT? Alternatively, DCHECK(has_spread()) here and require callers to check has_spread first?",
+      "range": {
+        "startLine": 948,
+        "startChar": 9,
+        "endLine": 948,
+        "endChar": 25
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489080b2_d88a0a81",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-18T10:24:17Z",
+      "side": 1,
+      "message": "+1 to DCHECK(has_spread()) here and require callers to have checked that first.",
+      "parentUuid": "57353bc2_e8ad8691",
       "range": {
         "startLine": 948,
         "startChar": 9,
@@ -129,6 +170,46 @@
         "endLine": 5045,
         "endChar": 53
       },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71b432b_043615a3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5065,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-18T10:24:17Z",
+      "side": 1,
+      "message": "Can we make this a has_spread_arg boolean to be clearer",
+      "range": {
+        "startLine": 5065,
+        "startChar": 11,
+        "endLine": 5065,
+        "endChar": 46
+      },
+      "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75229ef9_e70f36d9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5151,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-18T10:24:17Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer we explicitly call out \"has_spread_arg \u0026\u0026 !spread_is_final_arg\" explicitly here, rather than having a build_reflect_apply bool to be explicit about when we end up going down this path.",
       "revId": "0e245e0debf80c2c4be434c7695f93b291c500d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
