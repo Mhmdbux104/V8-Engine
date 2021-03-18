@@ -16,6 +16,103 @@
       "message": "Thank you very much for helping me with this! Please take another look at my changes.",
       "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4956a4bb_8217003e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:19:56Z",
+      "side": 1,
+      "message": "this looks more correct to me, but I still don\u0027t have high confidence.",
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eadf96b_a4854ebd",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:19:56Z",
+      "side": 1,
+      "message": "note here that v8-ci-builder@ is both \n  the service account that can be used in `ci`\n  the service account that can create builds in ci",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 83
+      },
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec29b7fb_46bb6535",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:19:56Z",
+      "side": 1,
+      "message": "i think we need user:v8-try-builder@chops-service-accounts.iam.gserviceaccount.com\nhere.",
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dfbfcc_c616e1f2",
+        "filename": "lib/lib.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:19:56Z",
+      "side": 1,
+      "message": "btw, what\u0027s this? Do you stil need it?",
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb315d2_e2010e80",
+        "filename": "main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-18T06:19:56Z",
+      "side": 1,
+      "message": "Didn\u0027t you mean v8-infra?\n\nhttps://chrome-infra-auth.appspot.com/auth/groups/mdb/v8-infra\nvs \nhttps://chrome-infra-auth.appspot.com/auth/groups/mdb/v8",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "c071c4fc5296b621975b83e8c3f6d7eafe31353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
