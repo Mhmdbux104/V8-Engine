@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfd6339_09abefbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T00:44:57Z",
+      "side": 1,
+      "message": "High-level question. Suppose I have the following source\n\n```\nfunction f() {\n  let x \u003d 0;\n  return function g() { x++; }\n}\nvar gInner \u003d f();\n```\n\nWhen I\u0027m serializing, there\u0027re two function objects: the top-level f() and the inner closure returned by f, bound to gInner. gInner gets its Context serialized as well.\n\nWhen I\u0027m deserializing, since functions are all deserialized as lazy compiles, it seems like the information that gInner and f\u0027s inner function are the same function in the source is lost. That is, if I call f() again after deserialization, I should get the same SFI as gInner. There needs to be an implementation-neutral concept of an SFI avoid duplication of the number of textual functions, I think.\n\nSerializing SFIs also opens up other questions. If gInner\u0027s serialized Context ends up being different shapes than Contexts that the deserialized f() allocates, is that... okay? At the very least it might be confusing for debugging, but is it okay for security and complexity?",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ef5f8f0_8badd3af",
@@ -94,6 +111,23 @@
         "endLine": 123,
         "endChar": 73
       },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a42e73_7ba2e675",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-18T00:44:57Z",
+      "side": 1,
+      "message": "Isn\u0027t this bumping parent_context_id twice? InsertIntoIndexMap below for the recursive call is already bumping it.",
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
