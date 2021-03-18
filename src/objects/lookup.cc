@@ -17,6 +17,7 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/struct-inl.h"
+#include "src/wasm/wasm-objects-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -847,9 +848,18 @@ Handle<Object> LookupIterator::FetchValue(
     AllocationPolicy allocation_policy) const {
   Object result;
   if (IsElement(*holder_)) {
-    Handle<JSObject> holder = GetHolder<JSObject>();
-    ElementsAccessor* accessor = holder->GetElementsAccessor(isolate_);
-    return accessor->Get(holder, number_);
+    if (holder_->IsJSObject(isolate_)) {
+      Handle<JSObject> holder = GetHolder<JSObject>();
+      ElementsAccessor* accessor = holder->GetElementsAccessor(isolate_);
+      return accessor->Get(holder, number_);
+    }
+    DCHECK(holder_->IsWasmJSObject(isolate_));
+    if (holder_->IsWasmStruct()) {
+      // WasmStructs don't have elements.
+      return isolate_->factory()->undefined_value();
+    }
+    Handle<WasmArray> holder = GetHolder<WasmArray>();
+    return WasmArray::GetElement(isolate_, holder, number_.as_uint32());
   } else if (holder_->IsJSGlobalObject(isolate_)) {
     Handle<JSGlobalObject> holder = GetHolder<JSGlobalObject>();
     result = holder->global_dictionary(isolate_, kAcquireLoad)
@@ -864,15 +874,29 @@ Handle<Object> LookupIterator::FetchValue(
     }
   } else if (property_details_.location() == kField) {
     DCHECK_EQ(kData, property_details_.kind());
-    Handle<JSObject> holder = GetHolder<JSObject>();
-    FieldIndex field_index =
-        FieldIndex::ForDescriptor(holder->map(isolate_), descriptor_number());
-    if (allocation_policy == AllocationPolicy::kAllocationDisallowed &&
-        field_index.is_inobject() && field_index.is_double()) {
+    if (holder_->IsJSObject(isolate_)) {
+      Handle<JSObject> holder = GetHolder<JSObject>();
+      FieldIndex field_index =
+          FieldIndex::ForDescriptor(holder->map(isolate_), descriptor_number());
+      if (allocation_policy == AllocationPolicy::kAllocationDisallowed &&
+          field_index.is_inobject() && field_index.is_double()) {
+        return isolate_->factory()->undefined_value();
+      }
+      return JSObject::FastPropertyAt(
+          holder, property_details_.representation(), field_index);
+    }
+    DCHECK(holder_->IsWasmJSObject(isolate_));
+    if (holder_->IsWasmArray()) {
+      // WasmArrays don't have fields and can't have more than uint32 elements.
       return isolate_->factory()->undefined_value();
     }
-    return JSObject::FastPropertyAt(holder, property_details_.representation(),
-                                    field_index);
+    Handle<WasmStruct> holder = GetHolder<WasmStruct>();
+    if (allocation_policy == AllocationPolicy::kAllocationDisallowed) {
+      // TODO(ishell): consider field type and relax a bit.
+      return isolate_->factory()->undefined_value();
+    }
+    return WasmStruct::GetField(isolate_, holder,
+                                property_details_.field_index());
   } else {
     result =
         holder_->map(isolate_).instance_descriptors(isolate_).GetStrongValue(
