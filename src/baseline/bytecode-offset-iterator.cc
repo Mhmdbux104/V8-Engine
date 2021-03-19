@@ -16,6 +16,7 @@ BytecodeOffsetIterator::BytecodeOffsetIterator(Handle<ByteArray> mapping_table,
       data_start_address_(mapping_table_->GetDataStartAddress()),
       data_length_(mapping_table_->length()),
       current_index_(0),
+      inside_prologue_(false),
       bytecode_iterator_(bytecodes),
       local_heap_(LocalHeap::Current()
                       ? LocalHeap::Current()
@@ -29,6 +30,7 @@ BytecodeOffsetIterator::BytecodeOffsetIterator(ByteArray mapping_table,
     : data_start_address_(mapping_table.GetDataStartAddress()),
       data_length_(mapping_table.length()),
       current_index_(0),
+      inside_prologue_(false),
       bytecode_handle_storage_(bytecodes),
       // In the non-handlified version, no GC is allowed. We use a "dummy"
       // handle to pass the BytecodeArray to the BytecodeArrayIterator, which
