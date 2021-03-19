@@ -16,6 +16,57 @@
       "message": "@Andreas: PTAL overall.\n@Georg: Please mostly check machine-operator.{h, cc}, and approve as OWNER.",
       "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee684f2_db20faa5",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T16:08:28Z",
+      "side": 1,
+      "message": "Looks like this belongs into a separate CL.",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c25f87a_2876161b",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T16:08:28Z",
+      "side": 1,
+      "message": "Hmm, that means the memory must already have been initialized before the code runs. That would be good to mention here and in the CL description since it\u0027s a big restriction.",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b167e06_e717ee0f",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T16:08:28Z",
+      "side": 1,
+      "message": "It\u0027s not the load that is immutable but the data being loaded, so I would prefer \"LoadImmutable\".",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
