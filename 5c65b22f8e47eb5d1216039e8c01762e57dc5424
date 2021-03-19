@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328ed009_97a814e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-19T10:16:51Z",
+      "side": 1,
+      "message": "Loosk great, thanks! LGTM.  I\u0027ll let Leszek trigger autosubmit if he is happy.",
+      "revId": "5c65b22f8e47eb5d1216039e8c01762e57dc5424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
