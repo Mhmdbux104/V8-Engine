@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87a4b67_d14bd731",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-19T11:19:56Z",
+      "side": 1,
+      "message": "I think it would be cleaner to cache a current_bytecode_offset field, which is initialized to kFunctionEntryBytecodeOffset and updated to bytecode_iterator_.current_offset() on Advance(). You could initialize current_pc_start_offset_ to 0 and current_pc_end_offset_ to ReadPosition(), and then you don\u0027t need to special case in this loop.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "1befdba4b82f10ae55d072e216975701f203d6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
