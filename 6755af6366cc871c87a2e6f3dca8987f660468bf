@@ -33,6 +33,24 @@
       "message": "Please combine the last two lines into one assignment for readability.",
       "revId": "6755af6366cc871c87a2e6f3dca8987f660468bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8746c41_5973c8b4",
+        "filename": "src/objects/swiss-hash-table-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-19T18:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5c79f1_5f0ec408",
+      "revId": "6755af6366cc871c87a2e6f3dca8987f660468bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
