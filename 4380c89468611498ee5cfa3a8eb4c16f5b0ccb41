@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c012a161_c24e7e67",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-19T19:32:02Z",
+      "side": 1,
+      "message": "Originally I wanted to separate DCHECKs (which do internal consistency checks on the tests and test suite themselves) from CHECKs which do the actual checking according to the currently running test. However, the distinction was always a bit muddy.",
+      "parentUuid": "fbcbbdbd_9cb0ba3f",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "4380c89468611498ee5cfa3a8eb4c16f5b0ccb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9735bd8b_af915696",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-18T21:23:10Z",
       "side": 1,
       "message": "IIUC it\u0027s exactly the same as kNoIndex - the default constructed object. Having just one should be enough ))",
+      "revId": "4380c89468611498ee5cfa3a8eb4c16f5b0ccb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7c556f_b9291e38",
+        "filename": "test/cctest/test-swiss-name-dictionary-infra.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-19T19:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9735bd8b_af915696",
       "revId": "4380c89468611498ee5cfa3a8eb4c16f5b0ccb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
