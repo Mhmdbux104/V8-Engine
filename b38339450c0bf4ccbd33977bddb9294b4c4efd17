@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "045904f6_5923a71c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added a TODO for deduplication. I\u0027ll need to think about DX more.",
+      "parentUuid": "c5366e42_f0de0367",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ef5f8f0_8badd3af",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -135,6 +153,30 @@
       "writtenOn": "2021-03-17T17:50:14Z",
       "side": 1,
       "message": "I\u0027m confused, shouldn\u0027t this be 6? One uint32 for the size of every buffer.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abda39e_ec8c7a64",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Oops, this was working by accident before! Thanks for catching it!",
+      "parentUuid": "1ef5f8f0_8badd3af",
       "range": {
         "startLine": 111,
         "startChar": 6,
@@ -168,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b33e06_157bb4f5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed40e251_28847015",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6237d6_3875c684",
@@ -181,6 +247,24 @@
       "writtenOn": "2021-03-18T22:06:08Z",
       "side": 1,
       "message": "There are two design choices here:\n\n1. Serialize a whole realm, including all things reachable from its global scope like all the intrinsics, or \n\n2. Serialize a subset of non-builtin things.\n\nIt\u0027s worth calling out that the choice of 2 here is a conscious design decision. It\u0027s the right choice IMO, that a snapshot deserializes into an existing global, not create its own. This gives the developer much more freedom: setting up a realm ahead of time with embedder-specific stuff that\u0027s hard to serialize, loading multiple snapshots into a single realm, etc.",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d06ddf_af2926bb",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "I\u0027ll add a note about that in the doc.",
+      "parentUuid": "1c6237d6_3875c684",
       "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -204,6 +288,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50914161_c2412ebf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Hmm, I can\u0027t see anything wrong here.\n\nInsertIntoIndexMap creates a new id for the ctxt, so for the first one it returns 0, for the next one 1, etc.\n\nFor writing the parent context id, we want to reserve 0 to denote \"no parent\", so we ++ the parent id here. But only when writing it as a parent id. The context will still have the \"real\" id of n, we just write it as n + 1.\n\nSo if the parent id is 0 and the context\u0027s own id is 1, we write \"1\" as the parent id, and we also deserialize it correctly.\n\nI also added a test which has a parent ctxt.",
+      "parentUuid": "36a42e73_7ba2e675",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b08f33a_16fa0af4",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -215,6 +317,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "I guess this should be the first statement before doing any work?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 3
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16784b76_84acf120",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Just reordering here wouldn\u0027t work, because InsertIntoIndexMap reserves an id. That would end up reserving a lower id to a context than its parent, and that violates the invariant that the parent context is serialized first.\n\nStreamlined this a bit by first doing just a lookup which doesn\u0027t reserve an id, then serializing the parent, then reserving an id.",
+      "parentUuid": "5b08f33a_16fa0af4",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -274,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48b212b_781e527b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "If we don\u0027t create the String, we cannot de-dupe, since currently de-duping works based on the ObjectCacheIndexMap. I don\u0027t have a good solution to that right now, so left a TODO here. (Atm it\u0027s legal for the snapshot to contain the same string multiple times, so not de-duping is one possibility.)",
+      "parentUuid": "3efa75de_d830b344",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 29
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82b89c5b_410fe865",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -285,6 +435,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "future work: runtime call stats?",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 3
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aa40bc_eb1214ba",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "82b89c5b_410fe865",
       "range": {
         "startLine": 416,
         "startChar": 0,
@@ -318,6 +492,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc1268e_19ddd6f7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Ah, now I see what I was trying to do :D\n\nKept this, removed the blanket-internalization instead, and added this to the part where we process the ctxt.\n\n(Also, added a helper for ensuring internalized.)",
+      "parentUuid": "8d2c5401_43cc3dbe",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 58
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4d6bb0_01ce2217",
@@ -331,6 +529,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "future work: maybe we should systematically enforce upper bounds on input data to prevent potential overflows from corrupted input data\n\n ReadUint32\u003ckVariableLimit\u003e(deserializer)\n\nProbably the only valid unbound ReadUint32 is for IDs.",
+      "range": {
+        "startLine": 538,
+        "startChar": 9,
+        "endLine": 538,
+        "endChar": 49
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54655822_3551e509",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "3a4d6bb0_01ce2217",
       "range": {
         "startLine": 538,
         "startChar": 9,
@@ -360,6 +582,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc17cc95_d3e07329",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "No, and I\u0027ve delayed the decision of what\u0027s a good interface for constructing these to a future point in time (once we know which features we need to support). Thus this ugliness. I put the ScopeInfo creation into a separate function for now though. (That might need to change a bit once we read many of the hard-coded values here from the data.)",
+      "parentUuid": "defae280_69491344",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a7715d_89b919b4",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -383,6 +623,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b786e5fc_619899dd",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "The problem here is that the data contains\n(var name, var value) pairs\nand now the var name goes to ScopeInfo and var value to the Context. So we can\u0027t easily separate constructing the ScopeInfo from constructing the Context.\n\nHowever, I moved the ugly ScopeInfo creation above into its own function.",
+      "parentUuid": "c3a7715d_89b919b4",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 0
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed9ee0ff_89ad1f54",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -394,6 +658,30 @@
       "writtenOn": "2021-03-17T17:50:14Z",
       "side": 1,
       "message": "nit: this would make a nice helper (and similar for other ID reads from difference serializer spaces)\n\n if (!ReadStringId(deserializer, \u0026string_id)) return;",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 7
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa58ca6_521b31a5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added this helper for strings. Not adding for maps since it\u0027s needed only in once place. Not adding for functions or objects since there we need to handle out-of-order references (not implemented yet). Not adding for contexts because of the \"off-by-one indexing\" of the parent context (that aside, only needed in one place).",
+      "parentUuid": "ed9ee0ff_89ad1f54",
       "range": {
         "startLine": 599,
         "startChar": 0,
@@ -429,6 +717,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43b661a9_f2ccdce9",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "That\u0027d mean that we\u0027d generate different snapshots based on the flag and I just... don\u0027t want to go that route (yet). Knowing that I\u0027d use a snapshot generated with the flag with d8 without passing the flag at some point and then wonder why it doesn\u0027t work. At least not now. If it becomes more compelling to generate multiple types of snapshots in the future, I\u0027m mentally keeping that door open.\n\nWith stuff like preparse data I did put more stuff to the debug mode data to verify it later, but that was a different thing since that wasn\u0027t written on disk.",
+      "parentUuid": "e6841b95_cd5e0b29",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 5
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d31a153_2b234161",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 4
@@ -440,6 +752,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "missing error handling?",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 60
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8018e6f7_d2373004",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "The \"keep on trucking\" approach to error handling was on purpose, as discussed offline.\n\nAdded a comment about that (above Throw):\n\n// When encountering an error during deserializing, we note down the error but\n// don\u0027t bail out from processing the snapshot further. This is to speed up\n// deserialization; the error case is now slower since we don\u0027t bail out, but\n// the non-error case is faster, since we don\u0027t repeatedly check for errors.\n// (Invariant: we might fill our internal data structures with arbitrary data,\n// but it shouldn\u0027t have an observable effect.)\n\n// This doesn\u0027t increase the complexity of processing the data in a robust and\n// secure way. We cannot trust the data anyway, so every upcoming byte can have\n// an arbitrary value, not depending on whether or not we\u0027ve encountered an\n// error before.\n\nAlso checked for the error before we produce an observable effect (in DeserializeExports).",
+      "parentUuid": "4d31a153_2b234161",
       "range": {
         "startLine": 708,
         "startChar": 0,
@@ -497,6 +833,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4ae421_3280c355",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "This is on purpose, see the longer comment about error handling.",
+      "parentUuid": "d4c29e1a_da86bcad",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 4
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6105b7a4_2ff85b9e",
@@ -510,6 +870,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "Might warrant adding a ReadByte, for performance (and not wasting this single bit for the varint encoding)",
+      "range": {
+        "startLine": 764,
+        "startChar": 20,
+        "endLine": 764,
+        "endChar": 30
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db3002b_6915f042",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added a TODO. This would only make a difference when we have 128-256 value types (but no less than 128 or more than 256).",
+      "parentUuid": "6105b7a4_2ff85b9e",
       "range": {
         "startLine": 764,
         "startChar": 20,
@@ -543,6 +927,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c7e968_6878769b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Ditto; on purpose.",
+      "parentUuid": "8a3bf674_fa7fa6c9",
+      "range": {
+        "startLine": 766,
+        "startChar": 4,
+        "endLine": 766,
+        "endChar": 10
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b898a5f_b3413573",
@@ -566,6 +974,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6014b79_f1189b1f",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Removed the JS from everywhere",
+      "parentUuid": "0b898a5f_b3413573",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8b9ca76_3c145474",
@@ -579,6 +1011,30 @@
       "writtenOn": "2021-03-17T18:32:25Z",
       "side": 1,
       "message": "future-work: depending on the memory impact these should probably be Handle\u003cFixedArray\u003e or so, at least for the ones that don\u0027t grow anymore after initial bulk-deserialization.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483559b7_7847621c",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "b8b9ca76_3c145474",
       "range": {
         "startLine": 148,
         "startChar": 0,

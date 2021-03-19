@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec31f4c_b6eec286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T11:11:47Z",
+      "side": 1,
+      "message": "Thanks for having a look! I intented to react somehow to every comment, if I missed some it\u0027s not intentional. I left some discussion threads open still.",
+      "revId": "0b519370537cf94f010dd105a7c5fc4960605b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
