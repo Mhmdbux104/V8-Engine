@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4d4aac_00f84652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2021-03-19T15:09:03Z",
+      "side": 1,
+      "message": "Hello!\n\nWe\u0027ve been doing work behind the scene for the past year and a half around using memory tagging for JavaScript, documenting our progress and ideas on https://docs.google.com/document/d/1Y4x7VmkN74jEgvqv2QnMgindLEKN3fo9-qHv-YV1FaU. But we hadn\u0027t yet shared any of our prototypes, so here\u0027s a first CL! \n\nIt implements the basic memory tagging idea for the JS heap, using full pointers. That way it\u0027s able to detect invalid memory accesses. It isn\u0027t in a state that could be merged though, but we were hoping to gather more feedback on the feature itself, see what people think about eventually having something like it in V8. And if so continue our work on making it better and maintainable, potentially portable to other architectures, and working with compressed references.\n\nThe CL aside, we\u0027re especially curious if the feature would be considered valuable from a security point of view, the primary goal being to detect issues rather than prevent them. For instance, a first version from back in November 2019 found a couple of bugs when running the test suite with it on:\n\n  - https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1022855\n  - https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1024264\n\nMore recently though, for the past few months we\u0027ve started using it for fuzzing on an Arm64 server machine, using fuzzilli. We\u0027re trying to see if it would be able to detect issues that a regular build wouldn\u0027t, even running it in release mode so we can fuzz more. Then we\u0027re hoping this could also run on some people\u0027s devices rather than only in the cloud, given it can have a smaller overhead than a regular debug or C++ ASAN build.\n\nAny feedback on this CL and the value of this feature would be really appreciated! Please feel free to CC anyone who would be interested.\n\nThanks,\nPierre\n",
+      "revId": "078383bd5e15779e63acdfb47da704f4964f3716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
