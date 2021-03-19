@@ -6,24 +6,47 @@
 
 #include "src/base/platform/time.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/local-heap.h"
+#include "src/heap/parked-scope.h"
 
 namespace v8 {
 namespace internal {
 
-void CollectionBarrier::ResumeThreadsAwaitingCollection() {
-  base::MutexGuard guard(&mutex_);
-  ClearCollectionRequested();
-  cond_.NotifyAll();
+bool CollectionBarrier::CollectionRequested() {
+  LocalHeap* main_thread_local_heap =
+      heap_->isolate()->main_thread_local_heap();
+  LocalHeap::ThreadState state = main_thread_local_heap->state_relaxed();
+  return state == LocalHeap::kCollectionRequested;
 }
 
-void CollectionBarrier::ShutdownRequested() {
+void CollectionBarrier::NotifyShutdownRequested() {
   base::MutexGuard guard(&mutex_);
-  if (timer_.IsStarted()) timer_.Stop();
-  state_.store(RequestState::kShutdown);
-  cond_.NotifyAll();
+  shutdown_requested_ = true;
+  cv_wakeup_.NotifyAll();
+}
+
+void CollectionBarrier::NotifyMainThreadParked() {
+  base::MutexGuard guard(&mutex_);
+  cv_wakeup_.NotifyAll();
+}
+
+void CollectionBarrier::ResumeThreadsAwaitingCollection() {
+  LocalHeap* main_thread_local_heap =
+      heap_->isolate()->main_thread_local_heap();
+
+  LocalHeap::ThreadState old_state =
+      main_thread_local_heap->state_.exchange(LocalHeap::kRunning);
+
+  CHECK(old_state == LocalHeap::kRunning ||
+        old_state == LocalHeap::kCollectionRequested);
+
+  base::MutexGuard guard(&mutex_);
+  cv_wakeup_.NotifyAll();
 }
 
 class BackgroundCollectionInterruptTask : public CancelableTask {
@@ -44,30 +67,39 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
   Heap* heap_;
 };
 
-void CollectionBarrier::AwaitCollectionBackground() {
-  bool first;
+bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
+  ParkedScope scope(local_heap);
+  base::MutexGuard guard(&mutex_);
 
-  {
-    base::MutexGuard guard(&mutex_);
-    first = FirstCollectionRequest();
-    if (first) timer_.Start();
+  LocalHeap* main_thread_local_heap =
+      heap_->isolate()->main_thread_local_heap();
+  LocalHeap::ThreadState state;
+
+  while ((state = main_thread_local_heap->state_relaxed()) ==
+         LocalHeap::kCollectionRequested) {
+    if (shutdown_requested_) return false;
+    cv_wakeup_.Wait(&mutex_);
   }
 
-  if (first) {
-    // This is the first background thread requesting collection, ask the main
-    // thread for GC.
-    ActivateStackGuardAndPostTask();
-  }
-
-  BlockUntilCollected();
+  return state != LocalHeap::kParkedCollectionRequested;
 }
 
 void CollectionBarrier::StopTimeToCollectionTimer() {
-  base::MutexGuard guard(&mutex_);
-  RequestState old_state = state_.exchange(RequestState::kCollectionStarted,
-                                           std::memory_order_relaxed);
-  if (old_state == RequestState::kCollectionRequested) {
-    DCHECK(timer_.IsStarted());
+  LocalHeap* main_thread_local_heap =
+      heap_->isolate()->main_thread_local_heap();
+
+  LocalHeap::ThreadState main_thread_state =
+      main_thread_local_heap->state_relaxed();
+  CHECK(main_thread_state == LocalHeap::kParked ||
+        main_thread_state == LocalHeap::kRunning ||
+        main_thread_state == LocalHeap::kCollectionRequested);
+
+  if (main_thread_state == LocalHeap::kCollectionRequested) {
+    base::MutexGuard guard(&mutex_);
+    // The first background thread that requests the GC, starts the timer first
+    // and only then parks itself. Since we are in a safepoint here, the timer
+    // is always initialized here already.
+    if (!timer_.IsStarted()) return;
     base::TimeDelta delta = timer_.Elapsed();
     TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                          "V8.GC.TimeToCollectionOnBackground",
@@ -78,9 +110,6 @@ void CollectionBarrier::StopTimeToCollectionTimer() {
         ->gc_time_to_collection_on_background()
         ->AddTimedSample(delta);
     timer_.Stop();
-  } else {
-    DCHECK_EQ(old_state, RequestState::kDefault);
-    DCHECK(!timer_.IsStarted());
   }
 }
 
@@ -92,16 +121,6 @@ void CollectionBarrier::ActivateStackGuardAndPostTask() {
       reinterpret_cast<v8::Isolate*>(isolate));
   taskrunner->PostTask(
       std::make_unique<BackgroundCollectionInterruptTask>(heap_));
-}
-
-void CollectionBarrier::BlockUntilCollected() {
-  TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_COLLECTION,
-            ThreadKind::kBackground);
-  base::MutexGuard guard(&mutex_);
-
-  while (CollectionRequested()) {
-    cond_.Wait(&mutex_);
-  }
 }
 
 }  // namespace internal
