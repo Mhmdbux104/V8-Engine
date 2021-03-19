@@ -69,6 +69,24 @@
       "parentUuid": "406056a6_59c8d9c8",
       "revId": "639a413c6a9b73ba10cdba9491e9a88e444454b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a9cf42_1a7324c9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4217,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-03-19T15:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3642bbb_5a57ff71",
+      "revId": "639a413c6a9b73ba10cdba9491e9a88e444454b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
