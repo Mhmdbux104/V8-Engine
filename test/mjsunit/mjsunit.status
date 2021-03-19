@@ -361,6 +361,9 @@
   'regexp-tier-up-multiple': [SKIP],
   'regress/regress-996234': [SKIP],
 
+  # TODO(mslekova): We should enable this on stress variants.
+  'compiler/fast-api-calls': [SKIP],
+
   # These tests check that we can trace the compiler.
   'tools/compiler-trace-flags': [SKIP],
 
@@ -1397,6 +1400,8 @@
 ##############################################################################
 ['variant == stress_incremental_marking', {
   'wasm/shared-memory-worker-stress': [PASS, SLOW, ['tsan', SKIP]],
+  # TODO(mslekova): We should enable this on stress variants.
+  'compiler/fast-api-calls': [SKIP],
 }],  # variant == stress_incremental_marking
 
 ##############################################################################
