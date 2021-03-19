@@ -98,6 +98,7 @@ inline bool IsPointerConstant(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kHeapConstant:
     case IrOpcode::kParameter:
+    case IrOpcode::kImmutableLoad:
       return true;
     default:
       return false;
