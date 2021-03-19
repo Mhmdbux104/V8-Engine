@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3aad2e_f0944918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-03-19T10:42:07Z",
+      "side": 1,
+      "message": "Hey Clemens, Yang,\n\nTrying to resolve the `//# sourceURL` layering violation, I just realized that Wasm modules don\u0027t put the embedder name (URL) into the `Script::name` field, but into `Script::source_url`, which should only be used for the hint.\nPlease take a look.\n\ncheers,\nBenedikt",
+      "revId": "afa8b2b137e8f6bd2d4a88ae32b482b4ff5f5057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
