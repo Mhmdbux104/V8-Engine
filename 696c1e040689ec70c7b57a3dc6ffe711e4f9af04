@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c964e98_0b63db4e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-19T08:48:44Z",
+      "side": 1,
+      "message": "This kind of naming is pretty confusing. Is there a precedent that we\u0027re naming fallbacks with ThingWithWrittenOutName and the thing below ThingWithWON?\n\n(Like, if you already have a \"JSFunction function\", and now you need another JSFunction in that scope, you shouldn\u0027t call it \"func\" just so that it doesn\u0027t collide, but call them JSFunction description_of_what_function_this_is and JSFunction other_description.)",
+      "parentUuid": "bb737f3e_7ad0420b",
+      "range": {
+        "startLine": 1049,
+        "startChar": 13,
+        "endLine": 1049,
+        "endChar": 22
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67e980b_bee0f53d",
