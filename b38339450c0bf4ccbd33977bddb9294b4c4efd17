@@ -304,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50c77ef_997ec831",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-19T18:39:01Z",
+      "side": 1,
+      "message": "Thanks for explaining.",
+      "parentUuid": "50914161_c2412ebf",
+      "revId": "b38339450c0bf4ccbd33977bddb9294b4c4efd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b08f33a_16fa0af4",
