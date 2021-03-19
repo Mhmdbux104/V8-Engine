@@ -4245,13 +4245,11 @@ v8_source_set("v8_base_without_compiler") {
 
   # Architecture independent but platform-specific sources
   if (is_win) {
-    if (v8_enable_system_instrumentation) {
-      sources += [
-        "src/diagnostics/system-jit-metadata-win.h",
-        "src/diagnostics/system-jit-win.cc",
-        "src/diagnostics/system-jit-win.h",
-      ]
-    }
+    sources += [
+      "src/diagnostics/system-jit-metadata-win.h",
+      "src/diagnostics/system-jit-win.cc",
+      "src/diagnostics/system-jit-win.h",
+    ]
   }
 
   configs = [
