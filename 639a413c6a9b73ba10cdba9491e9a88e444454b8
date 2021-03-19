@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4f7b96_81c505f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-19T15:38:11Z",
+      "side": 1,
+      "message": "LGTM with one suggestion.",
+      "revId": "639a413c6a9b73ba10cdba9491e9a88e444454b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43606cb_b7df9e8d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-19T15:38:11Z",
+      "side": 1,
+      "message": "A better fix would be to move the declaration of {store} (first line of this function) down to where it is needed (\"Node* store \u003d SetEffect...\").",
+      "revId": "639a413c6a9b73ba10cdba9491e9a88e444454b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
