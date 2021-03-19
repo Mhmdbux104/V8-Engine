@@ -9728,6 +9728,13 @@ class V8_EXPORT V8 {
   }
 
   /**
+   * This function can be called by the embedder to signal V8 that the dynamic
+   * enabling of features has finished. V8 can now set up dynamically added
+   * features.
+   */
+  static void InstallConditionalFeatures(Isolate* isolate);
+
+  /**
    * Allows the host application to provide a callback which can be used
    * as a source of entropy for random number generators.
    */
