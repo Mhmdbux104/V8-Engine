@@ -33,6 +33,46 @@
       "message": "The arm64 changes LGTM!",
       "revId": "bade64dad90de6ee5e9857981bbf1e9bfa245873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da119b9_f925c6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-19T13:51:02Z",
+      "side": 1,
+      "message": "lgtm overall, but we need the arm port too before submitting",
+      "revId": "bade64dad90de6ee5e9857981bbf1e9bfa245873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65217852_5ce9a910",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-19T13:51:02Z",
+      "side": 1,
+      "message": "The arm port has landed already, so we\u0027ll need this too",
+      "range": {
+        "startLine": 3244,
+        "startChar": 0,
+        "endLine": 3246,
+        "endChar": 1
+      },
+      "revId": "bade64dad90de6ee5e9857981bbf1e9bfa245873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
