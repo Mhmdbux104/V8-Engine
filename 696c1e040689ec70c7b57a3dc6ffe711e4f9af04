@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a10b9cac_e855c14d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-19T09:11:24Z",
+      "side": 1,
+      "message": "Hmm... Although it seems to be fine to have such names in CodeAssembler/CodeStubAssembler worlds, it indeed doesn\u0027t seem common for Torque side to use such operations directly. It might indeed make the code more readable if you called both just CountLeadingZerosXXX/CountTrailingZerosXXX in CSA.",
+      "parentUuid": "6c964e98_0b63db4e",
+      "range": {
+        "startLine": 1049,
+        "startChar": 13,
+        "endLine": 1049,
+        "endChar": 22
+      },
+      "revId": "696c1e040689ec70c7b57a3dc6ffe711e4f9af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b67e980b_bee0f53d",
         "filename": "src/objects/swiss-hash-table-helpers.tq",
         "patchSetId": 1
