@@ -1302,7 +1302,7 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
       instance_size_(object->instance_size()),
       bit_field_(object->bit_field()),
       bit_field2_(object->bit_field2()),
-      bit_field3_(object->bit_field3()),
+      bit_field3_(object->relaxed_bit_field3()),
       can_be_deprecated_(object->NumberOfOwnDescriptors() > 0
                              ? object->CanBeDeprecated()
                              : false),
@@ -3758,6 +3758,7 @@ int MapRef::constructor_function_index() const {
 }
 
 bool MapRef::is_stable() const {
+  // TODO(solanes): Add the flag?
   IF_ACCESS_FROM_HEAP_C(is_stable);
   return !Map::Bits3::IsUnstableBit::decode(data()->AsMap()->bit_field3());
 }
