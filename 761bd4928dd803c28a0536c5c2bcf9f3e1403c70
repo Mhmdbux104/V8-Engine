@@ -16,6 +16,23 @@
       "message": "Changed as you suggested. Thanks for the offline discussion around this topic.",
       "revId": "761bd4928dd803c28a0536c5c2bcf9f3e1403c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433f5564_d29815cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-19T15:27:12Z",
+      "side": 1,
+      "message": "Thanks, this looks great!",
+      "revId": "761bd4928dd803c28a0536c5c2bcf9f3e1403c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
