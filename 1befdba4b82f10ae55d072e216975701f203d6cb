@@ -22,6 +22,30 @@
       },
       "revId": "1befdba4b82f10ae55d072e216975701f203d6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a3f0e8_25aeba90",
+        "filename": "src/baseline/bytecode-offset-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-19T14:06:27Z",
+      "side": 1,
+      "message": "As discussed offline, the reasoning was performance. Advance() is called for each bytecode until we reach the requested PC, whereas AdvanceToPCOffset() and current_bytecode_offset() are called only once.\nUnfortunately the stores of the cached value are not optimised (out of the loop).\nHowever I still think I agree with you, that your proposed change is better (now that I look at the code), because the much cleaner code is probably worth the slightly lower performance (as this is not used on any critical path anyways).\n\nJust as a note here: With this change of behaviour, when looking up PCs for a bytecode offset, and the bytecode offset happens to be kFunctionEntryBytecodeOffset, we will now return the PC range of the prologue instead of the PC range for the first bytecode (as we did previously). This will effect primarily deopt to SP, that is still in review.",
+      "parentUuid": "c87a4b67_d14bd731",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "1befdba4b82f10ae55d072e216975701f203d6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
