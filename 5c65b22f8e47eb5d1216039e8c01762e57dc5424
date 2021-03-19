@@ -16,6 +16,23 @@
       "message": "Loosk great, thanks! LGTM.  I\u0027ll let Leszek trigger autosubmit if he is happy.",
       "revId": "5c65b22f8e47eb5d1216039e8c01762e57dc5424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6081da_556f0720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-19T10:29:51Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "revId": "5c65b22f8e47eb5d1216039e8c01762e57dc5424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
