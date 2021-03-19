@@ -4213,7 +4213,8 @@ void WasmGraphBuilder::StoreLane(MachineRepresentation mem_rep, Node* index,
   } else {
     UNREACHABLE();
   }
-  store = StoreMem(mem_rep, index, offset, alignment, output, position, type);
+  StoreMem(mem_rep, index, offset, alignment, output, position, type);
+  USE(store);
 #else
   MachineType memtype = MachineType(mem_rep, MachineSemantic::kNone);
   MemoryAccessKind load_kind =
