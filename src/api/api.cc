@@ -115,6 +115,7 @@
 #include "src/wasm/streaming-decoder.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-serialization.h"
@@ -5800,6 +5801,12 @@ void V8::SetUnhandledExceptionCallback(
 #endif  // V8_OS_WIN64
 }
 #endif  // V8_OS_WIN
+
+void v8::V8::InstallConditionalFeatures(v8::Isolate* isolate) {
+#if V8_ENABLE_WEBASSEMBLY
+  i::WasmJs::InstallConditionalFeatures(reinterpret_cast<i::Isolate*>(isolate));
+#endif  // V8_ENABLE_WEBASSEMBLY
+}
 
 void v8::V8::SetEntropySource(EntropySource entropy_source) {
   base::RandomNumberGenerator::SetEntropySource(entropy_source);
