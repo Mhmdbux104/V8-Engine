@@ -872,7 +872,7 @@ void NativeModule::LogWasmCodes(Isolate* isolate, Script script) {
   TRACE_EVENT1("v8.wasm", "wasm.LogWasmCodes", "functions",
                module_->num_declared_functions);
 
-  Object source_url_obj = script.source_url();
+  Object source_url_obj = script.name();
   DCHECK(source_url_obj.IsString() || source_url_obj.IsUndefined());
   std::unique_ptr<char[]> source_url =
       source_url_obj.IsString() ? String::cast(source_url_obj).ToCString()
