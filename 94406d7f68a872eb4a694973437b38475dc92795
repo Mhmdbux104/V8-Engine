@@ -50,6 +50,23 @@
       "message": "LGTM for src/compiler/*, thanks!",
       "revId": "94406d7f68a872eb4a694973437b38475dc92795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc2a9e0_435e65cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-19T16:51:55Z",
+      "side": 1,
+      "message": "Resolving, still LGTM, just gotta resolve merge conflicts.",
+      "revId": "94406d7f68a872eb4a694973437b38475dc92795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
