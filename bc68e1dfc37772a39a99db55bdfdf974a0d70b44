@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a569eb8f_9fcba32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Great work!",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d53b562_5bd9ce70",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7f57c2_655ffc47",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893fba6d_374c4c69",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "No need for extra parentheses.",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e4795e_6d752b0e",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Nit: please remove empty line",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01a939b_9d53b8dd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "It seems to me that the result type should just be ObjectRef since we ensure it never returns nothing.",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53834369_da6e5ad2",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "That\u0027s redundant with the ToHandleChecked below.",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc41e814_e93d409e",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Please move this as a CHECK into GetOwnDictionaryProperty.",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b4b75c_bc2e51c1",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-19T09:20:19Z",
+      "side": 1,
+      "message": "Nit:\nJSObjectRef holder(broker(), access_info.holder().ToHandleChecked());",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
