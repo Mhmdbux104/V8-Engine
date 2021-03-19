@@ -125,7 +125,8 @@ LoadRepresentation LoadRepresentationOf(Operator const* op) {
          IrOpcode::kWord64AtomicLoad == op->opcode() ||
          IrOpcode::kWord32AtomicPairLoad == op->opcode() ||
          IrOpcode::kPoisonedLoad == op->opcode() ||
-         IrOpcode::kUnalignedLoad == op->opcode());
+         IrOpcode::kUnalignedLoad == op->opcode() ||
+         IrOpcode::kImmutableLoad == op->opcode());
   return OpParameter<LoadRepresentation>(op);
 }
 
@@ -857,10 +858,18 @@ struct MachineOperatorGlobalCache {
               Operator::kNoDeopt | Operator::kNoThrow, "ProtectedLoad", 2, 1,  \
               1, 1, 1, 0, MachineType::Type()) {}                              \
   };                                                                           \
+  struct ImmutableLoad##Type##Operator final                                   \
+      : public Operator1<LoadRepresentation> {                                 \
+    ImmutableLoad##Type##Operator()                                            \
+        : Operator1<LoadRepresentation>(IrOpcode::kImmutableLoad,              \
+                                        Operator::kPure, "ImmutableLoad", 2,   \
+                                        0, 0, 1, 0, 0, MachineType::Type()) {} \
+  };                                                                           \
   Load##Type##Operator kLoad##Type;                                            \
   PoisonedLoad##Type##Operator kPoisonedLoad##Type;                            \
   UnalignedLoad##Type##Operator kUnalignedLoad##Type;                          \
-  ProtectedLoad##Type##Operator kProtectedLoad##Type;
+  ProtectedLoad##Type##Operator kProtectedLoad##Type;                          \
+  ImmutableLoad##Type##Operator kImmutableLoad##Type;
   MACHINE_TYPE_LIST(LOAD)
 #undef LOAD
 
@@ -1347,6 +1356,18 @@ const Operator* MachineOperatorBuilder::Load(LoadRepresentation rep) {
 #define LOAD(Type)                  \
   if (rep == MachineType::Type()) { \
     return &cache_.kLoad##Type;     \
+  }
+  MACHINE_TYPE_LIST(LOAD)
+#undef LOAD
+  UNREACHABLE();
+}
+
+// Represents a load from an immutable position in memory. As such, it is a pure
+// operator, and does not have effect or control edges.
+const Operator* MachineOperatorBuilder::ImmutableLoad(LoadRepresentation rep) {
+#define LOAD(Type)                       \
+  if (rep == MachineType::Type()) {      \
+    return &cache_.kImmutableLoad##Type; \
   }
   MACHINE_TYPE_LIST(LOAD)
 #undef LOAD
