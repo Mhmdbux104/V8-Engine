@@ -21,7 +21,9 @@
 #include "src/objects/object-macros.h"
 
 namespace U_ICU_NAMESPACE {
-class MeasureFormat;
+namespace number {
+class LocalizedNumberFormatter;
+}  // namespace number
 }  // namespace U_ICU_NAMESPACE
 
 namespace v8 {
@@ -51,40 +53,57 @@ class JSDurationFormat
 
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
-  // MeasureFormat accessors.
-  DECL_ACCESSORS(icu_format, Managed<icu::MeasureFormat>)
+  // icu::number::LocalizedNumberFormatter accessors.
+  DECL_ACCESSORS(icu_number_formatter,
+                 Managed<icu::number::LocalizedNumberFormatter>)
 
   Handle<String> StyleAsString() const;
-  enum class Style {
-    kLong,
-    kShort,
-    kNarrow,
-    kDotted,
+
+  enum Field {
+    kYears,
+    kMonths,
+    kWeeks,
+    kDays,
+    kHours,
+    kMinutes,
+    kSeconds,
+    kMilliseconds,
+    kMicroseconds,
+    kNanoseconds,
+
+    kCount
   };
-  inline void set_style(Style style);
-  inline Style style() const;
+  inline void set_largest_unit(Field largest_unit);
+  inline Field largest_unit() const;
+  inline void set_smallest_unit(Field smallest_unit);
+  inline Field smallest_unit() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_DURATION_FORMAT_FLAGS()
 
-  DECL_BOOLEAN_ACCESSORS(years)
-  DECL_BOOLEAN_ACCESSORS(months)
-  DECL_BOOLEAN_ACCESSORS(weeks)
-  DECL_BOOLEAN_ACCESSORS(days)
-  DECL_BOOLEAN_ACCESSORS(hours)
-  DECL_BOOLEAN_ACCESSORS(minutes)
-  DECL_BOOLEAN_ACCESSORS(seconds)
-  DECL_BOOLEAN_ACCESSORS(milliseconds)
-  DECL_BOOLEAN_ACCESSORS(microseconds)
-  DECL_BOOLEAN_ACCESSORS(nanoseconds)
+  STATIC_ASSERT(Field::kYears <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMonths <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kWeeks <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kDays <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kHours <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMinutes <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kSeconds <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMilliseconds <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMicroseconds <= LargestUnitBits::kMax);
+  STATIC_ASSERT(Field::kNanoseconds <= LargestUnitBits::kMax);
 
-  STATIC_ASSERT(Style::kLong <= StyleBits::kMax);
-  STATIC_ASSERT(Style::kShort <= StyleBits::kMax);
-  STATIC_ASSERT(Style::kNarrow <= StyleBits::kMax);
-  STATIC_ASSERT(Style::kDotted <= StyleBits::kMax);
+  STATIC_ASSERT(Field::kYears <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMonths <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kWeeks <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kDays <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kHours <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMinutes <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kSeconds <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMilliseconds <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kMicroseconds <= SmallestUnitBits::kMax);
+  STATIC_ASSERT(Field::kNanoseconds <= SmallestUnitBits::kMax);
 
   DECL_PRINTER(JSDurationFormat)
-
   TQ_OBJECT_CONSTRUCTORS(JSDurationFormat)
 };
 

@@ -21,48 +21,116 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects-inl.h"
 #include "unicode/decimfmt.h"
-#include "unicode/fieldpos.h"
-#include "unicode/measfmt.h"
 #include "unicode/measunit.h"
-#include "unicode/measure.h"
-#include "unicode/numfmt.h"
+#include "unicode/numberformatter.h"
 #include "unicode/udata.h"
+#include "unicode/unumberformatter.h"
 
 namespace v8 {
 namespace internal {
 
 namespace {
 
-UMeasureFormatWidth toWidth(JSDurationFormat::Style style) {
+enum class Style {
+  kLong,
+  kShort,
+  kNarrow,
+  kDotted,
+};
+
+UNumberUnitWidth toWidth(Style style) {
   switch (style) {
-    case JSDurationFormat::Style::kLong:
-      return UMEASFMT_WIDTH_WIDE;
-    case JSDurationFormat::Style::kShort:
-      return UMEASFMT_WIDTH_SHORT;
-    case JSDurationFormat::Style::kNarrow:
-      return UMEASFMT_WIDTH_NARROW;
-    case JSDurationFormat::Style::kDotted:
-      return UMEASFMT_WIDTH_NUMERIC;
+    case Style::kLong:
+      return UNUM_UNIT_WIDTH_FULL_NAME;
+    case Style::kShort:
+      return UNUM_UNIT_WIDTH_SHORT;
+    case Style::kNarrow:
+      return UNUM_UNIT_WIDTH_NARROW;
+    case Style::kDotted:
+      return UNUM_UNIT_WIDTH_HIDDEN;
   }
   UNREACHABLE();
 }
 
-enum class Field {
-  kYears,
-  kMonths,
-  kWeeks,
-  kDays,
-  kHours,
-  kMinutes,
-  kSeconds,
-  kMilliseconds,
-  kMicroseconds,
-  kNanoseconds,
-
-  kCount
-};
-
 }  // anonymous namespace
+
+Maybe<std::string> FieldsToUnits(Isolate* isolate, Handle<Object> fields,
+                                 JSDurationFormat::Field* smallest_unit,
+                                 JSDurationFormat::Field* largest_unit) {
+  bool fields_bool[JSDurationFormat::Field::kCount];
+  // If fields is undefined, then
+  if (fields->IsUndefined(isolate)) {
+    for (int i = 0; i < JSDurationFormat::Field::kCount; i++) {
+      fields_bool[i] = true;
+    }
+  } else {
+    // Else if IsArray(fields) is true, then
+    Maybe<bool> is_array = Object::IsArray(fields);
+    MAYBE_RETURN(is_array, Nothing<std::string>());
+    if (is_array.FromJust()) {
+      // Set fields to ? CreateListFromArrayLike(fields).
+      Handle<FixedArray> fields_list;
+      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+          isolate, fields_list,
+          Object::CreateListFromArrayLike(isolate, fields, ElementTypes::kAll),
+          Nothing<std::string>());
+      for (int i = 0; i < JSDurationFormat::Field::kCount; i++) {
+        fields_bool[i] = false;
+      }
+      std::map<std::string, JSDurationFormat::Field> kProperties = {
+          {"years", JSDurationFormat::Field::kYears},
+          {"months", JSDurationFormat::Field::kMonths},
+          {"weeks", JSDurationFormat::Field::kWeeks},
+          {"days", JSDurationFormat::Field::kDays},
+          {"hours", JSDurationFormat::Field::kHours},
+          {"minutes", JSDurationFormat::Field::kMinutes},
+          {"seconds", JSDurationFormat::Field::kSeconds},
+          {"milliseconds", JSDurationFormat::Field::kMilliseconds},
+          {"microseconds", JSDurationFormat::Field::kMicroseconds},
+          {"nanoseconds", JSDurationFormat::Field::kNanoseconds}};
+      // For each field in fields, do
+      for (int i = 0; i < fields_list->length(); i++) {
+        Handle<Object> field_obj = FixedArray::get(*fields_list, i, isolate);
+        if (field_obj->IsString()) {
+          std::string field_str(
+              Handle<String>::cast(field_obj)->ToCString().get());
+          if (kProperties.find(field_str) != kProperties.end()) {
+            fields_bool[kProperties.find(field_str)->second] = true;
+            continue;
+          }
+        }
+        return Nothing<std::string>();
+      }
+    } else {  // Else
+      return Nothing<std::string>();
+    }
+  }
+  std::string units;
+  std::vector<std::string> unit_str({"year", "month", "week", "day", "hour",
+                                     "minute", "second", "millisecond",
+                                     "microsecond", "nanosecond"});
+  for (size_t i = 0; i < unit_str.size(); i++) {
+    units +=
+        fields_bool[i] ? ((units.empty() ? "" : "-and-") + unit_str[i]) : "";
+  }
+  *largest_unit = JSDurationFormat::Field::kNanoseconds;
+  for (int i = JSDurationFormat::Field::kYears;
+       i < JSDurationFormat::Field::kCount; i++) {
+    if (fields_bool[i]) {
+      *largest_unit = static_cast<JSDurationFormat::Field>(i);
+      break;
+    }
+  }
+  *smallest_unit = JSDurationFormat::Field::kYears;
+  for (int i = JSDurationFormat::Field::kNanoseconds;
+       i >= JSDurationFormat::Field::kYears; i--) {
+    if (fields_bool[i]) {
+      *smallest_unit = static_cast<JSDurationFormat::Field>(i);
+      break;
+    }
+  }
+  return Just(units);
+}
 
 MaybeHandle<JSDurationFormat> JSDurationFormat::New(
     Isolate* isolate, Handle<Map> map, Handle<Object> locales,
@@ -133,6 +201,24 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
     DCHECK(U_SUCCESS(status));
   }
   // Let dataLocale be r.[[DataLocale]].
+  std::string numbering_system = Intl::GetNumberingSystem(icu_locale);
+
+  // 11. Let dataLocale be r.[[dataLocale]].
+
+  icu::number::LocalizedNumberFormatter icu_number_formatter =
+      icu::number::NumberFormatter::withLocale(icu_locale)
+          .roundingMode(UNUM_ROUND_HALFUP);
+
+  // For 'latn' numbering system, skip the adoptSymbols which would cause
+  // 10.1%-13.7% of regression of JSTests/Intl-NewIntlNumberFormat
+  // See crbug/1052751 so we skip calling adoptSymbols and depending on the
+  // default instead.
+  if (!numbering_system.empty() && numbering_system != "latn") {
+    icu_number_formatter = icu_number_formatter.adoptSymbols(
+        icu::NumberingSystem::createInstanceByName(numbering_system.c_str(),
+                                                   status));
+    CHECK(U_SUCCESS(status));
+  }
 
   // Let s be ? GetOption(options, "style", "string",
   //                          «"long", "short", "narrow", "dotted"», "long").
@@ -142,8 +228,7 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       Style::kLong);
   MAYBE_RETURN(maybe_style, MaybeHandle<JSDurationFormat>());
   Style style_enum = maybe_style.FromJust();
-
-  bool fields_bool[static_cast<int>(Field::kCount)];
+  icu_number_formatter = icu_number_formatter.unitWidth(toWidth(style_enum));
 
   // Let fields be ? Get(options, "fields").
   Handle<Object> fields;
@@ -152,108 +237,20 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
       Object::GetPropertyOrElement(isolate, options, factory->fields_string()),
       JSDurationFormat);
 
-  // If fields is undefined, then
-  if (fields->IsUndefined(isolate)) {
-    for (int i = 0; i < static_cast<int>(Field::kCount); i++) {
-      fields_bool[i] = true;
-    }
-  } else {
-    // Else if IsArray(fields) is true, then
-    Maybe<bool> is_array = Object::IsArray(fields);
-    MAYBE_RETURN(is_array, MaybeHandle<JSDurationFormat>());
-    if (is_array.FromJust()) {
-      // Set fields to ? CreateListFromArrayLike(fields).
-      Handle<FixedArray> fields_list;
-      ASSIGN_RETURN_ON_EXCEPTION(
-          isolate, fields_list,
-          Object::CreateListFromArrayLike(isolate, fields, ElementTypes::kAll),
-          JSDurationFormat);
-      for (int i = 0; i < static_cast<int>(Field::kCount); i++) {
-        fields_bool[i] = false;
-      }
-      std::map<std::string, Field> kProperties = {
-          {"years", Field::kYears},
-          {"months", Field::kMonths},
-          {"weeks", Field::kWeeks},
-          {"days", Field::kDays},
-          {"hours", Field::kHours},
-          {"minutes", Field::kMinutes},
-          {"seconds", Field::kSeconds},
-          {"milliseconds", Field::kMilliseconds},
-          {"microseconds", Field::kMicroseconds},
-          {"nanoseconds", Field::kNanoseconds}};
-      // For each field in fields, do
-      for (int i = 0; i < fields_list->length(); i++) {
-        Handle<Object> field_obj = FixedArray::get(*fields_list, i, isolate);
-        if (field_obj->IsString()) {
-          std::string field_str(
-              Handle<String>::cast(field_obj)->ToCString().get());
-          if (kProperties.find(field_str) != kProperties.end()) {
-            fields_bool[static_cast<int>(kProperties.find(field_str)->second)] =
-                true;
-            continue;
-          }
-        }
-        THROW_NEW_ERROR(
-            isolate,
-            NewRangeError(MessageTemplate::kMethodInvokedOnWrongType,
-                          factory->string_string()),
-            JSDurationFormat);
-      }
-    } else {  // Else
-      // Throw a TypeError exception.
-      THROW_NEW_ERROR(isolate,
-                      NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
-                                   factory->Array_string()),
-                      JSDurationFormat);
-    }
-  }
+  Field largest_unit;
+  Field smallest_unit;
+  std::string units =
+      FieldsToUnits(isolate, fields, &smallest_unit, &largest_unit).FromJust();
+  printf("FieldsToUnits returns %s %d\n", units.c_str(), largest_unit);
 
-  icu::NumberFormat* number_format =
-      icu::NumberFormat::createInstance(icu_locale, UNUM_DECIMAL, status);
-  if (U_FAILURE(status)) {
-    // Data build filter files excluded data in "rbnf_tree" since ECMA402 does
-    // not support "algorithmic" numbering systems. Therefore we may get the
-    // U_MISSING_RESOURCE_ERROR here. Fallback to locale without the numbering
-    // system and create the object again.
-    if (status == U_MISSING_RESOURCE_ERROR) {
-      delete number_format;
-      status = U_ZERO_ERROR;
-      icu::Locale fallback_locale(icu_locale);
-      fallback_locale.setUnicodeKeywordValue("nu", nullptr, status);
-      DCHECK(U_SUCCESS(status));
-      number_format = icu::NumberFormat::createInstance(fallback_locale,
-                                                        UNUM_DECIMAL, status);
-    }
-    if (U_FAILURE(status) || number_format == nullptr) {
-      delete number_format;
-      THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
-                      JSDurationFormat);
-    }
-  }
+  icu_number_formatter = icu_number_formatter.unit(
+      icu::MeasureUnit::forIdentifier(units.c_str(), status));
 
-  if (number_format->getDynamicClassID() ==
-      icu::DecimalFormat::getStaticClassID()) {
-    icu::DecimalFormat* decimal_format =
-        static_cast<icu::DecimalFormat*>(number_format);
-    decimal_format->setMinimumGroupingDigits(-2);
-  }
-
-  icu::MeasureFormat* icu_format = new icu::MeasureFormat(
-      icu_locale, toWidth(style_enum), number_format, status);
-  if (U_FAILURE(status) || icu_format == nullptr) {
-    delete number_format;
-    delete icu_format;
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
-                    JSDurationFormat);
-  }
-
-  Handle<String> numbering_system_string =
-      isolate->factory()->NewStringFromAsciiChecked(
-          Intl::GetNumberingSystem(icu_locale).c_str());
-
-  Handle<Managed<icu::MeasureFormat>> managed_format =
-      Managed<icu::MeasureFormat>::FromRawPtr(isolate, 0, icu_format);
+  Handle<Managed<icu::number::LocalizedNumberFormatter>>
+      managed_number_formatter =
+          Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
+              isolate, 0,
+              new icu::number::LocalizedNumberFormatter(icu_number_formatter));
 
   Handle<JSDurationFormat> duration_format = Handle<JSDurationFormat>::cast(
       factory->NewFastOrSlowJSObjectFromMap(map));
@@ -261,63 +258,50 @@ MaybeHandle<JSDurationFormat> JSDurationFormat::New(
   DisallowGarbageCollection no_gc;
   duration_format->set_flags(0);
   duration_format->set_locale(*locale_str);
-  duration_format->set_numberingSystem(*numbering_system_string);
-  duration_format->set_icu_format(*managed_format);
-  duration_format->set_style(style_enum);
-
-  duration_format->set_years(fields_bool[static_cast<int>(Field::kYears)]);
-  duration_format->set_months(fields_bool[static_cast<int>(Field::kMonths)]);
-  duration_format->set_weeks(fields_bool[static_cast<int>(Field::kWeeks)]);
-  duration_format->set_days(fields_bool[static_cast<int>(Field::kDays)]);
-  duration_format->set_hours(fields_bool[static_cast<int>(Field::kHours)]);
-  duration_format->set_minutes(fields_bool[static_cast<int>(Field::kMinutes)]);
-  duration_format->set_seconds(fields_bool[static_cast<int>(Field::kSeconds)]);
-  duration_format->set_milliseconds(
-      fields_bool[static_cast<int>(Field::kMilliseconds)]);
-  duration_format->set_microseconds(
-      fields_bool[static_cast<int>(Field::kMicroseconds)]);
-  duration_format->set_nanoseconds(
-      fields_bool[static_cast<int>(Field::kNanoseconds)]);
+  duration_format->set_icu_number_formatter(*managed_number_formatter);
+  duration_format->set_smallest_unit(smallest_unit);
+  duration_format->set_largest_unit(largest_unit);
 
   return duration_format;
 }
 
 namespace {
 
-Handle<JSArray> GetFields(Isolate* isolate, Handle<JSDurationFormat> format) {
+Handle<JSArray> GetFields(Isolate* isolate,
+                          const icu::UnicodeString& skeleton) {
   Factory* factory = isolate->factory();
   Handle<JSArray> array = factory->NewJSArray(0);
   int len = 0;
-  if (format->years()) {
+  if (skeleton.indexOf("year") >= 0) {
     JSObject::AddDataElement(array, len++, factory->years_string(), NONE);
   }
-  if (format->months()) {
+  if (skeleton.indexOf("month") >= 0) {
     JSObject::AddDataElement(array, len++, factory->months_string(), NONE);
   }
-  if (format->weeks()) {
+  if (skeleton.indexOf("week") >= 0) {
     JSObject::AddDataElement(array, len++, factory->weeks_string(), NONE);
   }
-  if (format->days()) {
+  if (skeleton.indexOf("day") >= 0) {
     JSObject::AddDataElement(array, len++, factory->days_string(), NONE);
   }
-  if (format->hours()) {
+  if (skeleton.indexOf("hour") >= 0) {
     JSObject::AddDataElement(array, len++, factory->hours_string(), NONE);
   }
-  if (format->minutes()) {
+  if (skeleton.indexOf("minute") >= 0) {
     JSObject::AddDataElement(array, len++, factory->minutes_string(), NONE);
   }
-  if (format->seconds()) {
+  if (skeleton.indexOf("second") >= 0) {
     JSObject::AddDataElement(array, len++, factory->seconds_string(), NONE);
   }
-  if (format->milliseconds()) {
+  if (skeleton.indexOf("millisecond") >= 0) {
     JSObject::AddDataElement(array, len++, factory->milliseconds_string(),
                              NONE);
   }
-  if (format->microseconds()) {
+  if (skeleton.indexOf("microsecond") >= 0) {
     JSObject::AddDataElement(array, len++, factory->microseconds_string(),
                              NONE);
   }
-  if (format->nanoseconds()) {
+  if (skeleton.indexOf("nanosecond") >= 0) {
     JSObject::AddDataElement(array, len++, factory->nanoseconds_string(), NONE);
   }
   JSObject::ValidateElements(*array);
@@ -329,14 +313,27 @@ Handle<JSArray> GetFields(Isolate* isolate, Handle<JSDurationFormat> format) {
 Handle<JSObject> JSDurationFormat::ResolvedOptions(
     Isolate* isolate, Handle<JSDurationFormat> format) {
   Factory* factory = isolate->factory();
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::LocalizedNumberFormatter* icu_number_formatter =
+      format->icu_number_formatter().raw();
+  icu::UnicodeString skeleton = icu_number_formatter->toSkeleton(status);
+  CHECK(U_SUCCESS(status));
+
+  std::string utf8;
+  printf("skeleton = %s\n", skeleton.toUTF8String<std::string>(utf8).c_str());
+
   Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
   Handle<String> locale(format->locale(), isolate);
-  Handle<String> numberingSystem(format->numberingSystem(), isolate);
-  Handle<JSArray> fields = GetFields(isolate, format);
+  const icu::UnicodeString numberingSystem_ustr =
+      JSNumberFormat::NumberingSystemFromSkeleton(skeleton);
+  Handle<String> numberingSystem_string;
+  CHECK(Intl::ToString(isolate, numberingSystem_ustr)
+            .ToHandle(&numberingSystem_string));
+  Handle<JSArray> fields = GetFields(isolate, skeleton);
   JSObject::AddProperty(isolate, result, factory->locale_string(), locale,
                         NONE);
   JSObject::AddProperty(isolate, result, factory->numberingSystem_string(),
-                        numberingSystem, NONE);
+                        numberingSystem_string, NONE);
   JSObject::AddProperty(isolate, result, factory->style_string(),
                         format->StyleAsString(), NONE);
   JSObject::AddProperty(isolate, result, factory->fields_string(), fields,
@@ -377,15 +374,19 @@ Maybe<int> GetNumber(Isolate* isolate, Handle<JSReceiver> options,
 
 }  // namespace
 
-MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
-                                             Handle<Object> value_obj,
-                                             Handle<JSDurationFormat> format) {
-  icu::MeasureFormat* icu_format = format->icu_format().raw();
-  DCHECK_NOT_NULL(formatter);
+template <typename T>
+MaybeHandle<T> FormatCommon(
+    Isolate* isolate, Handle<Object> value_obj, Handle<JSDurationFormat> format,
+    const char* func_name,
+    MaybeHandle<T> (*formatToResult)(Isolate*,
+                                     const icu::number::FormattedNumber&)) {
+  icu::number::LocalizedNumberFormatter* icu_number_formatter =
+      format->icu_number_formatter().raw();
+  DCHECK_NOT_NULL(icu_number_formatter);
 
   Handle<JSReceiver> object;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, object,
-                             Object::ToObject(isolate, value_obj), String);
+                             Object::ToObject(isolate, value_obj), T);
 
   Factory* factory = isolate->factory();
   // We need to ACCESS the value_obj by the following the ORDER specified
@@ -419,92 +420,101 @@ MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
   // [[Years]] "years"
   Maybe<int> maybe_years = GetNumber(isolate, object, factory->years_string());
 
-  UErrorCode status = U_ZERO_ERROR;
-  icu::Measure no_measure = icu::Measure(0, icu::MeasureUnit().clone(), status);
-  if (U_FAILURE(status)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
-  }
-  icu::Measure measures[] = {no_measure, no_measure, no_measure, no_measure,
-                             no_measure, no_measure, no_measure, no_measure,
-                             no_measure, no_measure};
-  // Now the measures list need to be construct in a different order in
-  // ecma402 #table-duration-components
-  int32_t count = 0;
-  // [[Years]] "year"
-  if (format->years() && maybe_years.IsJust()) {
-    measures[count++] = icu::Measure(
-        maybe_years.FromJust(), icu::MeasureUnit::createYear(status), status);
-  }
-  // [[Months]] "months"
-  if (format->months() && maybe_months.IsJust()) {
-    measures[count++] = icu::Measure(
-        maybe_months.FromJust(), icu::MeasureUnit::createMonth(status), status);
-  }
-  // [[Weeks]] "weeks"
-  if (format->weeks() && maybe_weeks.IsJust()) {
-    measures[count++] = icu::Measure(
-        maybe_weeks.FromJust(), icu::MeasureUnit::createWeek(status), status);
-  }
-  // [[Days]] "days"
-  if (format->days() && maybe_days.IsJust()) {
-    measures[count++] = icu::Measure(
-        maybe_days.FromJust(), icu::MeasureUnit::createDay(status), status);
-  }
-  // [[Hours]] "hours"
-  if (format->hours() && maybe_hours.IsJust()) {
-    measures[count++] = icu::Measure(
-        maybe_hours.FromJust(), icu::MeasureUnit::createHour(status), status);
-  }
-  // [[Minutes]] "minutes"
-  if (format->minutes() && maybe_minutes.IsJust()) {
-    measures[count++] =
-        icu::Measure(maybe_minutes.FromJust(),
-                     icu::MeasureUnit::createMinute(status), status);
-  }
-  // [[Seconds]] "seconds"
-  if (format->seconds() && maybe_seconds.IsJust()) {
-    measures[count++] =
-        icu::Measure(maybe_seconds.FromJust(),
-                     icu::MeasureUnit::createSecond(status), status);
-  }
-  // [[Milliseconds]] "milliseconds"
-  if (format->milliseconds() && maybe_milliseconds.IsJust()) {
-    measures[count++] =
-        icu::Measure(maybe_milliseconds.FromJust(),
-                     icu::MeasureUnit::createMillisecond(status), status);
-  }
-  // [[Microseconds]] "microseconds"
-  if (format->microseconds() && maybe_microseconds.IsJust()) {
-    measures[count++] =
-        icu::Measure(maybe_microseconds.FromJust(),
-                     icu::MeasureUnit::createMicrosecond(status), status);
-  }
-  // [[Nanoseconds]] "nanonseconds"
-  if (format->nanoseconds() && maybe_nanoseconds.IsJust()) {
-    measures[count++] =
-        icu::Measure(maybe_nanoseconds.FromJust(),
-                     icu::MeasureUnit::createNanosecond(status), status);
-  }
-
   // 5. If any is false, then
   // a. Throw a TypeError exception.
-  if (count == 0) {
+  if (maybe_years.IsNothing() && maybe_months.IsNothing() &&
+      maybe_weeks.IsNothing() && maybe_days.IsNothing() &&
+      maybe_hours.IsNothing() && maybe_minutes.IsNothing() &&
+      maybe_seconds.IsNothing() && maybe_milliseconds.IsNothing() &&
+      maybe_microseconds.IsNothing() && maybe_nanoseconds.IsNothing()) {
     THROW_NEW_ERROR(
         isolate,
         NewRangeError(
             MessageTemplate::kMethodInvokedOnWrongType,
             factory->string_string()),  // TODO(ftang) change 2nd parameter
-        String);
+        T);
+  }
+  double scales[JSDurationFormat::Field::kCount] = {
+      365.0,                                             // kYears
+      30.0,                                              // kMonths
+      7.0,                                               // kWeeks
+      1.0,                                               // kDays
+      (1.0 / 24),                                        // kHours
+      (1.0 / (24 * 60)),                                 // kMinutes
+      (1.0 / (24 * 60 * 60)),                            // kSeconds
+      (1.0 / (24 * 60 * 60 * 1000.0)),                   // kMilliseconds
+      (1.0 / (24 * 60 * 60 * 1000.0 * 1000.0)),          // kMicroseconds
+      (1.0 / (24 * 60 * 60 * 1000.0 * 1000.0 * 1000.0))  // kNanoseconds
+  };
+  double scale = scales[format->largest_unit()];
+
+  double number = (maybe_years.IsJust())
+                      ? (scales[JSDurationFormat::Field::kYears] / scale) *
+                            maybe_years.FromJust()
+                      : 0;
+  number += (maybe_months.IsJust())
+                ? (scales[JSDurationFormat::Field::kMonths] / scale) *
+                      maybe_months.FromJust()
+                : 0;
+  number += (maybe_weeks.IsJust())
+                ? (scales[JSDurationFormat::Field::kWeeks] / scale) *
+                      maybe_weeks.FromJust()
+                : 0;
+  number += (maybe_days.IsJust())
+                ? (scales[JSDurationFormat::Field::kDays] / scale) *
+                      maybe_days.FromJust()
+                : 0;
+  number += (maybe_hours.IsJust())
+                ? (scales[JSDurationFormat::Field::kHours] / scale) *
+                      maybe_hours.FromJust()
+                : 0;
+  number += (maybe_minutes.IsJust())
+                ? (scales[JSDurationFormat::Field::kMinutes] / scale) *
+                      maybe_minutes.FromJust()
+                : 0;
+  number += (maybe_seconds.IsJust())
+                ? (scales[JSDurationFormat::Field::kSeconds] / scale) *
+                      maybe_seconds.FromJust()
+                : 0;
+  number += (maybe_milliseconds.IsJust())
+                ? (scales[JSDurationFormat::Field::kMilliseconds] / scale) *
+                      maybe_milliseconds.FromJust()
+                : 0;
+  number += (maybe_microseconds.IsJust())
+                ? (scales[JSDurationFormat::Field::kMicroseconds] / scale) *
+                      maybe_microseconds.FromJust()
+                : 0;
+  number += (maybe_nanoseconds.IsJust())
+                ? (scales[JSDurationFormat::Field::kNanoseconds] / scale) *
+                      maybe_nanoseconds.FromJust()
+                : 0;
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumber formatted =
+      icu_number_formatter->formatDouble(number, status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError), T);
   }
 
-  icu::UnicodeString result;
-  icu::FieldPosition pos;
+  return formatToResult(isolate, formatted);
+}
 
-  result = icu_format->formatMeasures(measures, count, result, pos, status);
+MaybeHandle<String> FormatToString(
+    Isolate* isolate, const icu::number::FormattedNumber& formatted) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString result = formatted.toString(status);
   if (U_FAILURE(status)) {
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
   }
   return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<String> JSDurationFormat::Format(Isolate* isolate,
+                                             Handle<Object> value_obj,
+                                             Handle<JSDurationFormat> format) {
+  return FormatCommon<String>(isolate, value_obj, format,
+                              "Intl.DurationFormat.prototype.format",
+                              FormatToString);
 }
 
 MaybeHandle<JSArray> JSDurationFormat::FormatToParts(
@@ -519,17 +529,8 @@ const std::set<std::string>& JSDurationFormat::GetAvailableLocales() {
 }
 
 Handle<String> JSDurationFormat::StyleAsString() const {
-  switch (style()) {
-    case Style::kLong:
-      return GetReadOnlyRoots().long_string_handle();
-    case Style::kShort:
-      return GetReadOnlyRoots().short_string_handle();
-    case Style::kNarrow:
-      return GetReadOnlyRoots().narrow_string_handle();
-    case Style::kDotted:
-      return GetReadOnlyRoots().dotted_string_handle();
-  }
-  UNREACHABLE();
+  // TODO(ftang)
+  return GetReadOnlyRoots().long_string_handle();
 }
 
 }  // namespace internal

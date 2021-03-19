@@ -4,25 +4,17 @@
 
 #include 'src/objects/js-duration-format.h'
 
-type JSDurationFormatStyle extends int32 constexpr 'JSDurationFormat::Style';
+type JSDurationFormatField extends int32
+constexpr 'JSDurationFormat::Field';
 bitfield struct JSDurationFormatFlags extends uint31 {
-  style: JSDurationFormatStyle: 2 bit;
-  is_years: bool: 1 bit;
-  is_months: bool: 1 bit;
-  is_weeks: bool: 1 bit;
-  is_days: bool: 1 bit;
-  is_hours: bool: 1 bit;
-  is_minutes: bool: 1 bit;
-  is_seconds: bool: 1 bit;
-  is_milliseconds: bool: 1 bit;
-  is_microseconds: bool: 1 bit;
-  is_nanoseconds: bool: 1 bit;
+  largest_unit: JSDurationFormatField: 4 bit;
+  smallest_unit: JSDurationFormatField: 4 bit;
 }
 
 @generateCppClass
 extern class JSDurationFormat extends JSObject {
   locale: String;
-  numberingSystem: String;
-  icu_format: Foreign;  // Managed<icu::MeasureFormat>
+  icu_number_formatter:
+      Foreign;  // Managed<icu::number::LocalizedNumberFormatter>
   flags: SmiTagged<JSDurationFormatFlags>;
 }
