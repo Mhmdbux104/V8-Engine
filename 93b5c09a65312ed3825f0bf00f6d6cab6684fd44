@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5383d62_9313d57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501842
+      },
+      "writtenOn": "2021-03-20T03:38:26Z",
+      "side": 1,
+      "message": "Nice is the only way to be",
+      "revId": "93b5c09a65312ed3825f0bf00f6d6cab6684fd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
