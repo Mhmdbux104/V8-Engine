@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8a30134_6b700ae4",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-03-21T06:46:55Z",
+      "side": 1,
+      "message": "remove arm64 or confirm it?",
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1406f38b_cc2f6f14",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-03-21T06:46:55Z",
+      "side": 1,
+      "message": "x17 is for arm64, right?",
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcca02ea_1d0feae1",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-03-21T06:46:55Z",
+      "side": 1,
+      "message": "\"if\" and \"else\" seem to be redundant?",
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204bcb9d_0329ce12",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-03-21T06:46:55Z",
+      "side": 1,
+      "message": "Does RV64 have to use the Sub64 to set the condition code then do Jump? Can\u0027t it just use conditional branches?",
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28cb27c0_1c75217e",
         "filename": "src/baseline/riscv64/baseline-compiler-riscv64-inl.h",
         "patchSetId": 11
@@ -20,6 +88,23 @@
         "endLine": 99,
         "endChar": 38
       },
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2042d60_81d1cd3e",
+        "filename": "src/codegen/riscv64/interface-descriptors-riscv64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-03-21T06:46:55Z",
+      "side": 1,
+      "message": "should it be commented a1,a0,a2?",
       "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
