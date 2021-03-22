@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "51bbf415_54ff934d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T15:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b773f0de_df44e2bb",
+      "revId": "752e25787911c704abeb832583af01bd6df204a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfa4d55f_cbafa1f6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-22T14:20:15Z",
       "side": 1,
       "message": "duplicate",
+      "range": {
+        "startLine": 1366,
+        "startChar": 7,
+        "endLine": 1366,
+        "endChar": 14
+      },
+      "revId": "752e25787911c704abeb832583af01bd6df204a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cdc0f7d_7c34ea7c",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T15:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7f7127_c0ab3819",
       "range": {
         "startLine": 1366,
         "startChar": 7,
