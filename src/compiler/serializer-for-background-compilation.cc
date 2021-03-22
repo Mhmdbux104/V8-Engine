@@ -519,7 +519,7 @@ class SerializerForBackgroundCompilation {
   void ProcessContextAccess(Hints const& context_hints, int slot, int depth,
                             ContextProcessingMode mode,
                             Hints* result_hints = nullptr);
-  void ProcessImmutableLoad(ContextRef const& context, int slot,
+  void ProcessLoadImmutable(ContextRef const& context, int slot,
                             ContextProcessingMode mode,
                             Hints* new_accumulator_hints);
   void ProcessLdaLookupGlobalSlot(interpreter::BytecodeArrayIterator* iterator);
@@ -1555,7 +1555,7 @@ void SerializerForBackgroundCompilation::VisitPopContext(
       &register_hints(iterator->GetRegisterOperand(0)), zone());
 }
 
-void SerializerForBackgroundCompilation::ProcessImmutableLoad(
+void SerializerForBackgroundCompilation::ProcessLoadImmutable(
     ContextRef const& context_ref, int slot, ContextProcessingMode mode,
     Hints* result_hints) {
   DCHECK_EQ(mode, kSerializeSlot);
@@ -1584,7 +1584,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode, result_hints);
+        ProcessLoadImmutable(context_ref, slot, mode, result_hints);
       }
     }
   }
@@ -1595,7 +1595,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
       if (remaining_depth == 0 && mode != kIgnoreSlot) {
-        ProcessImmutableLoad(context_ref, slot, mode, result_hints);
+        ProcessLoadImmutable(context_ref, slot, mode, result_hints);
       }
     }
   }
