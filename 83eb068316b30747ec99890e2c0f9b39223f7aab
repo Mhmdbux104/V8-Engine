@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e415c_9be55fb0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-22T12:18:37Z",
+      "side": 0,
+      "message": "Is this ImmutableLoad related to the LoadImmutable you introduced in this CL?",
+      "range": {
+        "startLine": 522,
+        "startChar": 7,
+        "endLine": 522,
+        "endChar": 27
+      },
+      "revId": "83eb068316b30747ec99890e2c0f9b39223f7aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

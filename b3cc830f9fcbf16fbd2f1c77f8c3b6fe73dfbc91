@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d23141e_effadc74",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-22T12:18:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb1aed51_7d6bb0d0",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c25f87a_2876161b",
@@ -218,6 +242,24 @@
       "side": 1,
       "message": "I believe that table fields do not get loaded immutably, but rather just tables themselves. Otherwise can you point me to the code in question? Also, can you please confirm that other LOAD_INSTANCE_FIELD invocations are indeed valid with regards to immutability?",
       "parentUuid": "f95b4776_3666d1bf",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44971702_4b2c4d6f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3351,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-22T12:18:37Z",
+      "side": 1,
+      "message": "I think all table-related loads have to be mutable. I think they are all in the function LoadIndirectFunctionTable: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;l\u003d2953;drc\u003d282c2c30be2f14fa6fd16c691d0bbbd3bccb290c",
+      "parentUuid": "14718f3f_3558e3e4",
       "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
