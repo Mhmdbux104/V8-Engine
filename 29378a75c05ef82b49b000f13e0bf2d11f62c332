@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b3242d_ea2ae69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-22T14:27:50Z",
+      "side": 1,
+      "message": "\u003e Which binary would be most indicative for comparison? I built x64.debug and x64.release; for both of them, there is no change in d8.exe size (729kb and 15088kb, respectively).\n\nYou would need to build with \"is_component_build \u003d false\" gn flag set and then compare d8.exe",
+      "parentUuid": "a0544925_b1620946",
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d41ef2c_f0b4ee14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-22T14:27:50Z",
+      "side": 1,
+      "message": "+Jakob for the question about modifying FLAG_intepreted_frames_native_stack at run-time.\n\n\u003e We want to toggle the runtime flag because the main scenario in mind is to collect telemetry from regular users via Edge Feedback or opting into Telemetry.\n\nThere should be a way to set the runtime flag on the Edge side. (I am assuming that based on the fact that Edge and Chrome run different sets of origin trials).\n",
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535129a3_03ba040f",
@@ -120,6 +155,30 @@
       "side": 1,
       "message": "This made me realize that I have some faulty logic in registering the provider, as it should have been registered globally and not per-provider. Can you please let me know if the following behaviour is possible? In particular the part about finding all active isolates and listening for new isolates to be created.\n\nRegister the ETW provider globally with the callback function.\nWhen the ETW recorder triggers the provider:\n - turn on the FLAG_intepreted_frames_native_stack flag\n - gather all current isolates and SetCodeEventHandler for them\n - listen for new isolates and SetCodeEventHandler for them",
       "parentUuid": "b3f87369_e7d30c47",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85602350_ca66f5e4",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-22T14:27:50Z",
+      "side": 1,
+      "message": "\u003e turn on the FLAG_intepreted_frames_native_stack flag\n\nThe flag is marked as read-only on ARM. I am not sure if it can be modified at run-time on other platforms. Adding Jakob for this question.\n\nIn general modifying flags at run-time is error-prone because flags are usually assumed to be immutable. The safest way would be to refactor the code to decouple if from the flag.\n\n\u003e gather all current isolates and SetCodeEventHandler for them\n\nThis is possible in theory. Currently V8 does not keep track of all active isolates. Even if there was such a list, calling SetCodeEventHandler is not easy because the isolates are running on different threads. Adding such an infrastructure is a medium size project that requires a design doc, buy-in from the V8 team, and a contact from the V8 team to guide. I don\u0027t have free cycles for that, but maybe Camillo has?\n\n\u003e listen for new isolates and SetCodeEventHandler for them\nDitto, possible in theory but not easy.",
+      "parentUuid": "76baaacf_5a8e6385",
       "range": {
         "startLine": 35,
         "startChar": 5,
