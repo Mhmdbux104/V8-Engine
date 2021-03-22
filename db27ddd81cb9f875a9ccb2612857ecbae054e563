@@ -16,6 +16,23 @@
       "message": "Georg PTAL",
       "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ce87f4_39e8fc12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T14:44:21Z",
+      "side": 1,
+      "message": "I\u0027ve found two places where it looks like we might overwrite an existing map\u0027s prototype. Could you double-check those:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/debug/debug-wasm-objects.cc;l\u003d118?q\u003dgetorcreatedebugproxymap\u0026ss\u003dchromium\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/js-function.cc;l\u003d498;drc\u003dce83ee3f482ef49409bf97c28dd28cd8da8072c7;bpv\u003d1;bpt\u003d1",
+      "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
