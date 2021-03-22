@@ -16,6 +16,23 @@
       "message": "ptal, still need to add a tracking bug",
       "revId": "a8d43bb34cb88d2348973e1628270fbbc7747aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43710b41_8c55631c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-22T12:03:01Z",
+      "side": 1,
+      "message": "lgtm \\o/ ",
+      "revId": "a8d43bb34cb88d2348973e1628270fbbc7747aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
