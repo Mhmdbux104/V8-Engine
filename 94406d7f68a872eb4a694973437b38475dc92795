@@ -67,6 +67,24 @@
       "message": "Resolving, still LGTM, just gotta resolve merge conflicts.",
       "revId": "94406d7f68a872eb4a694973437b38475dc92795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcc517d_6cbce213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-03-22T16:44:18Z",
+      "side": 1,
+      "message": "Resolved now thanks, hit conflicts soon after uploading. :)",
+      "parentUuid": "ddc2a9e0_435e65cf",
+      "revId": "94406d7f68a872eb4a694973437b38475dc92795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
