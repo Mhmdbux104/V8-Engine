@@ -218,7 +218,16 @@ short_test(short_a, 50);
 %OptimizeFunctionOnNextCall(short_test);
 short_a.length = 10;
 short_test(short_a, 0);
-assertUnoptimized(short_test);
+// TODO(v8:11457) Currently, we cannot inline JSLoadProperty if there is a
+// dictionary mode prototype on the prototype chain, and holder == receiver is a
+// fast mode object. Therefore, if v8_dict_property_const_tracking is enabled,
+// the optimized code only contains a call to the IC handler and doesn't get
+// deopted.
+// FIXME Question for review: I think that this should be relatively easy to
+// enable: If the holder == receiver is in fast mode and has the property in
+// question, we should be able to avoid all the complications w.r.t.
+// dependencies and dictionary mode objects.
+assertEquals(%IsDictPropertyConstTrackingEnabled(), isOptimized(short_test));
 
 
 // A test for when we would modify a phi index.
