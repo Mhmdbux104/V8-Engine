@@ -3720,6 +3720,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<SwissNameDictionary> AllocateSwissNameDictionary(
       int at_least_space_for);
 
+  TNode<SwissNameDictionary> AllocateSwissNameDictionaryWithCapacity(
+      TNode<IntPtrT> capacity);
+
+  // MT stands for "minus tag".
+  TNode<IntPtrT> SwissNameDictionaryOffsetIntoDataTableMT(
+      TNode<SwissNameDictionary> dict, TNode<IntPtrT> index, int field_index);
+
+  // MT stands for "minus tag".
+  TNode<IntPtrT> SwissNameDictionaryOffsetIntoPropertyDetailsTableMT(
+      TNode<SwissNameDictionary> dict, TNode<IntPtrT> capacity,
+      TNode<IntPtrT> index);
+
   TNode<IntPtrT> LoadSwissNameDictionaryNumberOfElements(
       TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity);
 
@@ -3740,11 +3752,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint32T> SwissNameDictionaryUpdateCountsForDeletion(
       TNode<ByteArray> meta_table, TNode<IntPtrT> capacity);
 
+  void StoreSwissNameDictionaryCapacity(TNode<SwissNameDictionary> table,
+                                        TNode<Int32T> capacity);
+
   void StoreSwissNameDictionaryEnumToEntryMapping(
       TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
       TNode<IntPtrT> enum_index, TNode<Int32T> entry);
 
   TNode<Uint64T> LoadSwissNameDictionaryCtrlTableGroup(TNode<IntPtrT> address);
+
+  TNode<SwissNameDictionary> CopySwissNameDictionary(
+      TNode<SwissNameDictionary> original, Label* large_object_fallback);
 
  private:
   friend class CodeStubArguments;
