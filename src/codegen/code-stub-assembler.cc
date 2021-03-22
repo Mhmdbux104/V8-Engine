@@ -14899,6 +14899,62 @@ void CodeStubAssembler::StoreSwissNameDictionaryCapacity(
       table, SwissNameDictionary::CapacityOffset(), capacity);
 }
 
+TNode<Name> CodeStubAssembler::LoadSwissNameDictionaryKey(
+    TNode<SwissNameDictionary> dict, TNode<IntPtrT> index) {
+  Comment("[ LoadSwissNameDictionaryKey");
+
+  TNode<IntPtrT> offset = SwissNameDictionaryOffsetIntoDataTableMT(
+      dict, index, SwissNameDictionary::kDataTableKeyEntryIndex);
+
+  TNode<Object> key = UncheckedCast<Object>(
+      LoadFromObject(MachineType::AnyTagged(), dict, offset));
+
+  Comment(" LoadSwissNameDictionaryKey ]");
+
+  return CAST(key);
+}
+
+TNode<Uint8T> CodeStubAssembler::LoadSwissNameDictionaryPropertyDetails(
+    TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+    TNode<IntPtrT> entry) {
+  TNode<IntPtrT> offset = SwissNameDictionaryOffsetIntoPropertyDetailsTableMT(
+      table, capacity, entry);
+
+  return UncheckedCast<Uint8T>(
+      LoadFromObject(MachineType::Uint8(), table, offset));
+}
+
+void CodeStubAssembler::StoreSwissNameDictionaryPropertyDetails(
+    TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+    TNode<IntPtrT> entry, TNode<Uint8T> details) {
+  TNode<IntPtrT> offset = SwissNameDictionaryOffsetIntoPropertyDetailsTableMT(
+      table, capacity, entry);
+
+  StoreToObject(MachineRepresentation::kWord8, table, offset, details,
+                StoreToObjectWriteBarrier::kNone);
+}
+
+void CodeStubAssembler::StoreSwissNameDictionaryKeyAndValue(
+    TNode<SwissNameDictionary> dict, TNode<IntPtrT> index, TNode<Object> key,
+    TNode<Object> value) {
+  Comment("[ StoreSwissNameDictionaryKeyAndValue");
+
+  STATIC_ASSERT(SwissNameDictionary::kDataTableKeyEntryIndex == 0);
+  STATIC_ASSERT(SwissNameDictionary::kDataTableValueEntryIndex == 1);
+
+  TNode<IntPtrT> key_offset = SwissNameDictionaryOffsetIntoDataTableMT(
+      dict, index, SwissNameDictionary::kDataTableKeyEntryIndex);
+  StoreToObject(MachineRepresentation::kTagged, dict, key_offset, key,
+                StoreToObjectWriteBarrier::kFull);
+
+  TNode<IntPtrT> value_offset =
+      IntPtrAdd(key_offset, IntPtrConstant(kTaggedSize));
+  StoreToObject(MachineRepresentation::kTagged, dict, value_offset, value,
+                StoreToObjectWriteBarrier::kFull);
+
+  Comment("StoreSwissNameDictionaryKeyAndValue ]");
+}
+
 TNode<Uint64T> CodeStubAssembler::LoadSwissNameDictionaryCtrlTableGroup(
     TNode<IntPtrT> address) {
   TNode<RawPtrT> ptr = ReinterpretCast<RawPtrT>(address);
@@ -14931,5 +14987,53 @@ TNode<Uint64T> CodeStubAssembler::LoadSwissNameDictionaryCtrlTableGroup(
   return result;
 #endif
 }
+
+void CodeStubAssembler::SwissNameDictionarySetCtrl(
+    TNode<SwissNameDictionary> table, TNode<IntPtrT> capacity,
+    TNode<IntPtrT> entry, TNode<Uint8T> ctrl) {
+  CSA_ASSERT(this,
+             WordEqual(capacity, ChangeInt32ToIntPtr(
+                                     LoadSwissNameDictionaryCapacity(table))));
+  CSA_ASSERT(this, IntPtrLessThan(entry, capacity));
+  CSA_ASSERT(this,
+             WordEqual(capacity, ChangeInt32ToIntPtr(
+                                     LoadSwissNameDictionaryCapacity(table))));
+
+  TNode<IntPtrT> one = IntPtrConstant(1);
+  TNode<IntPtrT> offset = SwissNameDictionaryCtrlTableStartOffsetMT(capacity);
+
+  CSA_ASSERT(this,
+             WordEqual(FieldSliceSwissNameDictionaryCtrlTable(table).offset,
+                       IntPtrAdd(offset, one)));
+
+  TNode<IntPtrT> offset_entry = IntPtrAdd(offset, entry);
+  StoreToObject(MachineRepresentation::kWord8, table, offset_entry, ctrl,
+                StoreToObjectWriteBarrier::kNone);
+
+  TNode<IntPtrT> mask = IntPtrSub(capacity, one);
+  TNode<IntPtrT> group_width = IntPtrConstant(SwissNameDictionary::kGroupWidth);
+
+  // See SwissNameDictionary::SetCtrl for description of what's going on here.
+
+  // ((entry - Group::kWidth) & mask) + 1
+  TNode<IntPtrT> copy_entry_lhs =
+      IntPtrAdd(WordAnd(IntPtrSub(entry, group_width), mask), one);
+  // ((Group::kWidth - 1) & mask)
+  TNode<IntPtrT> copy_entry_rhs = WordAnd(IntPtrSub(group_width, one), mask);
+  TNode<IntPtrT> copy_entry = IntPtrAdd(copy_entry_lhs, copy_entry_rhs);
+  TNode<IntPtrT> offset_copy_entry = IntPtrAdd(offset, copy_entry);
+
+  // |entry| < |kGroupWidth| implies |copy_entry| == |capacity| + |entry|
+  CSA_ASSERT(this, Word32Or(IntPtrGreaterThanOrEqual(entry, group_width),
+                            WordEqual(copy_entry, IntPtrAdd(capacity, entry))));
+
+  // |entry| >= |kGroupWidth| implies |copy_entry| == |entry|
+  CSA_ASSERT(this, Word32Or(IntPtrLessThan(entry, group_width),
+                            WordEqual(copy_entry, entry)));
+
+  StoreToObject(MachineRepresentation::kWord8, table, offset_copy_entry, ctrl,
+                StoreToObjectWriteBarrier::kNone);
+}
+
 }  // namespace internal
 }  // namespace v8
