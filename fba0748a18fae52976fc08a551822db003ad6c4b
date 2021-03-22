@@ -51,6 +51,24 @@
       "parentUuid": "cf4630aa_9b6ea4d6",
       "revId": "fba0748a18fae52976fc08a551822db003ad6c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e80c5f5_f3fd5fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-22T09:03:31Z",
+      "side": 1,
+      "message": "I think we should keep the flag for easier testing. The flag enables/disables optimizations. Without the flag it would become more difficult to test signature-specific wrappers.",
+      "parentUuid": "cf4630aa_9b6ea4d6",
+      "revId": "fba0748a18fae52976fc08a551822db003ad6c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
