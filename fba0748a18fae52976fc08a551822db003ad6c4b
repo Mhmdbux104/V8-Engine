@@ -33,6 +33,24 @@
       "message": "Thanks. If this is generally compatible with d8 testing, consider adding it here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/clusterfuzz/v8_fuzz_flags.json;l\u003d1\n\nMaybe with 10%? Is this flag going to stay? Then we could add it as general clusterfuzz trial as well.",
       "revId": "fba0748a18fae52976fc08a551822db003ad6c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdc5eed_6712d0d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-22T09:02:40Z",
+      "side": 1,
+      "message": "Good idea, added it there, with 10% probability.\n\nAndreas, what do you think, how long-term is that flag? Is it worth adding a ClusterFuzz trial?",
+      "parentUuid": "cf4630aa_9b6ea4d6",
+      "revId": "fba0748a18fae52976fc08a551822db003ad6c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
