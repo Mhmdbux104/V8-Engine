@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a122e54_ca6c57dd",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-22T08:33:28Z",
+      "side": 1,
+      "message": "This comment is unnecessary, it\u0027s there on arm64 for CFI reasons.",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af73a69_d6177795",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-22T08:33:28Z",
+      "side": 1,
+      "message": "We no longer consider this a horrible hack, and the arm64 code no longer has this comment. Can you please check whether this port is based on the latest arm64 code?",
+      "range": {
+        "startLine": 1051,
+        "startChar": 2,
+        "endLine": 1051,
+        "endChar": 19
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd67d5c_05253aea",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-22T08:33:28Z",
+      "side": 1,
+      "message": "Similar to above, this TODO is already done on other ports.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 2,
+        "endLine": 1097,
+        "endChar": 21
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b015b2c4_1fb28097",
+        "filename": "src/baseline/riscv64/baseline-compiler-riscv64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-22T08:33:28Z",
+      "side": 1,
+      "message": "Removing this code doesn\u0027t resolve my question. If RISC-V has stack alignment, then we need this check -- otherwise, there\u0027s a bunch of other code that\u0027s unnecessary.",
+      "parentUuid": "27383317_4e58bf58",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "0bab08653f90c9447dee566dbcd9568e56d5e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2042d60_81d1cd3e",
         "filename": "src/codegen/riscv64/interface-descriptors-riscv64.cc",
         "patchSetId": 11
