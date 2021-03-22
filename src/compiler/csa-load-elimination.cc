@@ -107,8 +107,12 @@ inline bool IsPointerConstant(Node* node) {
 
 bool ObjectMayAlias(Node* a, Node* b) {
   if (a != b) {
-    if (IsFreshObject(b)) std::swap(a, b);
-    if (IsFreshObject(a) && (IsFreshObject(b) || IsPointerConstant(b))) {
+    if (NodeProperties::IsFreshObject(b)) std::swap(a, b);
+    if (NodeProperties::IsFreshObject(a) &&
+        (NodeProperties::IsFreshObject(b) ||
+         b->opcode() == IrOpcode::kParameter ||
+         b->opcode() == IrOpcode::kImmutableLoad ||
+         IrOpcode::IsConstantOpcode(b->opcode()))) {
       return false;
     }
   }
