@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28341b31_223af49f",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T16:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d7f3bc_803bebb3",
+      "range": {
+        "startLine": 739,
+        "startChar": 24,
+        "endLine": 739,
+        "endChar": 27
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27337cf8_878ae98d",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ad46a9_a96aa183",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T16:06:47Z",
+      "side": 1,
+      "message": "sorry, I overlooked the fact that there is a default argument.",
+      "parentUuid": "27337cf8_878ae98d",
+      "range": {
+        "startLine": 741,
+        "startChar": 56,
+        "endLine": 741,
+        "endChar": 66
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabf415d_0eefe6e2",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-03-22T10:23:34Z",
       "side": 1,
       "message": "What\u0027s the purpose of this explicit template?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 76
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d03b9f0_873eab87",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T16:06:47Z",
+      "side": 1,
+      "message": "That\u0027s the instantiation that is needed inside code-stub-assembler.cc. Should I move the definition of UnalignedLoad into code-assembler.h instead?",
+      "parentUuid": "cabf415d_0eefe6e2",
       "range": {
         "startLine": 747,
         "startChar": 0,
