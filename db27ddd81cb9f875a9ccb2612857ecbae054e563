@@ -33,6 +33,24 @@
       "message": "I\u0027ve found two places where it looks like we might overwrite an existing map\u0027s prototype. Could you double-check those:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/debug/debug-wasm-objects.cc;l\u003d118?q\u003dgetorcreatedebugproxymap\u0026ss\u003dchromium\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/js-function.cc;l\u003d498;drc\u003dce83ee3f482ef49409bf97c28dd28cd8da8072c7;bpv\u003d1;bpt\u003d1",
       "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16a323f_72b7be33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-22T15:57:14Z",
+      "side": 1,
+      "message": "I think both cases are fine. Reasons below.\n\nFor the WASM one, the method instantiates a function `fun`, get its initial_map and set the prototype as null. At this point, the background thread will not see neither the function nor the map. We then return the map and we use it on NewJSObjectFromMap on both call sites. I think the only way the background thread could see that map is through the newly created JSObject, which would have its own synchronization.\n\nOn JSFunction::SetInitialMap, we set the prototype before setting the map into the JSObject, which is a almost always a newly created map. In this particular case where we do not create a new map (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/map.cc;l\u003d2162;drc\u003dce83ee3f482ef49409bf97c28dd28cd8da8072c7) we pass the map\u0027s prototype as a parameter so it will not get updated.",
+      "parentUuid": "b2ce87f4_39e8fc12",
+      "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
