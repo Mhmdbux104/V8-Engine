@@ -33,6 +33,92 @@
       "message": "Santiago, PTAL @ src/compiler/*",
       "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2e555e_23d0ff2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-22T10:23:34Z",
+      "side": 1,
+      "message": "Looks good! Some comments below",
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d7f3bc_803bebb3",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-22T10:23:34Z",
+      "side": 1,
+      "message": "inline in the only use site below",
+      "range": {
+        "startLine": 739,
+        "startChar": 24,
+        "endLine": 739,
+        "endChar": 27
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27337cf8_878ae98d",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-22T10:23:34Z",
+      "side": 1,
+      "message": "What do you mean by irrelevant here? If it\u0027s the same for false or true, why not leave the default value of true?",
+      "range": {
+        "startLine": 741,
+        "startChar": 56,
+        "endLine": 741,
+        "endChar": 66
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabf415d_0eefe6e2",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-22T10:23:34Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this explicit template?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 76
+      },
+      "revId": "68d77fe04bd4efc7cb59517ec6082d3de104fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
