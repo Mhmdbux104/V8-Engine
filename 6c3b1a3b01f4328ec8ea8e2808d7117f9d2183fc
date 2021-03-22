@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd72a249_66cd5860",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T19:21:14Z",
+      "side": 1,
+      "message": "Please first check that this is a kCallBuiltinPointer call descriptor.",
+      "revId": "6c3b1a3b01f4328ec8ea8e2808d7117f9d2183fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

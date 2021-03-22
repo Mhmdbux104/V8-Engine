@@ -86,6 +86,24 @@
       "parentUuid": "52cecafc_b5949b25",
       "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b9188_d834a718",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T19:21:14Z",
+      "side": 1,
+      "message": "If it\u0027s not too hard please add a test for this. I could imagine someone adding that builtin to the list in a few months.",
+      "parentUuid": "4f8840a2_4fbcea14",
+      "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
