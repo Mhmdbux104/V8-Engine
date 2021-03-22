@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0544925_b1620946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-22T09:25:03Z",
+      "side": 1,
+      "message": "According to our perf investigations, with this change, we no longer incur significant performance penalties from having ETW on by default. Indeed, the only overhead we now have is un/registering the ETW provider. All other work (turning on the interpreted stacks + hooking up the code_event_handler) is triggered if and only if a ETW recorder is actively running.\n\nWe want to toggle the build flag as changing it on our end would mean committing a downstream change, and we have little infra to handle that. We want to toggle the runtime flag because the main scenario in mind is to collect telemetry from regular users via Edge Feedback or opting into Telemetry.\n\nWhich binary would be most indicative for comparison? I built x64.debug and x64.release; for both of them, there is no change in d8.exe size (729kb and 15088kb, respectively).",
+      "parentUuid": "bd5faa1f_e69001cf",
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535129a3_03ba040f",
