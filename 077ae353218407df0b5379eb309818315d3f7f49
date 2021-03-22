@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbd8bb8_7dd4db7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-22T15:11:59Z",
+      "side": 1,
+      "message": "LGTM with a (repeated) nit and a question.",
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ab8568_8e52603c",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-22T15:11:59Z",
+      "side": 1,
+      "message": "You can forward-declare `class Handle;`, so you don\u0027t need the #include.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39316047_04827678",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-22T15:11:59Z",
+      "side": 1,
+      "message": "Does user code have a chance to run before this is executed? If yes, there could be a throwing getter on the \"Exception\" property, in which case `FromMaybe(true)` would be the safer choice. If no, using `ToChecked` is fine.",
+      "range": {
+        "startLine": 2325,
+        "startChar": 60,
+        "endLine": 2325,
+        "endChar": 69
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b409d51f_672740a8",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-22T15:11:59Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
