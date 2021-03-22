@@ -51,6 +51,24 @@
       "parentUuid": "b2ce87f4_39e8fc12",
       "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c4fdb9_17d5bd46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T17:05:03Z",
+      "side": 1,
+      "message": "In the Wasm case, how do you know the initial_map isn\u0027t already visible to the compiler thread? Is it fresh?\n\nIn the other case: I see, thanks!",
+      "parentUuid": "a16a323f_72b7be33",
+      "revId": "db27ddd81cb9f875a9ccb2612857ecbae054e563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
