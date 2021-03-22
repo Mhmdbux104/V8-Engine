@@ -16,6 +16,23 @@
       "message": "PTAL. \n\nThanks,\nMythri",
       "revId": "c47608f1e4a9d99ef3fe2940f5f07c14c638e479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6629169b_5b2587bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-22T15:42:15Z",
+      "side": 1,
+      "message": "LGTM thanks.",
+      "revId": "c47608f1e4a9d99ef3fe2940f5f07c14c638e479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
