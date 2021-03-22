@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c56254_c9a5a34f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d53b562_5bd9ce70",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d7f57c2_655ffc47",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-19T09:20:19Z",
       "side": 1,
       "message": "Nit: remove empty line",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dbac1e_9086113b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d7f57c2_655ffc47",
       "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307d3745_18ef2f13",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893fba6d_374c4c69",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e4795e_6d752b0e",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-03-19T09:20:19Z",
       "side": 1,
       "message": "Nit: please remove empty line",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e22cfcf_e0c50d50",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e4795e_6d752b0e",
       "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a29f9b2_e10f6478",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01a939b_9d53b8dd",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53834369_da6e5ad2",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-03-19T09:20:19Z",
       "side": 1,
       "message": "That\u0027s redundant with the ToHandleChecked below.",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fa221d_65b2775b",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53834369_da6e5ad2",
       "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85313f2_37adebdf",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc41e814_e93d409e",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44b4b75c_bc2e51c1",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-03-19T09:20:19Z",
       "side": 1,
       "message": "Nit:\nJSObjectRef holder(broker(), access_info.holder().ToHandleChecked());",
+      "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c604d89_1b8754d7",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-22T10:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b4b75c_bc2e51c1",
       "revId": "bc68e1dfc37772a39a99db55bdfdf974a0d70b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
