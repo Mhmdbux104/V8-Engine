@@ -531,6 +531,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 #define TORQUE_CAST(x) ca_.Cast(x)
 #endif
 
+// FIXME: actually used?
+#define CAST_TO(x, Type) static_cast<TNode<Type>>(CAST(x))
+
 #ifdef DEBUG
   void GenerateCheckMaybeObjectIsObject(TNode<MaybeObject> node,
                                         const char* location);
@@ -789,6 +792,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // Load a value from the root array.
   TNode<Object> LoadRoot(RootIndex root_index);
 
+  template <typename Type>
+  TNode<Type> UnalignedLoad(TNode<RawPtrT> base, TNode<IntPtrT> offset);
+
   // Store value to raw memory location.
   void Store(Node* base, Node* value);
   void Store(Node* base, Node* offset, Node* value);
@@ -1002,6 +1008,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   TNode<Uint32T> Uint32Add(TNode<Uint32T> left, TNode<Uint32T> right) {
     return Unsigned(Int32Add(static_cast<TNode<Word32T>>(left),
+                             static_cast<TNode<Word32T>>(right)));
+  }
+
+  TNode<Uint32T> Uint32Sub(TNode<Uint32T> left, TNode<Uint32T> right) {
+    return Unsigned(Int32Sub(static_cast<TNode<Word32T>>(left),
                              static_cast<TNode<Word32T>>(right)));
   }
 

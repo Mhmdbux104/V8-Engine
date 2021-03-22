@@ -110,6 +110,11 @@ struct BoolT : Word32T {};
 template <class T1, class T2>
 struct PairT {};
 
+// struct Simd128T {
+//   static constexpr MachineType kMachineType = MachineType::Simd128();
+// };
+// struct I16x8T : Simd128T {};
+
 inline constexpr MachineType CommonMachineType(MachineType type1,
                                                MachineType type2) {
   return (type1 == type2) ? type1
