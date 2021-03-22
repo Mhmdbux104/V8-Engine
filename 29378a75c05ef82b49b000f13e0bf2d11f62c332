@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02574e4f_355530e6",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-22T09:49:15Z",
+      "side": 1,
+      "message": "I see what you mean: there will be collisions if we use the script map in its current state. I think making per-isolate providers was a mistake, more on that in the Unregister() thread (reading the TraceLogging API, the intended usage is for an ETW provider to be global).\n\nSo in order to avoid the collisions, I\u0027ll add an additional layer in the map to differentiate the scripts by isolate.",
+      "parentUuid": "535129a3_03ba040f",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3f87369_e7d30c47",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 3
@@ -72,6 +96,30 @@
       "writtenOn": "2021-03-21T11:22:40Z",
       "side": 1,
       "message": "Shouldn\u0027t we unregister per isolate as well?\nOtherwise we have asymmetric registration and unregistration.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76baaacf_5a8e6385",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-22T09:49:15Z",
+      "side": 1,
+      "message": "This made me realize that I have some faulty logic in registering the provider, as it should have been registered globally and not per-provider. Can you please let me know if the following behaviour is possible? In particular the part about finding all active isolates and listening for new isolates to be created.\n\nRegister the ETW provider globally with the callback function.\nWhen the ETW recorder triggers the provider:\n - turn on the FLAG_intepreted_frames_native_stack flag\n - gather all current isolates and SetCodeEventHandler for them\n - listen for new isolates and SetCodeEventHandler for them",
+      "parentUuid": "b3f87369_e7d30c47",
       "range": {
         "startLine": 35,
         "startChar": 5,
