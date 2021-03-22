@@ -12,6 +12,7 @@
 // The feature flags are declared in their own header.
 #include "src/base/enum-set.h"
 #include "src/base/macros.h"
+#include "src/handles/handles.h"
 #include "src/wasm/wasm-feature-flags.h"
 
 // All features, including features that do not have flags.
@@ -57,6 +58,8 @@ class WasmFeatures : public base::EnumSet<WasmFeature> {
   static inline constexpr WasmFeatures ForAsmjs();
   static WasmFeatures FromFlags();
   static V8_EXPORT_PRIVATE WasmFeatures FromIsolate(Isolate*);
+  static V8_EXPORT_PRIVATE WasmFeatures FromContext(Isolate*,
+                                                    Handle<Context> context);
 };
 
 // static
