@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a746a39b_dd37d1dd",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T13:48:49Z",
+      "side": 1,
+      "message": "Why this condition here and in the other case?",
+      "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cecafc_b5949b25",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-22T13:48:49Z",
+      "side": 1,
+      "message": "Sorry I missed this last time: WasmAllocateFixedArray can return the canonical empty fixed array so the result is not guaranteed to be fresh. Didn\u0027t look into the others, there may be a similar special case.",
+      "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
