@@ -50,6 +50,24 @@
       "message": "Can we use the new overload that takes a frame parameter here? I assume this was the intent, otherwise splitting {DeadBreakpoint} seems unnecessary.",
       "revId": "7a94005bbe3a0275068de7ac279e6cd57ce1b4c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75effd40_cee2318b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-03-22T13:05:39Z",
+      "side": 1,
+      "message": "Oh, yes, this was meant to use the new method, to avoid the stack walk, because we already know the exact frame we want to replace.\nFixed. And also removed the unused Isolate parameter.",
+      "parentUuid": "b3a5d7e1_610c2029",
+      "revId": "7a94005bbe3a0275068de7ac279e6cd57ce1b4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
