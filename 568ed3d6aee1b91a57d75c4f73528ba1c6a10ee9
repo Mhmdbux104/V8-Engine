@@ -50,6 +50,23 @@
       "message": "src/execution LGTM.",
       "revId": "568ed3d6aee1b91a57d75c4f73528ba1c6a10ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d73f9a_fe39ce3a",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-03-22T16:51:20Z",
+      "side": 1,
+      "message": "Thanks for splitting the test, I like this organization of tests. Not in this change, but possibly in a follow up does it make sense to move other helper functions to this file too - at least the F32x4BinOp, I see why this one was moved, but as we\u0027re including this file anyway, we can keep them consistent - i.e not having to look in different files for Unop/Binop utils for example.",
+      "revId": "568ed3d6aee1b91a57d75c4f73528ba1c6a10ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
