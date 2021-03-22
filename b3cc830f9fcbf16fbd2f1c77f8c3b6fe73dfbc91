@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59e3ccac_da1c6bfe",
+        "filename": "src/compiler/loop-unrolling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T06:54:00Z",
+      "side": 1,
+      "message": "The effect graph changes due to the introduction of ImmutableLoad, so this section would have to be changed anyway, so I took the opportunity to improve its robustness a little. Do you think it is ok if I just mention it in the CL description?",
+      "parentUuid": "1ee684f2_db20faa5",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33a683a3_cc74a973",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 3
@@ -65,6 +83,30 @@
       "writtenOn": "2021-03-19T17:49:45Z",
       "side": 1,
       "message": "I wonder if it would make sense at some point to just extend the LoadRepresentation with a flag instead of adding a new opcode. By now we have kLoad, kProtectedLoad, kPoisenedLoad, kUnalignedLoad, and kImmutableLoad, which are mostly treated exactly the same. This refactoring would not have to be part of this CL though.\n\nneis@ What do you think?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1aed51_7d6bb0d0",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T06:54:00Z",
+      "side": 1,
+      "message": "The problem is that ImmutableLoad in particular has a different graph structure that the other loads, i.e. no effect or control dependencies.",
+      "parentUuid": "33a683a3_cc74a973",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4d263e_af7ee421",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T06:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c25f87a_2876161b",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b167e06_e717ee0f",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1431cd25_cb5b798e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T06:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b167e06_e717ee0f",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95b4776_3666d1bf",
@@ -122,6 +200,24 @@
       "writtenOn": "2021-03-19T17:49:45Z",
       "side": 1,
       "message": "Also tables can grow, so loads of table fields may not be candidates for immutable loads.",
+      "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14718f3f_3558e3e4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3351,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-22T06:54:00Z",
+      "side": 1,
+      "message": "I believe that table fields do not get loaded immutably, but rather just tables themselves. Otherwise can you point me to the code in question? Also, can you please confirm that other LOAD_INSTANCE_FIELD invocations are indeed valid with regards to immutability?",
+      "parentUuid": "f95b4776_3666d1bf",
       "revId": "b3cc830f9fcbf16fbd2f1c77f8c3b6fe73dfbc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
