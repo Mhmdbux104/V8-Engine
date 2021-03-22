@@ -423,14 +423,16 @@ void WebSnapshotSerializer::WriteValue(Handle<Object> object,
 
 WebSnapshotDeserializer::WebSnapshotDeserializer(v8::Isolate* isolate)
     : WebSnapshotSerializerDeserializer(
-          reinterpret_cast<v8::internal::Isolate*>(isolate)) {}
+          reinterpret_cast<v8::internal::Isolate*>(isolate)),
+      deserialized_(false) {}
 
 bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
                                              size_t buffer_size) {
-  if (strings_.size() > 0) {
+  if (deserialized_) {
     Throw("Web snapshot: Can't reuse WebSnapshotDeserializer");
     return false;
   }
+  deserialized_ = true;
 
   // TODO(v8:11525): Add RuntimeCallStats.
   base::ElapsedTimer timer;
@@ -438,7 +440,6 @@ bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
     timer.Start();
   }
 
-  HandleScope scope(isolate_);
   size_t ix = 0;
   DeserializeStrings(data, ix, buffer_size);
   DeserializeMaps(data, ix, buffer_size);
@@ -461,14 +462,36 @@ bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
   return !has_error();
 }
 
+size_t WebSnapshotDeserializer::string_count() const {
+  return strings_.is_null() ? 0 : strings_->length();
+}
+
+size_t WebSnapshotDeserializer::map_count() const {
+  return maps_.is_null() ? 0 : maps_->length();
+}
+
+size_t WebSnapshotDeserializer::context_count() const {
+  return contexts_.is_null() ? 0 : contexts_->length();
+}
+
+size_t WebSnapshotDeserializer::function_count() const {
+  return functions_.is_null() ? 0 : functions_->length();
+}
+
+size_t WebSnapshotDeserializer::object_count() const {
+  return objects_.is_null() ? 0 : objects_->length();
+}
+
 void WebSnapshotDeserializer::DeserializeStrings(const uint8_t* data,
                                                  size_t& ix, size_t size) {
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t count;
-  if (!deserializer.ReadUint32(&count)) {
+  if (!deserializer.ReadUint32(&count) || count > kMaxItemCount) {
     Throw("Web snapshot: Malformed string table");
     return;
   }
+  DCHECK_LE(kMaxItemCount, FixedArray::kMaxLength);
+  strings_ = isolate_->factory()->NewFixedArray(count);
   for (uint32_t i = 0; i < count; ++i) {
     // TODO(v8:11525): Read strings as UTF-8.
     MaybeHandle<String> maybe_string = deserializer.ReadOneByteString();
@@ -477,34 +500,44 @@ void WebSnapshotDeserializer::DeserializeStrings(const uint8_t* data,
       Throw("Web snapshot: Malformed string");
       return;
     }
-    strings_.emplace_back(string);
+    strings_->set(i, *string);
   }
   ix = deserializer.position_ - data;
 }
 
 Handle<String> WebSnapshotDeserializer::ReadString(
     ValueDeserializer& deserializer, bool internalize) {
+  DCHECK(!strings_->is_null());
   uint32_t string_id;
-  if (!deserializer.ReadUint32(&string_id) || string_id >= strings_.size()) {
+  if (!deserializer.ReadUint32(&string_id) ||
+      string_id >= static_cast<uint32_t>(strings_->length())) {
     Throw("Web snapshot: malformed string id\n");
     return isolate_->factory()->empty_string();
   }
-  Handle<String> string = strings_[string_id];
+  Handle<String> string =
+      handle(String::cast(strings_->get(string_id)), isolate_);
   if (internalize && !string->IsInternalizedString()) {
     string = isolate_->factory()->InternalizeString(string);
-    strings_[string_id] = string;
+    strings_->set(string_id, *string);
   }
   return string;
 }
 
 void WebSnapshotDeserializer::DeserializeMaps(const uint8_t* data, size_t& ix,
                                               size_t size) {
+  if (has_error()) {
+    return;
+  }
+  // If there was no error, we know strings_ have been filled correctly.
+  DCHECK(!strings_.is_null());
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t map_count;
-  if (!deserializer.ReadUint32(&map_count)) {
+  if (!deserializer.ReadUint32(&map_count) || map_count > kMaxItemCount) {
     Throw("Web snapshot: Malformed shape table");
     return;
   }
+  DCHECK_LE(kMaxItemCount, FixedArray::kMaxLength);
+  maps_ = isolate_->factory()->NewFixedArray(map_count);
   for (uint32_t i = 0; i < map_count; ++i) {
     uint32_t property_count;
     if (!deserializer.ReadUint32(&property_count)) {
@@ -535,25 +568,31 @@ void WebSnapshotDeserializer::DeserializeMaps(const uint8_t* data, size_t& ix,
         JS_OBJECT_TYPE, JSObject::kHeaderSize * kTaggedSize, HOLEY_ELEMENTS, 0);
     map->InitializeDescriptors(isolate_, *descriptors);
 
-    maps_.emplace_back(map);
+    maps_->set(i, *map);
   }
   ix = deserializer.position_ - data;
 }
 
 void WebSnapshotDeserializer::DeserializeContexts(const uint8_t* data,
                                                   size_t& ix, size_t size) {
+  if (has_error()) {
+    return;
+  }
+  // If there was no error, we know strings_ have been filled correctly.
+  DCHECK(!strings_.is_null());
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t count;
-  if (!deserializer.ReadUint32(&count)) {
+  if (!deserializer.ReadUint32(&count) || count > kMaxItemCount) {
     Throw("Web snapshot: Malformed context table");
     return;
   }
+  DCHECK_LE(kMaxItemCount, FixedArray::kMaxLength);
+  contexts_ = isolate_->factory()->NewFixedArray(count);
   for (uint32_t i = 0; i < count; ++i) {
     uint32_t parent_context_id;
     // Parent context is serialized before child context. Note: not >= on
     // purpose, we're going to subtract 1 later.
-    if (!deserializer.ReadUint32(&parent_context_id) ||
-        parent_context_id > contexts_.size()) {
+    if (!deserializer.ReadUint32(&parent_context_id) || parent_context_id > i) {
       Throw("Web snapshot: Malformed context");
       return;
     }
@@ -569,7 +608,8 @@ void WebSnapshotDeserializer::DeserializeContexts(const uint8_t* data,
 
     Handle<Context> parent_context;
     if (parent_context_id > 0) {
-      parent_context = contexts_[parent_context_id - 1];
+      parent_context = handle(
+          Context::cast(contexts_->get(parent_context_id - 1)), isolate_);
       scope_info->set_outer_scope_info(parent_context->scope_info());
     } else {
       parent_context = handle(isolate_->context(), isolate_);
@@ -577,7 +617,7 @@ void WebSnapshotDeserializer::DeserializeContexts(const uint8_t* data,
 
     Handle<Context> context =
         isolate_->factory()->NewFunctionContext(parent_context, scope_info);
-    contexts_.emplace_back(context);
+    contexts_->set(i, *context);
 
     const int context_local_base = ScopeInfo::kVariablePartIndex;
     const int context_local_info_base = context_local_base + variable_count;
@@ -653,17 +693,25 @@ Handle<ScopeInfo> WebSnapshotDeserializer::CreateScopeInfo(
 
 void WebSnapshotDeserializer::DeserializeFunctions(const uint8_t* data,
                                                    size_t& ix, size_t size) {
+  if (has_error()) {
+    return;
+  }
+  // If there was no error, we know strings_ and contexts_ have been filled
+  // correctly.
+  DCHECK(!strings_.is_null());
+  DCHECK(!contexts_.is_null());
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t count;
-  if (!deserializer.ReadUint32(&count)) {
+  if (!deserializer.ReadUint32(&count) || count > kMaxItemCount) {
     Throw("Web snapshot: Malformed function table");
     return;
   }
+  functions_ = isolate_->factory()->NewFixedArray(count);
   for (uint32_t i = 0; i < count; ++i) {
     uint32_t context_id;
     // Note: > (not >= on purpose, we will subtract 1).
     if (!deserializer.ReadUint32(&context_id) ||
-        context_id > contexts_.size()) {
+        context_id > static_cast<uint32_t>(contexts_->length())) {
       Throw("Web snapshot: Malformed function");
       return;
     }
@@ -697,31 +745,40 @@ void WebSnapshotDeserializer::DeserializeFunctions(const uint8_t* data,
         Factory::JSFunctionBuilder(isolate_, shared, isolate_->native_context())
             .Build();
     if (context_id > 0) {
-      DCHECK_LT(context_id - 1, contexts_.size());
-      Handle<Context> context = contexts_[context_id - 1];
-      function->set_context(*context);
-      shared->set_outer_scope_info(context->scope_info());
+      DCHECK_LT(context_id - 1, contexts_->length());
+      // Guards raw pointer "context" below.
+      DisallowHeapAllocation no_heap_access;
+      Context context = Context::cast(contexts_->get(context_id - 1));
+      function->set_context(context);
+      shared->set_outer_scope_info(context.scope_info());
     }
-    functions_.emplace_back(function);
+    functions_->set(i, *function);
   }
   ix = deserializer.position_ - data;
 }
 
 void WebSnapshotDeserializer::DeserializeObjects(const uint8_t* data,
                                                  size_t& ix, size_t size) {
+  if (has_error()) {
+    return;
+  }
+  // If there was no error, we know maps_ has been filled correctly.
+  DCHECK(!maps_.is_null());
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t object_count;
-  if (!deserializer.ReadUint32(&object_count)) {
+  if (!deserializer.ReadUint32(&object_count) || object_count > kMaxItemCount) {
     Throw("Web snapshot: Malformed objects table");
     return;
   }
-  for (size_t i = 0; i < object_count; ++i) {
+  objects_ = isolate_->factory()->NewFixedArray(object_count);
+  for (size_t object_ix = 0; object_ix < object_count; ++object_ix) {
     uint32_t map_id;
-    if (!deserializer.ReadUint32(&map_id) || map_id >= maps_.size()) {
+    if (!deserializer.ReadUint32(&map_id) ||
+        map_id >= static_cast<uint32_t>(maps_->length())) {
       Throw("Web snapshot: Malformed object");
       return;
     }
-    Handle<Map> map = maps_[map_id];
+    Handle<Map> map = handle(Map::cast(maps_->get(map_id)), isolate_);
     Handle<DescriptorArray> descriptors =
         handle(map->instance_descriptors(kRelaxedLoad), isolate_);
     int no_properties = map->NumberOfOwnDescriptors();
@@ -744,32 +801,39 @@ void WebSnapshotDeserializer::DeserializeObjects(const uint8_t* data,
         // TODO(v8:11525): Support this case too.
         UNREACHABLE();
       }
-
       property_array->set(i, *value);
     }
     Handle<JSObject> object = isolate_->factory()->NewJSObjectFromMap(map);
     object->set_raw_properties_or_hash(*property_array);
-    objects_.emplace_back(object);
+    objects_->set(static_cast<int>(object_ix), *object);
   }
   ix = deserializer.position_ - data;
 }
 
 void WebSnapshotDeserializer::DeserializeExports(const uint8_t* data,
                                                  size_t& ix, size_t size) {
+  if (has_error()) {
+    return;
+  }
+  // If there was no error, we know strings_ and objects_ have been filled
+  // correctly.
+  DCHECK(!strings_.is_null());
+  DCHECK(!objects_.is_null());
   ValueDeserializer deserializer(isolate_, &data[ix], size - ix);
   uint32_t count;
-  if (!deserializer.ReadUint32(&count)) {
+  if (!deserializer.ReadUint32(&count) || count > kMaxItemCount) {
     Throw("Web snapshot: Malformed export table");
     return;
   }
   for (uint32_t i = 0; i < count; ++i) {
     Handle<String> export_name = ReadString(deserializer, true);
     uint32_t object_id = 0;
-    if (!deserializer.ReadUint32(&object_id) || object_id >= objects_.size()) {
+    if (!deserializer.ReadUint32(&object_id) ||
+        object_id >= static_cast<uint32_t>(objects_->length())) {
       Throw("Web snapshot: Malformed export");
       return;
     }
-    Handle<Object> exported_object = objects_[object_id];
+    Handle<Object> exported_object = handle(objects_->get(object_id), isolate_);
 
     // Check for the correctness of the snapshot (thus far) before producing
     // something observable. TODO(v8:11525): Strictly speaking, we should
@@ -806,25 +870,25 @@ void WebSnapshotDeserializer::ReadValue(ValueDeserializer& deserializer,
     }
     case ValueType::OBJECT_ID:
       uint32_t object_id;
-      if (!deserializer.ReadUint32(&object_id) ||
-          object_id >= objects_.size()) {
+      if (!deserializer.ReadUint32(&object_id) || objects_.is_null() ||
+          object_id >= static_cast<uint32_t>(objects_->length())) {
         // TODO(v8:11525): Handle circular references + contexts referencing
         // objects.
         Throw("Web snapshot: Malformed variable");
         return;
       }
-      value = objects_[object_id];
+      value = handle(objects_->get(object_id), isolate_);
       representation = Representation::Tagged();
       break;
     case ValueType::FUNCTION_ID:
       // TODO(v8:11525): Handle contexts referencing functions.
       uint32_t function_id;
-      if (!deserializer.ReadUint32(&function_id) ||
-          function_id >= functions_.size()) {
+      if (!deserializer.ReadUint32(&function_id) || functions_.is_null() ||
+          function_id >= static_cast<uint32_t>(functions_->length())) {
         Throw("Web snapshot: Malformed object property");
         return;
       }
-      value = functions_[function_id];
+      value = handle(functions_->get(function_id), isolate_);
       representation = Representation::Tagged();
       break;
     default:

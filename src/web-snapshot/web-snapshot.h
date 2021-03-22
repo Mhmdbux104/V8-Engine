@@ -35,10 +35,17 @@ struct WebSnapshotData {
 
 class WebSnapshotSerializerDeserializer {
  public:
-  bool has_error() const { return error_message_ != nullptr; }
+  inline bool has_error() const { return error_message_ != nullptr; }
   const char* error_message() const { return error_message_; }
 
   enum ValueType : uint8_t { STRING_ID, OBJECT_ID, FUNCTION_ID };
+
+  // The maximum count of items for each value type (strings, objects etc.)
+  static const uint32_t kMaxItemCount =
+      static_cast<uint32_t>(FixedArray::kMaxLength);
+  // This ensures indices and lengts can be converted between uint32_t and int
+  // without problems:
+  STATIC_ASSERT(kMaxItemCount < std::numeric_limits<int32_t>::max());
 
  protected:
   explicit WebSnapshotSerializerDeserializer(Isolate* isolate)
@@ -125,12 +132,12 @@ class V8_EXPORT WebSnapshotDeserializer
   explicit WebSnapshotDeserializer(v8::Isolate* v8_isolate);
   bool UseWebSnapshot(const uint8_t* data, size_t buffer_size);
 
-  // For inspecting the state after taking a snapshot.
-  size_t string_count() const { return strings_.size(); }
-  size_t map_count() const { return maps_.size(); }
-  size_t context_count() const { return contexts_.size(); }
-  size_t function_count() const { return functions_.size(); }
-  size_t object_count() const { return objects_.size(); }
+  // For inspecting the state after deserializing a snapshot.
+  size_t string_count() const;
+  size_t map_count() const;
+  size_t context_count() const;
+  size_t function_count() const;
+  size_t object_count() const;
 
  private:
   WebSnapshotDeserializer(const WebSnapshotDeserializer&) = delete;
@@ -148,12 +155,12 @@ class V8_EXPORT WebSnapshotDeserializer
   void ReadValue(ValueDeserializer& deserializer, Handle<Object>& value,
                  Representation& representation);
 
-  // TODO(v8:11525): Make these FixedArrays.
-  std::vector<Handle<String>> strings_;
-  std::vector<Handle<Map>> maps_;
-  std::vector<Handle<Context>> contexts_;
-  std::vector<Handle<JSFunction>> functions_;
-  std::vector<Handle<JSObject>> objects_;
+  Handle<FixedArray> strings_;
+  Handle<FixedArray> maps_;
+  Handle<FixedArray> contexts_;
+  Handle<FixedArray> functions_;
+  Handle<FixedArray> objects_;
+  bool deserialized_ : 1;
 };
 
 }  // namespace internal
