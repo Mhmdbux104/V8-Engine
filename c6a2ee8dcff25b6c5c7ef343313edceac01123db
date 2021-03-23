@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5020c2a6_8557fa9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T10:50:41Z",
+      "side": 1,
+      "message": "Thanks for the swift response, Georg! PTAL again, thanks.",
+      "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
