@@ -16,6 +16,46 @@
       "message": "Leszek, PTAL again if this still looks good.\nAdded the arm port (PS #13) and adapted the builtins to handle kFunctionEntryBytecodeOffset (PS #12), now that it is not implicitly handled by the BytecodeOffsetIterator anymore.",
       "revId": "9057658a997cf0c75753ed3266554b6d30723292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f8c397_299409f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T13:33:29Z",
+      "side": 1,
+      "message": "Looks good! One comment about JumpTarget, otherwise lgtm (and if there\u0027s a subtlety regarding JumpTarget that I\u0027m not seeing, also lgtm)",
+      "revId": "9057658a997cf0c75753ed3266554b6d30723292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3db838_1ee0893b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T13:33:29Z",
+      "side": 1,
+      "message": "I think this will emit multiple btis for things that are existing jump targets; if possible, I think it would be good to add this as an \"else\" for `if (labels_[offset])` in VisitSingleBytecode. We could move AddPosition from the GenerateCode loop to VisitSingleBytecode too, if the idea is to keep AddPosition and JumpTarget close to each other.",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "9057658a997cf0c75753ed3266554b6d30723292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
