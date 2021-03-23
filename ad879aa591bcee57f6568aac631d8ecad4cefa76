@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5cb8a7_769e416a",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T13:23:13Z",
+      "side": 1,
+      "message": "I don\u0027t think we have proper support for dynamically enabling this flag.\n\nAny previously compiled functions will not have the unique native entry point (copied interpreter entry trampoline). This means you\u0027ll only get proper names for functions that are compiled after you switched FLAG_interpreted_frames_native_stack.\n\nThe only way I see this happening would be to do a complete heap-walk, find all existing interpreted functions and assign a copied interpreter entry trampoline.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "ad879aa591bcee57f6568aac631d8ecad4cefa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
