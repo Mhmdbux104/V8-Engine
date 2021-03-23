@@ -16,6 +16,24 @@
       "message": "Please first check that this is a kCallBuiltinPointer call descriptor.",
       "revId": "6c3b1a3b01f4328ec8ea8e2808d7117f9d2183fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186bbff0_08fe3086",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-23T10:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd72a249_66cd5860",
+      "revId": "6c3b1a3b01f4328ec8ea8e2808d7117f9d2183fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

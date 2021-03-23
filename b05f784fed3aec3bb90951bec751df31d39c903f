@@ -104,6 +104,24 @@
       "parentUuid": "4f8840a2_4fbcea14",
       "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d5faba_cbb9de0c",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-23T10:39:17Z",
+      "side": 1,
+      "message": "As discussed, I added a comment instead.",
+      "parentUuid": "e69b9188_d834a718",
+      "revId": "b05f784fed3aec3bb90951bec751df31d39c903f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
