@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66226d9b_3c849e1d",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Do you mean expose 2 functions, e.g. add_all and add_all_with_floats?",
+      "parentUuid": "f719f4a5_9701cefb",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81c59a21_05865512",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 14
@@ -246,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d16d0c_23376de4",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Added undefined for the missing arguments.",
+      "parentUuid": "57dcbc00_9ecf3bfe",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e117133_fefeae14",
@@ -374,6 +416,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00a754f_c2a1de8b",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a687b8_bcc45ba2",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd72bd4e_5449c934",
@@ -387,6 +453,30 @@
       "writtenOn": "2021-03-23T11:01:52Z",
       "side": 1,
       "message": "Could you also set some fields on the FastCApiObject and add simple fast-api getters?\n\nSo we have an easy check to se whether we deal with the right object.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0d504b_61bffe86",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Added an instance property `supports_fp_params`, but it doesn\u0027t have a fast callback. Is that enough?",
+      "parentUuid": "dd72bd4e_5449c934",
       "range": {
         "startLine": 159,
         "startChar": 0,

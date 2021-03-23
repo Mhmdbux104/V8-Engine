@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d23650b9_b9b77dd7",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Added signature to the exposed accessors, thanks! PTAL again.",
+      "parentUuid": "84d07dbf_73296f95",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21847d5f_bf0c6b8f",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 15
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-23T11:01:52Z",
       "side": 1,
       "message": "Can you add explicit test results?\nYou\u0027ll easily hide a systematic bug in the tests this way.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a8dc30_8f0fb3e5",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-23T16:53:03Z",
+      "side": 1,
+      "message": "Good idea, thanks! Stored the result as a plain JS addition of the arguments.",
+      "parentUuid": "21847d5f_bf0c6b8f",
       "range": {
         "startLine": 25,
         "startChar": 0,
