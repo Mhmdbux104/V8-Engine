@@ -33,6 +33,23 @@
       "message": "Please add chromium:1184929",
       "revId": "2888224fa494099fb013e6a704c1075a5e545330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4b9ee4_9633a9db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-23T16:38:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2888224fa494099fb013e6a704c1075a5e545330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
