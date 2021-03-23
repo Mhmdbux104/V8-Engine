@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4015862a_316bbeab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-23T12:55:28Z",
+      "side": 1,
+      "message": "With Leszek\u0027s comments addressed, looking good from my point of view.",
+      "revId": "1b757cafadeb26a67cfd676f7dd3c572ae92713d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
