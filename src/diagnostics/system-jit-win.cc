@@ -6,10 +6,12 @@
 
 #include "src/base/logging.h"
 #include "src/diagnostics/system-jit-metadata-win.h"
+#include "src/flags/flags.h"
 #include "src/libplatform/tracing/recorder.h"
 
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wc++98-compat-extra-semi"
+#pragma clang diagnostic ignored "-Wcast-calling-convention"
 #endif
 
 namespace v8 {
@@ -25,7 +27,8 @@ ScriptMapType* script_map = new ScriptMapType();
 
 void Register() {
   DCHECK(!TraceLoggingProviderEnabled(g_v8Provider, 0, 0));
-  TraceLoggingRegister(g_v8Provider);
+  TraceLoggingRegisterEx(g_v8Provider,
+                         reinterpret_cast<PENABLECALLBACK>(Callback), nullptr);
 }
 
 void Unregister() {
@@ -34,7 +37,20 @@ void Unregister() {
   }
 }
 
+bool IsEnabled() { return TraceLoggingProviderEnabled(g_v8Provider, 0, 0); }
+
+bool IsEnabled(const uint8_t level) {
+  return TraceLoggingProviderEnabled(g_v8Provider, level, 0);
+}
+
+void Callback(const GUID* srcId, uint32_t providerState, uint8_t level,
+              uint64_t matchAnyKeyword, uint64_t allKeyword, void* filter,
+              void* context) {
+  FLAG_interpreted_frames_native_stack = true;
+}
+
 void EventHandler(const JitCodeEvent* event) {
+  if (!IsEnabled()) return;
   if (event->code_type != v8::JitCodeEvent::CodeType::JIT_CODE) return;
   if (event->type != v8::JitCodeEvent::EventType::CODE_ADDED) return;
 

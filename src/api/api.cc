@@ -131,13 +131,13 @@
 #include <windows.h>
 
 #include "include/v8-wasm-trap-handler-win.h"
+#include "src/diagnostics/system-jit-win.h"
 #include "src/trap-handler/handler-inside-win.h"
 #if defined(V8_OS_WIN64)
 #include "src/base/platform/wrappers.h"
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
 #if defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
-#include "src/diagnostics/system-jit-win.h"
 #endif
 #endif  // V8_OS_WIN
 
@@ -8132,10 +8132,8 @@ void Isolate::Initialize(Isolate* isolate,
     code_event_handler = i::GDBJITInterface::EventHandler;
   }
 #endif  // ENABLE_GDB_JIT_INTERFACE
-#if defined(V8_TARGET_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
-  if (code_event_handler == nullptr && i::FLAG_enable_system_instrumentation) {
-    code_event_handler = i::ETWJITInterface::EventHandler;
-  }
+#if defined(V8_TARGET_OS_WIN)
+  code_event_handler = i::ETWJITInterface::EventHandler;
 #endif  // defined(V8_TARGET_OS_WIN)
 
   if (code_event_handler) {
