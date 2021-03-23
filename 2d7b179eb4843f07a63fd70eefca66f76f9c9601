@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa366b19_c5b16b0e",
+        "filename": "src/baseline/arm64/baseline-compiler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T10:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5ccedb_80d9d319",
+      "revId": "2d7b179eb4843f07a63fd70eefca66f76f9c9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0824722b_f2991985",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-22T15:27:13Z",
       "side": 1,
       "message": "Please move it down.",
+      "revId": "2d7b179eb4843f07a63fd70eefca66f76f9c9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7000b21f_cab66001",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T10:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0824722b_f2991985",
       "revId": "2d7b179eb4843f07a63fd70eefca66f76f9c9601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbb3852_1957391d",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T10:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e0b0b9_0673ca90",
+      "range": {
+        "startLine": 1487,
+        "startChar": 10,
+        "endLine": 1487,
+        "endChar": 24
+      },
+      "revId": "2d7b179eb4843f07a63fd70eefca66f76f9c9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0742880d_46ff422a",
@@ -105,6 +165,30 @@
       "writtenOn": "2021-03-22T15:27:13Z",
       "side": 1,
       "message": "Seems to be done already ))",
+      "range": {
+        "startLine": 1441,
+        "startChar": 44,
+        "endLine": 1441,
+        "endChar": 54
+      },
+      "revId": "2d7b179eb4843f07a63fd70eefca66f76f9c9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672dbf9e_e2833b6f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-23T10:49:59Z",
+      "side": 1,
+      "message": "Done and future-proofed :)",
+      "parentUuid": "0742880d_46ff422a",
       "range": {
         "startLine": 1441,
         "startChar": 44,
