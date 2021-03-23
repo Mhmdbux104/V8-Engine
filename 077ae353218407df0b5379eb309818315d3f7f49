@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c1b8d0e_a098fb88",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2021-03-23T07:29:22Z",
+      "side": 1,
+      "message": "Allow me to jump in.  Should this be context-\u003eglobal_object()?\n\nTechnically it\u0027s possible that isolate-\u003eglobal_object() !\u003d context-\u003eglobal_object().",
+      "range": {
+        "startLine": 2318,
+        "startChar": 36,
+        "endLine": 2318,
+        "endChar": 58
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39316047_04827678",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 6
