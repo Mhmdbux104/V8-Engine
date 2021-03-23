@@ -282,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c10053c_eb402ccb",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-23T13:13:27Z",
+      "side": 1,
+      "message": "Marking as resolved, as this CL is now working with CFI.",
+      "parentUuid": "35f2ca5d_2c371113",
+      "revId": "f014181686584d4f5815958020bc6da89de63cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df1a3d0_11bfbe18",
