@@ -16,6 +16,23 @@
       "message": "Thanks folks, PTAL again.",
       "revId": "c47a7b06b67e0ae321b32852099f894c8db1d8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaaa7c0b_3917cc7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T17:02:16Z",
+      "side": 1,
+      "message": "rubber stamp lgtm since i\u0027ll be ooo for a week or so, deferring to camillo",
+      "revId": "c47a7b06b67e0ae321b32852099f894c8db1d8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
