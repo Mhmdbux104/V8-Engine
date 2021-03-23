@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e534b6_9fe2e7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-03-23T13:32:08Z",
+      "side": 1,
+      "message": "Failure in Node.js CI without the change:\nhttps://ci.nodejs.org/view/MyJobs/job/node-update-v8-canary/1698/console\n\n11:18:45   CXX(target) /home/iojs/build/workspace/node-update-v8-canary/node/out/Release/obj.target/v8_base_without_compiler/deps/v8/src/wasm/simd-shuffle.o\n11:18:46 ../deps/v8/src/wasm/simd-shuffle.cc: In static member function ‘static bool v8::internal::wasm::SimdSwizzle::AllInRangeOrTopBitSet(std::array\u003cunsigned char, 16\u003e)’:\n11:18:46 ../deps/v8/src/wasm/simd-shuffle.cc:166:15: error: ‘all_of’ is not a member of ‘std’\n11:18:46    return std::all_of(shuffle.begin(), shuffle.end(),\n11:18:46                ^~~~~~\n\nSuccess after the change: https://ci.nodejs.org/view/MyJobs/job/node-update-v8-canary/1699/console",
+      "revId": "26fbd507597c099027c1977d1d4b92d44fa0095f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
