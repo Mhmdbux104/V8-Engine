@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63eb0fc_42e18525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-23T22:18:31Z",
+      "side": 1,
+      "message": "After discussing with the rest of my team, we\u0027ve decided that we can leave the runtime flag as a guard for now. However, we would still like to toggle the build flag as it is really difficult to do so on our end, especially in the scenario where general users need to send us trace reports. I\u0027ll push another change that guards everything with the runtime flag.",
+      "revId": "ad879aa591bcee57f6568aac631d8ecad4cefa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de5cb8a7_769e416a",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-23T13:23:13Z",
       "side": 1,
       "message": "I don\u0027t think we have proper support for dynamically enabling this flag.\n\nAny previously compiled functions will not have the unique native entry point (copied interpreter entry trampoline). This means you\u0027ll only get proper names for functions that are compiled after you switched FLAG_interpreted_frames_native_stack.\n\nThe only way I see this happening would be to do a complete heap-walk, find all existing interpreted functions and assign a copied interpreter entry trampoline.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "ad879aa591bcee57f6568aac631d8ecad4cefa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333b9f65_17b12628",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-23T22:18:31Z",
+      "side": 1,
+      "message": "It sounds like we should keep the runtime flag for now then.\n\nI discussed with my teammates and back when we used Chakra, interpreted-frames-native-stack were on by default and had little-to-no overhead. This is a potential work item, so once this change goes in, we plan on writing up a design doc to see if we can get a similar implementation going in V8.",
+      "parentUuid": "de5cb8a7_769e416a",
       "range": {
         "startLine": 49,
         "startChar": 0,
