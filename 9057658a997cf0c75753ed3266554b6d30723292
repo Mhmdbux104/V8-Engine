@@ -56,6 +56,30 @@
       },
       "revId": "9057658a997cf0c75753ed3266554b6d30723292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6205b11e_7fbc38c5",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-23T15:14:52Z",
+      "side": 1,
+      "message": "Very good point!\nAdding it as \"else\" as you suggested would still emit multiple btis for exception handlers.\nAdded as a new branch, if the current BC isn\u0027t a jump target already.\nI left AddPosition as is. It would make sense to move it to VisitSingleBytecode, if we could have AddPosition and JumpTarget next to each other, but AddPosition has to be before all the possible binds, and JumpTarget is now after all possible binds. This way, I think, leaving it in the Loop is cleaner.",
+      "parentUuid": "4d3db838_1ee0893b",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "9057658a997cf0c75753ed3266554b6d30723292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
