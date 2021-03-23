@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c2d395_8282d715",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:12:51Z",
+      "side": 1,
+      "message": "branch police: could be just initialise all of the FixedArrays with the empty_fixed_array() and drop the is_null check?\n\nOr, see comment below, just have fields for all lengths that are more local caches for the length on the fixed array (handle deref + object field loads will not be inlined in C++).",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 1
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3264cca_186404e2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:12:51Z",
+      "side": 1,
+      "message": "performance police: maybe all the lengths should be int fields on the deserializer (they don\u0027t changed after initial FixedArray creation).",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 55
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a613263_067b3e60",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:12:51Z",
+      "side": 1,
+      "message": "lengths (yesss I spotted I typo for once 🎉)",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
