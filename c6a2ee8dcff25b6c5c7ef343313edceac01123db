@@ -16,6 +16,52 @@
       "message": "Thanks for the swift response, Georg! PTAL again, thanks.",
       "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d07dbf_73296f95",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:01:52Z",
+      "side": 1,
+      "message": "I think the fuzzer will easily break this by passing in other API objects.\n\nProbably you have to enable signature checks for all the accessors: https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;drc\u003df21c509227c7ef4669a9aebe7a65ceaae6608b4a;bpv\u003d1;bpt\u003d1;l\u003d20648?q\u003dFunctionTemplate::New%20path:v8.h\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21847d5f_bf0c6b8f",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:01:52Z",
+      "side": 1,
+      "message": "Can you add explicit test results?\nYou\u0027ll easily hide a systematic bug in the tests this way.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "c6a2ee8dcff25b6c5c7ef343313edceac01123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

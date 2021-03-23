@@ -22,6 +22,30 @@
       },
       "revId": "64fd34a021d654903ca3521c346ee7bf67a3caa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b24e3f_ba7e7857",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T11:01:52Z",
+      "side": 1,
+      "message": "You probably want to use the CreateObject as constructor callback (second arg to ObjectTemplate::New).\n\nYou don\u0027t currently create an instance of api_template when doing `d8.test.fast_c_api.create()`. If I\u0027m not mistake, you currently do SetAlignedPointerInInternalField on the global object, the default receiver.",
+      "parentUuid": "bfde619b_c0eb43c8",
+      "range": {
+        "startLine": 173,
+        "startChar": 63,
+        "endLine": 173,
+        "endChar": 77
+      },
+      "revId": "64fd34a021d654903ca3521c346ee7bf67a3caa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
