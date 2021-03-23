@@ -268,7 +268,7 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
         EXPECT_EQ(InstructionOperand::IMMEDIATE, operand->kind());
         auto imm = ImmediateOperand::cast(operand);
         if (imm->type() == ImmediateOperand::INLINE) {
-          return Constant(imm->inline_value());
+          return Constant(imm->inline_int32_value());
         }
         i = immediates_.find(imm->indexed_value());
         EXPECT_EQ(imm->indexed_value(), i->first);
