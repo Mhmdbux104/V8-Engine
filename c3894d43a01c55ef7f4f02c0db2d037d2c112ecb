@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc26fe10_b64e9ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-23T09:59:47Z",
+      "side": 1,
+      "message": "@machenbach Have a look see if it makes sense. You have +1 rights here.",
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
