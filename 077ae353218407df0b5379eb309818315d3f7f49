@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad885077_909d1353",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-23T08:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ab8568_8e52603c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1b8d0e_a098fb88",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-23T07:29:22Z",
       "side": 1,
       "message": "Allow me to jump in.  Should this be context-\u003eglobal_object()?\n\nTechnically it\u0027s possible that isolate-\u003eglobal_object() !\u003d context-\u003eglobal_object().",
+      "range": {
+        "startLine": 2318,
+        "startChar": 36,
+        "endLine": 2318,
+        "endChar": 58
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4eb7854_c592a756",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-23T08:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1b8d0e_a098fb88",
       "range": {
         "startLine": 2318,
         "startChar": 36,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23209597_1459251e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-23T08:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39316047_04827678",
+      "range": {
+        "startLine": 2325,
+        "startChar": 60,
+        "endLine": 2325,
+        "endChar": 69
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b409d51f_672740a8",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-22T15:11:59Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "077ae353218407df0b5379eb309818315d3f7f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1de1cab_ac8230ba",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-23T08:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b409d51f_672740a8",
       "range": {
         "startLine": 13,
         "startChar": 0,
