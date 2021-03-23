@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b738f4_6a833d67",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-03-23T02:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a122e54_ca6c57dd",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7af73a69_d6177795",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0fc2e0_ce1e7d1c",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-03-23T02:59:14Z",
+      "side": 1,
+      "message": "Thanks for  your warn.",
+      "parentUuid": "7af73a69_d6177795",
+      "range": {
+        "startLine": 1051,
+        "startChar": 2,
+        "endLine": 1051,
+        "endChar": 19
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd67d5c_05253aea",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-22T08:33:28Z",
       "side": 1,
       "message": "Similar to above, this TODO is already done on other ports.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 2,
+        "endLine": 1097,
+        "endChar": 21
+      },
+      "revId": "8fb5acab064e8af23a6b07840ccb32b2cfa19deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5c5661_908790aa",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-03-23T02:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd67d5c_05253aea",
       "range": {
         "startLine": 1097,
         "startChar": 2,
