@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3ac4df_22ce200a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "Thibaud: PTAL. As usual, there is no urgency.\n\nMichael: PTAL as OWNER for PRESUBMIT.py.\n\nClemens: FYI, since we discussed the tools/v8_presubmit.py change.",
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8397f1_6b56d438",
+        "filename": "src/bigint/bigint-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "We could put such a simple constructor into the header, but since it\u0027ll only ever be used in this .cc file, it may as well be defined here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa0b81b_3b33d86a",
+        "filename": "src/bigint/bigint-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "I don\u0027t like this name, but didn\u0027t have a better idea. It gets mentioned all over the place (see e.g. mul-schoolbook.cc), but we don\u0027t need to express any particular information in it -- it\u0027s just the class that contains the {platform_} pointer, and therefore hosts all functions that need access to the platform, either directly or through their transitive callees.\n\nI\u0027d prefer it to be shorter than \"BigIntProcessorImpl\". Maybe just \"BIP\"?\nConsidering that \"bigint::BigIntProcessor\" contains duplication, I could also rename that to \"bigint::Processor\", then \"ProcImpl\" would make a bit more sense?\n\nHappy to hear any suggestions here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a8b77c_4ea903de",
+        "filename": "src/bigint/bigint-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "We could make this private; it\u0027s currently public because I\u0027m planning to write a test shell/driver that can call individual implementations. Since the entire {ProcImpl} class is hidden from the (non-test) outside world, there\u0027s no risk of leaking internal details here.",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39f8268_8a27159a",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "This is a hack that I\u0027d like to get rid of eventually; that depends on implementing support for 8-byte aligned allocations in Turbofan though. For now it\u0027s the alternative to having to write `X.set_digit(i, d)` instead of `X[i] \u003d d` everywhere, which IMHO would significantly impact readability of BigInt code. I could switch over to a set_digit() accessor though if you prefer.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68f7f03_1d9efc5d",
+        "filename": "src/bigint/digit-arithmetic.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "This is copied straight from the old bigint.cc (where we can\u0027t delete it yet because it has a few remaining callers).",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c8ffea_ea82d405",
+        "filename": "src/bigint/mul-schoolbook.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-23T17:49:40Z",
+      "side": 1,
+      "message": "Presubmit wants us to use `DCHECK_NE`, but we don\u0027t have that here (and I don\u0027t think it\u0027s worth introducing).",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
