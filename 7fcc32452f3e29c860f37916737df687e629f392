@@ -16,6 +16,199 @@
       "message": "Hi folks, could you take a look at the implementation for the testing facilities we\u0027ve discussed? Any feedback is welcome, thanks!",
       "revId": "7fcc32452f3e29c860f37916737df687e629f392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ae9fe3_27393002",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "Please add a short description here, including what this exposes in d8 and why, and the signature of the fast callback.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c59a21_05865512",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "v8::ApiObject corresponds to v8::Value I believe, so it could be a Smi. At receiver position I believe it can\u0027t actually be a Smi but that\u0027s not so obvious. Please at least add a CHECK.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a84e111_2644fae8",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "This should happen before the return above.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3eba25_5ac70438",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "Due to implicit conversions this will compute the wrong result. Cast each integer operand to double.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882f494c_9a3411b2",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "I think it makes more sense for fuzzing to just use undefined for arguments that are not given.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e117133_fefeae14",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "off-by-one",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c22d5e9_90044f8e",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "No need to throw here, just let the conversions below handle those cases.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43ee0d0_996f9983",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "It looks like you could have a single definition of the function with two short macro-dependent parts or so. I think that would be more readable.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d28f430_caaf6042",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "Nit:\nconst max_safe_float \u003d 2**24 - 1;",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a01f1bb_d1636289",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "Please add a comment here with the signature of the fast callback.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f15bcb3_32291e70",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-23T09:58:09Z",
+      "side": 1,
+      "message": "Please wrap long line.",
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
