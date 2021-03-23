@@ -16,6 +16,52 @@
       "message": "Thanks!",
       "revId": "e1ad3fca999719a07bb367a0cae4af8e107d49e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005322d5_27bb933b",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T18:46:19Z",
+      "side": 1,
+      "message": "Can you replace this by the resulting value?\nThis currently just adds more overhead to reading the test.\n\nThis is just 0 for all integer conversions and NaN for the float/double ones.",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "e1ad3fca999719a07bb367a0cae4af8e107d49e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdca9d0_b96ea087",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-23T18:46:19Z",
+      "side": 1,
+      "message": "- Could you add versions that call the add_all with non-matching argument counts / types?",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "e1ad3fca999719a07bb367a0cae4af8e107d49e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
