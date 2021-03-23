@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc3918c_dc26fc2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-23T12:26:15Z",
+      "side": 1,
+      "message": "The size of the debug build increased from 53649KB to 53660KB. The size of the release build decreased from 15088KB to 15086KB.",
+      "parentUuid": "e5b3242d_ea2ae69c",
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535129a3_03ba040f",
@@ -179,6 +197,30 @@
       "side": 1,
       "message": "\u003e turn on the FLAG_intepreted_frames_native_stack flag\n\nThe flag is marked as read-only on ARM. I am not sure if it can be modified at run-time on other platforms. Adding Jakob for this question.\n\nIn general modifying flags at run-time is error-prone because flags are usually assumed to be immutable. The safest way would be to refactor the code to decouple if from the flag.\n\n\u003e gather all current isolates and SetCodeEventHandler for them\n\nThis is possible in theory. Currently V8 does not keep track of all active isolates. Even if there was such a list, calling SetCodeEventHandler is not easy because the isolates are running on different threads. Adding such an infrastructure is a medium size project that requires a design doc, buy-in from the V8 team, and a contact from the V8 team to guide. I don\u0027t have free cycles for that, but maybe Camillo has?\n\n\u003e listen for new isolates and SetCodeEventHandler for them\nDitto, possible in theory but not easy.",
       "parentUuid": "76baaacf_5a8e6385",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ae8143_670d54bb",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-23T12:26:15Z",
+      "side": 1,
+      "message": "I reverted the change so that the code_event_handler is set in api.cc (but still dynamically turn on FLAG_interpreted_frames_native_stack). Theoretically this means we could be needlessly emitting events from the code_event_handler to the ETW provider when there is no recorder. In practice this has very little perf impact, probably because we bail out immediately in ETWJITInterface::EventHandler.\n\nI\u0027ve already tested the perf for this change on my local machine and I don\u0027t see much change; I\u0027ll also run it on the isolated machines just in case.\n\nWith this change, we don\u0027t have to mess with isolates in the callback function.",
+      "parentUuid": "85602350_ca66f5e4",
       "range": {
         "startLine": 35,
         "startChar": 5,
