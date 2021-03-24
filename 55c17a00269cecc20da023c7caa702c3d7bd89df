@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdaf1c1_9078eabf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-24T16:10:51Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. Changed this as well!",
+      "parentUuid": "dba2cbd2_3708fd5f",
+      "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e66a31b6_5301624e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-24T12:13:02Z",
       "side": 1,
       "message": "would it make sense to just use the `{ ... }` syntax, to avoid instantiating make_tuple?",
+      "range": {
+        "startLine": 5215,
+        "startChar": 37,
+        "endLine": 5215,
+        "endChar": 47
+      },
+      "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31033050_ddb6c661",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-24T16:10:51Z",
+      "side": 1,
+      "message": "I think instantiation a few flat std::make_tuple is probably not too expensive, but changed it anyway in GenerateCSATypes. Didn\u0027t change it in EmitCCValue, though, because the generated expression is used in places where the type cannot be infered, so in order to get rid of std::make_tuple we would have to repeat the std::tuple\u003c...\u003e type, which is way more messy. We can reconsider that, however, if we still experience a significant build time impact of std::make_tuple.",
+      "parentUuid": "e66a31b6_5301624e",
       "range": {
         "startLine": 5215,
         "startChar": 37,
