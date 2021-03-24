@@ -964,6 +964,7 @@ extern operator '==' macro Word64Equal(uint64, uint64): bool;
 extern operator '!=' macro Word64NotEqual(int64, int64): bool;
 extern operator '!=' macro Word64NotEqual(uint64, uint64): bool;
 extern operator '>>>' macro Word64Shr(uint64, uint64): uint64;
+extern operator '>>>' macro Word64Shr(int64, int64): int64;
 extern operator '>>' macro Word64Sar(int64, int64): int64;
 extern operator '<<' macro Word64Shl(int64, int64): int64;
 extern operator '<<' macro Word64Shl(uint64, uint64): uint64;
@@ -1019,6 +1020,8 @@ ConstexprInt31Equal(
     constexpr InstanceType, constexpr InstanceType): constexpr bool;
 extern operator '-' macro ConstexprUint32Sub(
     constexpr InstanceType, constexpr InstanceType): constexpr int32;
+extern operator '-' macro ConstexprInt32Sub(
+    constexpr int32, constexpr int32): constexpr int32;
 
 extern operator '.instanceType' macro LoadInstanceType(HeapObject):
     InstanceType;
@@ -1839,3 +1842,7 @@ extern macro FeedbackIteratorEntrySize(): intptr;
 extern macro FeedbackIteratorHandlerOffset(): intptr;
 extern operator '[]' macro LoadWeakFixedArrayElement(
     WeakFixedArray, intptr): MaybeObject;
+
+const kNoHashSentinel:
+    constexpr int32 generates 'PropertyArray::kNoHashSentinel';
+extern macro LoadNameHash(Name): uint32;
