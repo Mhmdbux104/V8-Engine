@@ -2861,7 +2861,7 @@ Isolate* Isolate::New() {
   void* isolate_ptr = isolate_allocator->isolate_memory();
   Isolate* isolate = new (isolate_ptr) Isolate(std::move(isolate_allocator));
 #ifdef V8_COMPRESS_POINTERS
-  DCHECK(IsAligned(isolate->isolate_root(), kPtrComprIsolateRootAlignment));
+  DCHECK(IsAligned(isolate->isolate_root(), kPtrComprCageBaseAlignment));
 #endif
 
 #ifdef DEBUG
