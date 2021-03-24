@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8353ce22_99ff5695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-03-24T14:10:05Z",
+      "side": 1,
+      "message": "Hello,\n\nAfter this CL we are getting the following test failure on the stable branch, on most architectures (tested on x64, ppc and s390):\n\n# out/x64.debug/d8 --test test/mjsunit/mjsunit.js test/mjsunit/regress/regress-crbug-1161847-1.js --random-seed\u003d-820017403 --nohard-abort --testing-d8-test-runner --stress-opt --no-liftoff --stress-lazy-source-positions --allow-natives-syntax\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Stress 1/2 \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n\n#\n# Fatal error in ../../src/runtime/runtime-test.cc, line 116\n# Check failed: FLAG_fuzzing.\n#\n",
+      "revId": "56518020bff4d0e8b82cff843c9f618c90084e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
