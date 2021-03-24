@@ -101,7 +101,7 @@ namespace internal {
 // code for the class including allocation and garbage collection routines,
 // casts and predicates.  All you need to define is the class, methods and
 // object verification routines.  Easy, no?
-#define STRUCT_LIST_GENERATOR(V, _)                                            \
+#define STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE(V, _)        \
   V(_, PROMISE_FULFILL_REACTION_JOB_TASK_TYPE, PromiseFulfillReactionJobTask,  \
     promise_fulfill_reaction_job_task)                                         \
   V(_, PROMISE_REJECT_REACTION_JOB_TASK_TYPE, PromiseRejectReactionJobTask,    \
@@ -121,7 +121,7 @@ namespace internal {
   V(_, ALLOCATION_MEMENTO_TYPE, AllocationMemento, allocation_memento)         \
   V(_, ARRAY_BOILERPLATE_DESCRIPTION_TYPE, ArrayBoilerplateDescription,        \
     array_boilerplate_description)                                             \
-  IF_WASM(V, _, ASM_WASM_DATA_TYPE, AsmWasmData, asm_wasm_data)                \
+  V(_, ASM_WASM_DATA_TYPE, AsmWasmData, asm_wasm_data)                         \
   V(_, ASYNC_GENERATOR_REQUEST_TYPE, AsyncGeneratorRequest,                    \
     async_generator_request)                                                   \
   V(_, BASELINE_DATA_TYPE, BaselineData, baseline_data)                        \
@@ -159,18 +159,36 @@ namespace internal {
   IF_WASM(V, _, WASM_JS_FUNCTION_DATA_TYPE, WasmJSFunctionData,                \
           wasm_js_function_data)
 
+#define STRUCT_WITH_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE(V, _) \
+  V(_, MEGA_DOM_HANDLER_TYPE, MegaDomHandler, mega_dom_handler)
+
+#define STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR(V, _) \
+  STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE(V, _)
+
+#define STRUCT_WITH_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR(V, _) \
+  STRUCT_WITH_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE(V, _)
+
 // Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_LIST entry
 #define STRUCT_LIST_ADAPTER(V, NAME, Name, name) V(NAME, Name, name)
 
 // Produces (NAME, Name, name) entries.
-#define STRUCT_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
+#define STRUCT_LIST(V)                                                         \
+  STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V) \
+  STRUCT_WITH_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
+
+#define STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST(V) \
+  STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
 
 // Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_MAPS_LIST entry
 #define STRUCT_MAPS_LIST_ADAPTER(V, NAME, Name, name) \
   V(Map, name##_map, Name##Map)
 
 // Produces (Map, struct_name_map, StructNameMap) entries
-#define STRUCT_MAPS_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V)
+#define STRUCT_MAPS_LIST(V)                                  \
+  STRUCT_WITHOUT_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE( \
+      STRUCT_MAPS_LIST_ADAPTER, V)                           \
+  STRUCT_WITH_CUSTOM_BODY_DESCRIPTOR_LIST_GENERATOR_BASE(    \
+      STRUCT_MAPS_LIST_ADAPTER, V)
 
 //
 // The following macros define list of allocation size objects and list of

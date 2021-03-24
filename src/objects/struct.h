@@ -76,6 +76,15 @@ class ClassPositions
   TQ_OBJECT_CONSTRUCTORS(ClassPositions)
 };
 
+class MegaDomHandler
+    : public TorqueGeneratedMegaDomHandler<MegaDomHandler, Struct> {
+ public:
+  void BriefPrintDetails(std::ostream& os);
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(MegaDomHandler)
+};
+
 }  // namespace internal
 }  // namespace v8
 

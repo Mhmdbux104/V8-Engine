@@ -3097,6 +3097,15 @@ Handle<Map> Factory::ObjectLiteralMapFromCache(Handle<NativeContext> context,
   return map;
 }
 
+Handle<MegaDomHandler> Factory::NewMegaDomHandler(MaybeObjectHandle accessor,
+                                                  MaybeObjectHandle context) {
+  Handle<MegaDomHandler> handler = Handle<MegaDomHandler>::cast(
+      NewStruct(MEGA_DOM_HANDLER_TYPE, AllocationType::kOld));
+  handler->set_accessor(*accessor);
+  handler->set_context(*context);
+  return handler;
+}
+
 Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
                                             AllocationType allocation) {
   Handle<Map> map;

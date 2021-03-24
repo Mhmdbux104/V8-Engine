@@ -26,3 +26,12 @@ extern class AccessorPair extends Struct {
   getter: Object;
   setter: Object;
 }
+
+@generateCppClass
+@generatePrint
+@generateBodyDescriptor
+@highestInstanceTypeWithinParentClassRange
+extern class MegaDomHandler extends Struct {
+  accessor: MaybeObject;
+  context: MaybeObject;
+}
