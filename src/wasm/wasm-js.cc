@@ -2006,13 +2006,14 @@ static i::Handle<i::ObjectTemplateInfo> NewObjectTemplate(
 namespace internal {
 
 Handle<JSFunction> CreateFunc(
-    Isolate* isolate, Handle<String> name, FunctionCallback func,
-    bool has_prototype,
+    Isolate* isolate, Handle<NativeContext> native_context, Handle<String> name,
+    FunctionCallback func, bool has_prototype,
     SideEffectType side_effect_type = SideEffectType::kHasSideEffect) {
   Handle<FunctionTemplateInfo> temp =
       NewFunctionTemplate(isolate, func, has_prototype, side_effect_type);
   Handle<JSFunction> function =
-      ApiNatives::InstantiateFunction(temp, name).ToHandleChecked();
+      ApiNatives::InstantiateFunction(isolate, native_context, temp, name)
+          .ToHandleChecked();
   DCHECK(function->shared().HasSharedName());
   return function;
 }
@@ -2024,7 +2025,8 @@ Handle<JSFunction> InstallFunc(
     SideEffectType side_effect_type = SideEffectType::kHasSideEffect) {
   Handle<String> name = v8_str(isolate, str);
   Handle<JSFunction> function =
-      CreateFunc(isolate, name, func, has_prototype, side_effect_type);
+      CreateFunc(isolate, isolate->native_context(), name, func, has_prototype,
+                 side_effect_type);
   function->shared().set_length(length);
   JSObject::AddProperty(isolate, object, name, function, attributes);
   return function;
@@ -2046,8 +2048,8 @@ void InstallGetter(Isolate* isolate, Handle<JSObject> object, const char* str,
                    FunctionCallback func) {
   Handle<String> name = v8_str(isolate, str);
   Handle<JSFunction> function =
-      CreateFunc(isolate, GetterName(isolate, name), func, false,
-                 SideEffectType::kHasNoSideEffect);
+      CreateFunc(isolate, isolate->native_context(), GetterName(isolate, name),
+                 func, false, SideEffectType::kHasNoSideEffect);
 
   Utils::ToLocal(object)->SetAccessorProperty(Utils::ToLocal(name),
                                               Utils::ToLocal(function),
@@ -2064,9 +2066,11 @@ void InstallGetterSetter(Isolate* isolate, Handle<JSObject> object,
                          FunctionCallback setter) {
   Handle<String> name = v8_str(isolate, str);
   Handle<JSFunction> getter_func =
-      CreateFunc(isolate, GetterName(isolate, name), getter, false);
+      CreateFunc(isolate, isolate->native_context(), GetterName(isolate, name),
+                 getter, false);
   Handle<JSFunction> setter_func =
-      CreateFunc(isolate, SetterName(isolate, name), setter, false);
+      CreateFunc(isolate, isolate->native_context(), SetterName(isolate, name),
+                 setter, false);
   setter_func->shared().set_length(1);
 
   Utils::ToLocal(object)->SetAccessorProperty(
@@ -2245,8 +2249,8 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   if (enabled_features.has_eh()) {
     Handle<String> exception_name = v8_str(isolate, "Exception");
     Handle<JSFunction> exception_constructor =
-        CreateFunc(isolate, exception_name, WebAssemblyException, true,
-                   SideEffectType::kHasSideEffect);
+        CreateFunc(isolate, isolate->native_context(), exception_name,
+                   WebAssemblyException, true, SideEffectType::kHasSideEffect);
     exception_constructor->shared().set_length(1);
     JSObject::AddProperty(isolate, webassembly, exception_name,
                           exception_constructor, DONT_ENUM);
@@ -2323,9 +2327,9 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
     // Setup Exception
     Handle<String> exception_name = v8_str(isolate, "Exception");
     if (!JSObject::HasProperty(webassembly, exception_name).FromMaybe(true)) {
-      Handle<JSFunction> exception_constructor =
-          CreateFunc(isolate, exception_name, WebAssemblyException, true,
-                     SideEffectType::kHasSideEffect);
+      Handle<JSFunction> exception_constructor = CreateFunc(
+          isolate, handle(context->native_context(), isolate), exception_name,
+          WebAssemblyException, true, SideEffectType::kHasSideEffect);
       exception_constructor->shared().set_length(1);
       JSObject::AddProperty(isolate, webassembly, exception_name,
                             exception_constructor, DONT_ENUM);
