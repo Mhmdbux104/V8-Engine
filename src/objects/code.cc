@@ -151,13 +151,15 @@ Address Code::OffHeapInstructionStart() const {
     return raw_instruction_size();
   }
   // TODO(11527): pass Isolate as an argument.
+#if V8_SHORT_BUILTIN_CALLS
   // GetIsolateFromWritableObject(*this) works for both read-only and writable
   // objects here because short builtin calls feature requires pointer
   // compression.
-  EmbeddedData d =
-      FLAG_short_builtin_calls
-          ? EmbeddedData::FromBlob(GetIsolateFromWritableObject(*this))
-          : EmbeddedData::FromBlob();
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  EmbeddedData d = EmbeddedData::FromBlob(isolate);
+#else
+  EmbeddedData d = EmbeddedData::FromBlob();
+#endif
   return d.InstructionStartOfBuiltin(builtin_index());
 }
 
@@ -167,13 +169,15 @@ Address Code::OffHeapInstructionEnd() const {
     return raw_instruction_size();
   }
   // TODO(11527): pass Isolate as an argument.
+#if V8_SHORT_BUILTIN_CALLS
   // GetIsolateFromWritableObject(*this) works for both read-only and writable
   // objects here because short builtin calls feature requires pointer
   // compression.
-  EmbeddedData d =
-      FLAG_short_builtin_calls
-          ? EmbeddedData::FromBlob(GetIsolateFromWritableObject(*this))
-          : EmbeddedData::FromBlob();
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  EmbeddedData d = EmbeddedData::FromBlob(isolate);
+#else
+  EmbeddedData d = EmbeddedData::FromBlob();
+#endif
   return d.InstructionStartOfBuiltin(builtin_index()) +
          d.InstructionSizeOfBuiltin(builtin_index());
 }
