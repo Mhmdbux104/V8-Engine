@@ -20,7 +20,8 @@ BUILTIN(ErrorConstructor) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
       isolate, ErrorUtils::Construct(isolate, args.target(), args.new_target(),
-                                     args.atOrUndefined(isolate, 1)));
+                                     args.atOrUndefined(isolate, 1),
+                                     args.atOrUndefined(isolate, 2)));
 }
 
 // static
