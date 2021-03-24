@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5963b823_96b13de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 1,
+      "message": "Nice! lgtm with nits",
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b3b87a_76688a95",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 1,
+      "message": "Nit: how about introducing a getter for the main local heap state? It can be reused in CollectionRequested",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca19de2_a5aecc33",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 1,
+      "message": "Usually \"Background\" suffix means that the function runs on a background thread.\n\nHow about: CollectGarbageForBackground?",
+      "range": {
+        "startLine": 1958,
+        "startChar": 25,
+        "endLine": 1958,
+        "endChar": 35
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0df2d4f_36ebd5d0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 1,
+      "message": "Also CHECK that GC was requested.",
+      "range": {
+        "startLine": 1959,
+        "startChar": 2,
+        "endLine": 1959,
+        "endChar": 7
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9444776_461400ed",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 1,
+      "message": "Maybe add a comment that we enter this path only when GC was requested and assert that the safepoint requested state is the same as the GC requested state, otherwise it seems surprising.",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 4
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

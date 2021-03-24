@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa62a189_ecc24cac",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T09:28:46Z",
+      "side": 0,
+      "message": "Can we still preserve this by moving into more narrow scope?",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 291,
+        "endChar": 36
+      },
+      "revId": "7f38169b2ef475060e42955540c0f931ed15ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
