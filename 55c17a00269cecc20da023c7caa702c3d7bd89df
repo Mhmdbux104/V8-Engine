@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba2cbd2_3708fd5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-24T12:12:19Z",
+      "side": 1,
+      "message": "Note that tuple_cat is still used in CCGenerator::EmitCCValue",
+      "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
