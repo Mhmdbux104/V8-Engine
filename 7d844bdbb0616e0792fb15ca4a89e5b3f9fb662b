@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba843153_79154510",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-03-24T15:47:13Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nOn gcc 6.5 we are getting this compilation error:\n error: enclosing class of constexpr non-static member function \u0027RegsUnusedByParams()\u0027 is not a literal type\n\nSeems to be due to this bug which is fixed in gcc 7:\nhttps://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d66297\n\nWould you be able to suggest a workaround so this compiles with gcc 6 as well?",
+      "revId": "7d844bdbb0616e0792fb15ca4a89e5b3f9fb662b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
