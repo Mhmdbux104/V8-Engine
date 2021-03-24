@@ -433,7 +433,8 @@ PrintMonitor.prototype.finish = function() {
 
 function driveTickProcessorTest(
     separateIc, separateBytecodes, separateBuiltins, separateStubs,
-    ignoreUnknown, stateFilter, logInput, refOutput, onlySummary) {
+    separateBaselineHandlers, ignoreUnknown, stateFilter, logInput, refOutput,
+    onlySummary) {
   // TEST_FILE_NAME must be provided by test runner.
   assertEquals('string', typeof TEST_FILE_NAME);
   var pathLen = TEST_FILE_NAME.lastIndexOf('/');
@@ -447,6 +448,7 @@ function driveTickProcessorTest(
                              separateBytecodes,
                              separateBuiltins,
                              separateStubs,
+                             separateBaselineHandlers,
                              TickProcessor.CALL_GRAPH_SIZE,
                              ignoreUnknown,
                              stateFilter,
