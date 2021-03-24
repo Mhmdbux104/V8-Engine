@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f4924c_62739162",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-24T12:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b3b87a_76688a95",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca19de2_a5aecc33",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-24T09:28:46Z",
       "side": 1,
       "message": "Usually \"Background\" suffix means that the function runs on a background thread.\n\nHow about: CollectGarbageForBackground?",
+      "range": {
+        "startLine": 1958,
+        "startChar": 25,
+        "endLine": 1958,
+        "endChar": 35
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87ded68_8bf89631",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-24T12:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca19de2_a5aecc33",
       "range": {
         "startLine": 1958,
         "startChar": 25,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1674272_db286d74",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-24T12:58:54Z",
+      "side": 1,
+      "message": "Good idea, I added the CHECK to SafepointSlowPath(). Reasoning: TryPerformCollection() is public (the method is used in some tests to request a GC) and calls CollectGarbageForBackground(). So I think the CHECK might not hold when calling TryPerformCollection() on the main thread. Does that work for you?",
+      "parentUuid": "b0df2d4f_36ebd5d0",
+      "range": {
+        "startLine": 1959,
+        "startChar": 2,
+        "endLine": 1959,
+        "endChar": 7
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9444776_461400ed",
         "filename": "src/heap/local-heap.cc",
         "patchSetId": 33
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-24T09:28:46Z",
       "side": 1,
       "message": "Maybe add a comment that we enter this path only when GC was requested and assert that the safepoint requested state is the same as the GC requested state, otherwise it seems surprising.",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 4
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba190d63_f7c3fa12",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-24T12:58:54Z",
+      "side": 1,
+      "message": "Good point, I added CHECK_EQ(state_relaxed(), kCollectionRequested) here. Do you think we should also explain that kCollectionRequested \u003d\u003d kSafepointRequested here? We have that explanation in the fast path already and that property isn\u0027t really used here. ParkSlowPath/UnparkSlowPath seem to handle different states for main/background thread here as well.",
+      "parentUuid": "b9444776_461400ed",
       "range": {
         "startLine": 188,
         "startChar": 3,
