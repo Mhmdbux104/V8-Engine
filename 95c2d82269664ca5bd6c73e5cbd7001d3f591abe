@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ded14b_5b6cf679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-24T14:04:28Z",
+      "side": 1,
+      "message": "Thanks for the review! I think I\u0027ve addressed all your comments. Could you PTALA?",
+      "revId": "95c2d82269664ca5bd6c73e5cbd7001d3f591abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
