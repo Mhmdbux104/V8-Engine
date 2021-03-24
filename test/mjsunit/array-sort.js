@@ -509,6 +509,10 @@ assertThrows(() => {
   Array.prototype.sort.call(undefined);
 }, TypeError);
 
+assertThrows(() => {
+  Array.prototype.sort.call(null);
+}, TypeError);
+
 // This test ensures that RemoveArrayHoles does not shadow indices in the
 // prototype chain. There are multiple code paths, we force both and check that
 // they have the same behavior.
@@ -748,3 +752,95 @@ function TestSortCmpPackedSetLengthToZero() {
   xs.sort(create_cmpfn(() => xs.length = 0));
   assertTrue(HasPackedSmi(xs));
 }
+TestSortCmpPackedSetLengthToZero();
+
+(function TestSortingNonObjectConvertsToObject() {
+  const v1 = Array.prototype.sort.call(true);
+  assertEquals('object', typeof v1);
+
+  const v2 = Array.prototype.sort.call(false);
+  assertEquals('object', typeof v2);
+
+  const v3 = Array.prototype.sort.call(42);
+  assertEquals('object', typeof v3);
+})();
+
+(function TestSortingCallsGetHasAndSet() {
+  let log = '';
+  function GetGetter(length) {
+    function get(target, property, receiver) {
+      log += 'get ' + property + ', ';
+      if (property == 'length') {
+       return length;
+      }
+      return 0;
+    }
+    return get;
+  }
+
+  function set(target, property, receiver) {
+    log += 'set ' + property + ', ';
+    return true;
+  }
+
+  function has(target, property, receiver) {
+    log += 'has ' + property + ', ';
+    return true;
+  }
+
+  let proxy_length_2 = new Proxy({}, {get: GetGetter(2), set: set, has: has});
+  Array.prototype.sort.call(proxy_length_2);
+  let expected_log = 'get length, has 0, get 0, has 1, get 1, set 0, set 1, ';
+  assertEquals(expected_log, log);
+
+  log = '';
+  let proxy_length_1 = new Proxy({}, {get: GetGetter(1), set: set, has: has});
+  Array.prototype.sort.call(proxy_length_1);
+  expected_log = 'get length, has 0, get 0, set 0, ';
+  assertEquals(expected_log, log);
+
+  log = '';
+  let proxy_length_0 = new Proxy({}, {get: GetGetter(0), set: set, has: has});
+  Array.prototype.sort.call(proxy_length_0);
+  expected_log = 'get length, ';
+  assertEquals(expected_log, log);
+})();
+
+(function TestSortingCallsDelete() {
+  let log = '';
+  function GetGetter(length) {
+    function get(target, property, receiver) {
+      log += 'get ' + property + ', ';
+      assertEquals('length', property);
+      return length;
+    }
+    return get;
+  }
+
+  function set(target, property, receiver) {
+    assertUnreachable();
+  }
+
+  function has(target, property, receiver) {
+    log += 'has ' + property + ', ';
+    return false;
+  }
+
+  function deleteProperty(target, property, receiver) {
+    log += 'delete ' + property + ', ';
+    return true;
+  }
+
+  let proxy_length_2 = new Proxy({}, {get: GetGetter(2), set: set, has: has,
+                                      deleteProperty: deleteProperty});
+  Array.prototype.sort.call(proxy_length_2);
+  let expected_log = 'get length, has 0, has 1, delete 0, delete 1, ';
+  assertEquals(expected_log, log);
+
+  log = '';
+  let proxy_length_1 = new Proxy({}, {get: GetGetter(1), set: set, has: has,
+                                      deleteProperty: deleteProperty});
+  Array.prototype.sort.call(proxy_length_1);
+  expected_log = 'get length, has 0, delete 0, ';
+  assertEquals(expected_log, log);
+})();
