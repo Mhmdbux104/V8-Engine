@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4dc3d7c63da7102ce77c4ff9b70d32646db48b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9d4563_5d204dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-24T13:56:25Z",
+      "side": 1,
+      "message": "LGTM. While this approach computes an approximation of the requirements, I think it\u0027s good enough to cover all relevant cases, and it\u0027s much simpler than my earlier attempt -- simplicity is good.\n\nThanks!",
+      "revId": "4dc3d7c63da7102ce77c4ff9b70d32646db48b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
