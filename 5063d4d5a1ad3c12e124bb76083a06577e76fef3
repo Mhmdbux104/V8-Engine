@@ -1,0 +1,410 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0185e2e5_2b57c409",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "I think it\u0027ll be less confusing to have the \"unsigned\" shift only for unsigned type. Please cast the to uint64 and then \u003e\u003e\u003e instead.\nBTW, I didn\u0027t notice any usages of this operation in this CL.",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6659270_0855cbff",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14903,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Maybe \"entry\" will be a better name here?",
+      "range": {
+        "startLine": 14903,
+        "startChar": 52,
+        "endLine": 14903,
+        "endChar": 57
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe97322_2630052a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14907,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "// TODO(): consider using LoadObjectField here\nAnd for now please use\n  return CAST(Load\u003cObject\u003e(dict, offset_minus_tag));\ninstead.",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276cb49f_7eec4e10",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14919,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "// TODO(): consider using LoadObjectField here",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47295ce_b3a1f153",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14920,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "I\u0027ve just realized that we have Load\u003cT\u003e(), please look around and use these operations instead:\n  return Load\u003cUint8T\u003e(table, offset_minus_tag);\n\nUnfortunately, we don\u0027t have Store\u003cT\u003e() yet.",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7439f7ac_83582686",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14930,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "// TODO(): consider using StoreObjectFieldNoWriteBarrier here",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35daa03_ff79a8d9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14940,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "// TODO(): consider using StoreObjectField here",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fbb3af_383a5223",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14989,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "ChangeUint32ToUintPtr - we don\u0027t expect negative values here.",
+      "range": {
+        "startLine": 14989,
+        "startChar": 33,
+        "endLine": 14989,
+        "endChar": 52
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0228de_09cb76ad",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14994,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Why checking twice?",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5b4fa6_ccc4a99a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15028,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "// TODO(): consider using StoreObjectFieldNoWriteBarrier here",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8f7a92_2695343a",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Name",
+      "range": {
+        "startLine": 3771,
+        "startChar": 49,
+        "endLine": 3771,
+        "endChar": 55
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b85cab_60edaf3d",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please use BitcastTaggedToWord - the above one is for the cases where we don\u0027t care about whether the object was/will be moved or not.",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6665b9e8_86139315",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please follow the naming from C++ code: candidateEntry.",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d9dcdc_9220e031",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please convert it to intptr once.",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c138e47_9b82cd23",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary - it\u0027s already intptr.",
+      "range": {
+        "startLine": 203,
+        "startChar": 48,
+        "endLine": 203,
+        "endChar": 64
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbcc919_8bbf3851",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 41
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ce340f_00b0021d",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please name it entry.",
+      "range": {
+        "startLine": 213,
+        "startChar": 12,
+        "endLine": 213,
+        "endChar": 17
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7676b2fd_23880964",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please do this conversion only once.",
+      "range": {
+        "startLine": 249,
+        "startChar": 48,
+        "endLine": 249,
+        "endChar": 64
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764af2d7_ffab81ea",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Just a comment.",
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183257a8_569da6a3",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T14:40:37Z",
+      "side": 1,
+      "message": "Please convert it once.",
+      "range": {
+        "startLine": 323,
+        "startChar": 17,
+        "endLine": 323,
+        "endChar": 33
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
