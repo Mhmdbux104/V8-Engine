@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08a1712_219e8518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-03-24T09:50:19Z",
+      "side": 1,
+      "message": "After discussion with Toon and Leszek, there is a regression in JS:duration with sparkplug (v8.browsing-future) and the overall v8 time regresses by around 1% too. There is no noticeble improvemet in v8:effective_size [1]. So 8 seems to be better than 12 for sparkplug too. I am landing this now.\n\n[1] https://chromeperf.appspot.com/report?sid\u003d5317fb6d4f76a4a0e788d80b94899fad395d3abdc5ea3d6d4eadee72b7087fca\u0026start_rev\u003d862166\u0026end_rev\u003d865500",
+      "revId": "06776c63eab8dde3e6be0ddcbf034aa30ba1d37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
