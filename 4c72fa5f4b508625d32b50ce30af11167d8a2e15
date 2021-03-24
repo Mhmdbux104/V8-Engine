@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65962bf7_eacc0c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T13:09:43Z",
+      "side": 1,
+      "message": "Please update the commit message",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "4c72fa5f4b508625d32b50ce30af11167d8a2e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f75f698_48e2d862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T13:09:43Z",
+      "side": 1,
+      "message": "Enabling only the build-time flag sound good to me.\n\nI think you still need to use LAZY_INSTANCE_INITIALIZER, otherwise Chrome\u0027s static initializer check will fail.",
+      "revId": "4c72fa5f4b508625d32b50ce30af11167d8a2e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
