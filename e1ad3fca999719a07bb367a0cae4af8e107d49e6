@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66701a67_b3b8362e",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-24T14:20:31Z",
+      "side": 1,
+      "message": "Thanks! I took Georg\u0027s suggestion too literally.",
+      "parentUuid": "005322d5_27bb933b",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "e1ad3fca999719a07bb367a0cae4af8e107d49e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bdca9d0_b96ea087",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-23T18:46:19Z",
       "side": 1,
       "message": "- Could you add versions that call the add_all with non-matching argument counts / types?",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "e1ad3fca999719a07bb367a0cae4af8e107d49e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e60b93_fccfe8c9",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-24T14:20:31Z",
+      "side": 1,
+      "message": "Added some mismatch tests for the simpler function, more to come.",
+      "parentUuid": "3bdca9d0_b96ea087",
       "range": {
         "startLine": 24,
         "startChar": 20,

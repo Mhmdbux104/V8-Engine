@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32944e5_d96424db",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-24T14:20:31Z",
+      "side": 1,
+      "message": "Good point, added a function with only the 32-bit integers in the signature.",
+      "parentUuid": "36c635f4_e860e710",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81c59a21_05865512",
