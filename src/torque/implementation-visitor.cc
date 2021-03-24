@@ -12,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/torque/cc-generator.h"
 #include "src/torque/constants.h"
+#include "src/torque/cpp-builder.h"
 #include "src/torque/csa-generator.h"
 #include "src/torque/declaration-visitor.h"
 #include "src/torque/global-context.h"
@@ -198,33 +199,31 @@ void ImplementationVisitor::Visit(NamespaceConstant* decl) {
 
   BindingsManagersScope bindings_managers_scope;
 
-  csa_headerfile() << "  ";
-  GenerateFunctionDeclaration(csa_headerfile(), "", decl->external_name(),
-                              signature, {});
-  csa_headerfile() << ";\n";
+  cpp::Function f =
+      GenerateFunction(nullptr, decl->external_name(), signature, {});
 
-  GenerateFunctionDeclaration(csa_ccfile(), "", decl->external_name(),
-                              signature, {});
-  csa_ccfile() << " {\n";
-  csa_ccfile() << "  compiler::CodeAssembler ca_(state_);\n";
+  f.PrintDeclaration(csa_headerfile());
 
-  DCHECK(!signature.return_type->IsVoidOrNever());
+  f.PrintDefinition(csa_ccfile(), [&](std::ostream& stream) {
+    stream << "  compiler::CodeAssembler ca_(state_);\n";
 
-  assembler_ = CfgAssembler(Stack<const Type*>{});
+    DCHECK(!signature.return_type->IsVoidOrNever());
 
-  VisitResult expression_result = Visit(decl->body());
-  VisitResult return_result =
-      GenerateImplicitConvert(signature.return_type, expression_result);
+    assembler_ = CfgAssembler(Stack<const Type*>{});
 
-  CSAGenerator csa_generator{assembler().Result(), csa_ccfile()};
-  Stack<std::string> values = *csa_generator.EmitGraph(Stack<std::string>{});
+    VisitResult expression_result = Visit(decl->body());
+    VisitResult return_result =
+        GenerateImplicitConvert(signature.return_type, expression_result);
 
-  assembler_ = base::nullopt;
+    CSAGenerator csa_generator{assembler().Result(), stream};
+    Stack<std::string> values = *csa_generator.EmitGraph(Stack<std::string>{});
 
-  csa_ccfile() << "  return ";
-  CSAGenerator::EmitCSAValue(return_result, values, csa_ccfile());
-  csa_ccfile() << ";\n";
-  csa_ccfile() << "}\n\n";
+    assembler_ = base::nullopt;
+
+    stream << "  return ";
+    CSAGenerator::EmitCSAValue(return_result, values, stream);
+    stream << ";";
+  });
 }
 
 void ImplementationVisitor::Visit(TypeAlias* alias) {
@@ -356,8 +355,8 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
   bool has_return_value =
       can_return && return_type != TypeOracle::GetVoidType();
 
-  GenerateMacroFunctionDeclaration(csa_headerfile(), macro);
-  csa_headerfile() << ";\n";
+  cpp::Function f = GenerateMacroFunctionDeclaration(macro);
+  f.PrintDeclaration(csa_headerfile());
 
   // Avoid multiple-definition errors since it is possible for multiple
   // generated -inl.inc files to all contain function definitions for the same
@@ -372,8 +371,7 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
                  << "\n";
   }
 
-  GenerateMacroFunctionDeclaration(csa_ccfile(), macro);
-  csa_ccfile() << " {\n";
+  f.PrintBeginDefinition(csa_ccfile());
 
   if (output_type_ == OutputType::kCC) {
     // For now, generated C++ is only for field offset computations. If we ever
@@ -492,7 +490,7 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
     }
     csa_ccfile() << ";\n";
   }
-  csa_ccfile() << "}\n";
+  f.PrintEndDefinition(csa_ccfile());
   if (output_type_ == OutputType::kCC) {
     csa_ccfile() << "#endif //  V8_INTERNAL_DEFINED_" << macro->CCName()
                  << "\n";
@@ -1757,63 +1755,62 @@ void ImplementationVisitor::GenerateImplementation(const std::string& dir) {
   WriteFile(dir + "/debug-macros.cc", debug_macros_cc_.str());
 }
 
-void ImplementationVisitor::GenerateMacroFunctionDeclaration(std::ostream& o,
-                                                             Macro* macro) {
-  GenerateFunctionDeclaration(o, "",
-                              output_type_ == OutputType::kCC
-                                  ? macro->CCName()
-                                  : output_type_ == OutputType::kCCDebug
-                                        ? macro->CCDebugName()
-                                        : macro->ExternalName(),
-                              macro->signature(), macro->parameter_names());
+cpp::Function ImplementationVisitor::GenerateMacroFunctionDeclaration(
+    Macro* macro) {
+  return GenerateFunction(nullptr,
+                          output_type_ == OutputType::kCC
+                              ? macro->CCName()
+                              : output_type_ == OutputType::kCCDebug
+                                    ? macro->CCDebugName()
+                                    : macro->ExternalName(),
+                          macro->signature(), macro->parameter_names());
 }
 
-std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
-    std::ostream& o, const std::string& macro_prefix, const std::string& name,
-    const Signature& signature, const NameVector& parameter_names,
-    bool pass_code_assembler_state) {
-  std::vector<std::string> generated_parameter_names;
-  if (output_type_ == OutputType::kCC) {
-    o << "inline ";
-  }
-  if (signature.return_type->IsVoidOrNever()) {
-    o << "void";
-  } else {
-    if (output_type_ == OutputType::kCCDebug) {
-      o << "Value<" << signature.return_type->GetDebugType() << ">";
-    } else {
-      o << (output_type_ == OutputType::kCC
-                ? signature.return_type->GetRuntimeType()
-                : signature.return_type->GetGeneratedTypeName());
-    }
-  }
-  o << " " << macro_prefix << name << "(";
+cpp::Function ImplementationVisitor::GenerateFunction(
+    cpp::Class* owner, const std::string& name, const Signature& signature,
+    const NameVector& parameter_names, bool pass_code_assembler_state,
+    std::vector<std::string>* generated_parameter_names) {
+  cpp::Function f(owner, name);
+  f.SetInline(output_type_ == OutputType::kCC);
 
-  bool first = true;
+  // Set return type.
+  if (signature.return_type->IsVoidOrNever()) {
+    f.SetReturnType("void");
+  } else if (output_type_ == OutputType::kCCDebug) {
+    f.SetReturnType(std::string("Value<") +
+                    signature.return_type->GetDebugType() + ">");
+  } else if (output_type_ == OutputType::kCC) {
+    f.SetReturnType(signature.return_type->GetRuntimeType());
+  } else {
+    DCHECK_EQ(output_type_, OutputType::kCSA);
+    f.SetReturnType(signature.return_type->GetGeneratedTypeName());
+  }
+
+  bool ignore_first_parameter = true;
   if (output_type_ == OutputType::kCCDebug) {
-    first = false;
-    o << "d::MemoryAccessor accessor";
+    f.AddParameter("d::MemoryAccessor", "accessor");
   } else if (output_type_ == OutputType::kCSA && pass_code_assembler_state) {
-    first = false;
-    o << "compiler::CodeAssemblerState* state_";
+    f.AddParameter("compiler::CodeAssemblerState*", "state_");
+  } else {
+    ignore_first_parameter = false;
   }
 
   DCHECK_GE(signature.types().size(), parameter_names.size());
-  for (size_t i = 0; i < signature.types().size(); ++i) {
-    if (!first) o << ", ";
-    first = false;
+  for (std::size_t i = 0; i < signature.types().size(); ++i) {
     const Type* parameter_type = signature.types()[i];
-    const std::string& generated_type_name =
-        output_type_ == OutputType::kCC
-            ? parameter_type->GetRuntimeType()
-            : output_type_ == OutputType::kCCDebug
-                  ? parameter_type->GetDebugType()
-                  : parameter_type->GetGeneratedTypeName();
-
-    generated_parameter_names.push_back(ExternalParameterName(
-        i < parameter_names.size() ? parameter_names[i]->value
-                                   : std::to_string(i)));
-    o << generated_type_name << " " << generated_parameter_names.back();
+    std::string type;
+    if (output_type_ == OutputType::kCC) {
+      type = parameter_type->GetRuntimeType();
+    } else if (output_type_ == OutputType::kCCDebug) {
+      type = parameter_type->GetDebugType();
+    } else {
+      DCHECK_EQ(output_type_, OutputType::kCSA);
+      type = parameter_type->GetGeneratedTypeName();
+    }
+    f.AddParameter(std::move(type),
+                   ExternalParameterName(i < parameter_names.size()
+                                             ? parameter_names[i]->value
+                                             : std::to_string(i)));
   }
 
   for (const LabelDeclaration& label_info : signature.labels) {
@@ -1821,11 +1818,8 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
         output_type_ == OutputType::kCCDebug) {
       ReportError("Macros that generate runtime code can't have label exits");
     }
-    if (!first) o << ", ";
-    first = false;
-    generated_parameter_names.push_back(
-        ExternalLabelName(label_info.name->value));
-    o << "compiler::CodeAssemblerLabel* " << generated_parameter_names.back();
+    f.AddParameter("compiler::CodeAssemblerLabel*",
+                   ExternalLabelName(label_info.name->value));
     size_t i = 0;
     for (const Type* type : label_info.types) {
       std::string generated_type_name;
@@ -1836,16 +1830,20 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
         generated_type_name += type->GetGeneratedTNodeTypeName();
         generated_type_name += ">*";
       }
-      o << ", ";
-      generated_parameter_names.push_back(
-          ExternalLabelParameterName(label_info.name->value, i));
-      o << generated_type_name << " " << generated_parameter_names.back();
+      f.AddParameter(generated_type_name,
+                     ExternalLabelParameterName(label_info.name->value, i));
       ++i;
     }
   }
 
-  o << ")";
-  return generated_parameter_names;
+  if (generated_parameter_names) {
+    *generated_parameter_names = f.GetParameterNames();
+    if (ignore_first_parameter) {
+      DCHECK(!generated_parameter_names->empty());
+      generated_parameter_names->erase(generated_parameter_names->begin());
+    }
+  }
+  return f;
 }
 
 namespace {
@@ -3889,9 +3887,9 @@ class CppClassGenerator {
   // active struct fields.
   void GenerateFieldAccessors(const Field& class_field,
                               std::vector<const Field*>& struct_fields);
-  void EmitLoadFieldStatement(const Field& class_field,
+  void EmitLoadFieldStatement(std::ostream& stream, const Field& class_field,
                               std::vector<const Field*>& struct_fields);
-  void EmitStoreFieldStatement(const Field& class_field,
+  void EmitStoreFieldStatement(std::ostream& stream, const Field& class_field,
                                std::vector<const Field*>& struct_fields);
 
   void GenerateClassCasts();
@@ -4218,57 +4216,57 @@ void CppClassGenerator::GenerateFieldAccessors(
     hdr_ << "  // Torque type: " << field_type->ToString() << "\n";
   }
 
-  hdr_ << "  inline " << type_name << " " << name << "("
-       << (indexed ? "int i" : "") << ") const;\n";
-  if (can_contain_heap_objects) {
-    hdr_ << "  inline " << type_name << " " << name << "(IsolateRoot isolate"
-         << (indexed ? ", int i" : "") << ") const;\n";
-  }
-  hdr_ << "  inline void set_" << name << "(" << (indexed ? "int i, " : "")
-       << type_name << " value"
-       << (can_contain_heap_objects
-               ? ", WriteBarrierMode mode = UPDATE_WRITE_BARRIER"
-               : "")
-       << ");\n\n";
+  std::vector<cpp::TemplateParameter> templateParameters = {
+      cpp::TemplateParameter("D"), cpp::TemplateParameter("P")};
+  cpp::Class owner(std::move(templateParameters), gen_name_);
 
-  // For tagged data, generate the extra getter that derives an IsolateRoot from
-  // the current object's pointer.
-  if (can_contain_heap_objects) {
-    inl_ << "template <class D, class P>\n";
-    inl_ << type_name << " " << gen_name_ << "<D, P>::" << name << "("
-         << (indexed ? "int i" : "") << ") const {\n";
-    inl_ << "  IsolateRoot isolate = GetIsolateForPtrCompr(*this);\n";
-    inl_ << "  return " << gen_name_ << "::" << name << "(isolate"
-         << (indexed ? ", i" : "") << ");\n";
-    inl_ << "}\n";
+  // getter
+  {
+    auto getter = cpp::Function::DefaultGetter(type_name, &owner, name);
+    if (indexed) {
+      getter.AddParameter("int", "i");
+    }
+
+    getter.PrintDeclaration(hdr_);
+
+    // For tagged data, generate the extra getter that derives an IsolateRoot
+    // from the current object's pointer.
+    if (can_contain_heap_objects) {
+      getter.PrintDefinition(inl_, [&](auto& stream) {
+        stream << "  IsolateRoot isolate = GetIsolateForPtrCompr(*this);\n";
+        stream << "  return " << gen_name_ << "::" << name << "(isolate"
+               << (indexed ? ", i" : "") << ");\n";
+      });
+
+      getter.InsertParameter(0, "IsolateRoot", "isolate");
+      getter.PrintDeclaration(hdr_);
+    }
+
+    getter.PrintDefinition(inl_, [&](auto& stream) {
+      stream << "  " << type_name << " value;\n";
+      EmitLoadFieldStatement(stream, class_field, struct_fields);
+      stream << "  return value;\n";
+    });
   }
 
-  // Generate the getter implementation.
-  inl_ << "template <class D, class P>\n";
-  inl_ << type_name << " " << gen_name_ << "<D, P>::" << name << "(";
-  if (can_contain_heap_objects) inl_ << "IsolateRoot isolate";
-  if (can_contain_heap_objects && indexed) inl_ << ", ";
-  if (indexed) inl_ << "int i";
-  inl_ << ") const {\n";
+  // setter
+  {
+    auto setter = cpp::Function::DefaultSetter(
+        &owner, std::string("set_") + name, type_name, "value");
+    if (indexed) {
+      setter.InsertParameter(0, "int", "i");
+    }
+    if (can_contain_heap_objects) {
+      setter.AddParameter("WriteBarrierMode", "mode", "UPDATE_WRITE_BARRIER");
+    }
+    setter.PrintDeclaration(hdr_);
 
-  inl_ << "  " << type_name << " value;\n";
-  EmitLoadFieldStatement(class_field, struct_fields);
-  inl_ << "  return value;\n";
-  inl_ << "}\n";
+    setter.PrintDefinition(inl_, [&](auto& stream) {
+      EmitStoreFieldStatement(stream, class_field, struct_fields);
+    });
+  }
 
-  // Generate the setter implementation.
-  inl_ << "template <class D, class P>\n";
-  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(";
-  if (indexed) {
-    inl_ << "int i, ";
-  }
-  inl_ << type_name << " value";
-  if (can_contain_heap_objects) {
-    inl_ << ", WriteBarrierMode mode";
-  }
-  inl_ << ") {\n";
-  EmitStoreFieldStatement(class_field, struct_fields);
-  inl_ << "}\n\n";
+  hdr_ << "\n";
 }
 
 std::string CppClassGenerator::GetFieldOffsetForAccessor(const Field& f) {
@@ -4306,7 +4304,8 @@ bool CppClassGenerator::CanContainHeapObjects(const Type* t) {
 }
 
 void CppClassGenerator::EmitLoadFieldStatement(
-    const Field& class_field, std::vector<const Field*>& struct_fields) {
+    std::ostream& stream, const Field& class_field,
+    std::vector<const Field*>& struct_fields) {
   const Field& innermost_field =
       struct_fields.empty() ? class_field : *struct_fields.back();
   const Type* field_type = innermost_field.name_and_type.type;
@@ -4325,13 +4324,13 @@ void CppClassGenerator::EmitLoadFieldStatement(
   std::string offset = field_offset;
   if (class_field.index) {
     const char* index = class_field.index->optional ? "0" : "i";
-    GenerateBoundsDCheck(inl_, index, type_, class_field);
-    inl_ << "  int offset = " << field_offset << " + " << index << " * "
-         << class_field_size << ";\n";
+    GenerateBoundsDCheck(stream, index, type_, class_field);
+    stream << "  int offset = " << field_offset << " + " << index << " * "
+           << class_field_size << ";\n";
     offset = "offset";
   }
 
-  inl_ << "  value = ";
+  stream << "  value = ";
 
   if (!field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
     if (class_field.read_synchronization ==
@@ -4341,8 +4340,8 @@ void CppClassGenerator::EmitLoadFieldStatement(
                FieldSynchronization::kRelaxed) {
       ReportError("Torque doesn't support @relaxedRead on untagged data");
     }
-    inl_ << "this->template ReadField<" << type_name << ">(" << offset
-         << ");\n";
+    stream << "this->template ReadField<" << type_name << ">(" << offset
+           << ");\n";
   } else {
     const char* load;
     switch (class_field.read_synchronization) {
@@ -4361,18 +4360,20 @@ void CppClassGenerator::EmitLoadFieldStatement(
     const char* postfix = is_smi ? ".value()" : "";
     const char* optional_isolate = is_smi ? "" : "isolate, ";
 
-    inl_ << "TaggedField<" << load_type << ">::" << load << "("
-         << optional_isolate << "*this, " << offset << ")" << postfix << ";\n";
+    stream << "TaggedField<" << load_type << ">::" << load << "("
+           << optional_isolate << "*this, " << offset << ")" << postfix
+           << ";\n";
   }
 
   if (CanContainHeapObjects(field_type)) {
-    inl_ << "  DCHECK(" << GenerateRuntimeTypeCheck(field_type, "value")
-         << ");\n";
+    stream << "  DCHECK(" << GenerateRuntimeTypeCheck(field_type, "value")
+           << ");\n";
   }
 }
 
 void CppClassGenerator::EmitStoreFieldStatement(
-    const Field& class_field, std::vector<const Field*>& struct_fields) {
+    std::ostream& stream, const Field& class_field,
+    std::vector<const Field*>& struct_fields) {
   const Field& innermost_field =
       struct_fields.empty() ? class_field : *struct_fields.back();
   const Type* field_type = innermost_field.name_and_type.type;
@@ -4391,15 +4392,15 @@ void CppClassGenerator::EmitStoreFieldStatement(
   std::string offset = field_offset;
   if (class_field.index) {
     const char* index = class_field.index->optional ? "0" : "i";
-    GenerateBoundsDCheck(inl_, index, type_, class_field);
-    inl_ << "  int offset = " << field_offset << " + " << index << " * "
-         << class_field_size << ";\n";
+    GenerateBoundsDCheck(stream, index, type_, class_field);
+    stream << "  int offset = " << field_offset << " + " << index << " * "
+           << class_field_size << ";\n";
     offset = "offset";
   }
 
   if (!field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
-    inl_ << "  this->template WriteField<" << type_name << ">(" << offset
-         << ", value);\n";
+    stream << "  this->template WriteField<" << type_name << ">(" << offset
+           << ", value);\n";
   } else {
     bool strong_pointer = field_type->IsSubtypeOf(TypeOracle::GetObjectType());
     bool is_smi = field_type->IsSubtypeOf(TypeOracle::GetSmiType());
@@ -4426,17 +4427,17 @@ void CppClassGenerator::EmitStoreFieldStatement(
     const std::string value_to_write = is_smi ? "Smi::FromInt(value)" : "value";
 
     if (!is_smi) {
-      inl_ << "  SLOW_DCHECK(" << GenerateRuntimeTypeCheck(field_type, "value")
-           << ");\n";
+      stream << "  SLOW_DCHECK("
+             << GenerateRuntimeTypeCheck(field_type, "value") << ");\n";
     }
-    inl_ << "  " << write_macro << "(*this, " << offset << ", "
-         << value_to_write << ");\n";
+    stream << "  " << write_macro << "(*this, " << offset << ", "
+           << value_to_write << ");\n";
     if (!is_smi) {
       const char* write_barrier = strong_pointer
                                       ? "CONDITIONAL_WRITE_BARRIER"
                                       : "CONDITIONAL_WEAK_WRITE_BARRIER";
-      inl_ << "  " << write_barrier << "(*this, " << offset
-           << ", value, mode);\n";
+      stream << "  " << write_barrier << "(*this, " << offset
+             << ", value, mode);\n";
     }
   }
 }
@@ -5134,23 +5135,20 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
       TorqueMacro* macro = TorqueMacro::DynamicCast(declarable.get());
       if (!(macro && macro->IsExportedToCSA())) continue;
 
-      h_contents << "  ";
-      GenerateFunctionDeclaration(h_contents, "", macro->ReadableName(),
-                                  macro->signature(), macro->parameter_names(),
-                                  false);
-      h_contents << ";\n";
+      cpp::Class assembler("TorqueGeneratedExportedMacrosAssembler");
+      std::vector<std::string> generated_parameter_names;
+      cpp::Function f = GenerateFunction(
+          &assembler, macro->ReadableName(), macro->signature(),
+          macro->parameter_names(), false, &generated_parameter_names);
 
-      std::vector<std::string> parameter_names = GenerateFunctionDeclaration(
-          cc_contents,
-          "TorqueGeneratedExportedMacrosAssembler::", macro->ReadableName(),
-          macro->signature(), macro->parameter_names(), false);
-      cc_contents << "{\n";
-      cc_contents << "return " << macro->ExternalName() << "(state_";
-      for (auto& name : parameter_names) {
-        cc_contents << ", " << name;
-      }
-      cc_contents << ");\n";
-      cc_contents << "}\n";
+      f.PrintDeclaration(h_contents);
+      f.PrintDefinition(cc_contents, [&](std::ostream& stream) {
+        stream << "return " << macro->ExternalName() << "(state_";
+        for (const auto& name : generated_parameter_names) {
+          stream << ", " << name;
+        }
+        stream << ");";
+      });
     }
 
     h_contents << " private:\n"
