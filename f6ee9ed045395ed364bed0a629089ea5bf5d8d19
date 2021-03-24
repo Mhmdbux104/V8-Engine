@@ -69,6 +69,24 @@
       "parentUuid": "2311d358_8f433139",
       "revId": "f6ee9ed045395ed364bed0a629089ea5bf5d8d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638d6594_5e65ba50",
+        "filename": "test/unittests/compiler/int64-lowering-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-03-24T13:48:41Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ve uploaded this CL: https://chromium-review.googlesource.com/c/v8/v8/+/2784003",
+      "parentUuid": "544cebba_8011a1cc",
+      "revId": "f6ee9ed045395ed364bed0a629089ea5bf5d8d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
