@@ -16,6 +16,23 @@
       "message": "ptal. This is the counterpart for the fix in blink.",
       "revId": "48811618646b37b2c1a328d56254a91a949551a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc959d4a_2db44e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-24T08:10:37Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "48811618646b37b2c1a328d56254a91a949551a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
