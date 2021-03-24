@@ -15,12 +15,12 @@ transitioning javascript builtin AggregateErrorConstructor(
   // "%AggregateError.prototype%", « [[ErrorData]], [[AggregateErrors]] »).
   // 3. If _message_ is not _undefined_, then
   //   a. Let msg be ? ToString(_message_).
-  //   b. Let msgDesc be the PropertyDescriptor { [[Value]]: _msg_,
-  //   [[Writable]]: *true*, [[Enumerable]]: *false*, [[Configurable]]: *true*
-  //   c. Perform ! DefinePropertyOrThrow(_O_, *"message"*, _msgDesc_).
+  //   b. Perform ! CreateNonEnumerableDataPropertyOrThrow(O, "message", msg).
+  // 4. 4. Perform ? InstallErrorCause(O, options).
   const message: JSAny = arguments[1];
-  const obj: JSObject =
-      ConstructAggregateErrorHelper(context, target, newTarget, message);
+  const options: JSAny = arguments[2];
+  const obj: JSObject = ConstructAggregateErrorHelper(
+      context, target, newTarget, message, options);
 
   // 4. Let errorsList be ? IterableToList(errors).
   const errors: JSAny = arguments[0];
@@ -38,7 +38,7 @@ transitioning javascript builtin AggregateErrorConstructor(
 }
 
 extern transitioning runtime ConstructAggregateErrorHelper(
-    Context, JSFunction, JSAny, Object): JSObject;
+    Context, JSFunction, JSAny, Object, Object): JSObject;
 
 extern transitioning runtime ConstructInternalAggregateErrorHelper(
     Context, Object): JSObject;
