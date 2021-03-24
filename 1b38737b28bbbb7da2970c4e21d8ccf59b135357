@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7c3c6d_d6bc3831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-03-24T00:59:42Z",
+      "side": 1,
+      "message": "I found the implementation I did in Dec 2019 is not correct. I now try to use the\nicu::LocaleMatcher::Result to implement it in this cl.\nMarkus- Could you take a look at this cl and see is this the right way to call the \nLocaleMatcher.\nThe ECMA402 specification for these two functions are \n\nhttps://tc39.es/ecma402/#sec-bestfitmatcher\nand\nhttps://tc39.es/ecma402/#sec-bestfitsupportedlocales\n\nThanks",
+      "revId": "1b38737b28bbbb7da2970c4e21d8ccf59b135357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
