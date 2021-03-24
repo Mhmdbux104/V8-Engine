@@ -16,6 +16,69 @@
       "message": "@machenbach Have a look see if it makes sense. You have +1 rights here.",
       "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afc8131_5aa21135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-24T20:19:26Z",
+      "side": 1,
+      "message": "I\u0027ll give you a committer stamp to make this ready to land. But I leave it to infra folks to actually review this.\n\nnit: Saw some whitespace somewhere. Maybe hit \"lucicfg format\"? I also noticed that several of our luci files are not formatted well. So maybe do that already in a separate change before this change. Then maybe we can enforce formatting checking by presubmit somehow.",
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163b1685_47add2bb",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-24T20:19:26Z",
+      "side": 1,
+      "message": "What\u0027s the difference here to above group:mdb/v8-infra? Is this the google group behind the account v8-infra@google.com? If yes, then that shouldn\u0027t be used here as it\u0027s people affiliated with V8 infra not necessarily current team members. The mdb group would be better.\n\nAlso below.",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c628e461_e58a6756",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-24T20:19:26Z",
+      "side": 1,
+      "message": "I have to admit I have no recollection what this is. Comes from here: https://chromium-review.googlesource.com/c/v8/v8/+/677400/ - possibly an account we somehow need for the triggered testers, even on CI. Does Chromium have something similar for triggered testers on CI? (we have them also on tryserver)",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
