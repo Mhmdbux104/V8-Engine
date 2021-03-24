@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96911cd0_0374f687",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8025,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-24T17:57:51Z",
+      "side": 1,
+      "message": "unchanged original from .h file",
+      "revId": "2839bffce35c1a650698969d7c6824ea23f59726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2c3996_b3debc66",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8046,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-24T17:57:51Z",
+      "side": 1,
+      "message": "unchanged original from .h file",
+      "revId": "2839bffce35c1a650698969d7c6824ea23f59726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9141c878_3c4f4928",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8068,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-24T17:57:51Z",
+      "side": 1,
+      "message": "unchanged original from .h file",
+      "revId": "2839bffce35c1a650698969d7c6824ea23f59726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63d324d_36e752c5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8091,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-24T17:57:51Z",
+      "side": 1,
+      "message": "unchanged original from .h file",
+      "revId": "2839bffce35c1a650698969d7c6824ea23f59726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
