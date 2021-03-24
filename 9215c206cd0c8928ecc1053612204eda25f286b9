@@ -16,6 +16,23 @@
       "message": "ptal\n\n(This only fixes the reported bug, not the discovered one)",
       "revId": "9215c206cd0c8928ecc1053612204eda25f286b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af6c373_ec81930e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-03-24T11:06:46Z",
+      "side": 1,
+      "message": "Thanks for fixing!",
+      "revId": "9215c206cd0c8928ecc1053612204eda25f286b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
