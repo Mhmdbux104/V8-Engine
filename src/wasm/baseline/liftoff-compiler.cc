@@ -594,34 +594,73 @@ class LiftoffCompiler {
     }
   }
 
+  // Prepares the list of protected parameter registers for use by
+  // {ProcessParameter}.
   // Returns the number of inputs processed (1 or 2).
-  uint32_t ProcessParameter(ValueKind kind, uint32_t input_idx) {
+  uint32_t PreProcessParameter(ValueKind kind, uint32_t input_idx,
+                               LiftoffRegList* protected_param_regs) {
+    const bool needs_pair = needs_gp_reg_pair(kind);
+    const ValueKind reg_kind = needs_pair ? kI32 : kind;
+    const RegClass rc = reg_class_for(reg_kind);
+
+    auto MarkReg = [reg_kind, rc](compiler::LinkageLocation location,
+                                  LiftoffRegList* protected_param_regs) {
+      if (location.IsRegister()) {
+        DCHECK(!location.IsAnyRegister());
+        LiftoffRegister reg = LiftoffRegister::from_external_code(
+            rc, reg_kind, location.AsRegister());
+        protected_param_regs->set(reg);
+      }
+    };
+
+    MarkReg(descriptor_->GetInputLocation(input_idx), protected_param_regs);
+    if (needs_pair) {
+      MarkReg(descriptor_->GetInputLocation(input_idx + 1),
+              protected_param_regs);
+    }
+    return needs_pair ? 2 : 1;
+  }
+
+  // Returns the number of inputs processed (1 or 2).
+  // Note that we reorder parameters such that non-reference-types come first.
+  // That means this function might visit some stack-passed parameter before
+  // having visited all register-passed parameters. In that case, the caller
+  // must manually protect those registers that hold parameters that have not
+  // been visited yet. {PreProcessParameter} can be used to compute this list.
+  // {ProcessParameter} will take care of dropping visited parameters from the
+  // provided list.
+  uint32_t ProcessParameter(ValueKind kind, uint32_t input_idx,
+                            LiftoffRegList* manually_protected) {
     const bool needs_pair = needs_gp_reg_pair(kind);
     const ValueKind reg_kind = needs_pair ? kI32 : kind;
     const RegClass rc = reg_class_for(reg_kind);
 
     auto LoadToReg = [this, reg_kind, rc](compiler::LinkageLocation location,
-                                          LiftoffRegList pinned) {
+                                          LiftoffRegList manually_protected) {
       if (location.IsRegister()) {
         DCHECK(!location.IsAnyRegister());
         return LiftoffRegister::from_external_code(rc, reg_kind,
                                                    location.AsRegister());
       }
       DCHECK(location.IsCallerFrameSlot());
-      LiftoffRegister reg = __ GetUnusedRegister(rc, pinned);
+      LiftoffRegister reg = __ GetUnusedRegister(rc, manually_protected);
       __ LoadCallerFrameSlot(reg, -location.AsCallerFrameSlot(), reg_kind);
       return reg;
     };
 
-    LiftoffRegister reg =
-        LoadToReg(descriptor_->GetInputLocation(input_idx), {});
+    LiftoffRegister reg = LoadToReg(descriptor_->GetInputLocation(input_idx),
+                                    *manually_protected);
     if (needs_pair) {
-      LiftoffRegister reg2 =
-          LoadToReg(descriptor_->GetInputLocation(input_idx + 1),
-                    LiftoffRegList::ForRegs(reg));
+      manually_protected->set(reg);
+      LiftoffRegister reg2 = LoadToReg(
+          descriptor_->GetInputLocation(input_idx + 1), *manually_protected);
       reg = LiftoffRegister::ForPair(reg.gp(), reg2.gp());
     }
     __ PushRegister(kind, reg);
+    // This is effectively no-op if {reg} was allocated by {LoadToReg} from
+    // the set of unused (and not protected) registers.
+    // It also handles register pairs.
+    manually_protected->clear(reg);
 
     return needs_pair ? 2 : 1;
   }
@@ -733,8 +772,15 @@ class LiftoffCompiler {
     if (num_params) DEBUG_CODE_COMMENT("process parameters");
     // Input 0 is the code target, 1 is the instance. First parameter at 2.
     uint32_t input_idx = kInstanceParameterIndex + 1;
+    LiftoffRegList protected_param_regs;
     for (uint32_t param_idx = 0; param_idx < num_params; ++param_idx) {
-      input_idx += ProcessParameter(__ local_kind(param_idx), input_idx);
+      input_idx += PreProcessParameter(__ local_kind(param_idx), input_idx,
+                                       &protected_param_regs);
+    }
+    input_idx = kInstanceParameterIndex + 1;
+    for (uint32_t param_idx = 0; param_idx < num_params; ++param_idx) {
+      input_idx += ProcessParameter(__ local_kind(param_idx), input_idx,
+                                    &protected_param_regs);
     }
     int params_size = __ TopSpillOffset();
     DCHECK_EQ(input_idx, descriptor_->InputCount());
