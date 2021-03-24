@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21f3c53_4301fb3f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T13:02:59Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "d1674272_db286d74",
+      "range": {
+        "startLine": 1959,
+        "startChar": 2,
+        "endLine": 1959,
+        "endChar": 7
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9444776_461400ed",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Good point, I added CHECK_EQ(state_relaxed(), kCollectionRequested) here. Do you think we should also explain that kCollectionRequested \u003d\u003d kSafepointRequested here? We have that explanation in the fast path already and that property isn\u0027t really used here. ParkSlowPath/UnparkSlowPath seem to handle different states for main/background thread here as well.",
       "parentUuid": "b9444776_461400ed",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 4
+      },
+      "revId": "806935c550fbedb0360331c1e806a4bb654bb491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6add3c8_197b522f",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-03-24T13:02:59Z",
+      "side": 1,
+      "message": "I think the explanation is not necessary here.",
+      "parentUuid": "ba190d63_f7c3fa12",
       "range": {
         "startLine": 188,
         "startChar": 3,
