@@ -33,6 +33,29 @@
       "message": "Note that tuple_cat is still used in CCGenerator::EmitCCValue",
       "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66a31b6_5301624e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-24T12:13:02Z",
+      "side": 1,
+      "message": "would it make sense to just use the `{ ... }` syntax, to avoid instantiating make_tuple?",
+      "range": {
+        "startLine": 5215,
+        "startChar": 37,
+        "endLine": 5215,
+        "endChar": 47
+      },
+      "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
