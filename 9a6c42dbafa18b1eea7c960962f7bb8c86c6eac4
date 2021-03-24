@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5e2342_e0582374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-24T13:13:47Z",
+      "side": 1,
+      "message": "thanks for looking into this, ptal again",
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c2d395_8282d715",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-03-23T11:12:51Z",
       "side": 1,
       "message": "branch police: could be just initialise all of the FixedArrays with the empty_fixed_array() and drop the is_null check?\n\nOr, see comment below, just have fields for all lengths that are more local caches for the length on the fixed array (handle deref + object field loads will not be inlined in C++).",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 1
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2acd5d0_7be8a72f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-24T13:13:47Z",
+      "side": 1,
+      "message": "Added counts as fields. This also enabled getting rid of more error checks, since we no longer need to guard against string_, maps_ etc being null. Also I\u0027m now setting the counts to 0 if there was an error, so any  range check after that will fail. This guarantees that if the range check passes, the corresponding index will contain a real object (and not uninitialized).\n\nAnd while I was at it, I also made it so that whenever we encounter an error, we set the data stream to the end, so we don\u0027t read any more data.",
+      "parentUuid": "b9c2d395_8282d715",
       "range": {
         "startLine": 465,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88711e22_715a82f9",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-24T13:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3264cca_186404e2",
+      "range": {
+        "startLine": 779,
+        "startChar": 40,
+        "endLine": 779,
+        "endChar": 55
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a613263_067b3e60",
@@ -77,6 +142,30 @@
       "writtenOn": "2021-03-23T11:12:51Z",
       "side": 1,
       "message": "lengths (yesss I spotted I typo for once 🎉)",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "9a6c42dbafa18b1eea7c960962f7bb8c86c6eac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9298f18d_7a73e269",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-24T13:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a613263_067b3e60",
       "range": {
         "startLine": 46,
         "startChar": 30,
