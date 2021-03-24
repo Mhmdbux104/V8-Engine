@@ -4124,6 +4124,25 @@ void Generate_BaselineEntry(MacroAssembler* masm, bool next_bytecode) {
           : ExternalReference::baseline_start_pc_for_bytecode_offset();
   Register get_baseline_pc = ecx;
   __ LoadAddress(get_baseline_pc, get_baseline_pc_extref);
+
+  // In the case we advance the BC, check if the current bytecode is JumpLoop.
+  // If it is, re-execute it instead of continuing at the next bytecode.
+  if (next_bytecode) {
+    Label not_jump_loop;
+    __ push(kInterpreterBytecodeOffsetRegister);
+    Register bytecode = kInterpreterBytecodeOffsetRegister;
+    __ movzx_b(bytecode,
+               Operand(kInterpreterBytecodeArrayRegister,
+                       kInterpreterBytecodeOffsetRegister, times_1, 0));
+    __ cmpb(bytecode,
+            Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+    __ j(not_equal, &not_jump_loop, Label::kNear);
+    __ LoadAddress(get_baseline_pc,
+                   ExternalReference::baseline_start_pc_for_bytecode_offset());
+    __ bind(&not_jump_loop);
+    __ pop(kInterpreterBytecodeOffsetRegister);
+  }
+
   // If the code deoptimizes during the implicit function entry stack interrupt
   // check, it will have a bailout ID of kFunctionEntryBytecodeOffset, which is
   // not a valid bytecode offset.
