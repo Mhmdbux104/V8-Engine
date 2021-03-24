@@ -422,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41785145_52c252ba",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T21:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcae36f6_e2e9220d",
+      "range": {
+        "startLine": 3771,
+        "startChar": 49,
+        "endLine": 3771,
+        "endChar": 55
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b85cab_60edaf3d",
@@ -459,6 +483,30 @@
       "side": 1,
       "message": "Currently, their declarations in code-assembler.h vary:\nV(BitcastTaggedToWord, IntPtrT, Object)                      \nV(BitcastTaggedToWordForTagAndSmiBits, IntPtrT, AnyTaggedT)  \n\nFor some reason I don\u0027t understand, Torque wraps the variable corresponding to |table| in the Torque code in a MaybeObject when generating the call to BitcastTaggedToWord. This then causes a type error.\n\nThis is despite the fact that both functions are declared with the same parameter type on the Torque side:\nextern macro BitcastTaggedToWord(Tagged): intptr;\nextern macro BitcastTaggedToWordForTagAndSmiBits(Tagged): intptr;",
       "parentUuid": "72b85cab_60edaf3d",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c692f4ea_760cab94",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T21:55:15Z",
+      "side": 1,
+      "message": "My guess would be that the former should have been defined as\n  extern macro BitcastTaggedToWord(Object): intptr\nand Torque doesn\u0027t complain just because currently it\u0027s unused.",
+      "parentUuid": "3df6378c_1a1e9b62",
       "range": {
         "startLine": 170,
         "startChar": 6,

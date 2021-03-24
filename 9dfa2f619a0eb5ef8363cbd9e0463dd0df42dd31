@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1f1045_7b52eb84",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-24T21:55:15Z",
+      "side": 1,
+      "message": "FYI: another reason why unsigned types would be better is because unsigned conversions from 32-bit values to 64-bit ones are usually no-ops (when we store to the lower part the upper part is usually auto-zeroed by CPU), unlike signed conversion which is always a sign-extension instruction.",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "9dfa2f619a0eb5ef8363cbd9e0463dd0df42dd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
