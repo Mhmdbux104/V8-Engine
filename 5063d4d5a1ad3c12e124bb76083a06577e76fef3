@@ -517,6 +517,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f57906_7a6ebddb",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T15:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c692f4ea_760cab94",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6665b9e8_86139315",
@@ -695,6 +719,30 @@
       "side": 1,
       "message": "(discussion in other comment pending)",
       "parentUuid": "6bbcc919_8bbf3851",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 41
+      },
+      "revId": "5063d4d5a1ad3c12e124bb76083a06577e76fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d485a1_c3345996",
+        "filename": "src/objects/swiss-name-dictionary.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T15:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290bb8b9_9d024afc",
       "range": {
         "startLine": 204,
         "startChar": 6,
