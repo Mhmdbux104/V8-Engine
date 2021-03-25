@@ -16,6 +16,24 @@
       "message": "moving these to the .cc file because GCC does not allow template specializations (which I need to add for SwissNameDictionary) inside a class directly,  so those must go into the .cc file anyway.",
       "revId": "546abc76aeb871f42de757a8336322fc28ed2e4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077a48f9_3f0ca88f",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2835,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T15:35:17Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "121aee46_8edae27a",
+      "revId": "546abc76aeb871f42de757a8336322fc28ed2e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
