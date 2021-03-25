@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfb3494_2e4dfc88",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T17:20:39Z",
+      "side": 1,
+      "message": "ah right this makes sense.",
+      "parentUuid": "f6b34cf1_74072961",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72164a49_cad1f0ed",
