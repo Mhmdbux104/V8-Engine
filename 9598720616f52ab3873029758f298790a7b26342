@@ -16,6 +16,23 @@
       "message": "Hi Leszek ~\n  Can you review my patch again if you free? \n \nThanks \nBest wishes",
       "revId": "9598720616f52ab3873029758f298790a7b26342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb54d7f_738d5637",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3906,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-03-25T02:22:03Z",
+      "side": 1,
+      "message": "Should these comments all be deleted?",
+      "revId": "9598720616f52ab3873029758f298790a7b26342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
