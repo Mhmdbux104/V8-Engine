@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e0fa74_596ed909",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8083,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:32:23Z",
+      "side": 1,
+      "message": "I think you are interested in truncation here rather than clamping. Basically, just an UncheckedCast\u003cUint8T\u003e().",
+      "range": {
+        "startLine": 8083,
+        "startChar": 31,
+        "endLine": 8083,
+        "endChar": 50
+      },
+      "revId": "ef2ece875baaeb8e24ae2a0e2d2c6e4f5cdd1e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

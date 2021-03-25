@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd0c747_726aaa98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:32:23Z",
+      "side": 1,
+      "message": "lgtm once the comments are addressed",
+      "revId": "a19283689c33811dd9c81238576ea62562210357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b303a435_dbd8af91",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8052,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:32:23Z",
+      "side": 1,
+      "message": "return Load\u003cObject\u003e(container, offset_minus_tag);",
+      "revId": "a19283689c33811dd9c81238576ea62562210357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b3286a_04ceba3c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8093,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:32:23Z",
+      "side": 1,
+      "message": "We don\u0027t need clamping logic here, just use UncheckedCast\u003cUint8T\u003e. The Uint8T store will store the LSB of the value as is.",
+      "range": {
+        "startLine": 8093,
+        "startChar": 31,
+        "endLine": 8093,
+        "endChar": 50
+      },
+      "revId": "a19283689c33811dd9c81238576ea62562210357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
