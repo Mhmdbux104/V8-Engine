@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6b34cf1_74072961",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-25T14:19:18Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I already tried that, but for some unrelated reasons we don\u0027t optimize add_all when a spread arg is passed like ...args. We could optimize the add_all call if it was in an inlined function, e.g.\n\n    function foo() {\n      return fast_c_api.add_all(...arguments);\n    }\n\n    function add_all(should_fallback \u003d false) {\n      return foo(should_fallback, -42, 45, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, max_safe_float * 0.5, Math.PI);\n    }\n\nBut that doesn\u0027t really simplify the test, so I\u0027d rather leave it like that, if you don\u0027t mind.",
+      "parentUuid": "4edc33b0_d806e366",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72164a49_cad1f0ed",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 20
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-25T11:31:46Z",
       "side": 1,
       "message": "Maybe also add (here and below):\n\n assertEquals(0, fast_c_api.fast_call_count());",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9888aa53_a854106f",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-25T14:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72164a49_cad1f0ed",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-25T11:31:46Z",
       "side": 1,
       "message": "nit: optimized",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839df734_5ab30c63",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-03-25T14:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f419aba_7097ca20",
       "range": {
         "startLine": 75,
         "startChar": 10,
