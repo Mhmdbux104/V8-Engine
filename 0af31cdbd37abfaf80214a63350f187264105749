@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686a6cc7_a5f47eac",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-03-25T23:08:17Z",
+      "side": 1,
+      "message": "nit: What is SharedTurbofan? I don\u0027t see the term anywhere in V8.",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "0af31cdbd37abfaf80214a63350f187264105749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
