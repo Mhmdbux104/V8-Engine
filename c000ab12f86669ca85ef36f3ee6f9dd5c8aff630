@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbb13452_bec0bfb3",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T15:11:08Z",
+      "side": 1,
+      "message": "Fair point regarding OSR to TF. This probably is rare enough to not matter anyway. If we did want to fix it, I guess we\u0027d want to separate the bytecode and sparkplug osr arming mechanisms...\n\nWe don\u0027t have this problem with OSR to TF already, because OSR-compiled TF code is specific to a particular branch, and can\u0027t be re-used for other active functions.",
+      "parentUuid": "5adde6ef_c1289548",
+      "range": {
+        "startLine": 3559,
+        "startChar": 4,
+        "endLine": 3559,
+        "endChar": 61
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b58b0805_319025c2",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 2
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "We could, for a minor perf impact. The cost of advancing the bytecode iterator + reading and decoding another entry from the offset table.\nThe gain is pretty low though IMO, as all the code for Start/End PC is shared (minus the branch; the branch should be eliminated by the compiler).\nWDYT?",
       "parentUuid": "1a81bd74_4850e445",
+      "range": {
+        "startLine": 428,
+        "startChar": 11,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0538ebf6_d9087725",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T15:11:08Z",
+      "side": 1,
+      "message": "No strong opinion, your call.",
+      "parentUuid": "c07fcbf3_a62a64c1",
       "range": {
         "startLine": 428,
         "startChar": 11,

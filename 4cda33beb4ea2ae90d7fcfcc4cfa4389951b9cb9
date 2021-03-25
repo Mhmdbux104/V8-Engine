@@ -16,6 +16,46 @@
       "message": "Thanks for your feedback Leszek!",
       "revId": "4cda33beb4ea2ae90d7fcfcc4cfa4389951b9cb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82a4647_80d7b160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T15:11:08Z",
+      "side": 1,
+      "message": "This looks great! Could you add a test for it, maybe in test-baseline? You can call `%OptimizeOsr()` inside a loop and then assertBaseline on the next iteration of that loop.",
+      "revId": "4cda33beb4ea2ae90d7fcfcc4cfa4389951b9cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a50b38e_747cdd53",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T15:11:08Z",
+      "side": 1,
+      "message": "tiny nit: you could check offset.IsZero() and emit a mov instead of an add if it is.",
+      "range": {
+        "startLine": 2039,
+        "startChar": 5,
+        "endLine": 2039,
+        "endChar": 8
+      },
+      "revId": "4cda33beb4ea2ae90d7fcfcc4cfa4389951b9cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
