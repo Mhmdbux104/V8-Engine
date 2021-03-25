@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4272ecf3_e14e7098",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T19:11:15Z",
+      "side": 1,
+      "message": "technically not needed, but I haven\u0027t figured out an easy way to have no-return value descriptor (must have missed something).",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 20
+      },
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
