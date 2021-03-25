@@ -16,6 +16,230 @@
       "message": "ptal.",
       "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e09c4a2_530f7646",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "I\u0027d drop the part after the comma, as it\u0027s essentially half-way describing the interface.",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55234603_232b8c47",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "nit: new line",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f8bc28_09609f53",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "if the heap is configured for concurrent marking?",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f7968a_f60ac992",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "nit: new line",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825bc73c_46dcebd7",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "Assumes",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcb54d3_9b0aa6ae",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "nit: new line",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742c42ac_bbb80487",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "The calls below need some docs.",
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ceedf6_414f9126",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "Why can\u0027t we create the CppHeap with the testing platform in first place on the embedder side?",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015c9466_1964718a",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "Can we move this to StandaloneTestingHeap?\n\n(I see some inconsistencies now: We do have CustomSpaces in cppgc but do not trigger compaction.)",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dbe527_8accea61",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-03-25T19:11:50Z",
+      "side": 1,
+      "message": "Can we move this to StandaloneTestingHeap?",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
