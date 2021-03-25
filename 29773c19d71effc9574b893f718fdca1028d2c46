@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f94421_11b802ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T13:23:31Z",
+      "side": 1,
+      "message": "PTAL, this was failing with --always-sparkplug since SP code is native-context-independent but isn\u0027t flushed. I think this approach is cleaner anyway.",
+      "revId": "29773c19d71effc9574b893f718fdca1028d2c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
