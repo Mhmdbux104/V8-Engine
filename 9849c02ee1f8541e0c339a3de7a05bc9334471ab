@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7244178_902451e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-25T17:05:22Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "9849c02ee1f8541e0c339a3de7a05bc9334471ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3574d94_1372c7ab",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-25T17:05:22Z",
+      "side": 1,
+      "message": "Just for curiosity, is the operator !\u003d not implemented?",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 22
+      },
+      "revId": "9849c02ee1f8541e0c339a3de7a05bc9334471ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
