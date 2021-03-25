@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d2e11b_e10997fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:45:48Z",
+      "side": 1,
+      "message": "lgtm with nits modulo redness",
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95e20cd_5283c491",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:45:48Z",
+      "side": 1,
+      "message": "Just empty_swiss_property_dictionary_handle().",
+      "range": {
+        "startLine": 133,
+        "startChar": 43,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff1fb4d_ef1deeca",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:45:48Z",
+      "side": 1,
+      "message": "AHA!!!",
+      "range": {
+        "startLine": 252,
+        "startChar": 63,
+        "endLine": 252,
+        "endChar": 65
+      },
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4effa464_1ed9a824",
@@ -14,6 +77,24 @@
       "writtenOn": "2021-03-25T12:07:08Z",
       "side": 1,
       "message": "A lot of signed treatment of data here that is actual non-negative. However, unsure what the best approach is given that things are converted to Smis then?",
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50d83a6_a9ed5191",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-25T12:45:48Z",
+      "side": 1,
+      "message": "All these comparisons accept WordT, so just use unsigned operations and leave the rest as is.",
+      "parentUuid": "4effa464_1ed9a824",
       "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
