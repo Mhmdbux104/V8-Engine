@@ -44,6 +44,20 @@ class V8_EXPORT V8_NODISCARD OverrideEmbedderStackStateScope final {
   HeapHandle& heap_handle_;
 };
 
+class V8_EXPORT StandaloneTestingHeap final {
+ public:
+  explicit StandaloneTestingHeap(HeapHandle&);
+
+  void StartGarbageCollection();
+  bool PerformMarkingStep(EmbedderStackState);
+  void FinalizeGarbageCollection(EmbedderStackState);
+  void ForceCompactionForNextGC();
+  void ToggleMainThreadMarking(bool);
+
+ private:
+  HeapHandle& heap_handle_;
+};
+
 }  // namespace testing
 }  // namespace cppgc
 

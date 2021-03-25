@@ -69,6 +69,10 @@ class V8_EXPORT_PRIVATE CppHeap final
   void AllocatedObjectSizeDecreased(size_t) final;
   void ResetAllocatedObjectSize(size_t) final {}
 
+  void SetPlatformForTesting(std::shared_ptr<cppgc::Platform>);
+  void ForceCompactionForNextGCForTesting();
+  void FinishGarbageCollectionIfRunningForTesting(cppgc::EmbedderStackState);
+
  private:
   void FinalizeIncrementalGarbageCollectionIfNeeded(
       cppgc::Heap::StackState) final {
@@ -77,6 +81,9 @@ class V8_EXPORT_PRIVATE CppHeap final
   }
 
   void ReportBufferedAllocationSizeIfPossible();
+
+  void StartGarbageCollectionForTesting() final;
+  void FinalizeGarbageCollectionForTesting(EmbedderStackState) final;
 
   Isolate* isolate_ = nullptr;
   bool marking_done_ = false;
@@ -90,6 +97,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   v8::WrapperDescriptor wrapper_descriptor_;
 
   bool in_detached_testing_mode = false;
+  bool force_incremental_gc_for_testing_ = false;
 };
 
 }  // namespace internal

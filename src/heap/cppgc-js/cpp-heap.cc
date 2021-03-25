@@ -59,6 +59,18 @@ cppgc::HeapHandle& CppHeap::GetHeapHandle() {
 
 void CppHeap::Terminate() { internal::CppHeap::From(this)->Terminate(); }
 
+void CppHeap::SetPlatformForTesting(std::shared_ptr<cppgc::Platform> platform) {
+  internal::CppHeap::From(this)->SetPlatformForTesting(std::move(platform));
+}
+void CppHeap::ForceCompactionForNextGCForTesting() {
+  internal::CppHeap::From(this)->ForceCompactionForNextGCForTesting();
+}
+void CppHeap::FinishGarbageCollectionIfRunningForTesting(
+    cppgc::EmbedderStackState stack_state) {
+  internal::CppHeap::From(this)->FinishGarbageCollectionIfRunningForTesting(
+      stack_state);
+}
+
 cppgc::HeapStatistics CppHeap::CollectStatistics(
     cppgc::HeapStatistics::DetailLevel detail_level) {
   return internal::CppHeap::From(this)->AsBase().CollectStatistics(
@@ -290,15 +302,17 @@ void CppHeap::TracePrologue(TraceFlags flags) {
   const UnifiedHeapMarker::MarkingConfig marking_config{
       UnifiedHeapMarker::MarkingConfig::CollectionType::kMajor,
       cppgc::Heap::StackState::kNoHeapPointers,
-      flags & TraceFlags::kForced
+      ((current_flags_ & TraceFlags::kForced) &&
+       !force_incremental_gc_for_testing_)
           ? UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic
           : UnifiedHeapMarker::MarkingConfig::MarkingType::
                 kIncrementalAndConcurrent,
       flags & TraceFlags::kForced
           ? UnifiedHeapMarker::MarkingConfig::IsForcedGC::kForced
           : UnifiedHeapMarker::MarkingConfig::IsForcedGC::kNotForced};
-  DCHECK_IMPLIES(!isolate_, cppgc::Heap::MarkingType::kAtomic ==
-                                marking_config.marking_type);
+  DCHECK_IMPLIES(!isolate_, (cppgc::Heap::MarkingType::kAtomic ==
+                             marking_config.marking_type) ||
+                                force_incremental_gc_for_testing_);
   if ((flags == TraceFlags::kReduceMemory) || (flags == TraceFlags::kForced)) {
     // Only enable compaction when in a memory reduction garbage collection as
     // it may significantly increase the final garbage collection pause.
@@ -438,7 +452,7 @@ void CppHeap::CollectGarbageForTesting(
   } else {
     // Perform an atomic GC, with starting incremental/concurrent marking and
     // immediately finalizing the garbage collection.
-    TracePrologue(TraceFlags::kForced);
+    if (!IsMarking()) TracePrologue(TraceFlags::kForced);
     EnterFinalPause(stack_state);
     AdvanceTracing(std::numeric_limits<double>::infinity());
     TraceSummary trace_summary;
@@ -452,6 +466,44 @@ void CppHeap::EnableDetachedGarbageCollectionsForTesting() {
   CHECK_NULL(isolate_);
   no_gc_scope_--;
   in_detached_testing_mode = true;
+}
+
+void CppHeap::StartGarbageCollectionForTesting() {
+  DCHECK(!IsMarking());
+  DCHECK(!in_no_gc_scope());
+  DCHECK_NULL(isolate_);
+  force_incremental_gc_for_testing_ = true;
+  TracePrologue(TraceFlags::kForced);
+  force_incremental_gc_for_testing_ = false;
+}
+
+void CppHeap::FinalizeGarbageCollectionForTesting(
+    EmbedderStackState stack_state) {
+  DCHECK(!in_no_gc_scope());
+  DCHECK_NULL(isolate_);
+  if (IsMarking()) {
+    EnterFinalPause(stack_state);
+    AdvanceTracing(std::numeric_limits<double>::infinity());
+    TraceSummary trace_summary;
+    TraceEpilogue(&trace_summary);
+  }
+  sweeper_.FinishIfRunning();
+}
+
+void CppHeap::SetPlatformForTesting(std::shared_ptr<cppgc::Platform> platform) {
+  platform_ = std::move(platform);
+}
+
+void CppHeap::ForceCompactionForNextGCForTesting() {
+  compactor_.EnableForNextGCForTesting();
+}
+
+void CppHeap::FinishGarbageCollectionIfRunningForTesting(
+    cppgc::EmbedderStackState stack_state) {
+  if (IsMarking()) {
+    CollectGarbageForTesting(stack_state);
+  }
+  sweeper_.FinishIfRunning();
 }
 
 }  // namespace internal
