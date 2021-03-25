@@ -150,6 +150,29 @@
       },
       "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f324ec9_160336fc",
+        "filename": "main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-25T02:28:42Z",
+      "side": 1,
+      "message": "nit: i\u0027d move to L113",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
