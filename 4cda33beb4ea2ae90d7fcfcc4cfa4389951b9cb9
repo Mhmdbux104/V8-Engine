@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c386524d_1ae5007c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T16:46:50Z",
+      "side": 1,
+      "message": "As discussed offline: %CompileBaseline won\u0027t trigger OSR.\nIn that sense, even checking for isBaseline() is not good enough, as that only checks that the function is compiled, not that we actually On-stack-replaced it.\nI will look into better ways of testing it (e.g. checking the current frame type) as a follow-up.",
+      "parentUuid": "058fa9a3_bce46a34",
+      "revId": "4cda33beb4ea2ae90d7fcfcc4cfa4389951b9cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a50b38e_747cdd53",
