@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88b6c0a_78b40175",
+        "filename": "test/cctest/test-log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T14:46:29Z",
+      "side": 1,
+      "message": "what a beauty ❤️",
+      "range": {
+        "startLine": 729,
+        "startChar": 13,
+        "endLine": 730,
+        "endChar": 53
+      },
+      "revId": "2ba3550c0f8e201b170e63aee82ccdc00d94ca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
