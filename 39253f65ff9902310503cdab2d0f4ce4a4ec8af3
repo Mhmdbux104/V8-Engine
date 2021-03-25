@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "39253f65ff9902310503cdab2d0f4ce4a4ec8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af353193_9fd2461e",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T11:58:49Z",
+      "side": 1,
+      "message": "doesn\u0027t the JumpTarget have to happen _after_ the bind?",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "39253f65ff9902310503cdab2d0f4ce4a4ec8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
