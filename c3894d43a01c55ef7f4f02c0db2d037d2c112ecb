@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d04112_f2fcce15",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-25T02:22:42Z",
+      "side": 1,
+      "message": "+1, commented in main.star",
+      "parentUuid": "163b1685_47add2bb",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c628e461_e58a6756",
         "filename": "generated/realms.cfg",
         "patchSetId": 8
@@ -76,6 +100,53 @@
         "startChar": 4,
         "endLine": 67,
         "endChar": 46
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697061dd_c5d32b26",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-25T02:22:42Z",
+      "side": 1,
+      "message": "since you trigger child builds/tasks only from buildbucket *builds* (and not raw swarming tasks), I see no reason to have this buildbucket builds will authenticate as task service account when issuing LUCI RPCs (unless you explicitly opt in to authenticate with a different account).\n\nBut it\u0027s also fine to start with this line and remove it in a follow up.",
+      "parentUuid": "c628e461_e58a6756",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dba8b3_d864f18f",
+        "filename": "main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-25T02:22:42Z",
+      "side": 1,
+      "message": "machenbach@ is right -- this should be mdb/v8-infra.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 34
       },
       "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
