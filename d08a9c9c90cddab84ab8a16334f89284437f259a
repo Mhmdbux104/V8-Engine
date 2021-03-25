@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3c702b_a6185e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Sorry for the delay. Lgtm, mostly nits.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcd4e41_8322b34a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Should be a STATIC_ASSERT nearer the definition site of the constants instead of a DCHECK if possible.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37827458_fbfdf905",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Ditto on STATIC_ASSERT.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bb5b5b_aaeecb13",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Ditto on STATIC_ASSERT.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509ff4f2_9abab5a3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Ditto on STATIC_ASSERT.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beffdf5f_5013063e",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Can this be constexpr?",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7914be2f_c413c5c4",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "These should be changed to uint32 as well.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0526130_7e358c7c",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-25T15:15:06Z",
+      "side": 1,
+      "message": "Nit: ehh, bitfields seem overkill here.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
