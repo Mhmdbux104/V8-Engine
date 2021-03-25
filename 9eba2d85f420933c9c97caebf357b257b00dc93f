@@ -33,6 +33,24 @@
       "message": "Note, this also broke in an fyi test mode:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20fyi/21273",
       "revId": "9eba2d85f420933c9c97caebf357b257b00dc93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8420391b_e7954ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-03-25T17:59:07Z",
+      "side": 1,
+      "message": "Better output on the debug builder:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8851772861908305520/+/u/Mjsunit_-_stress_snapshot/fast-api-calls",
+      "parentUuid": "297f133c_d0672bc2",
+      "revId": "9eba2d85f420933c9c97caebf357b257b00dc93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
