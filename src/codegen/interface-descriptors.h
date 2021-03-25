@@ -97,6 +97,7 @@ namespace internal {
   V(NoContext)                           \
   V(RecordWrite)                         \
   V(ResumeGenerator)                     \
+  V(SuspendGeneratorBaseline)            \
   V(RunMicrotasks)                       \
   V(RunMicrotasksEntry)                  \
   V(SingleParameterOnStack)              \
@@ -1586,6 +1587,18 @@ class ResumeGeneratorDescriptor final : public CallInterfaceDescriptor {
                          MachineType::AnyTagged())  // kGenerator
   DECLARE_DESCRIPTOR(ResumeGeneratorDescriptor, CallInterfaceDescriptor)
 };
+
+class SuspendGeneratorBaselineDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kGeneratorObject, kSuspendId, kBytecodeOffset, kRegisterCount)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kGeneratorObject
+                         MachineType::TaggedSigned(),  // kSuspendId
+                         MachineType::TaggedSigned(),  // kBytecodeOffset
+                         MachineType::UintPtr(),      // kRegisterCount
+  )
+  DECLARE_DESCRIPTOR(SuspendGeneratorBaselineDescriptor, CallInterfaceDescriptor)
+};
+
 
 class FrameDropperTrampolineDescriptor final : public CallInterfaceDescriptor {
  public:

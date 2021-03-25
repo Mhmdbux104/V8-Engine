@@ -2254,15 +2254,12 @@ void BaselineCompiler::VisitSwitchOnGeneratorState() {
 
 void BaselineCompiler::VisitSuspendGenerator() {
   DCHECK_EQ(iterator().GetRegisterOperand(1), interpreter::Register(0));
-  int register_count = RegisterCount(2);
-  uint32_t suspend_id = Uint(3);
 
-  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
-  Register generator_object = scratch_scope.AcquireScratch();
+
+/*
   Register parameters_and_registers_array = scratch_scope.AcquireScratch();
   Register value = scratch_scope.AcquireScratch();
 
-  LoadRegister(generator_object, 0);
   __ LoadTaggedPointerField(parameters_and_registers_array, generator_object,
                             JSGeneratorObject::kParametersAndRegistersOffset);
 
@@ -2293,6 +2290,19 @@ void BaselineCompiler::VisitSuspendGenerator() {
   __ StoreTaggedSignedField(
       generator_object, JSGeneratorObject::kInputOrDebugPosOffset,
       Smi::FromInt(BytecodeArray::kHeaderSize + iterator().current_offset()));
+*/
+
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  int bytecode_offset = BytecodeArray::kHeaderSize + iterator().current_offset();
+  uint32_t register_count = RegisterCount(2);
+  Register generator_object = scratch_scope.AcquireScratch();
+  LoadRegister(generator_object, 0);
+
+  CallBuiltin(Builtins::kSuspendGeneratorBaseline,
+      generator_object,
+      Smi::FromInt(Uint(3)), // suspend_id
+      Smi::FromInt(bytecode_offset),
+      register_count);
   VisitReturn();
 }
 

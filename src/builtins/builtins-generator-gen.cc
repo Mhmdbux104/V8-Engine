@@ -9,6 +9,7 @@
 #include "src/execution/isolate.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/objects-inl.h"
+#include "torque-generated/class-forward-declarations.h"
 
 namespace v8 {
 namespace internal {
@@ -200,6 +201,93 @@ TF_BUILTIN(GeneratorPrototypeThrow, GeneratorBuiltinsAssembler) {
   GeneratorPrototypeResume(&args, receiver, exception, context,
                            JSGeneratorObject::kThrow,
                            "[Generator].prototype.throw");
+}
+
+TF_BUILTIN(SuspendGeneratorBaseline, GeneratorBuiltinsAssembler) {
+  // auto generator = Parameter<JSGeneratorObject>(Descriptor::kGeneratorObject);
+  // auto context = Parameter<Context>(Descriptor::kContext);
+  // StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
+  // auto suspend_id = Parameter<Smi>(Descriptor::kSuspendId);
+  // StoreObjectFieldNoWriteBarrier(generator, JSGeneratorObject::kContinuationOffset,
+  //                  suspend_id);
+
+  // Store the bytecode offset in the [input_or_debug_pos] field, to be used by
+  // the inspector.
+// auto bytecode_offset = Parameter<Smi>(Descriptor::kBytecodeOffset);
+  // StoreObjectFieldNoWriteBarrier(generator, JSGeneratorObject::kInputOrDebugPosOffset,
+  //                  bytecode_offset);
+
+/*
+  TNode<FixedArray> parameters_and_registers = CAST(LoadObjectField(
+      generator, JSGeneratorObject::kParametersAndRegistersOffset));
+
+  TNode<JSFunction> closure =
+      CAST(LoadObjectField(generator, JSGeneratorObject::kFunctionOffset));
+  TNode<SharedFunctionInfo> shared =
+      CAST(LoadObjectField(closure, JSFunction::kSharedFunctionInfoOffset));
+  TNode<IntPtrT> formal_parameter_count =
+      Signed(ChangeUint32ToWord(LoadObjectField<Uint16T>(
+          shared, SharedFunctionInfo::kFormalParameterCountOffset)));
+  {
+    // Copy over the function parameters
+    TVARIABLE(IntPtrT, var_index);
+    var_index = IntPtrConstant(0);
+
+    // Iterate over parameters and write them into the array.
+    Label loop(this, &var_index), done_loop(this);
+
+    TNode<IntPtrT> parameter_base_index =
+        IntPtrConstant(interpreter::Register::FromParameterIndex(0, 1).ToOperand() + 1);
+
+    Goto(&loop);
+    BIND(&loop);
+    {
+      TNode<IntPtrT> index = var_index.value();
+      GotoIfNot(UintPtrLessThan(index, formal_parameter_count),
+                &done_loop);
+
+      TNode<IntPtrT> reg_index = IntPtrAdd(parameter_base_index, index);
+      TNode<Object> value = LoadFullTagged(LoadParentFramePointer(),
+                        TimesSystemPointerSize(reg_index));
+
+      StoreFixedArrayElement(parameters_and_registers, index, value);
+
+      var_index = IntPtrAdd(index, IntPtrConstant(1));
+      Goto(&loop);
+    }
+    BIND(&done_loop);
+  }
+  {
+    // Iterate over register file and write values into array.
+    // The mapping of register to array index must match that used in
+    // BytecodeGraphBuilder::VisitResumeGenerator.
+    TVARIABLE(IntPtrT, var_index);
+    var_index = IntPtrConstant(0);
+    TNode<IntPtrT> register_base_index = IntPtrConstant(interpreter::Register(0).ToOperand());
+    auto register_count = UncheckedParameter<UintPtrT>(Descriptor::kRegisterCount);
+
+    Label loop(this, &var_index), done_loop(this);
+    Goto(&loop);
+    BIND(&loop);
+    {
+      TNode<IntPtrT> index = var_index.value();
+      GotoIfNot(UintPtrLessThan(index, register_count), &done_loop);
+
+      TNode<IntPtrT> reg_index =
+          IntPtrSub(register_base_index, index);
+      TNode<Object> value = LoadFullTagged(LoadParentFramePointer(),
+                        TimesSystemPointerSize(reg_index));
+
+      TNode<IntPtrT> array_index =
+          IntPtrAdd(formal_parameter_count, index);
+      StoreFixedArrayElement(parameters_and_registers, array_index, value);
+
+      var_index = IntPtrAdd(index, IntPtrConstant(1));
+      Goto(&loop);
+    }
+    BIND(&done_loop);
+  }
+  */
 }
 
 }  // namespace internal
