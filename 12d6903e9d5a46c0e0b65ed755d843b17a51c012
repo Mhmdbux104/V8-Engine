@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94deb1da_503c7bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T09:31:16Z",
+      "side": 1,
+      "message": "Please also update mjsunit.status:1438, enabling \u0027baseline/*\u0027 tests for risc-v",
+      "revId": "12d6903e9d5a46c0e0b65ed755d843b17a51c012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4675cba_9ff448d8",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T09:31:16Z",
+      "side": 1,
+      "message": "This isn\u0027t x64?",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "12d6903e9d5a46c0e0b65ed755d843b17a51c012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae7efc5_656cb3bc",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T09:31:16Z",
+      "side": 1,
+      "message": "This \"using a specific register\" is only used for CFI on arm64, does RISC-V have CFI? If yes, then we\u0027ll need to change Bind and JumpTarget too.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "12d6903e9d5a46c0e0b65ed755d843b17a51c012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b879513d_1a49e6f9",
+        "filename": "src/baseline/riscv64/baseline-compiler-riscv64-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T09:31:16Z",
+      "side": 1,
+      "message": "what needs to be fixed here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "12d6903e9d5a46c0e0b65ed755d843b17a51c012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
