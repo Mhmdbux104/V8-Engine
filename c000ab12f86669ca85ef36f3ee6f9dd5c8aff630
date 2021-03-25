@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae8ab6_75c282de",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T16:17:48Z",
+      "side": 1,
+      "message": "Added a TODO to separate Sparkplug from TF arming.",
+      "parentUuid": "cbb13452_bec0bfb3",
+      "range": {
+        "startLine": 3559,
+        "startChar": 4,
+        "endLine": 3559,
+        "endChar": 61
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b58b0805_319025c2",
@@ -338,6 +362,30 @@
       "side": 1,
       "message": "No strong opinion, your call.",
       "parentUuid": "c07fcbf3_a62a64c1",
+      "range": {
+        "startLine": 428,
+        "startChar": 11,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee67930b_4b2a627f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T16:17:48Z",
+      "side": 1,
+      "message": "Prefer to keeping it as is then tbh.",
+      "parentUuid": "0538ebf6_d9087725",
       "range": {
         "startLine": 428,
         "startChar": 11,
