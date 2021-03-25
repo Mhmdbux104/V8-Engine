@@ -39,6 +39,30 @@
       },
       "revId": "39253f65ff9902310503cdab2d0f4ce4a4ec8af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786cd436_5c8b5532",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T16:29:36Z",
+      "side": 1,
+      "message": "I \"blindly\" changed it now, because what you say makes sense and can\u0027t cause any harm.\nThe interesting thing is, that the current version works in the arm64 simulator.\nSo either I am not fully understanding something, or there is a bug in the simulator (Personal TODO to investigate).",
+      "parentUuid": "af353193_9fd2461e",
+      "range": {
+        "startLine": 417,
+        "startChar": 9,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "39253f65ff9902310503cdab2d0f4ce4a4ec8af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
