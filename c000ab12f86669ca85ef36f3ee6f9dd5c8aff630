@@ -16,6 +16,167 @@
       "message": "PTAL",
       "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52858404_0e839bed",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "maybe this should take an optional Operand offset, to allow it to do the \u0027add\u0027 and elide the \u0027mov\u0027 where appropriate?",
+      "range": {
+        "startLine": 1788,
+        "startChar": 5,
+        "endLine": 1788,
+        "endChar": 22
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9c0f87_88f47364",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "nit: execution",
+      "range": {
+        "startLine": 3476,
+        "startChar": 37,
+        "endLine": 3476,
+        "endChar": 46
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd277f1c_3c96884c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "we could probably elide this (and the deferred fixup code) under `is_osr`?",
+      "range": {
+        "startLine": 3534,
+        "startChar": 5,
+        "endLine": 3534,
+        "endChar": 8
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3aeb13f_01a21542",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "do we want to disarm the back edges? This will prevent other on-stack interpreter frames of the same function from tiering up to SP.",
+      "range": {
+        "startLine": 3559,
+        "startChar": 4,
+        "endLine": 3559,
+        "endChar": 61
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58b0805_319025c2",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "Should make sure that this isn\u0027t a conditional jump. Maybe just check for JumpLoop here, and in the else case DCHECK(!IsJump)?",
+      "range": {
+        "startLine": 424,
+        "startChar": 30,
+        "endLine": 424,
+        "endChar": 36
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a81bd74_4850e445",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "would it make sense to get rid of this entirely, get rid of kPcAtEndOfBytecode too, and for the \"next\" case just call bytecode_iterator.Advance() before GetBaselineStartPCForBytecodeOffset?",
+      "range": {
+        "startLine": 428,
+        "startChar": 11,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6ea046_07f0e231",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-25T12:25:39Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth setting this to AbstractCode::kMaxLoopNestingMarker immediately, so that we OSR ASAP?",
+      "range": {
+        "startLine": 360,
+        "startChar": 36,
+        "endLine": 360,
+        "endChar": 62
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
