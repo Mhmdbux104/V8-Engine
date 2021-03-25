@@ -98,6 +98,30 @@
       },
       "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d7fe3c_1106b46a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-03-25T11:22:43Z",
+      "side": 1,
+      "message": "Had to reintroduce std::make_tuple due to gcc build",
+      "parentUuid": "31033050_ddb6c661",
+      "range": {
+        "startLine": 5215,
+        "startChar": 37,
+        "endLine": 5215,
+        "endChar": 47
+      },
+      "revId": "55c17a00269cecc20da023c7caa702c3d7bd89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
