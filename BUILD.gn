@@ -383,6 +383,10 @@ if (v8_enable_short_builtin_calls && !v8_enable_pointer_compression) {
   # Disable short calls when pointer compression is not enabled.
   v8_enable_short_builtin_calls = false
 }
+if (v8_enable_short_builtin_calls && v8_control_flow_integrity) {
+  # Or when CFI is enabled (until the CFI-related issues are fixed).
+  v8_enable_short_builtin_calls = false
+}
 if (v8_enable_shared_ro_heap == "") {
   v8_enable_shared_ro_heap = !v8_enable_pointer_compression
 }
