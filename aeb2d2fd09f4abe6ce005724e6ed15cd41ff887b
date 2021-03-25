@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5636f96c_57d59214",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T17:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d95e20cd_5283c491",
+      "range": {
+        "startLine": 133,
+        "startChar": 43,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff1fb4d_ef1deeca",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-25T12:45:48Z",
       "side": 1,
       "message": "AHA!!!",
+      "range": {
+        "startLine": 252,
+        "startChar": 63,
+        "endLine": 252,
+        "endChar": 65
+      },
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1638ad1_a4dca765",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T17:24:39Z",
+      "side": 1,
+      "message": "NOOOOO! :)",
+      "parentUuid": "cff1fb4d_ef1deeca",
       "range": {
         "startLine": 252,
         "startChar": 63,
@@ -95,6 +143,24 @@
       "side": 1,
       "message": "All these comparisons accept WordT, so just use unsigned operations and leave the rest as is.",
       "parentUuid": "4effa464_1ed9a824",
+      "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded758bc_382a18e4",
+        "filename": "test/cctest/test-swiss-name-dictionary-csa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-25T17:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50d83a6_a9ed5191",
       "revId": "aeb2d2fd09f4abe6ce005724e6ed15cd41ff887b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
