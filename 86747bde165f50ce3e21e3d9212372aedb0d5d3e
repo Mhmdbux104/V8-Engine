@@ -16,6 +16,40 @@
       "message": "PTAL, this fixes some tests under --always-sparkplug",
       "revId": "86747bde165f50ce3e21e3d9212372aedb0d5d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b42d303_7bbff84a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-25T14:07:56Z",
+      "side": 1,
+      "message": "LGTM thanks.",
+      "revId": "86747bde165f50ce3e21e3d9212372aedb0d5d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f507415_6f750e8e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-03-25T14:07:56Z",
+      "side": 1,
+      "message": "Maybe we could just have a counter for this so we can monitor if necessary? I think it should be silent otherwise",
+      "revId": "86747bde165f50ce3e21e3d9212372aedb0d5d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
