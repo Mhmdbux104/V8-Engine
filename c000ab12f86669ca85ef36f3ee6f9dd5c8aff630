@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc96581_13a01b73",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "Done\nMakes sense for the arm variants.",
+      "parentUuid": "52858404_0e839bed",
+      "range": {
+        "startLine": 1788,
+        "startChar": 5,
+        "endLine": 1788,
+        "endChar": 22
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9c0f87_88f47364",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a5713a_6cebddbc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9c0f87_88f47364",
+      "range": {
+        "startLine": 3476,
+        "startChar": 37,
+        "endLine": 3476,
+        "endChar": 46
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd277f1c_3c96884c",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-25T12:25:39Z",
       "side": 1,
       "message": "we could probably elide this (and the deferred fixup code) under `is_osr`?",
+      "range": {
+        "startLine": 3534,
+        "startChar": 5,
+        "endLine": 3534,
+        "endChar": 8
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe14f24b_6999cb30",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3534,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd277f1c_3c96884c",
       "range": {
         "startLine": 3534,
         "startChar": 5,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5adde6ef_c1289548",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "If we don\u0027t reset it, we will immediately try to OSR to TF on the next iteration, causing a soft deopt.\n\nBut interesting point about other frames on the stack. Don\u0027t we have the same problem for OSR to TF already? The nesting level is reset in Runtime_CompileForOnStackReplacement.",
+      "parentUuid": "a3aeb13f_01a21542",
+      "range": {
+        "startLine": 3559,
+        "startChar": 4,
+        "endLine": 3559,
+        "endChar": 61
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b58b0805_319025c2",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2021-03-25T12:25:39Z",
       "side": 1,
       "message": "Should make sure that this isn\u0027t a conditional jump. Maybe just check for JumpLoop here, and in the else case DCHECK(!IsJump)?",
+      "range": {
+        "startLine": 424,
+        "startChar": 30,
+        "endLine": 424,
+        "endChar": 36
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9405653_d22de616",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "Ah true. I didn\u0027t think about conditional jumps.\nIsUnconditionalJump() should work though? Gives as a little more flexibility (although we don\u0027t need it at the moment).",
+      "parentUuid": "b58b0805_319025c2",
       "range": {
         "startLine": 424,
         "startChar": 30,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c07fcbf3_a62a64c1",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "We could, for a minor perf impact. The cost of advancing the bytecode iterator + reading and decoding another entry from the offset table.\nThe gain is pretty low though IMO, as all the code for Start/End PC is shared (minus the branch; the branch should be eliminated by the compiler).\nWDYT?",
+      "parentUuid": "1a81bd74_4850e445",
+      "range": {
+        "startLine": 428,
+        "startChar": 11,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd6ea046_07f0e231",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 2
@@ -169,6 +313,30 @@
       "writtenOn": "2021-03-25T12:25:39Z",
       "side": 1,
       "message": "maybe it\u0027s worth setting this to AbstractCode::kMaxLoopNestingMarker immediately, so that we OSR ASAP?",
+      "range": {
+        "startLine": 360,
+        "startChar": 36,
+        "endLine": 360,
+        "endChar": 62
+      },
+      "revId": "c000ab12f86669ca85ef36f3ee6f9dd5c8aff630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a23cd8_47905aa8",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-03-25T14:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6ea046_07f0e231",
       "range": {
         "startLine": 360,
         "startChar": 36,
