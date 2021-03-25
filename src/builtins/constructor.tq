@@ -70,7 +70,8 @@ builtin CreateShallowArrayLiteral(implicit context: Context)(
         otherwise CallRuntime;
   } label CallRuntime deferred {
     tail runtime::CreateArrayLiteral(
-        context, maybeFeedbackVector, slot, constantElements, flags);
+        context, maybeFeedbackVector, slot, constantElements,
+        flags);
   }
 }
 
