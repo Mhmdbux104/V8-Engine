@@ -583,6 +583,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9595e2e_39782371",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T11:31:46Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "24e6e181_479dd547",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "7fcc32452f3e29c860f37916737df687e629f392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d28f430_caaf6042",

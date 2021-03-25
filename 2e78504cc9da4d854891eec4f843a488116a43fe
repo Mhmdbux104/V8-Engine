@@ -16,6 +16,75 @@
       "message": "Hi Camillo, I tried to address your comments. The main thing left (for a follow-up CL) is adding simpler 0/1-argument testing functions. PTAL, thanks!",
       "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edc33b0_d806e366",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T11:31:46Z",
+      "side": 1,
+      "message": "nit: just realized you cout do \n\n args \u003d [-42, 45..]\n add_all_result \u003d args.reduce((sum , value) \u003d\u003e sum + value, 0)\n ...\n fast_c_api.add_all(should_fallback, ...args)",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72164a49_cad1f0ed",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T11:31:46Z",
+      "side": 1,
+      "message": "Maybe also add (here and below):\n\n assertEquals(0, fast_c_api.fast_call_count());",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f419aba_7097ca20",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-25T11:31:46Z",
+      "side": 1,
+      "message": "nit: optimized",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "2e78504cc9da4d854891eec4f843a488116a43fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
