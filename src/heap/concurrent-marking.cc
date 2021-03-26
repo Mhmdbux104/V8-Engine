@@ -182,6 +182,14 @@ class ConcurrentMarkingVisitor final
       }
     }
 
+#ifdef V8_MAP_PACKING
+    void VisitMapPointer(HeapObject object) override {
+      ObjectSlot p = object.map_slot();
+      Map map = Map::unchecked_cast(object.map());
+      slot_snapshot_->add(p, map);
+    }
+#endif
+
     void VisitPointers(HeapObject host, MaybeObjectSlot start,
                        MaybeObjectSlot end) override {
       // This should never happen, because we don't use snapshotting for objects
@@ -271,7 +279,11 @@ class ConcurrentMarkingVisitor final
   template <typename T, typename TBodyDescriptor>
   const SlotSnapshot& MakeSlotSnapshot(Map map, T object, int size) {
     SlotSnapshottingVisitor visitor(&slot_snapshot_);
+#ifdef V8_MAP_PACKING
+    visitor.VisitMapPointer(object);
+#else
     visitor.VisitPointer(object, object.map_slot());
+#endif
     TBodyDescriptor::IterateBody(map, object, size, &visitor);
     return slot_snapshot_;
   }
