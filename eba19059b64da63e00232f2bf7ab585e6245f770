@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e973678_afca14b0",
+        "filename": "test/mjsunit/array-bounds-check-removal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "sorry, copy-paste mistake.",
+      "parentUuid": "44429ec2_645e4903",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b564aaa6_04f243a6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-23T10:28:24Z",
       "side": 1,
       "message": "What\u0027s the question? :)",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ce9c09_518df8c8",
+        "filename": "test/mjsunit/array-bounds-check-removal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "I guess I was just thinking out loud about how difficult it would be to implement this. Let\u0027s discuss it elsewhere if we find the time (which seems unlikely :( )",
+      "parentUuid": "b564aaa6_04f243a6",
       "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de16ea18_59b6187d",
+        "filename": "test/mjsunit/es6/super-ic-opt-no-turboprop.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7bbbdd_0615736b",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12eed50e_6f0c51b2",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-03-23T10:28:24Z",
       "side": 1,
       "message": "Plese fix line wrapping.",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae9d2d8_bdea46ac",
+        "filename": "test/mjsunit/es6/super-ic-opt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12eed50e_6f0c51b2",
       "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d63a7fb_dd9b4a7c",
+        "filename": "test/mjsunit/es6/super-ic-opt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddc25fc_0b53c7e9",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f25a22_08672800",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6e6b1c_ef47fa92",
+        "filename": "test/mjsunit/es6/super-ic-opt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f25a22_08672800",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3450de1c_9ebebe89",
@@ -116,6 +224,24 @@
       "writtenOn": "2021-03-23T10:28:24Z",
       "side": 1,
       "message": "Does that mean that when you run regress-crbug-1161847-3 with V8_DICT_PROPERTY_CONST_TRACKING enabled, the last assertEquals in that test fails?",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3095edad_5e96b756",
+        "filename": "test/mjsunit/regress/regress-crbug-1161847-2.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2021-03-26T17:04:52Z",
+      "side": 1,
+      "message": "You mean the assertEquals(23, foo())? That succeeds.\nNote that the comment in this test (regress-crbug-1161847-2) is only describing the slightly changed behavior of how re-adding a property marks it as constant if my flag is enabled. This shouldn\u0027t affect the fact that removing the property should de-opts any code depending on that property.",
+      "parentUuid": "3450de1c_9ebebe89",
       "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
