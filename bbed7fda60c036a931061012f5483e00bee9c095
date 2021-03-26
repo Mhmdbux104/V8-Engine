@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a4f82b_66ba0e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-26T01:38:56Z",
+      "side": 1,
+      "message": "ishell@ and ulan@ for main review\n\ndelphick@ for the RO space question\n\nrmcilroy@ for the Android arm64 question",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca83c143_8d64a30e",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-26T01:38:56Z",
+      "side": 1,
+      "message": "Igor, do you have an intuition for how hard this is to fix to re-enable short builtin calls with a shared cage?",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d157fc5e_1cddf032",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-26T01:38:56Z",
+      "side": 1,
+      "message": "Dan, would appreciate your feedback here. Symbol::Description is one place where, when pointer compression is off, an RO slot is directly wrapped in a Handle(). I\u0027m not sure how to best address that use case (or if other ones exist other than Symbol::Description) if we want to share the RO pages in the future among all Isolates in the shared cage.\n\nI was thinking to maybe just... not support that use case? We\u0027d then:\n\n1. Change Symbol::Description() to use Isolate::Current to get the Isolate from TLS.\n2. Deprecate Symbol::Description().\n3. Introduce Symbol::GetDescription(Isolate*).",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "decd1641_153d5c80",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-26T01:38:56Z",
+      "side": 1,
+      "message": "Ross and Ulan, this seems like it\u0027ll be a problem for arm64 Android with the excessive worker spawning use case. Do you know how Heaps are set up on arm64?",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
