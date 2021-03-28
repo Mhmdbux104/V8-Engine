@@ -16,6 +16,23 @@
       "message": "I finally had the time to submit my implementation of branch hinting in V8.\n\nJakob, I added you as a reviewer since you already took a look at it.\n\nThis is my first contribution to V8, I hope I didn\u0027t miss any important step of the review process.",
       "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f0d9f3_c129bb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-03-28T16:57:32Z",
+      "side": 1,
+      "message": "Just a quick note: I\u0027m on vacation and will get back to this on or around April 7.",
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
