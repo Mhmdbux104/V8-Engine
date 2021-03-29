@@ -33,6 +33,23 @@
       "message": "LGTM, thanks!",
       "revId": "690078cfd74fc9bc506d3ebc118ea75f44f73910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20d77e0_eacf5809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-03-29T08:30:15Z",
+      "side": 1,
+      "message": "Thanks, submitting!",
+      "revId": "690078cfd74fc9bc506d3ebc118ea75f44f73910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
