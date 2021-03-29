@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cca4229_976eaf38",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-29T17:04:34Z",
+      "side": 1,
+      "message": "It\u0027s mostly a question of passing the correct isolate value to the Code::OffHeapInstructionStart() and friends. Should be doable, but in some cases it might be a bit involved (the Isolate* value is not always available and we\u0027ll have to pass it to callers too).\nHowever, given, that the plan is to extract the Code space from the pointer compression cage, and put it closer to the shared libraries, we are not planning to do the above changes.\nSo, don\u0027t worry about this exclusion you have to add here.",
+      "parentUuid": "ca83c143_8d64a30e",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d157fc5e_1cddf032",
         "filename": "src/execution/isolate-utils-inl.h",
         "patchSetId": 3
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I guess this problem will go away (or change somehow) once Igor does the long-term fix for the short-call builtins of mapping code close to the binary (out-with the heap / ptr cage). \n\nWould it make sense for all isolates to share the same kMaximalCodeRangeSize for all code within the same ptr-cage (but each isolate would own their own pages of memory within that range)?  I guess we would need to do something like that for the long-term short-call support anyway (with possibly a higher kMaximalCodeRangeSize).",
       "parentUuid": "decd1641_153d5c80",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb5e4a9_5851c9f3",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-29T17:04:34Z",
+      "side": 1,
+      "message": "Currently, the idea is to try to share the code range between the Isolates.",
+      "parentUuid": "bae62d0b_a38f4b6a",
       "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
