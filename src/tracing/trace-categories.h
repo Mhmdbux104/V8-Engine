@@ -32,7 +32,6 @@ PERFETTO_DEFINE_CATEGORIES(
     perfetto::Category("v8"),
     perfetto::Category("v8.console"),
     perfetto::Category("v8.execute"),
-    perfetto::Category("v8.runtime"),
     perfetto::Category("v8.wasm"),
     perfetto::Category::Group("devtools.timeline,v8"),
     perfetto::Category::Group("devtools.timeline,"
