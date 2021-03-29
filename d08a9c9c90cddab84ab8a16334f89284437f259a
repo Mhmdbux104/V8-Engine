@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f2721f_62e58818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "You didn\u0027t set the LGTM bit though :) But one from Camillo should be enough...",
+      "parentUuid": "9e3c702b_a6185e88",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fcd4e41_8322b34a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-25T15:15:06Z",
       "side": 1,
       "message": "Should be a STATIC_ASSERT nearer the definition site of the constants instead of a DCHECK if possible.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8839814_07af1aaa",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Made it a STATIC_ASSSERT.\n\nIt\u0027s in this location on purpose, since the next line constructs a FixedArray of size string_count_, so, this line tells why it\u0027s valid.\n\nThis becomes even more relevant if we e.g., construct a FixedArray of size foo_count_ * 2, then we\u0027d have an assert that maxItemCount * 2 \u003c\u003d FixedArray::kMaxLength above it. If I\u0027d put that near the definition of maxItemCount, it wouldn\u0027t be easy to see 1) why the NewFixedArray call is ok 2) where that limitation comes from.",
+      "parentUuid": "3fcd4e41_8322b34a",
       "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88de740_07e6edb6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37827458_fbfdf905",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47bb5b5b_aaeecb13",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-03-25T15:15:06Z",
       "side": 1,
       "message": "Ditto on STATIC_ASSERT.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a810b495_69aa8cdf",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47bb5b5b_aaeecb13",
       "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e30fa23_a10a2b9e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509ff4f2_9abab5a3",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beffdf5f_5013063e",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-03-25T15:15:06Z",
       "side": 1,
       "message": "Can this be constexpr?",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a257bc_f06aecfa",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beffdf5f_5013063e",
       "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5993953_266b5c10",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7914be2f_c413c5c4",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0526130_7e358c7c",
@@ -133,6 +259,24 @@
       "writtenOn": "2021-03-25T15:15:06Z",
       "side": 1,
       "message": "Nit: ehh, bitfields seem overkill here.",
+      "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6730f7a5_2fb0fbd7",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-29T10:39:08Z",
+      "side": 1,
+      "message": "Yea it\u0027s overkill, given that we usually have only one of these objects around.",
+      "parentUuid": "b0526130_7e358c7c",
       "revId": "d08a9c9c90cddab84ab8a16334f89284437f259a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
