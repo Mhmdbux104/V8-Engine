@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d243916_3e85f108",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-29T18:23:18Z",
+      "side": 1,
+      "message": "I don\u0027t think you should match S128Zero, it seems to only be used for big endian archs, as part of other instructions.\nYou probably want to match kS128Const. See https://source.chromium.org/chromium/chromium/src/+/73103b9724fbd9aed8510807cb62e6a55e43b018:v8/src/compiler/backend/x64/instruction-selector-x64.cc;l\u003d3574-3574 for an example of matching `swizzle(shuffle constant). I think you can use the same helper `V128ConstMatcher` here.",
+      "range": {
+        "startLine": 3396,
+        "startChar": 13,
+        "endLine": 3396,
+        "endChar": 31
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7df627_72afcec8",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3429,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-29T18:23:18Z",
+      "side": 1,
+      "message": "You\u0027re matching, but not actually changing the code you\u0027re emitting, so you won\u0027t emit different opcodes.",
+      "range": {
+        "startLine": 3429,
+        "startChar": 58,
+        "endLine": 3429,
+        "endChar": 76
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
