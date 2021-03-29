@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ee9f154_ef86daf9",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-29T16:48:01Z",
+      "side": 1,
+      "message": "\u003e  I\u0027m not sure why you can\u0027t directly create a Handle from the Description* in the Symbol object itself as it does for:\n\nThe issue is that a shared pointer cage will turn still have pointer compression on, which makes all the object slots compressed. Handles need to take a location that has an uncompressed pointer.\n\nA couple alternatives:\n\n1. What I suggested above with making a new API.\n2. Make a special immovable Handle that takes a base + compressed slot location.\n3. Make RO objects and only RO objects have uncompressed slots when pointer compression + RO page sharing is on.\n\nBoth 2 and 3 seem like significant engineering for a rare problem so I\u0027m not enthusiastic about doing those.",
+      "parentUuid": "a462a923_408e1521",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "decd1641_153d5c80",
         "filename": "test/cctest/test-lockers.cc",
         "patchSetId": 3
