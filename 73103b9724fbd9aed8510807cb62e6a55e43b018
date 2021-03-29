@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acdd0764_5babbeff",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1503492
+      },
+      "writtenOn": "2021-03-29T19:18:40Z",
+      "side": 1,
+      "message": "I started matching against S128Zero since it appeared in the turbo graph output.  This V128ConstMatcher looks much more helpful though.  Can you verify that InputAt(1) is the first parameter, and InputAt(2) is the second parameter?  I think in some of these cases, I\u0027m getting the shuffle indices passed to me.",
+      "parentUuid": "9d243916_3e85f108",
+      "range": {
+        "startLine": 3396,
+        "startChar": 13,
+        "endLine": 3396,
+        "endChar": 31
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba7df627_72afcec8",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-29T18:23:18Z",
       "side": 1,
       "message": "You\u0027re matching, but not actually changing the code you\u0027re emitting, so you won\u0027t emit different opcodes.",
+      "range": {
+        "startLine": 3429,
+        "startChar": 58,
+        "endLine": 3429,
+        "endChar": 76
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5d7d13_3fa42fdc",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3429,
+      "author": {
+        "id": 1503492
+      },
+      "writtenOn": "2021-03-29T19:18:40Z",
+      "side": 1,
+      "message": "Correct.  If two vectors are passed to shuffle and one is a constant zero, then it\u0027s the same as concatenating a zero vector to either end. Since CanonicalizeShuffle proceeds before this, if the zero vector happens to be on the left, the arguments will already be swapped.  This means that code in the else branch on 3437 will work just fine without opcode changes.  The biggest reason for implementing it this way was to add immediate support for other architectures, notably ARM, that would probably use \u0027EXT\u0027 to do this same operation.",
+      "parentUuid": "ba7df627_72afcec8",
       "range": {
         "startLine": 3429,
         "startChar": 58,
