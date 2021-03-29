@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aec8807_706d22ad",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-29T08:35:02Z",
+      "side": 1,
+      "message": "would it make more sense to remove this Disallow entirely, and move MaybePrintAst to after the local isolate parking?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "5082b9660f1636ac2e29500a1e1a7036a4f93489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
