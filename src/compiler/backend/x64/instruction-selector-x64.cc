@@ -2965,6 +2965,7 @@ void InstructionSelector::VisitS128Const(Node* node) {
   X64OperandGenerator g(this);
   static const int kUint32Immediates = kSimd128Size / sizeof(uint32_t);
   uint32_t val[kUint32Immediates];
+
   base::Memcpy(val, S128ImmediateParameterOf(node->op()).data(), kSimd128Size);
   // If all bytes are zeros or ones, avoid emitting code for generic constants
   bool all_zeros = !(val[0] || val[1] || val[2] || val[3]);
@@ -3383,6 +3384,25 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   bool is_swizzle = param.is_swizzle();
   base::Memcpy(shuffle, param.imm().data(), kSimd128Size);
 
+  NodeMatcher m(node);
+  DCHECK_EQ(m.InputCount(), 3);
+  const auto leftInputNode = m.InputAt(0);
+  const auto rightInputNode = m.InputAt(1);
+  std::cout << "Left Input Node: " << *leftInputNode << std::endl;
+  std::cout << "Right Input Node: " << *rightInputNode << std::endl;
+//  static const int kUint32Immediates = kSimd128Size / sizeof(uint32_t);
+//  uint32_t val[kUint32Immediates];
+
+  const auto is_left_const_zero = leftInputNode->opcode() == IrOpcode::kS128Zero ; 
+//	  base::Memcpy(val, S128ImmediateParameterOf(leftInputNode->op()).data(), kSimd128Size) &&
+//	  !(val[0] || val[1] || val[2] || val[3]);
+
+  const auto is_right_const_zero = rightInputNode->opcode() == IrOpcode::kS128Zero;
+  //          base::Memcpy(val, S128ImmediateParameterOf(rightInputNode->op()).data(), kSimd128Size) &&
+  //        !(val[0] || val[1] || val[2] || val[3]);
+
+
+  std::cerr << "is_left_const_zero: " << is_left_const_zero << " is_right_const_zero: " << is_right_const_zero << std::endl;
   int imm_count = 0;
   static const int kMaxImms = 6;
   uint32_t imms[kMaxImms];
@@ -3406,7 +3426,7 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   uint8_t shuffle16x8[8];
   int index;
   const ShuffleEntry* arch_shuffle;
-  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset)) {
+  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset, is_left_const_zero, is_right_const_zero)) {
     if (wasm::SimdShuffle::TryMatch32x4Rotate(shuffle, shuffle32x4,
                                               is_swizzle)) {
       uint8_t shuffle_mask = wasm::SimdShuffle::PackShuffle4(shuffle32x4);
