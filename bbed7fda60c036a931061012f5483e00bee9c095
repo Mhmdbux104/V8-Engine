@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a462a923_408e1521",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-03-29T09:18:25Z",
+      "side": 1,
+      "message": "Looking at the code for Symbol::Description, I\u0027m not sure why you can\u0027t directly create a Handle from the Description* in the Symbol object itself as it does for:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;l\u003d5578;drc\u003dac2560c8191bf1046cc319db5c2abf2331a9eaa7\n\nThe Handle is never going to become invalid as the memory can\u0027t move. It\u0027s also not affected by whether you\u0027re sharing RO_SPACE pages as the validity of the Handle is tied to the lifetime of the RO_SPACE pages themselves.\n\nI don\u0027t think there are any other cases where you only have an RO_SPACE object but actually need to get hold of the Isolate*, because if there were RO_SPACE sharing wouldn\u0027t work without pointer compression. I believe we deprecated and then removed all the methods that had that problem.\n\nSo I guess your options here are either to remove the #ifndef or if that\u0027s not possible then inline some of this code into the Symbol::description method.",
+      "parentUuid": "d157fc5e_1cddf032",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "decd1641_153d5c80",
         "filename": "test/cctest/test-lockers.cc",
         "patchSetId": 3
