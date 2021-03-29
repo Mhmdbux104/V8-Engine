@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d59c6945_79cfc6d2",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-03-29T17:36:53Z",
+      "side": 1,
+      "message": "ah of course:(\n\nHere\u0027s my crazy suggestion to join 2 and 3:\n4. Scan RO_SPACE roots table (which would be shared between Isolates if they\u0027re sharing RO_SPACE) to find the actual address which is uncompressed.\n\nObviously this would be a linear scan, but since there aren\u0027t that many RO_SPACE symbols (I count 48), you could probably make it quite fast, perhaps with a binary search (assuming the roots table positions have the same ordering as in RO_SPACE).\n\nHowever I looked at code search and saw that Symbol::Description is not used outside of v8 code. Haven\u0027t looked carefully but I suspect an Isolate is always available where it used so option 1 is viable, although it will take a couple of releases. Get that V8_DEPRECATE_SOON out there right away! :)",
+      "parentUuid": "9ee9f154_ef86daf9",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "decd1641_153d5c80",
         "filename": "test/cctest/test-lockers.cc",
         "patchSetId": 3
