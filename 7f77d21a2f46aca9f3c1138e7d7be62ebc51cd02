@@ -16,6 +16,52 @@
       "message": "Hi Ross and Leszek, would you please help review this CL, thank you.",
       "revId": "7f77d21a2f46aca9f3c1138e7d7be62ebc51cd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3878e5_a1c0e823",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-29T08:40:48Z",
+      "side": 1,
+      "message": "please move back into the #if",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "7f77d21a2f46aca9f3c1138e7d7be62ebc51cd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6ce7bb_953463aa",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-29T08:40:48Z",
+      "side": 1,
+      "message": "was UNREACHABLE() by itself not sufficient? It\u0027s marked as noreturn so should have been enough without requiring the return statement.\n\nIf not, please replace below return with `return {}`",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "7f77d21a2f46aca9f3c1138e7d7be62ebc51cd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
