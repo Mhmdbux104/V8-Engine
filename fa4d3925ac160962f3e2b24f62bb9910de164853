@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c227ae8_062f5a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-03-29T11:18:12Z",
+      "side": 1,
+      "message": "can you please run `lucicfg generate main.star` and upload again?",
+      "revId": "fa4d3925ac160962f3e2b24f62bb9910de164853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
