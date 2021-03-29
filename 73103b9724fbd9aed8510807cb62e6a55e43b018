@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecb8e35f_8773793d",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3396,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-29T20:16:41Z",
+      "side": 1,
+      "message": "It should be InputAt(0) and InputAt(1).",
+      "parentUuid": "acdd0764_5babbeff",
+      "range": {
+        "startLine": 3396,
+        "startChar": 13,
+        "endLine": 3396,
+        "endChar": 31
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba7df627_72afcec8",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 1
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "Correct.  If two vectors are passed to shuffle and one is a constant zero, then it\u0027s the same as concatenating a zero vector to either end. Since CanonicalizeShuffle proceeds before this, if the zero vector happens to be on the left, the arguments will already be swapped.  This means that code in the else branch on 3437 will work just fine without opcode changes.  The biggest reason for implementing it this way was to add immediate support for other architectures, notably ARM, that would probably use \u0027EXT\u0027 to do this same operation.",
       "parentUuid": "ba7df627_72afcec8",
+      "range": {
+        "startLine": 3429,
+        "startChar": 58,
+        "endLine": 3429,
+        "endChar": 76
+      },
+      "revId": "73103b9724fbd9aed8510807cb62e6a55e43b018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547816f0_bb365cdc",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3429,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-03-29T20:16:41Z",
+      "side": 1,
+      "message": "Oh ic, so this optimization doesn\u0027t do anything for x64? Then shouldn\u0027t you make these code changes for the arm64 instruction selector, rather than x64?\nAlso, if it is an arch specific pattern match, it can be moved into arch-specific code, we probably don\u0027t need to touch TryMatchConcat.",
+      "parentUuid": "0e5d7d13_3fa42fdc",
       "range": {
         "startLine": 3429,
         "startChar": 58,
