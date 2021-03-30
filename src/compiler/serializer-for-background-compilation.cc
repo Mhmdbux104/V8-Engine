@@ -218,6 +218,7 @@ namespace compiler {
   V(StaGlobal)                        \
   V(StaInArrayLiteral)                \
   V(StaKeyedProperty)                 \
+  V(StaDefineKeyedProperty)           \
   V(StaLookupSlot)                    \
   V(StaModuleVariable)                \
   V(StaNamedOwnProperty)              \
@@ -3521,6 +3522,14 @@ void SerializerForBackgroundCompilation::VisitThrowReferenceErrorIfHole(
 }
 
 void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
+    BytecodeArrayIterator* iterator) {
+  Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
+  Hints const& key = register_hints(iterator->GetRegisterOperand(1));
+  FeedbackSlot slot = iterator->GetSlotOperand(2);
+  ProcessKeyedPropertyAccess(receiver, key, slot, AccessMode::kStore, true);
+}
+
+void SerializerForBackgroundCompilation::VisitStaDefineKeyedProperty(
     BytecodeArrayIterator* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
   Hints const& key = register_hints(iterator->GetRegisterOperand(1));

@@ -2502,13 +2502,14 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
   DCHECK_IMPLIES(property->is_private(),
                  property->kind() == ClassLiteral::Property::FIELD);
 
+  bool is_literal_store = false;
   if (property->is_computed_name()) {
     DCHECK_EQ(property->kind(), ClassLiteral::Property::FIELD);
     DCHECK(!property->is_private());
     Variable* var = property->computed_name_var();
     DCHECK_NOT_NULL(var);
-    // The computed name is already evaluated and stored in a variable at class
-    // definition time.
+    // The computed name is already evaluated and stored in a
+    // variable at class definition time.
     BuildVariableLoad(var, HoleCheckMode::kElided);
     builder()->StoreAccumulatorInRegister(key);
   } else if (property->is_private()) {
@@ -2517,18 +2518,28 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
     BuildVariableLoad(private_name_var, HoleCheckMode::kElided);
     builder()->StoreAccumulatorInRegister(key);
   } else {
-    BuildLoadPropertyKey(property, key);
+    if (property->key()->IsPropertyName()) {
+      is_literal_store = true;
+    } else {
+      VisitForAccumulatorValue(property->key());
+      builder()->ToName(key);
+    }
   }
 
   builder()->SetExpressionAsStatementPosition(property->value());
   VisitForRegisterValue(property->value(), value);
+  builder()->LoadAccumulatorWithRegister(value);
 
-  Runtime::FunctionId function_id =
-      property->kind() == ClassLiteral::Property::FIELD &&
-              !property->is_private()
-          ? Runtime::kCreateDataProperty
-          : Runtime::kAddPrivateField;
-  builder()->CallRuntime(function_id, args);
+  if (is_literal_store) {
+    FeedbackSlot slot = feedback_spec()->AddStoreOwnICSlot();
+    builder()->StoreNamedOwnProperty(
+        constructor, property->key()->AsLiteral()->AsRawPropertyName(),
+        feedback_index(slot));
+  } else {
+    FeedbackSlot slot = feedback_spec()->AddKeyedDefineOwnICSlot();
+    builder()->DefineKeyedProperty(constructor, key, feedback_index(slot),
+                                   language_mode());
+  }
 }
 
 void BytecodeGenerator::VisitInitializeClassMembersStatement(
