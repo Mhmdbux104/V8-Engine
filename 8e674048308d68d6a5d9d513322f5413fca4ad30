@@ -16,6 +16,23 @@
       "message": "Hi, as described in https://bugs.chromium.org/p/v8/issues/detail?id\u003d11607\u0026q\u003d11607\u0026can\u003d2, the codecache with another source can not be reject if the length of another source is equal to current source, is it a deliberated design?",
       "revId": "8e674048308d68d6a5d9d513322f5413fca4ad30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c24d51_e899bb67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-30T12:07:48Z",
+      "side": 1,
+      "message": "As I replied in the bug, changing the hash function here doesn\u0027t guarantee that there\u0027s no hash collision. It\u0027s up to the embedder to make sure that the code cache is correct.",
+      "revId": "8e674048308d68d6a5d9d513322f5413fca4ad30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
