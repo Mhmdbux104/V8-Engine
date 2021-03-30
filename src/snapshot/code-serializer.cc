@@ -460,7 +460,10 @@ SerializedCodeData::SanityCheckResult SerializedCodeData::SanityCheck(
 
 uint32_t SerializedCodeData::SourceHash(Handle<String> source,
                                         ScriptOriginOptions origin_options) {
-  const uint32_t source_length = source->length();
+  uint32_t source_length = source->length();
+  if (FLAG_strict_hash) {
+    source_length |= source->ComputeHash();
+  }
 
   static constexpr uint32_t kModuleFlagMask = (1 << 31);
   const uint32_t is_module = origin_options.IsModule() ? kModuleFlagMask : 0;

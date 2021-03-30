@@ -104,7 +104,7 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
     }
     // No "else" here: if the first character was a decimal digit, we might
     // still have to take this branch.
-    if (length > String::kMaxHashCalcLength) {
+    if (!FLAG_strict_hash && length > String::kMaxHashCalcLength) {
       return GetTrivialHash(length);
     }
   }

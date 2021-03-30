@@ -1178,6 +1178,7 @@ DEFINE_BOOL(never_compact, false,
 DEFINE_BOOL(compact_code_space, true, "Compact code space on full collections")
 DEFINE_BOOL(flush_bytecode, true,
             "flush of bytecode when it has not been executed recently")
+DEFINE_BOOL(strict_hash, false, "compute the strict hash if needed")
 DEFINE_BOOL(stress_flush_bytecode, false, "stress bytecode flushing")
 DEFINE_BOOL(trace_flush_bytecode, false, "trace bytecode flushing")
 DEFINE_IMPLICATION(stress_flush_bytecode, flush_bytecode)

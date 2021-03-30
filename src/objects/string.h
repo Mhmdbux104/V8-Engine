@@ -528,6 +528,8 @@ class String : public TorqueGeneratedString<String, Name> {
                                               Handle<String> string,
                                               bool include_ending_line);
 
+  uint32_t ComputeHash();
+
  private:
   friend class Name;
   friend class StringTableInsertionKey;

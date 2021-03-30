@@ -1295,7 +1295,7 @@ template <typename Char>
 uint32_t HashString(String string, size_t start, int length, uint64_t seed) {
   DisallowGarbageCollection no_gc;
 
-  if (length > String::kMaxHashCalcLength) {
+  if (!FLAG_strict_hash && length > String::kMaxHashCalcLength) {
     return StringHasher::GetTrivialHash(length);
   }
 
@@ -1316,6 +1316,35 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed) {
 }
 
 }  // namespace
+
+uint32_t String::ComputeHash() {
+  uint64_t seed = FLAG_random_seed;
+  size_t start = 0;
+  String string = *this;
+  if (string.IsSlicedString()) {
+    SlicedString sliced = SlicedString::cast(string);
+    start = sliced.offset();
+    string = sliced.parent();
+  }
+  if (string.IsConsString() && string.IsFlat()) {
+    string = ConsString::cast(string).first();
+  }
+  if (string.IsThinString()) {
+    string = ThinString::cast(string).actual();
+    if (length() == string.length()) {
+      set_raw_hash_field(string.raw_hash_field());
+      return hash();
+    }
+  }
+  uint32_t raw_hash_field =
+      string.IsOneByteRepresentation()
+          ? HashString<uint8_t>(string, start, length(), seed)
+          : HashString<uint16_t>(string, start, length(), seed);
+
+  uint32_t result = raw_hash_field >> kHashShift;
+  DCHECK_NE(result, 0);  // Ensure that the hash value of 0 is never computed.
+  return result;
+}
 
 uint32_t String::ComputeAndSetHash() {
   DisallowGarbageCollection no_gc;
