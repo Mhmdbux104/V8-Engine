@@ -50,6 +50,24 @@
       "message": "Thanks Jakob! lgtm.",
       "revId": "1f3711124ececaaea7c72bc91684d82a535219de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca899423_b8553757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-30T07:08:53Z",
+      "side": 1,
+      "message": "It came up through the task-queue prototype; Node visits were postponed/reordered, thus we started inlining less in some situations.\n\nHad a quick look at perf results from this CL, and it looks neutral. So the current TF impl was not adversely affected, but I think this still makes sense for less surprising behavior in the future. Thx for the reviews!",
+      "parentUuid": "d5e02545_a72f8ee0",
+      "revId": "1f3711124ececaaea7c72bc91684d82a535219de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
