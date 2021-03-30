@@ -39,6 +39,30 @@
       },
       "revId": "fb33522967702eb6ada5097a85f57837613332da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70e00a2_733ef245",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-03-30T11:08:48Z",
+      "side": 1,
+      "message": "Thanks for catching, there\u0027s no reason to have it twice. Removed.",
+      "parentUuid": "033a794a_949e7da3",
+      "range": {
+        "startLine": 2585,
+        "startChar": 8,
+        "endLine": 2585,
+        "endChar": 33
+      },
+      "revId": "fb33522967702eb6ada5097a85f57837613332da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
