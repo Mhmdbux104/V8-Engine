@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07427757_4c0d3442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-30T12:27:17Z",
+      "side": 1,
+      "message": "PTAL, fixed a few typos while starting to read into map-updater.",
+      "revId": "2738fd2fd9624850ae1d3b29c4c84a0c1364a6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
