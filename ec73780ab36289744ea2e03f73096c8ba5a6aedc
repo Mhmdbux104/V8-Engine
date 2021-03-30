@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488deb13_67b02e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-30T16:50:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eb07a4_f132bc50",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-30T16:50:18Z",
+      "side": 1,
+      "message": "nit: Why is DisallowGarbageCollection needed here?",
+      "range": {
+        "startLine": 3105,
+        "startChar": 2,
+        "endLine": 3105,
+        "endChar": 27
+      },
+      "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
