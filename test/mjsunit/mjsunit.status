@@ -1235,11 +1235,31 @@
 ##############################################################################
 ['variant == turboprop or variant == turboprop_as_toptier', {
   # Deopts differently than TurboFan.
+  'array-constructor-feedback': [SKIP],
   'compiler/native-context-specialization-hole-check': [SKIP],
   'compiler/number-comparison-truncations': [SKIP],
   'compiler/redundancy-elimination': [SKIP],
   'compiler/regress-9945-*': [SKIP],
+  'compiler/string-from-code-point': [SKIP],
+  'compiler/array-multiple-receiver-maps': [SKIP],
+  'compiler/dataview-get': [SKIP],
+  'compiler/dataview-set': [SKIP],
+  'compiler/dataview-detached': [SKIP],
+  'compiler/dataview-deopt': [SKIP],
+  'compiler/number-trunc': [SKIP],
+  'compiler/number-toboolean': [SKIP],
+  'compiler/number-round': [SKIP],
+  'compiler/number-max': [SKIP],
+  'compiler/number-min': [SKIP],
+  'compiler/number-floor': [SKIP],
+  'compiler/number-ceil': [SKIP],
+  'compiler/number-abs': [SKIP],
+  'check-bounds-string-from-char-code-at': [SKIP],
   'es6/super-ic-opt-no-turboprop': [SKIP],
+  'regress/regress-96523': [SKIP],
+  'regress/regress-1034449': [SKIP],
+  'regress/regress-bind-deoptimize': [SKIP],
+  'wasm/table': [SKIP],
 
   # Static asserts for optimizations don't hold due to removed optimization
   # phases.
