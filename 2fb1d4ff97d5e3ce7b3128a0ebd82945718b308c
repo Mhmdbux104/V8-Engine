@@ -16,6 +16,138 @@
       "message": "ptal",
       "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb863587_3c30a051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Thanks for working on this!",
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f11440e_e6d502e4",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be IsJSReceiver (we do allow Proxies!)?",
+      "range": {
+        "startLine": 556,
+        "startChar": 8,
+        "endLine": 556,
+        "endChar": 30
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee0e47a_d711e5ce",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Offline discussion: defaulting to true doesn\u0027t sound right here.",
+      "range": {
+        "startLine": 558,
+        "startChar": 68,
+        "endLine": 558,
+        "endChar": 72
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8a24c4_2f9bb69b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Will this now create the .cause property with the right attributes (non-enumerable)? (Can you add a test?)",
+      "range": {
+        "startLine": 1934,
+        "startChar": 22,
+        "endLine": 1934,
+        "endChar": 61
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ac507d_333007db",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Isn\u0027t this now \"options\", not \"cause\"?",
+      "range": {
+        "startLine": 303,
+        "startChar": 17,
+        "endLine": 303,
+        "endChar": 22
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48de642d_7d3b44cf",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-30T11:51:50Z",
+      "side": 1,
+      "message": "Could you add more tests:\n- \"options\" not an object (number, null, array...)\n- \"options\" is an object but doesn\u0027t have \"cause\"\n- \"options\" is a Proxy; check that we call the right handlers in the right order\n- \"options\" is a Proxy, surprising functions throw (e.g., \"has\")\n- error.cause return value for errors which don\u0027t have a cause\n- setter for \"cause\" somewhere in the prototype chain of the object we construct\n- or a Proxy in the prototype chain of the object we construct, and defineProperty for it throws\n- AggregateError with cause\n- check that error.cause attributes (non-enumerable etc) are correct\n- for every \"?\" in the spec, it would be good to have a corresponding test case where that thing throws\n- how can we test the serialization of errors with a cause?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
