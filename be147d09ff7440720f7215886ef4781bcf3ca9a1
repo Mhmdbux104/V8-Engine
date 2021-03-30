@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "be147d09ff7440720f7215886ef4781bcf3ca9a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae297aa_fd78202d",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-30T17:34:34Z",
+      "side": 1,
+      "message": "Why is this guaranteed? Please add a comment.\nCan we make it a CHECK_LE?",
+      "revId": "be147d09ff7440720f7215886ef4781bcf3ca9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de1671e_443f9eba",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-30T17:34:34Z",
+      "side": 1,
+      "message": "Does it make sense to add\n  default: UNREACHABLE();\njust in case?",
+      "revId": "be147d09ff7440720f7215886ef4781bcf3ca9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
