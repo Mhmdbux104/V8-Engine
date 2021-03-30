@@ -325,6 +325,30 @@
       },
       "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a7e3d9_cf4343e2",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T21:21:30Z",
+      "side": 1,
+      "message": "This particular flag change happens before we set up the first isolate for d8 only, that should be save.\n\nOther embedder have to deal with this differently somehow.\n\nRe SetCodeEventHandler: I agree with Ulan, this should require some more careful planning and a clear use-case with tests.",
+      "parentUuid": "244bc17b_b54669fa",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

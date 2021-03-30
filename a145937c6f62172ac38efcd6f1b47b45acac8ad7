@@ -16,6 +16,52 @@
       "message": "it\u0027s late here, will do a proper review tomorrow morning.",
       "revId": "a145937c6f62172ac38efcd6f1b47b45acac8ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3145d651_198a0e9c",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T21:21:30Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "a145937c6f62172ac38efcd6f1b47b45acac8ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf38535c_5b888506",
+        "filename": "src/libplatform/tracing/recorder-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T21:21:30Z",
+      "side": 1,
+      "message": "I\u0027m still not too happy about having to etw providers.\nI think we should solve this in a follow-up CL.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "a145937c6f62172ac38efcd6f1b47b45acac8ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
