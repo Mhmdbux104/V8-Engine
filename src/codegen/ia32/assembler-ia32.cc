@@ -3468,6 +3468,7 @@ void Assembler::dd(uint32_t data, RelocInfo::Mode rmode) {
     RecordRelocInfo(rmode);
   }
   emit(data);
+  emit(data);
 }
 
 void Assembler::dq(uint64_t data, RelocInfo::Mode rmode) {
