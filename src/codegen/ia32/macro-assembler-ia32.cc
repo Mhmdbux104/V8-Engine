@@ -2483,6 +2483,7 @@ void TurboAssembler::CallForDeoptimization(Builtins::Name target, int,
               Deoptimizer::kEagerWithResumeBeforeArgsSize);
     set_predictable_code_size(old_predictable_code_size);
   }
+  return;
 }
 
 void TurboAssembler::Trap() { int3(); }
