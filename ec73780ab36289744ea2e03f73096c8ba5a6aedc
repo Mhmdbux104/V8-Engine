@@ -87,6 +87,30 @@
       },
       "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d54a9b_e129c65f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T19:36:11Z",
+      "side": 1,
+      "message": "Maybe we should revisit this pattern.\nI\u0027ve always kind of liked to mark places where we deal with raw pointers with DisallowGarbageCollection. Given that it\u0027s debug-only we should not see any perf impact in release.",
+      "parentUuid": "31473cbf_71e1419c",
+      "range": {
+        "startLine": 3105,
+        "startChar": 2,
+        "endLine": 3105,
+        "endChar": 27
+      },
+      "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
