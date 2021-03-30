@@ -3914,6 +3914,7 @@ void WasmGraphBuilder::TraceMemoryOperation(bool is_store,
 namespace {
 LoadTransformation GetLoadTransformation(
     MachineType memtype, wasm::LoadTransformationKind transform) {
+  // no-op change for tryjob
   switch (transform) {
     case wasm::LoadTransformationKind::kSplat: {
       if (memtype == MachineType::Int8()) {
