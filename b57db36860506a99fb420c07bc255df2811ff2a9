@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2486235a_040304c8",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d14ddcb_a95387cb",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c7fd5dd_66e20bb5",
@@ -89,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b27d452e_6648d3ca",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "This is essentially duplicated code from the corresponding bytecode handler.\nI prefer keeping it as close as possible so we can refactor it later with a common AbstractInterpreterAssembler (or similar) super class.",
+      "parentUuid": "8c7fd5dd_66e20bb5",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05710d38_b3c22797",
         "filename": "src/builtins/builtins-generator-gen.cc",
         "patchSetId": 3
@@ -100,6 +136,30 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "You can use Torque-generated accessors:\n  StoreJSGeneratorObjectContext(generator, context);",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 65
+      },
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93067002_2bfecf9d",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05710d38_b3c22797",
       "range": {
         "startLine": 208,
         "startChar": 2,
@@ -127,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e811e546_d414336d",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92a39cc_06ef3514",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9fbe36c_6ef0f96c",
@@ -140,6 +218,24 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "// StoreJSGeneratorObjectInputOrDebugPosOffset always generate WB, so using storing value by hand.",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fd1db1_40a029f6",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fbe36c_6ef0f96c",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "842bc101_2e1092b7",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77912500_1653173c",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9fd1f20_814ea091",
@@ -174,6 +288,24 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "And so on...",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be29af9a_32f824d2",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fd1f20_814ea091",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7a00ec_231118fd",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316aab37_6a837e57",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d391b86_7a6f6666",
@@ -208,6 +358,24 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "... and on.",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5ee800_491b21d7",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d391b86_7a6f6666",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -305,6 +473,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52367eb7_b1d16303",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03724937_fc2bbe22",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 20
+      },
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59d18008_a42b123e",
@@ -318,6 +510,24 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "Here and below: please use Torque-generated accessors.",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe53d9b_de58ef27",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d18008_a42b123e",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -375,6 +585,24 @@
       "writtenOn": "2021-03-29T18:18:00Z",
       "side": 1,
       "message": "I guess you can also pass the above two arguments as untagged values. It might save some cycles.",
+      "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc05a171_d5fd64fa",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-30T13:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54fd0b31_d3ce3752",
       "revId": "b57db36860506a99fb420c07bc255df2811ff2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
