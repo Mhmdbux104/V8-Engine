@@ -349,6 +349,30 @@
       },
       "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76f48d3_7ffcadfa",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-30T23:05:16Z",
+      "side": 1,
+      "message": "As of right now, I\u0027m not too worried about the perf overhead of SetCodeEventHandler, so I\u0027m OK with leaving this code as-is. But I\u0027ll ask the rest of my team if they\u0027re interested in taking on this project of tracking isolates.",
+      "parentUuid": "31a7e3d9_cf4343e2",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "29378a75c05ef82b49b000f13e0bf2d11f62c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

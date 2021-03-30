@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88b82c7_92f82e35",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-30T23:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3145d651_198a0e9c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "a145937c6f62172ac38efcd6f1b47b45acac8ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf38535c_5b888506",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-30T21:21:30Z",
       "side": 1,
       "message": "I\u0027m still not too happy about having to etw providers.\nI think we should solve this in a follow-up CL.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "a145937c6f62172ac38efcd6f1b47b45acac8ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aea35b7_6587cac9",
+        "filename": "src/libplatform/tracing/recorder-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-03-30T23:05:16Z",
+      "side": 1,
+      "message": "I think you missed a word :\u0027)",
+      "parentUuid": "cf38535c_5b888506",
       "range": {
         "startLine": 19,
         "startChar": 0,
