@@ -16,6 +16,69 @@
       "message": "Santiago, PTAL @ compiler",
       "revId": "19b62cd3c321610891aa1105336d006ba5592cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e532f28e_4296c792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-30T08:43:58Z",
+      "side": 1,
+      "message": "Compiler LGTM with a nit",
+      "revId": "19b62cd3c321610891aa1105336d006ba5592cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3f71a3_82c4b52b",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-30T08:43:58Z",
+      "side": 1,
+      "message": "nit: It seems the ordering goes 32x4 before 8x16 on the cases",
+      "range": {
+        "startLine": 462,
+        "startChar": 25,
+        "endLine": 462,
+        "endChar": 36
+      },
+      "revId": "19b62cd3c321610891aa1105336d006ba5592cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba40e60_bafab601",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-03-30T08:43:58Z",
+      "side": 1,
+      "message": "Thanks for this comment! This really helps for posterity or debugging if something goes wrong.",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "19b62cd3c321610891aa1105336d006ba5592cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
