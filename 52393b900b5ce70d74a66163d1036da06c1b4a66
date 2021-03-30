@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310a37cc_d7b20e5a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-30T12:10:40Z",
+      "side": 1,
+      "message": "fyi (just reading through a few interesting CLs), the CodeFactory/CallStub pattern is somewhat legacy. Easier: `CallBuiltin`. CodeFactory methods are only useful in today\u0027s V8 if dispatching between multiple builtins.",
+      "revId": "52393b900b5ce70d74a66163d1036da06c1b4a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d55557_39b934c5",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-30T12:10:40Z",
+      "side": 1,
+      "message": "q: Why not hook into the existing OSR paths in runtime-profiler.cc? Does SP OSR now follow separate paths from old Ignition-to-TF OSR?",
+      "revId": "52393b900b5ce70d74a66163d1036da06c1b4a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
