@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1be3046_f6f0310b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-03-30T14:51:41Z",
+      "side": 1,
+      "message": "Looking at the code now, I\u0027m wondering why you use a FloatXXBinopMatcher in the first place. Afaict, you are not using it at the moment. would it not already work if you use in-\u003eInputAt(0) instead of m.left().node(), and in-\u003eInputAt(1) instead of m.right().node()?\n\nAs a test I thought you could use a Float64 that is out of Float32 range, but that would only make a difference if you used the Float32BinopMatcher to retrieve any Float32. However, it seems that\u0027s not happening at the moment.",
+      "parentUuid": "ce25c6e2_31d0cbd3",
+      "range": {
+        "startLine": 3073,
+        "startChar": 4,
+        "endLine": 3073,
+        "endChar": 24
+      },
+      "revId": "28d26a1ce9707d767ba9925bb5f15b3e5c29a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07a6799a_4a2bdeeb",
         "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
         "patchSetId": 1
