@@ -16,6 +16,23 @@
       "message": "Hi Leszek ~\nPlease review my change again if you have time.\n Thanks",
       "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76be8939_7a466621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-30T07:46:46Z",
+      "side": 1,
+      "message": "lgtm, thanks for your work!",
+      "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
