@@ -63,6 +63,30 @@
       },
       "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31473cbf_71e1419c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-30T18:00:28Z",
+      "side": 1,
+      "message": "It\u0027s definitely the general pattern in most cases, but doesn\u0027t seem to me to be as common in the New* method used for object initialization.\nGenerally AFAIK we don\u0027t usually need that for object initialization (e.g. I don\u0027t recall seeing that in the cpp GC).\nHaving said that, the JS GC is not what I usually work on and there might be cases where JS requires DisallowGarbageCollection during initialization of which I am not aware. Personally I don\u0027t think this is such a case, but you can leave it as is for now and revisit later. Having DisallowGarbageCollection here shouldn\u0027t break anything, it will just be less efficient (thus this comment is a nit).",
+      "parentUuid": "e46f7948_922f3bee",
+      "range": {
+        "startLine": 3105,
+        "startChar": 2,
+        "endLine": 3105,
+        "endChar": 27
+      },
+      "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
