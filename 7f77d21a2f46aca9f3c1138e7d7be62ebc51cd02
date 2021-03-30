@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27f2b813_b2cce93e",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-30T12:17:00Z",
+      "side": 1,
+      "message": "In that case, please explicitly include src/handles/maybe-handles.h here and nonetheless move src/heap/factory-inl.h into the #if",
+      "parentUuid": "3422976a_e7893174",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "7f77d21a2f46aca9f3c1138e7d7be62ebc51cd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b6ce7bb_953463aa",
         "filename": "src/baseline/baseline.cc",
         "patchSetId": 4
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I\u0027ve removed the return statement, I\u0027m guessing it was complaining before due to the missing header.",
       "parentUuid": "7b6ce7bb_953463aa",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "7f77d21a2f46aca9f3c1138e7d7be62ebc51cd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8309d28_e5f8ce64",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-30T12:17:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "171fb2a7_e9e42813",
       "range": {
         "startLine": 53,
         "startChar": 2,
