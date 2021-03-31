@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db962d5e_52398e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "looks good, final comments.",
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1295dd_0c8cac63",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "Please use Torque-generated field accessor.",
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5107c08_c803d104",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "Please consider making the bounds check once for both loops and use UnsafeStoreFixedArrayElement here.",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758f54e1_de3cc9b5",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "... and here.",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ddd334_181403ac",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "Same here: please hoist bounds check out of the loop.",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 33
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0779827_55e9958c",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047bafe6_d34e9b4b",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T10:32:11Z",
+      "side": 1,
+      "message": "Please use Torque-generated accessor.",
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
