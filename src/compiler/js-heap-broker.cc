@@ -17,6 +17,7 @@
 #include "src/codegen/code-factory.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/access-info.h"
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/per-isolate-compiler-cache.h"
 #include "src/execution/protectors-inl.h"
@@ -934,17 +935,17 @@ ObjectData* StringData::GetCharAsStringOrUndefined(JSHeapBroker* broker,
 namespace {
 
 bool IsFastLiteralHelper(Handle<JSObject> boilerplate, int max_depth,
+                         ZoneVector<Handle<JSObject>>* boilerplates_to_check,
                          int* max_properties) {
   DCHECK_GE(max_depth, 0);
   DCHECK_GE(*max_properties, 0);
 
-  Isolate* const isolate = boilerplate->GetIsolate();
-
-  // Make sure the boilerplate map is not deprecated.
-  if (!JSObject::TryMigrateInstance(isolate, boilerplate)) return false;
+  boilerplates_to_check->push_back(boilerplate);
 
   // Check for too deep nesting.
   if (max_depth == 0) return false;
+
+  Isolate* const isolate = boilerplate->GetIsolate();
 
   // Check the elements.
   Handle<FixedArrayBase> elements(boilerplate->elements(), isolate);
@@ -959,7 +960,7 @@ bool IsFastLiteralHelper(Handle<JSObject> boilerplate, int max_depth,
         if (value->IsJSObject()) {
           Handle<JSObject> value_object = Handle<JSObject>::cast(value);
           if (!IsFastLiteralHelper(value_object, max_depth - 1,
-                                   max_properties)) {
+                                   boilerplates_to_check, max_properties)) {
             return false;
           }
         }
@@ -989,7 +990,8 @@ bool IsFastLiteralHelper(Handle<JSObject> boilerplate, int max_depth,
     Handle<Object> value(boilerplate->RawFastPropertyAt(field_index), isolate);
     if (value->IsJSObject()) {
       Handle<JSObject> value_object = Handle<JSObject>::cast(value);
-      if (!IsFastLiteralHelper(value_object, max_depth - 1, max_properties)) {
+      if (!IsFastLiteralHelper(value_object, max_depth - 1,
+                               boilerplates_to_check, max_properties)) {
         return false;
       }
     }
@@ -1008,10 +1010,20 @@ const int kMaxFastLiteralProperties = JSObject::kMaxInObjectProperties;
 // Determines whether the given array or object literal boilerplate satisfies
 // all limits to be considered for fast deep-copying and computes the total
 // size of all objects that are part of the graph.
-bool IsInlinableFastLiteral(Handle<JSObject> boilerplate) {
+bool IsInlinableFastLiteral(Handle<JSObject> boilerplate,
+                            JSHeapBroker* broker) {
   int max_properties = kMaxFastLiteralProperties;
-  return IsFastLiteralHelper(boilerplate, kMaxFastLiteralDepth,
-                             &max_properties);
+  ZoneVector<Handle<JSObject>> boilerplates_to_check(broker->zone());
+  bool result = IsFastLiteralHelper(boilerplate, kMaxFastLiteralDepth,
+                                    &boilerplates_to_check, &max_properties);
+  if (result) {
+    // Record dependencies.
+    for (auto boilerplate : boilerplates_to_check) {
+      broker->dependencies()->DependOnMapNotDeprecated(
+          JSObjectRef(broker, boilerplate));
+    }
+  }
+  return result;
 }
 
 }  // namespace
@@ -1212,7 +1224,7 @@ AllocationSiteData::AllocationSiteData(JSHeapBroker* broker,
       GetAllocationType_(object->GetAllocationType()) {
   if (PointsToLiteral_) {
     IsFastLiteral_ = IsInlinableFastLiteral(
-        handle(object->boilerplate(), broker->isolate()));
+        handle(object->boilerplate(), broker->isolate()), broker);
   } else {
     GetElementsKind_ = object->GetElementsKind();
     CanInlineCall_ = object->CanInlineCall();
@@ -2286,7 +2298,7 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
   // We only serialize boilerplates that pass the IsInlinableFastLiteral
   // check, so we only do a check on the depth here.
   CHECK_GT(depth, 0);
-  CHECK(!boilerplate->map().is_deprecated());
+  // We do allow the maps to be deprecated, this will be checked later.
 
   // Serialize the elements.
   Isolate* const isolate = broker->isolate();
@@ -3135,7 +3147,7 @@ bool AllocationSiteRef::IsFastLiteral() const {
   if (data_->should_access_heap()) {
     CHECK_NE(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
     return IsInlinableFastLiteral(
-        handle(object()->boilerplate(), broker()->isolate()));
+        handle(object()->boilerplate(), broker()->isolate()), broker());
   }
   return data()->AsAllocationSite()->IsFastLiteral();
 }

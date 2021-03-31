@@ -182,6 +182,7 @@ class PipelineData {
             : nullptr;
     dependencies_ =
         info_->zone()->New<CompilationDependencies>(broker_, info_->zone());
+    broker_->set_dependencies(dependencies_);
   }
 
   // For WebAssembly compile entry point.
