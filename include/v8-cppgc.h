@@ -133,6 +133,10 @@ class V8_EXPORT CppHeap {
    */
   void CollectGarbageForTesting(cppgc::EmbedderStackState stack_state);
 
+  void SetPlatformForTesting(std::shared_ptr<cppgc::Platform>);
+  void ForceCompactionForNextGCForTesting();
+  void FinishGarbageCollectionIfRunningForTesting(cppgc::EmbedderStackState);
+
  private:
   CppHeap() = default;
 
