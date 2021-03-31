@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ec4e20_bd806a4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2021-03-31T09:55:59Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ve removed the unnecessary matchers in the selector and I believe this removes the requirement for a negative test.",
+      "revId": "b291a9371c5f58731d4e294401d445076de03e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
