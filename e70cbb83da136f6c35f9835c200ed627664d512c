@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcda56eb_187fe4c1",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-03-31T15:58:40Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nWe are getting this compilation error on gcc, how would you recommend solving it:\n\nerror: inlining failed in call to always_inline \u0027bool v8::internal::String::IsEqualToImpl(v8::internal::Vector\u003cconst Char\u003e, v8::internal::IsolateRoot, const v8::internal::SharedStringAccessGuardIfNeeded\u0026) const [with v8::internal::String::EqualityType kEqType \u003d (v8::internal::String::EqualityType)2; Char \u003d char]\u0027: recursive inlining",
+      "revId": "e70cbb83da136f6c35f9835c200ed627664d512c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
