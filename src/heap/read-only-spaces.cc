@@ -27,10 +27,10 @@
 namespace v8 {
 namespace internal {
 
-void CopyAndRebaseRoots(Address* src, Address* dst, Address new_base) {
-  Address src_base = GetIsolateRootAddress(src[0]);
+void CopyAndRebaseRoots(Address* src, Address* dst, Address src_base,
+                        Address dst_base) {
   for (size_t i = 0; i < ReadOnlyHeap::kEntriesCount; ++i) {
-    dst[i] = src[i] - src_base + new_base;
+    dst[i] = src[i] - src_base + dst_base;
   }
 }
 
@@ -108,14 +108,16 @@ void SingleCopyReadOnlyArtifacts::VerifyHeapAndSpaceRelationships(
 void PointerCompressedReadOnlyArtifacts::InitializeRootsFrom(Isolate* isolate) {
   auto isolate_ro_roots =
       isolate->roots_table().read_only_roots_begin().location();
-  CopyAndRebaseRoots(isolate_ro_roots, read_only_roots_, 0);
+  Address src_base = GetPtrComprCageBaseAddress(isolate);
+  CopyAndRebaseRoots(isolate_ro_roots, read_only_roots_, src_base, 0);
 }
 
 void PointerCompressedReadOnlyArtifacts::InitializeRootsIn(Isolate* isolate) {
   auto isolate_ro_roots =
       isolate->roots_table().read_only_roots_begin().location();
-  CopyAndRebaseRoots(read_only_roots_, isolate_ro_roots,
-                     isolate->isolate_root());
+  Address isolate_base = GetPtrComprCageBaseAddress(isolate);
+  // read_only_roots_ already had the base subtracted in InitializeRootsFrom.
+  CopyAndRebaseRoots(read_only_roots_, isolate_ro_roots, 0, isolate_base);
 }
 
 SharedReadOnlySpace* PointerCompressedReadOnlyArtifacts::CreateReadOnlySpace(
