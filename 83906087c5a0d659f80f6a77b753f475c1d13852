@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eacbbc_60780f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "lgtm with nits/suggestions",
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07dd7d73_eadfca00",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "Probably this also requires renaming here on in a follow-up CL: Cage.",
+      "range": {
+        "startLine": 415,
+        "startChar": 35,
+        "endLine": 415,
+        "endChar": 39
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5cbd663_ff506cc7",
@@ -54,6 +94,109 @@
         "endLine": 29,
         "endChar": 26
       },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc25c623_279f02c2",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "I guess V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE is an alias for   (V8_COMPRESS_POINTERS \u0026\u0026 !V8_COMPRESS_POINTERS_IN_SHARED_CAGE)?\n\nProbably you wanted to #error iff\n  defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE) \u003d\u003d defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)\n\nIt seems having three defs might be confusing. How about leaving just V8_COMPRESS_POINTERS_IN_SHARED_CAGE and V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE (in a follow-up CL)? And same for COMPRESS_POINTERS_BOOL value?",
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b0855a_60ad1464",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "Maybe Cage too?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f854a7ca_8fa78e3f",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "Thinking out loud: given that you are passing source Isolate* anyway, I think it would be nicer to do this in CopyAndRebaseRoots().",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 64
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d93234b_3de4a28b",
+        "filename": "src/objects/field-index.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "For consistency: cage_base.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf91d12_94cacdb1",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:13:08Z",
+      "side": 1,
+      "message": "Here and below: given that cage_base is not the Isolate* anymore, this kind of comments seem outdated.",
       "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
