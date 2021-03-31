@@ -63,6 +63,30 @@
       },
       "revId": "73c50b766253560921c43c949934afc36c18fdd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29f49d7_89890062",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-03-31T11:34:38Z",
+      "side": 1,
+      "message": "That would be my preference in that case, Allow* scopes are almost always a hack that should ideally be removed.",
+      "parentUuid": "020d14ef_55c5a527",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 22
+      },
+      "revId": "73c50b766253560921c43c949934afc36c18fdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
