@@ -16,6 +16,23 @@
       "message": "please run `lucicfg generate main.star` and upload again",
       "revId": "f6062778927f1f9e8f4ab091291351fac0fa665d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac660c92_536387a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-03-31T11:43:17Z",
+      "side": 1,
+      "message": "Generated file is missing!",
+      "revId": "f6062778927f1f9e8f4ab091291351fac0fa665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
