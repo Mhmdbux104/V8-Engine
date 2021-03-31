@@ -135,6 +135,30 @@
       },
       "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaed02c_77fef627",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-03-31T09:57:57Z",
+      "side": 1,
+      "message": "I looked into this a bit more. I forgot that v8 doesn\u0027t use stack scanning, which I think is why DisallowGarbageCollection is used everywhere.\nIt\u0027s not strictly needed right now but is added as a precaution. The set_accessor calls should not currently trigger a GC, but that might change in the future and scope should catch that.\nSorry for the noise.",
+      "parentUuid": "ee35a422_422797e8",
+      "range": {
+        "startLine": 3105,
+        "startChar": 2,
+        "endLine": 3105,
+        "endChar": 27
+      },
+      "revId": "ec73780ab36289744ea2e03f73096c8ba5a6aedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
