@@ -16,6 +16,23 @@
       "message": "still LGTM",
       "revId": "260d35e3093caffc2ae06aec77af656bb2329bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f893c328_73a26f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-03-31T08:37:05Z",
+      "side": 1,
+      "message": "LG for roots",
+      "revId": "260d35e3093caffc2ae06aec77af656bb2329bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
