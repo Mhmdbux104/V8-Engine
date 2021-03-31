@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397ae237_67de9775",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-31T18:41:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b71f11_f6cb2eb7",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 64
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3d8ff9_abeae72a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "777a772d_bc2a3280",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-31T18:41:25Z",
+      "side": 1,
+      "message": "That\u0027s much cleaner, good suggestion.",
+      "parentUuid": "dc3d8ff9_abeae72a",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 0
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6281167_bb908cdb",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-31T07:26:16Z",
       "side": 1,
       "message": "Could you add a comment:\n\n// Collapsed the following steps:\n// 18.a Perform LeaveCriticalSection(WL).\n// 19.b Perform LeaveCriticalSection(WL).\n// 24 Perform LeaveCriticalSection(WL).",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 3
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e80e21_8eb297ea",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-03-31T18:41:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6281167_bb908cdb",
       "range": {
         "startLine": 560,
         "startChar": 2,
