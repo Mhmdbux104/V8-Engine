@@ -16,6 +16,46 @@
       "message": "ishell@ for main review\n\nadamk@ for rubberstamping wasm/",
       "revId": "ea26dea167efc62dc96632c030ae5c543e681b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7981b40_6c0232f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:31:15Z",
+      "side": 1,
+      "message": "looks good, just nit",
+      "revId": "ea26dea167efc62dc96632c030ae5c543e681b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108c8507_46cfcf12",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T18:31:15Z",
+      "side": 1,
+      "message": "Here and in other places dealing with external pointers: It might be nicer to have/use respectively defined \n  const Isolate* GetIsolateForHeapSandbox(HeapObject)\nfor such cases, just to make it clear (and compiler\u0027s life easier) when heap sandbox is off.",
+      "range": {
+        "startLine": 243,
+        "startChar": 21,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "ea26dea167efc62dc96632c030ae5c543e681b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
