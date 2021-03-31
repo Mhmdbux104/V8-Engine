@@ -33,6 +33,24 @@
       "message": "As I replied in the bug, changing the hash function here doesn\u0027t guarantee that there\u0027s no hash collision. It\u0027s up to the embedder to make sure that the code cache is correct.",
       "revId": "8e674048308d68d6a5d9d513322f5413fca4ad30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2a8d28_02aa1c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2021-03-31T01:53:53Z",
+      "side": 1,
+      "message": "I got your point, and I will abandon this commit.\n\nShould we document this in the comment of `ScriptCompiler::Compile()` or somewhere?",
+      "parentUuid": "d7c24d51_e899bb67",
+      "revId": "8e674048308d68d6a5d9d513322f5413fca4ad30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
