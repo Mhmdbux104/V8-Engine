@@ -475,6 +475,10 @@ void Assembler::RemoveBranchFromLabelLinkChain(Instruction* branch,
 
   while (link != branch && !end_of_chain) {
     next_link = link->ImmPCOffsetTarget();
+    // The link chain must walk backwards through the emitted code towards the
+    // beginning of the buffer. Check this condition here to flush out
+    // potential circular / infinite link chains.
+    CHECK_LE(next_link, link);
     end_of_chain = (link == next_link);
     prev_link = link;
     link = next_link;
