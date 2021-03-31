@@ -432,6 +432,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d54e49_ce15b23a",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbac136f_f22d3620",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6000f8e0_a7348e7d",
@@ -573,6 +597,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440de2df_420160a7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T15:41:28Z",
+      "side": 1,
+      "message": "Okay, I believe we are okay with manipulating dependencies directly. The OffTheRecord construct is because we might not end up adding the dependency based on some other conditions. In my case, we are definitely going forward with the codegen that requires the dependency when we add it.",
+      "parentUuid": "5dc694a8_f1f4e59a",
+      "range": {
+        "startLine": 1022,
+        "startChar": 30,
+        "endLine": 1022,
+        "endChar": 54
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734cd266_e4287145",
@@ -586,6 +634,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "2021",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18eb7f2_e67038c7",
+        "filename": "test/mjsunit/compiler/test-literal-map-migration.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "734cd266_e4287145",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
