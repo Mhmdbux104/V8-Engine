@@ -244,6 +244,24 @@
       "parentUuid": "3450de1c_9ebebe89",
       "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14512bc3_7a287ea0",
+        "filename": "test/mjsunit/regress/regress-crbug-1161847-2.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-03-31T09:17:50Z",
+      "side": 1,
+      "message": "Sorry I forgot that test regress-crbug-1161847-3 is about load elimination, so it\u0027s expected that it still passes currently. But what you describe sounds like it will break the test (and load elimination) when you generalize your TF optimizations to generate code for loading rather than just doing constant folding.",
+      "parentUuid": "3095edad_5e96b756",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
