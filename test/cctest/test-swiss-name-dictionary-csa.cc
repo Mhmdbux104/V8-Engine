@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/codegen/code-stub-assembler.h"
+#include "src/codegen/cpu-features.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/swiss-name-dictionary-inl.h"
 #include "test/cctest/compiler/code-assembler-tester.h"
@@ -19,6 +20,14 @@ namespace test_swiss_hash_table {
 class CSATestRunner {
  public:
   CSATestRunner(Isolate* isolate, int initial_capacity, KeyCache& keys);
+
+  // TODO(v8:11330): Remove once CSA implementation has a fallback for
+  // non-SSSE3/AVX configurations.
+  static bool IsEnabled() {
+    CpuFeatures::SupportedFeatures();
+    return CpuFeatures::IsSupported(CpuFeature::AVX) ||
+           CpuFeatures::IsSupported(CpuFeature::SSSE3);
+  }
 
   void Add(Handle<Name> key, Handle<Object> value, PropertyDetails details);
   InternalIndex FindEntry(Handle<Name> key);
@@ -237,6 +246,11 @@ void CSATestRunner::PrintTable() {
 }
 
 Handle<Code> CSATestRunner::create_find_entry(Isolate* isolate) {
+  // TODO(v8:11330): Remove once CSA implementation has a fallback for
+  // non-SSSE3/AVX configurations.
+  if (!IsEnabled()) {
+    return isolate->builtins()->builtin_handle(Builtins::kIllegal);
+  }
   STATIC_ASSERT(kFindEntryParams == 2);  // (table, key)
   compiler::CodeAssemblerTester asm_tester(isolate, kFindEntryParams + 1);
   CodeStubAssembler m(asm_tester.state());
@@ -304,6 +318,11 @@ Handle<Code> CSATestRunner::create_put(Isolate* isolate) {
 }
 
 Handle<Code> CSATestRunner::create_delete(Isolate* isolate) {
+  // TODO(v8:11330): Remove once CSA implementation has a fallback for
+  // non-SSSE3/AVX configurations.
+  if (!IsEnabled()) {
+    return isolate->builtins()->builtin_handle(Builtins::kIllegal);
+  }
   STATIC_ASSERT(kDeleteParams == 2);  // (table, entry)
   compiler::CodeAssemblerTester asm_tester(isolate, kDeleteParams + 1);
   CodeStubAssembler m(asm_tester.state());
@@ -324,6 +343,11 @@ Handle<Code> CSATestRunner::create_delete(Isolate* isolate) {
 }
 
 Handle<Code> CSATestRunner::create_add(Isolate* isolate) {
+  // TODO(v8:11330): Remove once CSA implementation has a fallback for
+  // non-SSSE3/AVX configurations.
+  if (!IsEnabled()) {
+    return isolate->builtins()->builtin_handle(Builtins::kIllegal);
+  }
   STATIC_ASSERT(kAddParams == 4);  // (table, key, value, details)
   compiler::CodeAssemblerTester asm_tester(isolate, kAddParams + 1);
   CodeStubAssembler m(asm_tester.state());
