@@ -262,6 +262,24 @@
       "parentUuid": "3095edad_5e96b756",
       "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4e9814_ba17d3f2",
+        "filename": "test/mjsunit/regress/regress-crbug-1161847-2.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-03-31T14:51:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14512bc3_7a287ea0",
+      "revId": "eba19059b64da63e00232f2bf7ab585e6245f770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
