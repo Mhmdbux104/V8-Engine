@@ -1498,6 +1498,14 @@ void NativeModule::SetWireBytes(OwnedVector<const uint8_t> wire_bytes) {
   }
 }
 
+void NativeModule::UpdateCPUDuration(const WasmCompilationResult& result) {
+  if (result.for_debugging != ForDebugging::kNoDebugging) return;
+  if (result.requested_tier == ExecutionTier::kLiftoff)
+    liftoff_cpu_duration_.fetch_add(result.cpu_duration);
+  else if (result.requested_tier == ExecutionTier::kTurbofan)
+    turbofan_cpu_duration_.fetch_add(result.cpu_duration);
+}
+
 void NativeModule::TransferNewOwnedCodeLocked() const {
   // The caller holds the allocation mutex.
   DCHECK(!allocation_mutex_.TryLock());
