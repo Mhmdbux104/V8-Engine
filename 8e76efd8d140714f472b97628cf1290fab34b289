@@ -50,6 +50,23 @@
       "message": "Hi Hannes \n   Brice have no vote for code-review about risc64 file, can you give him this voteable?\n\nThanks\nLu Yahan",
       "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f26739_e99c6dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-03-31T12:19:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
