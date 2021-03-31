@@ -16,6 +16,23 @@
       "message": "Hello Jakob, would you please review this? Thanks.",
       "revId": "70b8755ad99eeb993ab9e426348a04f747f07c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4cae9a_9c54c332",
+        "filename": "test/mjsunit/regress/regress-1067270.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-03-31T05:33:21Z",
+      "side": 1,
+      "message": "Is this roughly the min stack size that works?",
+      "revId": "70b8755ad99eeb993ab9e426348a04f747f07c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
