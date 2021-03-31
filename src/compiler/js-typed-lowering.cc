@@ -1433,14 +1433,14 @@ Node* JSTypedLowering::BuildGetModuleCell(Node* node) {
 
   int32_t cell_index = OpParameter<int32_t>(node->op());
   Node* module = NodeProperties::GetValueInput(node, 0);
-  Type module_type = NodeProperties::GetType(module);
+  // Type module_type = NodeProperties::GetType(module);
 
-  if (module_type.IsHeapConstant()) {
-    SourceTextModuleRef module_constant =
-        module_type.AsHeapConstant()->Ref().AsSourceTextModule();
-    base::Optional<CellRef> cell_constant = module_constant.GetCell(cell_index);
-    if (cell_constant.has_value()) return jsgraph()->Constant(*cell_constant);
-  }
+  // if (module_type.IsHeapConstant()) {
+  //   SourceTextModuleRef module_constant =
+  //       module_type.AsHeapConstant()->Ref().AsSourceTextModule();
+  //   base::Optional<CellRef> cell_constant = module_constant.GetCell(cell_index);
+  //   if (cell_constant.has_value()) return jsgraph()->Constant(*cell_constant);
+  // }
 
   FieldAccess field_access;
   int index;
@@ -2215,22 +2215,22 @@ Reduction JSTypedLowering::ReduceJSGeneratorRestoreInputOrDebugPos(Node* node) {
 
 Reduction JSTypedLowering::ReduceObjectIsArray(Node* node) {
   Node* value = NodeProperties::GetValueInput(node, 0);
-  Type value_type = NodeProperties::GetType(value);
+  // Type value_type = NodeProperties::GetType(value);
   Node* context = NodeProperties::GetContextInput(node);
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
   // Constant-fold based on {value} type.
-  if (value_type.Is(Type::Array())) {
-    Node* value = jsgraph()->TrueConstant();
-    ReplaceWithValue(node, value);
-    return Replace(value);
-  } else if (!value_type.Maybe(Type::ArrayOrProxy())) {
-    Node* value = jsgraph()->FalseConstant();
-    ReplaceWithValue(node, value);
-    return Replace(value);
-  }
+  // if (value_type.Is(Type::Array())) {
+  //   Node* value = jsgraph()->TrueConstant();
+  //   ReplaceWithValue(node, value);
+  //   return Replace(value);
+  // } else if (!value_type.Maybe(Type::ArrayOrProxy())) {
+  //   Node* value = jsgraph()->FalseConstant();
+  //   ReplaceWithValue(node, value);
+  //   return Replace(value);
+  // }
 
   int count = 0;
   Node* values[5];
@@ -2362,59 +2362,59 @@ Reduction JSTypedLowering::Reduce(Node* node) {
   }
 
   switch (opcode) {
-    case IrOpcode::kJSEqual:
-      return ReduceJSEqual(node);
-    case IrOpcode::kJSStrictEqual:
-      return ReduceJSStrictEqual(node);
-    case IrOpcode::kJSLessThan:         // fall through
-    case IrOpcode::kJSGreaterThan:      // fall through
-    case IrOpcode::kJSLessThanOrEqual:  // fall through
-    case IrOpcode::kJSGreaterThanOrEqual:
-      return ReduceJSComparison(node);
-    case IrOpcode::kJSBitwiseOr:
-    case IrOpcode::kJSBitwiseXor:
-    case IrOpcode::kJSBitwiseAnd:
-      return ReduceInt32Binop(node);
-    case IrOpcode::kJSShiftLeft:
-    case IrOpcode::kJSShiftRight:
-      return ReduceUI32Shift(node, kSigned);
-    case IrOpcode::kJSShiftRightLogical:
-      return ReduceUI32Shift(node, kUnsigned);
-    case IrOpcode::kJSAdd:
-      return ReduceJSAdd(node);
-    case IrOpcode::kJSSubtract:
-    case IrOpcode::kJSMultiply:
-    case IrOpcode::kJSDivide:
-    case IrOpcode::kJSModulus:
-    case IrOpcode::kJSExponentiate:
-      return ReduceNumberBinop(node);
-    case IrOpcode::kJSBitwiseNot:
-      return ReduceJSBitwiseNot(node);
-    case IrOpcode::kJSDecrement:
-      return ReduceJSDecrement(node);
-    case IrOpcode::kJSIncrement:
-      return ReduceJSIncrement(node);
-    case IrOpcode::kJSNegate:
-      return ReduceJSNegate(node);
-    case IrOpcode::kJSHasInPrototypeChain:
-      return ReduceJSHasInPrototypeChain(node);
-    case IrOpcode::kJSOrdinaryHasInstance:
-      return ReduceJSOrdinaryHasInstance(node);
-    case IrOpcode::kJSToLength:
-      return ReduceJSToLength(node);
-    case IrOpcode::kJSToName:
-      return ReduceJSToName(node);
-    case IrOpcode::kJSToNumber:
-    case IrOpcode::kJSToNumberConvertBigInt:
-      return ReduceJSToNumber(node);
-    case IrOpcode::kJSToNumeric:
-      return ReduceJSToNumeric(node);
-    case IrOpcode::kJSToString:
-      return ReduceJSToString(node);
-    case IrOpcode::kJSToObject:
-      return ReduceJSToObject(node);
-    case IrOpcode::kJSLoadNamed:
-      return ReduceJSLoadNamed(node);
+    // case IrOpcode::kJSEqual:
+    //   return ReduceJSEqual(node);
+    // case IrOpcode::kJSStrictEqual:
+    //   return ReduceJSStrictEqual(node);
+    // case IrOpcode::kJSLessThan:         // fall through
+    // case IrOpcode::kJSGreaterThan:      // fall through
+    // case IrOpcode::kJSLessThanOrEqual:  // fall through
+    // case IrOpcode::kJSGreaterThanOrEqual:
+    //   return ReduceJSComparison(node);
+    // case IrOpcode::kJSBitwiseOr:
+    // case IrOpcode::kJSBitwiseXor:
+    // case IrOpcode::kJSBitwiseAnd:
+    //   return ReduceInt32Binop(node);
+    // case IrOpcode::kJSShiftLeft:
+    // case IrOpcode::kJSShiftRight:
+    //   return ReduceUI32Shift(node, kSigned);
+    // case IrOpcode::kJSShiftRightLogical:
+    //   return ReduceUI32Shift(node, kUnsigned);
+    // case IrOpcode::kJSAdd:
+    //   return ReduceJSAdd(node);
+    // case IrOpcode::kJSSubtract:
+    // case IrOpcode::kJSMultiply:
+    // case IrOpcode::kJSDivide:
+    // case IrOpcode::kJSModulus:
+    // case IrOpcode::kJSExponentiate:
+    //   return ReduceNumberBinop(node);
+    // case IrOpcode::kJSBitwiseNot:
+    //   return ReduceJSBitwiseNot(node);
+    // case IrOpcode::kJSDecrement:
+    //   return ReduceJSDecrement(node);
+    // case IrOpcode::kJSIncrement:
+    //   return ReduceJSIncrement(node);
+    // case IrOpcode::kJSNegate:
+    //   return ReduceJSNegate(node);
+    // case IrOpcode::kJSHasInPrototypeChain:
+    //   return ReduceJSHasInPrototypeChain(node);
+    // case IrOpcode::kJSOrdinaryHasInstance:
+    //   return ReduceJSOrdinaryHasInstance(node);
+    // case IrOpcode::kJSToLength:
+    //   return ReduceJSToLength(node);
+    // case IrOpcode::kJSToName:
+    //   return ReduceJSToName(node);
+    // case IrOpcode::kJSToNumber:
+    // case IrOpcode::kJSToNumberConvertBigInt:
+    //   return ReduceJSToNumber(node);
+    // case IrOpcode::kJSToNumeric:
+    //   return ReduceJSToNumeric(node);
+    // case IrOpcode::kJSToString:
+    //   return ReduceJSToString(node);
+    // case IrOpcode::kJSToObject:
+    //   return ReduceJSToObject(node);
+    // case IrOpcode::kJSLoadNamed:
+    //   return ReduceJSLoadNamed(node);
     case IrOpcode::kJSLoadContext:
       return ReduceJSLoadContext(node);
     case IrOpcode::kJSStoreContext:
@@ -2423,14 +2423,14 @@ Reduction JSTypedLowering::Reduce(Node* node) {
       return ReduceJSLoadModule(node);
     case IrOpcode::kJSStoreModule:
       return ReduceJSStoreModule(node);
-    case IrOpcode::kJSConstructForwardVarargs:
-      return ReduceJSConstructForwardVarargs(node);
-    case IrOpcode::kJSConstruct:
-      return ReduceJSConstruct(node);
-    case IrOpcode::kJSCallForwardVarargs:
-      return ReduceJSCallForwardVarargs(node);
-    case IrOpcode::kJSCall:
-      return ReduceJSCall(node);
+    // case IrOpcode::kJSConstructForwardVarargs:
+    //   return ReduceJSConstructForwardVarargs(node);
+    // case IrOpcode::kJSConstruct:
+    //   return ReduceJSConstruct(node);
+    // case IrOpcode::kJSCallForwardVarargs:
+    //   return ReduceJSCallForwardVarargs(node);
+    // case IrOpcode::kJSCall:
+    //   return ReduceJSCall(node);
     case IrOpcode::kJSForInPrepare:
       return ReduceJSForInPrepare(node);
     case IrOpcode::kJSForInNext:
@@ -2453,10 +2453,10 @@ Reduction JSTypedLowering::Reduce(Node* node) {
       return ReduceJSGeneratorRestoreInputOrDebugPos(node);
     case IrOpcode::kJSObjectIsArray:
       return ReduceObjectIsArray(node);
-    case IrOpcode::kJSParseInt:
-      return ReduceJSParseInt(node);
-    case IrOpcode::kJSResolvePromise:
-      return ReduceJSResolvePromise(node);
+    // case IrOpcode::kJSParseInt:
+    //   return ReduceJSParseInt(node);
+    // case IrOpcode::kJSResolvePromise:
+    //   return ReduceJSResolvePromise(node);
     default:
       break;
   }
