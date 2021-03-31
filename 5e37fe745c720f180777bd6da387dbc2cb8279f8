@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e976010_ebdced5b",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de71d22f_d9988f33",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68756fb_97c06b7d",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "I believe all dependencies work with Refs at the moment, let\u0027s stick with that for now, i.e. take JSObjectRef here.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d96ee3_bbf4526b",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68756fb_97c06b7d",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339aacc8_c30fdb39",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8b826f_5cf660dd",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc666418_a73449fa",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "Hmm we also need to guarantee that the current map is still the one we compiled for. If you use JSObjectRef above then that Ref will contain the map we compiled for and you can check against the current map here. But the code that records the dependency should also use the JSObjectRef instead of reading the map directly. Perhaps something to chat about.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9a9a0f_06281bde",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Hmm, yeah, I see an issue to decide on. For the moment, I\u0027m creating a JSObjectRef from the harvested boilerplate pointers, and I see the potential for a bug there because they could (concievably) change. Actually, the JSObject pointers shouldn\u0027t change but the maps might change on the main thread (allocation site-based transitioning). Let\u0027s discuss briefly then.",
+      "parentUuid": "bc666418_a73449fa",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50d9e42_ff58394f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b092a85e_7774fc5a",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a798d5a1_9154ff34",
@@ -145,6 +247,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "Please put a SLOW_DCHECK(IsValid()); in here for consistency and extra safety.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd150ea5_83c0bd37",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a798d5a1_9154ff34",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a737445b_4b181529",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595242d2_e2effc06",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651d711a_2fb289ac",
@@ -179,6 +317,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "Let\u0027s do\n\nif (!dep-\u003eIsValid()) dep-\u003eCleanup();\n\nand then do have a DCHECK(!IsValid()) in Cleanup.\n\nI think that makes for a nicer contract.",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043e5fee_e38fc277",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Great idea, thx.",
+      "parentUuid": "651d711a_2fb289ac",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bf2f54_2d643a17",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840e9f2b_9f98c04a",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0682e114_324299bf",
@@ -213,6 +387,24 @@
       "writtenOn": "2021-03-09T13:07:05Z",
       "side": 1,
       "message": "How about DependOnMapNotDeprecated or DependOnNoMigrationNeeded similar? The fact that we do migrate when we abort compilation is an implementation detail if I understand correctly.\n\nIt also sounds like this might be useful even for non-boilerplate JSObjects and from what I can tell the implementation isn\u0027t specific to boilerplates, so I\u0027d call the argument \"object\".",
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce76d3a9_64cecb35",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0682e114_324299bf",
       "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +457,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f1a4ded_9bcb0966",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so...boilerplates are unique to a CreateLiteral site, and are created in a programmatic way. I think it would be nice if the dependency mechanism can tolerate multiples. The way the CL is now, the first object would be updated and then any duplicates wouldn\u0027t need a map update anymore. Because we either re-read the map on the same thread through the same pointer as before (and we are on the main thread at this point), or if serialization is on, we\u0027ve got canonicalized JSObjectRefs we go through, so they should be the same.\n\nI don\u0027t think we should process the same bytecode twice, but if we do somehow, then by allowing for duplicate entries, it doesn\u0027t matter. WDYT, is that too \"laissez-faire?\"",
+      "parentUuid": "6000f8e0_a7348e7d",
+      "range": {
+        "startLine": 938,
+        "startChar": 25,
+        "endLine": 938,
+        "endChar": 35
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5182f933_f1594835",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -276,6 +492,30 @@
       "writtenOn": "2021-03-09T09:52:33Z",
       "side": 1,
       "message": "Drive-by: Move downwards of the max_depth check in 948. Reason: Closer to the uses and we might avoid a GetIsolate call.",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 53
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbe54b7_f9ba7965",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5182f933_f1594835",
       "range": {
         "startLine": 943,
         "startChar": 0,
@@ -299,6 +539,30 @@
       "writtenOn": "2021-03-09T09:52:33Z",
       "side": 1,
       "message": "AllocationSiteRef::IsFastLiteral[1] calls IsInlinableFastLiteral (this method). AllocationSiteRef::IsFastLiteral will be eventually moved to the background, so this record of dependencies will happen on the background. Do we need to add this dependency \"OffTheRecord\"[2] and record it later? Or maybe add some synchronization somehow?\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3151;drc\u003da3ad3529610189bd927975c653d24310cde37ecd\n[2]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/compilation-dependencies.h;l\u003d104;drc\u003dc61832985a0d77ff5d86ce4f93e8ce72ca09f143",
+      "range": {
+        "startLine": 1022,
+        "startChar": 30,
+        "endLine": 1022,
+        "endChar": 54
+      },
+      "revId": "5e37fe745c720f180777bd6da387dbc2cb8279f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc694a8_f1f4e59a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-03-31T11:48:09Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m hoping to add directly to the dependencies because I think that the main thread shouldn\u0027t be playing with the list until finalization time. Let me come back to this one after the current update, thank you!",
+      "parentUuid": "81fd4d6f_8bd7ae56",
       "range": {
         "startLine": 1022,
         "startChar": 30,
