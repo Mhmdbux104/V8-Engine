@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3666fa_55eb77d6",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1295dd_0c8cac63",
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5107c08_c803d104",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-31T10:32:11Z",
       "side": 1,
       "message": "Please consider making the bounds check once for both loops and use UnsafeStoreFixedArrayElement here.",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af32bcfb_3c900046",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5107c08_c803d104",
       "range": {
         "startLine": 243,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb545a2_26a0479c",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758f54e1_de3cc9b5",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ddd334_181403ac",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-03-31T10:32:11Z",
       "side": 1,
       "message": "Same here: please hoist bounds check out of the loop.",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 33
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da5738e_9d2c300f",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ddd334_181403ac",
       "range": {
         "startLine": 289,
         "startChar": 12,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd00464e_d8f40349",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0779827_55e9958c",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 30
+      },
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047bafe6_d34e9b4b",
@@ -140,6 +254,24 @@
       "writtenOn": "2021-03-31T10:32:11Z",
       "side": 1,
       "message": "Please use Torque-generated accessor.",
+      "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a118789f_9f2db0f7",
+        "filename": "src/builtins/builtins-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047bafe6_d34e9b4b",
       "revId": "f5919d60bad3e95a59307a3247f8a409e1bd685c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
