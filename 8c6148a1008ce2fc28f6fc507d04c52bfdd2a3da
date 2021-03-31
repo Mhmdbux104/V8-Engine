@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8c6148a1008ce2fc28f6fc507d04c52bfdd2a3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00feaf67_2190a530",
+        "filename": "src/objects/compilation-cache-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-03-31T10:21:41Z",
+      "side": 1,
+      "message": "nit: it would be nice to validate the cache key here as well IsSmi|IsSFI (the code is a bit more ugly):\n\n  Object entry \u003d other_array.get(0);\n  if (entry \u003d\u003d Smi::zero()) {\n    return shared_.is_null();\n  } else {\n    DHCECK(entry.IsSharedFunctionInfo());\n    Handle\u003cSharedFunctionInfo\u003e shared;\n    return shared_.ToHandle(\u0026shared) \u0026\u0026 *shared \u003d\u003d entry\n  }",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 5
+      },
+      "revId": "8c6148a1008ce2fc28f6fc507d04c52bfdd2a3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
