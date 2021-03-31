@@ -39,6 +39,30 @@
       },
       "revId": "73c50b766253560921c43c949934afc36c18fdd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020d14ef_55c5a527",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-03-31T11:17:25Z",
+      "side": 1,
+      "message": "Good point, it seems to work as well. What do you think?",
+      "parentUuid": "2709ef78_82c72321",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 22
+      },
+      "revId": "73c50b766253560921c43c949934afc36c18fdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
