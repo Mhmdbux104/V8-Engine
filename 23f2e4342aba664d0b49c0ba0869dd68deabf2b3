@@ -33,6 +33,24 @@
       "message": "Can you reference a bug here that explains why we don\u0027t use LoadImmutable for tagged pointers? Maybe also a TODO that we want to fix this eventually? Is there a tracking but to fix this?",
       "revId": "23f2e4342aba664d0b49c0ba0869dd68deabf2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866c4ef6_bc40fe76",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-03-31T12:43:11Z",
+      "side": 1,
+      "message": "There is the tracking bug for wasm optimizations. I am adding a TODO in the code.",
+      "parentUuid": "23cb49cc_f157863b",
+      "revId": "23f2e4342aba664d0b49c0ba0869dd68deabf2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
