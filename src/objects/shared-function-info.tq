@@ -76,6 +76,11 @@ class SharedFunctionInfo extends HeapObject {
   // SharedFunctionInfo represents within its script, or -1 if this
   // SharedFunctionInfo object doesn't correspond to a parsed FunctionLiteral.
   function_literal_id: int32;
+  // Starting id for inner functions (if different from function_literal_id).
+  inner_function_id_start: int32;
+  // FIXME: is this needed? Need to store it! Test that after bytecode flushes we still get the same inner functions!
+  // FIXME: combine these into one..
+  original_start_position: int32;
   // [unique_id] - For --trace-maps purposes, an identifier that's persistent
   // even if the GC moves this SharedFunctionInfo.
   @if(V8_SFI_HAS_UNIQUE_ID) unique_id: int32;

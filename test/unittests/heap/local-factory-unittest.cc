@@ -95,7 +95,7 @@ class LocalFactoryTest : public TestWithIsolateAndZone {
     // Create the SFI list on the script so that SFI SetScript works.
     Handle<WeakFixedArray> infos = local_factory()->NewWeakFixedArray(
         parse_info()->max_function_literal_id() + 1, AllocationType::kOld);
-    script_->set_shared_function_infos(*infos);
+    script_->SetSharedFunctionInfos(*infos);
 
     return parse_info()->literal();
   }

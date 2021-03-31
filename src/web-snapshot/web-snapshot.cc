@@ -238,6 +238,7 @@ void WebSnapshotSerializer::SerializeMap(Handle<Map> map, uint32_t& id) {
 
 // Format (serialized function):
 // - 0 if there's no context, 1 + context id otherwise
+// - Start position in the original script
 // - String id (source string)
 void WebSnapshotSerializer::SerializeFunction(Handle<JSFunction> function,
                                               uint32_t& id) {
@@ -251,7 +252,7 @@ void WebSnapshotSerializer::SerializeFunction(Handle<JSFunction> function,
   }
 
   Handle<Context> context(function->context(), isolate_);
-  if (context->IsNativeContext()) {
+  if (context->IsNativeContext() || context->IsScriptContext()) {
     function_serializer_.WriteUint32(0);
   } else {
     DCHECK(context->IsFunctionContext());
@@ -260,13 +261,16 @@ void WebSnapshotSerializer::SerializeFunction(Handle<JSFunction> function,
     function_serializer_.WriteUint32(context_id + 1);
   }
 
+  int start = function->shared().StartPosition();
+  function_serializer_.WriteUint32(start);
+  //printf("wrote function with start position %d\n", start);
+
   // TODO(v8:11525): For inner functions which occur inside a serialized
   // function, create a "substring" type, so that we don't need to serialize the
   // same content twice.
   Handle<String> full_source(
       String::cast(Script::cast(function->shared().script()).source()),
       isolate_);
-  int start = function->shared().StartPosition();
   int end = function->shared().EndPosition();
   Handle<String> source =
       isolate_->factory()->NewSubString(full_source, start, end);
@@ -297,7 +301,7 @@ void WebSnapshotSerializer::SerializeContext(Handle<Context> context,
   }
 
   uint32_t parent_context_id = 0;
-  if (!context->previous().IsNativeContext()) {
+  if (!context->previous().IsNativeContext() && !context->previous().IsScriptContext()) {
     SerializeContext(handle(context->previous(), isolate_), parent_context_id);
     ++parent_context_id;
   }
@@ -669,8 +673,20 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
     Throw("Web snapshot: Malformed function table");
     return;
   }
-  STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
+  STATIC_ASSERT(kMaxItemCount + 1 <= FixedArray::kMaxLength);
   functions_ = isolate_->factory()->NewFixedArray(function_count_);
+
+  Handle<Script> script = isolate_->factory()->NewScript(isolate_->factory()->empty_string());
+  script->set_type(Script::TYPE_WEB_SNAPSHOT);
+  // FIXME: overallocate a bit
+  Handle<WeakFixedArray> infos(
+        isolate_->factory()->NewWeakFixedArray(function_count_ + 1, AllocationType::kOld));
+  script->SetSharedFunctionInfos(*infos);
+  script->set_shared_function_info_count(function_count_ + 1);
+  IncrementalStringBuilder combined_source_builder(isolate_);
+
+  int start_pos = 0;
+  //printf("deserialize funcs, function count %u\n", function_count_);
   for (uint32_t i = 0; i < function_count_; ++i) {
     uint32_t context_id;
     // Note: > (not >= on purpose, we will subtract 1).
@@ -680,11 +696,18 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
       return;
     }
 
-    Handle<String> source = ReadString(false);
+    uint32_t original_start_position;
+    if (!deserializer_->ReadUint32(&original_start_position)) {
+      Throw("Web snapshot: Malformed function");
+      return;
+    }
+    //printf("function with start position %u\n", original_start_position);
 
+    Handle<String> source = ReadString(false);
+    combined_source_builder.AppendString(source);
     // TODO(v8:11525): Support other function kinds.
     // TODO(v8:11525): Support (exported) top level functions.
-    Handle<Script> script = isolate_->factory()->NewScript(source);
+
     // TODO(v8:11525): Deduplicate the SFIs for inner functions the user creates
     // post-deserialization (by calling the outer function, if it's also in the
     // snapshot) against the ones we create here.
@@ -692,18 +715,18 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
         isolate_->factory()->NewSharedFunctionInfo(
             isolate_->factory()->empty_string(), MaybeHandle<Code>(),
             Builtins::kCompileLazy, FunctionKind::kNormalFunction);
-    shared->set_function_literal_id(1);
+    shared->set_script(*script);
+    shared->set_function_literal_id(i + 1);
     // TODO(v8:11525): Decide how to handle language modes.
     shared->set_language_mode(LanguageMode::kStrict);
+    shared->set_original_start_position(original_start_position);
     shared->set_uncompiled_data(
         *isolate_->factory()->NewUncompiledDataWithoutPreparseData(
-            ReadOnlyRoots(isolate_).empty_string_handle(), 0,
-            source->length()));
-    shared->set_script(*script);
-    Handle<WeakFixedArray> infos(
-        isolate_->factory()->NewWeakFixedArray(3, AllocationType::kOld));
-    infos->Set(1, HeapObjectReference::Weak(*shared));
-    script->set_shared_function_infos(*infos);
+            ReadOnlyRoots(isolate_).empty_string_handle(), start_pos,
+            start_pos + source->length()));
+    start_pos += source->length();
+    infos->Set(i + 1, HeapObjectReference::Weak(*shared));
+
 
     Handle<JSFunction> function =
         Factory::JSFunctionBuilder(isolate_, shared, isolate_->native_context())
@@ -718,6 +741,15 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
     }
     functions_->set(i, *function);
   }
+  Handle<String> combined_source;
+    MaybeHandle<String> maybe_combined_source = combined_source_builder.Finish();
+    if (!maybe_combined_source.ToHandle(&combined_source)) {
+      Throw("Web snapshot: Error when creating script");
+      return;
+    }
+
+  script->set_source(*combined_source);
+
 }
 
 void WebSnapshotDeserializer::DeserializeObjects() {
