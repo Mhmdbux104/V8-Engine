@@ -84,10 +84,14 @@ MachineType assert_size(int expected_size, MachineType type) {
       assert_size(WASM_INSTANCE_OBJECT_SIZE(name), type), BuildLoadInstance(), \
       wasm::ObjectAccess::ToTagged(WasmInstanceObject::k##name##Offset))
 
-#define LOAD_INSTANCE_FIELD(name, type)                                        \
-  gasm_->LoadImmutable(                                                        \
-      assert_size(WASM_INSTANCE_OBJECT_SIZE(name), type), BuildLoadInstance(), \
-      wasm::ObjectAccess::ToTagged(WasmInstanceObject::k##name##Offset))
+#define LOAD_INSTANCE_FIELD(name, type)                          \
+  (CanBeTaggedOrCompressedPointer((type).representation())       \
+       ? LOAD_MUTABLE_INSTANCE_FIELD(name, type)                 \
+       : gasm_->LoadImmutable(                                   \
+             assert_size(WASM_INSTANCE_OBJECT_SIZE(name), type), \
+             BuildLoadInstance(),                                \
+             wasm::ObjectAccess::ToTagged(                       \
+                 WasmInstanceObject::k##name##Offset)))
 
 #define LOAD_ROOT(root_name, factory_name)                   \
   (use_js_isolate_and_params()                               \
