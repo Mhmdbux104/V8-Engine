@@ -34,12 +34,13 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
     : public NON_EXPORTED_BASE(AdvancedReducer) {
  public:
   JSCreateLowering(Editor* editor, CompilationDependencies* dependencies,
-                   JSGraph* jsgraph, JSHeapBroker* broker, Zone* zone)
+                   JSGraph* jsgraph, JSHeapBroker* broker, Zone* zone, bool skip_typed_hack = false)
       : AdvancedReducer(editor),
         dependencies_(dependencies),
         jsgraph_(jsgraph),
         broker_(broker),
-        zone_(zone) {}
+        zone_(zone),
+        skip_typed_hack_(skip_typed_hack) {}
   ~JSCreateLowering() final = default;
 
   const char* reducer_name() const override { return "JSCreateLowering"; }
@@ -129,6 +130,7 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
   Zone* const zone_;
+  bool skip_typed_hack_;
 };
 
 }  // namespace compiler
