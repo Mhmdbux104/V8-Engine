@@ -3379,6 +3379,21 @@ bool InstructionSelector::NeedsPoisoning(IsSafetyCheck safety_check) const {
   }
   UNREACHABLE();
 }
+
+bool V128Helper::IsConstZero(Node* node) {
+  bool is_const_zero = node->opcode() == IrOpcode::kS128Zero;
+  V128ConstMatcher m(node);
+  if (m.HasResolvedValue()) {
+    auto imms = m.ResolvedValue().immediate();
+    is_const_zero |= IsAllZero(imms);
+  }
+  return is_const_zero;
+}
+
+bool V128Helper::IsAllZero(std::array<uint8_t, kSimd128Size> v) {
+  return std::all_of(v.begin(), v.end(), [](auto i) { return i == 0; });
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

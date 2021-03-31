@@ -2965,6 +2965,7 @@ void InstructionSelector::VisitS128Const(Node* node) {
   X64OperandGenerator g(this);
   static const int kUint32Immediates = kSimd128Size / sizeof(uint32_t);
   uint32_t val[kUint32Immediates];
+
   base::Memcpy(val, S128ImmediateParameterOf(node->op()).data(), kSimd128Size);
   // If all bytes are zeros or ones, avoid emitting code for generic constants
   bool all_zeros = !(val[0] || val[1] || val[2] || val[3]);
@@ -3383,6 +3384,10 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   bool is_swizzle = param.is_swizzle();
   base::Memcpy(shuffle, param.imm().data(), kSimd128Size);
 
+  DCHECK_EQ(m.InputCount(), 3);
+  bool is_left_const_zero = V128Helper::IsConstZero(node->InputAt(0));
+  bool is_right_const_zero = V128Helper::IsConstZero(node->InputAt(1));
+
   int imm_count = 0;
   static const int kMaxImms = 6;
   uint32_t imms[kMaxImms];
@@ -3406,9 +3411,11 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   uint8_t shuffle16x8[8];
   int index;
   const ShuffleEntry* arch_shuffle;
-  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset)) {
-    if (wasm::SimdShuffle::TryMatch32x4Rotate(shuffle, shuffle32x4,
-                                              is_swizzle)) {
+  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset, is_left_const_zero,
+                                        is_right_const_zero)) {
+    if (wasm::SimdShuffle::TryMatch32x4Rotate(shuffle, shuffle32x4, is_swizzle,
+                                              is_left_const_zero,
+                                              is_right_const_zero)) {
       uint8_t shuffle_mask = wasm::SimdShuffle::PackShuffle4(shuffle32x4);
       opcode = kX64S32x4Rotate;
       imms[imm_count++] = shuffle_mask;

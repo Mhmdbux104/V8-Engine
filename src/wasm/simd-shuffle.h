@@ -59,7 +59,9 @@ class V8_EXPORT_PRIVATE SimdShuffle {
   // (is_swizzle). A rotation is a shuffle like [1, 2, 3, 0]. This will always
   // match a Concat, but can have better codegen.
   static bool TryMatch32x4Rotate(const uint8_t* shuffle, uint8_t* shuffle32x4,
-                                 bool is_swizzle);
+                                 bool is_swizzle,
+                                 bool is_left_const_zero = false,
+                                 bool is_right_const_zero = false);
 
   // Tries to match an 8x16 byte shuffle to an equivalent 32x4 shuffle. If
   // successful, it writes the 32x4 shuffle word indices. E.g.
@@ -75,7 +77,12 @@ class V8_EXPORT_PRIVATE SimdShuffle {
   // 16 bytes from the 32 byte concatenation of the inputs.  If successful, it
   // writes the byte offset. E.g. [4 5 6 7 .. 16 17 18 19] concatenates both
   // source vectors with offset 4. The shuffle should be canonicalized.
-  static bool TryMatchConcat(const uint8_t* shuffle, uint8_t* offset);
+  // Similarly if either shuffle operand is zero, and a sequence exists
+  // such that one vector is adding zeros from the left or the right
+  // then this should also match.
+  static bool TryMatchConcat(const uint8_t* shuffle, uint8_t* offset,
+                             bool is_left_const_zero = false,
+                             bool is_right_const_zero = false);
 
   // Tries to match a byte shuffle to a blend operation, which is a shuffle
   // where no lanes change position. E.g. [0 9 2 11 .. 14 31] interleaves the

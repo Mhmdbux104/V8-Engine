@@ -7,7 +7,6 @@
 #include <algorithm>
 
 #include "src/common/globals.h"
-
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -61,9 +60,12 @@ bool SimdShuffle::TryMatchIdentity(const uint8_t* shuffle) {
 }
 
 bool SimdShuffle::TryMatch32x4Rotate(const uint8_t* shuffle,
-                                     uint8_t* shuffle32x4, bool is_swizzle) {
+                                     uint8_t* shuffle32x4, bool is_swizzle,
+                                     bool is_left_const_zero,
+                                     bool is_right_const_zero) {
   uint8_t offset;
-  bool is_concat = TryMatchConcat(shuffle, &offset);
+  bool is_concat =
+      TryMatchConcat(shuffle, &offset, is_left_const_zero, is_right_const_zero);
   DCHECK_NE(offset, 0);  // 0 is identity, it should not be matched.
   // Since we already have a concat shuffle, we know that the indices goes from:
   // [ offset, ..., 15, 0, ... ], it suffices to check that the offset points
@@ -103,20 +105,58 @@ bool SimdShuffle::TryMatch16x8Shuffle(const uint8_t* shuffle,
   return true;
 }
 
-bool SimdShuffle::TryMatchConcat(const uint8_t* shuffle, uint8_t* offset) {
+static bool is_zero(uint8_t value, bool is_left_const_zero,
+                    bool is_right_const_zero) {
+  if (is_left_const_zero && value >= 0 && value < 16) {
+    return true;
+  }
+  if (is_right_const_zero && value > 15 && value < 32) {
+    return true;
+  }
+  return false;
+}
+
+bool SimdShuffle::TryMatchConcat(const uint8_t* shuffle, uint8_t* offset,
+                                 bool is_left_const_zero,
+                                 bool is_right_const_zero) {
   // Don't match the identity shuffle (e.g. [0 1 2 ... 15]).
   uint8_t start = shuffle[0];
-  if (start == 0) return false;
+  if (TryMatchIdentity(shuffle)) return false;
   DCHECK_GT(kSimd128Size, start);  // The shuffle should be canonicalized.
   // A concatenation is a series of consecutive indices, with at most one jump
   // in the middle from the last lane to the first.
-  for (int i = 1; i < kSimd128Size; ++i) {
+  // Find a run of zeros before we concat.
+  const auto comparisonFunction = [&](uint8_t value) {
+    return is_zero(value, is_left_const_zero, is_right_const_zero);
+  };
+  const auto first_zero_ptr =
+      std::find_if(shuffle, shuffle + kSimd128Size, comparisonFunction);
+  const auto last_zero_ptr = std::find_if_not(
+      first_zero_ptr, shuffle + kSimd128Size, comparisonFunction);
+  const bool has_valid_zero_range =
+      first_zero_ptr < last_zero_ptr &&
+      (first_zero_ptr == shuffle || last_zero_ptr == shuffle + kSimd128Size);
+  auto begin = has_valid_zero_range && first_zero_ptr == shuffle
+                   ? (last_zero_ptr - first_zero_ptr) + 1
+                   : 1;
+  auto end = has_valid_zero_range && first_zero_ptr != shuffle
+                 ? first_zero_ptr - shuffle
+                 : kSimd128Size;
+  for (auto i = begin; i < end; ++i) {
     if ((shuffle[i]) != ((shuffle[i - 1] + 1))) {
-      if (shuffle[i - 1] != 15) return false;
+      // Looks like this covers cases where it's concatenating itself.
+      if (shuffle[i - 1] != 15 &&
+          !(has_valid_zero_range && last_zero_ptr != shuffle + (i - 1)))
+        return false;
       if (shuffle[i] % kSimd128Size != 0) return false;
     }
   }
-  *offset = start;
+  // The case covering whether the first non-zero index is the beginning of a
+  // shuffle is in the loop. if there are 10 zeros at the beginning, it starts
+  // at 6. if there are 7 zeros at the beginning, it starts at 9
+  *offset = has_valid_zero_range && first_zero_ptr == shuffle
+                ? kSimd128Size - (last_zero_ptr - first_zero_ptr)
+                : start;
   return true;
 }
 

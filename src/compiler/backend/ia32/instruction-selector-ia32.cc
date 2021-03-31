@@ -2869,15 +2869,19 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   bool src0_needs_reg = true;
   bool src1_needs_reg = false;
   ArchOpcode opcode = kIA32I8x16Shuffle;  // general shuffle is the default
+  bool is_left_const_zero = V128Helper::IsConstZero(node->InputAt(0));
+  bool is_right_const_zero = V128Helper::IsConstZero(node->InputAt(1));
 
   uint8_t offset;
   uint8_t shuffle32x4[4];
   uint8_t shuffle16x8[8];
   int index;
   const ShuffleEntry* arch_shuffle;
-  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset)) {
-    if (wasm::SimdShuffle::TryMatch32x4Rotate(shuffle, shuffle32x4,
-                                              is_swizzle)) {
+  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset, is_left_const_zero,
+                                        is_right_const_zero)) {
+    if (wasm::SimdShuffle::TryMatch32x4Rotate(shuffle, shuffle32x4, is_swizzle,
+                                              is_left_const_zero,
+                                              is_right_const_zero)) {
       uint8_t shuffle_mask = wasm::SimdShuffle::PackShuffle4(shuffle32x4);
       opcode = kIA32S32x4Rotate;
       imms[imm_count++] = shuffle_mask;

@@ -803,6 +803,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
 #endif
 };
 
+class V128Helper {
+ public:
+  static bool IsConstZero(Node* node);
+  static bool IsAllZero(std::array<uint8_t, kSimd128Size> v);
+};
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

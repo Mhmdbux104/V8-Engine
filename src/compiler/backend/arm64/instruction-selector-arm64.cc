@@ -3856,8 +3856,11 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   }
   Node* input0 = node->InputAt(0);
   Node* input1 = node->InputAt(1);
+  bool is_left_const_zero = V128Helper::IsConstZero(input0);
+  bool is_right_const_zero = V128Helper::IsConstZero(input1);
   uint8_t offset;
-  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset)) {
+  if (wasm::SimdShuffle::TryMatchConcat(shuffle, &offset, is_left_const_zero,
+                                        is_right_const_zero)) {
     Emit(kArm64S8x16Concat, g.DefineAsRegister(node), g.UseRegister(input0),
          g.UseRegister(input1), g.UseImmediate(offset));
     return;
