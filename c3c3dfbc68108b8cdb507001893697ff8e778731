@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40028a28_fe18f83e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-31T07:26:16Z",
+      "side": 1,
+      "message": "Thanks for fixing!",
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b71f11_f6cb2eb7",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-31T07:26:16Z",
+      "side": 1,
+      "message": "Could you add a comment here:\n\n// 16. Perform EnterCriticalSection(WL).\n\nTo make it clear that the lock needs to be exactly here.",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 64
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3d8ff9_abeae72a",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-31T07:26:16Z",
+      "side": 1,
+      "message": "Minor coding style nit, I think this would be clearer without a \"do\" (just a block for the mutex), like this:\n\n    if (p-\u003eload() !\u003d value) {\n      result_kind \u003d kNotEqual;\n    } else if (use_timeout \u0026\u0026 rel_timeout_ns \u003d\u003d 0) {\n      result_kind \u003d kTimedOut;\n    } else {\n      result_kind \u003d kAsync;\n      node \u003d\n          new FutexWaitListNode(backing_store, addr, promise_capability, isolate)\n      g_wait_list.Pointer()-\u003eAddNode(node);\n    }",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 0
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6281167_bb908cdb",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-03-31T07:26:16Z",
+      "side": 1,
+      "message": "Could you add a comment:\n\n// Collapsed the following steps:\n// 18.a Perform LeaveCriticalSection(WL).\n// 19.b Perform LeaveCriticalSection(WL).\n// 24 Perform LeaveCriticalSection(WL).",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 3
+      },
+      "revId": "c3c3dfbc68108b8cdb507001893697ff8e778731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
