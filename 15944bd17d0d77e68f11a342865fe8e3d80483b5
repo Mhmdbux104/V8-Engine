@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a27a6f5_3f502afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-01T00:25:00Z",
+      "side": 1,
+      "message": "I just added a regression test for this, it is hand-made, and I verified locally that it fails without the fix, and passes with.",
+      "revId": "15944bd17d0d77e68f11a342865fe8e3d80483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
