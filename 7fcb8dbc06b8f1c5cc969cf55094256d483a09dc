@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45a8899_660ef853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-01T13:42:49Z",
+      "side": 1,
+      "message": "Hi folks, PTAL at this reland. The fix for the --isolate issue is in PS2. Thanks!",
+      "revId": "7fcb8dbc06b8f1c5cc969cf55094256d483a09dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
