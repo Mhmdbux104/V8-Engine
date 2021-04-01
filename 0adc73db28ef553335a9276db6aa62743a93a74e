@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbd9625_02eb8b83",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "This is needed for supporting the testing platform.\nIn detached mode |isolate_| will always be null but we don\u0027t want to return null for the task runner.",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

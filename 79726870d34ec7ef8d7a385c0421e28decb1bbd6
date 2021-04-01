@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "911711ab_96807350",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e09c4a2_530f7646",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55234603_232b8c47",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-25T19:11:50Z",
       "side": 1,
       "message": "nit: new line",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ba31e9_de971c68",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55234603_232b8c47",
       "range": {
         "startLine": 62,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72109c22_16877f48",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Yes, but not only. The heap needs to be configured for concurrent marking and there needs to be work for the concurrent markers to perform. I used \"if needed\" as an umbrella term to cover both without going into specifics.",
+      "parentUuid": "78f8bc28_09609f53",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f7968a_f60ac992",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-25T19:11:50Z",
       "side": 1,
       "message": "nit: new line",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989efd1b_3d437cba",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f7968a_f60ac992",
       "range": {
         "startLine": 69,
         "startChar": 3,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9190897_57c2e3b1",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825bc73c_46dcebd7",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edcb54d3_9b0aa6ae",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-03-25T19:11:50Z",
       "side": 1,
       "message": "nit: new line",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34963a9a_ce50aa46",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edcb54d3_9b0aa6ae",
       "range": {
         "startLine": 77,
         "startChar": 3,
@@ -173,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5651d436_4cb793c9",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "All removed",
+      "parentUuid": "742c42ac_bbb80487",
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ceedf6_414f9126",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-03-25T19:11:50Z",
       "side": 1,
       "message": "Why can\u0027t we create the CppHeap with the testing platform in first place on the embedder side?",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c771494_13b68bdc",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Turns out we can.",
+      "parentUuid": "87ceedf6_414f9126",
       "range": {
         "startLine": 136,
         "startChar": 7,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c2744d_beed00f0",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015c9466_1964718a",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24dbe527_8accea61",
@@ -232,6 +442,30 @@
       "writtenOn": "2021-03-25T19:11:50Z",
       "side": 1,
       "message": "Can we move this to StandaloneTestingHeap?",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaa8a8a_25e45680",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-01T11:21:26Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "24dbe527_8accea61",
       "range": {
         "startLine": 138,
         "startChar": 7,
