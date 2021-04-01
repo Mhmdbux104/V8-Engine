@@ -93,6 +93,10 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
   // Record the assumption that {site}'s {ElementsKind} doesn't change.
   void DependOnElementsKind(const AllocationSiteRef& site);
 
+  // Record the assumption that {map} is the Map of {object}, and that
+  // it is not deprecated at the time of dependency commit.
+  void DependOnMapNotDeprecated(const JSObjectRef& object, const MapRef& map);
+
   // For each given map, depend on the stability of (the maps of) all prototypes
   // up to (and including) the {last_prototype}.
   template <class MapContainer>
@@ -135,6 +139,8 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
       const MapRef& map, InternalIndex descriptor) const;
 
  private:
+  void AbortAndClear();
+
   Zone* const zone_;
   JSHeapBroker* const broker_;
   ZoneForwardList<CompilationDependency const*> dependencies_;

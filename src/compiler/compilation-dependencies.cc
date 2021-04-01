@@ -225,6 +225,34 @@ class ConstantInDictionaryPrototypeChainDependency final
   PropertyKind kind_;
 };
 
+class MapNotDeprecatedDependency final : public CompilationDependency {
+ public:
+  MapNotDeprecatedDependency(const JSObjectRef& object, const MapRef& map)
+      : object_(object), map_(map) {
+    // Map might already be deprecated.
+  }
+
+  bool IsValid() const override {
+    JSObject obj = *(object_.object());
+    Map map = *(map_.object());
+    return obj.map() == map && !map.is_deprecated();
+  }
+
+  void Abort(Isolate* isolate) const override {
+    DCHECK(!IsValid());
+    JSObject::MigrateInstance(isolate, object_.object());
+    DCHECK(!object_.object()->map().is_deprecated());
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    SLOW_DCHECK(IsValid());
+  }
+
+ private:
+  const JSObjectRef object_;
+  const MapRef map_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -625,6 +653,13 @@ void CompilationDependencies::DependOnElementsKind(
   }
 }
 
+void CompilationDependencies::AbortAndClear() {
+  for (auto dep : dependencies_) {
+    if (!dep->IsValid()) dep->Abort(broker_->isolate());
+  }
+  dependencies_.clear();
+}
+
 bool CompilationDependencies::Commit(Handle<Code> code) {
   // Dependencies are context-dependent. In the future it may be possible to
   // restore them in the consumer native context, but for now they are
@@ -634,7 +669,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
 
   for (auto dep : dependencies_) {
     if (!dep->IsValid()) {
-      dependencies_.clear();
+      AbortAndClear();
       return false;
     }
     dep->PrepareInstall();
@@ -648,7 +683,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
     // can call EnsureHasInitialMap, which can invalidate a StableMapDependency
     // on the prototype object's map.
     if (!dep->IsValid()) {
-      dependencies_.clear();
+      AbortAndClear();
       return false;
     }
     dep->Install(MaybeObjectHandle::Weak(code));
@@ -669,7 +704,7 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
   }
 #endif
 
-  dependencies_.clear();
+  AbortAndClear();
   return true;
 }
 
@@ -744,6 +779,13 @@ CompilationDependencies::DependOnInitialMapInstanceSizePrediction(
       function, instance_size));
   DCHECK_LE(instance_size, function.initial_map().instance_size());
   return SlackTrackingPrediction(initial_map, instance_size);
+}
+
+void CompilationDependencies::DependOnMapNotDeprecated(
+    const JSObjectRef& object, const MapRef& map) {
+  if (map.CanBeDeprecated()) {
+    RecordDependency(zone_->New<MapNotDeprecatedDependency>(object, map));
+  }
 }
 
 CompilationDependency const*
