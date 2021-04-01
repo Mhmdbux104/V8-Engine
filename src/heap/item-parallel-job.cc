@@ -7,6 +7,7 @@
 #include "src/base/platform/semaphore.h"
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
+#include "src/tracing/trace-event.h"
 
 namespace v8 {
 namespace internal {

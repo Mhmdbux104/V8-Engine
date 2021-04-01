@@ -58,14 +58,18 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
  private:
   // v8::Task overrides.
   void RunInternal() override {
+  #ifdef V8_RUNTIME_CALL_STATS
     WorkerThreadRuntimeCallStatsScope runtime_call_stats_scope(
         worker_thread_runtime_call_stats_);
     LocalIsolate local_isolate(isolate_, ThreadKind::kBackground,
                                runtime_call_stats_scope.Get());
+  #else // V8_RUNTIME_CALL_STATS 
+    LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+  #endif // V8_RUNTIME_CALL_STATS
     DCHECK(local_isolate.heap()->IsParked());
 
     {
-      RuntimeCallTimerScope runtimeTimer(
+      RUNTIME_CALL_STATS(
           runtime_call_stats_scope.Get(),
           RuntimeCallCounterId::kOptimizeBackgroundDispatcherJob);
 
@@ -79,7 +83,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
       }
 
       dispatcher_->CompileNext(dispatcher_->NextInput(&local_isolate),
-                               runtime_call_stats_scope.Get(), &local_isolate);
+                               &local_isolate);
     }
     {
       base::MutexGuard lock_guard(&dispatcher_->ref_count_mutex_);
@@ -117,12 +121,12 @@ OptimizedCompilationJob* OptimizingCompileDispatcher::NextInput(
 }
 
 void OptimizingCompileDispatcher::CompileNext(OptimizedCompilationJob* job,
-                                              RuntimeCallStats* stats,
                                               LocalIsolate* local_isolate) {
   if (!job) return;
 
   // The function may have already been optimized by OSR.  Simply continue.
-  CompilationJob::Status status = job->ExecuteJob(stats, local_isolate);
+  CompilationJob::Status status =
+      job->ExecuteJob(local_isolate->runtime_call_stats(), local_isolate);
   USE(status);  // Prevent an unused-variable error.
 
   {

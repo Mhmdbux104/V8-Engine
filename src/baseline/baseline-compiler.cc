@@ -244,8 +244,7 @@ BaselineCompiler::BaselineCompiler(
 
 void BaselineCompiler::GenerateCode() {
   {
-    RuntimeCallTimerScope runtimeTimer(
-        stats_, RuntimeCallCounterId::kCompileBaselinePreVisit);
+    RUNTIME_CALL_STATS(stats_, RuntimeCallCounterId::kCompileBaselinePreVisit);
     for (; !iterator_.done(); iterator_.Advance()) {
       PreVisitSingleBytecode();
     }
@@ -257,8 +256,7 @@ void BaselineCompiler::GenerateCode() {
   __ CodeEntry();
 
   {
-    RuntimeCallTimerScope runtimeTimer(
-        stats_, RuntimeCallCounterId::kCompileBaselineVisit);
+    RUNTIME_CALL_STATS(stats_, RuntimeCallCounterId::kCompileBaselineVisit);
     Prologue();
     AddPosition();
     for (; !iterator_.done(); iterator_.Advance()) {
