@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19a1aab_f7ae6d19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T22:59:03Z",
+      "side": 1,
+      "message": "gdeepti@ for stamping wasm/",
+      "revId": "57d89e4ca6a5eaaf0e059f8bfd26d4091d455b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
