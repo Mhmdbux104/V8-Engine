@@ -50,6 +50,24 @@
       "message": "lgtm for measuring perf imact given that we are not actually accessing the data behind the lock yet",
       "revId": "a651cf107a9e69f75901aa54c90ad0201f9334ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0d46bd_5239a609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-01T13:36:39Z",
+      "side": 1,
+      "message": "Thank! I\u0027ll address those comments next week, and land now as discussed to get a bit of perf feedback from bots wrt lock overhead.",
+      "parentUuid": "597d9d34_45a91c05",
+      "revId": "a651cf107a9e69f75901aa54c90ad0201f9334ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
