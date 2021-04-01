@@ -39,6 +39,30 @@
       },
       "revId": "a29a18b68830d95bfd15bb9eeb467436928d9ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b23c63c_2e265b11",
+        "filename": "test/mjsunit/regress/regress-1194869.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-01T12:45:06Z",
+      "side": 1,
+      "message": "Not for that part, but the second one in line 24. The point is to ensure optimization at a specific point in part1, and then try to hit an optimization through natural means in part2. Were you just curious or is there an issue?",
+      "parentUuid": "4b19ad56_eea21f13",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "a29a18b68830d95bfd15bb9eeb467436928d9ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
