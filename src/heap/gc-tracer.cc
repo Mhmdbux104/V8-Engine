@@ -13,7 +13,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/spaces.h"
-#include "src/logging/counters-inl.h"
+#include "src/logging/runtime-call-stats.h"
 
 namespace v8 {
 namespace internal {
