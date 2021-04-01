@@ -16,6 +16,143 @@
       "message": "Okay, ready for comments.",
       "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b79505_c5f5249c",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "MapNotDeprecatedDependency, in line with DependOnMapNotDeprecated.",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b43ee03_1481fbe6",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "DCHECK(!object_.object().map().is_deprecated());",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64565da9_0b2959a9",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "Can you remind me why we don\u0027t care if the map changes or is deprecated later on? That suggests the description/name of the dependency isn\u0027t quite right.",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a865f62_4b873ecf",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "Something is wrong here, now you have two loops over dependencies_.",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ef53b0_ce0010a1",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "This should be just \u0027map\u0027.",
+      "range": {
+        "startLine": 785,
+        "startChar": 6,
+        "endLine": 785,
+        "endChar": 18
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169304aa_5535a7a4",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "Let\u0027s be clearer about the arguments:\n\nRecord the assumption that {object}\u0027s map is {map} and is not deprecated.",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d3aabe_aa26e701",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-01T06:57:52Z",
+      "side": 1,
+      "message": "I like that! Maybe also give Install such a default definition, with the opposite check. (But I\u0027d make them SLOW_DCHECKs as they can be quite expensive.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
