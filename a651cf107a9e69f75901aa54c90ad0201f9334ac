@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c7a1d8_c39ae040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-01T06:54:32Z",
+      "side": 1,
+      "message": "Hey Igor, ptal. As explained in the CL msg this is a basic impl intended to judge perf impact (started a pinpoint job at https://pinpoint-dot-chromeperf.appspot.com/job/1170005dd20000). If nrs look okay, I\u0027ll build other CLs on top, otherwise revert. ",
+      "revId": "a651cf107a9e69f75901aa54c90ad0201f9334ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
