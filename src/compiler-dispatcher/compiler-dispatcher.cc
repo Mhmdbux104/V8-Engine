@@ -59,7 +59,7 @@ base::Optional<CompilerDispatcher::JobId> CompilerDispatcher::Enqueue(
     const FunctionLiteral* function_literal) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherEnqueue");
-  RuntimeCallTimerScope runtimeTimer(
+  RUNTIME_CALL_STATS(
       isolate_, RuntimeCallCounterId::kCompileEnqueueOnDispatcher);
 
   if (!IsEnabled()) return base::nullopt;
@@ -129,7 +129,7 @@ void CompilerDispatcher::RegisterSharedFunctionInfo(
 void CompilerDispatcher::WaitForJobIfRunningOnBackground(Job* job) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherWaitForBackgroundJob");
-  RuntimeCallTimerScope runtimeTimer(
+  RUNTIME_CALL_STATS(
       isolate_, RuntimeCallCounterId::kCompileWaitForDispatcher);
 
   base::MutexGuard lock(&mutex_);
@@ -149,7 +149,7 @@ void CompilerDispatcher::WaitForJobIfRunningOnBackground(Job* job) {
 bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherFinishNow");
-  RuntimeCallTimerScope runtimeTimer(
+  RUNTIME_CALL_STATS(
       isolate_, RuntimeCallCounterId::kCompileFinishNowOnDispatcher);
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: finishing ");
