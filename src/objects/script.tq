@@ -43,7 +43,13 @@ extern class Script extends Struct {
   eval_from_shared_or_wrapped_arguments: SharedFunctionInfo|FixedArray|
       Undefined;
   eval_from_position: Smi|Foreign;  // Smi or Managed<wasm::NativeModule>
-  shared_function_infos: WeakFixedArray|WeakArrayList;
+  shared_function_infos: WeakFixedArray;
+
+  // For web snapshots:
+  // A hash table: start position -> index in shared_function_infos
+  shared_function_info_hash: ObjectHashTable|Undefined;
+  // Storing the count separately because we might have overallocated shared_function_infos. For scripts which are not deserialized web snapshots, this is always shared_function_infos().length().
+  shared_function_info_count: Smi;
 
   // [flags]: Holds an exciting bitfield.
   flags: SmiTagged<ScriptFlags>;
