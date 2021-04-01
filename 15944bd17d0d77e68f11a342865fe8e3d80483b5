@@ -16,6 +16,24 @@
       "message": "I just added a regression test for this, it is hand-made, and I verified locally that it fails without the fix, and passes with.",
       "revId": "15944bd17d0d77e68f11a342865fe8e3d80483b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae7b7f6_e66ed9d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-04-01T17:20:42Z",
+      "side": 1,
+      "message": "Nice, thanks for adding.",
+      "parentUuid": "0a27a6f5_3f502afa",
+      "revId": "15944bd17d0d77e68f11a342865fe8e3d80483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
