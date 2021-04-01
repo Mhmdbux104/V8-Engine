@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e9403c_3bfe8ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T22:12:48Z",
+      "side": 1,
+      "message": "This makes a bunch of ifdefs and conditionals more verbose. WDYT?",
+      "revId": "f2eefdd61766400fdb6b9ba919dc50e8f1aa7455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
