@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae851f59_bb8c74da",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-01T16:45:34Z",
+      "side": 1,
+      "message": "probably \"thread_local FastCApiObject kFastCApiObject;\" would have been enough.\n\nThe other more location option would be to use internal fields of the CreateObject to store the call_counts and supports_fp_params_ values.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "e78df5725825e8371080495efdb13c8e93215296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
