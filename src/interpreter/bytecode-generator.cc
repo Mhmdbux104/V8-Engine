@@ -1268,6 +1268,25 @@ void BytecodeGenerator::AllocateDeferredConstants(LocalIsolate* isolate,
         top_level_builder()->constant_pool_entry(), declarations);
   }
 
+  // FIXME: move this to FindSharedFunctionInfo.
+  if (script->type() == Script::TYPE_WEB_SNAPSHOT) {
+    // Reserve space for new SharedFunctionInfos (we didn't know their count upfront when deserializing).
+    int old_length = script->shared_function_info_count();
+    int new_length = static_cast<int>(old_length + function_literals_.size());
+    Handle<WeakFixedArray> old_infos = handle(script->shared_function_infos(), isolate);
+    if (new_length > old_infos->length()) {
+      int capacity = WeakArrayList::CapacityForLength(new_length);
+      Handle<WeakFixedArray> new_infos(
+        isolate->factory()->NewWeakFixedArray(capacity, AllocationType::kOld));
+      // FIXME:
+      // new_infos->CopyElements(isolate, 0, *old_infos, 0, old_length, WriteBarrierMode::UPDATE_WRITE_BARRIER);
+      for (int i = 0; i < old_length; ++i) {
+        new_infos->Set(i, old_infos->Get(i));
+      }
+     script->SetSharedFunctionInfos(*new_infos, new_length);
+    }
+  }
+
   // Find or build shared function infos.
   for (std::pair<FunctionLiteral*, size_t> literal : function_literals_) {
     FunctionLiteral* expr = literal.first;

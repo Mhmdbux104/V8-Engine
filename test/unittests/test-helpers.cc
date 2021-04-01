@@ -35,7 +35,7 @@ Handle<SharedFunctionInfo> CreateSharedFunctionInfo(
   Handle<String> source = CreateSource(isolate, maybe_resource);
   Handle<Script> script = isolate->factory()->NewScript(source);
   Handle<WeakFixedArray> infos = isolate->factory()->NewWeakFixedArray(3);
-  script->set_shared_function_infos(*infos);
+  script->SetSharedFunctionInfos(*infos);
   Handle<SharedFunctionInfo> shared =
       isolate->factory()->NewSharedFunctionInfoForBuiltin(
           isolate->factory()->NewStringFromAsciiChecked("f"),
