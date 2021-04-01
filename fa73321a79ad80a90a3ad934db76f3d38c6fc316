@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1870cfc_b1d7a5aa",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e24998f_486ac9d3",
+      "revId": "fa73321a79ad80a90a3ad934db76f3d38c6fc316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b187c38_2a83c2e7",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-31T15:41:28Z",
       "side": 1,
       "message": "const JSObjectRef object_;\nconst MapRef map_;",
+      "revId": "fa73321a79ad80a90a3ad934db76f3d38c6fc316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2663cc29_566bc823",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b187c38_2a83c2e7",
       "revId": "fa73321a79ad80a90a3ad934db76f3d38c6fc316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

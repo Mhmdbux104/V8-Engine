@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d2a5bb_12532539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Thanks Georg, ptal,\n--Michael",
+      "revId": "f36b5b5f32f95c2141a9cfe24dc80e97fa5402b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

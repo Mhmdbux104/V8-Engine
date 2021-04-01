@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13b1282_fea13388",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b79505_c5f5249c",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b43ee03_1481fbe6",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-04-01T06:57:52Z",
       "side": 1,
       "message": "DCHECK(!object_.object().map().is_deprecated());",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581d199f_758ea314",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b43ee03_1481fbe6",
       "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f007ef_3241c0c2",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Ah, good point.\n\nATM, we don\u0027t do anything like deopt if deprecation occurs later. True, this means that we produce boilerplates that out of date, and those objects get migrated later.\n\nWhat I want to do is protect against generating code with out of date boilerplates up to the moment of code finalization.\n\nOld behavior: on discovering deprecation -\u003e migrate and continue the compile.\nNew behavior: on discovering deprecation -\u003e abort compilation and migrate.",
+      "parentUuid": "64565da9_0b2959a9",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a865f62_4b873ecf",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-04-01T06:57:52Z",
       "side": 1,
       "message": "Something is wrong here, now you have two loops over dependencies_.",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08a2c1e_59228dd8",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "But I see it like this: if any *one* dependency is seen to be invalid during Commit, then we immediately Abort() all invalid dependencies, clear our list, and go home.",
+      "parentUuid": "6a865f62_4b873ecf",
       "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4a1f24_5f76fc74",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Ach, thank you.",
+      "parentUuid": "e5ef53b0_ce0010a1",
+      "range": {
+        "startLine": 785,
+        "startChar": 6,
+        "endLine": 785,
+        "endChar": 18
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "169304aa_5535a7a4",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8aba3ae_a41515ea",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t check to see if the map is deprecated at the point when this call is made, I simply add the dependency. I updated the comment to reflect that we expect that the map is not deprecated at the point of dependency commit.",
+      "parentUuid": "169304aa_5535a7a4",
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d3aabe_aa26e701",
@@ -145,6 +265,30 @@
       "writtenOn": "2021-04-01T06:57:52Z",
       "side": 1,
       "message": "I like that! Maybe also give Install such a default definition, with the opposite check. (But I\u0027d make them SLOW_DCHECKs as they can be quite expensive.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "e09958ea029c182c927bb2643475dd580f1cd751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61bec18_cdf5fb72",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-01T15:58:53Z",
+      "side": 1,
+      "message": "Ah, cool, done.",
+      "parentUuid": "72d3aabe_aa26e701",
       "range": {
         "startLine": 22,
         "startChar": 45,
