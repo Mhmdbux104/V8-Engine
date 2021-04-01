@@ -20,6 +20,8 @@ namespace v8 {
 
 namespace internal {
 
+class FunctionLiteral;
+
 #include "torque-generated/src/objects/script-tq.inc"
 
 // Script describes a script which has been added to the VM.
@@ -38,7 +40,8 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 #if V8_ENABLE_WEBASSEMBLY
     TYPE_WASM = 3,
 #endif  // V8_ENABLE_WEBASSEMBLY
-    TYPE_INSPECTOR = 4
+    TYPE_INSPECTOR = 4,
+    TYPE_WEB_SNAPSHOT = 5
   };
 
   // Script compilation types.
@@ -76,7 +79,13 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   // [shared_function_infos]: weak fixed array containing all shared
   // function infos created from this script.
-  DECL_ACCESSORS(shared_function_infos, WeakFixedArray)
+  // FIXME:
+  //DECL_GETTER(shared_function_infos)
+  inline WeakFixedArray shared_function_infos() const;
+  inline WeakFixedArray shared_function_infos(IsolateRoot isolate) const;
+  inline void SetSharedFunctionInfos(WeakFixedArray infos, int count = -1, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  DECL_INT_ACCESSORS(shared_function_info_count)
 
 #if V8_ENABLE_WEBASSEMBLY
   // [wasm_breakpoint_infos]: the list of {BreakPointInfo} objects describing
@@ -179,7 +188,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // that matches the function literal.  Return empty handle if not found.
   template <typename LocalIsolate>
   MaybeHandle<SharedFunctionInfo> FindSharedFunctionInfo(
-      LocalIsolate* isolate, int function_literal_id);
+      LocalIsolate* isolate, FunctionLiteral* function_literal);
 
   // Iterate over all script objects on the heap.
   class V8_EXPORT_PRIVATE Iterator {

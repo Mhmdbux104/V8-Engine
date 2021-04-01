@@ -43,7 +43,8 @@ extern class Script extends Struct {
   eval_from_shared_or_wrapped_arguments: SharedFunctionInfo|FixedArray|
       Undefined;
   eval_from_position: Smi|Foreign;  // Smi or Managed<wasm::NativeModule>
-  shared_function_infos: WeakFixedArray|WeakArrayList;
+  shared_function_infos: WeakFixedArray;
+  shared_function_info_count: Smi;  // Because we might have overallocated.
 
   // [flags]: Holds an exciting bitfield.
   flags: SmiTagged<ScriptFlags>;

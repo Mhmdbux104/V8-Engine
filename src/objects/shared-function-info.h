@@ -236,6 +236,9 @@ class SharedFunctionInfo
   // Updates the scope info if available.
   V8_EXPORT_PRIVATE void SetPosition(int start_position, int end_position);
 
+  // For web snapshots: Start position of this function in the original web snapshot source.
+  DECL_INT_ACCESSORS(original_start_position)
+
   // [outer scope info | feedback metadata] Shared storage for outer scope info
   // (on uncompiled functions) and feedback metadata (on compiled functions).
   DECL_ACCESSORS(raw_outer_scope_info_or_feedback_metadata, HeapObject)

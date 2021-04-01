@@ -416,6 +416,10 @@ class V8_EXPORT_PRIVATE Scanner {
 
   const Utf16CharacterStream* stream() const { return source_; }
 
+  void set_faked_position_offset(int offset) {
+    faked_position_offset_ = offset;
+  }
+
  private:
   // Scoped helper for saving & restoring scanner error state.
   // This is used for tagged template literals, in which normally forbidden
@@ -685,7 +689,7 @@ class V8_EXPORT_PRIVATE Scanner {
 
   // Return the current source position.
   int source_pos() {
-    return static_cast<int>(source_->pos()) - kCharacterLookaheadBufferSize;
+    return faked_position_offset_ + static_cast<int>(source_->pos()) - kCharacterLookaheadBufferSize;
   }
 
   static bool LiteralContainsEscapes(const TokenDesc& token) {
@@ -735,6 +739,8 @@ class V8_EXPORT_PRIVATE Scanner {
 
   MessageTemplate scanner_error_;
   Location scanner_error_location_;
+
+  int faked_position_offset_ = 0;
 };
 
 }  // namespace internal
