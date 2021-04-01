@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9dd5405_c03fc446",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07dd7d73_eadfca00",
+      "range": {
+        "startLine": 415,
+        "startChar": 35,
+        "endLine": 415,
+        "endChar": 39
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5cbd663_ff506cc7",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-03-29T09:56:34Z",
       "side": 1,
       "message": "UNIMPLEMENTED(); (and below)",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039fc73a_628a6d14",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5cbd663_ff506cc7",
       "range": {
         "startLine": 29,
         "startChar": 2,
@@ -115,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e403d50_ca07640d",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Yep, V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE \u003d\u003d (V8_COMPRESS_POINTERS \u0026\u0026 !defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE).\n\nAnd yeah, I like keeping just the two mutually exclusive ifdefs. I\u0027ll remove V8_COMPRESS_POINTERS in a follow-up CL. The downside is that that\u0027s a lot of churn, most of the ifdefs will read like\n\n  #if defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE) ||\n      defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)",
+      "parentUuid": "dc25c623_279f02c2",
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55b0855a_60ad1464",
@@ -128,6 +194,30 @@
       "writtenOn": "2021-03-31T18:13:08Z",
       "side": 1,
       "message": "Maybe Cage too?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966e63af_db7c22e4",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b0855a_60ad1464",
       "range": {
         "startLine": 16,
         "startChar": 26,
@@ -163,6 +253,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e60a032_a58b0f5f",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Now that you pointed this out, looks like I got this code wrong. CopyAndRebaseRoots isn\u0027t rebasing root-relative, but cage base-relative for pointer compression. So I shouldn\u0027t be passing in the Isolate at all, but a src_base in addition to the new_base. Not sure why this wasn\u0027t crashing for me locally, is this even used?",
+      "parentUuid": "f854a7ca_8fa78e3f",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 64
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d93234b_3de4a28b",
         "filename": "src/objects/field-index.h",
         "patchSetId": 3
@@ -174,6 +288,30 @@
       "writtenOn": "2021-03-31T18:13:08Z",
       "side": 1,
       "message": "For consistency: cage_base.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7064c847_af0d4d2a",
+        "filename": "src/objects/field-index.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d93234b_3de4a28b",
       "range": {
         "startLine": 34,
         "startChar": 58,
@@ -197,6 +335,24 @@
       "writtenOn": "2021-03-31T18:13:08Z",
       "side": 1,
       "message": "Here and below: given that cage_base is not the Isolate* anymore, this kind of comments seem outdated.",
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4287e961_5d32bc56",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T00:06:06Z",
+      "side": 1,
+      "message": "Removed these comments.",
+      "parentUuid": "ebf91d12_94cacdb1",
       "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
