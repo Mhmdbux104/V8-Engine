@@ -63,6 +63,30 @@
       },
       "revId": "a29a18b68830d95bfd15bb9eeb467436928d9ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3fffdb_219258cf",
+        "filename": "test/mjsunit/regress/regress-1194869.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-01T12:55:22Z",
+      "side": 1,
+      "message": "Just curious. Wanted to avoid things to be copied from CF that are not needed. Thanks!",
+      "parentUuid": "1b23c63c_2e265b11",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "a29a18b68830d95bfd15bb9eeb467436928d9ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
