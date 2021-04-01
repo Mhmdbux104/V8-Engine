@@ -4961,16 +4961,77 @@ Object Script::GetNameOrSourceURL() {
   return name();
 }
 
+// Static
 template <typename LocalIsolate>
 MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
-    LocalIsolate* isolate, int function_literal_id) {
+    Handle<Script> script, LocalIsolate* isolate,
+    FunctionLiteral* function_literal) {
+  int function_literal_id = function_literal->function_literal_id();
+  // printf("FindSharedFunctionInfo %d, start pos %d\n", function_literal_id,
+  // function_literal->start_position());
+  if (script->type() == Script::TYPE_WEB_SNAPSHOT &&
+      function_literal_id >= script->shared_function_info_count()) {
+    // FIXME: move this to a function
+    // It's possible that the SFI could be de-duped against a SFI that was
+    // created when deserializing the snapshot (or when calling a function which
+    // was included in the snapshot). In that case, we can find it based on the
+    // start position.
+    auto infos = script->shared_function_infos();
+    for (int i = 0; i < script->shared_function_info_count(); ++i) {
+      MaybeObject maybe_shared = infos.Get(i);
+      HeapObject heap_object;
+      if (!maybe_shared->GetHeapObject(&heap_object) ||
+          !heap_object.IsSharedFunctionInfo()) {
+        // printf("index %d not relevant\n", i);
+        continue;
+      }
+      SharedFunctionInfo info = SharedFunctionInfo::cast(heap_object);
+      // printf("index %d orig start position %d\n", i,
+      // info.original_start_position());
+      if (info.StartPosition() == function_literal->start_position()) {
+        DCHECK_EQ(function_literal->end_position(), info.EndPosition());
+        // printf("--deduping\n");
+        return handle(info, isolate);
+      }
+    }
+
+    // FIXME: replace this with a hash map.
+
+    int old_length = script->shared_function_info_count();
+    // For web snapshot scripts, we haven't reserved the right amount of space
+    // in shared_function_infos fo SharedFunctionInfos which get created after
+    // deserialization. Do it now.
+
+    // It's possible that FunctionLiterals before this one were deduplicated
+    // against existing ones; avoid holes in that case.
+    function_literal_id = old_length;
+    function_literal->set_function_literal_id(old_length);
+    int new_length = static_cast<int>(old_length + 1);
+    Handle<WeakFixedArray> old_infos =
+        handle(script->shared_function_infos(), isolate);
+
+    if (new_length > old_infos->length()) {
+      int capacity = WeakArrayList::CapacityForLength(new_length);
+      Handle<WeakFixedArray> new_infos(isolate->factory()->NewWeakFixedArray(
+          capacity, AllocationType::kOld));
+      // FIXME:
+      // new_infos->CopyElements(isolate, 0, *old_infos, 0, old_length,
+      // WriteBarrierMode::UPDATE_WRITE_BARRIER);
+      for (int i = 0; i < old_length; ++i) {
+        new_infos->Set(i, old_infos->Get(i));
+      }
+      script->SetSharedFunctionInfos(*new_infos, new_length);
+    }
+    return MaybeHandle<SharedFunctionInfo>();
+  }
+
   CHECK_NE(function_literal_id, kFunctionLiteralIdInvalid);
   // If this check fails, the problem is most probably the function id
   // renumbering done by AstFunctionLiteralIdReindexer; in particular, that
   // AstTraversalVisitor doesn't recurse properly in the construct which
   // triggers the mismatch.
-  CHECK_LT(function_literal_id, shared_function_infos().length());
-  MaybeObject shared = shared_function_infos().Get(function_literal_id);
+  CHECK_LT(function_literal_id, script->shared_function_info_count());
+  MaybeObject shared = script->shared_function_infos().Get(function_literal_id);
   HeapObject heap_object;
   if (!shared->GetHeapObject(&heap_object) ||
       heap_object.IsUndefined(isolate)) {
@@ -4979,9 +5040,10 @@ MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
   return handle(SharedFunctionInfo::cast(heap_object), isolate);
 }
 template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
-    Isolate* isolate, int function_literal_id);
+    Handle<Script> script, Isolate* isolate, FunctionLiteral* function_literal);
 template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
-    LocalIsolate* isolate, int function_literal_id);
+    Handle<Script> script, LocalIsolate* isolate,
+    FunctionLiteral* function_literal);
 
 Script::Iterator::Iterator(Isolate* isolate)
     : iterator_(isolate->heap()->script_list()) {}
