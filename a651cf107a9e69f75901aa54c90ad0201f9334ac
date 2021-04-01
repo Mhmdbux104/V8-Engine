@@ -33,6 +33,23 @@
       "message": "I\u0027m fine with the approach, but there seems to be more places where the map can be modified outside of the MapUpdater. For example, Map::GeneralizeField().\n\nI\u0027d suggest you to make a cleanup CL first to move respective map-updating parts from Map to MapUpdater class (there\u0027s also some TODOs left about this), and then once the MapUpdater become the real bottleneck - go ahead with this CL.",
       "revId": "a651cf107a9e69f75901aa54c90ad0201f9334ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8277c4f_4e7cf433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-01T13:32:59Z",
+      "side": 1,
+      "message": "lgtm for measuring perf imact given that we are not actually accessing the data behind the lock yet",
+      "revId": "a651cf107a9e69f75901aa54c90ad0201f9334ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
