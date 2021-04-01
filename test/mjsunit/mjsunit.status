@@ -1435,6 +1435,7 @@
   'regress/wasm/regress-1161954': [SKIP],
   'regress/wasm/regress-1165966': [SKIP],
   'regress/wasm/regress-1187831': [SKIP],
+  'regress/wasm/regress-liftoff-i64x2mul-no-avx': [SKIP],
 }],  # no_simd_sse == True
 
 ##############################################################################
