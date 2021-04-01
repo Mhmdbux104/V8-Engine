@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3c8d7d_192bdbb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T22:39:33Z",
+      "side": 1,
+      "message": "Igor, with this change, can v8_enable_heap_sandbox also stop depending on v8_enable_pointer_compression?",
+      "revId": "ea26dea167efc62dc96632c030ae5c543e681b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108c8507_46cfcf12",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-03-31T18:31:15Z",
       "side": 1,
       "message": "Here and in other places dealing with external pointers: It might be nicer to have/use respectively defined \n  const Isolate* GetIsolateForHeapSandbox(HeapObject)\nfor such cases, just to make it clear (and compiler\u0027s life easier) when heap sandbox is off.",
+      "range": {
+        "startLine": 243,
+        "startChar": 21,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "ea26dea167efc62dc96632c030ae5c543e681b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b8f70b_c4ba2e7b",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-01T22:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108c8507_46cfcf12",
       "range": {
         "startLine": 243,
         "startChar": 21,
