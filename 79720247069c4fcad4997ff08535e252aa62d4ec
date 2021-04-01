@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9091b3d_4d0c2471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-01T11:53:35Z",
+      "side": 1,
+      "message": "Thanks for the offline clarifications. LGTM with two nits, and let\u0027s monitor the impact to make sure the extra checks don\u0027t introduce any regression.",
+      "revId": "79720247069c4fcad4997ff08535e252aa62d4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521db083_c48e6a37",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-01T11:53:35Z",
+      "side": 1,
+      "message": "+1 for making the name more descriptive, but how about \"..._and_ok_\" for consistency?",
+      "range": {
+        "startLine": 2341,
+        "startChar": 7,
+        "endLine": 2341,
+        "endChar": 43
+      },
+      "revId": "79720247069c4fcad4997ff08535e252aa62d4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
