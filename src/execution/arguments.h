@@ -113,7 +113,7 @@ double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
                                                                               \
   V8_NOINLINE static Type Stats_##Name(int args_length, Address* args_object, \
                                        Isolate* isolate) {                    \
-    RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::k##Name);      \
+    RCS_SCOPE(isolate, RuntimeCallCounterId::k##Name);                        \
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.runtime"),                     \
                  "V8.Runtime_" #Name);                                        \
     RuntimeArguments args(args_length, args_object);                          \

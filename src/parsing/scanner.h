@@ -136,7 +136,7 @@ class Utf16CharacterStream {
   virtual bool can_access_heap() const = 0;
 
   RuntimeCallStats* runtime_call_stats() const { return runtime_call_stats_; }
-  void set_runtime_call_stats(RuntimeCallStats* runtime_call_stats) {
+  void set_RCS_SCOPE(RuntimeCallStats* runtime_call_stats) {
     runtime_call_stats_ = runtime_call_stats;
   }
 

@@ -512,9 +512,10 @@ RUNTIME_FUNCTION(Runtime_IncrementUseCounter) {
 RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
   HandleScope scope(isolate);
   DCHECK_LE(args.length(), 2);
+#ifdef V8_RUNTIME_CALL_STATS
   // Append any worker thread runtime call stats to the main table before
   // printing.
-  isolate->counters()->worker_thread_runtime_call_stats()->AddToMainTable(
+  isolate->counters()->worker_thread_RCS_SCOPE()->AddToMainTable(
       isolate->counters()->runtime_call_stats());
 
   if (args.length() == 0) {
@@ -554,6 +555,7 @@ RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
   } else {
     std::fflush(f);
   }
+#endif  // V8_RUNTIME_CALL_STATS
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
