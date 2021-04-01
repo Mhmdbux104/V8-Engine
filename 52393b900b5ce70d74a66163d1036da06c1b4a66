@@ -33,6 +33,24 @@
       "message": "q: Why not hook into the existing OSR paths in runtime-profiler.cc? Does SP OSR now follow separate paths from old Ignition-to-TF OSR?",
       "revId": "52393b900b5ce70d74a66163d1036da06c1b4a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef31fee_2277dfeb",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-01T11:53:01Z",
+      "side": 1,
+      "message": "This is because Sparkplug-compiled code can be OSR-ed into effectively for free as soon as compilation completes, while TF OSR requires a specific OSR compilation and thus we have to make sure it\u0027s hot enough. If we were to move the CompileBaseline code to runtime-profiler.cc, for consistency with TF optimization, this arming would happen there too.",
+      "parentUuid": "01d55557_39b934c5",
+      "revId": "52393b900b5ce70d74a66163d1036da06c1b4a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
