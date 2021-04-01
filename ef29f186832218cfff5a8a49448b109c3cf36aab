@@ -16,6 +16,23 @@
       "message": "PTAL @ reland, gcc should be fixed",
       "revId": "ef29f186832218cfff5a8a49448b109c3cf36aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229a8a31_36fb4268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-01T08:57:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ef29f186832218cfff5a8a49448b109c3cf36aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
