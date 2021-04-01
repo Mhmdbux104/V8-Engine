@@ -236,6 +236,9 @@ class Worker : public std::enable_shared_from_this<Worker> {
   v8::Persistent<v8::Context> context_;
 };
 
+class FastCApiCounter;
+using FastCApiCounters = std::vector<std::unique_ptr<FastCApiCounter>>;
+
 class PerIsolateData {
  public:
   explicit PerIsolateData(Isolate* isolate);
@@ -271,6 +274,8 @@ class PerIsolateData {
   void AddDynamicImportData(DynamicImportData*);
   void DeleteDynamicImportData(DynamicImportData*);
 
+  FastCApiCounters* GetFastCApiCounters() { return &fast_api_objects_; }
+
  private:
   friend class Shell;
   friend class RealmScope;
@@ -289,6 +294,7 @@ class PerIsolateData {
 #if defined(LEAK_SANITIZER)
   std::unordered_set<DynamicImportData*> import_data_;
 #endif
+  FastCApiCounters fast_api_objects_;
 
   int RealmIndexOrThrow(const v8::FunctionCallbackInfo<v8::Value>& args,
                         int arg_offset);
@@ -632,6 +638,7 @@ class Shell : public i::AllStatic {
   static Local<ObjectTemplate> CreatePerformanceTemplate(Isolate* isolate);
   static Local<ObjectTemplate> CreateRealmTemplate(Isolate* isolate);
   static Local<ObjectTemplate> CreateD8Template(Isolate* isolate);
+  static Local<FunctionTemplate> CreateTestFastCApiTemplate(Isolate* isolate);
 
   static MaybeLocal<Context> CreateRealm(
       const v8::FunctionCallbackInfo<v8::Value>& args, int index,
