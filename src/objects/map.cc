@@ -1445,7 +1445,7 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> map, int instance_size,
   // set if TSAN could see the transitions happening in StoreIC.
   result->set_relaxed_bit_field(map->bit_field());
   result->set_bit_field2(map->bit_field2());
-  int new_bit_field3 = map->bit_field3();
+  int new_bit_field3 = map->release_acquire_bit_field3();
   new_bit_field3 = Bits3::OwnsDescriptorsBit::update(new_bit_field3, true);
   new_bit_field3 = Bits3::NumberOfOwnDescriptorsBits::update(new_bit_field3, 0);
   new_bit_field3 =
@@ -1714,15 +1714,14 @@ void Map::ConnectTransition(Isolate* isolate, Handle<Map> parent,
   }
 }
 
-Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
-                                        Handle<DescriptorArray> descriptors,
-                                        TransitionFlag flag,
-                                        MaybeHandle<Name> maybe_name,
-                                        const char* reason,
-                                        SimpleTransitionFlag simple_flag) {
+Handle<Map> Map::CopyReplaceDescriptors(
+    Isolate* isolate, Handle<Map> map, Handle<DescriptorArray> descriptors,
+    TransitionFlag flag, MaybeHandle<Name> maybe_name, const char* reason,
+    SimpleTransitionFlag simple_flag, base::Optional<bool> maybe_bool) {
   DCHECK(descriptors->IsSortedNoDuplicates());
 
   Handle<Map> result = CopyDropDescriptors(isolate, map);
+  if (maybe_bool) result->set_is_extensible(*maybe_bool);
   bool is_connected = false;
 
   // Properly mark the {result} if the {name} is an "interesting symbol".
@@ -1975,7 +1974,7 @@ Handle<Map> Map::CopyForPreventExtensions(
       isolate->bootstrapper()->IsActive() ? OMIT_TRANSITION : INSERT_TRANSITION;
   Handle<Map> new_map =
       CopyReplaceDescriptors(isolate, map, new_desc, flag, transition_marker,
-                             reason, SPECIAL_TRANSITION);
+                             reason, SPECIAL_TRANSITION, false);
   new_map->set_is_extensible(false);
   if (!IsTypedArrayElementsKind(map->elements_kind())) {
     ElementsKind new_kind = IsStringWrapperElementsKind(map->elements_kind())

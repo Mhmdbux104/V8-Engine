@@ -267,6 +267,8 @@ class Map : public HeapObject {
   // Bit field 3.
   //
   DECL_PRIMITIVE_ACCESSORS(bit_field3, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field3, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS(release_acquire_bit_field3, uint32_t)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
@@ -900,12 +902,10 @@ class Map : public HeapObject {
   static Handle<Map> CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
                                        Descriptor* descriptor,
                                        TransitionFlag flag);
-  static Handle<Map> CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
-                                            Handle<DescriptorArray> descriptors,
-                                            TransitionFlag flag,
-                                            MaybeHandle<Name> maybe_name,
-                                            const char* reason,
-                                            SimpleTransitionFlag simple_flag);
+  static Handle<Map> CopyReplaceDescriptors(
+      Isolate* isolate, Handle<Map> map, Handle<DescriptorArray> descriptors,
+      TransitionFlag flag, MaybeHandle<Name> maybe_name, const char* reason,
+      SimpleTransitionFlag simple_flag, base::Optional<bool> maybe_bool = {});
 
   static Handle<Map> CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
                                            Handle<DescriptorArray> descriptors,
