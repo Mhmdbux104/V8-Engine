@@ -20,8 +20,11 @@ v8::TracingController* TraceEventHelper::GetTracingController() {
   return v8::internal::V8::GetCurrentPlatform()->GetTracingController();
 }
 
+#ifdef V8_RUNTIME_CALL_STATS
+
 void CallStatsScopedTracer::AddEndTraceEvent() {
   if (!has_parent_scope_ && p_data_->isolate) {
+#ifdef V8_RUNTIME_CALL_STATS
     auto value = v8::tracing::TracedValue::Create();
     p_data_->isolate->counters()->runtime_call_stats()->Dump(value.get());
     v8::internal::tracing::AddTraceEvent(
@@ -29,6 +32,7 @@ void CallStatsScopedTracer::AddEndTraceEvent() {
         v8::internal::tracing::kGlobalScope, v8::internal::tracing::kNoId,
         v8::internal::tracing::kNoId, TRACE_EVENT_FLAG_NONE,
         "runtime-call-stats", std::move(value));
+#endif
   } else {
     v8::internal::tracing::AddTraceEvent(
         TRACE_EVENT_PHASE_END, p_data_->category_group_enabled, p_data_->name,
@@ -52,6 +56,8 @@ void CallStatsScopedTracer::Initialize(v8::internal::Isolate* isolate,
       v8::internal::tracing::kGlobalScope, v8::internal::tracing::kNoId,
       TRACE_EVENT_FLAG_NONE, v8::internal::tracing::kNoId);
 }
+
+#endif  // defined(V8_RUNTIME_CALL_STATS)
 #endif  // !defined(V8_USE_PERFETTO)
 
 }  // namespace tracing
