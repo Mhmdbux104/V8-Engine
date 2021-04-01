@@ -1235,8 +1235,10 @@ Maybe<bool> IcuFormatNumber(
                         ? std::numeric_limits<double>::quiet_NaN()
                         : numeric_obj->Number();
     *formatted = number_format.formatDouble(number, status);
+    printf("X1\n");
   }
   if (U_FAILURE(status)) {
+    printf("X2 %d\n", status);
     // This happen because of icu data trimming trim out "unit".
     // See https://bugs.chromium.org/p/v8/issues/detail?id=8641
     THROW_NEW_ERROR_RETURN_VALUE(
