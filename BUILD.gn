@@ -1031,6 +1031,10 @@ config("toolchain") {
     defines += [ "ENABLE_VERIFY_CSA" ]
   }
 
+  if (v8_enable_runtime_call_stats) {
+    defines += [ "V8_RUNTIME_CALL_STATS" ]
+  }
+
   if (!v8_untrusted_code_mitigations) {
     defines += [ "DISABLE_UNTRUSTED_CODE_MITIGATIONS" ]
   }
@@ -1889,6 +1893,7 @@ action("v8_dump_build_config") {
     "v8_enable_verify_predictable=$v8_enable_verify_predictable",
     "v8_enable_verify_csa=$v8_enable_verify_csa",
     "v8_enable_lite_mode=$v8_enable_lite_mode",
+    "v8_enable_runtime_call_stats=$v8_enable_runtime_call_stats",
     "v8_enable_pointer_compression=$v8_enable_pointer_compression",
     "v8_enable_webassembly=$v8_enable_webassembly",
     "v8_control_flow_integrity=$v8_control_flow_integrity",
@@ -2673,7 +2678,6 @@ v8_header_set("v8_internal_headers") {
     "src/libsampler/sampler.h",
     "src/logging/code-events.h",
     "src/logging/counters-definitions.h",
-    "src/logging/counters-inl.h",
     "src/logging/counters.h",
     "src/logging/local-logger.h",
     "src/logging/log-inl.h",
@@ -3014,6 +3018,10 @@ v8_header_set("v8_internal_headers") {
 
   if (v8_use_perfetto) {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
+  }
+
+  if (v8_enable_runtime_call_stats) {
+    sources += [ "src/logging/runtime-call-stats.h" ]
   }
 
   if (v8_enable_webassembly) {
@@ -3955,6 +3963,10 @@ v8_source_set("v8_base_without_compiler") {
     "src/zone/zone-segment.cc",
     "src/zone/zone.cc",
   ]
+
+  if (v8_enable_runtime_call_stats) {
+    sources += [ "src/logging/runtime-call-stats.cc" ]
+  }
 
   if (v8_enable_webassembly) {
     sources += [
