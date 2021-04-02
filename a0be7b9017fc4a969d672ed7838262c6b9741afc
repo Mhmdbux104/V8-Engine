@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ae4dd_05bd8054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-02T21:49:00Z",
+      "side": 1,
+      "message": "This is the change to the Symbol::Description API as discussed in a comment in isolate-utils-inl.h in https://chromium-review.googlesource.com/c/v8/v8/+/2783674.\n\ndelphick@ for main review\n\nrmcilroy@ for OWNER stamp",
+      "revId": "a0be7b9017fc4a969d672ed7838262c6b9741afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
