@@ -16,6 +16,29 @@
       "message": "This is the change to the Symbol::Description API as discussed in a comment in isolate-utils-inl.h in https://chromium-review.googlesource.com/c/v8/v8/+/2783674.\n\ndelphick@ for main review\n\nrmcilroy@ for OWNER stamp",
       "revId": "a0be7b9017fc4a969d672ed7838262c6b9741afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf5de91_69237aaa",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-03T14:26:37Z",
+      "side": 1,
+      "message": "nit: It wasn\u0027t immediately obvious to me but I think any private symbol that could be used here must have been created by the API and so must be writable. Could you add a comment to that effect?",
+      "range": {
+        "startLine": 5616,
+        "startChar": 2,
+        "endLine": 5616,
+        "endChar": 64
+      },
+      "revId": "a0be7b9017fc4a969d672ed7838262c6b9741afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
