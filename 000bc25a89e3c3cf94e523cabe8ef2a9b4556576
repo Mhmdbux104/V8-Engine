@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e97cb58_f2c65890",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-03T14:42:39Z",
+      "side": 1,
+      "message": "0 is definitely wrong here. That would mean the first root would get address 0, which might be nice (since it would allow short instructions to get at important roots) but isn\u0027t so.\n\nIIUC, PointerCompressedReadOnlyArtifacts is only used with Isolate cages, so it (and CopyAndRebaseRoots) doesn\u0027t need to change at all for your code.",
+      "range": {
+        "startLine": 120,
+        "startChar": 57,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "000bc25a89e3c3cf94e523cabe8ef2a9b4556576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

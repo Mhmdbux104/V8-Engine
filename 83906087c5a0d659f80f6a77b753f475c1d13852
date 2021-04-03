@@ -301,6 +301,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "769a2d59_716e5a9b",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-03T14:42:39Z",
+      "side": 1,
+      "message": "It\u0027s not crashing because read-only heap sharing is not enabled with pointer compression by default. You can test your change works by turning on v8_enable_shared_ro_heap in args.gn.\n\n(Do check it works without your change as well - it\u0027s possible the code has bitrotted).",
+      "parentUuid": "7ae3f075_29933325",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 64
+      },
+      "revId": "83906087c5a0d659f80f6a77b753f475c1d13852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d93234b_3de4a28b",
         "filename": "src/objects/field-index.h",
         "patchSetId": 3
