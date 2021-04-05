@@ -26,6 +26,14 @@ V8_INLINE Address GetIsolateRootAddress(PtrComprCageBase cage_base) {
   return cage_base.address();
 }
 
+#else
+
+V8_INLINE Address GetIsolateRootAddress(Address on_heap_addr) { UNREACHABLE(); }
+
+V8_INLINE Address GetIsolateRootAddress(PtrComprCageBase cage_base) {
+  UNREACHABLE();
+}
+
 #endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
 
 V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
