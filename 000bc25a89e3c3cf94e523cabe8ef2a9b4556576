@@ -22,6 +22,30 @@
       },
       "revId": "000bc25a89e3c3cf94e523cabe8ef2a9b4556576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a57b31d_3d4a9a3b",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-05T19:12:30Z",
+      "side": 1,
+      "message": "Reverted to the original code.",
+      "parentUuid": "8e97cb58_f2c65890",
+      "range": {
+        "startLine": 120,
+        "startChar": 57,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "000bc25a89e3c3cf94e523cabe8ef2a9b4556576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
