@@ -231,6 +231,11 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
 
   bool IsBuiltinOrApiFunction(JSFunctionRef target_ref) const;
 
+  bool InlineFunctionPrototypeApply(Node* node, Node* target,
+                                    Node* arguments_list, Node* feedback_vector,
+                                    Node* context, FrameState frame_state,
+                                    Effect& effect, Control control);
+
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
   JSHeapBroker* broker() const { return broker_; }

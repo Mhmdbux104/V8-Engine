@@ -2467,6 +2467,22 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
     Effect effect = n.effect();
     Control control = n.control();
 
+    if (FLAG_turbo_optimize_apply) {
+      // If the call is already inlined into some other function it is already
+      // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+      // need to do anything here.
+      if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+          !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+               .has_outer_frame_state()) {
+        if (InlineFunctionPrototypeApply(node, target, arguments_list,
+                                         n.feedback_vector(), context,
+                                         frame_state, effect, control)) {
+          NodeProperties::ReplaceEffectInput(node, effect);
+          return Changed(node).FollowedBy(ReduceJSCall(node));
+        }
+      }
+    }
+
     // If {arguments_list} cannot be null or undefined, we don't need
     // to expand this {node} to control-flow.
     if (!NodeProperties::CanBeNullOrUndefined(broker(), arguments_list,
@@ -3268,6 +3284,79 @@ class IteratingArrayBuiltinHelper {
 };
 
 }  // namespace
+
+// Try to inline the logic of Function.prototype.apply as a direct call to
+// the target function.
+bool JSCallReducer::InlineFunctionPrototypeApply(
+    Node* call, Node* target, Node* arguments_list, Node* feedback_vector,
+    Node* context, FrameState frame_state, Effect& effect, Control control) {
+  JSCallNode n(call);
+  CallParameters const& p = n.Parameters();
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return false;
+  }
+
+  HeapObjectMatcher m(target);
+  if (!m.HasResolvedValue() || !m.Ref(broker()).IsJSFunction()) return false;
+  JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+  if (function.ShouldHaveBeenSerialized() && !function.serialized()) {
+    TRACE_BROKER_MISSING(broker(), "Serialize call on function " << function);
+    return false;
+  }
+  int arity = function.shared().internal_formal_parameter_count();
+
+  // Try to determine the {receiver} map.
+  MapInference inference(broker(), arguments_list, effect);
+  if (!inference.HaveMaps()) return false;
+  MapHandles const& receiver_maps = inference.GetMaps();
+  ElementsKind elements_kind;
+  if (!CanInlineArrayIteratingBuiltin(broker(), receiver_maps,
+                                      &elements_kind)) {
+    return false;
+  }
+  if (!inference.RelyOnMapsViaStability(dependencies())) {
+    return false;
+  }
+
+  // If we got here we can replace the call to 'apply' with a direct call to the
+  // target function. We can edit the TF graph.
+
+  // Set receiver as target.
+  call->RemoveInput(JSCallNode::TargetIndex());
+
+  // Remove arguments_list and add 'LoadElement' nodes as inputs.
+  call->RemoveInput(JSCallNode::FirstArgumentIndex());
+  Node* elements = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
+      arguments_list, effect, control);
+  for (int i = 0; i < arity; i++) {
+    // Load the i-th element from the array.
+    Node* index = jsgraph()->Constant(i);
+    Node* load = effect = graph()->NewNode(
+        simplified()->LoadElement(
+            AccessBuilder::ForFixedArrayElement(elements_kind)),
+        elements, index, effect, control);
+
+    // In "holey" arrays some arguments might be missing and we pass 'undefined'
+    // instead.
+    if (IsHoleyElementsKind(elements_kind)) {
+      if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+        // May deopt for holey double elements.
+        CheckFloat64HoleMode mode = CheckFloat64HoleMode::kAllowReturnHole;
+        load = effect =
+            graph()->NewNode(simplified()->CheckFloat64Hole(mode, p.feedback()),
+                             load, effect, control);
+      } else {
+        load = effect = graph()->NewNode(
+            simplified()->ConvertTaggedHoleToUndefined(), load);
+      }
+    }
+
+    call->InsertInput(graph()->zone(), 2 + i, load);
+  }
+
+  return true;
+}
 
 Reduction JSCallReducer::ReduceArrayForEach(
     Node* node, const SharedFunctionInfoRef& shared) {
