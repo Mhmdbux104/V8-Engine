@@ -621,13 +621,20 @@ Node* WasmGraphBuilder::NoContextConstant() {
 }
 
 Node* WasmGraphBuilder::BuildLoadInstance() {
-  if (use_js_isolate_and_params()) {
-    Node* js_closure = Param(Linkage::kJSCallClosureParamIndex, "%closure");
-    return gasm_->LoadExportedFunctionInstance(
-        gasm_->LoadFunctionDataFromJSFunction(js_closure));
-  } else {
-    return Param(wasm::kWasmInstanceParameterIndex);
+  if (!instance_node_.is_set()) {
+    if (use_js_isolate_and_params()) {
+      Node* effect_ = effect();
+      Node* control_ = control();
+      SetEffectControl(graph()->start());
+      instance_node_ = gasm_->LoadExportedFunctionInstance(
+          gasm_->LoadFunctionDataFromJSFunction(
+              Param(Linkage::kJSCallClosureParamIndex, "%closure")));
+      SetEffectControl(effect_, control_);
+    } else {
+      instance_node_ = Param(wasm::kWasmInstanceParameterIndex);
+    }
   }
+  return instance_node_.get();
 }
 
 Node* WasmGraphBuilder::BuildLoadIsolateRoot() {
