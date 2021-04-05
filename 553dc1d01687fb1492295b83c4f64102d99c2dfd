@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8134fb_b131fcf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "Looks great! Could you please also add testing for this new functionality in v8windbg-test.cc? You can run that test with the following command, if you\u0027ve built with symbol_level\u003d2:\n\npython tools\\run-tests.py --outdir out\\x64.debug cctest/test-v8windbg/*",
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bf6a7b_ebd0799a",
+        "filename": "tools/v8windbg/src/js-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "nit: frames",
+      "range": {
+        "startLine": 73,
+        "startChar": 31,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc2f119_558a1c37",
+        "filename": "tools/v8windbg/src/js-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "nit: frames",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4afffb_c35fd967",
+        "filename": "tools/v8windbg/src/js-stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "nit: frame",
+      "range": {
+        "startLine": 157,
+        "startChar": 50,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bea5d8_90842dc7",
+        "filename": "tools/v8windbg/src/js-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "Why is there both \u003coptional\u003e and \"src/base/optional.h\"? I thought that they provided equivalent functionality.",
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9311d6e0_18ef6121",
+        "filename": "tools/v8windbg/src/js-stack.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-05T17:09:49Z",
+      "side": 1,
+      "message": "nit: maybe this could be called GetFrames",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 41
+      },
+      "revId": "553dc1d01687fb1492295b83c4f64102d99c2dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
