@@ -175,6 +175,24 @@
       "parentUuid": "bae62d0b_a38f4b6a",
       "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2b7a83_7296e840",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-05T19:32:48Z",
+      "side": 1,
+      "message": "\u003e Would it make sense for all isolates to share the same kMaximalCodeRangeSize for all code within the same ptr-cage (but each isolate would own their own pages of memory within that range)?  I guess we would need to do something like that for the long-term short-call support anyway (with possibly a higher kMaximalCodeRangeSize).\n\nI like this as the short-term solution here. I\u0027m pretty sure we need a short-term solution if want to ship this to help with Arm64 android\u0027s VM exhaustion issue, since it\u0027ll OOM at InitReservation even faster with a shared cage due to kMaximalCodeRangeSize.\n\nIgor, since a shared cage will also disable short-term short builtin calls, do we want to hold off shipping a shared cage on x64 until the long-term solution to short calls is ready? Or is there a short-term solution to the short-term solution there?",
+      "parentUuid": "8fb5e4a9_5851c9f3",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
