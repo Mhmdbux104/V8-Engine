@@ -33,6 +33,24 @@
       "message": "Why are we guaranteed that this is non-null here now? Ditto for the instances below.",
       "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9c75ea_423198b9",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-06T20:17:40Z",
+      "side": 1,
+      "message": "Because we have checked that it\u0027s an essential object (and therefore an heap object).",
+      "parentUuid": "d3f983a3_79de5bc1",
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
