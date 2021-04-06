@@ -33,6 +33,24 @@
       "message": "This might deserve a tracker bug. Is it planned to be switched off by default? What about performance testing, isn\u0027t it used there? What\u0027s the strategy to keep testing it if it\u0027s switched off?",
       "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8002fd06_b476aa4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T19:23:18Z",
+      "side": 1,
+      "message": "For now this is preparatory work.\n- Ideally enabled only on Canary/Dev for getting detailed performance numbers on the bots\n\nI haven\u0027t fully fleshed out the testing yet, but we probably need to put this.\nI\u0027d imagine hijacking v8_enable_lite_mode",
+      "parentUuid": "2a98cc01_03d0bb0b",
+      "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
