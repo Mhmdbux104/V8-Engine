@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fd0a6ce_6be85ebd",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "I\u0027m also not sure what\u0027s better here.\nThe idea was that StandaloneTestingHeap always needs explicit start and finalize calls, so in essence it is inherently incremental. On the other hand, I think that dropping incremental here seems a bit cleaner.\nI think that for users it doesn\u0027t really matter whether they start an incremental GC or they start a GC (which is implicitly incremental), so it\u0027s only us that will notice the difference.\nI\u0027m leaning towards keeping the current name because it seems a bit cleaner.\nwdyt?",
+      "parentUuid": "1f348aca_c007e14e",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36030515_aa7259e0",
         "filename": "include/cppgc/testing.h",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-06T09:21:54Z",
       "side": 1,
       "message": "finalizing",
+      "range": {
+        "startLine": 73,
+        "startChar": 51,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d11c0e0_9417fb58",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36030515_aa7259e0",
       "range": {
         "startLine": 73,
         "startChar": 51,
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-06T09:21:54Z",
       "side": 1,
       "message": "Parameter lacks description.",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1302ee_b4e61b4c",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e570fa_9f429545",
       "range": {
         "startLine": 82,
         "startChar": 31,
@@ -157,6 +229,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b4f1d6_6baf4dbb",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it explicit. It distinguishes between explicit detached mode for testing and not setting isolate due to a bug.",
+      "parentUuid": "152d9607_ec2e3674",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2b80f8_78ae1190",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb00eed6_cde1eadd",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3763c410_6d7f647f",
@@ -170,6 +290,30 @@
       "writtenOn": "2021-04-06T09:21:54Z",
       "side": 1,
       "message": "Can we add basic unittests to:\n- testing-unittest.cc\n- unified-heap-unittest.cc (there\u0027s already a UnifiedHeapDetachedTest)\n\nJust setting up and doing a single GC is fine.",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d159b99e_900c193d",
+        "filename": "src/heap/cppgc/testing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-06T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3763c410_6d7f647f",
       "range": {
         "startLine": 28,
         "startChar": 28,
