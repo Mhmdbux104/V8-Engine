@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18226cbf_4e578edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T14:58:59Z",
+      "side": 1,
+      "message": "PTAL\nThis is a first approach.\nI left some basic dummy implementation for now, to limit the changes in the compiler (let me know what you think)",
+      "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
