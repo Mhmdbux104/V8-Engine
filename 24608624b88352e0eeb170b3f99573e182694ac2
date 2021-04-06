@@ -16,6 +16,23 @@
       "message": "I manually tested this by building locally with is_debug\u003dtrue.",
       "revId": "24608624b88352e0eeb170b3f99573e182694ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a23bef_df27faf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-04-06T07:07:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "24608624b88352e0eeb170b3f99573e182694ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
