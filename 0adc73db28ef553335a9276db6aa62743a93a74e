@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2d6b76_27b70ccb",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T12:35:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fd0a6ce_6be85ebd",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36030515_aa7259e0",
@@ -270,6 +294,30 @@
       "range": {
         "startLine": 111,
         "startChar": 22,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c81a07_cae0b539",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T12:35:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6b4f1d6_6baf4dbb",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
         "endLine": 111,
         "endChar": 42
       },
