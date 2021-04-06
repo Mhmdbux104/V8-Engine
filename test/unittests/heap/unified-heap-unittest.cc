@@ -175,5 +175,14 @@ TEST_F(UnifiedHeapDetachedTest, StandAloneCppGC) {
   }
 }
 
+TEST_F(UnifiedHeapDetachedTest, StandaloneTestingHeap) {
+  // Perform garbage collection through the StandaloneTestingHeap API.
+  cppgc::testing::StandaloneTestingHeap heap(GetHeap()->GetHeapHandle());
+  heap.ForceCompactionForNextGarbageCollection();
+  heap.StartGarbageCollection();
+  heap.PerformMarkingStep(cppgc::EmbedderStackState::kNoHeapPointers);
+  heap.FinalizeGarbageCollection(cppgc::EmbedderStackState::kNoHeapPointers);
+}
+
 }  // namespace internal
 }  // namespace v8
