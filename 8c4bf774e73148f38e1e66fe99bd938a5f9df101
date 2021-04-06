@@ -130,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d66442e_13b29a74",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T18:15:40Z",
+      "side": 1,
+      "message": "Most callers currently explicitly pass in the RCS table.\n\nI could overload ExecuteJob(LocalIsolate|Isolate, ...) and get the RCS table from the isolate then.",
+      "parentUuid": "54a24816_0abec0b1",
+      "range": {
+        "startLine": 128,
+        "startChar": 22,
+        "endLine": 128,
+        "endChar": 57
+      },
+      "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a86a209_f2b9d7ea",
         "filename": "src/tracing/trace-event.cc",
         "patchSetId": 14
