@@ -53,6 +53,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c5a1f2_256f27c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2021-04-06T20:12:27Z",
+      "side": 1,
+      "message": "LGTM. In general, I think loops inside lookbehind assertions are a niche enough use case that it\u0027s reasonable to prioritize correctness over aggressive optimization, so I lean towards the conservative fix, but I don\u0027t oppose landing the more precise version if there\u0027s a case where it makes a difference.",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d94a28_3b0a6cc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2021-04-06T20:12:27Z",
+      "side": 1,
+      "message": "As far as I understand this code, which is admittedly not very far, backwards loops are only used in lookbehind assertions, so I\u0027m not sure there\u0027s any value in supporting non-zero EAL in any read_backward case.\n\nTextNode, BackReferenceNode, and LoopChoiceNode are the only kinds of node that support reading backwards. TextNode and BackReferenceNode already have code in EatsAtLeastPropagator preventing EAL from being propagated when reading backwards. \n\nWDYT about making the same change in EatsAtLeastPropagator::VisitLoopChoiceContinueNode? It appears to fix the testcase in my local build, and might be more consistent with the existing approach?",
+      "parentUuid": "c823ab78_cdce54df",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048ad5fc_6aa77b0b",
