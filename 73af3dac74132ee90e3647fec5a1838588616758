@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad476173_8f50e6a9",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-06T18:37:29Z",
+      "side": 1,
+      "message": "Not sure what this does, but since Chromium has the same, guess it\u0027s ok.",
+      "range": {
+        "startLine": 495,
+        "startChar": 60,
+        "endLine": 495,
+        "endChar": 69
+      },
+      "revId": "73af3dac74132ee90e3647fec5a1838588616758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
