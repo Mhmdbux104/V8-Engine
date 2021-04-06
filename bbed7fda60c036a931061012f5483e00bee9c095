@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54512b3c_87b2207c",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-06T11:29:16Z",
+      "side": 1,
+      "message": "\"the plan is to extract the Code space from the pointer compression cage\"\nI haven\u0027t heard about this plan. Did I miss an email or design doc?",
+      "parentUuid": "5cca4229_976eaf38",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d157fc5e_1cddf032",
         "filename": "src/execution/isolate-utils-inl.h",
         "patchSetId": 3
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "I don\u0027t think we want to disable the short builtin calls.\nI guess the short-term solution for the short-term solution would be to ensure that the \"un-embedded\" builtins copy in the code range can outlive the Isolate that created it and avoid \"re-unembedding\" for non-first Isolates.\nI expect that the main complexity will come from the need to make the code range shared between the Heap instances, which you\u0027ll have to address anyway regardless of the short builtin calls.",
       "parentUuid": "cc2b7a83_7296e840",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd48651_610468d3",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-06T11:29:16Z",
+      "side": 1,
+      "message": "+1 to sharing the code range between all isolates. (We might need to increase its size though).\n\nSharing can be done by moving MemoryAllocator::InitializeCodePageAllocator to PtrComprCage and plumbing code_page_allocator similar to the existing data_page_allocator in MemoryAllocator (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/memory-allocator.cc;l\u003d55;drc\u003dbba0186702ff39303c487a012626e5fba8ab42ed)\n\nI would be okay with extracting that change into a separate CL.",
+      "parentUuid": "08d23a08_1dc6f767",
       "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
