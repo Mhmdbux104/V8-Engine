@@ -16,6 +16,46 @@
       "message": "Thanks for the quick review!\n",
       "revId": "357b9d69a1eb442c974824da7f8cec0c07c5bdf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7515094_69309e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-06T15:47:32Z",
+      "side": 1,
+      "message": "Hm, bots are unhappy. Just saw another thing to fix, if you rework this CL anyway.",
+      "revId": "357b9d69a1eb442c974824da7f8cec0c07c5bdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0caf11c_379972c2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-06T15:47:32Z",
+      "side": 1,
+      "message": "Sorry, only seeing this now: The naming of these local variable is wrong. Trailing underscore is used for private fields. Maybe just \"old_effect\" and \"old_control\"?",
+      "range": {
+        "startLine": 626,
+        "startChar": 12,
+        "endLine": 626,
+        "endChar": 19
+      },
+      "revId": "357b9d69a1eb442c974824da7f8cec0c07c5bdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
