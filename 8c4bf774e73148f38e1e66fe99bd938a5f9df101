@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae6e12f_8ac395a1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T17:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fec6c73_e0db78a6",
+      "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78e6068_e88f28ef",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-06T17:37:11Z",
       "side": 1,
       "message": "Spurious change?",
+      "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ccb146_d9c0234a",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T17:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78e6068_e88f28ef",
       "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "writtenOn": "2021-04-06T17:37:11Z",
       "side": 1,
       "message": "We are already inside #ifdef V8_RUNTIME_CALL_STATS, aren\u0027t we?",
+      "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614fbde3_f0787fd7",
+        "filename": "src/tracing/trace-event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T17:57:04Z",
+      "side": 1,
+      "message": "NOT SURE!!!",
+      "parentUuid": "4a86a209_f2b9d7ea",
       "revId": "8c4bf774e73148f38e1e66fe99bd938a5f9df101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
