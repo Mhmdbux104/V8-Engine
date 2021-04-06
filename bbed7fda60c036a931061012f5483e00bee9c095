@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97d5ae7_0cd6ff9d",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-06T12:15:55Z",
+      "side": 1,
+      "message": "As we have the short-term performance fix (short builtin calls) we can figure out the proper solution.\nI\u0027m working on the design doc now.",
+      "parentUuid": "54512b3c_87b2207c",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d157fc5e_1cddf032",
         "filename": "src/execution/isolate-utils-inl.h",
         "patchSetId": 3
