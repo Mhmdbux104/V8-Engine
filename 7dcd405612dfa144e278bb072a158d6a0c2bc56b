@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35e0f7a_abb20f53",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-04-06T18:23:48Z",
+      "side": 1,
+      "message": "Generally, prefer passing an enum to a boolean parameter (see https://google.github.io/styleguide/cppguide.html#Function_Argument_Comments). Though other args don\u0027t seem to care here ¯\\_(ツ)_/¯",
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f983a3_79de5bc1",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-04-06T18:23:48Z",
+      "side": 1,
+      "message": "Why are we guaranteed that this is non-null here now? Ditto for the instances below.",
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
