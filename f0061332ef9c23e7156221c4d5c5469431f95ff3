@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85051aef_e7a03e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-06T14:26:50Z",
+      "side": 1,
+      "message": "This breaks cross-building chrome/win on linux as far as I can tell: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1196278\n\nPlease take a look. If it takes a while to fix, it\u0027d be nice if we could revert this for now and then fix async.",
+      "revId": "f0061332ef9c23e7156221c4d5c5469431f95ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
