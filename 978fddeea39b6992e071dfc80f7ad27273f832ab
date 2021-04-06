@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "303b2a6e_50cc42fe",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-06T18:42:13Z",
+      "side": 1,
+      "message": "I do recall v8 proper and chromium having different min target versions. But I\u0027m not sure how to override it, or say \"only compile this if you are above whatever version\"",
+      "parentUuid": "46320976_b1508b38",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61465d7a_f043996b",
         "filename": "src/libplatform/tracing/recorder-mac.cc",
         "patchSetId": 1
