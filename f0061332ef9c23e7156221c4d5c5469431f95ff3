@@ -16,6 +16,24 @@
       "message": "This breaks cross-building chrome/win on linux as far as I can tell: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1196278\n\nPlease take a look. If it takes a while to fix, it\u0027d be nice if we could revert this for now and then fix async.",
       "revId": "f0061332ef9c23e7156221c4d5c5469431f95ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b09286_60c637e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T14:56:00Z",
+      "side": 1,
+      "message": "I\u0027ll prepare a CL to disable v8_enable_system_instrumentation again in BUILD.gn",
+      "parentUuid": "85051aef_e7a03e70",
+      "revId": "f0061332ef9c23e7156221c4d5c5469431f95ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
