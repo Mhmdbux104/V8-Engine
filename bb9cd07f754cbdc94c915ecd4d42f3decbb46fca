@@ -16,6 +16,23 @@
       "message": "machenbach@ PTAL v8.gni",
       "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a98cc01_03d0bb0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-06T18:29:53Z",
+      "side": 1,
+      "message": "This might deserve a tracker bug. Is it planned to be switched off by default? What about performance testing, isn\u0027t it used there? What\u0027s the strategy to keep testing it if it\u0027s switched off?",
+      "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
