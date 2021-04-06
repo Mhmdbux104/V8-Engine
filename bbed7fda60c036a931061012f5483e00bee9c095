@@ -193,6 +193,24 @@
       "parentUuid": "8fb5e4a9_5851c9f3",
       "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d23a08_1dc6f767",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-06T10:13:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to disable the short builtin calls.\nI guess the short-term solution for the short-term solution would be to ensure that the \"un-embedded\" builtins copy in the code range can outlive the Isolate that created it and avoid \"re-unembedding\" for non-first Isolates.\nI expect that the main complexity will come from the need to make the code range shared between the Heap instances, which you\u0027ll have to address anyway regardless of the short builtin calls.",
+      "parentUuid": "cc2b7a83_7296e840",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
