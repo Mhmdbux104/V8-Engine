@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e4cf9c_3ed82b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-06T18:40:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "73af3dac74132ee90e3647fec5a1838588616758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad476173_8f50e6a9",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-06T18:37:29Z",
       "side": 1,
       "message": "Not sure what this does, but since Chromium has the same, guess it\u0027s ok.",
+      "range": {
+        "startLine": 495,
+        "startChar": 60,
+        "endLine": 495,
+        "endChar": 69
+      },
+      "revId": "73af3dac74132ee90e3647fec5a1838588616758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397843c3_226d6dfe",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-06T18:40:27Z",
+      "side": 1,
+      "message": "Without this, the script early-exits if not running on a windows host. Since this is guarded by a checkout_win condition here, and since we want to cross-build, we don\u0027t want that host check.",
+      "parentUuid": "ad476173_8f50e6a9",
       "range": {
         "startLine": 495,
         "startChar": 60,
