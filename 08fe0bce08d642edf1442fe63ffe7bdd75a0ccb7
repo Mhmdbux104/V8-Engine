@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfb9b0d_6b5360bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-06T06:49:38Z",
+      "side": 1,
+      "message": "Thanks, guys! Followed Camillo\u0027s idea for a simpler fix, PTAL agin.",
+      "revId": "08fe0bce08d642edf1442fe63ffe7bdd75a0ccb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
