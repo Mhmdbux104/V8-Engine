@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3f10c83_444c0bf9",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-06T17:35:54Z",
+      "side": 1,
+      "message": "I believe this gets triggered at compile-time regardless of the local version of macos. Here\u0027s an example of one error message:\n\n./../src/libplatform/tracing/recorder-mac.cc:23:10: error: \u0027os_log_type_enabled\u0027 is only available on macOS 10.12 or newer [-Werror,-Wunguarded-availability]\n  return os_log_type_enabled(v8Provider, OS_LOG_TYPE_DEFAULT);",
+      "parentUuid": "32936837_a9b612e5",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61465d7a_f043996b",
         "filename": "src/libplatform/tracing/recorder-mac.cc",
         "patchSetId": 1
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef124a7e_22a8b16d",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-06T17:35:54Z",
+      "side": 1,
+      "message": "I agree that there\u0027s no longer a need for a global. In previous versions of this implementation I recall accessing the provider directly in the V8 codebase, but we\u0027re not doing that anymore.",
+      "parentUuid": "61465d7a_f043996b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5d44325_ca8f43c6",
         "filename": "src/libplatform/tracing/recorder-mac.cc",
         "patchSetId": 1
@@ -108,6 +156,30 @@
       "writtenOn": "2021-04-06T14:52:15Z",
       "side": 1,
       "message": "I see some documentation pointing to os_release(): https://opensource.apple.com/source/xnu/xnu-3789.21.4/libkern/os/log.h.auto.html",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918c732a_fc8e8aec",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-06T17:35:54Z",
+      "side": 1,
+      "message": "Thanks, this is what the compile warning was guarding for.",
+      "parentUuid": "e5d44325_ca8f43c6",
       "range": {
         "startLine": 21,
         "startChar": 0,
