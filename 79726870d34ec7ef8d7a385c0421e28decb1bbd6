@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "743472bc_07c89fe7",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72109c22_16877f48",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "79726870d34ec7ef8d7a385c0421e28decb1bbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f7968a_f60ac992",

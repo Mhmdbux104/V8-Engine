@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273f2629_f40b6b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Looking good with one question around detached mode and platform.",
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f348aca_c007e14e",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "StartIncrementalGarbageCollection? (Not super convinced myself.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36030515_aa7259e0",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "finalizing",
+      "range": {
+        "startLine": 73,
+        "startChar": 51,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e570fa_9f429545",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Parameter lacks description.",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cbd9625_02eb8b83",
@@ -19,6 +105,76 @@
         "startChar": 22,
         "endLine": 111,
         "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb00eed6_cde1eadd",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Ack, I\u0027d add a comment along the lines of:\n\n  In detached mode the original platform handles the task runner retrieval.",
+      "parentUuid": "4cbd9625_02eb8b83",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152d9607_ec2e3674",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Alternatively: Could we use \"!isolate\" as signal for detached mode and adjust our unit tests? (I assume it\u0027s our cppgc-internal unit tests that break which we could fix with overrides.)",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3763c410_6d7f647f",
+        "filename": "src/heap/cppgc/testing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-06T09:21:54Z",
+      "side": 1,
+      "message": "Can we add basic unittests to:\n- testing-unittest.cc\n- unified-heap-unittest.cc (there\u0027s already a UnifiedHeapDetachedTest)\n\nJust setting up and doing a single GC is fine.",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 50
       },
       "revId": "0adc73db28ef553335a9276db6aa62743a93a74e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
