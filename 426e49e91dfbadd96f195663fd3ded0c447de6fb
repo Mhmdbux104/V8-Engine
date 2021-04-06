@@ -16,6 +16,58 @@
       "message": "A more general q: should the implication\n\n read_backward -\u003e EAL \u003d\u003d 0\n\nhold?",
       "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c823ab78_cdce54df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-06T17:48:03Z",
+      "side": 1,
+      "message": "I think that implication is sufficient to ensure correctness, but I\u0027m not sure it\u0027s necessary. Can backward loops be used anywhere other than lookbehind assertions? EAL is zero for POSITIVE_SUBMATCH_SUCCESS and failure end nodes (things that show up after lookbehind assertions), but if a backward loop could be followed by some other forward node with non-zero EAL, I think that we could correctly copy that nonzero value onto the LoopChoiceNode.",
+      "parentUuid": "d0d0f9c6_bf3a2521",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa3fc93_e50fcd87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-06T17:48:03Z",
+      "side": 1,
+      "message": "Thanks for looking into this. I\u0027ll try to come up with a clearer comment for EatsAtLeastPropagator::VisitAssertion. The idea is that if we know we\u0027re not at the start of the string, then AT_START is guaranteed to fail, so it doesn\u0027t matter (for correctness) how many characters it claims to eat. If it claims to eat a lot of characters, then some other nice behaviors show up that allow for faster failures and more aggressive preloading of characters. Unfortunately I don\u0027t remember the exact details of those nice behaviors because it\u0027s been two years.",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048ad5fc_6aa77b0b",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-06T17:48:03Z",
+      "side": 1,
+      "message": "I think we could block the bad value a little earlier, so that this-\u003eeats_at_least_ never holds an incorrect value, and then we don\u0027t need to avoid using it here. Furthermore, the incorrect value is currently visible to the loop backedge node. In EatsAtLeastPropagator::VisitLoopChoiceContinueNode, we currently clone the EAL value from the continue node. But if the LoopChoiceNode goes backward, then it might march all the way back to the beginning, so it shouldn\u0027t keep the specialized not-from-start value from the continuation successor. I think that the following would be sufficient:\n\n  static void VisitLoopChoiceContinueNode(LoopChoiceNode* that) {\n    EatsAtLeastInfo eats \u003d *that-\u003econtinue_node()-\u003eeats_at_least_info();\n    if (that-\u003eread_backward()) {\n      // If the loop might move back to the beginning of the input, then it\n      // can\u0027t assume anything about EAL from a non-start position.\n      DCHECK_GE(eats.eats_at_least_from_not_start,\n                eats.eats_at_least_from_possibly_start);\n      eats.eats_at_least_from_not_start \u003d eats.eats_at_least_from_possibly_start;\n    }\n    that-\u003eset_eats_at_least_info(eats);\n  }",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
