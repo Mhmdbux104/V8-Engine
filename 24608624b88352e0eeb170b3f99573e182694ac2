@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cb182b_296b7d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342819
+      },
+      "writtenOn": "2021-04-06T01:45:56Z",
+      "side": 1,
+      "message": "I manually tested this by building locally with is_debug\u003dtrue.",
+      "revId": "24608624b88352e0eeb170b3f99573e182694ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
