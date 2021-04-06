@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d0f9c6_bf3a2521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-06T09:49:27Z",
+      "side": 1,
+      "message": "A more general q: should the implication\n\n read_backward -\u003e EAL \u003d\u003d 0\n\nhold?",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
