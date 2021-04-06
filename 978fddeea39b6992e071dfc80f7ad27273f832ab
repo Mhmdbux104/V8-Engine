@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46320976_b1508b38",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T18:14:54Z",
+      "side": 1,
+      "message": "I\u0027m confused since mac_sdk_overrides.gni specifies 10.15 (but maybe that\u0027s just chrome)",
+      "parentUuid": "f3f10c83_444c0bf9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61465d7a_f043996b",
