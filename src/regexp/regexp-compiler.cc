@@ -1434,11 +1434,8 @@ void RegExpNode::GetQuickCheckDetailsFromLoopEntry(QuickCheckDetails* details,
 EatsAtLeastInfo LoopChoiceNode::EatsAtLeastFromLoopEntry() {
   DCHECK_EQ(alternatives_->length(), 2);  // There's just loop and continue.
 
-  if (read_backward()) {
-    // Can't do anything special for a backward loop, so return the basic values
-    // that we got during analysis.
-    return *eats_at_least_info();
-  }
+  // The eats_at_least value is not used if reading backward.
+  if (read_backward()) return {};
 
   // Figure out how much the loop body itself eats, not including anything in
   // the continuation case. In general, the nodes in the loop body should report
