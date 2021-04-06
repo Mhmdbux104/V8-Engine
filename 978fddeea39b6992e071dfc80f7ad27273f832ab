@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d3d4ee_af325cdd",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T14:52:15Z",
+      "side": 1,
+      "message": "why do we need this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61465d7a_f043996b",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T14:52:15Z",
+      "side": 1,
+      "message": "I do feel a bit uneasy about globals :) \n\nCan we make this a member of Recorder? (and in a second/CL step maybe also for Windows).\n\nFor simplicity we can just put the field in recorder.h behind a platform #ifdefV8_OS_MACOSX). Do you have a better idea in mind?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d44325_ca8f43c6",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-06T14:52:15Z",
+      "side": 1,
+      "message": "I see some documentation pointing to os_release(): https://opensource.apple.com/source/xnu/xnu-3789.21.4/libkern/os/log.h.auto.html",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
