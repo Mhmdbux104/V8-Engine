@@ -51,6 +51,24 @@
       "parentUuid": "2a98cc01_03d0bb0b",
       "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde734f1_ecfb106c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-07T07:46:00Z",
+      "side": 1,
+      "message": "Enable on canary but disable on beta would be probably similar to handle zapping. But I still think it should be discussed somewhere else how that would work and would be tested. Otherwise, this seems like a no-op for now, so lgtm.",
+      "parentUuid": "8002fd06_b476aa4f",
+      "revId": "bb9cd07f754cbdc94c915ecd4d42f3decbb46fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
