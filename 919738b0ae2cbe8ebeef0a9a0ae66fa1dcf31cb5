@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e347ec1c_71f0319c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:11:47Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "919738b0ae2cbe8ebeef0a9a0ae66fa1dcf31cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b105bcb_67658589",
+        "filename": "src/libplatform/tracing/recorder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:11:47Z",
+      "side": 1,
+      "message": "nit: Could you also add the following lines as documentation? (To make the contract clear)\n\n\n #if !defined V8_ENABLE_SYSTEM_INSTRUMENTATION\n #error V8_ENABLE_SYSTEM_INSTRUMENTATION is not defined.\n #endif",
+      "revId": "919738b0ae2cbe8ebeef0a9a0ae66fa1dcf31cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

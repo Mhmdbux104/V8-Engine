@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a73975_bcb7bca8",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303b2a6e_50cc42fe",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61465d7a_f043996b",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "I agree that there\u0027s no longer a need for a global. In previous versions of this implementation I recall accessing the provider directly in the V8 codebase, but we\u0027re not doing that anymore.",
       "parentUuid": "61465d7a_f043996b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "978fddeea39b6992e071dfc80f7ad27273f832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f75ef0_418d93b0",
+        "filename": "src/libplatform/tracing/recorder-mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef124a7e_22a8b16d",
       "range": {
         "startLine": 18,
         "startChar": 0,
