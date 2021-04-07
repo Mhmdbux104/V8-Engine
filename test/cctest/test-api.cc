@@ -5564,7 +5564,7 @@ THREADED_TEST(ConversionException) {
 
 void ThrowFromC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
-  args.GetIsolate()->ThrowException(v8_str("konto"));
+  args.GetIsolate()->ThrowError("konto");
 }
 
 
@@ -5861,7 +5861,7 @@ void CThrowCountDown(const v8::FunctionCallbackInfo<v8::Value>& args) {
   int count = args[0]->Int32Value(context).FromJust();
   int cInterval = args[2]->Int32Value(context).FromJust();
   if (count == 0) {
-    args.GetIsolate()->ThrowException(v8_str("FromC"));
+    args.GetIsolate()->ThrowError("FromC");
     return;
   } else {
     Local<v8::Object> global = context->Global();
@@ -6127,7 +6127,7 @@ static void TryCatchNested1Helper(int depth) {
     CHECK(try_catch.HasCaught());
     try_catch.ReThrow();
   } else {
-    CcTest::isolate()->ThrowException(v8_str("E1"));
+    CcTest::isolate()->ThrowError("E1");
   }
 }
 
@@ -6220,7 +6220,7 @@ TEST(TryCatchMixedNesting) {
 void TryCatchNativeHelper(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   v8::TryCatch try_catch(args.GetIsolate());
-  args.GetIsolate()->ThrowException(v8_str("boom"));
+  args.GetIsolate()->ThrowError("boom");
   CHECK(try_catch.HasCaught());
 }
 
@@ -6243,7 +6243,7 @@ void TryCatchNativeResetHelper(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   v8::TryCatch try_catch(args.GetIsolate());
-  args.GetIsolate()->ThrowException(v8_str("boom"));
+  args.GetIsolate()->ThrowError("boom");
   CHECK(try_catch.HasCaught());
   try_catch.Reset();
   CHECK(!try_catch.HasCaught());
@@ -11842,7 +11842,7 @@ THREADED_TEST(CallICFastApi_DirectCall_GCMoveStub) {
 
 void ThrowingDirectApiCallback(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
-  args.GetIsolate()->ThrowException(v8_str("g"));
+  args.GetIsolate()->ThrowError("g");
 }
 
 THREADED_TEST(CallICFastApi_DirectCall_Throw) {
@@ -11917,7 +11917,7 @@ THREADED_PROFILED_TEST(LoadICFastApi_DirectCall_GCMoveStub) {
 
 void ThrowingDirectGetterCallback(
     Local<String> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
-  info.GetIsolate()->ThrowException(v8_str("g"));
+  info.GetIsolate()->ThrowError("g");
 }
 
 THREADED_TEST(LoadICFastApi_DirectCall_Throw) {
@@ -12175,7 +12175,7 @@ static void ThrowFromJS(Local<Message> message, Local<Value> data) {
 
 
 static void ThrowViaApi(Local<Message> message, Local<Value> data) {
-  if (--call_depth) CcTest::isolate()->ThrowException(v8_str("ThrowViaApi"));
+  if (--call_depth) CcTest::isolate()->ThrowError("ThrowViaApi");
 }
 
 
@@ -20132,7 +20132,7 @@ TEST(RunMicrotasksIgnoresThrownExceptions) {
 }
 
 static void ThrowExceptionMicrotask(void* data) {
-  CcTest::isolate()->ThrowException(v8_str("exception"));
+  CcTest::isolate()->ThrowError("exception");
 }
 
 int microtask_callback_count = 0;
@@ -27688,7 +27688,7 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Object* receiver = v8::Object::Cast(*info.Holder());
     if (!IsValidUnwrapObject(receiver)) {
-      info.GetIsolate()->ThrowException(v8_str("Called with a non-object."));
+      info.GetIsolate()->ThrowError("Called with a non-object.");
       return;
     }
     ApiNumberChecker<T>* checker =
@@ -27702,7 +27702,7 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>, void> {
 
     if (checker->raise_exception_ == Behavior::kException) {
       CHECK(checker->write_to_fallback_ == FallbackPolicy::kRequestFallback);
-      info.GetIsolate()->ThrowException(v8_str("Callback error"));
+      info.GetIsolate()->ThrowError("Callback error");
     }
   }
 
