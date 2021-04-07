@@ -168,6 +168,7 @@ thread_local FastCApiObject kFastCApiObject;
 }  // namespace
 
 void CreateObject(const FunctionCallbackInfo<Value>& info) {
+  if (!info.IsConstructCall()) return;
   Local<Object> api_object = info.Holder();
   api_object->SetAlignedPointerInInternalField(
       FastCApiObject::kV8WrapperObjectIndex,
