@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8164a0_b4c2affe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-07T20:55:34Z",
+      "side": 1,
+      "message": "PTAL. PS1 is the reland and PS2 is the fix.",
+      "revId": "c9c0a1a63858fee25ba5cd41cbcb679f05058486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
