@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8e77a1_b5799367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T06:16:41Z",
+      "side": 1,
+      "message": "lgtm with minor comments",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752898ab_1b39f155",
+        "filename": "BUILD.gn",
+        "patchSetId": 18
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T06:16:41Z",
+      "side": 1,
+      "message": "It seems a bit less fiddly to #ifdef the contents of the .h and .cc file instead of adding conditional logic here. Just a suggestion; wdyt?",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9effe94f_7319b156",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T06:16:41Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da185892_f11781b0",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T06:16:41Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
