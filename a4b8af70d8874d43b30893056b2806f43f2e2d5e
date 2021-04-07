@@ -16,6 +16,52 @@
       "message": "Hi Camillo, could you PTAL at this fix too? Please let me know if it looks more like a workaround than a proper fix and I\u0027ll think about one. As far as I understood, the issue was calling the function without a new target, then the `info.Holder()` is evaluated to the global object.\nThanks again!",
       "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639284ef_fd2c1cf1",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:07:47Z",
+      "side": 1,
+      "message": "How about:\n\n if (...) {\n   Throw(info-\u003eGetIsolate(), \"FastCAPI helper must be constructed with new.\");\n   return;\n }\n\n\nAnd in hindsight: I guess it would have been nicer to give fast_c_api an upper case name :)",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 38
+      },
+      "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be17edf_ade49870",
+        "filename": "test/mjsunit/compiler/regress-crbug-1196597.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T11:07:47Z",
+      "side": 1,
+      "message": "nit: I think this is small enough to be put into the existing test (and we don\u0027t need the Proxy lines, right?)\n\nassertThrows(() \u003d\u003e d8.test.fast_c_api());",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
