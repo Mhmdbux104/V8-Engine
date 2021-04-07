@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "485147c0_3540cdab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-07T15:02:20Z",
+      "side": 1,
+      "message": "Do you want to add a tracking bug for the cleanup? (you could also link it for the other CL)",
+      "revId": "f235e1a2797d42720e7eb13f2436a8502675fad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2abc50c9_f758bb98",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-04-07T14:31:28Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "f235e1a2797d42720e7eb13f2436a8502675fad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f145db7_a1cc85b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-07T15:02:20Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot!",
       "revId": "f235e1a2797d42720e7eb13f2436a8502675fad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
