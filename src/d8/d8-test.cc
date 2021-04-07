@@ -167,7 +167,15 @@ class FastCApiObject {
 thread_local FastCApiObject kFastCApiObject;
 }  // namespace
 
+// TODO(mslekova): Rename the fast_c_api helper to FastCAPI.
 void CreateObject(const FunctionCallbackInfo<Value>& info) {
+  if (!info.IsConstructCall()) {
+    info.GetIsolate()->ThrowException(v8::Exception::Error(
+        String::NewFromUtf8(info.GetIsolate(),
+                            "FastCAPI helper must be constructed with new.")
+            .ToLocalChecked()));
+    return;
+  }
   Local<Object> api_object = info.Holder();
   api_object->SetAlignedPointerInInternalField(
       FastCApiObject::kV8WrapperObjectIndex,
