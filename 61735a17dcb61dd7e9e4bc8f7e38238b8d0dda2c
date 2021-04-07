@@ -56,6 +56,30 @@
       },
       "revId": "61735a17dcb61dd7e9e4bc8f7e38238b8d0dda2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04f5ce7_b1f6e357",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T12:51:25Z",
+      "side": 1,
+      "message": "Yup, thanks!\nDone.",
+      "parentUuid": "e9216ac0_bf5b95ec",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "61735a17dcb61dd7e9e4bc8f7e38238b8d0dda2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
