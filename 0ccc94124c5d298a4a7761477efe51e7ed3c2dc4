@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "559f8661_d2daf543",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T17:12:50Z",
+      "side": 1,
+      "message": "nit: can you scope the raw pointer inside a DisallowHeapAllocation no_gc;",
+      "range": {
+        "startLine": 5003,
+        "startChar": 9,
+        "endLine": 5003,
+        "endChar": 21
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307c1e1d_e7f0eb02",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5006,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T17:12:50Z",
+      "side": 1,
+      "message": "This does also a ConvertToNumberOrNumeric, probably better to do:\n\n if (!index_object.is_the_hole()) {\n   index \u003d Smi::cast(index_obect).value();\n   ...\n }",
+      "range": {
+        "startLine": 5006,
+        "startChar": 19,
+        "endLine": 5006,
+        "endChar": 26
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff40efbb_cb98039a",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 10
