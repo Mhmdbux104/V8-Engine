@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44222397_7b6ec0e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T09:58:42Z",
+      "side": 1,
+      "message": "Hi Camillo, could you PTAL at this fix too? Please let me know if it looks more like a workaround than a proper fix and I\u0027ll think about one. As far as I understood, the issue was calling the function without a new target, then the `info.Holder()` is evaluated to the global object.\nThanks again!",
+      "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
