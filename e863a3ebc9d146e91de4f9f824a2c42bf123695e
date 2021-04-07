@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d463e9a_f4daf0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T11:32:09Z",
+      "side": 1,
+      "message": "Thanks, Camillo! PTAL again, applied the fixes you suggested.",
+      "revId": "e863a3ebc9d146e91de4f9f824a2c42bf123695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8767465_d9953a1f",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T11:32:09Z",
+      "side": 1,
+      "message": "Thanks! Regarding the renaming - you\u0027re right, will leave a TODO for myself to fix this in a follow-up CL.",
+      "parentUuid": "639284ef_fd2c1cf1",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 38
+      },
+      "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be17edf_ade49870",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-07T11:07:47Z",
       "side": 1,
       "message": "nit: I think this is small enough to be put into the existing test (and we don\u0027t need the Proxy lines, right?)\n\nassertThrows(() \u003d\u003e d8.test.fast_c_api());",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "a4b8af70d8874d43b30893056b2806f43f2e2d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde6d9aa_3dd3cade",
+        "filename": "test/mjsunit/compiler/regress-crbug-1196597.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T11:32:09Z",
+      "side": 1,
+      "message": "Well, removing the Proxy change changes the type of error as well, but doesn\u0027t make the test *not* fail at all.",
+      "parentUuid": "4be17edf_ade49870",
       "range": {
         "startLine": 10,
         "startChar": 0,
