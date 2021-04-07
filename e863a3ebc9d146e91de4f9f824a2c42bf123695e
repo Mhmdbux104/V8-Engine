@@ -16,6 +16,46 @@
       "message": "Thanks, Camillo! PTAL again, applied the fixes you suggested.",
       "revId": "e863a3ebc9d146e91de4f9f824a2c42bf123695e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27927a6_bc38c28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T12:47:46Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "e863a3ebc9d146e91de4f9f824a2c42bf123695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7a8b69_828643a1",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T12:47:46Z",
+      "side": 1,
+      "message": "nit: String::NewFromUtf8Literal(...))",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "e863a3ebc9d146e91de4f9f824a2c42bf123695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
