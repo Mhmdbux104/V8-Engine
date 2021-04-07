@@ -265,6 +265,24 @@
       "parentUuid": "08d23a08_1dc6f767",
       "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b28a539_aa3519a3",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T00:43:55Z",
+      "side": 1,
+      "message": "Ack, will work on this in a separate CL.",
+      "parentUuid": "6dd48651_610468d3",
+      "revId": "bbed7fda60c036a931061012f5483e00bee9c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
