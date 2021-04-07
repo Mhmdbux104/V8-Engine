@@ -42,6 +42,8 @@ ACCESSORS_CHECKED(Script, eval_from_shared_or_wrapped_arguments, Object,
                   CHECK_SCRIPT_NOT_WASM)
 SMI_ACCESSORS_CHECKED(Script, eval_from_position, kEvalFromPositionOffset,
                       CHECK_SCRIPT_NOT_WASM)
+SMI_ACCESSORS_CHECKED(Script, shared_function_info_count,
+                      kSharedFunctionInfoCountOffset, CHECK_SCRIPT_NOT_WASM)
 #undef CHECK_SCRIPT_NOT_WASM
 
 bool Script::is_wrapped() const {
@@ -82,13 +84,19 @@ DEF_GETTER(Script, shared_function_infos, WeakFixedArray) {
   return TaggedField<WeakFixedArray, kSharedFunctionInfosOffset>::load(*this);
 }
 
-void Script::set_shared_function_infos(WeakFixedArray value,
-                                       WriteBarrierMode mode) {
+void Script::SetSharedFunctionInfos(WeakFixedArray value, int count,
+                                    WriteBarrierMode mode) {
 #if V8_ENABLE_WEBASSEMBLY
   DCHECK_NE(TYPE_WASM, type());
 #endif  // V8_ENABLE_WEBASSEMBLY
   TaggedField<WeakFixedArray, kSharedFunctionInfosOffset>::store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kSharedFunctionInfosOffset, value, mode);
+  if (count == -1) {
+    set_shared_function_info_count(value.length());
+  } else {
+    DCHECK_LE(count, value.length());
+    set_shared_function_info_count(count);
+  }
 }
 
 #if V8_ENABLE_WEBASSEMBLY
