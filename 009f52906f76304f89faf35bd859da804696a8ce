@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc75e83_37add906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-07T22:19:54Z",
+      "side": 1,
+      "message": "Yeah, this split adds quite some code churn. WDYT about keeping the\nCOMPRESS_POINTERS_BOOL as an alias to (COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL || COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL).\n\nIn the majority of the use cases (compiler and codegen) we\u0027ll be caring only about COMPRESS_POINTERS_BOOL value and it\u0027ll make the code more readable in cases like !COMPRESS_POINTERS_BOOL.",
+      "revId": "009f52906f76304f89faf35bd859da804696a8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e95d8b_9e9fb822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-07T22:19:54Z",
+      "side": 1,
+      "message": "V8_COMPRESS_POINTERS split lgtm with nits,\nCOMPRESS_POINTERS_BOOL may be worth keeping. WDYT?",
+      "revId": "009f52906f76304f89faf35bd859da804696a8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff542ef7_9b80de2f",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-07T22:19:54Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem to be mentioned here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "009f52906f76304f89faf35bd859da804696a8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e429db8_8300d407",
+        "filename": "tools/debug_helper/debug-helper-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-07T22:19:54Z",
+      "side": 1,
+      "message": "#if defined() to be consistent.",
+      "revId": "009f52906f76304f89faf35bd859da804696a8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
