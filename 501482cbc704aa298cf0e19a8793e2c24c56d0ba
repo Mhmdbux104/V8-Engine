@@ -16,6 +16,24 @@
       "message": "this is broken atm so remove it.",
       "revId": "501482cbc704aa298cf0e19a8793e2c24c56d0ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1927894a_58579d36",
+        "filename": "tools/v8windbg/test/v8windbg-test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-07T22:03:25Z",
+      "side": 0,
+      "message": "Oh, because of https://chromium-review.googlesource.com/c/v8/v8/+/2786840 ? What do you think about the option of commenting this code and adding a comment referring to v8:11527, so that maybe somebody would notice and re-add this test later?",
+      "parentUuid": "77713cde_dcda65b3",
+      "revId": "501482cbc704aa298cf0e19a8793e2c24c56d0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
