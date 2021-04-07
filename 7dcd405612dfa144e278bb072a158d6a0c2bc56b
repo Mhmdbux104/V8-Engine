@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdde1dd6_6b04db85",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e66759_d6b8a199",
+      "range": {
+        "startLine": 1298,
+        "startChar": 2,
+        "endLine": 1303,
+        "endChar": 3
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a79f17e_b188b3aa",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-04-07T12:43:57Z",
       "side": 1,
       "message": "This could be a DCHECK() since we checked for IsHeapObject() above",
+      "range": {
+        "startLine": 1518,
+        "startChar": 44,
+        "endLine": 1518,
+        "endChar": 55
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de03257a_1ae39850",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a79f17e_b188b3aa",
       "range": {
         "startLine": 1518,
         "startChar": 44,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1745e7_69974bf0",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38944735_d022db94",
+      "range": {
+        "startLine": 1521,
+        "startChar": 19,
+        "endLine": 1521,
+        "endChar": 27
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96b8037_96f3b5a3",
@@ -135,6 +207,30 @@
       "writtenOn": "2021-04-07T12:43:57Z",
       "side": 1,
       "message": "\"Smis do not\"",
+      "range": {
+        "startLine": 1522,
+        "startChar": 7,
+        "endLine": 1522,
+        "endChar": 28
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f744d70_c937f76c",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96b8037_96f3b5a3",
       "range": {
         "startLine": 1522,
         "startChar": 7,
@@ -198,6 +294,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de13085_bbfd4510",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5bb55b_4276c1a1",
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7811ee9f_21399715",
@@ -211,6 +325,30 @@
       "writtenOn": "2021-04-07T12:43:57Z",
       "side": 1,
       "message": "DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 1715,
+        "startChar": 2,
+        "endLine": 1715,
+        "endChar": 8
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478bebb7_6dd787b8",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7811ee9f_21399715",
       "range": {
         "startLine": 1715,
         "startChar": 2,
@@ -244,6 +382,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666e4b48_e6cf4a67",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473fa89f_aa82775d",
+      "range": {
+        "startLine": 1729,
+        "startChar": 2,
+        "endLine": 1729,
+        "endChar": 8
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7da1d4e5_b551efc2",
@@ -257,6 +419,30 @@
       "writtenOn": "2021-04-07T12:43:57Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1743,
+        "startChar": 2,
+        "endLine": 1743,
+        "endChar": 8
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e918ef_4a887538",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da1d4e5_b551efc2",
       "range": {
         "startLine": 1743,
         "startChar": 2,
@@ -290,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974bf892_d2df4957",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2dfa47_7a9f81aa",
+      "range": {
+        "startLine": 1755,
+        "startChar": 2,
+        "endLine": 1755,
+        "endChar": 8
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e05846b_cfc97b48",
@@ -303,6 +513,30 @@
       "writtenOn": "2021-04-07T12:43:57Z",
       "side": 1,
       "message": "This would be okay since Smis are not actual objects and are not roots.\n\nHowever, it doesn\u0027t seems clean to have this special handling here. Maybe this is fixed by deduplicating Smis? I hope that most of the Smis that appear in the root set are some sentinel values like 0.",
+      "range": {
+        "startLine": 1821,
+        "startChar": 6,
+        "endLine": 1821,
+        "endChar": 57
+      },
+      "revId": "7dcd405612dfa144e278bb072a158d6a0c2bc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb91e2b4_c1fce864",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-07T19:39:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t help. The slowdown doesn\u0027t come from getEntry, but from the call to SetNamedAutoIndexReference below.",
+      "parentUuid": "2e05846b_cfc97b48",
       "range": {
         "startLine": 1821,
         "startChar": 6,
