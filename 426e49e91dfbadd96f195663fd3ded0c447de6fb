@@ -175,6 +175,24 @@
       "parentUuid": "7ed2efa5_92266b55",
       "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845b8bf4_8d9a07bc",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-07T13:59:05Z",
+      "side": 1,
+      "message": "Nope, I\u0027m wrong again. Even under the interpretation of EAL as distance to the forward end, a backward node would have to subtract the maximum characters it could consume. So yes, backward nodes should always be zero.",
+      "parentUuid": "47adbdec_6b41c92c",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
