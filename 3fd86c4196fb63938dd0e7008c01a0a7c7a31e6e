@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5027e7_0016b572",
+        "filename": "BUILD.gn",
+        "patchSetId": 18
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T22:36:57Z",
+      "side": 1,
+      "message": "actually true, then I can also move the dummy implementation back to the runtime-call-stats.* files.",
+      "parentUuid": "752898ab_1b39f155",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9effe94f_7319b156",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c068e9e3_c00c0eec",
+        "filename": "src/builtins/builtins-trace.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T22:36:57Z",
+      "side": 1,
+      "message": "Needed for  v8::tracing::TracedValue, this was previously indirectly included though counters.h, making this explicit now.",
+      "parentUuid": "9effe94f_7319b156",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da185892_f11781b0",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-04-07T06:16:41Z",
       "side": 1,
       "message": "Leftover?",
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a62f7f_d4c36d2a",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T22:36:57Z",
+      "side": 1,
+      "message": "This was an implicit import through counters.h, making it explicit here.",
+      "parentUuid": "da185892_f11781b0",
       "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0bcd4b_16525021",
+        "filename": "src/logging/runtime-call-stats.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T22:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74dacf05_3e7fcc89",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67746fd1_b9c4f109",
@@ -105,6 +183,30 @@
       "writtenOn": "2021-04-07T07:46:00Z",
       "side": 1,
       "message": "nit 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3fd86c4196fb63938dd0e7008c01a0a7c7a31e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fb809f_c8f460c7",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T22:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67746fd1_b9c4f109",
       "range": {
         "startLine": 1,
         "startChar": 13,
