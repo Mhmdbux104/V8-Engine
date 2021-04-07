@@ -16,6 +16,23 @@
       "message": "Here\u0027s another one, now that I\u0027m a bit more familiar with EAL :)",
       "revId": "3f656a9190c0bd5e12d76515812708dd1805da90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5619ecf6_01c5c63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-07T12:51:46Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "3f656a9190c0bd5e12d76515812708dd1805da90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
