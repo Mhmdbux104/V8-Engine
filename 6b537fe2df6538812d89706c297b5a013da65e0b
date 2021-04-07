@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eff1e36_b488dc65",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-07T19:26:49Z",
+      "side": 1,
+      "message": "nit: can this become a shared dict?",
+      "range": {
+        "startLine": 337,
+        "startChar": 28,
+        "endLine": 350,
+        "endChar": 6
+      },
+      "revId": "6b537fe2df6538812d89706c297b5a013da65e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
