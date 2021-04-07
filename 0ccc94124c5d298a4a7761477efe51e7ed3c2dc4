@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95cf1058_617a58cd",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "V8_UNLIKELY?",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27271b2_c9a5cd8e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4969,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "V8_UNLIKELY",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2bec21_7a121abd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "Nit: _table is a clearer suffix than _hash.",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "559f8661_d2daf543",
         "filename": "src/objects/objects.cc",
         "patchSetId": 10
@@ -49,6 +100,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65723b06_7df4fdc0",
+        "filename": "src/objects/script.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "Side comment: Script seems to have a bunch of type-specific data, like eval_from_position being overloaded for both eval and Wasm, and now these two slots for web snapshots. It\u0027d be good to have consolidate them into a discriminated union to save space.",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3197cd_eb6962b4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "The addition of ScriptContext here and elsewhere is a drive-by bugfix and not related to deduplicating SFIs, right?",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff40efbb_cb98039a",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 10
@@ -60,6 +145,30 @@
       "writtenOn": "2021-04-07T13:01:11Z",
       "side": 1,
       "message": "speed police: probably want to store length \u003d end-start here for space efficiency :P",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 40
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89aaba3_e2f9a008",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-07T23:00:16Z",
+      "side": 1,
+      "message": "+1. Start + length is also slight easier for verification of non-sensical spans.",
+      "parentUuid": "ff40efbb_cb98039a",
       "range": {
         "startLine": 275,
         "startChar": 0,
