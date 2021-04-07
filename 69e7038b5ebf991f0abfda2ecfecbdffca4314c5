@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bad6a18_1b614124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-07T09:23:49Z",
+      "side": 1,
+      "message": "Hi Camillo, could you PTAL at this workaround for a correctness issue with fuzzing the fast API test? The source of the issue is that the correctness fuzzer attempts to compare results of running a test with and without the `--turbo-fast-api-calls`, and the latter leads to a type error when trying to construct d8.test.fast_c_api.",
+      "revId": "69e7038b5ebf991f0abfda2ecfecbdffca4314c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
