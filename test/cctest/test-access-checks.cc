@@ -122,24 +122,24 @@ void MethodCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
 void NamedGetterThrowsException(
     v8::Local<v8::Name> property,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  info.GetIsolate()->ThrowException(v8_str("exception"));
+  info.GetIsolate()->ThrowError("exception");
 }
 
 void NamedSetterThrowsException(
     v8::Local<v8::Name> property, v8::Local<v8::Value> value,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  info.GetIsolate()->ThrowException(v8_str("exception"));
+  info.GetIsolate()->ThrowError("exception");
 }
 
 void IndexedGetterThrowsException(
     uint32_t index, const v8::PropertyCallbackInfo<v8::Value>& info) {
-  info.GetIsolate()->ThrowException(v8_str("exception"));
+  info.GetIsolate()->ThrowError("exception");
 }
 
 void IndexedSetterThrowsException(
     uint32_t index, v8::Local<v8::Value> value,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  info.GetIsolate()->ThrowException(v8_str("exception"));
+  info.GetIsolate()->ThrowError("exception");
 }
 
 bool AccessCheck(v8::Local<v8::Context> accessing_context,
