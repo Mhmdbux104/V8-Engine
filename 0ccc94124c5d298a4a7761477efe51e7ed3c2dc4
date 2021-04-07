@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff40efbb_cb98039a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T13:01:11Z",
+      "side": 1,
+      "message": "speed police: probably want to store length \u003d end-start here for space efficiency :P",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 40
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2477341b_58768c93",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T13:01:11Z",
+      "side": 1,
+      "message": "nit: maybe separate variable for fewer magic constants",
+      "range": {
+        "startLine": 723,
+        "startChar": 36,
+        "endLine": 723,
+        "endChar": 41
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d7af6d_92a087b3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-07T13:01:11Z",
+      "side": 1,
+      "message": "Q: Where is infos-\u003eGet(0) set?",
+      "range": {
+        "startLine": 731,
+        "startChar": 15,
+        "endLine": 731,
+        "endChar": 20
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
