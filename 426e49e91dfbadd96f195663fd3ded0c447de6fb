@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "931731fe_243671c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T07:36:38Z",
+      "side": 1,
+      "message": "\u003e if a backward loop could be followed by some other forward node with non-zero EAL, I think that we could correctly copy that nonzero value onto the LoopChoiceNode.\n\nI\u0027m feeling a bit careful here, since forward- and backward EALs must be treated totally differently and I don\u0027t think we support mixing the two in the compiler. For this fix I\u0027d prefer just zeroing backwards EAL - we can optimize in the future if possible.\n\n\u003e WDYT about making the same change in EatsAtLeastPropagator::VisitLoopChoiceContinueNode?\n\nGood point, that\u0027s more consistent. I still kept the change in EatsAtLeastFromLoopEntry, IMO it\u0027s clearer to explicitly return 0 there rather than acting like we have real non-zero information from analysis. Added DCHECKs just to clarify analysis actually also resulted in EAL 0.",
+      "parentUuid": "c2d94a28_3b0a6cc2",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "048ad5fc_6aa77b0b",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "writtenOn": "2021-04-06T17:48:03Z",
       "side": 1,
       "message": "I think we could block the bad value a little earlier, so that this-\u003eeats_at_least_ never holds an incorrect value, and then we don\u0027t need to avoid using it here. Furthermore, the incorrect value is currently visible to the loop backedge node. In EatsAtLeastPropagator::VisitLoopChoiceContinueNode, we currently clone the EAL value from the continue node. But if the LoopChoiceNode goes backward, then it might march all the way back to the beginning, so it shouldn\u0027t keep the specialized not-from-start value from the continuation successor. I think that the following would be sufficient:\n\n  static void VisitLoopChoiceContinueNode(LoopChoiceNode* that) {\n    EatsAtLeastInfo eats \u003d *that-\u003econtinue_node()-\u003eeats_at_least_info();\n    if (that-\u003eread_backward()) {\n      // If the loop might move back to the beginning of the input, then it\n      // can\u0027t assume anything about EAL from a non-start position.\n      DCHECK_GE(eats.eats_at_least_from_not_start,\n                eats.eats_at_least_from_possibly_start);\n      eats.eats_at_least_from_not_start \u003d eats.eats_at_least_from_possibly_start;\n    }\n    that-\u003eset_eats_at_least_info(eats);\n  }",
+      "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed2efa5_92266b55",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-07T07:36:38Z",
+      "side": 1,
+      "message": "My understanding of the problem is that there\u0027s two (related) issues: \n\n 1. the meaning of _from_not_start and _from_possibly_start no longer make sense for backwards reads.\n 2. Combining EALs assumes forward-reads (e.g. the addition in VisitText).\n\nYour suggestion fixes 1., but not sure if it helps with 2.?",
+      "parentUuid": "048ad5fc_6aa77b0b",
       "revId": "426e49e91dfbadd96f195663fd3ded0c447de6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
