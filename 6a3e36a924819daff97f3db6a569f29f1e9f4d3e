@@ -16,6 +16,23 @@
       "message": "This helps us remove g3-specific patches.",
       "revId": "6a3e36a924819daff97f3db6a569f29f1e9f4d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30819e45_3405248f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-07T11:24:38Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "6a3e36a924819daff97f3db6a569f29f1e9f4d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
