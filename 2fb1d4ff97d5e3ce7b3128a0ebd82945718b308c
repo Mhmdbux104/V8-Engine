@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "804d036c_86881612",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-07T14:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f11440e_e6d502e4",
+      "range": {
+        "startLine": 556,
+        "startChar": 8,
+        "endLine": 556,
+        "endChar": 30
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee0e47a_d711e5ce",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-30T11:51:50Z",
       "side": 1,
       "message": "Offline discussion: defaulting to true doesn\u0027t sound right here.",
+      "range": {
+        "startLine": 558,
+        "startChar": 68,
+        "endLine": 558,
+        "endChar": 72
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11488fbf_b3b42f3a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-07T14:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee0e47a_d711e5ce",
       "range": {
         "startLine": 558,
         "startChar": 68,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f10934_180efe90",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-07T14:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8a24c4_2f9bb69b",
+      "range": {
+        "startLine": 1934,
+        "startChar": 22,
+        "endLine": 1934,
+        "endChar": 61
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ac507d_333007db",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-03-30T11:51:50Z",
       "side": 1,
       "message": "Isn\u0027t this now \"options\", not \"cause\"?",
+      "range": {
+        "startLine": 303,
+        "startChar": 17,
+        "endLine": 303,
+        "endChar": 22
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80590a75_f56babd2",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-07T14:50:01Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks!",
+      "parentUuid": "f4ac507d_333007db",
       "range": {
         "startLine": 303,
         "startChar": 17,
