@@ -828,7 +828,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
             if (!maybe_feedback.IsDetached(isolate_)) {
               feedback = handle(maybe_feedback, isolate_);
               if (feedback->is_deprecated()) {
-                feedback = Map::Update(isolate_, feedback);
+                feedback = MapUpdater::Update(isolate_, feedback);
               }
             }
           }

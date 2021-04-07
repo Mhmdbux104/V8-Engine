@@ -33,6 +33,7 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/map-updater.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/prototype.h"
 #include "src/objects/struct-inl.h"
@@ -1867,8 +1868,9 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
                                       Handle<Map> new_receiver_map) {
   std::vector<MapAndHandler> target_maps_and_handlers;
   nexus()->ExtractMapsAndHandlers(
-      &target_maps_and_handlers,
-      [this](Handle<Map> map) { return Map::TryUpdate(isolate(), map); });
+      &target_maps_and_handlers, [this](Handle<Map> map) {
+        return MapUpdater::TryUpdate(isolate(), map);
+      });
   if (target_maps_and_handlers.empty()) {
     Handle<Map> monomorphic_map = receiver_map;
     // If we transitioned to a map that is a more general map than incoming

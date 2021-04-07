@@ -62,13 +62,14 @@ static Handle<AccessorPair> CreateAccessorPair(bool with_getter,
   return pair;
 }
 
-// Check cached migration target map after Map::Update() and Map::TryUpdate()
+// Check cached migration target map after MapUpdater::Update() and
+// MapUpdater::TryUpdate()
 static void CheckMigrationTarget(Isolate* isolate, Map old_map, Map new_map) {
   Map target = TransitionsAccessor(isolate, handle(old_map, isolate))
                    .GetMigrationTarget();
   if (target.is_null()) return;
   CHECK_EQ(new_map, target);
-  CHECK_EQ(Map::TryUpdateSlow(isolate, old_map), target);
+  CHECK_EQ(MapUpdater::TryUpdateSlowForTesting(isolate, old_map), target);
 }
 
 class Expectations {
@@ -764,7 +765,7 @@ void TestGeneralizeField(int detach_property_at_index, int property_index,
   }
 
   // Update all deprecated maps and check that they are now the same.
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = MapUpdater::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
   CheckMigrationTarget(isolate, *map, *updated_map);
 }
@@ -1016,11 +1017,11 @@ TEST(GeneralizeFieldWithAccessorProperties) {
   CHECK(!active_map->is_deprecated());
 
   // Update all deprecated maps and check that they are now the same.
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = MapUpdater::Update(isolate, map);
   CHECK_EQ(*active_map, *updated_map);
   CheckMigrationTarget(isolate, *map, *updated_map);
   for (int i = 0; i < kPropCount; i++) {
-    updated_map = Map::Update(isolate, maps[i]);
+    updated_map = MapUpdater::Update(isolate, maps[i]);
     CHECK_EQ(*active_map, *updated_map);
     CheckMigrationTarget(isolate, *maps[i], *updated_map);
   }
@@ -1151,7 +1152,7 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
     CHECK(expectations.Check(*new_map));
 
     // Update deprecated |map|, it should become |new_map|.
-    Handle<Map> updated_map = Map::Update(isolate, map);
+    Handle<Map> updated_map = MapUpdater::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
     CheckMigrationTarget(isolate, *map, *updated_map);
   } else {
@@ -1170,7 +1171,7 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
     CHECK(!new_map->is_deprecated());
     CHECK(expectations.Check(*new_map));
 
-    Handle<Map> updated_map = Map::Update(isolate, map);
+    Handle<Map> updated_map = MapUpdater::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
   }
 }
@@ -1381,7 +1382,7 @@ struct CheckDeprecated {
     CHECK(expectations.Check(*new_map));
 
     // Update deprecated |map|, it should become |new_map|.
-    Handle<Map> updated_map = Map::Update(isolate, map);
+    Handle<Map> updated_map = MapUpdater::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
     CheckMigrationTarget(isolate, *map, *updated_map);
   }
@@ -1401,7 +1402,7 @@ struct CheckSameMap {
     CHECK(expectations.Check(*new_map));
 
     // Update deprecated |map|, it should become |new_map|.
-    Handle<Map> updated_map = Map::Update(isolate, map);
+    Handle<Map> updated_map = MapUpdater::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
   }
 };
@@ -1840,7 +1841,7 @@ static void TestReconfigureElementsKind_GeneralizeFieldInPlace(
   CHECK(!new_map->is_deprecated());
   CHECK(expectations.Check(*new_map));
 
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = MapUpdater::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
 
   // Ensure Map::FindElementsKindTransitionedMap() is able to find the
@@ -2111,7 +2112,7 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
 
   // Try to update |map|, since there is no place for propX transition at |map2|
   // |map| should become normalized.
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = MapUpdater::Update(isolate, map);
 
   CheckNormalize checker;
   checker.Check(isolate, map2, updated_map, expectations);
@@ -2194,14 +2195,14 @@ static void TestGeneralizeFieldWithSpecialTransition(
         CHECK(i == 0 || maps[i - 1]->is_deprecated());
         CHECK(expectations.Check(*new_map));
 
-        Handle<Map> new_map2 = Map::Update(isolate, map2);
+        Handle<Map> new_map2 = MapUpdater::Update(isolate, map2);
         CHECK(!new_map2->is_deprecated());
         CHECK(!new_map2->is_dictionary_map());
 
         Handle<Map> tmp_map;
-        if (Map::TryUpdate(isolate, map2).ToHandle(&tmp_map)) {
-          // If Map::TryUpdate() manages to succeed the result must match the
-          // result of Map::Update().
+        if (MapUpdater::TryUpdate(isolate, map2).ToHandle(&tmp_map)) {
+          // If MapUpdater::TryUpdate() manages to succeed the result must match
+          // the result of MapUpdater::Update().
           CHECK_EQ(*new_map2, *tmp_map);
         } else {
           // Equivalent transitions should always find the updated map.
@@ -2250,11 +2251,11 @@ static void TestGeneralizeFieldWithSpecialTransition(
   CHECK(!active_map->is_deprecated());
 
   // Update all deprecated maps and check that they are now the same.
-  Handle<Map> updated_map = Map::Update(isolate, map);
+  Handle<Map> updated_map = MapUpdater::Update(isolate, map);
   CHECK_EQ(*active_map, *updated_map);
   CheckMigrationTarget(isolate, *map, *updated_map);
   for (int i = 0; i < kPropCount; i++) {
-    updated_map = Map::Update(isolate, maps[i]);
+    updated_map = MapUpdater::Update(isolate, maps[i]);
     CHECK_EQ(*active_map, *updated_map);
     CheckMigrationTarget(isolate, *maps[i], *updated_map);
   }
@@ -2606,7 +2607,7 @@ struct FieldGeneralizationChecker {
 
     CHECK(map1->is_deprecated());
     CHECK_NE(*map1, *map2);
-    Handle<Map> updated_map = Map::Update(isolate, map1);
+    Handle<Map> updated_map = MapUpdater::Update(isolate, map1);
     CHECK_EQ(*map2, *updated_map);
     CheckMigrationTarget(isolate, *map1, *updated_map);
 

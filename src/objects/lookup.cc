@@ -378,10 +378,10 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
         property_details_ =
             property_details_.CopyWithConstness(PropertyConstness::kMutable);
 
-        // We won't reach the map updating code after Map::Update below, because
-        // that's only for the case that the existing map is a fast mode map.
-        // Therefore, we need to perform the necessary updates to the property
-        // details and the prototype validity cell directly.
+        // We won't reach the map updating code after MapUpdater::Update below,
+        // because that's only for the case that the existing map is a fast mode
+        // map. Therefore, we need to perform the necessary updates to the
+        // property details and the prototype validity cell directly.
         if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
           SwissNameDictionary dict = holder->property_dictionary_swiss();
           dict.DetailsAtPut(dictionary_entry(), property_details_);
@@ -404,7 +404,7 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
   Handle<JSObject> holder_obj = Handle<JSObject>::cast(holder);
   Handle<Map> old_map(holder->map(isolate_), isolate_);
 
-  Handle<Map> new_map = Map::Update(isolate_, old_map);
+  Handle<Map> new_map = MapUpdater::Update(isolate_, old_map);
   if (!new_map->is_dictionary_map()) {  // fast -> fast
     new_map = Map::PrepareForDataProperty(
         isolate(), new_map, descriptor_number(), new_constness, value);

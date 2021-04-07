@@ -30,6 +30,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/map-updater.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-details.h"
@@ -4999,7 +5000,7 @@ void FilterRelevantReceiverMaps(Isolate* isolate, MapHandles* maps) {
 
   for (; in != end; ++in) {
     Handle<Map> map = *in;
-    if (Map::TryUpdate(isolate, map).ToHandle(&map) &&
+    if (MapUpdater::TryUpdate(isolate, map).ToHandle(&map) &&
         !map->is_abandoned_prototype_map()) {
       DCHECK(!map->is_deprecated());
       *out = *in;

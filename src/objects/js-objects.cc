@@ -3204,7 +3204,7 @@ void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
 
 void JSObject::MigrateInstance(Isolate* isolate, Handle<JSObject> object) {
   Handle<Map> original_map(object->map(), isolate);
-  Handle<Map> map = Map::Update(isolate, original_map);
+  Handle<Map> map = MapUpdater::Update(isolate, original_map);
   map->set_is_migration_target(true);
   JSObject::MigrateToMap(isolate, object, map);
   if (FLAG_trace_migration) {
@@ -3222,7 +3222,7 @@ bool JSObject::TryMigrateInstance(Isolate* isolate, Handle<JSObject> object) {
   DisallowDeoptimization no_deoptimization(isolate);
   Handle<Map> original_map(object->map(), isolate);
   Handle<Map> new_map;
-  if (!Map::TryUpdate(isolate, original_map).ToHandle(&new_map)) {
+  if (!MapUpdater::TryUpdate(isolate, original_map).ToHandle(&new_map)) {
     return false;
   }
   JSObject::MigrateToMap(isolate, object, new_map);
@@ -4053,7 +4053,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
   Handle<NumberDictionary> new_element_dictionary;
 
   Handle<Map> old_map(object->map(), isolate);
-  old_map = Map::Update(isolate, old_map);
+  old_map = MapUpdater::Update(isolate, old_map);
   TransitionsAccessor transitions(isolate, old_map);
   Map transition = transitions.SearchSpecial(*transition_marker);
   if (!transition.is_null()) {

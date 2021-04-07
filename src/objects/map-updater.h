@@ -63,10 +63,6 @@ class V8_EXPORT_PRIVATE MapUpdater {
   // Prepares for reconfiguring elements kind and performs the steps 1-6.
   Handle<Map> ReconfigureElementsKind(ElementsKind elements_kind);
 
-  // Prepares for updating deprecated map to most up-to-date non-deprecated
-  // version and performs the steps 1-6.
-  Handle<Map> Update();
-
   static Handle<Map> ReconfigureExistingProperty(Isolate* isolate,
                                                  Handle<Map> map,
                                                  InternalIndex descriptor,
@@ -80,6 +76,20 @@ class V8_EXPORT_PRIVATE MapUpdater {
                               Representation new_representation,
                               Handle<FieldType> new_field_type);
 
+  // Returns a non-deprecated version of the input. If the input was not
+  // deprecated, it is directly returned. Otherwise, the non-deprecated version
+  // is found by re-transitioning from the root of the transition tree using the
+  // descriptor array of the map. Returns MaybeHandle<Map>() if no updated map
+  // is found.
+  static MaybeHandle<Map> TryUpdate(Isolate* isolate,
+                                    Handle<Map> map) V8_WARN_UNUSED_RESULT;
+  static Map TryUpdateSlowForTesting(Isolate* isolate, Map map);
+
+  // Returns a non-deprecated version of the input. This method may deprecate
+  // existing maps along the way if encodings conflict. Not for use while
+  // gathering type feedback. Use TryUpdate in those cases instead.
+  static Handle<Map> Update(Isolate* isolate, Handle<Map> map);
+
  private:
   enum State {
     kInitialized,
@@ -88,6 +98,10 @@ class V8_EXPORT_PRIVATE MapUpdater {
     kAtIntegrityLevelSource,
     kEnd
   };
+
+  // Prepares for updating deprecated map to most up-to-date non-deprecated
+  // version and performs the steps 1-6.
+  Handle<Map> Update();
 
   // Updates map to the most up-to-date non-deprecated version.
   static inline Handle<Map> UpdateMapNoLock(Isolate* isolate,
