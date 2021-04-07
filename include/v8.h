@@ -2930,6 +2930,7 @@ class V8_EXPORT Value : public Data {
    * Returns true if this value is an Uint8Array.
    */
   bool IsUint8Array() const;
+  // FIXME: that prob needs to change
 
   /**
    * Returns true if this value is an Uint8ClampedArray.

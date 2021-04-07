@@ -1787,7 +1787,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
 
   // Check if we have the necessary data for building element accesses.
   for (ElementAccessInfo const& access_info : access_infos) {
-    if (!IsTypedArrayElementsKind(access_info.elements_kind())) continue;
+    if (!IsTypedArrayElementsKind(access_info.elements_kind()) && !IsRabGsabTypedArrayElementsKind(access_info.elements_kind())) continue;
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
     if (typed_array.has_value()) {
@@ -2700,6 +2700,7 @@ ExternalArrayType GetArrayTypeFromElementsKind(ElementsKind kind) {
   case TYPE##_ELEMENTS:                           \
     return kExternal##Type##Array;
     TYPED_ARRAYS(TYPED_ARRAY_CASE)
+    RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
     default:
       break;
@@ -2708,6 +2709,156 @@ ExternalArrayType GetArrayTypeFromElementsKind(ElementsKind kind) {
 }
 
 }  // namespace
+
+Node* JSNativeContextSpecialization::LoadRabGsabTypedArrayLength(ElementsKind elements_kind, base::Optional<JSTypedArrayRef> typed_array_ref, Node* typed_array, Node*& effect, Node*& control) {
+  // Length-tracking, backed by gsab -> read length from BackingStore.
+  // Non-length-tracking, backed by gsab -> read length from JSTypedArray.
+  // Length-tracking, backed by rab -> read length from JSArrayBuffer.
+  // Non-length-tracking, backed by rab -> read length from JSArrayBuffer.
+
+  // FIXME: should we use typed_array_ref if it has value?
+  Node* bit_field = effect = graph()->NewNode(simplified()->LoadField(AccessBuilder::ForJSTypedArrayBitField()), typed_array, effect, control);
+
+  Node* backed_by_rab_masked = graph()->NewNode(
+  simplified()->NumberBitwiseAnd(), bit_field,
+    jsgraph()->SmiConstant(JSTypedArray::BackedByRabBit::kMask));
+  Node* backed_by_gsab = graph()->NewNode(
+    simplified()->NumberEqual(), backed_by_rab_masked, jsgraph()->SmiConstant(0));
+
+  Node* length_tracking_masked = graph()->NewNode(
+  simplified()->NumberBitwiseAnd(), bit_field,
+    jsgraph()->SmiConstant(JSTypedArray::IsLengthTrackingBit::kMask));
+  Node* not_length_tracking = graph()->NewNode(
+    simplified()->NumberEqual(), length_tracking_masked, jsgraph()->SmiConstant(0));
+
+  Node* length_tracking_branch =
+           graph()->NewNode(common()->Branch(), not_length_tracking, control);
+
+  Node* length_tracking_control = graph()->NewNode(common()->IfFalse(), length_tracking_branch);
+  Node* length_tracking_effect = effect;
+  Node* not_length_tracking_control = graph()->NewNode(common()->IfTrue(), length_tracking_branch);
+  Node* not_length_tracking_effect = effect;
+
+  // Length-tracking
+  Node* length_tracking_value;
+  {
+    Node* backed_by_gsab_branch =
+          graph()->NewNode(common()->Branch(), backed_by_gsab, length_tracking_control);
+
+    Node* backed_by_gsab_control = graph()->NewNode(common()->IfTrue(), backed_by_gsab_branch);
+    Node* backed_by_rab_control = graph()->NewNode(common()->IfFalse(), backed_by_gsab_branch);
+
+    // Length-tracking gsab-backed
+    Node* backed_by_gsab_effect = length_tracking_effect;
+    Node* backed_by_gsab_length;
+    {
+      // Read length from the BackingStore
+
+      // FIXME: this is wrong, implement it correctly
+      backed_by_gsab_length = backed_by_gsab_effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            typed_array, backed_by_gsab_effect, backed_by_gsab_control);
+    }
+
+    // Length-tracking rab-backed
+    Node* backed_by_rab_effect = length_tracking_effect;
+    Node* backed_by_rab_length;
+    {
+      // Read byte_length from the JSArrayBuffer
+      Node* buffer =
+        typed_array_ref.has_value()
+            ? jsgraph()->Constant(typed_array_ref->buffer())
+            : (backed_by_rab_effect = graph()->NewNode(
+                   simplified()->LoadField(
+                       AccessBuilder::ForJSArrayBufferViewBuffer()),
+                   typed_array, backed_by_rab_effect, backed_by_rab_control));
+      Node* byte_length = backed_by_rab_effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSArrayBufferByteLength()),
+            buffer, backed_by_rab_effect, backed_by_rab_control);
+
+      // FIXME: typer doesn't like this
+      //Node* allowed_length = graph()->NewNode(simplified()->NumberShiftRightLogical(), byte_length,
+      //                        jsgraph()->Constant(ElementsKindToShiftSize(elements_kind)));
+
+      backed_by_rab_length = graph()->NewNode(simplified()->NumberDivide(), byte_length,
+                              jsgraph()->Constant(ElementsKindToByteSize(elements_kind)));
+    }
+
+    length_tracking_control = graph()->NewNode(common()->Merge(2), backed_by_gsab_control, backed_by_rab_control);
+    length_tracking_effect =
+              graph()->NewNode(common()->EffectPhi(2), backed_by_gsab_effect, backed_by_rab_effect, length_tracking_control);
+    length_tracking_value =
+              graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               backed_by_gsab_length, backed_by_rab_length, length_tracking_control);
+  }
+
+  // Not length tracking
+  Node* not_length_tracking_value;
+  {
+    Node* backed_by_gsab_branch =
+           graph()->NewNode(common()->Branch(), backed_by_gsab, not_length_tracking_control);
+
+    Node* backed_by_gsab_control = graph()->NewNode(common()->IfTrue(), backed_by_gsab_branch);
+    Node* backed_by_rab_control = graph()->NewNode(common()->IfFalse(), backed_by_gsab_branch);
+
+    // Not length tracking gsab-backed
+    Node* backed_by_gsab_effect = not_length_tracking_effect;
+    Node* backed_by_gsab_length;
+    {
+      // Read length from JSTypedArray
+      backed_by_gsab_length = backed_by_gsab_effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            typed_array, backed_by_gsab_effect, backed_by_gsab_control);
+    }
+
+    // Not length tracking rab-backed
+    Node* backed_by_rab_effect = effect;
+    Node* backed_by_rab_length;
+    {
+      // Read byte_length from the JSArrayBuffer.
+      Node* buffer =
+        typed_array_ref.has_value()
+            ? jsgraph()->Constant(typed_array_ref->buffer())
+            : (backed_by_rab_effect = graph()->NewNode(
+                   simplified()->LoadField(
+                       AccessBuilder::ForJSArrayBufferViewBuffer()),
+                   typed_array, backed_by_rab_effect, backed_by_rab_control));
+      Node* byte_length = backed_by_rab_effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSArrayBufferByteLength()),
+            buffer, backed_by_rab_effect, backed_by_rab_control);
+
+      // FIXME: typer doesn't like this
+      //Node* allowed_length = graph()->NewNode(simplified()->NumberShiftRightLogical(), byte_length,
+      //                        jsgraph()->Constant(ElementsKindToShiftSize(elements_kind)));
+
+      Node* allowed_length = graph()->NewNode(simplified()->NumberDivide(), byte_length,
+                              jsgraph()->Constant(ElementsKindToByteSize(elements_kind)));
+
+      Node* typed_array_length = backed_by_rab_effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            typed_array, backed_by_rab_effect, backed_by_rab_control);
+
+      // FIXME: this is wrong! It should disallow all access -> need an additional length check
+      // FIXME: add tests
+      backed_by_rab_length = graph()->NewNode(simplified()->NumberMin(), allowed_length, typed_array_length);
+    }
+
+    not_length_tracking_control = graph()->NewNode(common()->Merge(2), backed_by_gsab_control, backed_by_rab_control);
+    not_length_tracking_effect =
+              graph()->NewNode(common()->EffectPhi(2), backed_by_gsab_effect, backed_by_rab_effect, length_tracking_control);
+    not_length_tracking_value =
+              graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               backed_by_gsab_length, backed_by_rab_length, length_tracking_control);
+  }
+
+  control = graph()->NewNode(common()->Merge(2), length_tracking_control, not_length_tracking_control);
+  effect = graph()->NewNode(common()->EffectPhi(2), length_tracking_effect, not_length_tracking_effect, control);
+  Node* length =
+              graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                               length_tracking_value, not_length_tracking_value, control);
+
+  return length;
+}
 
 JSNativeContextSpecialization::ValueEffectControl
 JSNativeContextSpecialization::BuildElementAccess(
@@ -2719,17 +2870,19 @@ JSNativeContextSpecialization::BuildElementAccess(
   ZoneVector<Handle<Map>> const& receiver_maps =
       access_info.lookup_start_object_maps();
 
-  if (IsTypedArrayElementsKind(elements_kind)) {
+  if (IsTypedArrayElementsKind(elements_kind) || IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // FIXME: need to implement this for rab / gsab, oob check
     Node* buffer_or_receiver = receiver;
     Node* length;
     Node* base_pointer;
     Node* external_pointer;
+    // FIXME: how do we know if this is inlined as a constant?
 
     // Check if we can constant-fold information about the {receiver} (e.g.
     // for asm.js-like code patterns).
     base::Optional<JSTypedArrayRef> typed_array =
         GetTypedArrayConstant(broker(), receiver);
-    if (typed_array.has_value()) {
+    if (typed_array.has_value() && !typed_array->is_variable_length()) {
       length = jsgraph()->Constant(static_cast<double>(typed_array->length()));
 
       DCHECK(!typed_array->is_on_heap());
@@ -2742,9 +2895,14 @@ JSNativeContextSpecialization::BuildElementAccess(
       external_pointer = jsgraph()->PointerConstant(typed_array->data_ptr());
     } else {
       // Load the {receiver}s length.
-      length = effect = graph()->NewNode(
-          simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
-          receiver, effect, control);
+      if (!IsRabGsabTypedArrayElementsKind(elements_kind)) {
+        length = effect = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSTypedArrayLength()),
+            receiver, effect, control);
+      } else {
+        length = LoadRabGsabTypedArrayLength(elements_kind, typed_array, receiver, effect, control);
+        // FIXME: how to tell about the range?
+      }
 
       // Load the base pointer for the {receiver}. This will always be Smi
       // zero unless we allow on-heap TypedArrays, which is only the case
@@ -2852,6 +3010,7 @@ JSNativeContextSpecialization::BuildElementAccess(
                 index, length, etrue, if_true);
 
             // Perform the actual load
+            // FIXME: does this already support rab gsab
             vtrue = etrue = graph()->NewNode(
                 simplified()->LoadTypedElement(external_array_type),
                 buffer_or_receiver, base_pointer, external_pointer, index,
@@ -2874,6 +3033,7 @@ JSNativeContextSpecialization::BuildElementAccess(
                                vtrue, vfalse, control);
         } else {
           // Perform the actual load.
+          // FIXME: does this already support rab gsab
           DCHECK_EQ(kBoundsCheckDone, situation);
           value = effect = graph()->NewNode(
               simplified()->LoadTypedElement(external_array_type),

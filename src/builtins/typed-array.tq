@@ -19,6 +19,7 @@ type Float64Elements extends ElementsKind;
 type Uint8ClampedElements extends ElementsKind;
 type BigUint64Elements extends ElementsKind;
 type BigInt64Elements extends ElementsKind;
+// FIXME: does this need to be extended?
 
 @export
 struct TypedArrayElementsInfo {
@@ -89,6 +90,7 @@ type StoreJSAnyFn = builtin(Context, JSTypedArray, uintptr, JSAny) => Smi;
 const kStoreSucceded: Smi = 0;
 const kStoreFailureArrayDetached: Smi = 1;
 
+// FIXME: do these need to change?
 struct TypedArrayAccessor {
   macro LoadNumeric(array: JSTypedArray, index: uintptr): Numeric {
     const loadfn: LoadNumericFn = this.loadNumericFn;

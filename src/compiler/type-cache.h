@@ -44,6 +44,20 @@ class V8_EXPORT_PRIVATE TypeCache final {
   Type const kBigInt64 = Type::BigInt();
   Type const kBigUint64 = Type::BigInt();
 
+  Type const kRabGsabInt8 = kInt8;
+  Type const kRabGsabUint8 = kUint8;
+  Type const kRabGsabUint8Clamped = kUint8;
+  Type const kRabGsabInt16 = kInt16;
+  Type const kRabGsabUint16 = kUint16;
+  Type const kRabGsabInt32 = kInt32;
+  Type const kRabGsabUint32 = kUint32;
+  Type const kRabGsabInt64 = kInt64;
+  Type const kRabGsabUint64 = kUint64;
+  Type const kRabGsabFloat32 = kFloat32;
+  Type const kRabGsabFloat64 = kFloat64;
+  Type const kRabGsabBigInt64 = kBigInt64;
+  Type const kRabGsabBigUint64 = kBigUint64;
+
   Type const kHoleySmi = Type::Union(Type::SignedSmall(), Type::Hole(), zone());
 
   Type const kSingletonZero = CreateRange(0.0, 0.0);
