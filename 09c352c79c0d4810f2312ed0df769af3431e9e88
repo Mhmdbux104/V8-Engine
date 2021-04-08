@@ -68,6 +68,24 @@
       "parentUuid": "89818e63_ed773ae8",
       "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4abe77_00f46423",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-08T14:45:43Z",
+      "side": 1,
+      "message": "That was the original state of things, but Igor had requested that we cut down the number of #defines to 2 for simplicity. I think I still prefer that but it\u0027s a pretty weak preference.",
+      "parentUuid": "761d0c1f_98ea58f4",
+      "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
