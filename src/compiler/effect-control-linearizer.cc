@@ -5275,15 +5275,20 @@ Node* EffectControlLinearizer::BuildReverseBytes(ExternalArrayType type,
     case kExternalInt8Array:
     case kExternalUint8Array:
     case kExternalUint8ClampedArray:
+    case kExternalRabGsabInt8Array:
+    case kExternalRabGsabUint8Array:
+    case kExternalRabGsabUint8ClampedArray:
       return value;
 
-    case kExternalInt16Array: {
+    case kExternalInt16Array:
+    case kExternalRabGsabInt16Array: {
       Node* result = __ Word32ReverseBytes(value);
       result = __ Word32Sar(result, __ Int32Constant(16));
       return result;
     }
 
-    case kExternalUint16Array: {
+    case kExternalUint16Array:
+    case kExternalRabGsabUint16Array: {
       Node* result = __ Word32ReverseBytes(value);
       result = __ Word32Shr(result, __ Int32Constant(16));
       return result;
@@ -5291,16 +5296,20 @@ Node* EffectControlLinearizer::BuildReverseBytes(ExternalArrayType type,
 
     case kExternalInt32Array:  // Fall through.
     case kExternalUint32Array:
+    case kExternalRabGsabInt32Array:
+    case kExternalRabGsabUint32Array:
       return __ Word32ReverseBytes(value);
 
-    case kExternalFloat32Array: {
+    case kExternalFloat32Array:
+    case kExternalRabGsabFloat32Array: {
       Node* result = __ BitcastFloat32ToInt32(value);
       result = __ Word32ReverseBytes(result);
       result = __ BitcastInt32ToFloat32(result);
       return result;
     }
 
-    case kExternalFloat64Array: {
+    case kExternalFloat64Array:
+    case kExternalRabGsabFloat64Array: {
       if (machine()->Is64()) {
         Node* result = __ BitcastFloat64ToInt64(value);
         result = __ Word64ReverseBytes(result);
@@ -5318,6 +5327,8 @@ Node* EffectControlLinearizer::BuildReverseBytes(ExternalArrayType type,
 
     case kExternalBigInt64Array:
     case kExternalBigUint64Array:
+    case kExternalRabGsabBigInt64Array:
+    case kExternalRabGsabBigUint64Array:
       UNREACHABLE();
   }
 }
@@ -5410,6 +5421,7 @@ void EffectControlLinearizer::LowerStoreDataViewElement(Node* node) {
 // is the effective data pointer (i.e. the {base} is Smi zero).
 Node* EffectControlLinearizer::BuildTypedArrayDataPointer(Node* base,
                                                           Node* external) {
+  // FIXME: RABs that can move - beware!
   if (IntPtrMatcher(base).Is(0)) {
     return external;
   } else {

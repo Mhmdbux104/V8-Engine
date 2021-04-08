@@ -948,6 +948,7 @@ class JSTypedArrayRef : public JSObjectRef {
   bool is_on_heap() const;
   size_t length() const;
   void* data_ptr() const;
+  bool IsVariableLength() const;
 
   void Serialize();
   bool serialized() const;

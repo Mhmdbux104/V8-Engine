@@ -413,7 +413,9 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
     Handle<Map> target = group.front();
     base::Optional<ElementAccessInfo> access_info =
         ComputeElementAccessInfo(target, access_mode);
-    if (!access_info.has_value()) return false;
+    if (!access_info.has_value()) {
+      return false;
+    }
 
     for (size_t i = 1; i < group.size(); ++i) {
       access_info->AddTransitionSource(group[i]);
