@@ -162,6 +162,14 @@ macro TryFastPackedArrayReverse(implicit context: Context)(receiver: JSAny)
 // https://tc39.github.io/ecma262/#sec-array.prototype.reverse
 transitioning javascript builtin ArrayPrototypeReverse(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  const obj: JSReceiver = ToObject(context, receiver);
+
+  const len: Number = GetLengthProperty(obj);
+
+  if (len > kMaxArrayLength) {
+    ThrowTypeError(MessageTemplate::kInvalidArrayLength);
+  }
+
   try {
     TryFastPackedArrayReverse(receiver) otherwise Baseline;
     return receiver;

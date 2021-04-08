@@ -13,6 +13,7 @@
 //
 // https://github.com/python/cpython/blob/master/Objects/listsort.txt
 
+
 namespace array {
 class SortState extends HeapObject {
   macro Compare(implicit context: Context)(x: JSAny, y: JSAny): Number {
@@ -1389,6 +1390,10 @@ ArrayPrototypeSort(
   const len: Number = GetLengthProperty(obj);
 
   if (len < 2) return obj;
+
+  if (len > kMaxArrayLength) {
+    ThrowTypeError(MessageTemplate::kInvalidArrayLength);
+  }
 
   const sortState: SortState = NewSortState(obj, comparefn, len);
   ArrayTimSort(context, sortState);
