@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0d16dc237801b3a55d21ca641fa055bd1e2b229f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781dea0a_3da3becb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-08T06:40:49Z",
+      "side": 1,
+      "message": "LGTM although I wonder if we shouldn\u0027t abort/wait for these compilation jobs on teardown. It looks like they\u0027re tied to an isolate (they have a valid isolate ptr). This happens for TF compile tasks somewhere here https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate.cc;l\u003d3083;drc\u003dae43164a5c6f85c1dd3c3dde29ad8cbbce22a184.",
+      "revId": "0d16dc237801b3a55d21ca641fa055bd1e2b229f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
