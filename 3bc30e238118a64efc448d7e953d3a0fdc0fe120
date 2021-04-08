@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4ee40f_9f762667",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-08T14:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c1988e_7253da90",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "3bc30e238118a64efc448d7e953d3a0fdc0fe120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77daf320_de1fa20a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-08T14:18:50Z",
       "side": 1,
       "message": "OK... the sorting in this file is already off. Maybe you could move the builder below by 3 places up, above fuzzilli?",
+      "range": {
+        "startLine": 388,
+        "startChar": 3,
+        "endLine": 388,
+        "endChar": 27
+      },
+      "revId": "3bc30e238118a64efc448d7e953d3a0fdc0fe120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e78131c_a172d978",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-08T14:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77daf320_de1fa20a",
       "range": {
         "startLine": 388,
         "startChar": 3,
