@@ -56,6 +56,30 @@
       },
       "revId": "b5ba8a6dfe77a2145d164a2f48d8db589df705cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34a9c71_398da2ac",
+        "filename": "test/unittests/heap/cppgc/garbage-collected-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-08T09:23:27Z",
+      "side": 1,
+      "message": "There are technically not the same thing. Initializer list gets executed before the body of the ctor.\n\nWe could add another assignment in between to make that more clear.",
+      "parentUuid": "1393d028_4237a657",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "b5ba8a6dfe77a2145d164a2f48d8db589df705cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
