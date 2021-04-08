@@ -349,10 +349,14 @@ class ReadStringVisitor : public TqObjectVisitor {
           GetOrFinish(object->GetResourceDataValue(accessor_));
 #if defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE) || \
     defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
-      uintptr_t data_address = static_cast<uintptr_t>(
-          DecodeExternalPointer(GetPtrComprCageBaseFromOnHeapAddress(
-                                    heap_addresses_.any_heap_pointer),
-                                resource_data, kExternalStringResourceDataTag));
+      // This should use Internals::GetIsolateForHeapSandbox, but that uses
+      // HeapObject::cast, which has a slow DCHECK that depends on the
+      // FLAG_enable_slow_asserts symbol, which isn't linked in. So use
+      // unchecked_cast.
+      Isolate* isolate = GetIsolateFromWritableObject(
+          HeapObject::unchecked_cast(Object(heap_addresses_.any_heap_pointer)));
+      uintptr_t data_address = static_cast<uintptr_t>(DecodeExternalPointer(
+          isolate, resource_data, kExternalStringResourceDataTag));
 #else
       uintptr_t data_address = static_cast<uintptr_t>(resource_data);
 #endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE ||
