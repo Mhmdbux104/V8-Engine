@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bef72bf_264f613b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-08T09:24:48Z",
+      "side": 1,
+      "message": "I\u0027ve not had time to review this just yet, but I have a top-level question. We have had plans for a while (though haven\u0027t done the necessary work to make it happen yet) to support RCS in perfetto traces to enable us to get RCS metrics from traces of users in the wild (on Stable), particularly for things like the scroll jank metric to figure out what components of V8 are contributing to scroll jank (or other perfetto trace investigations). I think we would be mostly looking for just the high-level grouping (parse/compile/javascript/C++ etc) in these investigations. Would there be a way of getting most of these savings for official release builds, but still having the ability to do some kind of lightweight RCS where we get those top-level groupings?",
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
