@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0717c7a_386c31b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-08T14:18:50Z",
+      "side": 1,
+      "message": "Thanks. Some sorting nits.",
+      "revId": "3bc30e238118a64efc448d7e953d3a0fdc0fe120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c1988e_7253da90",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-08T14:18:50Z",
+      "side": 1,
+      "message": "nit: Check sorting here.",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "3bc30e238118a64efc448d7e953d3a0fdc0fe120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77daf320_de1fa20a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-08T14:18:50Z",
+      "side": 1,
+      "message": "OK... the sorting in this file is already off. Maybe you could move the builder below by 3 places up, above fuzzilli?",
+      "range": {
+        "startLine": 388,
+        "startChar": 3,
+        "endLine": 388,
+        "endChar": 27
+      },
+      "revId": "3bc30e238118a64efc448d7e953d3a0fdc0fe120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
