@@ -33,6 +33,24 @@
       "message": "Much of this CL still changes the single `#ifdef` to the composite `#ifdef a || b` form. Why not use V8_COMPRESS_POINTERS_BOOL in all those spots, or better yet, keep the V8_COMPRESS_POINTERS define to eliminate churn?",
       "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761d0c1f_98ea58f4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-08T10:07:10Z",
+      "side": 1,
+      "message": "+1\n\nSo we would have three defines:\n- V8_COMPRESS_POINTERS\n- V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE\n- V8_COMPRESS_POINTERS_IN_SHARED_CAGE\n\nWith the following implications:\nV8_COMPRESS_POINTERS_IN_ISOLATE_CAGE \u003d\u003e V8_COMPRESS_POINTERS\nV8_COMPRESS_POINTERS_IN_SHARED_CAGE \u003d\u003e V8_COMPRESS_POINTERS",
+      "parentUuid": "89818e63_ed773ae8",
+      "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
