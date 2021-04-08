@@ -16,6 +16,23 @@
       "message": "lgtm from my side\n\nUlan, PTAL @ heap\nJakob, PTAL @ compiler and snapshot\nClemens, PTAL @ wasm",
       "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89818e63_ed773ae8",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-08T09:13:36Z",
+      "side": 1,
+      "message": "Much of this CL still changes the single `#ifdef` to the composite `#ifdef a || b` form. Why not use V8_COMPRESS_POINTERS_BOOL in all those spots, or better yet, keep the V8_COMPRESS_POINTERS define to eliminate churn?",
+      "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
