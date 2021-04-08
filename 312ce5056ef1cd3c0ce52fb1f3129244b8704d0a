@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4702e1fd_2f5bc80a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921e3a8e_0ccd3b14",
+      "range": {
+        "startLine": 558,
+        "startChar": 18,
+        "endLine": 558,
+        "endChar": 33
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68a1b268_aa923ad8",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-08T08:09:42Z",
       "side": 1,
       "message": "The style guide says we should use semicolons:\n\nhttps://google.github.io/styleguide/jsguide.html#disallowed-features-automatic-semicolon-insertion",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3a37d5_0bbf855c",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a1b268_aa923ad8",
       "range": {
         "startLine": 9,
         "startChar": 51,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbccd093_e989cf16",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5694d53b_dfcfe83d",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba20db2_eeee026a",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-04-08T08:09:42Z",
       "side": 1,
       "message": "Nit: You\u0027re mixing \" and \u0027 in this file; the coding style says \u0027 is the one to use.\n\nhttps://google.github.io/styleguide/jsguide.html#features-strings-use-single-quotes",
+      "range": {
+        "startLine": 70,
+        "startChar": 20,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4714fa8c_c7d4734d",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba20db2_eeee026a",
       "range": {
         "startLine": 70,
         "startChar": 20,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc83f99_166a2819",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f5f766_b894a78a",
+      "range": {
+        "startLine": 78,
+        "startChar": 47,
+        "endLine": 78,
+        "endChar": 48
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f697e3b9_be351855",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ff5ac3_74ae7444",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "According to the standard, calling `Error` is equivalent of calling its constructor: https://262.ecma-international.org/11.0/#sec-error-constructor",
+      "parentUuid": "f697e3b9_be351855",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d29d2c_0596bc00",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-04-08T08:09:42Z",
       "side": 1,
       "message": "It\u0027s not in defineProperty, it\u0027s inside get.\n\n(The defineProperty test I suggested was having a Proxy whose defineProperty func throws.)",
+      "range": {
+        "startLine": 182,
+        "startChar": 51,
+        "endLine": 182,
+        "endChar": 68
+      },
+      "revId": "312ce5056ef1cd3c0ce52fb1f3129244b8704d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11192cb4_73118ab5",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-04-08T09:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68d29d2c_0596bc00",
       "range": {
         "startLine": 182,
         "startChar": 51,
