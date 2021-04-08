@@ -33,6 +33,276 @@
       "message": "Just a quick note: I\u0027m on vacation and will get back to this on or around April 7.",
       "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e723602f_8b5cd2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "Looking good, generally. I have a couple of comments.\n\nI think it would be worth adding a test. Testing generated code is hard, but you could at least verify the decoding result: in a unit test (e.g. in test/unittests/wasm/module-decoder-unittest.cc, or if you prefer a new file modeled after that one), define a module (handcrafted as an array of raw bytes if necessary), decode it, and verify that module-\u003ebranch_hints has the expected contents. Be sure to include hints for at least two functions to flush out potential bugs around accessing variables after std::move()\u0027ing them ;-)\n\nYou\u0027ll have to rebase and re-upload this patch to get rid of the \"Merge Conflict\" label. To make reviewing easier, please split uploads that make changes from mere rebases by using the following workflow:\n- address comments locally, `git commit`\n- `git cl upload`, patch set description: \"addressed comments\"\n- rebase (`git pull --rebase` or whatever your preferred git workflow is)\n- `git cl upload` again, patch set description: \"rebased\"",
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03032500_52a54b21",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ceaf8d_8becfb52",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "naming nit: the proposal distinguishes \"likely taken\"/\"likely not taken\", which would map better to e.g. br_on_null (in a future extension of this prototype implementation) than \"true\"/\"false\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75215c68_3008171c",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "Are you expecting this struct to grow in the foreseeable future? If no, I\u0027d just use the enum value directly. We can always refactor things to introduce a struct when there\u0027s a need for it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8796dfe9_1eb4bcb2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "Why this condition? Isn\u0027t the decoder guaranteed to have a module_? (You can keep the {}-block so that `branch_hints_it` is locally scoped.)",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc58b73e_9a817895",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "Please put this #include into the .cc file instead. (Header files should only #include what\u0027s absolutely necessary, to keep the overall transitive hull of all #includes of all compilation units as small as possible).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea73a5f6_c3cbb50e",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "unneeded",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367b8780_2de5633e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "nit: if you replace this with `if (!inner.ok()) break;` (and a following unconditional `func_branch_hints.insert(...)`), then you can drop the `inner.ok() \u0026\u0026` part of the loop condition in line 1217.\n\nSame for lines 1239 / 1206.",
+      "range": {
+        "startLine": 1235,
+        "startChar": 10,
+        "endLine": 1235,
+        "endChar": 27
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9622206b_f415781f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "AFAICS this implementation doesn\u0027t (yet?) enforce the validation requirements described at the end of https://github.com/WebAssembly/branch-hinting/blob/master/proposals/branch-hinting/Overview.md, is that intentional?",
+      "range": {
+        "startLine": 1236,
+        "startChar": 37,
+        "endLine": 1236,
+        "endChar": 43
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597fc478_b45666c9",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "This should only be done once, after the end of the outer loop (lines 1206-1243). I think you could replace lines 1249-1252 with:\n\n  if (inner.ok()) {\n    module_-\u003ebranch_hints \u003d std::move(branch_hints);\n  }",
+      "range": {
+        "startLine": 1241,
+        "startChar": 10,
+        "endLine": 1241,
+        "endChar": 58
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f068dd12_7086c95c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "Nit: please end all comments with punctuation (e.g. a full stop).",
+      "range": {
+        "startLine": 1244,
+        "startChar": 43,
+        "endLine": 1244,
+        "endChar": 44
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23b75d4_2e09d1c8",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-08T14:53:41Z",
+      "side": 1,
+      "message": "nit: why is this needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
