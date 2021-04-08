@@ -67,6 +67,23 @@
       "message": "LGTM",
       "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453bf15f_467d52c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-08T13:37:55Z",
+      "side": 1,
+      "message": "LGTM\n\n(Adding my LGTM again as I can now give the official +1)",
+      "revId": "8e76efd8d140714f472b97628cf1290fab34b289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
