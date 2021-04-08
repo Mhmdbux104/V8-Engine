@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb09560a_095af1ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-08T13:21:30Z",
+      "side": 1,
+      "message": "As usual, ideally add a prefix on V8 main branch, e.g.:\n[infra]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "dceb3ec7db76d65eb68456b84e01374cc90ae688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c41f8e_57d9f643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-08T13:21:30Z",
+      "side": 1,
+      "message": "What about the builders.pyl change? Can you make an entry with the same as for the CI gcov builder?",
+      "revId": "dceb3ec7db76d65eb68456b84e01374cc90ae688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
