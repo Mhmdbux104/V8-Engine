@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa869a4e_ca20f44b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-08T19:54:09Z",
+      "side": 1,
+      "message": "Clemens, I think you wrote AvxHelper originally. I\u0027m adding some functionality to it to support another calling pattern (described in the description), ptal.\nBill for everything.\nPtal, thanks!",
+      "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
