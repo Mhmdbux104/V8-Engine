@@ -244,6 +244,30 @@
       },
       "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89620dd_d4a58b4c",
+        "filename": "test/mjsunit/harmony/error-cause.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-08T08:09:42Z",
+      "side": 1,
+      "message": "Looks like these 2 are still missing:\n- setter for \"cause\" somewhere in the prototype chain of the object we construct\n- a Proxy in the prototype chain of the object we construct, and defineProperty for it throws",
+      "parentUuid": "48de642d_7d3b44cf",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2fb1d4ff97d5e3ce7b3128a0ebd82945718b308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
