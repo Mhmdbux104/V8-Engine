@@ -104,6 +104,24 @@
       "parentUuid": "de4abe77_00f46423",
       "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084ac2c8_015fde29",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-08T14:57:11Z",
+      "side": 1,
+      "message": "Chatted with Igor. He\u0027s fine with keeping V8_COMPRESS_POINTERS but would prefer that it maybe move out of BUILD.gn to be less confusing.\n\nGiven Jakob and Ulan\u0027s preference to keep the three defines, I\u0027m going to abandon this CL and land the rest of the CL chain up to \"Introduce PtrComprCage\", then make a new CL that makes that define internal to V8.",
+      "parentUuid": "7ea8a569_c01c3f5a",
+      "revId": "09c352c79c0d4810f2312ed0df769af3431e9e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
