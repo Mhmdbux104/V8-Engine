@@ -80,6 +80,30 @@
       },
       "revId": "b5ba8a6dfe77a2145d164a2f48d8db589df705cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06575dd_621f2a67",
+        "filename": "test/unittests/heap/cppgc/garbage-collected-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-08T09:55:23Z",
+      "side": 1,
+      "message": "That\u0027s exactly what I meant. Right now nothing happens between the checks so they\u0027re essentially checking the same thing. I think adding something between them would make it a bit more meaningful.",
+      "parentUuid": "e34a9c71_398da2ac",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "b5ba8a6dfe77a2145d164a2f48d8db589df705cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
