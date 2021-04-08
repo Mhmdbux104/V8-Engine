@@ -138,6 +138,9 @@ transitioning javascript builtin ArrayPrototypeLastIndexOf(
   // 3. If len is 0, return -1.
   if (length == SmiConstant(0)) return SmiConstant(-1);
 
+  if (length > kMaxArrayLength) {
+    ThrowTypeError(MessageTemplate::kInvalidArrayLength);
+  }
   // Step 4 - 6.
   const from: Number = GetFromIndex(context, length, arguments);
 

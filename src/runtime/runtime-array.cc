@@ -351,6 +351,9 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
   }
 
   if (len == 0) return Smi::FromInt(-1);
+  if (len > JSArray::kMaxArrayLength)
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidArrayLength));
 
   // Let n be ? ToInteger(fromIndex). (If fromIndex is undefined, this step
   // produces the value 0.)
