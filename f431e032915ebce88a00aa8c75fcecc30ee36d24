@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf8d177_15589733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-08T09:56:45Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "f431e032915ebce88a00aa8c75fcecc30ee36d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7380de_9756a4b5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-08T09:56:45Z",
+      "side": 1,
+      "message": "I will disable the flag before landing.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 53,
+        "endLine": 1551,
+        "endChar": 57
+      },
+      "revId": "f431e032915ebce88a00aa8c75fcecc30ee36d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
