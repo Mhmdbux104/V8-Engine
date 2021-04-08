@@ -1390,6 +1390,10 @@ ArrayPrototypeSort(
 
   if (len < 2) return obj;
 
+  if (len > kMaxArrayLength) {
+    ThrowTypeError(MessageTemplate::kInvalidArrayLength);
+  }
+
   const sortState: SortState = NewSortState(obj, comparefn, len);
   ArrayTimSort(context, sortState);
 
