@@ -34,6 +34,47 @@
       "parentUuid": "08e36856_3f1313aa",
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dc5c72_c3430e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-08T07:05:51Z",
+      "side": 1,
+      "message": "With code like this:\n\nfunction sum_js(a, b) { return a + b; }\nfunction Sum() {\n    let result \u003d 0;\n    for (let i \u003d 0; i \u003c 1e8; i++) {\n        result \u003d sum_js.apply(null, [(result + i) % 999, (result - i) % 999]);\n    }\n}\n\nlet start \u003d Date.now();\nSum();\nlet end \u003d Date.now();\nprint(\"time: \" + (end-start) + \" msec.\");\n\nthe speed-up is \u003e60%, which is very good. \nI am testing with Embind, but there in most cases the target function is not a constant at compile time, so HeapObjectMatcher cannot resolve the JSFunction and SharedFunctionInfo and determine the arity.\nI wonder if there is a workaround for this.",
+      "parentUuid": "695d3136_72fe86c9",
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cab4e63_b7155ae8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-08T07:05:51Z",
+      "side": 1,
+      "message": "We only do this optimization for constant targets. We need the SharedFunctionInfo only to know the number of arguments that the function expects.\nWould it be possible to weaken this constraint?",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
