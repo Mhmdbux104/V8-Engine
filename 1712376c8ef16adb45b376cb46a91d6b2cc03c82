@@ -33,6 +33,24 @@
       "message": "The CL seems okay.\n\nDo you think there is a way how we can make sure all compilation pipelines get measured? And that we don\u0027t measure the compile time of some functions twice?",
       "revId": "1712376c8ef16adb45b376cb46a91d6b2cc03c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec30b24_392cc033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-04-08T09:03:40Z",
+      "side": 1,
+      "message": "Added a check to avoid double counting of CPU durations.",
+      "parentUuid": "8434e582_10b0e9db",
+      "revId": "1712376c8ef16adb45b376cb46a91d6b2cc03c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
