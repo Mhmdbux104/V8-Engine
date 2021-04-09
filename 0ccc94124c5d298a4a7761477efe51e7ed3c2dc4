@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f18f802_efd87f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "thanks! ptal again",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95cf1058_617a58cd",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-04-07T23:00:16Z",
       "side": 1,
       "message": "V8_UNLIKELY?",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc596354_d5002a2d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done; though in this particular location it\u0027s overkill.",
+      "parentUuid": "95cf1058_617a58cd",
       "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e88fc9_150bf631",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4969,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27271b2_c9a5cd8e",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2bec21_7a121abd",
@@ -52,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4322bc6e_736fe919",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2bec21_7a121abd",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "559f8661_d2daf543",
@@ -65,6 +136,30 @@
       "writtenOn": "2021-04-07T17:12:50Z",
       "side": 1,
       "message": "nit: can you scope the raw pointer inside a DisallowHeapAllocation no_gc;",
+      "range": {
+        "startLine": 5003,
+        "startChar": 9,
+        "endLine": 5003,
+        "endChar": 21
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850c76b6_4f5797ef",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559f8661_d2daf543",
       "range": {
         "startLine": 5003,
         "startChar": 9,
@@ -98,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19486c22_3f2ce986",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5006,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307c1e1d_e7f0eb02",
+      "range": {
+        "startLine": 5006,
+        "startChar": 19,
+        "endLine": 5006,
+        "endChar": 26
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65723b06_7df4fdc0",
@@ -115,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56995885_21f80e92",
+        "filename": "src/objects/script.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Removed shared_function_info_count, collapsed shared_function_info_hash with eval_from_shared_or_wrapped_arguments.",
+      "parentUuid": "65723b06_7df4fdc0",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec3197cd_eb6962b4",
@@ -128,6 +265,24 @@
       "writtenOn": "2021-04-07T23:00:16Z",
       "side": 1,
       "message": "The addition of ScriptContext here and elsewhere is a drive-by bugfix and not related to deduplicating SFIs, right?",
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50e909f_40f7ca3c",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "ec3197cd_eb6962b4",
       "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb35350_a1e2f995",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Ok. Btw, technically, I wouldn\u0027t even need the length, since the end of a function is unambiguous given the start postiion. I added a todo for maybe removing the length too.",
+      "parentUuid": "b89aaba3_e2f9a008",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 40
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2477341b_58768c93",
@@ -202,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb03d2d_20775f91",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2477341b_58768c93",
+      "range": {
+        "startLine": 723,
+        "startChar": 36,
+        "endLine": 723,
+        "endChar": 41
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d7af6d_92a087b3",
@@ -215,6 +418,30 @@
       "writtenOn": "2021-04-07T13:01:11Z",
       "side": 1,
       "message": "Q: Where is infos-\u003eGet(0) set?",
+      "range": {
+        "startLine": 731,
+        "startChar": 15,
+        "endLine": 731,
+        "endChar": 20
+      },
+      "revId": "0ccc94124c5d298a4a7761477efe51e7ed3c2dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291576e7_fac17a4e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T11:26:33Z",
+      "side": 1,
+      "message": "Added a comment. (Slightly undecided whether we really need to reserve index 0, but seems to be simpler to do that... surprising places might rely on it.)",
+      "parentUuid": "b3d7af6d_92a087b3",
       "range": {
         "startLine": 731,
         "startChar": 15,
