@@ -26,6 +26,8 @@
   V(_, day_string, "day")                                           \
   V(_, dayPeriod_string, "dayPeriod")                               \
   V(_, decimal_string, "decimal")                                   \
+  V(_, dialectHandling_string, "dialectHandling")                   \
+  V(_, dialectName_string, "dialectName")                           \
   V(_, endRange_string, "endRange")                                 \
   V(_, engineering_string, "engineering")                           \
   V(_, era_string, "era")                                           \
@@ -95,6 +97,7 @@
   V(_, shared_string, "shared")                                     \
   V(_, signDisplay_string, "signDisplay")                           \
   V(_, standard_string, "standard")                                 \
+  V(_, standardName_string, "standardName")                         \
   V(_, startRange_string, "startRange")                             \
   V(_, strict_string, "strict")                                     \
   V(_, style_string, "style")                                       \
