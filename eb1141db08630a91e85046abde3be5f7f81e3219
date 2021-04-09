@@ -34,6 +34,63 @@
       "parentUuid": "8bef72bf_264f613b",
       "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d448e9c6_b694bc05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-09T10:34:21Z",
+      "side": 1,
+      "message": "LG but one comment in compiler/pipeline.cc\n",
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea49ce53_64de4836",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-09T10:34:21Z",
+      "side": 1,
+      "message": "nit - isolate",
+      "range": {
+        "startLine": 948,
+        "startChar": 56,
+        "endLine": 948,
+        "endChar": 78
+      },
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb83a13f_75d627d6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-09T10:34:21Z",
+      "side": 1,
+      "message": "This also includes phase_scope and origin_scope. Couldn\u0027t we just IFDEF out then runtime_call_timer_scope in PipelineRunScope rather than IFDEFing this whole class?",
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
