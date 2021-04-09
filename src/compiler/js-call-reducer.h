@@ -23,6 +23,7 @@ namespace compiler {
 
 // Forward declarations.
 class CallFrequency;
+class CallParameters;
 class CommonOperatorBuilder;
 class CompilationDependencies;
 struct FeedbackSource;
@@ -230,6 +231,13 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                  Control control);
 
   bool IsBuiltinOrApiFunction(JSFunctionRef target_ref) const;
+
+  Reduction InlineCallWithArrayLikeOrSpread(Node* node, const CallParameters& p,
+                                            Node* target, Node* arguments_list,
+                                            Node* feedback_vector,
+                                            Node* context,
+                                            FrameState frame_state,
+                                            Effect& effect, Control control);
 
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
