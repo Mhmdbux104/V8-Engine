@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec2eb4f_ab0c3b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-09T18:22:29Z",
+      "side": 1,
+      "message": "Igor, review ping. You said \"looks good\", perhaps forgot to +1?",
+      "revId": "62ba42a0454d3f975224c626585bc6b29cd7d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
