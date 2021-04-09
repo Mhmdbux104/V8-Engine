@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61ad7d9_f3e25a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-09T16:08:20Z",
+      "side": 1,
+      "message": "Also note that this seems to have caused several percent slowdown in Liftoff compilation: https://chromeperf.appspot.com/report?sid\u003d006053162e6cf283444ebca0b829d3ef1e46003c24d05243fac49c0ede4f5c3a\u0026start_rev\u003d73799\u0026end_rev\u003d73890\n\nProbably because the total CPU duration is updated after every single compilation unit, which creates a lot of contention on that cache line. Maybe we can move this to the publishing phase, and only update the counters once per published batch?",
+      "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
