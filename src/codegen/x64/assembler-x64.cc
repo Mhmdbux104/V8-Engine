@@ -117,6 +117,27 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
     supported_ |= 1u << ATOM;
   }
 
+  // Ensure that supported cpu features make sense. E.g. it is wrong to support
+  // AVX but not SSE4_2, if we have --enable-avx and --no-enable-sse4-2, the
+  // code above would set AVX to supported, and SSE4_2 to unsupported, then the
+  // checks below will set AVX to unsupported.
+  if (!IsSupported(SSE3)) {
+    supported_ &= ~(1u << SSSE3);
+  }
+  if (!IsSupported(SSSE3)) {
+    supported_ &= ~(1u << SSE4_1);
+  }
+  if (!IsSupported(SSE4_1)) {
+    supported_ &= ~(1u << SSE4_2);
+  }
+  if (!IsSupported(SSE4_2)) {
+    supported_ &= ~(1u << AVX);
+  }
+  if (!IsSupported(AVX)) {
+    supported_ &= ~(1u << AVX2);
+    supported_ &= ~(1u << FMA3);
+  }
+
   // Set a static value on whether Simd is supported.
   // This variable is only used for certain archs to query SupportWasmSimd128()
   // at runtime in builtins using an extern ref. Other callers should use
