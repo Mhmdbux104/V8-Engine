@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458358c7_e2898c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-04-09T07:25:42Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s the `__proto__` to `[[Prototype]]` change, pretty straight-forward.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "a4ac7a1ff9ab704a046fab95a12ec0c353bb3fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
