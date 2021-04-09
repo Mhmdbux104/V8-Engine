@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4bc7ac4e_ab3ad9d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-09T14:46:29Z",
+      "side": 1,
+      "message": "Lgtm on the gn and py files and the lint pragmas. Leaving cc review to V8 owners.",
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c8397f1_6b56d438",
         "filename": "src/bigint/bigint-internal.cc",
         "patchSetId": 7
