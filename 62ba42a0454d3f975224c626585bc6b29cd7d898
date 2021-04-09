@@ -80,6 +80,30 @@
       },
       "revId": "62ba42a0454d3f975224c626585bc6b29cd7d898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa0df1b_4dafa56c",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-09T22:25:27Z",
+      "side": 1,
+      "message": "sgtm, a fully inlinable version is even simpler than you say:\n\n  #ifdef V8_HEAP_SANDBOX\n    return GetIsolateFromWritableObject(object);\n  #else\n    return nullptr;\n  #endif\n\nGetIsolateFromWritableObject already has the right fast paths from the Isolate cage case.",
+      "parentUuid": "6f32f913_f7ff2ce3",
+      "range": {
+        "startLine": 245,
+        "startChar": 21,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "62ba42a0454d3f975224c626585bc6b29cd7d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
