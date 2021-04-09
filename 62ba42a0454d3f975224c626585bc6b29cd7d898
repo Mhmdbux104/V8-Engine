@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d78b23f_b2b5639b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:17:38Z",
+      "side": 1,
+      "message": "lgtm once the last comment is addressed",
+      "revId": "62ba42a0454d3f975224c626585bc6b29cd7d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926c8930_7d741368",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-04-09T20:44:40Z",
       "side": 1,
       "message": "I think it might be better to add an inlinable v8::internal::GetIsolateForHeapSandbox() which will work via GetPtrComprCageBase() for non-shared cage case and via IsolateFromNeverReadOnlySpaceObject() otherwise and use it instead of non-fully-inlinable Internals::GetIsolateForHeapSandbox() everywhere except API headers.",
+      "range": {
+        "startLine": 245,
+        "startChar": 21,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "62ba42a0454d3f975224c626585bc6b29cd7d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f32f913_f7ff2ce3",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:17:38Z",
+      "side": 1,
+      "message": "This should be a simple change, so I\u0027ll give you preemptive lgtm to not block you until next week.",
+      "parentUuid": "926c8930_7d741368",
       "range": {
         "startLine": 245,
         "startChar": 21,
