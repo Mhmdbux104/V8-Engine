@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b51aaa_c99b8ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-09T22:08:09Z",
+      "side": 1,
+      "message": "I\u0027m trying to run v8_ios_simulator but I keep hitting \"Infra Failure: Step(\u0027build.reset XCode\u0027) (canceled) (retcode: None)\". Any idea why?",
+      "revId": "44308dbb1d111b14125bfca59e0a0505d5b2580b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
