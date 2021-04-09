@@ -2554,7 +2554,7 @@ class LiftoffCompiler {
       if (!slot.is_reg()) continue;
       spilled->entries.push_back(SpilledRegistersForInspection::Entry{
           slot.offset(), slot.reg(), slot.kind()});
-      __ RecordUsedSpillOffset(slot.offset());
+      __ RecordUsedSpillOffset(slot.offset(), is_reference(slot.kind()));
     }
     return spilled;
   }

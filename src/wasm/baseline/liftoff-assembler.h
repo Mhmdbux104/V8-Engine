@@ -554,12 +554,17 @@ class LiftoffAssembler : public TurboAssembler {
 
   // Call this method whenever spilling something, such that the number of used
   // spill slot can be tracked and the stack frame will be allocated big enough.
-  void RecordUsedSpillOffset(int offset) {
+  void RecordUsedSpillOffset(int offset, bool tagged) {
     if (offset >= max_used_spill_offset_) max_used_spill_offset_ = offset;
+    if (tagged && offset >= max_tagged_spill_offset_) {
+      max_tagged_spill_offset_ = offset;
+    }
   }
 
-  void RecordOolSpillSpaceSize(int size) {
-    if (size > ool_spill_space_size_) ool_spill_space_size_ = size;
+  void RecordOolSpillSpaceSize(int total_size, int tagged_size) {
+    ool_spill_space_size_ = std::max(ool_spill_space_size_, total_size);
+    ool_tagged_spill_space_size_ =
+        std::max(ool_tagged_spill_space_size_, tagged_size);
   }
 
   // Load parameters into the right registers / stack slots for the call.
@@ -1469,8 +1474,11 @@ class LiftoffAssembler : public TurboAssembler {
   CacheState cache_state_;
   // The maximum spill offset for slots in the value stack.
   int max_used_spill_offset_ = StaticStackFrameSize();
+  // The maximum spill offset of any reference.
+  int max_tagged_spill_offset_ = 0;
   // The amount of memory needed for register spills in OOL code.
   int ool_spill_space_size_ = 0;
+  int ool_tagged_spill_space_size_ = 0;
   LiftoffBailoutReason bailout_reason_ = kSuccess;
   const char* bailout_detail_ = nullptr;
 
