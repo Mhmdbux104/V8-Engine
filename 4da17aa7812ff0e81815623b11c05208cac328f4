@@ -34,6 +34,24 @@
       "parentUuid": "aa869a4e_ca20f44b",
       "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b0ccea_51012703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-09T08:54:26Z",
+      "side": 1,
+      "message": "I tried it, but it would indeed create a lot of duplication. Seems like there is a reason for the several layers of templates after all. So please ignore this suggestion :)",
+      "parentUuid": "0d7fe23e_9f095fff",
+      "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
