@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7791366_f474941e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-09T12:00:28Z",
+      "side": 1,
+      "message": "Thanks for sending this CL; I commented in the bug. I\u0027m not convinced we should do this.",
+      "revId": "3074c889688c7559ed949a326847917ee895d746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
