@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b925831_b364800f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-09T02:49:13Z",
+      "side": 1,
+      "message": "This cl adds a new ARCH OPCODE to the RISCV64 backend. \nIt can save the mov instruction for the \"cmp to zero then branch with the cmp condition\" instruction sequence, such as \"mv scratch_reg, zero_reg / bne src_reg, scratch_reg, lable\".\n",
+      "revId": "4b92d590175b92767d47b7116a058dcaab4ef365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
