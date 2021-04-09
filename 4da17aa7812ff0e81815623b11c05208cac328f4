@@ -16,6 +16,24 @@
       "message": "Clemens, I think you wrote AvxHelper originally. I\u0027m adding some functionality to it to support another calling pattern (described in the description), ptal.\nBill for everything.\nPtal, thanks!",
       "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7fe23e_9f095fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-09T08:30:50Z",
+      "side": 1,
+      "message": "The extension of AvxHelper LGTM. Yes, I added it ~3 years ago, but by now I am not so sure any more if I like it. It\u0027s kind of elegant, but it also adds complexity. Maybe we should try splitting the AVX_OP macro in three, to avoid the template deduction logic in the AvxHelper and instead hard-code it in the macro name. I still strongly prefer having the actual implementation in a template instead of in a macro, but we can also have that without handling three different cases in the AvxHelper.\nBut that could definitely be done in a separate CL, if you prefer to land this one first.",
+      "parentUuid": "aa869a4e_ca20f44b",
+      "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
