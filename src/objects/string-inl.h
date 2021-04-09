@@ -862,7 +862,8 @@ void ExternalString::AllocateExternalPointerEntries(Isolate* isolate) {
 }
 
 DEF_GETTER(ExternalString, resource_as_address, Address) {
-  return ReadExternalPointerField(kResourceOffset, cage_base,
+  Isolate* isolate = Internals::GetIsolateForHeapSandbox(ptr());
+  return ReadExternalPointerField(kResourceOffset, isolate,
                                   kExternalStringResourceTag);
 }
 
