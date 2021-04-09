@@ -33,6 +33,23 @@
       "message": "Some high-level comments:\n\n- thanks for sharing your prototype! This is certainly worth exploring, and it\u0027s useful to see what the code looks like.\n\n- while I\u0027m not a heap/OWNER, I agree with the concern you already expressed that the current version of this implementation is not sufficiently maintainable. Maybe this could re-use infrastructure for pointer compression? Roughly: by default, getting an Object\u0027s ptr()/address() gives the untagged pointer (i.e. with stripped JSAsan tag), and for the few places where you explicitly want to inspect the tag, there\u0027d be a separate accessor. The hope would be that most code can be oblivious to the fact that tagging is going on.\n\n- relatedly: this needs more eyes from heap/OWNERS. Maybe mlippautz?\n\n- regarding eventual landing, and running in production: I think getting some empirical data on how many issues this uncovers would be a crucial data point for making that decision. The two issues you mentioned from 2019 are a promising start! I\u0027m generally supportive of pursuing this; however I do see a two-fold cost: (1) ongoing engineering effort, as future changes to related code have to keep this mechanism in mind; and (2) runtime resources on the client (turning off pointer compression increases memory consumption by ~70%, plus you mentioned a 50% performance cost); so we would need convincing data that this provides a sufficiently large benefit to justify these costs. Deployment-wise, we could tie this to the existing ASan/DCHECK-enabled Canaries; however as of today I believe those exist only on x64. As the Apple M1 population grows, we might get more chances to deploy such builds (to small fractions of Canary users). I would be hesitant to ship this on phones. That said, fuzzers alone might provide sufficient value.\n\n- it might be interesting to build a prototype of simulator-based checks (see crbug.com/1022855#c11) as a directly competing approach, and see which finds more bugs / costs less performance / is the simpler implementation etc. (Your recollection is correct that I\u0027ve gone in that direction before; back in the Crankshaft days I added such a feature to the Lithium code generator. Of course, all that code is long gone...)",
       "revId": "078383bd5e15779e63acdfb47da704f4964f3716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e91792f_bf7307f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-09T14:52:32Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t get to this yet. Expect some noise next week.",
+      "revId": "078383bd5e15779e63acdfb47da704f4964f3716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
