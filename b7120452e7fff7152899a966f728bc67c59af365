@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a535ed_4a374482",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-09T13:50:37Z",
+      "side": 1,
+      "message": "Is this comment right? The instruction below doesn\u0027t do anything to the stack.",
+      "revId": "b7120452e7fff7152899a966f728bc67c59af365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
