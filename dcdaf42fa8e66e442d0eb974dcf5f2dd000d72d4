@@ -33,6 +33,24 @@
       "message": "Hello,\n\nThis check is failing on PPC and i\u0027m assuming it\u0027s due to liftoff not being enabled yet on our platform (return value of module_tiered_up_.back().cpu_duration_in_us is 0). Should we just skip the test for now?",
       "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50523a4_3cf94d91",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-04-09T16:29:53Z",
+      "side": 1,
+      "message": "No need for now, because the CL had to be reverted due to issues on MacOS/ARM64. I would assume that it fails in the following DCHECK though.",
+      "parentUuid": "2967c56e_5e6beadd",
+      "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
