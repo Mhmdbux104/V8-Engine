@@ -35,15 +35,23 @@ inline JSDisplayNames::Style JSDisplayNames::style() const {
 
 inline void JSDisplayNames::set_fallback(Fallback fallback) {
   DCHECK_GE(FallbackBit::kMax, fallback);
-  int hints = flags();
-  hints = FallbackBit::update(hints, fallback);
-  set_flags(hints);
+  set_flags(FallbackBit::update(flags(), fallback));
 }
 
 inline JSDisplayNames::Fallback JSDisplayNames::fallback() const {
   return FallbackBit::decode(flags());
 }
 
+inline void JSDisplayNames::set_dialect_handling(
+    DialectHandling dialect_handling) {
+  DCHECK_GE(DialectHandlingBit::kMax, fallback);
+  set_flags(DialectHandlingBit::update(flags(), dialect_handling));
+}
+
+inline JSDisplayNames::DialectHandling JSDisplayNames::dialect_handling()
+    const {
+  return DialectHandlingBit::decode(flags());
+}
 }  // namespace internal
 }  // namespace v8
 
