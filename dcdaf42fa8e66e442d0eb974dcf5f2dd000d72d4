@@ -51,6 +51,24 @@
       "parentUuid": "2967c56e_5e6beadd",
       "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8113da7b_fb97b8f2",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-09T16:32:14Z",
+      "side": 1,
+      "message": "Thanks for the information. So once it relands, platforms without liftoff support need to skip the test then.",
+      "parentUuid": "a50523a4_3cf94d91",
+      "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
