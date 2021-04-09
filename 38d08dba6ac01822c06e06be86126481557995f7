@@ -34,6 +34,97 @@
       "parentUuid": "5e9a316e_dd6bfcc5",
       "revId": "38d08dba6ac01822c06e06be86126481557995f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ba508f_609631de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:14:27Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90863e1_7827f817",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:14:27Z",
+      "side": 1,
+      "message": "How about\n  return COMPRESS_POINTERS_BOOL ? cage_base_ : kNullAddress;\nto let compiler throw away these calls completely if it accidentally happen in non-ptr-compr builds?",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d47904b_f50354ef",
+        "filename": "src/init/ptr-compr-cage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:14:27Z",
+      "side": 1,
+      "message": "Maybe \n  #ifdef V8_COMPRESS_POINTERS\nas we decided in another CL?",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630ba292_bc21a304",
+        "filename": "src/init/ptr-compr-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:14:27Z",
+      "side": 1,
+      "message": "Probably we should clear other.base_ to ensure that other.IsReserved() returns false after this move.",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bca73b_30caeda9",
+        "filename": "src/init/ptr-compr-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-09T21:14:27Z",
+      "side": 1,
+      "message": "I guess it can be EQ because we must not be able to reserve the nullptr page.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
