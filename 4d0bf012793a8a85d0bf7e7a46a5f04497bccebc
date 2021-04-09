@@ -16,6 +16,23 @@
       "message": "Nice, thanks. Still LGTM",
       "revId": "4d0bf012793a8a85d0bf7e7a46a5f04497bccebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b03c57b_37a4ac9b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-09T09:11:15Z",
+      "side": 1,
+      "message": "This is missing curly braces. And to avoid unneeded synchronization on arm hardware, this should use relaxed memory order.\nBoth also applies two lines below of course.",
+      "revId": "4d0bf012793a8a85d0bf7e7a46a5f04497bccebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
