@@ -16,6 +16,23 @@
       "message": "Also note that this seems to have caused several percent slowdown in Liftoff compilation: https://chromeperf.appspot.com/report?sid\u003d006053162e6cf283444ebca0b829d3ef1e46003c24d05243fac49c0ede4f5c3a\u0026start_rev\u003d73799\u0026end_rev\u003d73890\n\nProbably because the total CPU duration is updated after every single compilation unit, which creates a lot of contention on that cache line. Maybe we can move this to the publishing phase, and only update the counters once per published batch?",
       "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2967c56e_5e6beadd",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-09T16:21:21Z",
+      "side": 1,
+      "message": "Hello,\n\nThis check is failing on PPC and i\u0027m assuming it\u0027s due to liftoff not being enabled yet on our platform (return value of module_tiered_up_.back().cpu_duration_in_us is 0). Should we just skip the test for now?",
+      "revId": "dcdaf42fa8e66e442d0eb974dcf5f2dd000d72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
