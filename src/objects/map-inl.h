@@ -98,10 +98,12 @@ BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, is_in_retained_map_list,
                     Map::Bits3::IsInRetainedMapListBit)
 BIT_FIELD_ACCESSORS(Map, release_acquire_bit_field3, is_prototype_map,
                     Map::Bits3::IsPrototypeMapBit)
-BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, is_migration_target,
-                    Map::Bits3::IsMigrationTargetBit)
-BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, is_extensible,
-                    Map::Bits3::IsExtensibleBit)
+BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field3,
+                     relaxed_for_concurrent_marker_bit_field3,
+                     is_migration_target, Map::Bits3::IsMigrationTargetBit)
+BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field3,
+                     relaxed_for_concurrent_marker_bit_field3, is_extensible,
+                     Map::Bits3::IsExtensibleBit)
 BIT_FIELD_ACCESSORS(Map, bit_field3, may_have_interesting_symbols,
                     Map::Bits3::MayHaveInterestingSymbolsBit)
 BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, construction_counter,
@@ -327,12 +329,20 @@ Handle<Map> Map::AddMissingTransitionsForTesting(
 // TODO(solanes, v8:7790, v8:11353): Make the instance_type accessors non-atomic
 // when TSAN sees the map's store synchronization.
 InstanceType Map::instance_type() const {
-  return static_cast<InstanceType>(
-      RELAXED_READ_UINT16_FIELD(*this, kInstanceTypeOffset));
+  if (V8_CONCURRENT_MARKING_BOOL) {
+    return static_cast<InstanceType>(
+        RELAXED_READ_UINT16_FIELD(*this, kInstanceTypeOffset));
+  } else {
+    return static_cast<InstanceType>(ReadField<uint16_t>(kInstanceTypeOffset));
+  }
 }
 
 void Map::set_instance_type(InstanceType value) {
-  RELAXED_WRITE_UINT16_FIELD(*this, kInstanceTypeOffset, value);
+  if (V8_CONCURRENT_MARKING_BOOL) {
+    RELAXED_WRITE_UINT16_FIELD(*this, kInstanceTypeOffset, value);
+  } else {
+    WriteField<uint16_t>(kInstanceTypeOffset, value);
+  }
 }
 
 int Map::UnusedPropertyFields() const {
@@ -468,6 +478,14 @@ void Map::set_relaxed_bit_field(byte value) {
   RELAXED_WRITE_BYTE_FIELD(*this, kBitFieldOffset, value);
 }
 
+void Map::set_relaxed_for_concurrent_marker_bit_field(byte value) {
+  if (V8_CONCURRENT_MARKING_BOOL) {
+    return set_relaxed_bit_field(value);
+  } else {
+    return set_bit_field(value);
+  }
+}
+
 byte Map::bit_field2() const { return ReadField<byte>(kBitField2Offset); }
 
 void Map::set_bit_field2(byte value) {
@@ -488,6 +506,22 @@ uint32_t Map::relaxed_bit_field3() const {
 
 void Map::set_relaxed_bit_field3(uint32_t value) {
   RELAXED_WRITE_UINT32_FIELD(*this, kBitField3Offset, value);
+}
+
+uint32_t Map::relaxed_for_concurrent_marker_bit_field3() const {
+  if (V8_CONCURRENT_MARKING_BOOL) {
+    return relaxed_bit_field3();
+  } else {
+    return bit_field3();
+  }
+}
+
+void Map::set_relaxed_for_concurrent_marker_bit_field3(uint32_t value) {
+  if (V8_CONCURRENT_MARKING_BOOL) {
+    return set_relaxed_bit_field3(value);
+  } else {
+    return set_bit_field3(value);
+  }
 }
 
 uint32_t Map::release_acquire_bit_field3() const {

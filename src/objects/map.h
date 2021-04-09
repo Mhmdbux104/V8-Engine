@@ -247,6 +247,10 @@ class Map : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(bit_field, byte)
   // Atomic accessors, used for allowlisting legitimate concurrent accesses.
   DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field, byte)
+  // This setter calls the relaxed accessors if concurrent marking is on, or the
+  // non-atomic one if it's off. This is done to have wider TSAN coverage on the
+  // cases where it's possible.
+  DECL_PRIMITIVE_SETTER(relaxed_for_concurrent_marker_bit_field, byte)
 
   // Bit positions for |bit_field|.
   struct Bits1 {
@@ -269,6 +273,10 @@ class Map : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(bit_field3, uint32_t)
   DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field3, uint32_t)
   DECL_PRIMITIVE_ACCESSORS(release_acquire_bit_field3, uint32_t)
+  // These accessors call the relaxed accessors if concurrent marking is on, or
+  // the non-atomic ones if it's off. This is done to have wider TSAN coverage
+  // on the cases where it's possible.
+  DECL_PRIMITIVE_ACCESSORS(relaxed_for_concurrent_marker_bit_field3, uint32_t)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
