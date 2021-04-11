@@ -3269,6 +3269,93 @@ class IteratingArrayBuiltinHelper {
 
 }  // namespace
 
+// Try to inline the logic of Function.prototype.apply as a direct call to
+// the target function.
+Reduction JSCallReducer::InlineCallWithArrayLikeOrSpread(
+    Node* call, const CallParameters& p, Node* target, Node* arguments_list,
+    Node* feedback_vector, Node* context, Effect effect, Control control) {
+  DCHECK(call->opcode() == IrOpcode::kJSCallWithArrayLike ||
+         call->opcode() == IrOpcode::kJSCallWithSpread);
+
+  const int kMaxArityForOptimizedFunctionApply = 32;
+
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  HeapObjectMatcher m(target);
+  if (!m.HasResolvedValue() || !m.Ref(broker()).IsJSFunction()) {
+    return NoChange();
+  }
+  JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+  if (function.ShouldHaveBeenSerialized() && !function.serialized()) {
+    TRACE_BROKER_MISSING(broker(), "Serialize call on function " << function);
+    return NoChange();
+  }
+  if (!function.shared().has_simple_parameters()) {
+    return NoChange();
+  }
+  int arity = function.shared().internal_formal_parameter_count();
+  if (arity > kMaxArityForOptimizedFunctionApply) {
+    return NoChange();
+  }
+
+  // Try to determine the {receiver} map.
+  MapInference inference(broker(), arguments_list, effect);
+  if (!inference.HaveMaps()) {
+    return inference.NoChange();
+  }
+  MapHandles const& receiver_maps = inference.GetMaps();
+  ElementsKind elements_kind;
+  if (!CanInlineArrayIteratingBuiltin(broker(), receiver_maps,
+                                      &elements_kind)) {
+    return inference.NoChange();
+  }
+  if (!inference.RelyOnMapsViaStability(dependencies())) {
+    return inference.NoChange();
+  }
+
+  // Replaces the {arguments_list} node with a set of arguments loaded from it.
+  call->RemoveInput(JSCallNode::FirstArgumentIndex());
+
+  Node* elements = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
+      arguments_list, effect, control);
+  for (int i = 0; i < arity; i++) {
+    // Load the i-th element from the array.
+    Node* index = jsgraph()->Constant(i);
+    Node* load = effect = graph()->NewNode(
+        simplified()->LoadElement(
+            AccessBuilder::ForFixedArrayElement(elements_kind)),
+        elements, index, effect, control);
+
+    // In "holey" arrays some arguments might be missing and we pass
+    // 'undefined' instead.
+    if (IsHoleyElementsKind(elements_kind)) {
+      if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+        // May deopt for holey double elements.
+        CheckFloat64HoleMode mode = CheckFloat64HoleMode::kAllowReturnHole;
+        load = effect =
+            graph()->NewNode(simplified()->CheckFloat64Hole(mode, p.feedback()),
+                             load, effect, control);
+      } else {
+        load = effect = graph()->NewNode(
+            simplified()->ConvertTaggedHoleToUndefined(), load);
+      }
+    }
+
+    call->InsertInput(graph()->zone(), JSCallNode::ArgumentIndex(i), load);
+  }
+
+  NodeProperties::ChangeOp(
+      call, javascript()->Call(
+                JSCallNode::ArityForArgc(arity), p.frequency(), p.feedback(),
+                ConvertReceiverMode::kNullOrUndefined, p.speculation_mode(),
+                CallFeedbackRelation::kUnrelated));
+  NodeProperties::ReplaceEffectInput(call, effect);
+  return Changed(call);
+}
+
 Reduction JSCallReducer::ReduceArrayForEach(
     Node* node, const SharedFunctionInfoRef& shared) {
   IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
@@ -4639,6 +4726,25 @@ Reduction JSCallReducer::ReduceJSCallWithArrayLike(Node* node) {
   JSCallWithArrayLikeNode n(node);
   CallParameters const& p = n.Parameters();
   DCHECK_EQ(p.arity_without_implicit_args(), 1);  // The arraylike object.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list =
+        NodeProperties::GetValueInput(node, n.LastArgumentIndex());
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallWithArrayLikeOrSpread(
+          node, p, n.target(), arguments_list, n.feedback_vector(), n.context(),
+          n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSCall(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, n.LastArgumentIndex(), p.frequency(), p.feedback(),
       p.speculation_mode(), p.feedback_relation());
@@ -4648,6 +4754,24 @@ Reduction JSCallReducer::ReduceJSCallWithSpread(Node* node) {
   JSCallWithSpreadNode n(node);
   CallParameters const& p = n.Parameters();
   DCHECK_GE(p.arity_without_implicit_args(), 1);  // At least the spread.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list = n.Argument(0);
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallWithArrayLikeOrSpread(
+          node, p, n.target(), arguments_list, n.feedback_vector(), n.context(),
+          n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSCall(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, n.LastArgumentIndex(), p.frequency(), p.feedback(),
       p.speculation_mode(), p.feedback_relation());
