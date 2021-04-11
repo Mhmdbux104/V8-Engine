@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c320a89_f2b24775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222959
+      },
+      "writtenOn": "2021-04-11T03:40:31Z",
+      "side": 1,
+      "message": "As discussed in 1195977, this is a patch that will prevent any variants of CVE-2017-5030.",
+      "revId": "32d75b7bd13e7a0614ff4690e145c68cf1509e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
