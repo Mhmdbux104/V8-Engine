@@ -67,6 +67,11 @@ Ben Newman <ben@meteor.com>
 Ben Noordhuis <info@bnoordhuis.nl>
 Benjamin Tan <demoneaux@gmail.com>
 Bert Belder <bertbelder@gmail.com>
+<<<<<<< HEAD   (720176 Version 8.6.395.36)
+=======
+Brendon Tiszka <btiszka@gmail.com>
+Brice Dobry <brice.dobry@futurewei.com>
+>>>>>>> CHANGE (828435 [builtins] Harden Array.prototype.concat.)
 Burcu Dogan <burcujdogan@gmail.com>
 Caitlin Potter <caitpotter88@gmail.com>
 Craig Schlenter <craig.schlenter@gmail.com>
