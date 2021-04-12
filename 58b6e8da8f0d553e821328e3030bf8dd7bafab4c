@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1140401_321ca891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-04-12T07:40:22Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nNow that console-format-collections.js is disabled everywhere, this is good to go again.\nCL is unchanged.\n\ncheers,\nBenedikt",
+      "revId": "58b6e8da8f0d553e821328e3030bf8dd7bafab4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
