@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74ce3fc_94fe0a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-12T18:23:51Z",
+      "side": 1,
+      "message": "PTAL\nbikineev@ src/heap/*\nvictorgomes@ src/execuction/*",
+      "revId": "c7d1dca8f5ce7715acd4595f4504cc3bd96f137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
