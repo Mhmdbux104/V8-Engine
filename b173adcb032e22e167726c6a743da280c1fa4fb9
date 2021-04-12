@@ -16,6 +16,46 @@
       "message": "Added regression test and fixed typo.",
       "revId": "b173adcb032e22e167726c6a743da280c1fa4fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403c11d1_c193f665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-12T18:45:20Z",
+      "side": 1,
+      "message": "Looks good to me, but I\u0027m not an owner of this code. Perhaps you could ask marja@chromium.org to take a look.",
+      "revId": "b173adcb032e22e167726c6a743da280c1fa4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d66b67a_536aac7c",
+        "filename": "test/mjsunit/regress-10782.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-12T18:45:20Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "b173adcb032e22e167726c6a743da280c1fa4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
