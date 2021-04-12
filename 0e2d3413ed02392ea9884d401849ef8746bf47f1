@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049c9c08_bac6c4ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-04-12T06:26:38Z",
+      "side": 1,
+      "message": "Ah, yeah, the offending test console-format-collections.js was disabled on Linux, which is why the V8 CI was happy, but not on other platforms.",
+      "revId": "0e2d3413ed02392ea9884d401849ef8746bf47f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
