@@ -123,6 +123,8 @@ class FunctionTemplateInfo
   // SharedFunctionInfo or an accessor), because TF relies on immutability to
   // safely read concurrently.
   DECL_BOOLEAN_ACCESSORS(published)
+
+  DECL_PRIMITIVE_ACCESSORS(instance_type, uint8_t)
   // End flag bits ---------------------
 
   // Dispatched behavior.

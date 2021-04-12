@@ -36,6 +36,7 @@ bitfield struct FunctionTemplateInfoFlags extends uint31 {
   do_not_cache: bool: 1 bit;
   accept_any_receiver: bool: 1 bit;
   published: bool: 1 bit;
+  instance_type: uint8: 8 bit;
 }
 
 @generateCppClass
