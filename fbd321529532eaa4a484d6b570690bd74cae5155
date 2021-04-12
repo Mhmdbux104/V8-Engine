@@ -16,6 +16,23 @@
       "message": "PTAL\n\nI don\u0027t know if this is a good or even acceptable way to manipulate the GC. But this way we can reliably trigger a pretenuring decision change during compilation.",
       "revId": "fbd321529532eaa4a484d6b570690bd74cae5155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d046f1b8_1e69f0fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-04-12T12:56:20Z",
+      "side": 1,
+      "message": "Hi Hannes,\n\nit seems I broke this test when introducing FLAG_always_promote_young_mc. So in full GC we now always promote young objects into the old space, which means we don\u0027t invoke Heap::UpdateAllocationSite anymore for them. We could fix this by conditionally invoking Heap::UpdateAllocationSite when promoting young objects after the age mark. Wdyt?",
+      "revId": "fbd321529532eaa4a484d6b570690bd74cae5155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
