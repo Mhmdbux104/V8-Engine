@@ -87,6 +87,30 @@
       },
       "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b26dd1b_b01942b0",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-12T17:30:03Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/setup-heap-internal.cc;l\u003d176;drc\u003d3f8aa89e1ed445988d5b820cac217735c11eb550\nThis seems to be the only case as far as I could find",
+      "parentUuid": "a5592251_da4b4cf0",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
