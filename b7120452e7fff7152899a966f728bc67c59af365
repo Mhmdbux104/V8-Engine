@@ -16,6 +16,24 @@
       "message": "Is this comment right? The instruction below doesn\u0027t do anything to the stack.",
       "revId": "b7120452e7fff7152899a966f728bc67c59af365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5dff96c_5c099ad3",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-04-12T01:09:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a535ed_4a374482",
+      "revId": "b7120452e7fff7152899a966f728bc67c59af365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
