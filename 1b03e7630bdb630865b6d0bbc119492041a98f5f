@@ -39,6 +39,30 @@
       },
       "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87aeb38_13159477",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-12T17:01:05Z",
+      "side": 1,
+      "message": "We have three cases:\n  1. Always non-atomic (set_bit_field)\n  2. Always relaxed (set_relaxed_bit_field)\n  3. Relaxed for concurrent marking, non-relaxed\n\nIf I push it inside of set_bit_field, the concurrent marking bots will perform some accessors as relaxed when it doesn\u0027t need to.",
+      "parentUuid": "f525d134_ac453415",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
