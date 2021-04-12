@@ -2521,6 +2521,49 @@ TEST(AssemblerX64vmovups) {
   CHECK_EQ(-1.5, f.Call(1.5, -1.5));
 }
 
+TEST(CpuFeatures_ProbeImpl) {
+  // Support for a newer extension implies support for the older extensions.
+  if (CpuFeatures::IsSupported(FMA3)) {
+    CHECK(CpuFeatures::IsSupported(AVX));
+  }
+  if (CpuFeatures::IsSupported(AVX2)) {
+    CHECK(CpuFeatures::IsSupported(AVX));
+  }
+  if (CpuFeatures::IsSupported(AVX)) {
+    CHECK(CpuFeatures::IsSupported(SSE4_2));
+  }
+  if (CpuFeatures::IsSupported(SSE4_2)) {
+    CHECK(CpuFeatures::IsSupported(SSE4_1));
+  }
+  if (CpuFeatures::IsSupported(SSE4_1)) {
+    CHECK(CpuFeatures::IsSupported(SSSE3));
+  }
+  if (CpuFeatures::IsSupported(SSSE3)) {
+    CHECK(CpuFeatures::IsSupported(SSE3));
+  }
+
+  // Check the reverse, if an older extension is not supported, a newer
+  // extension cannot be supported.
+  if (!CpuFeatures::IsSupported(SSE3)) {
+    CHECK(!CpuFeatures::IsSupported(SSSE3));
+  }
+  if (!CpuFeatures::IsSupported(SSSE3)) {
+    CHECK(!CpuFeatures::IsSupported(SSE4_1));
+  }
+  if (!CpuFeatures::IsSupported(SSE4_1)) {
+    CHECK(!CpuFeatures::IsSupported(SSE4_2));
+  }
+  if (!CpuFeatures::IsSupported(SSE4_2)) {
+    CHECK(!CpuFeatures::IsSupported(AVX));
+  }
+  if (!CpuFeatures::IsSupported(AVX)) {
+    CHECK(!CpuFeatures::IsSupported(AVX2));
+  }
+  if (!CpuFeatures::IsSupported(AVX)) {
+    CHECK(!CpuFeatures::IsSupported(FMA3));
+  }
+}
+
 #undef __
 
 }  // namespace internal
