@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa116658_aa5b1932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "Can you create smaller batches of the tests?\n\nAlso, do we really need the \"basic functionality\" tests that create and destroy objects in loops? What do they add that we do not have yet?",
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04723393_d3a53e9e",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "We can never have ObjectSize() \u003d\u003d 0, so I think this should be _GT.",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44db6783_665e549f",
@@ -36,6 +76,76 @@
         "startChar": 23,
         "endLine": 54,
         "endChar": 39
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7bd67e_21c7c553",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "Maybe not in the combination as this test checks 2 things:\n- Object sizes (object-size-trait-unittest.cc)\n- Payload of an object.\n\nNot too excited about this test as I am not sure it adds anything.",
+      "parentUuid": "44db6783_665e549f",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5611114_d55bd6a2",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "Why? If you refer to the sweeper then we can just finalize sweeping.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce37770b_2e251f62",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "Not really excited about the tests that contain many loops of allocations as they try to encode various heuristics.\n\nIf we just wan to check whether we reuse memory, then a single object and 1 GC should be enough?",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 28
       },
       "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -77,6 +187,30 @@
       "writtenOn": "2021-04-12T16:57:56Z",
       "side": 1,
       "message": "These 2 tests are also tests that I thought we already had but couldn\u0027t find.\nLet me know if you where they are.",
+      "range": {
+        "startLine": 965,
+        "startChar": 23,
+        "endLine": 965,
+        "endChar": 41
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1892f829_a46a1dbe",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:12:26Z",
+      "side": 1,
+      "message": "PersistentTest.TraceStrong?",
+      "parentUuid": "f5fca756_83664fa9",
       "range": {
         "startLine": 965,
         "startChar": 23,
