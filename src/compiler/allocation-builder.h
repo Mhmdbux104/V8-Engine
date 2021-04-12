@@ -72,7 +72,8 @@ class AllocationBuilder final {
   }
 
   void FinishAndChange(Node* node) {
-    NodeProperties::SetType(allocation_, NodeProperties::GetType(node));
+    if (NodeProperties::IsTyped(node))
+      NodeProperties::SetType(allocation_, NodeProperties::GetType(node));
     node->ReplaceInput(0, allocation_);
     node->ReplaceInput(1, effect_);
     node->TrimInputCount(2);

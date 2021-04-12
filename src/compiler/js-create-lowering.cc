@@ -60,8 +60,6 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreate(node);
     case IrOpcode::kJSCreateArguments:
       return ReduceJSCreateArguments(node);
-    case IrOpcode::kJSCreateArray:
-      return ReduceJSCreateArray(node);
     case IrOpcode::kJSCreateArrayIterator:
       return ReduceJSCreateArrayIterator(node);
     case IrOpcode::kJSCreateAsyncFunctionObject:
@@ -87,8 +85,6 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreateLiteralRegExp(node);
     case IrOpcode::kJSGetTemplateObject:
       return ReduceJSGetTemplateObject(node);
-    case IrOpcode::kJSCreateEmptyLiteralArray:
-      return ReduceJSCreateEmptyLiteralArray(node);
     case IrOpcode::kJSCreateEmptyLiteralObject:
       return ReduceJSCreateEmptyLiteralObject(node);
     case IrOpcode::kJSCreateFunctionContext:
@@ -99,12 +95,22 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreateCatchContext(node);
     case IrOpcode::kJSCreateBlockContext:
       return ReduceJSCreateBlockContext(node);
-    case IrOpcode::kJSCreateGeneratorObject:
-      return ReduceJSCreateGeneratorObject(node);
-    case IrOpcode::kJSCreateObject:
-      return ReduceJSCreateObject(node);
     default:
       break;
+  }
+  if (!skip_typed_hack_) {
+    switch (node->opcode()) {
+      case IrOpcode::kJSCreateArray:
+        return ReduceJSCreateArray(node);
+      case IrOpcode::kJSCreateEmptyLiteralArray:
+        return ReduceJSCreateEmptyLiteralArray(node);
+      case IrOpcode::kJSCreateGeneratorObject:
+        return ReduceJSCreateGeneratorObject(node);
+      case IrOpcode::kJSCreateObject:
+        return ReduceJSCreateObject(node);
+      default:
+        break;
+    }
   }
   return NoChange();
 }
@@ -517,12 +523,12 @@ Reduction JSCreateLowering::ReduceNewArray(
     const SlackTrackingPrediction& slack_tracking_prediction) {
   DCHECK(node->opcode() == IrOpcode::kJSCreateArray ||
          node->opcode() == IrOpcode::kJSCreateEmptyLiteralArray);
-  DCHECK(NodeProperties::GetType(length).Is(Type::Number()));
+  //DCHECK(NodeProperties::GetType(length).Is(Type::Number()));
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
   // Determine the appropriate elements kind.
-  if (NodeProperties::GetType(length).Max() > 0.0) {
+  if (skip_typed_hack_ || NodeProperties::GetType(length).Max() > 0.0) {
     elements_kind = GetHoleyElementsKind(elements_kind);
   }
   ASSIGN_RETURN_NO_CHANGE_IF_DATA_MISSING(
