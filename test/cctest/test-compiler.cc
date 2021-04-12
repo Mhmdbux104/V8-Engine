@@ -1015,7 +1015,11 @@ TEST(DecideToPretenureDuringCompilation) {
       CHECK_EQ(new_count, (count + 1));
       site = Handle<AllocationSite>::cast(global_handles->Create(
           AllocationSite::cast(heap->allocation_sites_list())));
-      site->set_memento_found_count(memento_found_bump);
+
+      // Merge the faked pretenuring feedback.
+      Heap::PretenuringFeedbackMap feedback_map;
+      feedback_map.insert(std::make_pair(*site, memento_found_bump));
+      heap->MergeAllocationSitePretenuringFeedback(feedback_map);
 
       CompileRun("%OptimizeFunctionOnNextCall(bar);");
       CompileRun("bar(true);");
