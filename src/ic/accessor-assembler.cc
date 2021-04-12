@@ -559,7 +559,19 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
         LoadObjectField(accessor_pair, AccessorPair::kGetterOffset);
     CSA_ASSERT(this, Word32BinaryNot(IsTheHole(getter)));
 
-    exit_point->Return(Call(p->context(), getter, p->receiver()));
+    Label call_getter(this);
+    TVARIABLE(Object, receiver, p->receiver());
+    // If the receiver is the global object, replace by the global proxy.
+    GotoIf(TaggedIsSmi(receiver.value()), &call_getter);
+    GotoIfNot(InstanceTypeEqual(LoadInstanceType(CAST(p->receiver())),
+                                JS_GLOBAL_OBJECT_TYPE),
+              &call_getter);
+    receiver = LoadObjectField(CAST(p->receiver()),
+                               JSGlobalObject::kGlobalProxyOffset);
+    Goto(&call_getter);
+
+    BIND(&call_getter);
+    exit_point->Return(Call(p->context(), getter, receiver.value()));
   }
 
   BIND(&native_data_property);
