@@ -8,6 +8,7 @@
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node.h"
 #include "src/compiler/simplified-operator.h"
+#include "src/heap/heap.h"
 
 namespace v8 {
 namespace internal {
@@ -27,7 +28,9 @@ class AllocationBuilder final {
   // Primitive allocation of static size.
   void Allocate(int size, AllocationType allocation = AllocationType::kYoung,
                 Type type = Type::Any()) {
-    DCHECK_LE(size, Heap::MaxRegularHeapObjectSize(allocation));
+#if DEBUG
+    AssertValidSize(size, allocation);
+#endif
     effect_ = graph()->NewNode(
         common()->BeginRegion(RegionObservability::kNotObservable), effect_);
     allocation_ =
@@ -89,6 +92,8 @@ class AllocationBuilder final {
   Graph* graph() { return jsgraph_->graph(); }
   CommonOperatorBuilder* common() { return jsgraph_->common(); }
   SimplifiedOperatorBuilder* simplified() { return jsgraph_->simplified(); }
+
+  void AssertValidSize(int size, AllocationType allocation);
 
  private:
   JSGraph* const jsgraph_;
