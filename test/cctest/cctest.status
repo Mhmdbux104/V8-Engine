@@ -448,20 +448,22 @@
   'test-jump-table-assembler/*': [SKIP],
 
   # Liftoff is not currently supported on ppc and s390
-  'test-liftoff-*': [SKIP],
   'test-wasm-breakpoints/*' : [SKIP],
   'test-run-wasm-module/Run_WasmModule_CompilationHintsNoTiering': [SKIP],
   'test-wasm-serialization/TierDownAfterDeserialization': [SKIP],
-  'test-gc/RunWasmLiftoff*': [SKIP],
 
   # SIMD not fully implemented yet
   'test-run-wasm-simd-liftoff/*': [SKIP],
+  # Liftoff is not currently support simd
+  'test-gc/RunWasmLiftoff_RefTrivialCasts': [SKIP]
 
 }],  # 'arch == ppc or arch == ppc64 or arch == s390 or arch == s390x'
 
 ['arch == ppc64', {
   # https://crbug.com/v8/8766
   'test-bytecode-generator/WideRegisters': [SKIP],
+  'test-liftoff-*': [SKIP],
+  'test-gc/RunWasmLiftoff*': [SKIP],
 }],
 
 ##############################################################################
