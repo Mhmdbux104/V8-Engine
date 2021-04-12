@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb29cb40_f796d025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-12T14:06:13Z",
+      "side": 1,
+      "message": "Hi Sigurd, PTAL at this small optimization.\nWe already stopped when we went went past the current earliest intersection, but this additional change helps when there is no intersection and the positions array still contains the max position.",
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
