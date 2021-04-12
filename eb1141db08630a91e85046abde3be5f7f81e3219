@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f6f67e_3deb6110",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-12T14:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea49ce53_64de4836",
+      "range": {
+        "startLine": 948,
+        "startChar": 56,
+        "endLine": 948,
+        "endChar": 78
+      },
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb83a13f_75d627d6",
@@ -89,6 +113,24 @@
       "writtenOn": "2021-04-09T10:34:21Z",
       "side": 1,
       "message": "This also includes phase_scope and origin_scope. Couldn\u0027t we just IFDEF out then runtime_call_timer_scope in PipelineRunScope rather than IFDEFing this whole class?",
+      "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a764a450_b4cd98fc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-12T14:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb83a13f_75d627d6",
       "revId": "eb1141db08630a91e85046abde3be5f7f81e3219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
