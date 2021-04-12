@@ -213,6 +213,8 @@ class Map : public HeapObject {
   inline void SetConstructorFunctionIndex(int value);
   static MaybeHandle<JSFunction> GetConstructorFunction(
       Handle<Map> map, Handle<Context> native_context);
+  static base::Optional<JSFunction> GetConstructorFunctionNoHandle(
+      Map map, Context native_context);
 
   // Retrieve interceptors.
   DECL_GETTER(GetNamedInterceptor, InterceptorInfo)

@@ -59,6 +59,19 @@ MaybeHandle<JSFunction> Map::GetConstructorFunction(
   return MaybeHandle<JSFunction>();
 }
 
+// static
+base::Optional<JSFunction> Map::GetConstructorFunctionNoHandle(
+    Map map, Context native_context) {
+  DisallowGarbageCollection no_gc;
+  if (map.IsPrimitiveMap()) {
+    int const constructor_function_index = map.GetConstructorFunctionIndex();
+    if (constructor_function_index != kNoConstructorFunctionIndex) {
+      return JSFunction::cast(native_context.get(constructor_function_index));
+    }
+  }
+  return {};
+}
+
 Map Map::GetInstanceTypeMap(ReadOnlyRoots roots, InstanceType type) {
   Map map;
   switch (type) {
