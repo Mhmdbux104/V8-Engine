@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2356249_57009eb2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-12T18:48:09Z",
+      "side": 1,
+      "message": "This is the same logic for JSConstruct present in ReduceCallOrConstructWithArrayLikeOrSpread so the duplication should be removed.",
+      "range": {
+        "startLine": 3901,
+        "startChar": 7,
+        "endLine": 3901,
+        "endChar": 74
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0320da_a0115358",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5288,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-12T18:48:09Z",
+      "side": 1,
+      "message": "kAllowSpeculation? Why do we pass SpeculationMode::kDisallowSpeculation to ReduceCallOrConstructWithArrayLikeOrSpread?",
+      "range": {
+        "startLine": 5288,
+        "startChar": 45,
+        "endLine": 5288,
+        "endChar": 79
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
