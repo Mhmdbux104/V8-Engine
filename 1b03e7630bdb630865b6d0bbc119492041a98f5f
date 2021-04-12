@@ -63,6 +63,30 @@
       },
       "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5592251_da4b4cf0",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-12T17:12:17Z",
+      "side": 1,
+      "message": "Do you have an example of non-atomic access from concurrent marking? I thought all accesses are relaxed",
+      "parentUuid": "c87aeb38_13159477",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
