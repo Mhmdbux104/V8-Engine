@@ -22,6 +22,30 @@
       },
       "revId": "77e38788203f3a3e3200fbc94e3bd37cef3acb0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496b140f_a2ebdb3a",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-12T20:47:34Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "2a39c99d_d41560d7",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "77e38788203f3a3e3200fbc94e3bd37cef3acb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
