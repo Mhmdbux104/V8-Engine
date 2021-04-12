@@ -1459,8 +1459,18 @@
 }],  # variant == experimental_regexp
 
 ##############################################################################
-['variant == concurrent_inlining', {
+# Note: Turboprop variants are also part of this block because they enable
+# concurrent inlining.
+['variant == concurrent_inlining or variant == turboprop or variant == turboprop_as_toptier', {
   'concurrent-initial-prototype-change-1': [SKIP],
-}],  # variant == concurrent_inlining
+  # These test a specific optimization in TF that assumes serialization, i.e.
+  # that optimized compilation proceeds based on an outdated view of the heap
+  # and thus immediately deopts on first execution. This is no longer the case
+  # - now, we notice the changed heap state during compilation, and generate
+  # (more generic) code matching that state.
+  'compiler/concurrent-invalidate-transition-map': [SKIP],
+  'compiler/concurrent-proto-change': [SKIP],
+  'const-dict-tracking': [SKIP],
+}],  # variant == concurrent_inlining or variant == turboprop or variant == turboprop_as_toptier
 
 ]
