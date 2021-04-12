@@ -8882,6 +8882,18 @@ class V8_EXPORT Isolate {
   Local<Context> GetIncumbentContext();
 
   /**
+   * Schedules a v8::ExcpetionError with the given message.
+   * See ThrowException for more details.
+   */
+  template <int N>
+  Local<Value> ThrowError(const char (&literal)[N]) {
+    static_assert(N <= v8::String::kMaxLength, "String is too long");
+    return ThrowError(literal, N - 1);
+  }
+
+  Local<Value> ThrowError(Local<String> message);
+
+  /**
    * Schedules an exception to be thrown when returning to JavaScript.  When an
    * exception has been scheduled it is illegal to invoke any JavaScript
    * operation; the caller must return immediately and only after the exception
@@ -9639,6 +9651,8 @@ class V8_EXPORT Isolate {
 
   internal::Address* GetDataFromSnapshotOnce(size_t index);
   void ReportExternalAllocationLimitReached();
+
+  Local<Value> ThrowError(const char* message, int length);
 };
 
 class V8_EXPORT StartupData {
