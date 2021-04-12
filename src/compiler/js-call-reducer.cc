@@ -3800,6 +3800,152 @@ bool IsCallWithArrayLikeOrSpread(Node* node) {
 
 }  // namespace
 
+// Try to inline the logic of a call with array-like or spread as a direct call
+// to the target function.
+Reduction JSCallReducer::InlineCallOrConstructWithArrayLikeOrSpread(
+    Node* call, const CallFrequency& call_frequency,
+    const FeedbackSource feedback_source, SpeculationMode speculation_mode,
+    Node* target, Node* arguments_list, Effect effect, Control control) {
+  DCHECK(IsCallOrConstructWithArrayLike(call) ||
+         IsCallOrConstructWithSpread(call));
+
+  const int kMaxArityForOptimizedFunctionApply = 32;
+
+  if (speculation_mode == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  HeapObjectMatcher m(target);
+  if (!m.HasResolvedValue() || !m.Ref(broker()).IsJSFunction()) {
+    return NoChange();
+  }
+  JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+  if (function.ShouldHaveBeenSerialized() && !function.serialized()) {
+    TRACE_BROKER_MISSING(broker(), "Serialize call on function " << function);
+    return NoChange();
+  }
+  if (!function.shared().has_simple_parameters()) {
+    return NoChange();
+  }
+  int arity = function.shared().internal_formal_parameter_count();
+  if (arity > kMaxArityForOptimizedFunctionApply) {
+    return NoChange();
+  }
+
+  // Try to determine the {receiver} map.
+  MapInference inference(broker(), arguments_list, effect);
+  if (!inference.HaveMaps()) {
+    return inference.NoChange();
+  }
+  MapHandles const& receiver_maps = inference.GetMaps();
+  ElementsKind elements_kind;
+  if (!CanInlineArrayIteratingBuiltin(broker(), receiver_maps,
+                                      &elements_kind)) {
+    return inference.NoChange();
+  }
+  if (!inference.RelyOnMapsViaStability(dependencies())) {
+    return inference.NoChange();
+  }
+
+  // Replaces the {arguments_list} node with a set of arguments loaded from it.
+  call->RemoveInput(JSCallOrConstructNode::FirstArgumentIndex());
+
+  Node* elements = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSObjectElements()),
+      arguments_list, effect, control);
+  for (int i = 0; i < arity; i++) {
+    // Load the i-th element from the array.
+    Node* index = jsgraph()->Constant(i);
+    Node* load = effect = graph()->NewNode(
+        simplified()->LoadElement(
+            AccessBuilder::ForFixedArrayElement(elements_kind)),
+        elements, index, effect, control);
+
+    // In "holey" arrays some arguments might be missing and we pass
+    // 'undefined' instead.
+    if (IsHoleyElementsKind(elements_kind)) {
+      if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+        // May deopt for holey double elements.
+        CheckFloat64HoleMode mode = CheckFloat64HoleMode::kAllowReturnHole;
+        load = effect = graph()->NewNode(
+            simplified()->CheckFloat64Hole(mode, feedback_source), load, effect,
+            control);
+      } else {
+        load = effect = graph()->NewNode(
+            simplified()->ConvertTaggedHoleToUndefined(), load);
+      }
+    }
+
+    call->InsertInput(graph()->zone(), JSCallOrConstructNode::ArgumentIndex(i),
+                      load);
+  }
+
+  if (IsCallWithArrayLikeOrSpread(call)) {
+    NodeProperties::ChangeOp(
+        call, javascript()->Call(
+                  JSCallNode::ArityForArgc(arity), call_frequency,
+                  feedback_source, ConvertReceiverMode::kNullOrUndefined,
+                  speculation_mode, CallFeedbackRelation::kUnrelated));
+    NodeProperties::ReplaceEffectInput(call, effect);
+  } else {
+    NodeProperties::ChangeOp(
+        call, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
+                                      call_frequency, feedback_source));
+    NodeProperties::ReplaceEffectInput(call, effect);
+
+    JSConstructNode n(call);
+    Node* new_target = n.new_target();
+    FrameState frame_state = n.frame_state();
+    Node* context = n.context();
+
+    // Check whether the given new target value is a constructor function. The
+    // replacement {JSConstruct} operator only checks the passed target value
+    // but relies on the new target value to be implicitly valid.
+    Node* check =
+        graph()->NewNode(simplified()->ObjectIsConstructor(), new_target);
+    Node* check_branch =
+        graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
+    Node* check_fail = graph()->NewNode(common()->IfFalse(), check_branch);
+    Node* check_throw = check_fail = graph()->NewNode(
+        javascript()->CallRuntime(Runtime::kThrowTypeError, 2),
+        jsgraph()->Constant(static_cast<int>(MessageTemplate::kNotConstructor)),
+        new_target, context, frame_state, effect, check_fail);
+    control = graph()->NewNode(common()->IfTrue(), check_branch);
+    NodeProperties::ReplaceControlInput(call, control);
+
+    // Rewire potential exception edges.
+    Node* on_exception = nullptr;
+    if (NodeProperties::IsExceptionalCall(call, &on_exception)) {
+      // Create appropriate {IfException}  and {IfSuccess} nodes.
+      Node* if_exception =
+          graph()->NewNode(common()->IfException(), check_throw, check_fail);
+      check_fail = graph()->NewNode(common()->IfSuccess(), check_fail);
+
+      // Join the exception edges.
+      Node* merge =
+          graph()->NewNode(common()->Merge(2), if_exception, on_exception);
+      Node* ephi = graph()->NewNode(common()->EffectPhi(2), if_exception,
+                                    on_exception, merge);
+      Node* phi =
+          graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                           if_exception, on_exception, merge);
+      ReplaceWithValue(on_exception, phi, ephi, merge);
+      merge->ReplaceInput(1, on_exception);
+      ephi->ReplaceInput(1, on_exception);
+      phi->ReplaceInput(1, on_exception);
+    }
+
+    // The above %ThrowTypeError runtime call is an unconditional throw,
+    // making it impossible to return a successful completion in this case. We
+    // simply connect the successful completion to the graph end.
+    Node* throw_node =
+        graph()->NewNode(common()->Throw(), check_throw, check_fail);
+    NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
+  }
+
+  return Changed(call);
+}
+
 Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     Node* node, int arraylike_or_spread_index, CallFrequency const& frequency,
     FeedbackSource const& feedback, SpeculationMode speculation_mode,
@@ -4639,6 +4785,25 @@ Reduction JSCallReducer::ReduceJSCallWithArrayLike(Node* node) {
   JSCallWithArrayLikeNode n(node);
   CallParameters const& p = n.Parameters();
   DCHECK_EQ(p.arity_without_implicit_args(), 1);  // The arraylike object.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list =
+        NodeProperties::GetValueInput(node, n.LastArgumentIndex());
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallOrConstructWithArrayLikeOrSpread(
+          node, p.frequency(), p.feedback(), p.speculation_mode(), n.target(),
+          arguments_list, n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSCall(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, n.LastArgumentIndex(), p.frequency(), p.feedback(),
       p.speculation_mode(), p.feedback_relation());
@@ -4648,6 +4813,24 @@ Reduction JSCallReducer::ReduceJSCallWithSpread(Node* node) {
   JSCallWithSpreadNode n(node);
   CallParameters const& p = n.Parameters();
   DCHECK_GE(p.arity_without_implicit_args(), 1);  // At least the spread.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list = n.Argument(0);
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallOrConstructWithArrayLikeOrSpread(
+          node, p.frequency(), p.feedback(), p.speculation_mode(), n.target(),
+          arguments_list, n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSCall(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, n.LastArgumentIndex(), p.frequency(), p.feedback(),
       p.speculation_mode(), p.feedback_relation());
@@ -5062,6 +5245,25 @@ Reduction JSCallReducer::ReduceJSConstructWithArrayLike(Node* node) {
   ConstructParameters const& p = n.Parameters();
   const int arraylike_index = n.LastArgumentIndex();
   DCHECK_EQ(n.ArgumentCount(), 1);  // The arraylike object.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list =
+        NodeProperties::GetValueInput(node, n.LastArgumentIndex());
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallOrConstructWithArrayLikeOrSpread(
+          node, p.frequency(), p.feedback(), SpeculationMode::kAllowSpeculation,
+          n.target(), arguments_list, n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSConstruct(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, arraylike_index, p.frequency(), p.feedback(),
       SpeculationMode::kDisallowSpeculation, CallFeedbackRelation::kRelated);
@@ -5072,6 +5274,25 @@ Reduction JSCallReducer::ReduceJSConstructWithSpread(Node* node) {
   ConstructParameters const& p = n.Parameters();
   const int spread_index = n.LastArgumentIndex();
   DCHECK_GE(n.ArgumentCount(), 1);  // At least the spread.
+
+  if (FLAG_turbo_optimize_apply) {
+    // If the call is already inlined into some other function it is already
+    // optimized in {ReduceCallOrConstructWithArrayLikeOrSpread}, so we don't
+    // need to do anything here.
+    Node* arguments_list =
+        NodeProperties::GetValueInput(node, n.LastArgumentIndex());
+    if (!OperatorProperties::HasFrameStateInput(arguments_list->op()) ||
+        !FrameState{NodeProperties::GetFrameStateInput(arguments_list)}
+             .has_outer_frame_state()) {
+      Reduction reduction = InlineCallOrConstructWithArrayLikeOrSpread(
+          node, p.frequency(), p.feedback(), SpeculationMode::kAllowSpeculation,
+          n.target(), arguments_list, n.effect(), n.control());
+      if (reduction.Changed()) {
+        return reduction.FollowedBy(ReduceJSConstruct(reduction.replacement()));
+      }
+    }
+  }
+
   return ReduceCallOrConstructWithArrayLikeOrSpread(
       node, spread_index, p.frequency(), p.feedback(),
       SpeculationMode::kDisallowSpeculation, CallFeedbackRelation::kRelated);
