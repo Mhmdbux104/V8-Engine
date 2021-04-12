@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920fffdf_8c63098f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-12T11:38:50Z",
+      "side": 1,
+      "message": "PTAL\n\nI don\u0027t know if this is a good or even acceptable way to manipulate the GC. But this way we can reliably trigger a pretenuring decision change during compilation.",
+      "revId": "fbd321529532eaa4a484d6b570690bd74cae5155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
