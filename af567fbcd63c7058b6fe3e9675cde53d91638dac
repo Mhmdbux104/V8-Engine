@@ -16,6 +16,23 @@
       "message": "Fixed copyright date",
       "revId": "af567fbcd63c7058b6fe3e9675cde53d91638dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374f267e_4dffedce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2021-04-12T19:00:07Z",
+      "side": 1,
+      "message": "Hi Marja.\n\nCan you take a look at this fix for bug 10782?",
+      "revId": "af567fbcd63c7058b6fe3e9675cde53d91638dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
