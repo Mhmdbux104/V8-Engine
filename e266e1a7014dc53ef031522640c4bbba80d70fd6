@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a980e36_16a3b141",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-12T11:47:44Z",
+      "side": 1,
+      "message": "I would propose to change these checks to completely ignore flags, and only check CPU features. Then afterwards you look at flags and disable the respective feature plus all \"higher\" features. That would be a no-op in the default configuration, because all flags are true by default. Any false flag would disable a range of features.\n\nWouldn\u0027t that be easier to reason about?",
+      "revId": "e266e1a7014dc53ef031522640c4bbba80d70fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
