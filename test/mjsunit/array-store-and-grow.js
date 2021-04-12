@@ -238,8 +238,7 @@ assertEquals(0.5, array_store_1([], 0, 0.5));
 })();
 
 
-// Now verify that a polymorphic store (non-growing) IC when crankshafted WILL
-// deopt if you pass an element out of bounds.
+// Now verify that a polymorphic store (non-growing) IC won't deopt if you pass an element out of bounds.
 (function() {
   function f(o, k, v) {
     o[k] = v;
@@ -262,6 +261,6 @@ assertEquals(0.5, array_store_1([], 0, 0.5));
   // is a dictionary mode prototype on the prototype chain. Therefore, if
   // v8_dict_property_const_tracking is enabled, the optimized code only
   // contains a call to the IC handler and doesn't get deopted.
-  assertEquals(%IsDictPropertyConstTrackingEnabled(), isOptimized(f));
+  assertTrue(isOptimized(f));
   %ClearFunctionFeedback(f);
 })();
