@@ -50,6 +50,24 @@
       "message": "And thanks for the contribution! 😊\n\nQ: Did you sign the CLA already? (You mentioned this is your first CL).\nhttps://v8.dev/docs/contribute",
       "revId": "c5d172fa8c88747476cfe1c8c77be4a6339baab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833abab5_cf61b2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222959
+      },
+      "writtenOn": "2021-04-12T06:57:20Z",
+      "side": 1,
+      "message": "Yep CLA has been signed. Excited to be a committer 😊",
+      "parentUuid": "8ed08251_3e8d9419",
+      "revId": "c5d172fa8c88747476cfe1c8c77be4a6339baab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
