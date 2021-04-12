@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c24a0e3_c784012e",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-12T17:19:24Z",
+      "side": 1,
+      "message": "Good suggestion, that makes it easier to reason about. Fixed, ptal.",
+      "parentUuid": "ebde7483_1e338c0f",
+      "revId": "e266e1a7014dc53ef031522640c4bbba80d70fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e7a3e55_e45195f5",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e685dd1_497e0e67",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-12T17:19:24Z",
+      "side": 1,
+      "message": "I missed this, this line should be removed.",
+      "parentUuid": "8e7a3e55_e45195f5",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "e266e1a7014dc53ef031522640c4bbba80d70fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf0cdac5_20bc1921",
@@ -89,6 +131,30 @@
       "writtenOn": "2021-04-12T12:45:40Z",
       "side": 1,
       "message": "Calling the IsSupported methods in the upper section here is redundant now due to the logic below. Maybe the logic below is enough.",
+      "range": {
+        "startLine": 103,
+        "startChar": 40,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "e266e1a7014dc53ef031522640c4bbba80d70fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eef4623_6c92f488",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-12T17:19:24Z",
+      "side": 1,
+      "message": "I\u0027m abusing that `IsSupported(AVX)` does the `cpu.has_avx() \u0026\u0026 cpu.has_osxsave() \u0026\u0026 and OSHasAVXSupport()` check for us here, to avoid repeating this those checks here. I can see how that\u0027s confusing, let me inline those checks to make it explicit (or add a comment stating so.)",
+      "parentUuid": "bf0cdac5_20bc1921",
       "range": {
         "startLine": 103,
         "startChar": 40,
