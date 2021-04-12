@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c054b88_2dec6be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:17:51Z",
+      "side": 1,
+      "message": "lgtm w/ questions",
+      "revId": "a3e18940380887fed6c22de7a3e0acf0ab2ec40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdff6dfc_d2ad28d9",
+        "filename": "src/compiler/allocation-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:17:51Z",
+      "side": 1,
+      "message": "Why is this outlined? IS it to avoid creating an allocation-builder-inl.h file?",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "a3e18940380887fed6c22de7a3e0acf0ab2ec40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87038ff1_7232759c",
+        "filename": "src/compiler/allocation-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:17:51Z",
+      "side": 1,
+      "message": "Where do we need this? AllocationType is part of globals.h if you want that.",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "a3e18940380887fed6c22de7a3e0acf0ab2ec40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1837e0_271bcdea",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-12T17:17:51Z",
+      "side": 1,
+      "message": "While we can certainly do this, is it still needed? You outlined the call above behind the DEBUG macro.",
+      "range": {
+        "startLine": 1390,
+        "startChar": 41,
+        "endLine": 1390,
+        "endChar": 65
+      },
+      "revId": "a3e18940380887fed6c22de7a3e0acf0ab2ec40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
