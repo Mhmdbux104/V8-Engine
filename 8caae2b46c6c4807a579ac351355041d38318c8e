@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d7f606_ec1af29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-12T15:58:30Z",
+      "side": 1,
+      "message": "Looking good, thanks! Could you please also add a regression test? If you look in the directory test/mjsunit, you\u0027ll see a bunch of tests named regress-***.js. You could follow that naming convention to add regress-10782.js, where you can add some JS code which would fail without this change. If you search for \u0027assertThrows\u0027, you\u0027ll find many other examples of testing that an exception is thrown when it should be.",
+      "revId": "8caae2b46c6c4807a579ac351355041d38318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f2b987_59b123f0",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-04-12T15:58:30Z",
+      "side": 1,
+      "message": "nit: \u0027change\u0027",
+      "range": {
+        "startLine": 3376,
+        "startChar": 38,
+        "endLine": 3376,
+        "endChar": 44
+      },
+      "revId": "8caae2b46c6c4807a579ac351355041d38318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
