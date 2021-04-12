@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3639ae8_c3d3e90c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-12T13:26:47Z",
+      "side": 1,
+      "message": "I realized that I am able to change the commit message. This is fixed.",
+      "parentUuid": "76c3b42a_a2958d2d",
+      "revId": "b35ef3e68ef2e03c2b4099d73cab2e50b8fc3608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c87b2a57_55358e5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-09T14:02:32Z",
       "side": 1,
       "message": "Isn\u0027t only input register 0 valid for this opcode? I think left should be zero_reg and right should be input register 0.",
+      "revId": "b35ef3e68ef2e03c2b4099d73cab2e50b8fc3608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2697c63_80407975",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-12T13:26:47Z",
+      "side": 1,
+      "message": "Looks like this is fixed",
+      "parentUuid": "c87b2a57_55358e5c",
       "revId": "b35ef3e68ef2e03c2b4099d73cab2e50b8fc3608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
