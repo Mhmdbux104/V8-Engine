@@ -16,6 +16,29 @@
       "message": "Georg, Ulan PTAL\nNote that I ran the no-cm TSAN bot and it is green.\n\nWilling to bikeshed the name: \"for_concurrent_marker\" explains it well but I am not sure if it\u0027s a bit verbose.",
       "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f525d134_ac453415",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-12T16:30:57Z",
+      "side": 1,
+      "message": "How about pushing the \"if\" inside \"set_bit_field\" similar to \"instance_type\"?",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
