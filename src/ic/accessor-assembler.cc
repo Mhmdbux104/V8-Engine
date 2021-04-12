@@ -2151,7 +2151,7 @@ void AccessorAssembler::EmitElementLoad(
       Comment("typed elements");
       // Check if buffer has been detached.
       TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(CAST(object));
-      GotoIf(IsDetachedBuffer(buffer), miss);
+      GotoIf(IsDetachedBuffer(buffer), out_of_bounds);
 
       // Bounds check.
       TNode<UintPtrT> length = LoadJSTypedArrayLength(CAST(object));

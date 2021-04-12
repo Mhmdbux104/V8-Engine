@@ -1318,26 +1318,9 @@ bool CanCache(Handle<Object> receiver, InlineCacheState state) {
   return !receiver->IsAccessCheckNeeded() && !receiver->IsJSPrimitiveWrapper();
 }
 
-bool IsOutOfBoundsAccess(Handle<Object> receiver, size_t index) {
-  size_t length;
-  if (receiver->IsJSArray()) {
-    length = JSArray::cast(*receiver).length().Number();
-  } else if (receiver->IsJSTypedArray()) {
-    length = JSTypedArray::cast(*receiver).length();
-  } else if (receiver->IsJSObject()) {
-    length = JSObject::cast(*receiver).elements().length();
-  } else if (receiver->IsString()) {
-    length = String::cast(*receiver).length();
-  } else {
-    return false;
-  }
-  return index >= length;
-}
-
 KeyedAccessLoadMode GetLoadMode(Isolate* isolate, Handle<Object> receiver,
                                 size_t index) {
-  if (IsOutOfBoundsAccess(receiver, index)) {
-    DCHECK(receiver->IsHeapObject());
+  if (receiver->IsHeapObject()) {
     Handle<Map> receiver_map(Handle<HeapObject>::cast(receiver)->map(),
                              isolate);
     if (AllowConvertHoleElementToUndefined(isolate, receiver_map)) {
@@ -2133,16 +2116,15 @@ bool MayHaveTypedArrayInPrototypeChain(Handle<JSObject> object) {
 }
 
 KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver, size_t index) {
-  bool oob_access = IsOutOfBoundsAccess(receiver, index);
   // Don't consider this a growing store if the store would send the receiver to
   // dictionary mode.
   bool allow_growth =
-      receiver->IsJSArray() && oob_access && index <= JSArray::kMaxArrayIndex &&
+      receiver->IsJSArray() && index <= JSArray::kMaxArrayIndex &&
       !receiver->WouldConvertToSlowElements(static_cast<uint32_t>(index));
   if (allow_growth) {
     return STORE_AND_GROW_HANDLE_COW;
   }
-  if (receiver->map().has_typed_array_elements() && oob_access) {
+  if (receiver->map().has_typed_array_elements()) {
     return STORE_IGNORE_OUT_OF_BOUNDS;
   }
   return receiver->elements().IsCowArray() ? STORE_HANDLE_COW : STANDARD_STORE;

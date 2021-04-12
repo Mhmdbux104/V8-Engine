@@ -120,7 +120,7 @@ function test_base_for_dictionary_map(a, base, condition) {
   }
 }
 
-// Test that we deopt on failed bounds checks.
+// Test that we don't deopt on failed bounds checks.
 var dictionary_map_array = new Int32Array(128);
 test_base_for_dictionary_map(dictionary_map_array, 5, true);
 %PrepareFunctionForOptimization(test_base_for_dictionary_map);
@@ -129,7 +129,7 @@ test_base_for_dictionary_map(dictionary_map_array, 5, false);
 test_base_for_dictionary_map(dictionary_map_array, 6, false);
 %OptimizeFunctionOnNextCall(test_base_for_dictionary_map);
 test_base_for_dictionary_map(dictionary_map_array, -2, true);
-assertUnoptimized(test_base_for_dictionary_map);
+assertOptimized(test_base_for_dictionary_map);
 
 function test_base_for_oob(a, base, condition) {
   a[base + 1] = 1;
