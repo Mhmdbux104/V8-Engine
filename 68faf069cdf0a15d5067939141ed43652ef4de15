@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addc9be4_12481595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-12T17:20:11Z",
+      "side": 1,
+      "message": "Sorry, my latest PS missed actually checking the flags, updating...",
+      "revId": "68faf069cdf0a15d5067939141ed43652ef4de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
