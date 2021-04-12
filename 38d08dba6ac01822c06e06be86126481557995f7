@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b038c3e1_24e39f27",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-12T15:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90863e1_7827f817",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d47904b_f50354ef",
@@ -83,6 +101,24 @@
       "writtenOn": "2021-04-09T21:14:27Z",
       "side": 1,
       "message": "Maybe \n  #ifdef V8_COMPRESS_POINTERS\nas we decided in another CL?",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d92f2b4_08a1e233",
+        "filename": "src/init/ptr-compr-cage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-12T15:38:31Z",
+      "side": 1,
+      "message": "Good catch, forgot to run the sed script through this CL.",
+      "parentUuid": "1d47904b_f50354ef",
       "revId": "38d08dba6ac01822c06e06be86126481557995f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b629d66f_573239bf",
+        "filename": "src/init/ptr-compr-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-12T15:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "630ba292_bc21a304",
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5bca73b_30caeda9",
@@ -117,6 +171,30 @@
       "writtenOn": "2021-04-09T21:14:27Z",
       "side": 1,
       "message": "I guess it can be EQ because we must not be able to reserve the nullptr page.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "38d08dba6ac01822c06e06be86126481557995f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ffb27f_0aede6a4",
+        "filename": "src/init/ptr-compr-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-12T15:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bca73b_30caeda9",
       "range": {
         "startLine": 44,
         "startChar": 11,
