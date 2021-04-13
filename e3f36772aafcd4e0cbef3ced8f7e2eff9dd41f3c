@@ -16,6 +16,23 @@
       "message": "Hi Deepti, ptal, thanks!",
       "revId": "e3f36772aafcd4e0cbef3ced8f7e2eff9dd41f3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597f818d_bbfd6482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-04-13T21:41:43Z",
+      "side": 1,
+      "message": "Ooops, using the mask is good. Lgtm.",
+      "revId": "e3f36772aafcd4e0cbef3ced8f7e2eff9dd41f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
