@@ -349,6 +349,7 @@ class SystemTest(unittest.TestCase):
           'dcheck_always_on\n'
           'msan\n'
           'no_i18n\n'
+          'third_party_heap\n'
           'tsan\n'
           'ubsan_vptr\n'
           'webassembly\n'
