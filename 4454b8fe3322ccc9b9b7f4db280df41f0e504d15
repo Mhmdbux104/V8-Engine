@@ -123,6 +123,23 @@
       "parentUuid": "c35b6711_c6b71cb6",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4704d649_505758a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-13T17:38:51Z",
+      "side": 1,
+      "message": "Hi Deepti and Zhi,\n\nI have another question on this change. After this CL V8 crashes on platforms without Simd support while trying to run Simd tests. Crash includes a segmentation fault on x64 and an illegal instruction on ppc. You can check it by manually setting `SupportsWasmSimd128()` output to false.\n\nIs there a place to use `CheckHardwareSupportsSimd` and gracefully abort execution?\n\nAbort does happen on a debug builds under `NativeModule::AddCompiledCode \u003e DCHECK(result.succeeded());`\nbut was wondering if release builds could have a similar behaviour instead of crashing.\n",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
