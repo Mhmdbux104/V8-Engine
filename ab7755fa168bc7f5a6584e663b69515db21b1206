@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33035a9b_fd2168c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "\u003e I\u0027ll keep the next batches smaller.\n\nI\u0027d remove the workload-like tests from this CL (see below) to just get the actual unit tests in.\n\n\u003e I think we\u0027re missing higher-level tests that simulate actual usage and verify that everything works well together.\n\nUnit tests should be relatively small and self-contained. I think doing a GC is certainly within scope. Sometimes allocating objects in a loop is also necessary to create certain state but that should already be avoided.\n\nI don\u0027t think we should generally emulate workloads in our unit tests.\n\nAs for the two mentioned tests: How about we move them to workloads-unittest.cc? Then they are at least contained. They still feel way too large.",
+      "parentUuid": "4b351d38_f733d520",
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04723393_d3a53e9e",
         "filename": "src/heap/cppgc/heap-page.h",
         "patchSetId": 1
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "I agree that we can drop the object size part of the test (even though it\u0027s not exactly the same), but I\u0027m not sure about the rest (i.e. payload).\n\nI can\u0027t find a test that just allocates an object and doesn\u0027t do anything else.\nI think we should have to clearly indicate if/when MakeGarbageCollected breaks.\nI think this test serves that purpose.\nI thought we already had that kind of test, but I couldn\u0027t find one.\nIf it exists, do you know where it is?",
       "parentUuid": "fd7bd67e_21c7c553",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64c0897_9054f433",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "I don\u0027t think we have such a test. I would then name it accordingly \"MakeGarbageCollectedPreservesPayload\" and remove the object size part as that\u0027s already covered somewhere else.",
+      "parentUuid": "42ca1461_f82375ff",
       "range": {
         "startLine": 54,
         "startChar": 23,
@@ -290,6 +332,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b61f38ec_70afcb1a",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 934,
+        "startChar": 6,
+        "endLine": 934,
+        "endChar": 18
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ff0519_9dd5cffd",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "init at field decl list?",
+      "range": {
+        "startLine": 938,
+        "startChar": 38,
+        "endLine": 938,
+        "endChar": 39
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6aaaa0_792d4c8f",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 953,
+        "startChar": 6,
+        "endLine": 953,
+        "endChar": 24
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5fca756_83664fa9",
         "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
         "patchSetId": 1
@@ -361,6 +472,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c09d07e6_27c17c5a",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "Doing a GC is definitely within our unit testing scope.\n\nNaming suggestion: PersistentRetainsObject",
+      "parentUuid": "b7977b75_94af14ba",
+      "range": {
+        "startLine": 965,
+        "startChar": 23,
+        "endLine": 965,
+        "endChar": 41
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053d1db9_edeafa8c",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "Naming suggestion: ObjectReclaimedAfterClearedPersistent",
+      "range": {
+        "startLine": 985,
+        "startChar": 23,
+        "endLine": 985,
+        "endChar": 44
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dac76305_f77559ab",
         "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
         "patchSetId": 1
@@ -372,6 +530,30 @@
       "writtenOn": "2021-04-12T16:57:56Z",
       "side": 1,
       "message": "The above tests checks the reuse of lazily swept memory.\nThis one looks at finalization.\nSimilar but not the same.",
+      "range": {
+        "startLine": 329,
+        "startChar": 20,
+        "endLine": 329,
+        "endChar": 43
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4441dfa_6b6fad67",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dac76305_f77559ab",
       "range": {
         "startLine": 329,
         "startChar": 20,

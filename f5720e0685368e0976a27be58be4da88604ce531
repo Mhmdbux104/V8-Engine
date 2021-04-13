@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f195f232_7a199518",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcd4440_5a6836cc",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf714bf8_e50d8965",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "Our unit tests create new heaps, so this is not needed.",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efc59b7_f6994178",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "You are not chaining Persistent handles, are you? In that case a regular PreciseGC() should suffice.",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 20
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c477a69_ab980b52",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "The tests create empty heaps, so this could really be a single allocation.",
+      "range": {
+        "startLine": 332,
+        "startChar": 22,
+        "endLine": 332,
+        "endChar": 26
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78626ded_2b40537d",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-13T09:04:37Z",
+      "side": 1,
+      "message": "Same here, single allocation should work.",
+      "range": {
+        "startLine": 341,
+        "startChar": 22,
+        "endLine": 341,
+        "endChar": 27
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
