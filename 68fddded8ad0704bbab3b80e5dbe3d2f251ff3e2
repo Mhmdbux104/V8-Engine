@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "86810b46_fa11521b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-13T12:34:19Z",
+      "side": 1,
+      "message": "nit: We usually use something like [fastcall] for related CLs.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "311e0037_49e64b38",
@@ -72,6 +95,30 @@
       "side": 1,
       "message": "I added this unused argument intentionally so that you can use it without breaking an API surface in the future when you add more data members, which may potentially  require a v8::Isolate*.  Maybe I\u0027m a little too nervous about the API compatibility.",
       "parentUuid": "a0413330_9f016476",
+      "range": {
+        "startLine": 330,
+        "startChar": 58,
+        "endLine": 330,
+        "endChar": 65
+      },
+      "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb078e68_61bf58b6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-13T12:34:19Z",
+      "side": 1,
+      "message": "Thank you, this makes sense to me. Other `New` methods on the API do take v8::Isolate*, so if we want to instantiate them as part of this struct, the Isolate argument will be useful indeed.",
+      "parentUuid": "4875c0ff_82d940c9",
       "range": {
         "startLine": 330,
         "startChar": 58,
