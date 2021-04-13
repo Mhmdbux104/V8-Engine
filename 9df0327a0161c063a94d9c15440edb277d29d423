@@ -33,6 +33,24 @@
       "message": "I missed this in my review, but see error here:\n\n```\n../../src/compiler/backend/riscv64/code-generator-riscv64.cc:2270:12: error: no matching member function for call to \u0027Slt\u0027\n__ Slt(result, right, left);\n```",
       "revId": "9df0327a0161c063a94d9c15440edb277d29d423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41851561_8c1ab3b9",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-13T05:40:55Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "3a88cd2c_31016f08",
+      "revId": "9df0327a0161c063a94d9c15440edb277d29d423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
