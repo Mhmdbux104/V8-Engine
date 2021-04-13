@@ -18,6 +18,97 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521227ab_8aa2b4e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "LGTM with some nits, and one question.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90964b79_411b35ac",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "Technically, these conditions are redundant now, because they will also be implied by the new checks below. Not sure if it increases or reduces readability though if we remove them. Just wanted to point it out :)",
+      "range": {
+        "startLine": 148,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1035b4ee_c04fe61d",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea3198b_0dc695cd",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "Is it correct that this checks for AVX and not AVX2?",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556ed23e_6dc03166",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "Same comments also apply here of course.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc1d155_76648510",
@@ -37,6 +128,40 @@
         "endLine": 99,
         "endChar": 23
       },
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8bdbb1_59e5b1bb",
+        "filename": "test/cctest/test-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "nit: These checks could use CHECK_IMPLIES for readability.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa7eb1a_9193715f",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-13T08:09:48Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
