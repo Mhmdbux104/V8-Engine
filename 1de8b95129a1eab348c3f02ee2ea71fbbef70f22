@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab957e90_f5f0ae7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-04-13T13:03:09Z",
+      "side": 1,
+      "message": "Thanks for reviewing. the comment is dropped.",
+      "revId": "1de8b95129a1eab348c3f02ee2ea71fbbef70f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
