@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d880fede_ad89f539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-13T07:12:49Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc1d155_76648510",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-13T07:12:49Z",
+      "side": 1,
+      "message": "Optional nit: Maybe it\u0027s structurally more readable if this condition and the one below are nested in the one above. Then the marked part could be dropped. Also in the other file.",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
