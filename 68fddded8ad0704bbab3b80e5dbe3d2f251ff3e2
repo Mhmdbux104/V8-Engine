@@ -56,6 +56,30 @@
       },
       "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4875c0ff_82d940c9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2021-04-13T11:45:08Z",
+      "side": 1,
+      "message": "I added this unused argument intentionally so that you can use it without breaking an API surface in the future when you add more data members, which may potentially  require a v8::Isolate*.  Maybe I\u0027m a little too nervous about the API compatibility.",
+      "parentUuid": "a0413330_9f016476",
+      "range": {
+        "startLine": 330,
+        "startChar": 58,
+        "endLine": 330,
+        "endChar": 65
+      },
+      "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
