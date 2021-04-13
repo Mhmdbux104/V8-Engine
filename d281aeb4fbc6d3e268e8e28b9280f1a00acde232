@@ -16,6 +16,23 @@
       "message": "Hey Ulan,\n\nRemoving deprecated API method after grace period, red-only CL.\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "d281aeb4fbc6d3e268e8e28b9280f1a00acde232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822b747c_30e1dcc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-13T09:07:26Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d281aeb4fbc6d3e268e8e28b9280f1a00acde232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
