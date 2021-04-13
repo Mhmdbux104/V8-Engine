@@ -16,6 +16,46 @@
       "message": "Hi Sigurd, PTAL at this small optimization.\nWe already stopped when we went went past the current earliest intersection, but this additional change helps when there is no intersection and the positions array still contains the max position.",
       "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b756579b_312d1f2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-04-13T08:04:42Z",
+      "side": 1,
+      "message": "LGTM with a question. I read through the bug: Is this really giving us a lot of performance?",
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddb036b_87a356cf",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-04-13T08:04:42Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether this should be \u003c ? IIRC then range-\u003eEnd() is exclusive, i.e. not part of the range, if so, \u003c\u003d seems correct.",
+      "range": {
+        "startLine": 3962,
+        "startChar": 24,
+        "endLine": 3962,
+        "endChar": 26
+      },
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
