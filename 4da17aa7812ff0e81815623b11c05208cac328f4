@@ -70,6 +70,23 @@
       "parentUuid": "47b0ccea_51012703",
       "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b2d040_5378bc1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:56:06Z",
+      "side": 1,
+      "message": "Hi Bill, ptal, thanks!",
+      "revId": "4da17aa7812ff0e81815623b11c05208cac328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
