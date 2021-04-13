@@ -16,6 +16,52 @@
       "message": "next one, ptal\n\nsample crashes: https://ci.chromium.org/ui/p/chromium/builders/try/mac-rel/652325/test-results?q\u003d",
       "revId": "cb89e257d04a0a5e461ebb29aa6243d5b4227aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c415f9_87678f09",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-13T12:55:21Z",
+      "side": 1,
+      "message": "let\u0027s stick with the Maybe\u003cbool\u003e here, this is not immediately obvious what the result type is.",
+      "range": {
+        "startLine": 4083,
+        "startChar": 4,
+        "endLine": 4083,
+        "endChar": 8
+      },
+      "revId": "cb89e257d04a0a5e461ebb29aa6243d5b4227aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e30076_6cc6627c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-13T12:55:21Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 4105,
+        "startChar": 4,
+        "endLine": 4105,
+        "endChar": 8
+      },
+      "revId": "cb89e257d04a0a5e461ebb29aa6243d5b4227aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
