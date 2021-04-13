@@ -33,6 +33,23 @@
       "message": "let\u0027s wait for the iOS builder to recover.",
       "revId": "44308dbb1d111b14125bfca59e0a0505d5b2580b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3842e28a_5eca43bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-13T08:18:47Z",
+      "side": 1,
+      "message": "revising my last comment, let\u0027s go ahead and land, given that the ios simulator isn\u0027t used very often.",
+      "revId": "44308dbb1d111b14125bfca59e0a0505d5b2580b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
