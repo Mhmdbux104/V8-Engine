@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf2069a_c3f6946a",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-13T14:21:16Z",
+      "side": 1,
+      "message": "This comment needs clarification. It is unclear what is \"according to the wasm-spec\". My understanding of the spec is that if src is a NaN, then the result should be src, not the canonical NaN. This change also affects the code below.",
+      "revId": "60137bb1786af5a17647998994b2e5714c61d860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
