@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b351d38_f733d520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "I\u0027ll keep the next batches smaller.\n\nWe have a lot of unittests that check specific small parts of the GC.\nI think we\u0027re missing higher-level tests that simulate actual usage and verify that everything works well together.\nGCHeapTest.BasicFunctionality and GCHeapTest.Transition occupy that slot in my opinion.",
+      "parentUuid": "fa116658_aa5b1932",
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04723393_d3a53e9e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-12T17:12:26Z",
       "side": 1,
       "message": "We can never have ObjectSize() \u003d\u003d 0, so I think this should be _GT.",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688fbef0_8d099225",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04723393_d3a53e9e",
       "range": {
         "startLine": 214,
         "startChar": 4,
@@ -107,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42ca1461_f82375ff",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "I agree that we can drop the object size part of the test (even though it\u0027s not exactly the same), but I\u0027m not sure about the rest (i.e. payload).\n\nI can\u0027t find a test that just allocates an object and doesn\u0027t do anything else.\nI think we should have to clearly indicate if/when MakeGarbageCollected breaks.\nI think this test serves that purpose.\nI thought we already had that kind of test, but I couldn\u0027t find one.\nIf it exists, do you know where it is?",
+      "parentUuid": "fd7bd67e_21c7c553",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5611114_d55bd6a2",
         "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
         "patchSetId": 1
@@ -118,6 +184,30 @@
       "writtenOn": "2021-04-12T17:12:26Z",
       "side": 1,
       "message": "Why? If you refer to the sweeper then we can just finalize sweeping.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f31b42a_ba541613",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "This was blindly copied over from blink. We don\u0027t need this comment anymore.",
+      "parentUuid": "f5611114_d55bd6a2",
       "range": {
         "startLine": 79,
         "startChar": 2,
@@ -141,6 +231,30 @@
       "writtenOn": "2021-04-12T17:12:26Z",
       "side": 1,
       "message": "Not really excited about the tests that contain many loops of allocations as they try to encode various heuristics.\n\nIf we just wan to check whether we reuse memory, then a single object and 1 GC should be enough?",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735ab796_ef35915d",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "Done. I rewrote the test.",
+      "parentUuid": "ce37770b_2e251f62",
       "range": {
         "startLine": 81,
         "startChar": 18,
@@ -211,6 +325,30 @@
       "side": 1,
       "message": "PersistentTest.TraceStrong?",
       "parentUuid": "f5fca756_83664fa9",
+      "range": {
+        "startLine": 965,
+        "startChar": 23,
+        "endLine": 965,
+        "endChar": 41
+      },
+      "revId": "ab7755fa168bc7f5a6584e663b69515db21b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7977b75_94af14ba",
+        "filename": "test/unittests/heap/cppgc/persistent-family-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-13T08:14:57Z",
+      "side": 1,
+      "message": "The diff the way I see it, and what I didn\u0027t like about existing tests, is that they directly access the region and interact with it explicitly (by calling Trace).\nThese tests are closer to the usage, where we just allocate a Persistent and run a GC. That is closer to user code, so I think the diff is meaningful.\nThe existing test doesn\u0027t verify, for example, that running a GC traces the region (e.g. tracing the region traces the Persistent but does a GC trace the region?). Obviously this is covered by other tests that use Persistent and a GC, but this is a minimal test for that which will be a clear indication as to what exactly broke if this breaks.",
+      "parentUuid": "1892f829_a46a1dbe",
       "range": {
         "startLine": 965,
         "startChar": 23,
