@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ce0dfa_8e2d0016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-04-13T13:54:21Z",
+      "side": 1,
+      "message": "Igor, PTAL.\n\nThanks,\nMythri",
+      "revId": "ee2b9fe89cd4a9b4819ab5655a3c9ca9dcca425e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
