@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "068c3992_6526bf36",
+        "filename": "test/mjsunit/regress-10782.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2021-04-13T15:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21e6225_17367e2b",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 2
+      },
+      "revId": "af567fbcd63c7058b6fe3e9675cde53d91638dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d9c3a48_3ecb064c",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de54995_7fee67df",
+        "filename": "test/mjsunit/regress-10782.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2021-04-13T15:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9c3a48_3ecb064c",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "af567fbcd63c7058b6fe3e9675cde53d91638dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42b6883_2638e2d5",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-04-13T13:14:16Z",
       "side": 1,
       "message": "You could assert which error it is:\nassertThrows(f, TypeError);",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "af567fbcd63c7058b6fe3e9675cde53d91638dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286778e8_96b3c809",
+        "filename": "test/mjsunit/regress-10782.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2021-04-13T15:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42b6883_2638e2d5",
       "range": {
         "startLine": 11,
         "startChar": 0,
