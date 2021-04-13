@@ -16,6 +16,23 @@
       "message": "PTAL (I\u0027m already api and d8 owner, might make sense to add me here as well)",
       "revId": "4cab5830849979ba45726e45abd1082befe7cede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53135f1e_93e1f241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-04-13T13:37:43Z",
+      "side": 1,
+      "message": "LGTM. Do you mind also removing me? Thanks :)",
+      "revId": "4cab5830849979ba45726e45abd1082befe7cede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
