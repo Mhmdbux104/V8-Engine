@@ -16,6 +16,46 @@
       "message": "Would you review this patch?\n",
       "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca15d75_b46d557c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-13T11:40:37Z",
+      "side": 1,
+      "message": "LGTM % unused parameter, thank you!\n\nToon, could you PTAL at this change as well, as I\u0027m not an owner of include/? Thanks!",
+      "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0413330_9f016476",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-13T11:40:37Z",
+      "side": 1,
+      "message": "This seems unused, should we have the method take no arguments instead?",
+      "range": {
+        "startLine": 330,
+        "startChar": 58,
+        "endLine": 330,
+        "endChar": 65
+      },
+      "revId": "68fddded8ad0704bbab3b80e5dbe3d2f251ff3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
