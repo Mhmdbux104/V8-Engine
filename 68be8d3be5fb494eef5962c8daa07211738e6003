@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce47c27_8594fa64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-13T10:23:56Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4422fc6_79d53dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-13T10:23:56Z",
+      "side": 1,
+      "message": "It actually saves 10s on my machine for the bug\u0027s test case (out of 1min3s total). Profiling shows that FindFreeRegistersForRange and ForwardStateTo take up most of the time, and the reasons seems to be that there is an unusually large number of inactive live ranges.\nI\u0027m also curious to see if this affects other benchmarks, but in any case we shouldn\u0027t expect any regression from this change.",
+      "parentUuid": "b756579b_312d1f2c",
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ddb036b_87a356cf",
@@ -48,6 +83,30 @@
       "writtenOn": "2021-04-13T08:04:42Z",
       "side": 1,
       "message": "I\u0027m wondering whether this should be \u003c ? IIRC then range-\u003eEnd() is exclusive, i.e. not part of the range, if so, \u003c\u003d seems correct.",
+      "range": {
+        "startLine": 3962,
+        "startChar": 24,
+        "endLine": 3962,
+        "endChar": 26
+      },
+      "revId": "68be8d3be5fb494eef5962c8daa07211738e6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ff1f99_022c09da",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-13T10:23:56Z",
+      "side": 1,
+      "message": "Yes, End() is exclusive AFAIK too so this should be correct.",
+      "parentUuid": "4ddb036b_87a356cf",
       "range": {
         "startLine": 3962,
         "startChar": 24,
