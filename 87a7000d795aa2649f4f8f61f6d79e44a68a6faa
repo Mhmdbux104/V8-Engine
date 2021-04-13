@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36bc144_3ef12a46",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "I took Michael\u0027s suggestion to nest this inside the above AVX check, I think it makes it more readable and clear.",
+      "parentUuid": "90964b79_411b35ac",
+      "range": {
+        "startLine": 148,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1035b4ee_c04fe61d",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-04-13T08:09:48Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f76325e_bd492ad9",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1035b4ee_c04fe61d",
       "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d4f9f0_1ee12aa0",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Yup, check for AVX is correct.\nIf you are interested in why FMA3, you can read a bit more about the history here https://en.wikipedia.org/wiki/FMA_instruction_set#History :)",
+      "parentUuid": "aea3198b_0dc695cd",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556ed23e_6dc03166",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-04-13T08:09:48Z",
       "side": 1,
       "message": "Same comments also apply here of course.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18eec994_d169e24c",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556ed23e_6dc03166",
       "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dd41d5_2737759e",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Good suggestion, changed this.",
+      "parentUuid": "4fc1d155_76648510",
+      "range": {
+        "startLine": 98,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8bdbb1_59e5b1bb",
@@ -149,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9893aaf_38662d38",
+        "filename": "test/cctest/test-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8bdbb1_59e5b1bb",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faa7eb1a_9193715f",
@@ -162,6 +282,24 @@
       "writtenOn": "2021-04-13T08:09:48Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136fde52_a7e40959",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-13T20:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa7eb1a_9193715f",
       "revId": "87a7000d795aa2649f4f8f61f6d79e44a68a6faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
