@@ -16,6 +16,23 @@
       "message": "Hi, it\u0027s seems that we left an unused variable in `GetSharedFunctionInfoForScript()` 😊\n\nThe correspond change is:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/980944/4/src/compiler.cc#b1686",
       "revId": "e0cd2e6cd13a788a9f254b8b609907113765d986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a745f93_f6692f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-04-13T12:28:47Z",
+      "side": 1,
+      "message": "Nice catch. LGTM. Thanks!",
+      "revId": "e0cd2e6cd13a788a9f254b8b609907113765d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
