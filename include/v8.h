@@ -8882,6 +8882,16 @@ class V8_EXPORT Isolate {
   Local<Context> GetIncumbentContext();
 
   /**
+   * Schedules a v8::Exception::Error with the given message.
+   * See ThrowException for more details.
+   */
+  template <int N>
+  Local<Value> ThrowError(const char (&literal)[N]) {
+    return ThrowError(String::NewFromUtf8Literal(this, literal));
+  }
+  Local<Value> ThrowError(Local<String> message);
+
+  /**
    * Schedules an exception to be thrown when returning to JavaScript.  When an
    * exception has been scheduled it is illegal to invoke any JavaScript
    * operation; the caller must return immediately and only after the exception
