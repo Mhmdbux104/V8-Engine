@@ -11,7 +11,8 @@ namespace compiler {
 
 // PPC-specific opcodes that specify which assembly sequence to emit.
 // Most opcodes specify a single instruction.
-#define TARGET_ARCH_OPCODE_LIST(V)   \
+
+#define PPC_COMMON_OPCODE_LIST(V)    \
   V(PPC_Peek)                        \
   V(PPC_Sync)                        \
   V(PPC_And)                         \
@@ -120,18 +121,13 @@ namespace compiler {
   V(PPC_LoadWordU16)                 \
   V(PPC_LoadWordS32)                 \
   V(PPC_LoadWordU32)                 \
-  V(PPC_LoadWord64)                  \
   V(PPC_LoadFloat32)                 \
   V(PPC_LoadDouble)                  \
-  V(PPC_LoadSimd128)                 \
-  V(PPC_LoadReverseSimd128RR)        \
   V(PPC_StoreWord8)                  \
   V(PPC_StoreWord16)                 \
   V(PPC_StoreWord32)                 \
-  V(PPC_StoreWord64)                 \
   V(PPC_StoreFloat32)                \
   V(PPC_StoreDouble)                 \
-  V(PPC_StoreSimd128)                \
   V(PPC_ByteRev32)                   \
   V(PPC_ByteRev64)                   \
   V(PPC_CompressSigned)              \
@@ -140,58 +136,71 @@ namespace compiler {
   V(PPC_AtomicStoreUint8)            \
   V(PPC_AtomicStoreUint16)           \
   V(PPC_AtomicStoreWord32)           \
-  V(PPC_AtomicStoreWord64)           \
   V(PPC_AtomicLoadUint8)             \
   V(PPC_AtomicLoadUint16)            \
   V(PPC_AtomicLoadWord32)            \
-  V(PPC_AtomicLoadWord64)            \
   V(PPC_AtomicExchangeUint8)         \
   V(PPC_AtomicExchangeUint16)        \
   V(PPC_AtomicExchangeWord32)        \
-  V(PPC_AtomicExchangeWord64)        \
   V(PPC_AtomicCompareExchangeUint8)  \
   V(PPC_AtomicCompareExchangeUint16) \
   V(PPC_AtomicCompareExchangeWord32) \
-  V(PPC_AtomicCompareExchangeWord64) \
   V(PPC_AtomicAddUint8)              \
   V(PPC_AtomicAddUint16)             \
   V(PPC_AtomicAddUint32)             \
-  V(PPC_AtomicAddUint64)             \
   V(PPC_AtomicAddInt8)               \
   V(PPC_AtomicAddInt16)              \
   V(PPC_AtomicAddInt32)              \
-  V(PPC_AtomicAddInt64)              \
   V(PPC_AtomicSubUint8)              \
   V(PPC_AtomicSubUint16)             \
   V(PPC_AtomicSubUint32)             \
-  V(PPC_AtomicSubUint64)             \
   V(PPC_AtomicSubInt8)               \
   V(PPC_AtomicSubInt16)              \
   V(PPC_AtomicSubInt32)              \
-  V(PPC_AtomicSubInt64)              \
   V(PPC_AtomicAndUint8)              \
   V(PPC_AtomicAndUint16)             \
   V(PPC_AtomicAndUint32)             \
-  V(PPC_AtomicAndUint64)             \
   V(PPC_AtomicAndInt8)               \
   V(PPC_AtomicAndInt16)              \
   V(PPC_AtomicAndInt32)              \
-  V(PPC_AtomicAndInt64)              \
   V(PPC_AtomicOrUint8)               \
   V(PPC_AtomicOrUint16)              \
   V(PPC_AtomicOrUint32)              \
-  V(PPC_AtomicOrUint64)              \
   V(PPC_AtomicOrInt8)                \
   V(PPC_AtomicOrInt16)               \
   V(PPC_AtomicOrInt32)               \
-  V(PPC_AtomicOrInt64)               \
   V(PPC_AtomicXorUint8)              \
   V(PPC_AtomicXorUint16)             \
   V(PPC_AtomicXorUint32)             \
-  V(PPC_AtomicXorUint64)             \
   V(PPC_AtomicXorInt8)               \
   V(PPC_AtomicXorInt16)              \
   V(PPC_AtomicXorInt32)              \
+  V(PPC_StoreCompressTagged)         \
+  V(PPC_LoadDecompressTaggedSigned)  \
+  V(PPC_LoadDecompressTaggedPointer) \
+  V(PPC_LoadDecompressAnyTagged)
+
+#if V8_TARGET_ARCH_PPC64
+#define TARGET_ARCH_OPCODE_LIST(V)   \
+  PPC_COMMON_OPCODE_LIST(V)          \
+  V(PPC_LoadWord64)                  \
+  V(PPC_LoadSimd128)                 \
+  V(PPC_LoadReverseSimd128RR)        \
+  V(PPC_StoreWord64)                 \
+  V(PPC_StoreSimd128)                \
+  V(PPC_AtomicStoreWord64)           \
+  V(PPC_AtomicLoadWord64)            \
+  V(PPC_AtomicExchangeWord64)        \
+  V(PPC_AtomicCompareExchangeWord64) \
+  V(PPC_AtomicAddUint64)             \
+  V(PPC_AtomicAddInt64)              \
+  V(PPC_AtomicSubUint64)             \
+  V(PPC_AtomicSubInt64)              \
+  V(PPC_AtomicAndUint64)             \
+  V(PPC_AtomicAndInt64)              \
+  V(PPC_AtomicOrUint64)              \
+  V(PPC_AtomicOrInt64)               \
+  V(PPC_AtomicXorUint64)             \
   V(PPC_AtomicXorInt64)              \
   V(PPC_F64x2Splat)                  \
   V(PPC_F64x2ExtractLane)            \
@@ -422,11 +431,10 @@ namespace compiler {
   V(PPC_S128Store8Lane)              \
   V(PPC_S128Store16Lane)             \
   V(PPC_S128Store32Lane)             \
-  V(PPC_S128Store64Lane)             \
-  V(PPC_StoreCompressTagged)         \
-  V(PPC_LoadDecompressTaggedSigned)  \
-  V(PPC_LoadDecompressTaggedPointer) \
-  V(PPC_LoadDecompressAnyTagged)
+  V(PPC_S128Store64Lane)
+#else  // !V8_TARGET_ARCH_PPC64
+#define TARGET_ARCH_OPCODE_LIST(V) PPC_COMMON_OPCODE_LIST(V)
+#endif
 
 // Addressing modes represent the "shape" of inputs to an instruction.
 // Many instructions support multiple addressing modes. Addressing modes

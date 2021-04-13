@@ -926,8 +926,18 @@ bool Simulator::OverflowFrom(int32_t alu_out, int32_t left, int32_t right,
 }
 
 static void decodeObjectPair(ObjectPair* pair, intptr_t* x, intptr_t* y) {
+#if V8_HOST_ARCH_64_BIT
   *x = static_cast<intptr_t>(pair->x);
   *y = static_cast<intptr_t>(pair->y);
+#else
+#if V8_TARGET_BIG_ENDIAN
+  *x = static_cast<int32_t>(*pair >> 32);
+  *y = static_cast<int32_t>(*pair);
+#else
+  *x = static_cast<int32_t>(*pair);
+  *y = static_cast<int32_t>(*pair >> 32);
+#endif
+#endif
 }
 
 // Calls into the V8 runtime.
@@ -3686,6 +3696,42 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
       set_d_register_from_double(frt, frt_val);
       return;
     }
+    case FRE:
+    case FRES: {
+      int frt = instr->RTValue();
+      int frb = instr->RBValue();
+      double frb_val = get_double_from_d_register(frb);
+      double frt_val = 1.0 / frb_val;
+      if (opcode == FRES) {
+        frt_val = static_cast<double>(static_cast<float>(frt_val));
+      }
+      set_d_register_from_double(frt, frt_val);
+      return;
+    }
+    case FRSQRTE:
+    case FRSQRTES: {
+      int frt = instr->RTValue();
+      int frb = instr->RBValue();
+      double frb_val = get_double_from_d_register(frb);
+      double frt_val;
+      if (frb_val > 0.0 && !isinf(frb_val)) {
+        // Fast Inverse Square Root should be close enough
+        double temp = bit_cast<double>(0x5fe6eb50c7b537a9 -
+                                       (bit_cast<uint64_t>(frb_val) >> 1));
+        frt_val = temp * (1.5 - frb_val * 0.5 * temp * temp);
+      } else if (frb_val < 0.0) {
+        frt_val = NAN;
+      } else {
+        // For the remaining possible inputs of -0, +0, +inf, and NaN,
+        // the result should be -inf, +inf, +0, or NaN respectively
+        frt_val = 1.0 / frb_val;
+      }
+      if (opcode == FRSQRTES) {
+        frt_val = static_cast<double>(static_cast<float>(frt_val));
+      }
+      set_d_register_from_double(frt, frt_val);
+      return;
+    }
 
 #if V8_TARGET_ARCH_PPC64
     case RLDICL: {
@@ -3888,6 +3934,7 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
       condition_reg_ = static_cast<int32_t>(get_register(rs));
       break;
     }
+#if V8_TARGET_ARCH_PPC64
     // Vector instructions.
     case LVX: {
       DECODE_VX_INSTRUCTION(vrt, ra, rb, T)
@@ -4893,6 +4940,7 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
 #undef FOR_EACH_LANE
 #undef DECODE_VX_INSTRUCTION
 #undef GET_ADDRESS
+#endif  // V8_TARGET_ARCH_PPC64
     default: {
       UNIMPLEMENTED();
       break;

@@ -456,8 +456,10 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
   if (FLAG_enable_embedded_constant_pool && constant_pool) {
     ConstantPoolEntry::Access access;
     if (IsConstantPoolLoadStart(pc, &access)) {
-      Memory<Address>(target_constant_pool_address_at(
-          pc, constant_pool, access, ConstantPoolEntry::INTPTR)) = target;
+      base::WriteTargetEndianValue(
+          target_constant_pool_address_at(pc, constant_pool, access,
+                                          ConstantPoolEntry::INTPTR),
+          target);
       return;
     }
   }
@@ -489,10 +491,10 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     instr1 |= itarget & kImm16Mask;
     itarget = itarget >> 16;
 
-    *p = instr1;
-    *(p + 1) = instr2;
-    *(p + 3) = instr4;
-    *(p + 4) = instr5;
+    instr_at_put(pc, instr1);
+    instr_at_put(pc + kInstrSize, instr2);
+    instr_at_put(pc + 3 * kInstrSize, instr4);
+    instr_at_put(pc + 4 * kInstrSize, instr5);
     if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
       FlushInstructionCache(p, 5 * kInstrSize);
     }
@@ -506,8 +508,8 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     instr2 &= ~kImm16Mask;
     instr2 |= lo_word;
 
-    *p = instr1;
-    *(p + 1) = instr2;
+    instr_at_put(pc, instr1);
+    instr_at_put(pc + kInstrSize, instr2);
     if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
       FlushInstructionCache(p, 2 * kInstrSize);
     }

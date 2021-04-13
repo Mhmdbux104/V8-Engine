@@ -17,7 +17,7 @@
 #include "src/execution/arm64/frame-constants-arm64.h"
 #elif V8_TARGET_ARCH_S390X
 #include "src/execution/s390/frame-constants-s390.h"
-#elif V8_TARGET_ARCH_PPC64
+#elif V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
 #include "src/execution/ppc/frame-constants-ppc.h"
 #elif V8_TARGET_ARCH_RISCV64
 #include "src/execution/riscv64/frame-constants-riscv64.h"

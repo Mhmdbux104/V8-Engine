@@ -188,6 +188,11 @@ void InstructionSelector::VisitLoad(Node* node) {
     case MachineRepresentation::kWord16:
       opcode = load_rep.IsSigned() ? kPPC_LoadWordS16 : kPPC_LoadWordU16;
       break;
+#if !V8_TARGET_ARCH_PPC64
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
+    case MachineRepresentation::kTaggedPointer:  // Fall through.
+    case MachineRepresentation::kTagged:         // Fall through.
+#endif
     case MachineRepresentation::kWord32:
       opcode = kPPC_LoadWordU32;
       break;
@@ -200,6 +205,7 @@ void InstructionSelector::VisitLoad(Node* node) {
 #else
       UNREACHABLE();
 #endif
+#if V8_TARGET_ARCH_PPC64
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:
       opcode = kPPC_LoadDecompressTaggedSigned;
@@ -224,6 +230,10 @@ void InstructionSelector::VisitLoad(Node* node) {
       // Vectors do not support MRI mode, only MRR is available.
       mode = kNoImmediate;
       break;
+#else
+    case MachineRepresentation::kWord64:
+    case MachineRepresentation::kSimd128:  // Fall through.
+#endif
     case MachineRepresentation::kNone:
       UNREACHABLE();
   }
@@ -345,16 +355,28 @@ void InstructionSelector::VisitStore(Node* node) {
       case MachineRepresentation::kTaggedPointer:  // Fall through.
       case MachineRepresentation::kTagged:
         mode = kInt16Imm_4ByteAligned;
+#if V8_TARGET_ARCH_PPC64
         opcode = kPPC_StoreCompressTagged;
+#else
+        opcode = kPPC_StoreWord32;
+#endif
         break;
       case MachineRepresentation::kWord64:
+#if V8_TARGET_ARCH_PPC64
         opcode = kPPC_StoreWord64;
         mode = kInt16Imm_4ByteAligned;
+#else
+        UNREACHABLE();
+#endif
         break;
       case MachineRepresentation::kSimd128:
+#if V8_TARGET_ARCH_PPC64
         opcode = kPPC_StoreSimd128;
         // Vectors do not support MRI mode, only MRR is available.
         mode = kNoImmediate;
+#else
+        UNREACHABLE();
+#endif
         break;
       case MachineRepresentation::kNone:
         UNREACHABLE();
@@ -918,7 +940,9 @@ void InstructionSelector::VisitWord64Sar(Node* node) {
 
 void InstructionSelector::VisitWord32Rol(Node* node) { UNREACHABLE(); }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitWord64Rol(Node* node) { UNREACHABLE(); }
+#endif
 
 // TODO(mbrandy): Absorb logical-and into rlwinm?
 void InstructionSelector::VisitWord32Ror(Node* node) {
@@ -983,11 +1007,17 @@ void InstructionSelector::VisitWord32ReverseBytes(Node* node) {
        g.UseRegister(node->InputAt(0)));
 }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitSimd128ReverseBytes(Node* node) {
   PPCOperandGenerator g(this);
   Emit(kPPC_LoadReverseSimd128RR, g.DefineAsRegister(node),
        g.UseRegister(node->InputAt(0)));
 }
+#else
+void InstructionSelector::VisitSimd128ReverseBytes(Node* node) {
+  UNREACHABLE();
+}
+#endif
 
 void InstructionSelector::VisitInt32Add(Node* node) {
   VisitBinop<Int32BinopMatcher>(this, node, kPPC_Add32, kInt16Imm);
@@ -1534,13 +1564,11 @@ void VisitWord32Compare(InstructionSelector* selector, Node* node,
   VisitWordCompare(selector, node, kPPC_Cmp32, cont, false, mode);
 }
 
-#if V8_TARGET_ARCH_PPC64
 void VisitWord64Compare(InstructionSelector* selector, Node* node,
                         FlagsContinuation* cont) {
   ImmediateMode mode = (CompareLogical(cont) ? kInt16Imm_Unsigned : kInt16Imm);
   VisitWordCompare(selector, node, kPPC_Cmp64, cont, false, mode);
 }
-#endif
 
 // Shared routine for multiple float32 compare operations.
 void VisitFloat32Compare(InstructionSelector* selector, Node* node,
@@ -1594,7 +1622,6 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kUint32LessThanOrEqual:
         cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
         return VisitWord32Compare(this, value, cont);
-#if V8_TARGET_ARCH_PPC64
       case IrOpcode::kWord64Equal:
         cont->OverwriteAndNegateIfEqual(kEqual);
         return VisitWord64Compare(this, value, cont);
@@ -1610,7 +1637,6 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kUint64LessThanOrEqual:
         cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
         return VisitWord64Compare(this, value, cont);
-#endif
       case IrOpcode::kFloat32Equal:
         cont->OverwriteAndNegateIfEqual(kEqual);
         return VisitFloat32Compare(this, value, cont);
@@ -1683,7 +1709,6 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
 // case IrOpcode::kWord32Shl:
 // case IrOpcode::kWord32Shr:
 // case IrOpcode::kWord32Ror:
-#if V8_TARGET_ARCH_PPC64
       case IrOpcode::kInt64Sub:
         return VisitWord64Compare(this, value, cont);
       case IrOpcode::kWord64And:
@@ -1698,7 +1723,6 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
 // case IrOpcode::kWord64Shl:
 // case IrOpcode::kWord64Shr:
 // case IrOpcode::kWord64Ror:
-#endif
       case IrOpcode::kStackPointerGreaterThan:
         cont->OverwriteAndNegateIfEqual(kStackPointerGreaterThanCondition);
         return VisitStackPointerGreaterThan(value, cont);
@@ -1798,7 +1822,7 @@ void InstructionSelector::VisitUint64LessThanOrEqual(Node* node) {
       FlagsContinuation::ForSet(kUnsignedLessThanOrEqual, node);
   VisitWord64Compare(this, node, &cont);
 }
-#endif
+#endif  // V8_TARGET_ARCH_PPC64
 
 void InstructionSelector::VisitInt32MulWithOverflow(Node* node) {
   if (Node* ovf = NodeProperties::FindProjection(node, 1)) {
@@ -1925,15 +1949,19 @@ void InstructionSelector::VisitMemoryBarrier(Node* node) {
 
 void InstructionSelector::VisitWord32AtomicLoad(Node* node) { VisitLoad(node); }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitWord64AtomicLoad(Node* node) { VisitLoad(node); }
+#endif
 
 void InstructionSelector::VisitWord32AtomicStore(Node* node) {
   VisitStore(node);
 }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   VisitStore(node);
 }
+#endif
 
 void VisitAtomicExchange(InstructionSelector* selector, Node* node,
                          ArchOpcode opcode) {
@@ -1973,6 +2001,7 @@ void InstructionSelector::VisitWord32AtomicExchange(Node* node) {
   VisitAtomicExchange(this, node, opcode);
 }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitWord64AtomicExchange(Node* node) {
   ArchOpcode opcode;
   MachineType type = AtomicOpType(node->op());
@@ -1989,6 +2018,7 @@ void InstructionSelector::VisitWord64AtomicExchange(Node* node) {
   }
   VisitAtomicExchange(this, node, opcode);
 }
+#endif
 
 void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
                                 ArchOpcode opcode) {
@@ -2034,6 +2064,7 @@ void InstructionSelector::VisitWord32AtomicCompareExchange(Node* node) {
   VisitAtomicCompareExchange(this, node, opcode);
 }
 
+#if V8_TARGET_ARCH_PPC64
 void InstructionSelector::VisitWord64AtomicCompareExchange(Node* node) {
   MachineType type = AtomicOpType(node->op());
   ArchOpcode opcode;
@@ -2050,12 +2081,17 @@ void InstructionSelector::VisitWord64AtomicCompareExchange(Node* node) {
   }
   VisitAtomicCompareExchange(this, node, opcode);
 }
+#endif
 
 void VisitAtomicBinaryOperation(InstructionSelector* selector, Node* node,
                                 ArchOpcode int8_op, ArchOpcode uint8_op,
                                 ArchOpcode int16_op, ArchOpcode uint16_op,
-                                ArchOpcode int32_op, ArchOpcode uint32_op,
-                                ArchOpcode int64_op, ArchOpcode uint64_op) {
+                                ArchOpcode int32_op, ArchOpcode uint32_op
+#if V8_TARGET_ARCH_PPC64
+                                ,
+                                ArchOpcode int64_op, ArchOpcode uint64_op
+#endif
+) {
   PPCOperandGenerator g(selector);
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
@@ -2076,10 +2112,12 @@ void VisitAtomicBinaryOperation(InstructionSelector* selector, Node* node,
     opcode = int32_op;
   } else if (type == MachineType::Uint32()) {
     opcode = uint32_op;
+#if V8_TARGET_ARCH_PPC64
   } else if (type == MachineType::Int64()) {
     opcode = int64_op;
   } else if (type == MachineType::Uint64()) {
     opcode = uint64_op;
+#endif
   } else {
     UNREACHABLE();
   }
@@ -2114,14 +2152,33 @@ void InstructionSelector::VisitWord64AtomicBinaryOperation(
   UNREACHABLE();
 }
 
-#define VISIT_ATOMIC_BINOP(op)                                     \
+#if V8_TARGET_ARCH_PPC64
+#define VISIT_ATOMIC_BINOP32(op)                                   \
   void InstructionSelector::VisitWord32Atomic##op(Node* node) {    \
     VisitAtomicBinaryOperation(                                    \
         this, node, kPPC_Atomic##op##Int8, kPPC_Atomic##op##Uint8, \
         kPPC_Atomic##op##Int16, kPPC_Atomic##op##Uint16,           \
         kPPC_Atomic##op##Int32, kPPC_Atomic##op##Uint32,           \
         kPPC_Atomic##op##Int64, kPPC_Atomic##op##Uint64);          \
-  }                                                                \
+  }
+#else
+#define VISIT_ATOMIC_BINOP32(op)                                   \
+  void InstructionSelector::VisitWord32Atomic##op(Node* node) {    \
+    VisitAtomicBinaryOperation(                                    \
+        this, node, kPPC_Atomic##op##Int8, kPPC_Atomic##op##Uint8, \
+        kPPC_Atomic##op##Int16, kPPC_Atomic##op##Uint16,           \
+        kPPC_Atomic##op##Int32, kPPC_Atomic##op##Uint32);          \
+  }
+#endif
+VISIT_ATOMIC_BINOP32(Add)
+VISIT_ATOMIC_BINOP32(Sub)
+VISIT_ATOMIC_BINOP32(And)
+VISIT_ATOMIC_BINOP32(Or)
+VISIT_ATOMIC_BINOP32(Xor)
+#undef VISIT_ATOMIC_BINOP32
+
+#if V8_TARGET_ARCH_PPC64
+#define VISIT_ATOMIC_BINOP64(op)                                   \
   void InstructionSelector::VisitWord64Atomic##op(Node* node) {    \
     VisitAtomicBinaryOperation(                                    \
         this, node, kPPC_Atomic##op##Int8, kPPC_Atomic##op##Uint8, \
@@ -2129,12 +2186,13 @@ void InstructionSelector::VisitWord64AtomicBinaryOperation(
         kPPC_Atomic##op##Int32, kPPC_Atomic##op##Uint32,           \
         kPPC_Atomic##op##Int64, kPPC_Atomic##op##Uint64);          \
   }
-VISIT_ATOMIC_BINOP(Add)
-VISIT_ATOMIC_BINOP(Sub)
-VISIT_ATOMIC_BINOP(And)
-VISIT_ATOMIC_BINOP(Or)
-VISIT_ATOMIC_BINOP(Xor)
-#undef VISIT_ATOMIC_BINOP
+VISIT_ATOMIC_BINOP64(Add)
+VISIT_ATOMIC_BINOP64(Sub)
+VISIT_ATOMIC_BINOP64(And)
+VISIT_ATOMIC_BINOP64(Or)
+VISIT_ATOMIC_BINOP64(Xor)
+#undef VISIT_ATOMIC_BINOP64
+#endif
 
 void InstructionSelector::VisitInt32AbsWithOverflow(Node* node) {
   UNREACHABLE();
@@ -2327,15 +2385,21 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   V(I16x8AllTrue)         \
   V(I8x16AllTrue)
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_SPLAT(Type)                               \
   void InstructionSelector::Visit##Type##Splat(Node* node) { \
     PPCOperandGenerator g(this);                             \
     Emit(kPPC_##Type##Splat, g.DefineAsRegister(node),       \
          g.UseRegister(node->InputAt(0)));                   \
   }
+#else
+#define SIMD_VISIT_SPLAT(Type) \
+  void InstructionSelector::Visit##Type##Splat(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_TYPES(SIMD_VISIT_SPLAT)
 #undef SIMD_VISIT_SPLAT
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_EXTRACT_LANE(Type, Sign)                              \
   void InstructionSelector::Visit##Type##ExtractLane##Sign(Node* node) { \
     PPCOperandGenerator g(this);                                         \
@@ -2343,6 +2407,12 @@ SIMD_TYPES(SIMD_VISIT_SPLAT)
     Emit(kPPC_##Type##ExtractLane##Sign, g.DefineAsRegister(node),       \
          g.UseRegister(node->InputAt(0)), g.UseImmediate(lane));         \
   }
+#else
+#define SIMD_VISIT_EXTRACT_LANE(Type, Sign)                              \
+  void InstructionSelector::Visit##Type##ExtractLane##Sign(Node* node) { \
+    UNIMPLEMENTED();                                                     \
+  }
+#endif
 SIMD_VISIT_EXTRACT_LANE(F64x2, )
 SIMD_VISIT_EXTRACT_LANE(F32x4, )
 SIMD_VISIT_EXTRACT_LANE(I64x2, )
@@ -2353,6 +2423,7 @@ SIMD_VISIT_EXTRACT_LANE(I8x16, U)
 SIMD_VISIT_EXTRACT_LANE(I8x16, S)
 #undef SIMD_VISIT_EXTRACT_LANE
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_REPLACE_LANE(Type)                              \
   void InstructionSelector::Visit##Type##ReplaceLane(Node* node) { \
     PPCOperandGenerator g(this);                                   \
@@ -2361,9 +2432,16 @@ SIMD_VISIT_EXTRACT_LANE(I8x16, S)
          g.UseRegister(node->InputAt(0)), g.UseImmediate(lane),    \
          g.UseRegister(node->InputAt(1)));                         \
   }
+#else
+#define SIMD_VISIT_REPLACE_LANE(Type)                              \
+  void InstructionSelector::Visit##Type##ReplaceLane(Node* node) { \
+    UNIMPLEMENTED();                                               \
+  }
+#endif
 SIMD_TYPES(SIMD_VISIT_REPLACE_LANE)
 #undef SIMD_VISIT_REPLACE_LANE
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_BINOP(Opcode)                                          \
   void InstructionSelector::Visit##Opcode(Node* node) {                   \
     PPCOperandGenerator g(this);                                          \
@@ -2373,10 +2451,15 @@ SIMD_TYPES(SIMD_VISIT_REPLACE_LANE)
          g.UseUniqueRegister(node->InputAt(0)),                           \
          g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps); \
   }
+#else
+#define SIMD_VISIT_BINOP(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
 #undef SIMD_VISIT_BINOP
 #undef SIMD_BINOP_LIST
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_UNOP(Opcode)                                     \
   void InstructionSelector::Visit##Opcode(Node* node) {             \
     PPCOperandGenerator g(this);                                    \
@@ -2384,10 +2467,15 @@ SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
     Emit(kPPC_##Opcode, g.DefineAsRegister(node),                   \
          g.UseRegister(node->InputAt(0)), arraysize(temps), temps); \
   }
+#else
+#define SIMD_VISIT_UNOP(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_UNOP_LIST(SIMD_VISIT_UNOP)
 #undef SIMD_VISIT_UNOP
 #undef SIMD_UNOP_LIST
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_SHIFT(Opcode)                        \
   void InstructionSelector::Visit##Opcode(Node* node) { \
     PPCOperandGenerator g(this);                        \
@@ -2395,20 +2483,30 @@ SIMD_UNOP_LIST(SIMD_VISIT_UNOP)
          g.UseUniqueRegister(node->InputAt(0)),         \
          g.UseUniqueRegister(node->InputAt(1)));        \
   }
+#else
+#define SIMD_VISIT_SHIFT(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_SHIFT_LIST(SIMD_VISIT_SHIFT)
 #undef SIMD_VISIT_SHIFT
 #undef SIMD_SHIFT_LIST
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_BOOL(Opcode)                         \
   void InstructionSelector::Visit##Opcode(Node* node) { \
     PPCOperandGenerator g(this);                        \
     Emit(kPPC_##Opcode, g.DefineAsRegister(node),       \
          g.UseUniqueRegister(node->InputAt(0)));        \
   }
+#else
+#define SIMD_VISIT_BOOL(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_BOOL_LIST(SIMD_VISIT_BOOL)
 #undef SIMD_VISIT_BOOL
 #undef SIMD_BOOL_LIST
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_QFMOP(Opcode)                        \
   void InstructionSelector::Visit##Opcode(Node* node) { \
     PPCOperandGenerator g(this);                        \
@@ -2417,12 +2515,17 @@ SIMD_BOOL_LIST(SIMD_VISIT_BOOL)
          g.UseUniqueRegister(node->InputAt(1)),         \
          g.UseRegister(node->InputAt(2)));              \
   }
+#else
+#define SIMD_VISIT_QFMOP(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_VISIT_QFMOP(F64x2Qfma)
 SIMD_VISIT_QFMOP(F64x2Qfms)
 SIMD_VISIT_QFMOP(F32x4Qfma)
 SIMD_VISIT_QFMOP(F32x4Qfms)
 #undef SIMD_VISIT_QFMOP
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_BITMASK(Opcode)                                        \
   void InstructionSelector::Visit##Opcode(Node* node) {                   \
     PPCOperandGenerator g(this);                                          \
@@ -2430,18 +2533,27 @@ SIMD_VISIT_QFMOP(F32x4Qfms)
     Emit(kPPC_##Opcode, g.DefineAsRegister(node),                         \
          g.UseUniqueRegister(node->InputAt(0)), arraysize(temps), temps); \
   }
+#else
+#define SIMD_VISIT_BITMASK(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_VISIT_BITMASK(I8x16BitMask)
 SIMD_VISIT_BITMASK(I16x8BitMask)
 SIMD_VISIT_BITMASK(I32x4BitMask)
 SIMD_VISIT_BITMASK(I64x2BitMask)
 #undef SIMD_VISIT_BITMASK
 
+#if V8_TARGET_ARCH_PPC64
 #define SIMD_VISIT_PMIN_MAX(Type)                                           \
   void InstructionSelector::Visit##Type(Node* node) {                       \
     PPCOperandGenerator g(this);                                            \
     Emit(kPPC_##Type, g.DefineAsRegister(node),                             \
          g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1))); \
   }
+#else
+#define SIMD_VISIT_PMIN_MAX(Opcode) \
+  void InstructionSelector::Visit##Opcode(Node* node) { UNIMPLEMENTED(); }
+#endif
 SIMD_VISIT_PMIN_MAX(F64x2Pmin)
 SIMD_VISIT_PMIN_MAX(F32x4Pmin)
 SIMD_VISIT_PMIN_MAX(F64x2Pmax)
@@ -2449,7 +2561,10 @@ SIMD_VISIT_PMIN_MAX(F32x4Pmax)
 #undef SIMD_VISIT_PMIN_MAX
 #undef SIMD_TYPES
 
+#if V8_TARGET_ARCH_PPC64
+
 #if V8_ENABLE_WEBASSEMBLY
+
 void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   uint8_t shuffle[kSimd128Size];
   auto param = ShuffleParameterOf(node->op());
@@ -2518,6 +2633,18 @@ void InstructionSelector::VisitS128Const(Node* node) {
   }
 }
 
+#else  // !V8_TARGET_ARCH_PPC64
+
+void InstructionSelector::VisitI8x16Shuffle(Node* node) { UNIMPLEMENTED(); }
+
+void InstructionSelector::VisitS128Zero(Node* node) { UNIMPLEMENTED(); }
+
+void InstructionSelector::VisitS128Select(Node* node) { UNIMPLEMENTED(); }
+
+void InstructionSelector::VisitS128Const(Node* node) { UNIMPLEMENTED(); }
+
+#endif  // V8_TARGET_ARCH_PPC64
+
 void InstructionSelector::EmitPrepareResults(
     ZoneVector<PushParameter>* results, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -2542,6 +2669,8 @@ void InstructionSelector::EmitPrepareResults(
     }
   }
 }
+
+#if V8_TARGET_ARCH_PPC64
 
 void InstructionSelector::VisitLoadLane(Node* node) {
   LoadLaneParameters params = LoadLaneParametersOf(node->op());
@@ -2642,9 +2771,20 @@ void InstructionSelector::VisitStoreLane(Node* node) {
   Emit(opcode | AddressingModeField::encode(kMode_MRR), 0, nullptr, 4, inputs);
 }
 
+#else  // !V8_TARGET_ARCH_PPC64
+
+void InstructionSelector::VisitLoadLane(Node* node) { UNIMPLEMENTED(); }
+
+void InstructionSelector::VisitLoadTransform(Node* node) { UNIMPLEMENTED(); }
+
+void InstructionSelector::VisitStoreLane(Node* node) { UNIMPLEMENTED(); }
+
+#endif  // V8_TARGET_ARCH_PPC64
+
 // static
 MachineOperatorBuilder::Flags
 InstructionSelector::SupportedMachineOperatorFlags() {
+#if V8_TARGET_ARCH_PPC64
   return MachineOperatorBuilder::kFloat32RoundDown |
          MachineOperatorBuilder::kFloat64RoundDown |
          MachineOperatorBuilder::kFloat32RoundUp |
@@ -2655,6 +2795,9 @@ InstructionSelector::SupportedMachineOperatorFlags() {
          MachineOperatorBuilder::kWord32Popcnt |
          MachineOperatorBuilder::kWord64Popcnt;
   // We omit kWord32ShiftIsSafe as s[rl]w use 0x3F as a mask rather than 0x1F.
+#else
+  return MachineOperatorBuilder::kNoFlags;
+#endif
 }
 
 // static

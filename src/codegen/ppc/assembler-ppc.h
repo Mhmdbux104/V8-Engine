@@ -414,7 +414,10 @@ class Assembler : public AssemblerBase {
     emit(EXT2 | EXTSW | ra.code() * B21 | rs.code() * B16 | rc);
 #else
     // nop on 32-bit
-    DCHECK(rs == ra && rc == LeaveRC);
+    DCHECK(rc == LeaveRC);
+    if (rs != ra) {
+      mr(rs, ra);
+    }
 #endif
   }
 
@@ -1007,6 +1010,8 @@ class Assembler : public AssemblerBase {
              RCBit rc = LeaveRC);
   void fsqrt(const DoubleRegister frt, const DoubleRegister frb,
              RCBit rc = LeaveRC);
+  void frsqrte(const DoubleRegister frt, const DoubleRegister frb, RCBit rc);
+  void fres(const DoubleRegister frt, const DoubleRegister frb, RCBit rc);
   void fabs(const DoubleRegister frt, const DoubleRegister frb,
             RCBit rc = LeaveRC);
   void fmadd(const DoubleRegister frt, const DoubleRegister fra,
@@ -1130,14 +1135,16 @@ class Assembler : public AssemblerBase {
 
   // Read/patch instructions
   Instr instr_at(int pos) {
-    return *reinterpret_cast<Instr*>(buffer_start_ + pos);
+    return instr_at(reinterpret_cast<Address>(buffer_start_ + pos));
   }
   void instr_at_put(int pos, Instr instr) {
-    *reinterpret_cast<Instr*>(buffer_start_ + pos) = instr;
+    instr_at_put(reinterpret_cast<Address>(buffer_start_ + pos), instr);
   }
-  static Instr instr_at(Address pc) { return *reinterpret_cast<Instr*>(pc); }
+  static Instr instr_at(Address pc) {
+    return base::ReadTargetEndianValue<Instr>(pc);
+  }
   static void instr_at_put(Address pc, Instr instr) {
-    *reinterpret_cast<Instr*>(pc) = instr;
+    base::WriteTargetEndianValue(pc, instr);
   }
   static Condition GetCondition(Instr instr);
 
@@ -1314,7 +1321,7 @@ class Assembler : public AssemblerBase {
   // Code emission
   void emit(Instr x) {
     CheckBuffer();
-    *reinterpret_cast<Instr*>(pc_) = x;
+    instr_at_put(reinterpret_cast<Address>(pc_), x);
     pc_ += kInstrSize;
     CheckTrampolinePoolQuick();
   }

@@ -864,26 +864,123 @@ void TurboAssembler::CanonicalizeNaN(const DoubleRegister dst,
   fsub(dst, src, kDoubleRegZero);
 }
 
+#if V8_TARGET_ARCH_PPC
+
+void TurboAssembler::ConvertDoubleToInt32NoPPC64(
+    DoubleRegister src, Register dst, DoubleRegister double_scratch) {
+  fctiwz(double_scratch, src);
+  subi(sp, sp, Operand(kDoubleSize));
+  stfd(double_scratch, MemOperand(sp, 0));
+  lwz(dst, MemOperand(sp, 4));
+  addi(sp, sp, Operand(kDoubleSize));
+}
+
+void TurboAssembler::ConvertDoubleToUnsignedInt32NoPPC64(
+    DoubleRegister src, Register dst, DoubleRegister double_scratch) {
+  Register scratch = r11;
+  // fctiwuz is not present in most ppc32 cores, so we must use fctiw
+  // and map the uint32 range to/from the int32 range.  We also need
+  // to round-down, as round-to-zero would effectively round-up values
+  // less than 2^31.
+  LoadDoubleLiteral(double_scratch, Double(-static_cast<double>(0x80000000)),
+                    scratch);
+  fadd(double_scratch, double_scratch, src);
+  SetRoundingMode(kRoundToMinusInf);
+  fctiw(double_scratch, double_scratch);
+  ResetRoundingMode();
+  subi(sp, sp, Operand(kDoubleSize));
+  stfd(double_scratch, MemOperand(sp, 0));
+  lwz(dst, MemOperand(sp, 4));
+  addi(sp, sp, Operand(kDoubleSize));
+  addis(dst, dst, Operand(-0x8000));
+}
+
+void TurboAssembler::ConvertIntToFloatingPointNoPPC64(Register src,
+                                                      DoubleRegister double_dst,
+                                                      bool result_is_a_float,
+                                                      bool src_is_unsigned) {
+  Register scratch = r11;
+  DoubleRegister double_scratch = kScratchDoubleReg;
+
+  subi(sp, sp, Operand(kDoubleSize));  // reserve one temp double on the stack
+
+  if (src_is_unsigned) {
+    // load 2^52 into double_scratch
+    lis(scratch, Operand(0x4330));
+    stw(scratch, MemOperand(sp, 0));
+    lis(scratch, Operand::Zero());
+    stw(scratch, MemOperand(sp, 4));
+    lfd(double_scratch, MemOperand(sp, 0));
+
+    // write 2^52 + src to stack
+    lis(scratch, Operand(0x4330));
+    stw(scratch, MemOperand(sp, 0));
+    stw(src, MemOperand(sp, 4));
+  } else {
+    // load 2^52 + 2^31 into double_scratch
+    lis(scratch, Operand(0x4330));
+    stw(scratch, MemOperand(sp, 0));
+    lis(scratch, Operand(-0x8000));
+    stw(scratch, MemOperand(sp, 4));
+    lfd(double_scratch, MemOperand(sp, 0));
+
+    // write 2^52 + src + 2^31 to stack
+    lis(scratch, Operand(0x4330));
+    stw(scratch, MemOperand(sp, 0));
+    xoris(scratch, src, Operand(0x8000));
+    stw(scratch, MemOperand(sp, 4));
+  }
+
+  // Convert to double word FP from stack
+  lfd(double_dst, MemOperand(sp, 0));
+  fsub(double_dst, double_dst, double_scratch);
+
+  addi(sp, sp, Operand(kDoubleSize));  // restore stack
+
+  if (result_is_a_float) {
+    // Round to single word FP
+    frsp(double_dst, double_dst);
+  }
+}
+
+#endif  // V8_TARGET_ARCH_PPC
+
 void TurboAssembler::ConvertIntToDouble(Register src, DoubleRegister dst) {
+#if V8_TARGET_ARCH_PPC64
   MovIntToDouble(dst, src, r0);
   fcfid(dst, dst);
+#else
+  ConvertIntToFloatingPointNoPPC64(src, dst, false, false);
+#endif
 }
 
 void TurboAssembler::ConvertUnsignedIntToDouble(Register src,
                                                 DoubleRegister dst) {
+#if V8_TARGET_ARCH_PPC64
   MovUnsignedIntToDouble(dst, src, r0);
   fcfid(dst, dst);
+#else
+  ConvertIntToFloatingPointNoPPC64(src, dst, false, true);
+#endif
 }
 
 void TurboAssembler::ConvertIntToFloat(Register src, DoubleRegister dst) {
+#if V8_TARGET_ARCH_PPC64
   MovIntToDouble(dst, src, r0);
   fcfids(dst, dst);
+#else
+  ConvertIntToFloatingPointNoPPC64(src, dst, true, false);
+#endif
 }
 
 void TurboAssembler::ConvertUnsignedIntToFloat(Register src,
                                                DoubleRegister dst) {
+#if V8_TARGET_ARCH_PPC64
   MovUnsignedIntToDouble(dst, src, r0);
   fcfids(dst, dst);
+#else
+  ConvertIntToFloatingPointNoPPC64(src, dst, true, true);
+#endif
 }
 
 #if V8_TARGET_ARCH_PPC64
@@ -910,12 +1007,8 @@ void TurboAssembler::ConvertInt64ToFloat(Register src,
   MovInt64ToDouble(double_dst, src);
   fcfids(double_dst, double_dst);
 }
-#endif
 
 void TurboAssembler::ConvertDoubleToInt64(const DoubleRegister double_input,
-#if !V8_TARGET_ARCH_PPC64
-                                          const Register dst_hi,
-#endif
                                           const Register dst,
                                           const DoubleRegister double_dst,
                                           FPRoundingMode rounding_mode) {
@@ -927,14 +1020,9 @@ void TurboAssembler::ConvertDoubleToInt64(const DoubleRegister double_input,
     ResetRoundingMode();
   }
 
-  MovDoubleToInt64(
-#if !V8_TARGET_ARCH_PPC64
-      dst_hi,
-#endif
-      dst, double_dst);
+  MovDoubleToInt64(dst, double_dst);
 }
 
-#if V8_TARGET_ARCH_PPC64
 void TurboAssembler::ConvertDoubleToUnsignedInt64(
     const DoubleRegister double_input, const Register dst,
     const DoubleRegister double_dst, FPRoundingMode rounding_mode) {
@@ -1818,21 +1906,26 @@ void TurboAssembler::TryInlineTruncateDoubleToI(Register result,
                                                 DoubleRegister double_input,
                                                 Label* done) {
   DoubleRegister double_scratch = kScratchDoubleReg;
-#if !V8_TARGET_ARCH_PPC64
-  Register scratch = ip;
-#endif
-
-  ConvertDoubleToInt64(double_input,
-#if !V8_TARGET_ARCH_PPC64
-                       scratch,
-#endif
-                       result, double_scratch);
-
-// Test for overflow
 #if V8_TARGET_ARCH_PPC64
+  ConvertDoubleToInt64(double_input, result, double_scratch);
   TestIfInt32(result, r0);
 #else
-  TestIfInt32(scratch, result, r0);
+  Label conv_inv, conv_ok;
+  Register scratch = r11;
+  CRegister cr = cr7;
+  int crbit = v8::internal::Assembler::encode_crbit(
+      cr, static_cast<CRBit>(VXCVI % CRWIDTH));
+  mtfsb0(VXCVI);
+  ConvertDoubleToInt32NoPPC64(double_input, result, double_scratch);
+  mcrfs(cr, VXCVI);
+  bc(branch_offset(&conv_inv), BT, crbit);
+  addi(scratch, result, Operand(0));
+  b(&conv_ok);
+  bind(&conv_inv);
+  li(result, Operand(0));
+  addi(scratch, result, Operand(1));
+  bind(&conv_ok);
+  cmp(scratch, result, cr);
 #endif
   beq(done);
 }
@@ -2676,9 +2769,11 @@ void MacroAssembler::AddSmiLiteral(Register dst, Register src, Smi smi,
                                    Register scratch) {
 #if defined(V8_COMPRESS_POINTERS) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
   Add(dst, src, static_cast<intptr_t>(smi.ptr()), scratch);
-#else
+#elif defined(V8_TARGET_ARCH_PPC64)
   LoadSmiLiteral(scratch, smi);
   add(dst, src, scratch);
+#else
+  Add(dst, src, smi.value(), scratch);
 #endif
 }
 
@@ -2686,9 +2781,11 @@ void MacroAssembler::SubSmiLiteral(Register dst, Register src, Smi smi,
                                    Register scratch) {
 #if defined(V8_COMPRESS_POINTERS) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
   Add(dst, src, -(static_cast<intptr_t>(smi.ptr())), scratch);
-#else
+#elif defined(V8_TARGET_ARCH_PPC64)
   LoadSmiLiteral(scratch, smi);
   sub(dst, src, scratch);
+#else
+  Add(dst, src, -smi.value(), scratch);
 #endif
 }
 
@@ -2721,9 +2818,17 @@ void TurboAssembler::LoadP(Register dst, const MemOperand& mem,
       // Todo: enhance to use scratch if dst is unsuitable
       DCHECK_NE(dst, r0);
       addi(dst, mem.ra(), Operand(adj));
+#if V8_TARGET_ARCH_PPC64
       ld(dst, MemOperand(dst, alignedOffset));
+#else
+      lwz(dst, MemOperand(dst, alignedOffset));
+#endif
     } else {
+#if V8_TARGET_ARCH_PPC64
       ld(dst, mem);
+#else
+      lwz(dst, mem);
+#endif
     }
   }
 }
@@ -3267,7 +3372,11 @@ void TurboAssembler::JumpIfLessThan(Register x, int32_t y, Label* dest) {
 }
 
 void TurboAssembler::LoadEntryFromBuiltinIndex(Register builtin_index) {
+#if V8_TARGET_ARCH_PPC64
   STATIC_ASSERT(kSystemPointerSize == 8);
+#else
+  STATIC_ASSERT(kSystemPointerSize == 4);
+#endif
   STATIC_ASSERT(kSmiTagSize == 1);
   STATIC_ASSERT(kSmiTag == 0);
 
@@ -3403,15 +3512,27 @@ void TurboAssembler::CallForDeoptimization(Builtins::Name target, int,
 }
 
 void TurboAssembler::ZeroExtByte(Register dst, Register src) {
+#if V8_TARGET_ARCH_PPC64
   clrldi(dst, src, Operand(56));
+#else
+  clrlwi(dst, src, Operand(24));
+#endif
 }
 
 void TurboAssembler::ZeroExtHalfWord(Register dst, Register src) {
+#if V8_TARGET_ARCH_PPC64
   clrldi(dst, src, Operand(48));
+#else
+  clrlwi(dst, src, Operand(16));
+#endif
 }
 
 void TurboAssembler::ZeroExtWord32(Register dst, Register src) {
+#if V8_TARGET_ARCH_PPC64
   clrldi(dst, src, Operand(32));
+#else
+  clrlwi(dst, src, Operand(32));
+#endif
 }
 
 void TurboAssembler::Trap() { stop(); }

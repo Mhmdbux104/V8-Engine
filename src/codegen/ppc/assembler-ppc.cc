@@ -96,6 +96,9 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
     supported_ |= (1u << ISELECT);
     supported_ |= (1u << VSX);
   }
+  if (cpu.part() == base::CPU::PPC_44x) {
+    supported_ |= (1u << ISELECT);
+  }
 #if V8_OS_LINUX
   if (!(cpu.part() == base::CPU::PPC_G5 || cpu.part() == base::CPU::PPC_G4)) {
     // Assume support
@@ -1668,22 +1671,38 @@ void Assembler::fctiwuz(const DoubleRegister frt, const DoubleRegister frb) {
 
 void Assembler::frin(const DoubleRegister frt, const DoubleRegister frb,
                      RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FRIN | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::friz(const DoubleRegister frt, const DoubleRegister frb,
                      RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FRIZ | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::frip(const DoubleRegister frt, const DoubleRegister frb,
                      RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FRIP | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::frim(const DoubleRegister frt, const DoubleRegister frb,
                      RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FRIM | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::frsp(const DoubleRegister frt, const DoubleRegister frb,
@@ -1693,42 +1712,74 @@ void Assembler::frsp(const DoubleRegister frt, const DoubleRegister frb,
 
 void Assembler::fcfid(const DoubleRegister frt, const DoubleRegister frb,
                       RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCFID | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fcfidu(const DoubleRegister frt, const DoubleRegister frb,
                        RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCFIDU | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fcfidus(const DoubleRegister frt, const DoubleRegister frb,
                         RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT3 | FCFIDUS | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fcfids(const DoubleRegister frt, const DoubleRegister frb,
                        RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT3 | FCFIDS | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fctid(const DoubleRegister frt, const DoubleRegister frb,
                       RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCTID | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fctidz(const DoubleRegister frt, const DoubleRegister frb,
                        RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCTIDZ | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fctidu(const DoubleRegister frt, const DoubleRegister frb,
                        RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCTIDU | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fctiduz(const DoubleRegister frt, const DoubleRegister frb,
                         RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FCTIDUZ | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
 }
 
 void Assembler::fsel(const DoubleRegister frt, const DoubleRegister fra,
@@ -1770,7 +1821,21 @@ void Assembler::mtfsf(const DoubleRegister frb, bool L, int FLM, bool W,
 
 void Assembler::fsqrt(const DoubleRegister frt, const DoubleRegister frb,
                       RCBit rc) {
+#if V8_TARGET_ARCH_PPC64
   emit(EXT4 | FSQRT | frt.code() * B21 | frb.code() * B11 | rc);
+#else
+  UNREACHABLE();
+#endif
+}
+
+void Assembler::frsqrte(const DoubleRegister frt, const DoubleRegister frb,
+                        RCBit rc) {
+  emit(EXT4 | FRSQRTE | frt.code() * B21 | frb.code() * B11 | rc);
+}
+
+void Assembler::fres(const DoubleRegister frt, const DoubleRegister frb,
+                     RCBit rc) {
+  emit(EXT3 | FRES | frt.code() * B21 | frb.code() * B11 | rc);
 }
 
 void Assembler::fabs(const DoubleRegister frt, const DoubleRegister frb,
@@ -1976,7 +2041,7 @@ void Assembler::dd(uint32_t data, RelocInfo::Mode rmode) {
     DCHECK(RelocInfo::IsDataEmbeddedObject(rmode));
     RecordRelocInfo(rmode);
   }
-  *reinterpret_cast<uint32_t*>(pc_) = data;
+  base::WriteTargetEndianValue(reinterpret_cast<uint32_t*>(pc_), data);
   pc_ += sizeof(uint32_t);
 }
 
@@ -1986,7 +2051,7 @@ void Assembler::dq(uint64_t value, RelocInfo::Mode rmode) {
     DCHECK(RelocInfo::IsDataEmbeddedObject(rmode));
     RecordRelocInfo(rmode);
   }
-  *reinterpret_cast<uint64_t*>(pc_) = value;
+  base::WriteTargetEndianValue(reinterpret_cast<uint64_t*>(pc_), value);
   pc_ += sizeof(uint64_t);
 }
 
@@ -1996,7 +2061,7 @@ void Assembler::dp(uintptr_t data, RelocInfo::Mode rmode) {
     DCHECK(RelocInfo::IsDataEmbeddedObject(rmode));
     RecordRelocInfo(rmode);
   }
-  *reinterpret_cast<uintptr_t*>(pc_) = data;
+  base::WriteTargetEndianValue(reinterpret_cast<uintptr_t*>(pc_), data);
   pc_ += sizeof(uintptr_t);
 }
 

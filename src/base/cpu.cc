@@ -818,6 +818,10 @@ CPU::CPU()
       part_ = PPC_G5;
     } else if (strcmp(auxv_cpu_type, "ppc7450") == 0) {
       part_ = PPC_G4;
+    } else if (strcmp(auxv_cpu_type, "ppc440") == 0 ||
+               strcmp(auxv_cpu_type, "ppc440gx") == 0 ||
+               strcmp(auxv_cpu_type, "ppc470") == 0) {
+      part_ = PPC_44x;
     } else if (strcmp(auxv_cpu_type, "pa6t") == 0) {
       part_ = PPC_PA6T;
     }

@@ -2714,17 +2714,24 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ lfd(double_scratch, MemOperand(sp, argument_offset));
 
   // Do fast-path convert from double to int.
-  __ ConvertDoubleToInt64(double_scratch,
-#if !V8_TARGET_ARCH_PPC64
-                          scratch,
-#endif
-                          result_reg, d0);
-
-// Test for overflow
 #if V8_TARGET_ARCH_PPC64
+  __ ConvertDoubleToInt64(double_scratch, result_reg, d0);
   __ TestIfInt32(result_reg, r0);
 #else
-  __ TestIfInt32(scratch, result_reg, r0);
+  Label conv_inv, conv_ok;
+  CRegister cr = cr7;
+  int crbit = v8::internal::Assembler::encode_crbit(
+      cr, static_cast<CRBit>(VXCVI % CRWIDTH));
+  __ mtfsb0(VXCVI);
+  __ ConvertDoubleToInt32NoPPC64(double_scratch, result_reg, d0);
+  __ mcrfs(cr, VXCVI);
+  __ bc(__ branch_offset(&conv_inv), BT, crbit);
+  __ addi(scratch, result_reg, Operand(0));
+  __ b(&conv_ok);
+  __ bind(&conv_inv);
+  __ addi(scratch, result_reg, Operand(1));
+  __ bind(&conv_ok);
+  __ cmp(scratch, result_reg, cr);
 #endif
   __ beq(&fastpath_done);
 

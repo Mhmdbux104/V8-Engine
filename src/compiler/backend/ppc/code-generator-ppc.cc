@@ -164,10 +164,13 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
         scratch0_(scratch0),
         scratch1_(scratch1),
         mode_(mode),
+#if V8_ENABLE_WEBASSEMBLY
         stub_mode_(stub_mode),
+#endif  // V8_ENABLE_WEBASSEMBLY
         must_save_lr_(!gen->frame_access_state()->has_frame()),
         unwinding_info_writer_(unwinding_info_writer),
-        zone_(gen->zone()) {}
+        zone_(gen->zone()) {
+  }
 
   void Generate() final {
     ConstantPoolUnavailableScope constant_pool_unavailable(tasm());
@@ -1018,9 +1021,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       int num_parameters = misc_field;
       bool has_function_descriptor = false;
       Label start_call;
+#if V8_ENABLE_WEBASSEMBLY
       bool isWasmCapiFunction =
           linkage()->GetIncomingDescriptor()->IsWasmCapiFunction();
       int offset = (FLAG_enable_embedded_constant_pool ? 20 : 23) * kInstrSize;
+#endif
 
 #if ABI_USES_FUNCTION_DESCRIPTORS
       // AIX/PPC64BE Linux uses a function descriptor
@@ -1220,10 +1225,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         } else if (op->representation() == MachineRepresentation::kFloat32) {
           __ LoadFloat32(i.OutputFloatRegister(), MemOperand(fp, offset), r0);
         } else {
+#if V8_TARGET_ARCH_PPC64
           DCHECK_EQ(MachineRepresentation::kSimd128, op->representation());
           __ mov(ip, Operand(offset));
           __ LoadSimd128(i.OutputSimd128Register(), MemOperand(fp, ip), r0,
                          kScratchSimd128Reg);
+#else
+          UNREACHABLE();
+#endif
         }
       } else {
         __ LoadP(i.OutputRegister(), MemOperand(fp, offset), r0);
@@ -1504,14 +1513,24 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     case kPPC_MulHigh32:
+#if V8_TARGET_ARCH_PPC64
       __ mulhw(r0, i.InputRegister(0), i.InputRegister(1), i.OutputRCBit());
       // High 32 bits are undefined and need to be cleared.
       __ clrldi(i.OutputRegister(), r0, Operand(32));
+#else
+      __ mulhw(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
+               i.OutputRCBit());
+#endif
       break;
     case kPPC_MulHighU32:
+#if V8_TARGET_ARCH_PPC64
       __ mulhwu(r0, i.InputRegister(0), i.InputRegister(1), i.OutputRCBit());
       // High 32 bits are undefined and need to be cleared.
       __ clrldi(i.OutputRegister(), r0, Operand(32));
+#else
+      __ mulhwu(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
+                i.OutputRCBit());
+#endif
       break;
     case kPPC_MulDouble:
       ASSEMBLE_FLOAT_BINOP_RC(fmul, MiscField::decode(instr->opcode()));
@@ -1652,7 +1671,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       ASSEMBLE_FLOAT_UNOP_RC(fabs, 0);
       break;
     case kPPC_SqrtDouble:
+#if V8_TARGET_ARCH_PPC64
       ASSEMBLE_FLOAT_UNOP_RC(fsqrt, MiscField::decode(instr->opcode()));
+#else
+      __ frsqrte(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
+                 i.OutputRCBit());
+      __ fres(i.OutputDoubleRegister(), i.OutputDoubleRegister(),
+              i.OutputRCBit());
+      if (MiscField::decode(instr->opcode())) {
+        __ frsp(i.OutputDoubleRegister(), i.OutputDoubleRegister());
+      }
+#endif
       break;
     case kPPC_FloorDouble:
       ASSEMBLE_FLOAT_UNOP_RC(frim, MiscField::decode(instr->opcode()));
@@ -1692,11 +1721,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kPPC_Cmp32:
       ASSEMBLE_COMPARE(cmpw, cmplw);
       break;
-#if V8_TARGET_ARCH_PPC64
     case kPPC_Cmp64:
       ASSEMBLE_COMPARE(cmp, cmpl);
       break;
-#endif
     case kPPC_CmpDouble:
       ASSEMBLE_FLOAT_COMPARE(fcmpu);
       break;
@@ -1746,11 +1773,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ StoreDoubleU(i.InputDoubleRegister(1),
                           MemOperand(sp, -kDoubleSize), r0);
           break;
+#if V8_TARGET_ARCH_PPC64
         case MachineRepresentation::kSimd128:
           __ addi(sp, sp, Operand(-kSimd128Size));
           __ StoreSimd128(i.InputSimd128Register(1), MemOperand(r0, sp), r0,
                           kScratchSimd128Reg);
           break;
+#endif
         default:
           __ StorePU(i.InputRegister(1), MemOperand(sp, -kSystemPointerSize),
                      r0);
@@ -1874,7 +1903,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             cr, static_cast<CRBit>(VXCVI % CRWIDTH));
         __ mcrfs(cr, VXCVI);  // extract FPSCR field containing VXCVI into cr7
         __ li(kScratchReg, Operand(1));
+#if V8_TARGET_ARCH_PPC64
         __ sldi(kScratchReg, kScratchReg, Operand(31));  // generate INT32_MIN.
+#else
+        __ slwi(kScratchReg, kScratchReg, Operand(31));  // generate INT32_MIN.
+#endif
         __ isel(i.OutputRegister(0), kScratchReg, i.OutputRegister(0), crbit);
       }
       break;
@@ -1884,8 +1917,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (set_overflow_to_min_u32) {
         __ mtfsb0(VXCVI);  // clear FPSCR:VXCVI bit
       }
+#if V8_TARGET_ARCH_PPC64
       __ fctiwuz(kScratchDoubleReg, i.InputDoubleRegister(0));
       __ MovDoubleLowToInt(i.OutputRegister(), kScratchDoubleReg);
+#else
+      __ ConvertDoubleToUnsignedInt32NoPPC64(
+          i.InputDoubleRegister(0), i.OutputRegister(), kScratchDoubleReg);
+#endif
       if (set_overflow_to_min_u32) {
         // Avoid UINT32_MAX as an overflow indicator and use 0 instead,
         // because 0 allows easier out-of-bounds detection.
@@ -1893,54 +1931,52 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         int crbit = v8::internal::Assembler::encode_crbit(
             cr, static_cast<CRBit>(VXCVI % CRWIDTH));
         __ mcrfs(cr, VXCVI);  // extract FPSCR field containing VXCVI into cr7
-        __ li(kScratchReg, Operand::Zero());
-        __ isel(i.OutputRegister(0), kScratchReg, i.OutputRegister(0), crbit);
+        if (CpuFeatures::IsSupported(ISELECT)) {
+          __ li(kScratchReg, Operand::Zero());
+          __ isel(i.OutputRegister(0), kScratchReg, i.OutputRegister(0), crbit);
+        } else {
+          __ bc(v8::internal::kInstrSize * 2, BF, crbit);
+          __ li(i.OutputRegister(0), Operand::Zero());
+        }
       }
       break;
     }
+#if V8_TARGET_ARCH_PPC64
     case kPPC_DoubleToInt32:
     case kPPC_DoubleToUint32:
     case kPPC_DoubleToInt64: {
-#if V8_TARGET_ARCH_PPC64
       bool check_conversion =
           (opcode == kPPC_DoubleToInt64 && i.OutputCount() > 1);
-        __ mtfsb0(VXCVI);  // clear FPSCR:VXCVI bit
-#endif
+      __ mtfsb0(VXCVI);  // clear FPSCR:VXCVI bit
       __ ConvertDoubleToInt64(i.InputDoubleRegister(0),
-#if !V8_TARGET_ARCH_PPC64
-                              kScratchReg,
-#endif
                               i.OutputRegister(0), kScratchDoubleReg);
-#if V8_TARGET_ARCH_PPC64
-        CRegister cr = cr7;
-        int crbit = v8::internal::Assembler::encode_crbit(
-            cr, static_cast<CRBit>(VXCVI % CRWIDTH));
-        __ mcrfs(cr, VXCVI);  // extract FPSCR field containing VXCVI into cr7
-        // Handle conversion failures (such as overflow).
-        if (CpuFeatures::IsSupported(ISELECT)) {
-          if (check_conversion) {
-            __ li(i.OutputRegister(1), Operand(1));
-            __ isel(i.OutputRegister(1), r0, i.OutputRegister(1), crbit);
-          } else {
-            __ isel(i.OutputRegister(0), r0, i.OutputRegister(0), crbit);
-          }
+      CRegister cr = cr7;
+      int crbit = v8::internal::Assembler::encode_crbit(
+          cr, static_cast<CRBit>(VXCVI % CRWIDTH));
+      __ mcrfs(cr, VXCVI);  // extract FPSCR field containing VXCVI into cr7
+      // Handle conversion failures (such as overflow).
+      if (CpuFeatures::IsSupported(ISELECT)) {
+        if (check_conversion) {
+          __ li(i.OutputRegister(1), Operand(1));
+          __ isel(i.OutputRegister(1), r0, i.OutputRegister(1), crbit);
         } else {
-          if (check_conversion) {
-            __ li(i.OutputRegister(1), Operand::Zero());
-            __ bc(v8::internal::kInstrSize * 2, BT, crbit);
-            __ li(i.OutputRegister(1), Operand(1));
-          } else {
-            __ mr(ip, i.OutputRegister(0));
-            __ li(i.OutputRegister(0), Operand::Zero());
-            __ bc(v8::internal::kInstrSize * 2, BT, crbit);
-            __ mr(i.OutputRegister(0), ip);
-          }
+          __ isel(i.OutputRegister(0), r0, i.OutputRegister(0), crbit);
         }
-#endif
+      } else {
+        if (check_conversion) {
+          __ li(i.OutputRegister(1), Operand::Zero());
+          __ bc(v8::internal::kInstrSize * 2, BT, crbit);
+          __ li(i.OutputRegister(1), Operand(1));
+        } else {
+          __ mr(ip, i.OutputRegister(0));
+          __ li(i.OutputRegister(0), Operand::Zero());
+          __ bc(v8::internal::kInstrSize * 2, BT, crbit);
+          __ mr(i.OutputRegister(0), ip);
+        }
+      }
       DCHECK_EQ(LeaveRC, i.OutputRCBit());
       break;
     }
-#if V8_TARGET_ARCH_PPC64
     case kPPC_DoubleToUint64: {
       bool check_conversion = (i.OutputCount() > 1);
       if (check_conversion) {
@@ -1966,6 +2002,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_EQ(LeaveRC, i.OutputRCBit());
       break;
     }
+#else
+    case kPPC_DoubleToInt32:
+      __ ConvertDoubleToInt32NoPPC64(i.InputDoubleRegister(0),
+                                     i.OutputRegister(0), kScratchDoubleReg);
+      break;
+    case kPPC_DoubleToUint32:
+      __ ConvertDoubleToUnsignedInt32NoPPC64(
+          i.InputDoubleRegister(0), i.OutputRegister(0), kScratchDoubleReg);
+      break;
 #endif
     case kPPC_DoubleToFloat32:
       ASSEMBLE_FLOAT_UNOP_RC(frsp, 0);
@@ -2040,17 +2085,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       ASSEMBLE_LOAD_INTEGER(lwa, lwax);
       EmitWordLoadPoisoningIfNeeded(this, instr, i);
       break;
-#if V8_TARGET_ARCH_PPC64
-    case kPPC_LoadWord64:
-      ASSEMBLE_LOAD_INTEGER(ld, ldx);
-      EmitWordLoadPoisoningIfNeeded(this, instr, i);
-      break;
-#endif
     case kPPC_LoadFloat32:
       ASSEMBLE_LOAD_FLOAT(lfs, lfsx);
       break;
     case kPPC_LoadDouble:
       ASSEMBLE_LOAD_FLOAT(lfd, lfdx);
+      break;
+#if V8_TARGET_ARCH_PPC64
+    case kPPC_LoadWord64:
+      ASSEMBLE_LOAD_INTEGER(ld, ldx);
+      EmitWordLoadPoisoningIfNeeded(this, instr, i);
       break;
     case kPPC_LoadSimd128: {
       Simd128Register result = i.OutputSimd128Register();
@@ -2068,6 +2112,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ xxbrq(i.OutputSimd128Register(), i.InputSimd128Register(0));
       break;
     }
+#endif
     case kPPC_StoreWord8:
       ASSEMBLE_STORE_INTEGER(stb, stbx);
       break;
@@ -2077,16 +2122,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kPPC_StoreWord32:
       ASSEMBLE_STORE_INTEGER(stw, stwx);
       break;
-#if V8_TARGET_ARCH_PPC64
-    case kPPC_StoreWord64:
-      ASSEMBLE_STORE_INTEGER(std, stdx);
-      break;
-#endif
     case kPPC_StoreFloat32:
       ASSEMBLE_STORE_FLOAT(stfs, stfsx);
       break;
     case kPPC_StoreDouble:
       ASSEMBLE_STORE_FLOAT(stfd, stfdx);
+      break;
+#if V8_TARGET_ARCH_PPC64
+    case kPPC_StoreWord64:
+      ASSEMBLE_STORE_INTEGER(std, stdx);
       break;
     case kPPC_StoreSimd128: {
       size_t index = 0;
@@ -2102,16 +2146,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_EQ(LeaveRC, i.OutputRCBit());
       break;
     }
+#endif
     case kWord32AtomicLoadInt8:
     case kPPC_AtomicLoadUint8:
     case kWord32AtomicLoadInt16:
     case kPPC_AtomicLoadUint16:
     case kPPC_AtomicLoadWord32:
-    case kPPC_AtomicLoadWord64:
     case kPPC_AtomicStoreUint8:
     case kPPC_AtomicStoreUint16:
     case kPPC_AtomicStoreWord32:
+#if V8_TARGET_ARCH_PPC64
+    case kPPC_AtomicLoadWord64:
     case kPPC_AtomicStoreWord64:
+#endif
       UNREACHABLE();
     case kWord32AtomicExchangeInt8:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(lbarx, stbcx);
@@ -2130,9 +2177,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kPPC_AtomicExchangeWord32:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(lwarx, stwcx);
       break;
+#if V8_TARGET_ARCH_PPC64
     case kPPC_AtomicExchangeWord64:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(ldarx, stdcx);
       break;
+#endif
     case kWord32AtomicCompareExchangeInt8:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE_SIGN_EXT(cmp, lbarx, stbcx, extsb);
       break;
@@ -2148,11 +2197,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kPPC_AtomicCompareExchangeWord32:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(cmpw, lwarx, stwcx, ZeroExtWord32);
       break;
+#if V8_TARGET_ARCH_PPC64
     case kPPC_AtomicCompareExchangeWord64:
       ASSEMBLE_ATOMIC_COMPARE_EXCHANGE(cmp, ldarx, stdcx, mr);
       break;
+#endif
 
-#define ATOMIC_BINOP_CASE(op, inst)                            \
+#define ATOMIC_BINOP_CASE_COMMON(op, inst)                     \
   case kPPC_Atomic##op##Int8:                                  \
     ASSEMBLE_ATOMIC_BINOP_SIGN_EXT(inst, lbarx, stbcx, extsb); \
     break;                                                     \
@@ -2170,11 +2221,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     break;                                                     \
   case kPPC_Atomic##op##Uint32:                                \
     ASSEMBLE_ATOMIC_BINOP(inst, lwarx, stwcx);                 \
-    break;                                                     \
-  case kPPC_Atomic##op##Int64:                                 \
-  case kPPC_Atomic##op##Uint64:                                \
-    ASSEMBLE_ATOMIC_BINOP(inst, ldarx, stdcx);                 \
     break;
+
+#if V8_TARGET_ARCH_PPC64
+#define ATOMIC_BINOP_CASE(op, inst)            \
+  ATOMIC_BINOP_CASE_COMMON(op, inst)           \
+  case kPPC_Atomic##op##Int64:                 \
+  case kPPC_Atomic##op##Uint64:                \
+    ASSEMBLE_ATOMIC_BINOP(inst, ldarx, stdcx); \
+    break;
+#else
+#define ATOMIC_BINOP_CASE(op, inst) ATOMIC_BINOP_CASE_COMMON(op, inst)
+#endif
       ATOMIC_BINOP_CASE(Add, add)
       ATOMIC_BINOP_CASE(Sub, sub)
       ATOMIC_BINOP_CASE(And, and_)
@@ -2210,7 +2268,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ orx(output, temp2, temp3);
       break;
     }
-#endif  // V8_TARGET_ARCH_PPC64
     case kPPC_F64x2Splat: {
       constexpr int lane_width_in_bytes = 8;
       Simd128Register dst = i.OutputSimd128Register();
@@ -3844,6 +3901,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ vpopcntb(i.OutputSimd128Register(), i.InputSimd128Register(0));
       break;
     }
+#endif  // V8_TARGET_ARCH_PPC64
     case kPPC_StoreCompressTagged: {
       ASSEMBLE_STORE_INTEGER(StoreTaggedField, StoreTaggedFieldX);
       break;

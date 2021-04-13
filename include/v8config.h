@@ -336,7 +336,10 @@ path. Add it with -I<path> to the command line
 # define V8_HAS_ATTRIBUTE_UNUSED 1
 # define V8_HAS_ATTRIBUTE_VISIBILITY 1
 # define V8_HAS_ATTRIBUTE_WARN_UNUSED_RESULT (!V8_CC_INTEL)
-# define V8_HAS_CPP_ATTRIBUTE_NODISCARD (V8_HAS_CPP_ATTRIBUTE(nodiscard))
+// GCC implements nodiscard, but currently fails to parse class
+// definitions with both GCC-style and standard attributes, so
+// e.g. "class V8_EXPORT V8_NODISCARD foo" doesn't work
+# define V8_HAS_CPP_ATTRIBUTE_NODISCARD 0
 
 # define V8_HAS_BUILTIN_ASSUME_ALIGNED 1
 # define V8_HAS_BUILTIN_CLZ 1

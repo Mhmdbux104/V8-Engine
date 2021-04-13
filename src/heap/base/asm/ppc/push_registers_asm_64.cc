@@ -11,7 +11,7 @@
 // Do not depend on V8_TARGET_OS_* defines as some embedders may override the
 // GN toolchain (e.g. ChromeOS) and not provide them.
 
-// PPC ABI source:
+// PPC64 ABI source:
 // http://refspecs.linuxfoundation.org/ELF/ppc64/PPC-elf64abi.html
 
 // AIX Runtime process stack:

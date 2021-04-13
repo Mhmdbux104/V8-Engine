@@ -321,6 +321,7 @@ class Simulator : public SimulatorBase {
     }
   }
 
+#if V8_TARGET_ARCH_PPC64
 #define RW_VAR_LIST(V)      \
   V(QWU, unsigned __int128) \
   V(QW, __int128)           \
@@ -328,6 +329,13 @@ class Simulator : public SimulatorBase {
   V(DW, int64_t)            \
   V(WU, uint32_t)           \
   V(W, int32_t) V(HU, uint16_t) V(H, int16_t) V(BU, uint8_t) V(B, int8_t)
+#else
+#define RW_VAR_LIST(V) \
+  V(DWU, uint64_t)     \
+  V(DW, int64_t)       \
+  V(WU, uint32_t)      \
+  V(W, int32_t) V(HU, uint16_t) V(H, int16_t) V(BU, uint8_t) V(B, int8_t)
+#endif
 
 #define GENERATE_RW_FUNC(size, type)                   \
   inline type Read##size(uintptr_t addr);              \
