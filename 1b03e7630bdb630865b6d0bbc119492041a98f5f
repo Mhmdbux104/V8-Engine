@@ -159,6 +159,30 @@
       },
       "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9869ee_564569be",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-13T13:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d583fd59_bf28ce80",
+      "range": {
+        "startLine": 485,
+        "startChar": 11,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "1b03e7630bdb630865b6d0bbc119492041a98f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

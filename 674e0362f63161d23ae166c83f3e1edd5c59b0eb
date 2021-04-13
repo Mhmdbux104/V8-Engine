@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b94d15_58ee154a",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-13T13:14:15Z",
+      "side": 1,
+      "message": "I think we should keep these comments but I moved them inside of `if (V8_CONCURRENT_MARKING_BOOL)` since it only affects concurrent marking.\nIf we could mark some generated code stores as release stores, these accessors could be non-atomic rather than relaxed.",
+      "parentUuid": "7a5b0014_ff1e44ec",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ae078d_15d77a06",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1483514b_cc86e08d",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-13T13:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ae078d_15d77a06",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a179f7d4_6c57a07b",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-04-13T08:55:17Z",
       "side": 1,
       "message": "Nit: no return",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bd9a8e_6215554f",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-13T13:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a179f7d4_6c57a07b",
       "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
