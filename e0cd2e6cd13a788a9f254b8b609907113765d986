@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004f93fa_cc1898bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2021-04-13T09:51:32Z",
+      "side": 1,
+      "message": "Hi, it\u0027s seems that we left an unused variable in `GetSharedFunctionInfoForScript()` 😊\n\nThe correspond change is:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/980944/4/src/compiler.cc#b1686",
+      "revId": "e0cd2e6cd13a788a9f254b8b609907113765d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
