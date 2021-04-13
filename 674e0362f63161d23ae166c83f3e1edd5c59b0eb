@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5b0014_ff1e44ec",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-13T08:55:17Z",
+      "side": 1,
+      "message": "Can this now be removed?",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ae078d_15d77a06",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-13T08:55:17Z",
+      "side": 1,
+      "message": "Nit: no return",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a179f7d4_6c57a07b",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-13T08:55:17Z",
+      "side": 1,
+      "message": "Nit: no return",
+      "revId": "674e0362f63161d23ae166c83f3e1edd5c59b0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
