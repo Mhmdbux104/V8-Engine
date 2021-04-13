@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4722d6_0f7f1442",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2021-04-13T13:21:41Z",
+      "side": 1,
+      "message": "I actually got rid of result instead, ptal",
+      "parentUuid": "73c415f9_87678f09",
+      "range": {
+        "startLine": 4083,
+        "startChar": 4,
+        "endLine": 4083,
+        "endChar": 8
+      },
+      "revId": "cb89e257d04a0a5e461ebb29aa6243d5b4227aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98e30076_6cc6627c",
