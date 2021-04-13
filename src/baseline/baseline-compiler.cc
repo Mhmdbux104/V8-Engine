@@ -46,6 +46,12 @@
 #error Unsupported target architecture.
 #endif
 
+#ifdef DEBUG
+#define RECORD_COMMENT(comment) __ RecordComment(comment)
+#else  // DEBUG
+#define RECORD_COMMENT(comment)
+#endif  // DEBUG
+
 namespace v8 {
 namespace internal {
 namespace baseline {
@@ -346,9 +352,9 @@ MemOperand BaselineCompiler::FeedbackVector() {
 }
 
 void BaselineCompiler::LoadFeedbackVector(Register output) {
-  __ RecordComment("[ LoadFeedbackVector");
+  RECORD_COMMENT("[ LoadFeedbackVector");
   __ Move(output, __ FeedbackVectorOperand());
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 }
 
 void BaselineCompiler::LoadClosureFeedbackArray(Register output) {
@@ -428,7 +434,7 @@ void BaselineCompiler::VisitSingleBytecode() {
     std::ostringstream str;
     str << "[ ";
     iterator().PrintTo(str);
-    __ RecordComment(str.str().c_str());
+    RECORD_COMMENT(str.str().c_str());
   }
 
   VerifyFrame();
@@ -445,7 +451,7 @@ void BaselineCompiler::VisitSingleBytecode() {
     BYTECODE_LIST(BYTECODE_CASE)
 #undef BYTECODE_CASE
   }
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 
 #ifdef V8_TRACE_UNOPTIMIZED
   TraceBytecode(Runtime::kTraceUnoptimizedBytecodeExit);
@@ -454,11 +460,11 @@ void BaselineCompiler::VisitSingleBytecode() {
 
 void BaselineCompiler::VerifyFrame() {
   if (__ emit_debug_code()) {
-    __ RecordComment("[ Verify frame");
-    __ RecordComment(" -- Verify frame size");
+    RECORD_COMMENT("[ Verify frame");
+    RECORD_COMMENT(" -- Verify frame size");
     VerifyFrameSize();
 
-    __ RecordComment(" -- Verify feedback vector");
+    RECORD_COMMENT(" -- Verify feedback vector");
     {
       BaselineAssembler::ScratchRegisterScope temps(&basm_);
       Register scratch = temps.AcquireScratch();
@@ -474,7 +480,7 @@ void BaselineCompiler::VerifyFrame() {
 
     // TODO(leszeks): More verification.
 
-    __ RecordComment("]");
+    RECORD_COMMENT("]");
   }
 }
 
@@ -482,15 +488,15 @@ void BaselineCompiler::VerifyFrame() {
 void BaselineCompiler::TraceBytecode(Runtime::FunctionId function_id) {
   if (!FLAG_trace_baseline_exec) return;
 
-  __ RecordComment(function_id == Runtime::kTraceUnoptimizedBytecodeEntry
-                       ? "[ Trace bytecode entry"
-                       : "[ Trace bytecode exit");
+  RECORD_COMMENT(function_id == Runtime::kTraceUnoptimizedBytecodeEntry
+                     ? "[ Trace bytecode entry"
+                     : "[ Trace bytecode exit");
   SaveAccumulatorScope accumulator_scope(&basm_);
   CallRuntime(function_id, bytecode_,
               Smi::FromInt(BytecodeArray::kHeaderSize - kHeapObjectTag +
                            iterator().current_offset()),
               kInterpreterAccumulatorRegister);
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 }
 #endif
 
@@ -506,7 +512,7 @@ INTRINSICS_LIST(DECLARE_VISITOR)
 void BaselineCompiler::UpdateInterruptBudgetAndJumpToLabel(
     int weight, Label* label, Label* skip_interrupt_label) {
   if (weight != 0) {
-    __ RecordComment("[ Update Interrupt Budget");
+    RECORD_COMMENT("[ Update Interrupt Budget");
     __ AddToInterruptBudget(weight);
 
     if (weight < 0) {
@@ -518,7 +524,7 @@ void BaselineCompiler::UpdateInterruptBudgetAndJumpToLabel(
     }
   }
   if (label) __ Jump(label);
-  if (weight != 0) __ RecordComment("]");
+  if (weight != 0) RECORD_COMMENT("]");
 }
 
 void BaselineCompiler::UpdateInterruptBudgetAndDoInterpreterJump() {
@@ -554,7 +560,7 @@ Label* BaselineCompiler::BuildForwardJumpLabel() {
 
 template <typename... Args>
 void BaselineCompiler::CallBuiltin(Builtins::Name builtin, Args... args) {
-  __ RecordComment("[ CallBuiltin");
+  RECORD_COMMENT("[ CallBuiltin");
   CallInterfaceDescriptor descriptor =
       Builtins::CallInterfaceDescriptorFor(builtin);
   detail::MoveArgumentsForDescriptor(&basm_, descriptor, args...);
@@ -562,7 +568,7 @@ void BaselineCompiler::CallBuiltin(Builtins::Name builtin, Args... args) {
     __ LoadContext(descriptor.ContextRegister());
   }
   __ CallBuiltin(builtin);
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 }
 
 template <typename... Args>
@@ -1912,7 +1918,7 @@ void BaselineCompiler::VisitJumpLoop() {
   BaselineAssembler::ScratchRegisterScope scope(&basm_);
   Register scratch = scope.AcquireScratch();
   Label osr_not_armed;
-  __ RecordComment("[ OSR Check Armed");
+  RECORD_COMMENT("[ OSR Check Armed");
   Register osr_level = scratch;
   __ LoadRegister(osr_level, interpreter::Register::bytecode_array());
   __ LoadByteField(osr_level, osr_level, BytecodeArray::kOsrNestingLevelOffset);
@@ -1920,7 +1926,7 @@ void BaselineCompiler::VisitJumpLoop() {
   __ CompareByte(osr_level, loop_depth);
   __ JumpIf(Condition::kUnsignedLessThanEqual, &osr_not_armed);
   CallBuiltin(Builtins::kBaselineOnStackReplacement);
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 
   __ Bind(&osr_not_armed);
   Label* label = &labels_[iterator().GetJumpTargetOffset()]->unlinked;
@@ -2121,7 +2127,7 @@ void BaselineCompiler::VisitReThrow() {
 }
 
 void BaselineCompiler::VisitReturn() {
-  __ RecordComment("[ Return");
+  RECORD_COMMENT("[ Return");
   int profiling_weight = iterator().current_offset() +
                          iterator().current_bytecode_size_without_prefix();
   int parameter_count = bytecode_->parameter_count();
@@ -2133,7 +2139,7 @@ void BaselineCompiler::VisitReturn() {
                             // computation. We'll account for it at the end.
   TailCallBuiltin(Builtins::kBaselineLeaveFrame,
                   parameter_count_without_receiver, -profiling_weight);
-  __ RecordComment("]");
+  RECORD_COMMENT("]");
 }
 
 void BaselineCompiler::VisitThrowReferenceErrorIfHole() {
@@ -2297,5 +2303,7 @@ DEBUG_BREAK_BYTECODE_LIST(DEBUG_BREAK)
 }  // namespace baseline
 }  // namespace internal
 }  // namespace v8
+
+#undef RECORD_COMMENT
 
 #endif
