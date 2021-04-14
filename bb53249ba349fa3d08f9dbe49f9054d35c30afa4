@@ -122,6 +122,24 @@
       "parentUuid": "75acbb0c_554db31c",
       "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cb59a2_274ff756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-14T08:56:55Z",
+      "side": 1,
+      "message": "Hi I am curious if you continued working on this CL, and if you found any possible optimizations.",
+      "parentUuid": "32910519_f1ad69b7",
+      "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
