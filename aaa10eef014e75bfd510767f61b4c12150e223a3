@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fbcfca9_3914326b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T12:26:41Z",
+      "side": 1,
+      "message": "I see, for me it\u0027s the opposite - I clearly prefer a well-named MaybeX method to outlining the conditions at every callsite. The outlined conds are noisier to read, and have to be kept in sync manually. In this case specifically, the \u0027ForStressTesting\u0027 part tells me the purpose right away when skimming the code. How strongly do you feel / can you be convinced? 😊",
+      "parentUuid": "8b811d8f_96a2f8e2",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0df3b988_468a272c",
         "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
         "patchSetId": 5
