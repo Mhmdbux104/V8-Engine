@@ -6032,12 +6032,12 @@ class LiftoffCompiler {
 
   void DefineSafepoint() {
     Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
-    __ cache_state()->DefineSafepoint(safepoint);
+    __ DefinePointerSlots(safepoint);
   }
 
   void DefineSafepointWithCalleeSavedRegisters() {
     Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(&asm_);
-    __ cache_state()->DefineSafepointWithCalleeSavedRegisters(safepoint);
+    __ DefinePointerSlotsAndCalleeSavedRegisters(safepoint);
   }
 
   Register LoadInstanceIntoRegister(LiftoffRegList pinned, Register fallback) {
