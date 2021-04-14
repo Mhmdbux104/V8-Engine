@@ -6,6 +6,7 @@
 #define V8_COMMON_PTR_COMPR_H_
 
 #include "src/common/globals.h"
+#include "src/utils/allocation.h"
 
 #ifdef V8_COMPRESS_POINTERS
 

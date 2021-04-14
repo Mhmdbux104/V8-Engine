@@ -5,7 +5,9 @@
 #include "src/utils/allocation.h"
 
 #include <stdlib.h>  // For free, malloc.
+
 #include "src/base/bits.h"
+#include "src/base/bounded-page-allocator.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
 #include "src/base/page-allocator.h"
@@ -291,6 +293,57 @@ void VirtualMemory::FreeReadOnly() {
   // ReleasePages may leave size at only commit granularity. Align it here.
   CHECK(FreePages(page_allocator, reinterpret_cast<void*>(region.begin()),
                   RoundUp(region.size(), page_allocator->AllocatePageSize())));
+}
+
+VirtualMemoryCage::VirtualMemoryCage() = default;
+
+VirtualMemoryCage::~VirtualMemoryCage() { Free(); }
+
+VirtualMemoryCage::VirtualMemoryCage(VirtualMemoryCage&& other) V8_NOEXCEPT {
+  *this = std::move(other);
+}
+
+VirtualMemoryCage& VirtualMemoryCage::operator=(VirtualMemoryCage&& other)
+    V8_NOEXCEPT {
+  page_allocator_ = std::move(other.page_allocator_);
+  reservation_ = std::move(other.reservation_);
+  return *this;
+}
+
+bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
+  DCHECK(!reservation_.IsReserved());
+  DCHECK_LE(params.reserved_area_at_start_size, params.reservation_size);
+
+  Address hint = RoundDown(params.requested_base_hint, params.base_alignment);
+  VirtualMemory reservation(params.page_allocator, params.reservation_size,
+                            reinterpret_cast<void*>(hint),
+                            params.base_alignment);
+  if (!reservation.IsReserved()) return false;
+
+  reservation_ = std::move(reservation);
+  Address base = reservation_.address();
+  CHECK_EQ(reservation_.size(), params.reservation_size);
+  CHECK(IsAligned(base, params.base_alignment));
+
+  if (params.reserved_area_at_start_size > 0) {
+    base += params.reserved_area_at_start_size;
+  }
+  Address aligned_base = RoundUp(base, params.page_size);
+  size_t allocatable_size =
+      RoundDown(reservation_.size() - (aligned_base - base) -
+                    params.reserved_area_at_start_size,
+                params.page_size);
+
+  page_allocator_ = std::make_unique<base::BoundedPageAllocator>(
+      params.page_allocator, aligned_base, allocatable_size, params.page_size);
+  return true;
+}
+
+void VirtualMemoryCage::Free() {
+  if (IsReserved()) {
+    page_allocator_.reset();
+    reservation_.Free();
+  }
 }
 
 }  // namespace internal
