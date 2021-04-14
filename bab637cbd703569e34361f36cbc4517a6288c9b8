@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7c7d48_8500b9af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:19:33Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "bab637cbd703569e34361f36cbc4517a6288c9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f72521f_f2ee8fea",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:19:33Z",
+      "side": 1,
+      "message": "nit - can we inline the !compilation_info-\u003ediscard_result_for_testing() ?",
+      "revId": "bab637cbd703569e34361f36cbc4517a6288c9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
