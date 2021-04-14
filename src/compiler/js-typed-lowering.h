@@ -32,7 +32,7 @@ class V8_EXPORT_PRIVATE JSTypedLowering final
     : public NON_EXPORTED_BASE(AdvancedReducer) {
  public:
   JSTypedLowering(Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker,
-                  Zone* zone);
+                  Zone* zone, bool skip_types_hack = false);
   ~JSTypedLowering() final = default;
 
   const char* reducer_name() const override { return "JSTypedLowering"; }
@@ -103,6 +103,7 @@ class V8_EXPORT_PRIVATE JSTypedLowering final
   Type empty_string_type_;
   Type pointer_comparable_type_;
   TypeCache const* type_cache_;
+  bool skip_types_hack_;
 };
 
 }  // namespace compiler

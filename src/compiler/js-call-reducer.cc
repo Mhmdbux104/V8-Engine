@@ -2407,6 +2407,10 @@ Reduction JSCallReducer::ReduceArrayConstructor(Node* node) {
   NodeProperties::ReplaceValueInput(node, target, 1);
   NodeProperties::ChangeOp(
       node, javascript()->CreateArray(arity, MaybeHandle<AllocationSite>()));
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Intersect(
+        NodeProperties::GetType(node), Type::Array(), graph()->zone()));
+  }
   return Changed(node);
 }
 
@@ -2434,6 +2438,9 @@ Reduction JSCallReducer::ReduceObjectConstructor(Node* node) {
       // the {value} cannot be null or undefined.
       NodeProperties::ReplaceValueInputs(node, value);
       NodeProperties::ChangeOp(node, javascript()->ToObject());
+      if (NodeProperties::IsTyped(node)) {
+        NodeProperties::SetType(node, Type::Receiver());
+      }
       return Changed(node);
     }
   } else {
@@ -2774,6 +2781,9 @@ Reduction JSCallReducer::ReduceFunctionPrototypeHasInstance(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->OrdinaryHasInstance());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Boolean());
+  }
   return Changed(node);
 }
 
@@ -2942,6 +2952,9 @@ Reduction JSCallReducer::ReduceObjectPrototypeIsPrototypeOf(Node* node) {
     node->RemoveInput(2);
   }
   NodeProperties::ChangeOp(node, javascript()->HasInPrototypeChain());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Boolean());
+  }
   return Changed(node);
 }
 
@@ -3000,6 +3013,9 @@ Reduction JSCallReducer::ReduceReflectConstruct(Node* node) {
 
   NodeProperties::ChangeOp(
       node, javascript()->ConstructWithArrayLike(p.frequency(), p.feedback()));
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Receiver());
+  }
   return Changed(node).FollowedBy(ReduceJSConstructWithArrayLike(node));
 }
 
@@ -3028,6 +3044,9 @@ Reduction JSCallReducer::ReduceObjectCreate(Node* node) {
   node->ReplaceInput(4, control);
   node->TrimInputCount(5);
   NodeProperties::ChangeOp(node, javascript()->CreateObject());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::OtherObject());
+  }
   return Changed(node);
 }
 
@@ -3946,6 +3965,9 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
       static constexpr int kTargetAndNewTarget = 2;
       op = javascript()->ConstructForwardVarargs(argc + kTargetAndNewTarget,
                                                  start_index);
+      if (NodeProperties::IsTyped(node)) {
+        NodeProperties::SetType(node, Type::Receiver());
+      }
     }
     node->RemoveInput(JSCallOrConstructNode::FeedbackVectorIndexForArgc(argc));
     NodeProperties::ChangeOp(node, op);
@@ -3980,6 +4002,9 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     NodeProperties::ChangeOp(
         node, javascript()->Construct(JSConstructNode::ArityForArgc(argc),
                                       frequency, feedback));
+    if (NodeProperties::IsTyped(node)) {
+      NodeProperties::SetType(node, Type::Receiver());
+    }
 
     JSConstructNode n(node);
     Node* new_target = n.new_target();
@@ -4697,6 +4722,10 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       NodeProperties::ChangeOp(
           node, javascript()->CreateArray(
                     arity, feedback_target->AsAllocationSite().object()));
+      if (NodeProperties::IsTyped(node)) {
+        NodeProperties::SetType(node, Type::Intersect(
+            NodeProperties::GetType(node), Type::Array(), graph()->zone()));
+      }
       return Changed(node);
     } else if (feedback_target.has_value() &&
                !HeapObjectMatcher(new_target).HasResolvedValue() &&
@@ -4765,6 +4794,10 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           node->RemoveInput(n.FeedbackVectorIndex());
           NodeProperties::ChangeOp(
               node, javascript()->CreateArray(arity, Handle<AllocationSite>()));
+          if (NodeProperties::IsTyped(node)) {
+            NodeProperties::SetType(node, Type::Intersect(
+                NodeProperties::GetType(node), Type::Array(), graph()->zone()));
+          }
           return Changed(node);
         }
         case Builtins::kObjectConstructor: {
@@ -4773,6 +4806,9 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           if (arity == 0) {
             node->RemoveInput(n.FeedbackVectorIndex());
             NodeProperties::ChangeOp(node, javascript()->Create());
+            if (NodeProperties::IsTyped(node)) {
+              NodeProperties::SetType(node, Type::Object());
+            }
             return Changed(node);
           }
 
@@ -4788,6 +4824,9 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
               node->RemoveInput(n.ArgumentIndex(i));
             }
             NodeProperties::ChangeOp(node, javascript()->Create());
+            if (NodeProperties::IsTyped(node)) {
+              NodeProperties::SetType(node, Type::Object());
+            }
             return Changed(node);
           }
           break;
@@ -4835,6 +4874,9 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       NodeProperties::ChangeOp(
           node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
                                         p.frequency(), FeedbackSource()));
+      if (NodeProperties::IsTyped(node)) {
+        NodeProperties::SetType(node, Type::Receiver());
+      }
 
       // Try to further reduce the JSConstruct {node}.
       return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -4874,6 +4916,9 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     NodeProperties::ChangeOp(
         node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
                                       p.frequency(), FeedbackSource()));
+    if (NodeProperties::IsTyped(node)) {
+      NodeProperties::SetType(node, Type::Receiver());
+    }
 
     // Try to further reduce the JSConstruct {node}.
     return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -4924,6 +4969,9 @@ Reduction JSCallReducer::ReduceStringPrototypeIndexOf(Node* node) {
     node->ReplaceInput(2, new_position);
     node->TrimInputCount(3);
     NodeProperties::ChangeOp(node, simplified()->StringIndexOf());
+    if (NodeProperties::IsTyped(node)) {
+      NodeProperties::SetType(node, Type::SignedSmall());
+    }
     return Changed(node);
   }
   return NoChange();
@@ -5749,6 +5797,9 @@ Reduction JSCallReducer::ReduceArrayIsArray(Node* node) {
   node->ReplaceInput(4, control);
   node->TrimInputCount(5);
   NodeProperties::ChangeOp(node, javascript()->ObjectIsArray());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Boolean());
+  }
   return Changed(node);
 }
 
@@ -5809,6 +5860,9 @@ Reduction JSCallReducer::ReduceArrayIterator(Node* node,
   node->TrimInputCount(4);
   NodeProperties::ChangeOp(node,
                            javascript()->CreateArrayIterator(iteration_kind));
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::OtherObject());
+  }
   return Changed(node);
 }
 
@@ -6233,7 +6287,9 @@ Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
   node->ReplaceInput(0, receiver);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->StringToLowerCaseIntl());
-  NodeProperties::SetType(node, Type::String());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::String());
+  }
   return Changed(node);
 }
 
@@ -6254,7 +6310,9 @@ Reduction JSCallReducer::ReduceStringPrototypeToUpperCaseIntl(Node* node) {
   node->ReplaceInput(0, receiver);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->StringToUpperCaseIntl());
-  NodeProperties::SetType(node, Type::String());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::String());
+  }
   return Changed(node);
 }
 
@@ -6736,6 +6794,9 @@ Reduction JSCallReducer::ReducePromiseResolveTrampoline(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->PromiseResolve());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Receiver());
+  }
   return Changed(node);
 }
 
@@ -7342,6 +7403,9 @@ Reduction JSCallReducer::ReduceArrayBufferIsView(Node* node) {
   node->ReplaceInput(0, value);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->ObjectIsArrayBufferView());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Boolean());
+  }
   return Changed(node);
 }
 
@@ -7644,6 +7708,9 @@ Reduction JSCallReducer::ReduceNumberParseInt(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->ParseInt());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Number());
+  }
   return Changed(node);
 }
 
@@ -7751,6 +7818,9 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->RegExpTest());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Boolean());
+  }
   return Changed(node);
 }
 
@@ -7777,6 +7847,9 @@ Reduction JSCallReducer::ReduceNumberConstructor(Node* node) {
   // Convert the {value} to a Number.
   NodeProperties::ReplaceValueInputs(node, value);
   NodeProperties::ChangeOp(node, javascript()->ToNumberConvertBigInt());
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, Type::Number());
+  }
   NodeProperties::ReplaceFrameStateInput(node, continuation_frame_state);
   return Changed(node);
 }
