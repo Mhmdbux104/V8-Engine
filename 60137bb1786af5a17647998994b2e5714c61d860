@@ -34,6 +34,24 @@
       "parentUuid": "edf2069a_c3f6946a",
       "revId": "60137bb1786af5a17647998994b2e5714c61d860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d035ee_88c73f5c",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-14T13:00:20Z",
+      "side": 1,
+      "message": "Ok, thanks for that clarification. I was misreading the spec. Can you update the comment to be more clear. My recommendation:\n\n  // According to the wasm spec \n  // (https://webassembly.github.io/spec/core/exec/numerics.html#op-ffloor)\n  // if input is canonical NaN, then output is canonical NaN, and if input is any \n  // other NaN, then output is any NaN. In RISC-V, feq_d will set scratch to 0 if\n  // src is a NaN. If src is not a NaN, branch to the label and do nothing, but\n  // if it is, fmin_d will set dst to the canonical NaN.",
+      "parentUuid": "34510cd9_d94156a8",
+      "revId": "60137bb1786af5a17647998994b2e5714c61d860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
