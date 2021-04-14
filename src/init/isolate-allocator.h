@@ -10,7 +10,6 @@
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/page-allocator.h"
 #include "src/common/globals.h"
-#include "src/init/ptr-compr-cage.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -49,18 +48,25 @@ class V8_EXPORT_PRIVATE IsolateAllocator final {
 
   v8::PageAllocator* page_allocator() const { return page_allocator_; }
 
-  // When pointer compression is on, returns the base address of the pointer
-  // compression cage reservation. Otherwise returns kNullAddress.
-  Address GetPtrComprCageBaseAddress() const;
+  // When pointer compression is on, return the pointer compression
+  // cage. Otherwise returns nullptr.
+  VirtualMemoryCage* GetPtrComprCage();
+  const VirtualMemoryCage* GetPtrComprCage() const;
+
+  static void InitializeOncePerProcess();
 
  private:
   void CommitPagesForIsolate(Address heap_reservation_address);
+
+  friend class SequentialUnmapperTest;
+  // Only used for testing.
+  static void FreeProcessWidePtrComprCageForTesting();
 
   // The allocated memory for Isolate instance.
   void* isolate_memory_ = nullptr;
   v8::PageAllocator* page_allocator_ = nullptr;
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
-  PtrComprCage isolate_cage_;
+  VirtualMemoryCage isolate_ptr_compr_cage_;
 #endif
 };
 

@@ -293,5 +293,45 @@ void VirtualMemory::FreeReadOnly() {
                   RoundUp(region.size(), page_allocator->AllocatePageSize())));
 }
 
+VirtualMemoryCage::VirtualMemoryCage() = default;
+
+VirtualMemoryCage::~VirtualMemoryCage() { Free(); }
+
+bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
+  DCHECK(!reservation_.IsReserved());
+  DCHECK_LE(params.reserved_area_at_start_size, params.reservation_size);
+
+  Address hint = RoundDown(params.requested_base_hint, params.base_alignment);
+  VirtualMemory reservation(params.page_allocator, params.reservation_size,
+                            reinterpret_cast<void*>(hint),
+                            params.base_alignment);
+  if (!reservation.IsReserved()) return false;
+
+  reservation_ = std::move(reservation);
+  Address base = reservation_.address();
+  CHECK_EQ(reservation_.size(), params.reservation_size);
+  CHECK(IsAligned(base, params.base_alignment));
+
+  if (params.reserved_area_at_start_size > 0) {
+    base += params.reserved_area_at_start_size;
+  }
+  Address aligned_base = RoundUp(base, params.page_size);
+  size_t allocatable_size =
+      RoundDown(reservation_.size() - (aligned_base - base) -
+                    params.reserved_area_at_start_size,
+                params.page_size);
+
+  page_allocator_ = std::make_unique<base::BoundedPageAllocator>(
+      params.page_allocator, aligned_base, allocatable_size, params.page_size);
+  return true;
+}
+
+void VirtualMemoryCage::Free() {
+  if (IsReserved()) {
+    page_allocator_.reset();
+    reservation_.Free();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8

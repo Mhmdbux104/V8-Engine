@@ -12,15 +12,43 @@
 namespace v8 {
 namespace internal {
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+namespace {
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(VirtualMemoryCage, GetProcessWidePtrComprCage)
+}  // anonymous namespace
+
+// static
+void IsolateAllocator::FreeProcessWidePtrComprCageForTesting() {
+  GetProcessWidePtrComprCage()->Free();
+}
+#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
+// static
+void IsolateAllocator::InitializeOncePerProcess() {
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+  PtrComprCageReservationParams params;
+  if (!GetProcessWidePtrComprCage()->InitReservation(params)) {
+    V8::FatalProcessOutOfMemory(nullptr,
+                                "Failed to reserve memory for process-wide V8 "
+                                "pointer compression cage");
+  }
+#endif
+}
+
 IsolateAllocator::IsolateAllocator() {
 #if defined(V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE)
-  isolate_cage_.InitReservationOrDie();
-  page_allocator_ = isolate_cage_.page_allocator();
-  CommitPagesForIsolate(isolate_cage_.base());
+  PtrComprCageReservationParams params;
+  if (!isolate_ptr_compr_cage_.InitReservation(params)) {
+    V8::FatalProcessOutOfMemory(
+        nullptr,
+        "Failed to reserve memory for Isolate V8 pointer compression cage");
+  }
+  page_allocator_ = isolate_ptr_compr_cage_.page_allocator();
+  CommitPagesForIsolate(isolate_ptr_compr_cage_.base());
 #elif defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
   // Allocate Isolate in C++ heap when sharing a cage.
-  CHECK(PtrComprCage::GetProcessWideCage()->IsReserved());
-  page_allocator_ = PtrComprCage::GetProcessWideCage()->page_allocator();
+  CHECK(GetProcessWidePtrComprCage()->IsReserved());
+  page_allocator_ = GetProcessWidePtrComprCage()->page_allocator();
   isolate_memory_ = ::operator new(sizeof(Isolate));
 #else
   // Allocate Isolate in C++ heap.
@@ -33,8 +61,9 @@ IsolateAllocator::IsolateAllocator() {
 
 IsolateAllocator::~IsolateAllocator() {
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
-  if (isolate_cage_.reservation_.IsReserved()) {
-    // The actual memory will be freed when the |isolate_cage_| will die.
+  if (isolate_ptr_compr_cage_.reservation_.IsReserved()) {
+    // The actual memory will be freed when the |isolate_ptr_compr_cage_| will
+    // die.
     return;
   }
 #endif
@@ -43,14 +72,18 @@ IsolateAllocator::~IsolateAllocator() {
   ::operator delete(isolate_memory_);
 }
 
-Address IsolateAllocator::GetPtrComprCageBaseAddress() const {
+VirtualMemoryCage* IsolateAllocator::GetPtrComprCage() {
 #if defined V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
-  return isolate_cage_.base();
+  return &isolate_ptr_compr_cage_.base();
 #elif defined V8_COMPRESS_POINTERS_IN_SHARED_CAGE
-  return PtrComprCage::GetProcessWideCage()->base();
+  return GetProcessWidePtrComprCage();
 #else
-  return kNullAddress;
+  return nullptr;
 #endif
+}
+
+const VirtualMemoryCage* IsolateAllocator::GetPtrComprCage() const {
+  return const_cast<IsolateAllocator*>(this)->GetPtrComprCage();
 }
 
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
@@ -75,7 +108,7 @@ void IsolateAllocator::CommitPagesForIsolate(Address heap_reservation_address) {
   Address isolate_root = heap_reservation_address + kIsolateRootBiasPageSize;
   CHECK(IsAligned(isolate_root, kPtrComprCageBaseAlignment));
 
-  CHECK(isolate_cage_.reservation_.InVM(
+  CHECK(isolate_ptr_compr_cage_.reservation_.InVM(
       heap_reservation_address,
       kPtrComprCageReservationSize + kIsolateRootBiasPageSize));
 
@@ -89,7 +122,7 @@ void IsolateAllocator::CommitPagesForIsolate(Address heap_reservation_address) {
     size_t reserved_region_size =
         RoundUp(isolate_end, page_size) - reserved_region_address;
 
-    CHECK(isolate_cage_.page_allocator()->AllocatePagesAt(
+    CHECK(isolate_ptr_compr_cage_.page_allocator()->AllocatePagesAt(
         reserved_region_address, reserved_region_size,
         PageAllocator::Permission::kNoAccess));
   }
@@ -102,11 +135,11 @@ void IsolateAllocator::CommitPagesForIsolate(Address heap_reservation_address) {
     size_t committed_region_size =
         RoundUp(isolate_end, commit_page_size) - committed_region_address;
 
-    // We are using |isolate_cage_.reservation_| directly here because
+    // We are using |isolate_ptr_compr_cage_.reservation_| directly here because
     // |page_allocator_| has bigger commit page size than we actually need.
-    CHECK(isolate_cage_.reservation_.SetPermissions(committed_region_address,
-                                                    committed_region_size,
-                                                    PageAllocator::kReadWrite));
+    CHECK(isolate_ptr_compr_cage_.reservation_.SetPermissions(
+        committed_region_address, committed_region_size,
+        PageAllocator::kReadWrite));
 
     if (Heap::ShouldZapGarbage()) {
       MemsetPointer(reinterpret_cast<Address*>(committed_region_address),
