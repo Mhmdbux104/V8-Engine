@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b7e464_9b91ed0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2021-04-14T16:36:36Z",
+      "side": 1,
+      "message": "new patchset: rebase to fix merge conflict",
+      "revId": "62c6e95dc9c7faf54f068637f083f680a24f63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
