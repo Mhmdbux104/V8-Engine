@@ -7,6 +7,7 @@
 
 #include "include/v8-platform.h"
 #include "src/base/address-region.h"
+#include "src/base/bounded-page-allocator.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/platform/platform.h"
 #include "src/common/globals.h"
@@ -258,6 +259,66 @@ class VirtualMemory final {
   // Page allocator that controls the virtual memory.
   v8::PageAllocator* page_allocator_ = nullptr;
   base::AddressRegion region_;
+};
+
+// Represents a VirtualMemory reservation along with a BoundedPageAllocator that
+// can be used to allocate within the reservation.
+class VirtualMemoryCage {
+ public:
+  VirtualMemoryCage();
+  virtual ~VirtualMemoryCage();
+
+  VirtualMemoryCage(const VirtualMemoryCage&) = delete;
+  VirtualMemoryCage& operator=(VirtualMemoryCage&) = delete;
+
+  VirtualMemoryCage(VirtualMemoryCage&& other) V8_NOEXCEPT {
+    *this = std::move(other);
+  }
+
+  VirtualMemoryCage& operator=(VirtualMemoryCage&& other) V8_NOEXCEPT {
+    page_allocator_ = std::move(other.page_allocator_);
+    reservation_ = std::move(other.reservation_);
+    return *this;
+  }
+
+  Address base() const { return reservation_.address(); }
+
+  base::BoundedPageAllocator* page_allocator() const {
+    return page_allocator_.get();
+  }
+
+  VirtualMemory* reservation() { return &reservation_; }
+  const VirtualMemory* reservation() const { return &reservation_; }
+
+  bool IsReserved() const { return reservation_.IsReserved(); }
+
+  struct ReservationParams {
+    // The allocator to use to reserve the virtual memory.
+    v8::PageAllocator* page_allocator = nullptr;
+    // The size of the cage.
+    size_t reservation_size = 0;
+    // The alignment of the cage base address.
+    size_t base_alignment = 1;
+    // The page size to use for the BoundedPageAllocator.
+    size_t page_size = 0;
+    // The size of any non-allocatable area at the start of the
+    // reservation. This is required for reserving executable space on some
+    // platforms, specifically Win64.
+    size_t reserved_area_at_start_size = 0;
+    // A hint for the base address of the reservation.
+    Address requested_base_hint = kNullAddress;
+  };
+
+  // A number of attempts is made to try to reserve a region that satisfies the
+  // constraints in params, but this may fail. The base address may be different
+  // than the one requested.
+  bool InitReservation(const ReservationParams& params);
+
+  void Free();
+
+ protected:
+  std::unique_ptr<base::BoundedPageAllocator> page_allocator_;
+  VirtualMemory reservation_;
 };
 
 }  // namespace internal
