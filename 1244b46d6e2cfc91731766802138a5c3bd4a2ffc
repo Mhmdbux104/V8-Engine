@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1244b46d6e2cfc91731766802138a5c3bd4a2ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8054d84e_1a1364a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-14T07:31:57Z",
+      "side": 1,
+      "message": "Have you checked what happens if we move the emit_code_comments check out of .cc, so that it\u0027s inlineable? Maybe make it V8_UNLIKELY too? I\u0027m hesitant to add baseline-compiler-only behaviour here, it feels like either we should disable RecordComment globally for non-debug, or make it a build flag, or something like that.",
+      "revId": "1244b46d6e2cfc91731766802138a5c3bd4a2ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
