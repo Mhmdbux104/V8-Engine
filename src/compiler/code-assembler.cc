@@ -522,8 +522,10 @@ void CodeAssembler::Unreachable() {
 }
 
 void CodeAssembler::Comment(std::string str) {
+#ifdef V8_CODE_COMMENT
   if (!FLAG_code_comments) return;
   raw_assembler()->Comment(str);
+#endif
 }
 
 void CodeAssembler::StaticAssert(TNode<BoolT> value, const char* source) {
