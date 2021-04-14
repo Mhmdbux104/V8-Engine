@@ -207,6 +207,14 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   V8_WARN_UNUSED_RESULT static MaybeHandle<Code> GetOptimizedCodeForOSR(
       Handle<JSFunction> function, BytecodeOffset osr_offset,
       JavaScriptFrame* osr_frame);
+
+ private:
+  // When --stress-concurrent-inlining is enabled, spawn concurrent jobs in
+  // addition to non-concurrent compiles to increase coverage in mjsunit tests
+  // (where most interesting compiles are non-concurrent). The result of the
+  // compilation is thrown out.
+  static void MaybeSpawnDuplicateConcurrentJobForStressTesting(
+      Handle<JSFunction> function, ConcurrencyMode mode, CodeKind code_kind);
 };
 
 // A base class for compilation jobs intended to run concurrent to the main
