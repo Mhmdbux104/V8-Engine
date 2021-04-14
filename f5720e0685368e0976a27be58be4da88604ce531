@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28bb976_7785d25e",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f195f232_7a199518",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fcd4440_5a6836cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-13T09:04:37Z",
       "side": 1,
       "message": "final",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a853d18_8498fa72",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fcd4440_5a6836cc",
       "range": {
         "startLine": 21,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "685ebb32_c9b99592",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf714bf8_e50d8965",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efc59b7_f6994178",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-13T09:04:37Z",
       "side": 1,
       "message": "You are not chaining Persistent handles, are you? In that case a regular PreciseGC() should suffice.",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 20
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d498e2de_a3e8ed96",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3efc59b7_f6994178",
       "range": {
         "startLine": 559,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562d6a56_0182fb44",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c477a69_ab980b52",
+      "range": {
+        "startLine": 332,
+        "startChar": 22,
+        "endLine": 332,
+        "endChar": 26
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78626ded_2b40537d",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-04-13T09:04:37Z",
       "side": 1,
       "message": "Same here, single allocation should work.",
+      "range": {
+        "startLine": 341,
+        "startChar": 22,
+        "endLine": 341,
+        "endChar": 27
+      },
+      "revId": "f5720e0685368e0976a27be58be4da88604ce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37163600_072085fb",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-14T13:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78626ded_2b40537d",
       "range": {
         "startLine": 341,
         "startChar": 22,
