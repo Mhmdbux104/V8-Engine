@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a084e9_22c0c9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-14T13:37:36Z",
+      "side": 1,
+      "message": "This CL causes a 50KiB binary size regression: https://crbug.com/v8/11643#c1",
+      "revId": "5e0b94c4dc7988e4414d9a4c7722a4a9bed0eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
