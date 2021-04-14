@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d322cfa0_1aca0640",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T07:54:47Z",
+      "side": 1,
+      "message": "A bugfix for \u0027handles can\u0027t be created without a handle scope\u0027.",
+      "revId": "e6d63a97d16bac353d6a879cd4220b1bbfba132d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

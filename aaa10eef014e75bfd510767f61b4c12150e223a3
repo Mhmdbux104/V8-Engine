@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31584d2a_b65ba113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T07:54:47Z",
+      "side": 1,
+      "message": "ptal. The addtl coverage helpfully exposed a few bugs in my other in-progress work. A bit unfortunate that FinalizeOptimizedCompilationJob is getting uglier, but we need to ensure the addtl job doesn\u0027t result in other state mutations (caches, JSFunction, feedback vector).",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
