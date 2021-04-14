@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fca2a7d2_9474ec18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T17:28:14Z",
+      "side": 1,
+      "message": "looks good, just complaints and suggestions about unnecessary includes in a widely used header files",
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed8b2a6_5e60812c",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T17:28:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this struct to isolate-allocator.cc file - the only place where it\u0027ll be used.\nI\u0027m worried we are polluting the namespace with too many rarely needed class definitions.",
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93e7a03a_3f8b1747",
         "filename": "src/common/ptr-compr.h",
         "patchSetId": 4
@@ -36,6 +70,75 @@
         "startChar": 4,
         "endLine": 21,
         "endChar": 12
+      },
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c5f036_61c16152",
+        "filename": "src/init/isolate-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T17:28:14Z",
+      "side": 1,
+      "message": "Can we say \"COMPRESS_POINTERS_BOOL ? ... \" here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4440481e_02a92c22",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T17:28:14Z",
+      "side": 1,
+      "message": "I think it deserves its own .h/.cc files to not enforce inclusion of bounded-page-allocator.h unless we can survive with a forward declarations of base::BoundedPageAllocator.",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 23
+      },
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0b44d1_f5e93f0a",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T17:28:14Z",
+      "side": 1,
+      "message": "Do clients need to know the exact type of the page allocator? Maybe it\u0027ll be enough to return v8::PageAllocator*.",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 28
       },
       "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
