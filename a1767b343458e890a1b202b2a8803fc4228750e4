@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a198a16f_266ce91d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-14T01:54:58Z",
+      "side": 1,
+      "message": "This CL came out of this review comment: https://chromium-review.googlesource.com/c/v8/v8/+/2819206/8/src/heap/code-range.h#41\n\nIn the process I discovered that, I think, the current ptr compr cage reservation code is more complex than it needs to be, and is a holdover from the \"base in the middle\" days.\n\nIf this looks good to you, I\u0027ll rework the CodeRange CL to use this.",
+      "revId": "a1767b343458e890a1b202b2a8803fc4228750e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
