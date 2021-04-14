@@ -16,6 +16,97 @@
       "message": "ptal. The addtl coverage helpfully exposed a few bugs in my other in-progress work. A bit unfortunate that FinalizeOptimizedCompilationJob is getting uglier, but we need to ensure the addtl job doesn\u0027t result in other state mutations (caches, JSFunction, feedback vector).",
       "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48179684_e78ba03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:32:44Z",
+      "side": 1,
+      "message": "Overall LGTM, a couple of suggestions. Thanks!",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b009f03d_9fa66664",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:32:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure on calling this Quirk. How about just making this an explicit GetOptimizedCodeDiscardMode { kKeep, kDiscardForTesting } ?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 11,
+        "endLine": 1184,
+        "endChar": 32
+      },
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a6369d_060bb827",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:32:44Z",
+      "side": 1,
+      "message": "nit - could you move this up near GetOptimizedCode (where it is already in it\u0027s own anonymous name space)",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616b8e21_d2f5bd89",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:32:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer we make this SpawnDuplicateConcurrentJobForStressTesting and do the flag checks before calling the function. (or have this function be a ShouldSpawnDuplicateConcurrentJobForStressTesting)",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df3b988_468a272c",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:32:44Z",
+      "side": 1,
+      "message": "Why a handlescope here?",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
