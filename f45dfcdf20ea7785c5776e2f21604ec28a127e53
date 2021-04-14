@@ -16,6 +16,46 @@
       "message": "Hi Georg,\nPer our discussion on it last week, it seems best to go the other direction -- simply allow deprecated maps in boilerplates. I\u0027ll have to watch for performance regressions, certainly, but this simplifies the approach considerably.",
       "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662d658e_a9ffd1cc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-14T15:48:40Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s check if the map is already deprecated and return false if yes.",
+      "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5165580_671e846e",
+        "filename": "test/mjsunit/compiler/test-literal-map-migration.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-14T15:48:40Z",
+      "side": 1,
+      "message": "Assigning to this global r seems unnecessary.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
