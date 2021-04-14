@@ -20,6 +20,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8a598fd_7e1c4948",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "Is this number chosen randomly or implied by any other limitation(s)? In either case, please add a 1-line comment explaining it.",
+      "range": {
+        "startLine": 3812,
+        "startChar": 2,
+        "endLine": 3812,
+        "endChar": 52
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587323a2_76a3bf79",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "Did you consider moving this check out of this function and remove the argument? I think this would make more sense, especially since we are calling it with kAllowSpeculation half of the time anyway.",
+      "range": {
+        "startLine": 3814,
+        "startChar": 2,
+        "endLine": 3816,
+        "endChar": 3
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f578ba_06195631",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "nit: const int",
+      "range": {
+        "startLine": 3830,
+        "startChar": 2,
+        "endLine": 3830,
+        "endChar": 5
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af747d0_1d5cdb0e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "nit: const or avoid the mode variable entirely",
+      "range": {
+        "startLine": 3869,
+        "startChar": 7,
+        "endLine": 3869,
+        "endChar": 33
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef2de87_2255b418",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "nit: Can you move the two ReplaceEffectInput from both branches in front of the branch?",
+      "range": {
+        "startLine": 3889,
+        "startChar": 4,
+        "endLine": 3889,
+        "endChar": 53
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2356249_57009eb2",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 7
@@ -31,6 +146,30 @@
       "writtenOn": "2021-04-12T18:48:09Z",
       "side": 1,
       "message": "This is the same logic for JSConstruct present in ReduceCallOrConstructWithArrayLikeOrSpread so the duplication should be removed.",
+      "range": {
+        "startLine": 3901,
+        "startChar": 7,
+        "endLine": 3901,
+        "endChar": 74
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf82296b_ad694602",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-14T10:44:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f2356249_57009eb2",
       "range": {
         "startLine": 3901,
         "startChar": 7,
