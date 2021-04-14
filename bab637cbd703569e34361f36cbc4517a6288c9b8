@@ -50,6 +50,24 @@
       "message": "nit - can we inline the !compilation_info-\u003ediscard_result_for_testing() ?",
       "revId": "bab637cbd703569e34361f36cbc4517a6288c9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d97bc8_5fe50eaa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T11:23:37Z",
+      "side": 1,
+      "message": "Just saw your other CL which uses use_result in a few more places, so please ignore this comment.",
+      "parentUuid": "6f72521f_f2ee8fea",
+      "revId": "bab637cbd703569e34361f36cbc4517a6288c9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
