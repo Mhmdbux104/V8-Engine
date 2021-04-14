@@ -633,6 +633,7 @@ class LiftoffAssembler : public TurboAssembler {
   inline void LoadTaggedPointerFromInstance(Register dst, Register instance,
                                             int offset);
   inline void SpillInstance(Register instance);
+  inline void ResetOSRTarget();
   inline void FillInstanceInto(Register dst);
   inline void LoadTaggedPointer(Register dst, Register src_addr,
                                 Register offset_reg, int32_t offset_imm,
@@ -1454,6 +1455,9 @@ class LiftoffAssembler : public TurboAssembler {
     bailout_reason_ = reason;
     bailout_detail_ = detail;
   }
+
+  // Instrumentation for shadow-stack-compatible OSR on x64.
+  inline void MaybeOSR();
 
  private:
   LiftoffRegister LoadI64HalfIntoRegister(VarState slot, RegPairHalf half);
