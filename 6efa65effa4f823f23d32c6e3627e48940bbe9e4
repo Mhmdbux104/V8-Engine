@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6204bc23_35b3978a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-14T14:54:32Z",
+      "side": 1,
+      "message": "See: https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/v8/api.py;l\u003d640?q\u003dv8%2Fapi.py",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "6efa65effa4f823f23d32c6e3627e48940bbe9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98a7088_b98c8157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-14T14:54:32Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6efa65effa4f823f23d32c6e3627e48940bbe9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5b5c7a_8e50b5a5",
+        "filename": "builders/others.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-14T14:54:32Z",
+      "side": 1,
+      "message": "@Liviu, I assume this is some leftover. Probably we just added the iOS builder when we were in the middle of the beta/stable builder console work.\n\nSince it\u0027s experimental we should just drop this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "6efa65effa4f823f23d32c6e3627e48940bbe9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
