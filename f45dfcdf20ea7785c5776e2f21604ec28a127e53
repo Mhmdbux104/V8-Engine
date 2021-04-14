@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f77353c_78c726c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-14T12:28:41Z",
+      "side": 1,
+      "message": "Hi Georg,\nPer our discussion on it last week, it seems best to go the other direction -- simply allow deprecated maps in boilerplates. I\u0027ll have to watch for performance regressions, certainly, but this simplifies the approach considerably.",
+      "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
