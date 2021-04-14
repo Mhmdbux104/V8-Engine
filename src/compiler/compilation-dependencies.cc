@@ -669,7 +669,6 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
   }
 #endif
 
-  dependencies_.clear();
   return true;
 }
 
