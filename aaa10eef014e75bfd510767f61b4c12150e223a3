@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06984958_b8fd8af9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T11:55:26Z",
+      "side": 1,
+      "message": "Done (named GetOptimizedCodeResultHandling).",
+      "parentUuid": "b009f03d_9fa66664",
+      "range": {
+        "startLine": 1184,
+        "startChar": 11,
+        "endLine": 1184,
+        "endChar": 32
+      },
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a6369d_060bb827",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-04-14T11:32:44Z",
       "side": 1,
       "message": "nit - could you move this up near GetOptimizedCode (where it is already in it\u0027s own anonymous name space)",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897b8dc9_77a99e63",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T11:55:26Z",
+      "side": 1,
+      "message": "Done. Didn\u0027t notice GOC was already in an anon ns, pretty tricky to tell.",
+      "parentUuid": "41a6369d_060bb827",
       "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bede9977_0f9c258e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T11:55:26Z",
+      "side": 1,
+      "message": "How come, to avoid function call overhead? Wdyt of marking it V8_INLINE (or just \u0027inline\u0027) instead, and still keep the benefit of cleaner callsites and consistent conditions?",
+      "parentUuid": "616b8e21_d2f5bd89",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0df3b988_468a272c",
         "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
         "patchSetId": 5
@@ -105,6 +165,24 @@
       "writtenOn": "2021-04-14T11:32:44Z",
       "side": 1,
       "message": "Why a handlescope here?",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593658ac_7910c4ed",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-14T11:55:26Z",
+      "side": 1,
+      "message": "Something inside FlushQueues creates handles, previously without a handle scope present. This was a test failure uncovered by the new spawned jobs.",
+      "parentUuid": "0df3b988_468a272c",
       "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
