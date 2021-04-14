@@ -1404,13 +1404,13 @@ void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
   // frames. This DCHECK checks that the temp register is available when needed.
   DCHECK(UseScratchRegisterScope{this}.CanAcquire());
   DCHECK_LT(0, offset);
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, is_reference(kind));
   MemOperand dst(fp, -offset);
   liftoff::Store(this, reg, dst, kind);
 }
 
 void LiftoffAssembler::Spill(int offset, WasmValue value) {
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, false);
   MemOperand dst = liftoff::GetStackSlot(offset);
   UseScratchRegisterScope temps(this);
   Register src = no_reg;
@@ -1452,7 +1452,7 @@ void LiftoffAssembler::FillI64Half(Register reg, int offset, RegPairHalf half) {
 void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
-  RecordUsedSpillOffset(start + size);
+  RecordUsedSpillOffset(start + size, false);
 
   // We need a zero reg. Always use r0 for that, and push it before to restore
   // its value afterwards.
@@ -4098,17 +4098,19 @@ void LiftoffAssembler::RecordSpillsInSafepoint(Safepoint& safepoint,
                                                LiftoffRegList ref_spills,
                                                int spill_offset) {
   int spill_space_size = 0;
+  int tagged_spill_space_size = 0;
   while (!all_spills.is_empty()) {
     LiftoffRegister reg = all_spills.GetLastRegSet();
+    spill_space_size += kSystemPointerSize;
     if (ref_spills.has(reg)) {
+      tagged_spill_space_size = spill_space_size;
       safepoint.DefinePointerSlot(spill_offset);
     }
     all_spills.clear(reg);
     ++spill_offset;
-    spill_space_size += kSystemPointerSize;
   }
   // Record the number of additional spill slots.
-  RecordOolSpillSpaceSize(spill_space_size);
+  RecordOolSpillSpaceSize(spill_space_size, tagged_spill_space_size);
 }
 
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {

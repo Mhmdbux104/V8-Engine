@@ -557,14 +557,28 @@ void LiftoffAssembler::CacheState::DefineSafepointWithCalleeSavedRegisters(
   }
 }
 
-int LiftoffAssembler::GetTotalFrameSlotCountForGC() const {
+int LiftoffAssembler::GetTotalFrameSlotCount() const {
+  return (max_used_spill_offset_ + ool_spill_space_size_ +
+          StandardFrameConstants::kFixedFrameSizeAboveFp) /
+         kSystemPointerSize;
+}
+
+int LiftoffAssembler::GetTaggedFrameSlotCount() const {
+  // If there are no spilled tagged values, we can consider this an empty frame
+  // from the GC's POV (to minimize the size of the encoded safepoint).
+  if (max_tagged_spill_offset_ == 0 && ool_tagged_spill_space_size_ == 0) {
+    return 0;
+  }
   // The GC does not care about the actual number of spill slots, just about
   // the number of references that could be there in the spilling area. Note
   // that the offset of the first spill slot is kSystemPointerSize and not
   // '0'. Therefore we don't have to add '+1' here.
-  return (max_used_spill_offset_ +
-          StandardFrameConstants::kFixedFrameSizeAboveFp +
-          ool_spill_space_size_) /
+  DCHECK_LE(max_tagged_spill_offset_, max_used_spill_offset_);
+  int max_tagged_offset =
+      ool_tagged_spill_space_size_ == 0
+          ? max_tagged_spill_offset_
+          : max_used_spill_offset_ + ool_tagged_spill_space_size_;
+  return (max_tagged_offset + StandardFrameConstants::kFixedFrameSizeAboveFp) /
          kSystemPointerSize;
 }
 
@@ -1002,7 +1016,10 @@ void LiftoffAssembler::FinishCall(const ValueKindSig* sig,
     }
   }
   int return_slots = static_cast<int>(call_descriptor->ReturnSlotCount());
-  RecordUsedSpillOffset(TopSpillOffset() + return_slots * kSystemPointerSize);
+  // Since there is no GC between the return and popping the values off the
+  // stack, we can treat them all as untagged here.
+  RecordUsedSpillOffset(TopSpillOffset() + return_slots * kSystemPointerSize,
+                        /* tagged? */ false);
 }
 
 void LiftoffAssembler::Move(LiftoffRegister dst, LiftoffRegister src,
