@@ -234,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a285029_85694a46",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T20:21:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6ef2f07_9cad3713",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 28
+      },
+      "revId": "88e878af69f26a45d0c9a95401b9cd5132c6bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e3abc9e_ca9c6d43",
