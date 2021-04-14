@@ -8,6 +8,7 @@
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/heap.h"
 #include "include/cppgc/platform.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/trace-event.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
@@ -107,6 +108,32 @@ class TestSupportingAllocationOnly : public TestWithHeap {
 
  private:
   subtle::NoGarbageCollectionScope no_gc_scope_;
+};
+
+class ObjectSizeCounter : private HeapVisitor<ObjectSizeCounter> {
+  friend class HeapVisitor<ObjectSizeCounter>;
+
+ public:
+  size_t GetSize(RawHeap* heap) {
+    Traverse(heap);
+    return accumulated_size_;
+  }
+
+ private:
+  static size_t ObjectSize(const HeapObjectHeader* header) {
+    return header->IsLargeObject()
+               ? static_cast<const LargePage*>(BasePage::FromPayload(header))
+                     ->ObjectSize()
+               : header->ObjectSize();
+  }
+
+  bool VisitHeapObjectHeader(HeapObjectHeader* header) {
+    if (header->IsFree()) return true;
+    accumulated_size_ += ObjectSize(header);
+    return true;
+  }
+
+  size_t accumulated_size_ = 0;
 };
 
 }  // namespace testing
