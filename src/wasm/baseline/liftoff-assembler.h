@@ -191,10 +191,6 @@ class LiftoffAssembler : public TurboAssembler {
                                   /*out*/ LiftoffRegList* spills,
                                   SpillLocation spill_location);
 
-    void DefineSafepoint(Safepoint& safepoint);
-
-    void DefineSafepointWithCalleeSavedRegisters(Safepoint& safepoint);
-
     base::SmallVector<VarState, 8> stack_state;
     LiftoffRegList used_registers;
     uint32_t register_use_count[kAfterMaxLiftoffRegCode] = {0};
@@ -1437,6 +1433,9 @@ class LiftoffAssembler : public TurboAssembler {
 
   // The total size (in bytes) of the generated frame.
   int GetTotalFrameSize() const { return max_used_spill_offset_; }
+
+  void DefinePointerSlots(Safepoint&);
+  void DefinePointerSlotsAndCalleeSavedRegisters(Safepoint&);
 
   ValueKind local_kind(uint32_t index) {
     DCHECK_GT(num_locals_, index);

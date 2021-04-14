@@ -535,28 +535,6 @@ void LiftoffAssembler::CacheState::GetTaggedSlotsForOOLCode(
   }
 }
 
-void LiftoffAssembler::CacheState::DefineSafepoint(Safepoint& safepoint) {
-  for (const auto& slot : stack_state) {
-    if (is_reference(slot.kind())) {
-      DCHECK(slot.is_stack());
-      safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
-    }
-  }
-}
-
-void LiftoffAssembler::CacheState::DefineSafepointWithCalleeSavedRegisters(
-    Safepoint& safepoint) {
-  for (const auto& slot : stack_state) {
-    if (!is_reference(slot.kind())) continue;
-    if (slot.is_stack()) {
-      safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
-    } else {
-      DCHECK(slot.is_reg());
-      safepoint.DefineRegister(slot.reg().gp().code());
-    }
-  }
-}
-
 int LiftoffAssembler::GetTotalFrameSlotCount() const {
   return (max_used_spill_offset_ + ool_spill_space_size_ +
           StandardFrameConstants::kFixedFrameSizeAboveFp) /
@@ -580,6 +558,37 @@ int LiftoffAssembler::GetTaggedFrameSlotCount() const {
           : max_used_spill_offset_ + ool_tagged_spill_space_size_;
   return (max_tagged_offset + StandardFrameConstants::kFixedFrameSizeAboveFp) /
          kSystemPointerSize;
+}
+
+void LiftoffAssembler::DefinePointerSlots(Safepoint& safepoint) {
+  if (max_tagged_spill_offset_ == 0) {
+    DCHECK(std::none_of(cache_state_.stack_state.begin(),
+                        cache_state_.stack_state.end(),
+                        [](auto& slot) { return is_reference(slot.kind()); }));
+    return;
+  }
+
+  for (const auto& slot : cache_state_.stack_state) {
+    if (is_reference(slot.kind())) {
+      DCHECK(slot.is_stack());
+      DCHECK_GE(max_tagged_spill_offset_, slot.offset());
+      safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
+    }
+  }
+}
+
+void LiftoffAssembler::DefinePointerSlotsAndCalleeSavedRegisters(
+    Safepoint& safepoint) {
+  for (const auto& slot : cache_state_.stack_state) {
+    if (!is_reference(slot.kind())) continue;
+    if (slot.is_stack()) {
+      DCHECK_GE(max_tagged_spill_offset_, slot.offset());
+      safepoint.DefinePointerSlot(GetSafepointIndexForStackSlot(slot));
+    } else {
+      DCHECK(slot.is_reg());
+      safepoint.DefineRegister(slot.reg().gp().code());
+    }
+  }
 }
 
 namespace {
