@@ -22,6 +22,30 @@
       },
       "revId": "3ada6f27404b4ffd6d3e97cf15be76672f60c10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5f6289_0f83fd2a",
+        "filename": "src/init/isolate-allocator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-14T18:26:05Z",
+      "side": 1,
+      "message": "Oops, looks like I messed up a refactoring. I requested your review on a CL that hopefully fixes the issue.",
+      "parentUuid": "78de2c9d_18e1e8da",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 61
+      },
+      "revId": "3ada6f27404b4ffd6d3e97cf15be76672f60c10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
