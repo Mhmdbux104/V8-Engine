@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f827fb_f9569f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-14T11:49:53Z",
+      "side": 1,
+      "message": "Fly-by nit, thanks for working on this!",
+      "revId": "3e7dd6a5fc6fdf8b32ae5af473046b0c8c69fb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6cf19_02f21582",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-14T11:49:53Z",
+      "side": 1,
+      "message": "nit: you could use a template literal to avoid manual string concatenation (it allows for multi-line strings and variable interpolation).",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "3e7dd6a5fc6fdf8b32ae5af473046b0c8c69fb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
