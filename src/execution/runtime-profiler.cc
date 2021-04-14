@@ -107,20 +107,8 @@ void TraceHeuristicOptimizationDisallowed(JSFunction function) {
   }
 }
 
-// TODO(jgruber): Remove this once we include this tracing with --trace-opt.
-void TraceNCIRecompile(JSFunction function, OptimizationReason reason) {
-  if (FLAG_trace_turbo_nci) {
-    StdoutStream os;
-    os << "NCI tierup mark: " << Brief(function) << ", "
-       << OptimizationReasonToString(reason) << std::endl;
-  }
-}
-
 void TraceRecompile(JSFunction function, OptimizationReason reason,
                     CodeKind code_kind, Isolate* isolate) {
-  if (code_kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT) {
-    TraceNCIRecompile(function, reason);
-  }
   if (FLAG_trace_opt) {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintF(scope.file(), "[marking ");
