@@ -154,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b811d8f_96a2f8e2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-14T12:18:27Z",
+      "side": 1,
+      "message": "No nothing to do with performance, just from a code clarity POV I don\u0027t like MaybeX functions if we can avoid it, it isn\u0027t clear when it will do something or not. Even if the checks are in a ShouldSpawnDuplicateConcurrentJobForTesting, it\u0027s clear that we only do the spawning if some testing flags are enabled without having to look at the definitions of the functions.",
+      "parentUuid": "bede9977_0f9c258e",
+      "revId": "aaa10eef014e75bfd510767f61b4c12150e223a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0df3b988_468a272c",
         "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
         "patchSetId": 5
