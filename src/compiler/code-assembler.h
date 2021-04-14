@@ -655,16 +655,25 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void DebugBreak();
   void Unreachable();
   void Comment(const char* msg) {
+#ifdef V8_CODE_COMMENTS
     if (!FLAG_code_comments) return;
     Comment(std::string(msg));
+#endif
   }
-  void Comment(std::string msg);
+  void Comment(std::string msg) {
+#ifdef V8_CODE_COMMENT
+    if (!FLAG_code_comments) return;
+    raw_assembler()->Comment(str);
+#endif
+  }
   template <class... Args>
   void Comment(Args&&... args) {
+#ifdef V8_CODE_COMMENTS
     if (!FLAG_code_comments) return;
     std::ostringstream s;
     USE((s << std::forward<Args>(args))...);
     Comment(s.str());
+#endif  // V8_CODE_COMMENTS
   }
 
   void StaticAssert(TNode<BoolT> value,

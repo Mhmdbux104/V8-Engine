@@ -3663,8 +3663,11 @@ void PipelineImpl::AssembleCode(Linkage* linkage,
   PipelineData* data = this->data_;
   data->BeginPhaseKind("V8.TFCodeGeneration");
   data->InitializeCodeGenerator(linkage, std::move(buffer));
-
+#ifdef V8_CODE_COMMENTS
   UnparkedScopeIfNeeded unparked_scope(data->broker(), FLAG_code_comments);
+#else
+  UnparkedScopeIfNeeded unparked_scope(data->broker(), false);
+#endif
 
   Run<AssembleCodePhase>();
   if (data->info()->trace_turbo_json()) {

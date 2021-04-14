@@ -521,11 +521,6 @@ void CodeAssembler::Unreachable() {
   raw_assembler()->Unreachable();
 }
 
-void CodeAssembler::Comment(std::string str) {
-  if (!FLAG_code_comments) return;
-  raw_assembler()->Comment(str);
-}
-
 void CodeAssembler::StaticAssert(TNode<BoolT> value, const char* source) {
   raw_assembler()->StaticAssert(value, source);
 }
