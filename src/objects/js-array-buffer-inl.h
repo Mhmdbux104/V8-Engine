@@ -38,8 +38,16 @@ size_t JSArrayBuffer::byte_length() const {
   return ReadField<size_t>(kByteLengthOffset);
 }
 
+size_t JSArrayBuffer::reserved_byte_length() const {
+  return ReadField<size_t>(kReservedByteLengthOffset);
+}
+
 void JSArrayBuffer::set_byte_length(size_t value) {
   WriteField<size_t>(kByteLengthOffset, value);
+}
+
+void JSArrayBuffer::set_reserved_byte_length(size_t value) {
+  WriteField<size_t>(kReservedByteLengthOffset, value);
 }
 
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
@@ -167,6 +175,8 @@ BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_asmjs_memory,
                     JSArrayBuffer::IsAsmJsMemoryBit)
 BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_shared,
                     JSArrayBuffer::IsSharedBit)
+BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_resizable,
+                    JSArrayBuffer::IsResizableBit)
 
 size_t JSArrayBufferView::byte_offset() const {
   return ReadField<size_t>(kByteOffsetOffset);
@@ -188,6 +198,33 @@ bool JSArrayBufferView::WasDetached() const {
   return JSArrayBuffer::cast(buffer()).was_detached();
 }
 
+BIT_FIELD_ACCESSORS(JSTypedArray, bit_field, is_length_tracking,
+                    JSTypedArray::IsLengthTrackingBit)
+BIT_FIELD_ACCESSORS(JSTypedArray, bit_field, backed_by_rab,
+                    JSTypedArray::BackedByRabBit)
+
+bool JSTypedArray::IsVariableLength() const {
+  return is_length_tracking() || backed_by_rab();
+}
+
+size_t JSTypedArray::GetLength() const {
+  if (WasDetached()) return 0;
+  if (is_length_tracking()) {
+    if (backed_by_rab()) {
+      return buffer().byte_length() / element_size();
+    }
+    return buffer().GetBackingStore()->byte_length() / element_size();
+  }
+  size_t array_length = length();
+  if (backed_by_rab()) {
+    if (byte_offset() + array_length * element_size() >
+        buffer().byte_length()) {
+      return 0;
+    }
+  }
+  return array_length;
+}
+
 void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kExternalPointerOffset, isolate);
 }
@@ -203,6 +240,7 @@ DEF_GETTER(JSTypedArray, external_pointer, Address) {
                                   kTypedArrayExternalPointerTag);
 }
 
+// FIXME: audit the usages of this
 DEF_GETTER(JSTypedArray, external_pointer_raw, ExternalPointer_t) {
   return ReadField<ExternalPointer_t>(kExternalPointerOffset);
 }
@@ -251,6 +289,7 @@ void JSTypedArray::RemoveExternalPointerCompensationForSerialization(
 #endif
 }
 
+// FIXME: audit the usages of this
 void* JSTypedArray::DataPtr() {
   // Zero-extend Tagged_t to Address according to current compression scheme
   // so that the addition with |external_pointer| (which already contains

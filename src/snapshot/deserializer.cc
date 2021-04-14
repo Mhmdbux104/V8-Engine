@@ -413,6 +413,8 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
   } else if (InstanceTypeChecker::IsJSDataView(instance_type)) {
     Handle<JSDataView> data_view = Handle<JSDataView>::cast(obj);
     JSArrayBuffer buffer = JSArrayBuffer::cast(data_view->buffer());
+    // TODO(v8:11111): Support rab / gsab.
+    CHECK(!buffer.is_resizable());
     void* backing_store = nullptr;
     uint32_t store_index = buffer.GetBackingStoreRefForDeserialization();
     if (store_index != kNullRefSentinel) {
@@ -427,6 +429,8 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
         reinterpret_cast<uint8_t*>(backing_store) + data_view->byte_offset());
   } else if (InstanceTypeChecker::IsJSTypedArray(instance_type)) {
     Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(obj);
+    // TODO(v8:11111): Support rab / gsab.
+    CHECK(!typed_array->buffer().is_resizable());
     // Fixup typed array pointers.
     if (typed_array->is_on_heap()) {
       Address raw_external_pointer = typed_array->external_pointer_raw();
@@ -448,6 +452,7 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
     }
   } else if (InstanceTypeChecker::IsJSArrayBuffer(instance_type)) {
     Handle<JSArrayBuffer> buffer = Handle<JSArrayBuffer>::cast(obj);
+    CHECK(!buffer->is_resizable());  // FIXME: Unimplemented
     // Postpone allocation of backing store to avoid triggering the GC.
     if (buffer->GetBackingStoreRefForDeserialization() != kNullRefSentinel) {
       new_off_heap_array_buffers_.push_back(buffer);
@@ -1000,6 +1005,7 @@ int Deserializer::ReadSingleBytecodeData(byte data,
     }
 
     case kOffHeapBackingStore: {
+      // TODO(v8:11111): Support rab / gsab.
       AlwaysAllocateScope scope(isolate()->heap());
       int byte_length = source_.GetInt();
       std::unique_ptr<BackingStore> backing_store =
