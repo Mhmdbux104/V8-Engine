@@ -140,6 +140,24 @@
       "parentUuid": "32910519_f1ad69b7",
       "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54759bd_bcbb51f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-04-14T09:13:13Z",
+      "side": 1,
+      "message": "We suspend this CL because as Sparkplug (https://docs.google.com/document/d/13c-xXmFOMcpUQNqo66XWQt3u46TsBjXrHrh4c045l-A/) is landed for V8, this no longer become a hot spot in the workloads we focused on. \n\nA possible optimization is like Sparkplug to generate a piece of jit-compiled code that inline the frame fill. This allows us to emit the exact number of pushes needed to fill the frame.",
+      "parentUuid": "b4cb59a2_274ff756",
+      "revId": "bb53249ba349fa3d08f9dbe49f9054d35c30afa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
