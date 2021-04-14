@@ -16,6 +16,24 @@
       "message": "Hi Igor, I added these checks to do the same thing we do here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/objects.cc;l\u003d1454?q\u003dobjects.cc\u0026ss\u003dchromium.\n\nThe other alternate (if we don\u0027t want to add any logic here) is to not instally ICs for this case if the receiver is a global object. I thought this is better since the checks are simple enough. Let me know if you have any other suggestions.",
       "revId": "e780089f9e4cb3a1d25846aeeccf40c1558225df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c145632_f575d250",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T10:38:08Z",
+      "side": 1,
+      "message": "I think we can do this replacement statically by checking if (ic_mode \u003d\u003d kGlobalIC).\nGlobal ICs are the only producers of JSGlobalObject receivers.",
+      "parentUuid": "a743933e_c4053f64",
+      "revId": "e780089f9e4cb3a1d25846aeeccf40c1558225df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
