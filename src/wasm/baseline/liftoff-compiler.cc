@@ -500,8 +500,8 @@ class LiftoffCompiler {
         Vector<const uint8_t>::cast(VectorOf(protected_instructions_)));
   }
 
-  uint32_t GetTotalFrameSlotCountForGC() const {
-    return __ GetTotalFrameSlotCountForGC();
+  uint32_t GetTotalFrameSlotCount() const {
+    return __ GetTotalFrameSlotCount();
   }
 
   void unsupported(FullDecoder* decoder, LiftoffBailoutReason reason,
@@ -938,7 +938,7 @@ class LiftoffCompiler {
     DCHECK_EQ(frame_size, __ GetTotalFrameSize());
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_);
     __ FinishCode();
-    safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCountForGC());
+    safepoint_table_builder_.Emit(&asm_, __ GetTaggedFrameSlotCount());
     // Emit the handler table.
     if (!handlers_.empty()) {
       handler_table_offset_ = HandlerTable::EmitReturnTableStart(&asm_);
@@ -2554,7 +2554,7 @@ class LiftoffCompiler {
       if (!slot.is_reg()) continue;
       spilled->entries.push_back(SpilledRegistersForInspection::Entry{
           slot.offset(), slot.reg(), slot.kind()});
-      __ RecordUsedSpillOffset(slot.offset());
+      __ RecordUsedSpillOffset(slot.offset(), is_reference(slot.kind()));
     }
     return spilled;
   }
@@ -4067,6 +4067,7 @@ class LiftoffCompiler {
     __ emit_jump(&skip_handler);
 
     // Handler: merge into the catch state, and jump to the catch body.
+    DEBUG_CODE_COMMENT("-- landing pad --");
     __ bind(handler.get());
     __ ExceptionHandler();
     __ PushException();
@@ -6112,7 +6113,7 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   result.instr_buffer = instruction_buffer->ReleaseBuffer();
   result.source_positions = compiler->GetSourcePositionTable();
   result.protected_instructions_data = compiler->GetProtectedInstructionsData();
-  result.frame_slot_count = compiler->GetTotalFrameSlotCountForGC();
+  result.frame_slot_count = compiler->GetTotalFrameSlotCount();
   result.tagged_parameter_slots = call_descriptor->GetTaggedParameterSlots();
   result.func_index = func_index;
   result.result_tier = ExecutionTier::kLiftoff;

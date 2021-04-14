@@ -939,6 +939,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
   Address inner_pointer = pc();
   SafepointEntry safepoint_entry;
   uint32_t stack_slots = 0;
+  uint32_t safepoint_slots = 0;
   Code code;
   bool has_tagged_outgoing_params = false;
   uint32_t tagged_parameter_slots = 0;
@@ -951,6 +952,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
     SafepointTable table(wasm_code);
     safepoint_entry = table.FindEntry(inner_pointer);
     stack_slots = wasm_code->stack_slots();
+    safepoint_slots = table.entry_size() * kBitsPerByte;
     has_tagged_outgoing_params =
         wasm_code->kind() != wasm::WasmCode::kFunction &&
         wasm_code->kind() != wasm::WasmCode::kWasmToCapiWrapper;
@@ -973,6 +975,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
     code = entry->code;
     safepoint_entry = entry->safepoint_entry;
     stack_slots = code.stack_slots();
+    safepoint_slots = stack_slots;
 
     has_tagged_outgoing_params = code.has_tagged_outgoing_params();
 
@@ -1061,7 +1064,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
 
   // Visit pointer spill slots and locals.
   uint8_t* safepoint_bits = safepoint_entry.bits();
-  for (unsigned index = 0; index < stack_slots; index++) {
+  for (unsigned index = 0; index < safepoint_slots; index++) {
     int byte_index = index >> kBitsPerByteLog2;
     int bit_index = index & (kBitsPerByte - 1);
     if ((safepoint_bits[byte_index] & (1U << bit_index)) != 0) {

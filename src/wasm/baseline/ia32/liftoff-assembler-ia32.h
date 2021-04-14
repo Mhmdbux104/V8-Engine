@@ -1149,7 +1149,7 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, is_reference(kind));
   Operand dst = liftoff::GetStackSlot(offset);
   switch (kind) {
     case kI32:
@@ -1178,7 +1178,7 @@ void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
 }
 
 void LiftoffAssembler::Spill(int offset, WasmValue value) {
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, false);
   Operand dst = liftoff::GetStackSlot(offset);
   switch (value.type().kind()) {
     case kI32:
@@ -1208,7 +1208,7 @@ void LiftoffAssembler::FillI64Half(Register reg, int offset, RegPairHalf half) {
 void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
-  RecordUsedSpillOffset(start + size);
+  RecordUsedSpillOffset(start + size, false);
 
   if (size <= 12) {
     // Special straight-line code for up to three words (6-9 bytes per word:
@@ -4798,17 +4798,19 @@ void LiftoffAssembler::RecordSpillsInSafepoint(Safepoint& safepoint,
                                                LiftoffRegList ref_spills,
                                                int spill_offset) {
   int spill_space_size = 0;
+  int tagged_spill_space_size = 0;
   while (!all_spills.is_empty()) {
     LiftoffRegister reg = all_spills.GetFirstRegSet();
+    spill_space_size += kSystemPointerSize;
     if (ref_spills.has(reg)) {
+      tagged_spill_space_size = spill_space_size;
       safepoint.DefinePointerSlot(spill_offset);
     }
     all_spills.clear(reg);
     ++spill_offset;
-    spill_space_size += kSystemPointerSize;
   }
   // Record the number of additional spill slots.
-  RecordOolSpillSpaceSize(spill_space_size);
+  RecordOolSpillSpaceSize(spill_space_size, tagged_spill_space_size);
 }
 
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {

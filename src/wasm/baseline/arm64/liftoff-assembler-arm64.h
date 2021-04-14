@@ -899,13 +899,13 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueKind kind) {
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, is_reference(kind));
   MemOperand dst = liftoff::GetStackSlot(offset);
   Str(liftoff::GetRegFromType(reg, kind), dst);
 }
 
 void LiftoffAssembler::Spill(int offset, WasmValue value) {
-  RecordUsedSpillOffset(offset);
+  RecordUsedSpillOffset(offset, false);
   MemOperand dst = liftoff::GetStackSlot(offset);
   UseScratchRegisterScope temps(this);
   CPURegister src = CPURegister::no_reg();
@@ -947,7 +947,7 @@ void LiftoffAssembler::FillStackSlotsWithZero(int start, int size) {
   DCHECK_LE(0, start);
   DCHECK_LT(0, size);
   DCHECK_EQ(0, size % 4);
-  RecordUsedSpillOffset(start + size);
+  RecordUsedSpillOffset(start + size, false);
 
   int max_stp_offset = -start - size;
   // We check IsImmLSUnscaled(-start-12) because str only allows for unscaled
@@ -3107,6 +3107,7 @@ void LiftoffAssembler::RecordSpillsInSafepoint(Safepoint& safepoint,
                                                LiftoffRegList ref_spills,
                                                int spill_offset) {
   int spill_space_size = 0;
+  int tagged_spill_space_size = 0;
   bool needs_padding =
       (base::bits::CountPopulation(all_spills.GetGpList()) & 1) != 0;
   if (needs_padding) {
@@ -3115,15 +3116,16 @@ void LiftoffAssembler::RecordSpillsInSafepoint(Safepoint& safepoint,
   }
   while (!all_spills.is_empty()) {
     LiftoffRegister reg = all_spills.GetLastRegSet();
+    spill_space_size += kSystemPointerSize;
     if (ref_spills.has(reg)) {
+      tagged_spill_space_size = spill_space_size;
       safepoint.DefinePointerSlot(spill_offset);
     }
     all_spills.clear(reg);
     ++spill_offset;
-    spill_space_size += kSystemPointerSize;
   }
   // Record the number of additional spill slots.
-  RecordOolSpillSpaceSize(spill_space_size);
+  RecordOolSpillSpaceSize(spill_space_size, tagged_spill_space_size);
 }
 
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
