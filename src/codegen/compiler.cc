@@ -1179,10 +1179,23 @@ Handle<Code> ContinuationForConcurrentOptimization(
   return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
 }
 
+namespace {
+
+enum class GetOptimizedCodeQuirk {
+  kNone = 0,
+  // Used only for stress testing. The compilation result should be discarded.
+  kDiscardResultForTesting = 1u << 0,
+};
+using GetOptimizedCodeQuirks = base::Flags<GetOptimizedCodeQuirk>;
+DEFINE_OPERATORS_FOR_FLAGS(GetOptimizedCodeQuirks)
+
+}  // namespace
+
 MaybeHandle<Code> GetOptimizedCode(
     Handle<JSFunction> function, ConcurrencyMode mode, CodeKind code_kind,
     BytecodeOffset osr_offset = BytecodeOffset::None(),
-    JavaScriptFrame* osr_frame = nullptr) {
+    JavaScriptFrame* osr_frame = nullptr,
+    GetOptimizedCodeQuirks quirks = GetOptimizedCodeQuirk::kNone) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
 
   Isolate* isolate = function->GetIsolate();
@@ -1264,6 +1277,10 @@ MaybeHandle<Code> GetOptimizedCode(
       compiler::Pipeline::NewCompilationJob(isolate, function, code_kind,
                                             has_script, osr_offset, osr_frame));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
+
+  if ((quirks & GetOptimizedCodeQuirk::kDiscardResultForTesting) != 0) {
+    compilation_info->set_discard_result_for_testing();
+  }
 
   // Prepare the job and launch concurrent compilation, or compile now.
   if (mode == ConcurrencyMode::kConcurrent) {
@@ -1957,6 +1974,24 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
   return true;
 }
 
+namespace {
+
+// When --stress-concurrent-inlining is enabled, spawn concurrent jobs in
+// addition to non-concurrent compiles to increase coverage in mjsunit tests
+// (where most interesting compiles are non-concurrent). The result of the
+// compilation is thrown out.
+void MaybeSpawnDuplicateConcurrentJobForStressTesting(
+    Handle<JSFunction> function, ConcurrencyMode mode, CodeKind code_kind) {
+  if (V8_LIKELY(!FLAG_stress_concurrent_inlining)) return;
+  if (V8_UNLIKELY(!FLAG_concurrent_recompilation)) return;
+  if (mode == ConcurrencyMode::kConcurrent) return;
+  USE(GetOptimizedCode(function, ConcurrencyMode::kConcurrent, code_kind,
+                       BytecodeOffset::None(), nullptr,
+                       GetOptimizedCodeQuirk::kDiscardResultForTesting));
+}
+
+}  // namespace
+
 // static
 bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
                        ClearExceptionFlag flag,
@@ -2000,9 +2035,14 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
     CompilerTracer::TraceOptimizeForAlwaysOpt(isolate, function,
                                               CodeKindForTopTier());
 
+    const CodeKind code_kind = CodeKindForTopTier();
+    const ConcurrencyMode concurrency_mode = ConcurrencyMode::kNotConcurrent;
+
+    MaybeSpawnDuplicateConcurrentJobForStressTesting(function, concurrency_mode,
+                                                     code_kind);
+
     Handle<Code> maybe_code;
-    if (GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
-                         CodeKindForTopTier())
+    if (GetOptimizedCode(function, concurrency_mode, code_kind)
             .ToHandle(&maybe_code)) {
       code = maybe_code;
     }
@@ -2098,6 +2138,8 @@ bool Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
                                 ConcurrencyMode mode, CodeKind code_kind) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   DCHECK(AllowCompilation::IsAllowed(isolate));
+
+  MaybeSpawnDuplicateConcurrentJobForStressTesting(function, mode, code_kind);
 
   Handle<Code> code;
   if (!GetOptimizedCode(function, mode, code_kind).ToHandle(&code)) {
@@ -3241,9 +3283,10 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
 
   CodeKind code_kind = compilation_info->code_kind();
+  const bool use_result = !compilation_info->discard_result_for_testing();
   const bool should_install_code_on_function =
       !CodeKindIsNativeContextIndependentJSFunction(code_kind);
-  if (should_install_code_on_function) {
+  if (V8_LIKELY(should_install_code_on_function && use_result)) {
     // Reset profiler ticks, function is no longer considered hot.
     compilation_info->closure()->feedback_vector().set_profiler_ticks(0);
   }
@@ -3263,12 +3306,14 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
                                   isolate);
       job->RecordFunctionCompilation(CodeEventListener::LAZY_COMPILE_TAG,
                                      isolate);
-      InsertCodeIntoOptimizedCodeCache(compilation_info);
-      InsertCodeIntoCompilationCache(isolate, compilation_info);
-      CompilerTracer::TraceCompletedJob(isolate, compilation_info);
-      if (should_install_code_on_function) {
-        compilation_info->closure()->set_code(*compilation_info->code(),
-                                              kReleaseStore);
+      if (V8_LIKELY(use_result)) {
+        InsertCodeIntoOptimizedCodeCache(compilation_info);
+        InsertCodeIntoCompilationCache(isolate, compilation_info);
+        CompilerTracer::TraceCompletedJob(isolate, compilation_info);
+        if (should_install_code_on_function) {
+          compilation_info->closure()->set_code(*compilation_info->code(),
+                                                kReleaseStore);
+        }
       }
       return CompilationJob::SUCCEEDED;
     }
@@ -3276,11 +3321,13 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
 
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
-  compilation_info->closure()->set_code(shared->GetCode(), kReleaseStore);
-  // Clear the InOptimizationQueue marker, if it exists.
-  if (!CodeKindIsNativeContextIndependentJSFunction(code_kind) &&
-      compilation_info->closure()->IsInOptimizationQueue()) {
-    compilation_info->closure()->ClearOptimizationMarker();
+  if (V8_LIKELY(use_result)) {
+    compilation_info->closure()->set_code(shared->GetCode(), kReleaseStore);
+    // Clear the InOptimizationQueue marker, if it exists.
+    if (!CodeKindIsNativeContextIndependentJSFunction(code_kind) &&
+        compilation_info->closure()->IsInOptimizationQueue()) {
+      compilation_info->closure()->ClearOptimizationMarker();
+    }
   }
   return CompilationJob::FAILED;
 }
