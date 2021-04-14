@@ -154,6 +154,9 @@ class SmallVector {
         base::bits::RoundUpToPowerOfTwo(std::max(min_capacity, 2 * capacity()));
     T* new_storage =
         reinterpret_cast<T*>(base::Malloc(sizeof(T) * new_capacity));
+    // Should be: V8::FatalProcessOutOfMemory, but we don't include V8 from
+    // base.
+    CHECK_NOT_NULL(new_storage);
     base::Memcpy(new_storage, begin_, sizeof(T) * in_use);
     if (is_big()) base::Free(begin_);
     begin_ = new_storage;
