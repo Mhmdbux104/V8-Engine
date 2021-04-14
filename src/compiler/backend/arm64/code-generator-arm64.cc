@@ -2039,6 +2039,26 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
              i.InputSimd128Register(2).V##FORMAT());       \
     break;                                                 \
   }
+#define SIMD_DESTRUCTIVE_LONG_BINOP_CASE(Op, Instr)                        \
+  case Op: {                                                               \
+    VectorFormat dst_f = VectorFormatFillQ(LaneSizeField::decode(opcode)); \
+    VectorFormat src_f = VectorFormatHalfWidth(dst_f);                     \
+    DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));       \
+    __ Instr(i.OutputSimd128Register().Format(dst_f),                      \
+             i.InputSimd128Register(1).Format(src_f),                      \
+             i.InputSimd128Register(2).Format(src_f));                     \
+    break;                                                                 \
+  }
+#define SIMD_DESTRUCTIVE_LONG_BINOP_CASE2(Op, Instr)                       \
+  case Op: {                                                               \
+    VectorFormat dst_f = VectorFormatFillQ(LaneSizeField::decode(opcode)); \
+    VectorFormat src_f = VectorFormatHalfWidthDoubleLanes(dst_f);          \
+    DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));       \
+    __ Instr(i.OutputSimd128Register().Format(dst_f),                      \
+             i.InputSimd128Register(1).Format(src_f),                      \
+             i.InputSimd128Register(2).Format(src_f));                     \
+    break;                                                                 \
+  }
 
     case kArm64Sxtl: {
       VectorFormat wide = VectorFormatFillQ(LaneSizeField::decode(opcode));
@@ -2390,7 +2410,21 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       SIMD_BINOP_CASE(kArm64I32x4Add, Add, 4S);
       SIMD_BINOP_CASE(kArm64I32x4Sub, Sub, 4S);
       SIMD_BINOP_CASE(kArm64I32x4Mul, Mul, 4S);
-      SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I32x4Mla, Mla, 4S);
+    case kArm64Mla: {
+      VectorFormat vf = VectorFormatFillQ(LaneSizeField::decode(opcode));
+      DCHECK_EQ(i.OutputSimd128Register().Format(vf),
+                i.InputSimd128Register(0).Format(vf));
+      __ Mla(i.OutputSimd128Register().Format(vf),
+             i.InputSimd128Register(1).Format(vf),
+             i.InputSimd128Register(2).Format(vf));
+      break;
+    }
+
+      SIMD_DESTRUCTIVE_LONG_BINOP_CASE(kArm64Smlal, Smlal)
+      SIMD_DESTRUCTIVE_LONG_BINOP_CASE2(kArm64Smlal2, Smlal2)
+      SIMD_DESTRUCTIVE_LONG_BINOP_CASE(kArm64Umlal, Umlal)
+      SIMD_DESTRUCTIVE_LONG_BINOP_CASE2(kArm64Umlal2, Umlal2)
+
       SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I32x4Mls, Mls, 4S);
       SIMD_BINOP_CASE(kArm64I32x4MinS, Smin, 4S);
       SIMD_BINOP_CASE(kArm64I32x4MaxS, Smax, 4S);
@@ -2492,7 +2526,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       SIMD_BINOP_CASE(kArm64I16x8Sub, Sub, 8H);
       SIMD_BINOP_CASE(kArm64I16x8SubSatS, Sqsub, 8H);
       SIMD_BINOP_CASE(kArm64I16x8Mul, Mul, 8H);
-      SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I16x8Mla, Mla, 8H);
       SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I16x8Mls, Mls, 8H);
       SIMD_BINOP_CASE(kArm64I16x8MinS, Smin, 8H);
       SIMD_BINOP_CASE(kArm64I16x8MaxS, Smax, 8H);
@@ -2599,7 +2632,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       SIMD_BINOP_CASE(kArm64I8x16AddSatS, Sqadd, 16B);
       SIMD_BINOP_CASE(kArm64I8x16Sub, Sub, 16B);
       SIMD_BINOP_CASE(kArm64I8x16SubSatS, Sqsub, 16B);
-      SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I8x16Mla, Mla, 16B);
       SIMD_DESTRUCTIVE_BINOP_CASE(kArm64I8x16Mls, Mls, 16B);
       SIMD_BINOP_CASE(kArm64I8x16MinS, Smin, 16B);
       SIMD_BINOP_CASE(kArm64I8x16MaxS, Smax, 16B);
@@ -2867,6 +2899,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
 #undef SIMD_UNOP_CASE
 #undef SIMD_BINOP_CASE
 #undef SIMD_DESTRUCTIVE_BINOP_CASE
+#undef SIMD_DESTRUCTIVE_LONG_BINOP_CASE
 #undef SIMD_REDUCE_OP_CASE
 #undef ASSEMBLE_SIMD_SHIFT_LEFT
 #undef ASSEMBLE_SIMD_SHIFT_RIGHT
