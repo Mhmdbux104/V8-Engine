@@ -33,6 +33,23 @@
       "message": "Adding my two cents :D",
       "revId": "02f84c745fc0cae5927a66dc4a3e81334e8f60a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39c04dc_1c10c4d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-14T09:00:22Z",
+      "side": 1,
+      "message": "targeted spam?",
+      "revId": "02f84c745fc0cae5927a66dc4a3e81334e8f60a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
