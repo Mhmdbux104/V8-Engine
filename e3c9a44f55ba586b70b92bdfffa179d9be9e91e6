@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1370f85e_8aab233f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-15T01:47:54Z",
+      "side": 1,
+      "message": "ishell@, please re-review InitReservation.\n\nJunliang, I\u0027ve decided to incorporate the fix for the s390 issue into this CL.",
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328387fb_6a6197f7",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-15T01:47:54Z",
+      "side": 1,
+      "message": "Also added this explanatory comment.",
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d431a7_d40af106",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-15T01:47:54Z",
+      "side": 1,
+      "message": "Igor, please re-review this method. As discovered today, the existing refactoring broke the Isolate root bias allocation for Isolate cages. I decided to incorporate the fix into this CL.\n\nThis method has a fast path for when the bias is itself aligned, otherwise it does the thing PtrComprCage used to do with the multiple attempts.\n\nIncidentally the bias reservation mechanism is also used by the code range reservation, since it needs to allocate a reserved area of RW pages at the start on Win64.",
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
