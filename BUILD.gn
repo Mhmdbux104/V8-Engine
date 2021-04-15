@@ -91,7 +91,8 @@ declare_args() {
   v8_enable_fast_torque = ""
 
   # Enable the registration of unwinding info for Windows x64 and ARM64.
-  v8_win64_unwinding_info = true
+  # Cobalt compiles with UWP winrt library that does not support unwinding.
+  v8_win64_unwinding_info = false
 
   # Enable code comments for builtins in the snapshot (impacts performance).
   v8_enable_snapshot_code_comments = false
@@ -1982,6 +1983,12 @@ v8_header_set("v8_headers") {
   deps = [ ":v8_version" ]
 }
 
+v8_source_set("v8_wrappers") {
+  configs = [ ":internal_config" ]
+
+  sources = [ "src/base/platform/wrappers.h" ]
+}
+
 # This is split out to share basic headers with Torque.
 v8_header_set("v8_shared_internal_headers") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
@@ -3348,13 +3355,14 @@ v8_source_set("v8_base_without_compiler") {
     "src/utils/vector.h",
     "src/utils/version.cc",
     "src/utils/version.h",
-    "src/wasm/baseline/liftoff-assembler-defs.h",
-    "src/wasm/baseline/liftoff-assembler.cc",
-    "src/wasm/baseline/liftoff-assembler.h",
-    "src/wasm/baseline/liftoff-compiler.cc",
-    "src/wasm/baseline/liftoff-compiler.h",
-    "src/wasm/baseline/liftoff-register.h",
-    "src/wasm/code-space-access.h",
+    # No WASM for Cobalt
+    # "src/wasm/baseline/liftoff-assembler-defs.h",
+    # "src/wasm/baseline/liftoff-assembler.cc",
+    # "src/wasm/baseline/liftoff-assembler.h",
+    # "src/wasm/baseline/liftoff-compiler.cc",
+    # "src/wasm/baseline/liftoff-compiler.h",
+    # "src/wasm/baseline/liftoff-register.h",
+    # "src/wasm/code-space-access.h",
     "src/wasm/compilation-environment.h",
     "src/wasm/decoder.h",
     "src/wasm/function-body-decoder-impl.h",
@@ -3517,7 +3525,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/ia32/frame-constants-ia32.h",
       "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
       "src/regexp/ia32/regexp-macro-assembler-ia32.h",
-      "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
     ]
   } else if (v8_current_cpu == "x64") {
     sources += [  ### gcmole(arch:x64) ###
@@ -3548,7 +3557,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/regexp/x64/regexp-macro-assembler-x64.cc",
       "src/regexp/x64/regexp-macro-assembler-x64.h",
       "src/third_party/valgrind/valgrind.h",
-      "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/x64/liftoff-assembler-x64.h",
     ]
 
     # iOS Xcode simulator builds run on an x64 target. iOS and macOS are both
@@ -3598,7 +3608,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/arm/simulator-arm.h",
       "src/regexp/arm/regexp-macro-assembler-arm.cc",
       "src/regexp/arm/regexp-macro-assembler-arm.h",
-      "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/arm/liftoff-assembler-arm.h",
     ]
   } else if (v8_current_cpu == "arm64") {
     sources += [  ### gcmole(arch:arm64) ###
@@ -3641,7 +3652,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/arm64/simulator-logic-arm64.cc",
       "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
       "src/regexp/arm64/regexp-macro-assembler-arm64.h",
-      "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
     ]
     if (v8_control_flow_integrity) {
       sources += [ "src/execution/arm64/pointer-authentication-arm64.h" ]
@@ -3678,7 +3690,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/mips/simulator-mips.h",
       "src/regexp/mips/regexp-macro-assembler-mips.cc",
       "src/regexp/mips/regexp-macro-assembler-mips.h",
-      "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/mips/liftoff-assembler-mips.h",
     ]
   } else if (v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
     sources += [  ### gcmole(arch:mips64el) ###
@@ -3706,7 +3719,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/mips64/simulator-mips64.h",
       "src/regexp/mips64/regexp-macro-assembler-mips64.cc",
       "src/regexp/mips64/regexp-macro-assembler-mips64.h",
-      "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
     ]
   } else if (v8_current_cpu == "ppc") {
     sources += [  ### gcmole(arch:ppc) ###
@@ -3768,7 +3782,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/ppc/simulator-ppc.h",
       "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
       "src/regexp/ppc/regexp-macro-assembler-ppc.h",
-      "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
     ]
   } else if (v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     sources += [  ### gcmole(arch:s390) ###
@@ -3799,7 +3814,8 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/s390/simulator-s390.h",
       "src/regexp/s390/regexp-macro-assembler-s390.cc",
       "src/regexp/s390/regexp-macro-assembler-s390.h",
-      "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+      # No WASM for Cobalt
+      # "src/wasm/baseline/s390/liftoff-assembler-s390.h",
     ]
   }
 
@@ -3819,6 +3835,7 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_shared_internal_headers",
     ":v8_tracing",
     ":v8_version",
+    ":v8_wrappers",
     "src/inspector:inspector",
   ]
 
@@ -3983,7 +4000,10 @@ v8_source_set("torque_base") {
 
   deps = [ ":v8_shared_internal_headers" ]
 
-  public_deps = [ ":v8_libbase" ]
+  public_deps = [
+    ":v8_libbase",
+    ":v8_wrappers",
+  ]
 
   # The use of exceptions for Torque in violation of the Chromium style-guide
   # is justified by the fact that it is only used from the non-essential
@@ -4107,7 +4127,6 @@ v8_component("v8_libbase") {
     "src/base/platform/time.cc",
     "src/base/platform/time.h",
     "src/base/platform/wrappers.h",
-    "src/base/platform/wrappers_std.cc",
     "src/base/region-allocator.cc",
     "src/base/region-allocator.h",
     "src/base/ring-buffer.h",
@@ -4132,7 +4151,7 @@ v8_component("v8_libbase") {
 
   deps = [ ":v8_headers" ]
 
-  public_deps = []
+  public_deps = [ ":v8_wrappers" ]
 
   data = []
 
@@ -4287,10 +4306,13 @@ v8_component("v8_libplatform") {
 
   public_configs = [ ":libplatform_config" ]
 
+  public_deps = []
+
   deps = [
     ":v8_headers",
     ":v8_libbase",
     ":v8_tracing",
+    ":v8_wrappers",
   ]
 
   if (v8_use_perfetto) {
@@ -4621,6 +4643,7 @@ if (current_toolchain == v8_snapshot_toolchain) {
       ":v8_libplatform",
       ":v8_maybe_icu",
       ":v8_tracing",
+      ":v8_wrappers",
       "//build/win:default_exe_manifest",
     ]
   }
@@ -4961,6 +4984,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_tracing",
+    ":v8_wrappers",
     "//build/win:default_exe_manifest",
   ]
 
@@ -5099,7 +5123,10 @@ v8_fuzzer("json_fuzzer") {
 v8_source_set("multi_return_fuzzer") {
   sources = [ "test/fuzzer/multi-return.cc" ]
 
-  deps = [ ":fuzzer_support" ]
+  deps = [
+    ":fuzzer_support",
+    ":v8_wrappers",
+  ]
 
   configs = [
     ":external_config",
@@ -5113,7 +5140,10 @@ v8_fuzzer("multi_return_fuzzer") {
 v8_source_set("parser_fuzzer") {
   sources = [ "test/fuzzer/parser.cc" ]
 
-  deps = [ ":fuzzer_support" ]
+  deps = [
+    ":fuzzer_support",
+    ":v8_wrappers",
+  ]
 
   configs = [
     ":external_config",
@@ -5130,7 +5160,10 @@ v8_source_set("regexp_builtins_fuzzer") {
     "test/fuzzer/regexp_builtins/mjsunit.js.h",
   ]
 
-  deps = [ ":fuzzer_support" ]
+  deps = [
+    ":fuzzer_support",
+    ":v8_wrappers",
+  ]
 
   configs = [
     ":external_config",
@@ -5144,7 +5177,10 @@ v8_fuzzer("regexp_builtins_fuzzer") {
 v8_source_set("regexp_fuzzer") {
   sources = [ "test/fuzzer/regexp.cc" ]
 
-  deps = [ ":fuzzer_support" ]
+  deps = [
+    ":fuzzer_support",
+    ":v8_wrappers",
+  ]
 
   configs = [
     ":external_config",
@@ -5183,6 +5219,7 @@ v8_source_set("wasm_fuzzer") {
   deps = [
     ":fuzzer_support",
     ":lib_wasm_fuzzer_common",
+    ":v8_wrappers",
     ":wasm_test_common",
   ]
 
@@ -5201,6 +5238,7 @@ v8_source_set("wasm_async_fuzzer") {
   deps = [
     ":fuzzer_support",
     ":lib_wasm_fuzzer_common",
+    ":v8_wrappers",
     ":wasm_test_common",
   ]
 
@@ -5222,6 +5260,7 @@ v8_source_set("wasm_code_fuzzer") {
   deps = [
     ":fuzzer_support",
     ":lib_wasm_fuzzer_common",
+    ":v8_wrappers",
     ":wasm_test_common",
   ]
 
@@ -5263,6 +5302,7 @@ v8_source_set("wasm_compile_fuzzer") {
   deps = [
     ":fuzzer_support",
     ":lib_wasm_fuzzer_common",
+    ":v8_wrappers",
     ":wasm_test_common",
   ]
 
@@ -5280,6 +5320,7 @@ v8_source_set("inspector_fuzzer") {
 
   deps = [
     ":fuzzer_support",
+    ":v8_wrappers",
     "test/inspector:inspector_test",
   ]
 
