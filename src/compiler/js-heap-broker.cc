@@ -1303,13 +1303,15 @@ InstanceType HeapObjectData::GetMapInstanceType() const {
 }
 
 namespace {
-bool IsReadOnlyLengthDescriptor(Isolate* isolate, Handle<Map> jsarray_map) {
+bool IsReadOnlyLengthDescriptor(Isolate* isolate, Handle<Map> jsarray_map,
+                                bool concurrent_search) {
   DCHECK(!jsarray_map->is_dictionary_map());
   Handle<Name> length_string = isolate->factory()->length_string();
   DescriptorArray descriptors =
       jsarray_map->instance_descriptors(isolate, kRelaxedLoad);
   // TODO(jkummerow): We could skip the search and hardcode number == 0.
-  InternalIndex number = descriptors.Search(*length_string, *jsarray_map);
+  InternalIndex number =
+      descriptors.Search(*length_string, *jsarray_map, concurrent_search);
   DCHECK(number.is_found());
   return descriptors.GetDetails(number).IsReadOnly();
 }
@@ -1322,9 +1324,11 @@ bool SupportsFastArrayIteration(Isolate* isolate, Handle<Map> map) {
          Protectors::IsNoElementsIntact(isolate);
 }
 
-bool SupportsFastArrayResize(Isolate* isolate, Handle<Map> map) {
+bool SupportsFastArrayResize(Isolate* isolate, Handle<Map> map,
+                             bool concurrent_search) {
   return SupportsFastArrayIteration(isolate, map) && map->is_extensible() &&
-         !map->is_dictionary_map() && !IsReadOnlyLengthDescriptor(isolate, map);
+         !map->is_dictionary_map() &&
+         !IsReadOnlyLengthDescriptor(isolate, map, concurrent_search);
 }
 }  // namespace
 
@@ -1358,8 +1362,8 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
       unused_property_fields_(object->UnusedPropertyFields()),
       supports_fast_array_iteration_(
           SupportsFastArrayIteration(broker->isolate(), object)),
-      supports_fast_array_resize_(
-          SupportsFastArrayResize(broker->isolate(), object)),
+      supports_fast_array_resize_(SupportsFastArrayResize(
+          broker->isolate(), object, broker->is_concurrent_inlining())),
       is_abandoned_prototype_map_(object->is_abandoned_prototype_map()),
       elements_kind_generalizations_(broker->zone()) {}
 
@@ -3111,15 +3115,16 @@ bool MapRef::HasOnlyStablePrototypesWithFastElements(
 }
 
 bool MapRef::supports_fast_array_iteration() const {
-  if (data_->should_access_heap()) {
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
     return SupportsFastArrayIteration(broker()->isolate(), object());
   }
   return data()->AsMap()->supports_fast_array_iteration();
 }
 
 bool MapRef::supports_fast_array_resize() const {
-  if (data_->should_access_heap()) {
-    return SupportsFastArrayResize(broker()->isolate(), object());
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    return SupportsFastArrayResize(broker()->isolate(), object(),
+                                   broker()->is_concurrent_inlining());
   }
   return data()->AsMap()->supports_fast_array_resize();
 }
