@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "221a9e0a_93aec88f",
+        "filename": "src/init/isolate-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-04-15T13:08:55Z",
+      "side": 1,
+      "message": "Hello, thanks a lot for fixing the original issue. However, this check fails after applying this CL.\n\nHere\u0027s my gdb output:\n(gdb) p/x isolate_ptr_compr_cage_.reservation()-\u003esize()\n$1 \u003d 0x200002000\n(gdb) p/x kPtrComprCageReservationSize + GetIsolateRootBiasPageSize(platform_page_allocator)\n$2 \u003d 0x100001000",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328387fb_6a6197f7",
         "filename": "src/utils/allocation.h",
         "patchSetId": 7
