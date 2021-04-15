@@ -71,6 +71,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ea90a2ef_54c3647c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-15T16:33:41Z",
+      "side": 1,
+      "message": "Does the newly added code already have full test coverage by existing tests?",
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c8397f1_6b56d438",
         "filename": "src/bigint/bigint-internal.cc",
         "patchSetId": 7
