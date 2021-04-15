@@ -984,6 +984,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* StoreProperty(LanguageMode language_mode,
                                 FeedbackSource const& feedback);
+  const Operator* DefineProperty(LanguageMode language_mode,
+                                 FeedbackSource const& feedback);
   const Operator* StoreNamed(LanguageMode language_mode, Handle<Name> name,
                              FeedbackSource const& feedback);
 
@@ -1260,6 +1262,26 @@ class JSStorePropertyNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStorePropertyNode(Node* node) : JSNodeWrapperBase(node) {
     CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreProperty);
+  }
+
+  const PropertyAccess& Parameters() const {
+    return PropertyAccessOf(node()->op());
+  }
+
+#define INPUTS(V)              \
+  V(Object, object, 0, Object) \
+  V(Key, key, 1, Object)       \
+  V(Value, value, 2, Object)   \
+  V(FeedbackVector, feedback_vector, 3, HeapObject)
+  INPUTS(DEFINE_INPUT_ACCESSORS)
+#undef INPUTS
+};
+
+class JSDefinePropertyNode final : public JSNodeWrapperBase {
+ public:
+  explicit constexpr JSDefinePropertyNode(Node* node)
+      : JSNodeWrapperBase(node) {
+    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSDefineProperty);
   }
 
   const PropertyAccess& Parameters() const {
