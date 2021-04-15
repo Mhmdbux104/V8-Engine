@@ -85,9 +85,11 @@ AssemblerOptions AssemblerOptions::Default(Isolate* isolate) {
 AssemblerOptions AssemblerOptions::DefaultForOffHeapTrampoline(
     Isolate* isolate) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
+#ifdef V8_CODE_COMMENTS
   // Off-heap trampolines may not contain any metadata since their metadata
   // offsets refer to the off-heap metadata area.
   options.emit_code_comments = false;
+#endif
   return options;
 }
 
@@ -298,6 +300,7 @@ Handle<HeapObject> AssemblerBase::GetEmbeddedObject(
 
 
 int Assembler::WriteCodeComments() {
+#ifdef V8_CODE_COMMENTS
   CHECK_IMPLIES(code_comments_writer_.entry_count() > 0,
                 options().emit_code_comments);
   if (code_comments_writer_.entry_count() == 0) return 0;
@@ -306,6 +309,9 @@ int Assembler::WriteCodeComments() {
   int size = pc_offset() - offset;
   DCHECK_EQ(size, code_comments_writer_.section_size());
   return size;
+#else
+  return 0;
+#endif  // V8_CODE_COMMENTS
 }
 
 }  // namespace internal
