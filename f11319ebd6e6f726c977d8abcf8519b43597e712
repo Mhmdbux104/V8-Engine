@@ -16,6 +16,24 @@
       "message": "Don\u0027t you have the same issue here for Float32?",
       "revId": "f11319ebd6e6f726c977d8abcf8519b43597e712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc2fd57_54d54a83",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-15T15:39:56Z",
+      "side": 1,
+      "message": "TypeCheckKind::kNumber (in fact most of the TypeCheckKinds), is not used with Float32 representation. We should end up here only with TypeCheckKind::kNone in which case converting undefined to NaN should be the correct behavior.\n\nI think it is still useful to add some DCHECKs there. I\u0027m taking a look.",
+      "parentUuid": "f1e32f4d_f5fd5c40",
+      "revId": "f11319ebd6e6f726c977d8abcf8519b43597e712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
