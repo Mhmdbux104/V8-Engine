@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9830f0ca_6fa8ade7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-15T07:03:16Z",
+      "side": 1,
+      "message": "PTAL. This is the version currently in use by Chromium\u0027s iOS builders:\nhttps://source.chromium.org/chromium/chromium/src/+/master:infra/config/lib/builders.star;l\u003d143?q\u003dios\u0026ss\u003dchromium%2Fchromium%2Fsrc:infra%2Fconfig%2F",
+      "revId": "fdfff4de4478092f403501a8bdd9626a12ab9de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
