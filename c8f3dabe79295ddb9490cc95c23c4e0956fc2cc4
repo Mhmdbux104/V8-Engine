@@ -16,6 +16,29 @@
       "message": "ptal!",
       "revId": "c8f3dabe79295ddb9490cc95c23c4e0956fc2cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19de8699_a30ddd3d",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-15T12:13:18Z",
+      "side": 1,
+      "message": "Should these be changed as well?",
+      "range": {
+        "startLine": 1537,
+        "startChar": 7,
+        "endLine": 1557,
+        "endChar": 5
+      },
+      "revId": "c8f3dabe79295ddb9490cc95c23c4e0956fc2cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
