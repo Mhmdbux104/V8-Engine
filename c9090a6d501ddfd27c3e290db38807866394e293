@@ -16,6 +16,24 @@
       "message": "lgtm, when v8 uses perfetto, does it also have Isolate-dependent wrappers, or could we remove the standalone flag in the perfetto world?",
       "revId": "c9090a6d501ddfd27c3e290db38807866394e293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b40fac2_cbcaccf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-15T08:05:57Z",
+      "side": 1,
+      "message": "v8 with perfetto and non-standlaone cppgc works iirc. with standalone cppgc I think it doesn\u0027t work but I also think it shouldn\u0027t, so that\u0027s ok.",
+      "parentUuid": "79fdbcf4_bc56e048",
+      "revId": "c9090a6d501ddfd27c3e290db38807866394e293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
