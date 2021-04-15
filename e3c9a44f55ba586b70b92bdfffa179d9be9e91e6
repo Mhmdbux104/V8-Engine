@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0fd82b2_97a0f61a",
+        "filename": "src/init/isolate-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-15T14:52:27Z",
+      "side": 1,
+      "message": "Thanks for posting all these errors! Hopefully fixed with the newest patchset. This assert was bogus.",
+      "parentUuid": "221a9e0a_93aec88f",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328387fb_6a6197f7",
         "filename": "src/utils/allocation.h",
         "patchSetId": 7
