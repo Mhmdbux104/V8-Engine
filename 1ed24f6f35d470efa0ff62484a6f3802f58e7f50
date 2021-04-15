@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f6b1a4_50d3e460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-15T08:36:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "1ed24f6f35d470efa0ff62484a6f3802f58e7f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e14325_38253518",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-15T08:36:55Z",
+      "side": 1,
+      "message": "I *think* this is safe. The racing modification is in Map::EnsureDescriptorSlack, which is append-only, thus we don\u0027t care whether we get the old or new value as long as it\u0027s properly initialized. Please double-check my reasoning.",
+      "revId": "1ed24f6f35d470efa0ff62484a6f3802f58e7f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

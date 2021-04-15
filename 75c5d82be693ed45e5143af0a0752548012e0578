@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738fed2b_a076275f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-15T08:36:55Z",
+      "side": 0,
+      "message": "Note this is only one occurrence; there are other direct FLAG_ reads in compiler/ that will be affected.\n\nI\u0027d propose two guidelines:\n\n 1. Avoid flag writes whenever possible (the FlagScope uses in tests don\u0027t seem necessary, I don\u0027t think we need to reset flag values there).\n 2. Never access FLAG_ values directly in compiler/, instead store their values in OptimizedCompilationInfo.\n\nThoughts?",
+      "revId": "75c5d82be693ed45e5143af0a0752548012e0578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
