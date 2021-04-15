@@ -16,6 +16,23 @@
       "message": "new patchset: rebase to fix merge conflict",
       "revId": "62c6e95dc9c7faf54f068637f083f680a24f63a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d4952b_c997c8ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-04-15T08:52:40Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "62c6e95dc9c7faf54f068637f083f680a24f63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
