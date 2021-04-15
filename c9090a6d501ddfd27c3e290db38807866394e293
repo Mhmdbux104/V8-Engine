@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fdbcf4_bc56e048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-15T06:50:25Z",
+      "side": 1,
+      "message": "lgtm, when v8 uses perfetto, does it also have Isolate-dependent wrappers, or could we remove the standalone flag in the perfetto world?",
+      "revId": "c9090a6d501ddfd27c3e290db38807866394e293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
