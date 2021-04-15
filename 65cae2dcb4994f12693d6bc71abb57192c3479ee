@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb58b67a_0e9dea09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7508966_ad1555f7",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "65cae2dcb4994f12693d6bc71abb57192c3479ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "197ad46a_a80935c0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eee722b_8e17e1c4",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61aa68bb_9c5ecf55",
+      "range": {
+        "startLine": 911,
+        "startChar": 24,
+        "endLine": 911,
+        "endChar": 45
+      },
+      "revId": "65cae2dcb4994f12693d6bc71abb57192c3479ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b6bab3_f0d44980",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-31T13:36:13Z",
       "side": 1,
       "message": "nit: accidental comment reformat",
+      "range": {
+        "startLine": 2512,
+        "startChar": 4,
+        "endLine": 2512,
+        "endChar": 6
+      },
+      "revId": "65cae2dcb4994f12693d6bc71abb57192c3479ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849d1d50_b2bfbce2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b6bab3_f0d44980",
       "range": {
         "startLine": 2512,
         "startChar": 4,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2be5fa_459b2e38",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40135bdc_fb368ecf",
+      "range": {
+        "startLine": 2520,
+        "startChar": 4,
+        "endLine": 2521,
+        "endChar": 6
+      },
+      "revId": "65cae2dcb4994f12693d6bc71abb57192c3479ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e37bf0_960d9c8e",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-03-31T13:36:13Z",
       "side": 1,
       "message": "nit: this can be VisitForAccumulatorValue now; I think you can generally simplify the args above too to not be a RegisterList anymore.",
+      "range": {
+        "startLine": 2530,
+        "startChar": 2,
+        "endLine": 2530,
+        "endChar": 23
+      },
+      "revId": "65cae2dcb4994f12693d6bc71abb57192c3479ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3657225e_ea8f4b3d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Done --- I think I can get away with only allocating a register for the property key (if needed), can\u0027t remember if it\u0027s preferred to reference a temporary copy of Receiver or not.",
+      "parentUuid": "17e37bf0_960d9c8e",
       "range": {
         "startLine": 2530,
         "startChar": 2,

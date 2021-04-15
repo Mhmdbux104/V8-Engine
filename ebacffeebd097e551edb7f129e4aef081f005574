@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d1bb64_55d4c329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "Alright, I\u0027ve done some self review and addressed the comments so far, I do think there is still more to do here, but hopefully this covers the foundation of it. I\u0027ll have to re-run the benchmarks since it\u0027s been a few weeks, there\u0027s a chance it does a bit worse now that it\u0027s not using JSStoreProperty in turbofan",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3cef3f_7652acd8",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "I don\u0027t know that this is really a necessary change, I think we have access to the original node opcode everywhere this is used.",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98791f6f_7f47dbd6",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "I don\u0027t believe the test distinguishes between these 2 cases --- I\u0027m not entirely sure how to check this one.",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bf9a9d_6ad6d523",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "None of this really seems needed, so long as the final lowering (which so far has only made any observable changes in GenericLowering) works out okay. But I guess having another AccessMode might matter down the line if the original Node/opcode isn\u0027t available.",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd222bb_5ce3bd00",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-15T21:28:29Z",
+      "side": 1,
+      "message": "I don\u0027t love the difference between JSStore and JSDefine being so subtle. I _think_ in native context lowering, the current code ignores the prototype, but I don\u0027t have a test which verifies this yet.",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
