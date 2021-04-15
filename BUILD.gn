@@ -333,7 +333,7 @@ if (v8_enable_snapshot_native_code_counters == "") {
 }
 if (v8_enable_pointer_compression == "") {
   v8_enable_pointer_compression =
-      (v8_current_cpu == "arm64" || v8_current_cpu == "x64")
+      v8_current_cpu == "arm64" || v8_current_cpu == "x64"
 }
 if (v8_enable_pointer_compression_shared_cage == "") {
   v8_enable_pointer_compression_shared_cage = false
@@ -1566,11 +1566,11 @@ template("run_torque") {
     foreach(file, torque_files) {
       filetq = string_replace(file, ".tq", "-tq")
       outputs += [
-        "$target_gen_dir/torque-generated/$filetq-csa.cc",
-        "$target_gen_dir/torque-generated/$filetq-csa.h",
-        "$target_gen_dir/torque-generated/$filetq-inl.inc",
-        "$target_gen_dir/torque-generated/$filetq.cc",
-        "$target_gen_dir/torque-generated/$filetq.inc",
+        "$destination_folder/$filetq-csa.cc",
+        "$destination_folder/$filetq-csa.h",
+        "$destination_folder/$filetq-inl.inc",
+        "$destination_folder/$filetq.cc",
+        "$destination_folder/$filetq.inc",
       ]
     }
 
