@@ -957,15 +957,15 @@ void Heap::PublishPendingAllocations() {
 namespace {
 inline bool MakePretenureDecision(
     AllocationSite site, AllocationSite::PretenureDecision current_decision,
-    double ratio, bool maximum_size_scavenge) {
+    double ratio, bool maximum_size_scavenge, bool manual_request) {
   // Here we just allow state transitions from undecided or maybe tenure
   // to don't tenure, maybe tenure, or tenure.
   if ((current_decision == AllocationSite::kUndecided ||
        current_decision == AllocationSite::kMaybeTenure)) {
-    if (ratio >= AllocationSite::kPretenureRatio) {
+    if (ratio >= AllocationSite::kPretenureRatio || manual_request) {
       // We just transition into tenure state when the semi-space was at
       // maximum capacity.
-      if (maximum_size_scavenge) {
+      if (maximum_size_scavenge || manual_request) {
         site.set_deopt_dependent_code(true);
         site.set_pretenure_decision(AllocationSite::kTenure);
         // Currently we just need to deopt when we make a state transition to
@@ -981,27 +981,30 @@ inline bool MakePretenureDecision(
 }
 
 inline bool DigestPretenuringFeedback(Isolate* isolate, AllocationSite site,
-                                      bool maximum_size_scavenge) {
+                                      bool maximum_size_scavenge,
+                                      bool manual_request) {
   bool deopt = false;
   int create_count = site.memento_create_count();
   int found_count = site.memento_found_count();
   bool minimum_mementos_created =
       create_count >= AllocationSite::kPretenureMinimumCreated;
-  double ratio = minimum_mementos_created || FLAG_trace_pretenuring_statistics
+  double ratio = minimum_mementos_created ||
+                         FLAG_trace_pretenuring_statistics || manual_request
                      ? static_cast<double>(found_count) / create_count
                      : 0.0;
   AllocationSite::PretenureDecision current_decision =
       site.pretenure_decision();
 
-  if (minimum_mementos_created) {
+  if (minimum_mementos_created || manual_request) {
     deopt = MakePretenureDecision(site, current_decision, ratio,
-                                  maximum_size_scavenge);
+                                  maximum_size_scavenge, manual_request);
   }
 
   if (FLAG_trace_pretenuring_statistics) {
     PrintIsolate(isolate,
-                 "pretenuring: AllocationSite(%p): (created, found, ratio) "
+                 "pretenuring%s: AllocationSite(%p): (created, found, ratio) "
                  "(%d, %d, %f) %s => %s\n",
+                 manual_request ? " manually requested" : "",
                  reinterpret_cast<void*>(site.ptr()), create_count, found_count,
                  ratio, site.PretenureDecisionName(current_decision),
                  site.PretenureDecisionName(site.pretenure_decision()));
@@ -1048,7 +1051,8 @@ void Heap::ProcessPretenuringFeedback() {
         DCHECK(site.IsAllocationSite());
         active_allocation_sites++;
         allocation_mementos_found += found_count;
-        if (DigestPretenuringFeedback(isolate_, site, maximum_size_scavenge)) {
+        if (DigestPretenuringFeedback(isolate_, site, maximum_size_scavenge,
+                                      false)) {
           trigger_deoptimization = true;
         }
         if (site.GetAllocationType() == AllocationType::kOld) {
@@ -1059,7 +1063,20 @@ void Heap::ProcessPretenuringFeedback() {
       }
     }
 
-    // Step 2: Deopt maybe tenured allocation sites if necessary.
+    // Step 2: Pretenure allocation sites for manual requests.
+    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+    for (auto& site : allocation_sites_to_pretenure_) {
+      Local<Value> site_local = site.Get(v8_isolate);
+      Handle<AllocationSite> site_handle =
+          Handle<AllocationSite>::cast(Utils::OpenHandle(*site_local));
+      if (DigestPretenuringFeedback(isolate_, *site_handle,
+                                    maximum_size_scavenge, true)) {
+        trigger_deoptimization = true;
+      }
+    }
+    allocation_sites_to_pretenure_.clear();
+
+    // Step 3: Deopt maybe tenured allocation sites if necessary.
     bool deopt_maybe_tenured = DeoptMaybeTenuredAllocationSites();
     if (deopt_maybe_tenured) {
       ForeachAllocationSite(
@@ -1093,6 +1110,14 @@ void Heap::ProcessPretenuringFeedback() {
     global_pretenuring_feedback_.clear();
     global_pretenuring_feedback_.reserve(kInitialFeedbackCapacity);
   }
+}
+
+void Heap::PretenureAllocationSiteOnNextCollection(AllocationSite site) {
+  HandleScope scope(isolate_);
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  Local<Value> site_local = Utils::ToLocal(handle(site, isolate_));
+  allocation_sites_to_pretenure_.push_back(
+      Global<Value>(v8_isolate, site_local));
 }
 
 void Heap::InvalidateCodeDeoptimizationData(Code code) {
