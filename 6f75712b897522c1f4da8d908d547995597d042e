@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78710cf_c9cbea5d",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-15T14:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a22d10_b42060ac",
+      "revId": "6f75712b897522c1f4da8d908d547995597d042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743628fc_1d85e23f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-15T13:56:18Z",
       "side": 1,
       "message": "nit: a V8_UNLIKELY might slightly improve performance, and also documents intend.",
+      "revId": "6f75712b897522c1f4da8d908d547995597d042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acff1e55_fbea1c58",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5952,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-15T14:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743628fc_1d85e23f",
       "revId": "6f75712b897522c1f4da8d908d547995597d042e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "627cb646_b2e39335",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-15T14:56:18Z",
+      "side": 1,
+      "message": "Xor cannot take two memory operands. I just checked and clang -O3 also emits a mov to zero out a memory slot.",
+      "parentUuid": "98a2f980_7829c7ae",
+      "revId": "6f75712b897522c1f4da8d908d547995597d042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adcda680_084f0f69",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 2
@@ -116,6 +170,24 @@
       "writtenOn": "2021-04-15T13:56:18Z",
       "side": 1,
       "message": "Even though it does not seem to hurt to put a nullptr in the live_wasm_code set, I think we should avoid it by skipping this if osr_target is 0. And then we could add a DCHECK_NOT_NULL for osr_code.",
+      "revId": "6f75712b897522c1f4da8d908d547995597d042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5065365_f763f7e8",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-15T14:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcda680_084f0f69",
       "revId": "6f75712b897522c1f4da8d908d547995597d042e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
