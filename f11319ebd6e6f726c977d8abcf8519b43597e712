@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e32f4d_f5fd5c40",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-15T13:27:40Z",
+      "side": 1,
+      "message": "Don\u0027t you have the same issue here for Float32?",
+      "revId": "f11319ebd6e6f726c977d8abcf8519b43597e712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
