@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "03b09185ac35c7fc199e18e0fc1482399915f839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77154efa_79c324d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-15T15:19:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "03b09185ac35c7fc199e18e0fc1482399915f839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9298981_8d7a54b6",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-15T15:19:54Z",
+      "side": 1,
+      "message": "Maybe create MemberHeapTest for the tests that actually want to call GC?",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "03b09185ac35c7fc199e18e0fc1482399915f839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
