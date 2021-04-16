@@ -51,6 +51,24 @@
       "parentUuid": "460d2577_f649a262",
       "revId": "bb78ad8d17f850cc19d3551d6cb512072d98503e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe15ee97_1de2e5fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T15:09:11Z",
+      "side": 1,
+      "message": "(note https://crbug.com/v8/9686 for GCC upgrade)",
+      "parentUuid": "5ec99e3d_b0e13cf8",
+      "revId": "bb78ad8d17f850cc19d3551d6cb512072d98503e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
