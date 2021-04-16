@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e45efa_d8a4852c",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-16T22:27:49Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "ba127e57_ccbfacb2",
+      "range": {
+        "startLine": 320,
+        "startChar": 48,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "e3c9a44f55ba586b70b92bdfffa179d9be9e91e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328387fb_6a6197f7",
