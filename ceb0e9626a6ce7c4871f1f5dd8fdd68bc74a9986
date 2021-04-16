@@ -33,6 +33,23 @@
       "message": "Amazing! LGTM.",
       "revId": "ceb0e9626a6ce7c4871f1f5dd8fdd68bc74a9986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0b0d9e_1079f44a",
+        "filename": "test/cctest/wasm/test-liftoff-inspection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T13:27:01Z",
+      "side": 1,
+      "message": "nit: This is unused.",
+      "revId": "ceb0e9626a6ce7c4871f1f5dd8fdd68bc74a9986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
