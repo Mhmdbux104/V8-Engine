@@ -34,6 +34,24 @@
       "parentUuid": "f1e32f4d_f5fd5c40",
       "revId": "f11319ebd6e6f726c977d8abcf8519b43597e712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f06665f_6b017b40",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-16T09:51:44Z",
+      "side": 1,
+      "message": "Just figured out that GetFloat32RepresentationFor doesn\u0027t even get the UseInfo as an argument (so TypeCheckKinds are generally ignored for this representation, this is also enforced by     \n\ncase MachineRepresentation::kFloat32:\n      DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());\n\nso I won\u0027t change that just to add a CHECK here). Will keep this for now.",
+      "parentUuid": "7dc2fd57_54d54a83",
+      "revId": "f11319ebd6e6f726c977d8abcf8519b43597e712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
