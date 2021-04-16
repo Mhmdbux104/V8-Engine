@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c6bdc2_ccff3166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T12:32:26Z",
+      "side": 1,
+      "message": "Thanks for bringing this test back to life! Added a few minor comments, otherwise LGTM for the changes to the tests.",
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d344f6_0bc2f0f5",
@@ -82,6 +99,75 @@
       "writtenOn": "2021-04-16T10:59:19Z",
       "side": 1,
       "message": "It seems the result of PretenureAllocationSite isn\u0027t checked in the script. Does it make sense to CHECK(!memento.is_null()) here instead and simply always return undefined?",
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac82f91_b376ee99",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T12:32:26Z",
+      "side": 1,
+      "message": "nit: Please add a comment how this value is calculated.",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b802e3d6_f195933e",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T12:32:26Z",
+      "side": 1,
+      "message": "It feels somewhat brittle to me to use this state variable. How about passing it as an argument to CheckOptimizationStatus and (possibly) moving the call to Check... out of DeoptEntry and doing it explicitly?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71952146_bbe5fa85",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T12:32:26Z",
+      "side": 1,
+      "message": "You could check that the function is deopted after the call, e.g.\n\n    assertUnoptimized(DeoptEntry)\n\nor\n\n    expectedOptimizationStatus \u003d V8OptimizationStatus.kTopmostFrameIsInterpreted\n                               | V8OptimizationStatus.kTopmostFrameIsBaseline",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 10
+      },
       "revId": "82857b282b66c56118b4e9086c44d9846271112b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
