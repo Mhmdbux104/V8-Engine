@@ -5,6 +5,7 @@
 #ifndef V8_DIAGNOSTICS_SYSTEM_JIT_METADATA_WIN_H_
 #define V8_DIAGNOSTICS_SYSTEM_JIT_METADATA_WIN_H_
 
+#define VOID void
 #include <Windows.h>
 #include <TraceLoggingProvider.h>
 #include <evntprov.h>
