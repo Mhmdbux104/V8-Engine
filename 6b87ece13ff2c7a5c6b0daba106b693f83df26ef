@@ -16,6 +16,57 @@
       "message": "PTAL.",
       "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c41043_d414de52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T08:43:13Z",
+      "side": 1,
+      "message": "LGTM with comments.\n+Thibaud as EH owner.",
+      "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af174280_5e7be224",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T08:43:13Z",
+      "side": 1,
+      "message": "nit: \"inline\" is redundant (methods defined within the class declaration are automatically inline). Also, this should be a const method. Feel free to also fix the methods above if you like.",
+      "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70690282_292abe2f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T08:43:13Z",
+      "side": 1,
+      "message": "This should be a method on the decoder now.",
+      "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
