@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86758d56_fd0849f0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-16T09:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e350a2_11b86a41",
+      "revId": "02469ff541ca55b36f4d7fae3d43ea3daea63d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ca98bd_cf40e136",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-16T08:38:26Z",
       "side": 1,
       "message": "We still have no non-validating function body decoder, unfortunately, so this does not trigger. The idea here was to cover this whole function in a VALIDATE() macro, and instead avoid the VALIDATE uses in this method. Can we change that accordingly?",
+      "revId": "02469ff541ca55b36f4d7fae3d43ea3daea63d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5203fb79_445460d1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-16T09:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ca98bd_cf40e136",
       "revId": "02469ff541ca55b36f4d7fae3d43ea3daea63d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
