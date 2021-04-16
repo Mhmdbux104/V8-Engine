@@ -16,6 +16,69 @@
       "message": "PTAL again",
       "revId": "fd640c5ea9b54bea97a873f57524e74d099709e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6e11c8_80927b85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-16T06:40:07Z",
+      "side": 1,
+      "message": "lgtm with small simplification suggestion.",
+      "revId": "fd640c5ea9b54bea97a873f57524e74d099709e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aba5d68_728d23c9",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-16T06:40:07Z",
+      "side": 1,
+      "message": "should this be behind \u0027v8_code_comments \u003d \"\"\u0027? Or assert that it\u0027s not false?",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 18
+      },
+      "revId": "fd640c5ea9b54bea97a873f57524e74d099709e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e797459_674fb72f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-16T06:40:07Z",
+      "side": 1,
+      "message": "you could get rid of some of the ifdefs above by making this DEFINE_BOOL_READONLY(code_comments, false) when V8_CODE_COMMENTS is off, and relying on dead-code elimination.",
+      "range": {
+        "startLine": 1273,
+        "startChar": 0,
+        "endLine": 1273,
+        "endChar": 23
+      },
+      "revId": "fd640c5ea9b54bea97a873f57524e74d099709e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
