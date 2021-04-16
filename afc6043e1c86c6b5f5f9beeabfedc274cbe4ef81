@@ -88,6 +88,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e0e099f_cf0e5d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-16T13:59:04Z",
+      "side": 1,
+      "message": "Yes.\n\n(The next CL in the chain, Karatsuba multiplication, will require new tests; that\u0027s why that one is still marked WIP.)",
+      "parentUuid": "ea90a2ef_54c3647c",
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c8397f1_6b56d438",
         "filename": "src/bigint/bigint-internal.cc",
         "patchSetId": 7
