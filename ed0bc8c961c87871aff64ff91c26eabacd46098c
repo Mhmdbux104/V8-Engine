@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2bcad6_98c9ebfd",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-16T23:53:23Z",
+      "side": 1,
+      "message": "Actually I take that back, there are two use cases to support.\n\n1) The base has no alignment requirements, in which case it also doesn\u0027t matter if the bias size is aligned. CodeRange is like this: it has a bias size (reserved area) that is \u003c AllocatePageSize (it\u0027s a CommitPageSize), and it doesn\u0027t really matter what the cage base is. The allocatable base is automatically rounded up to the MemoryChunk page size.\n\n2) The base has alignment requirements, in which case both the base alignment and the bias size should be AllocatePageSize-aligned. The pointer compression cage is like this.\n\nI\u0027ve updated the CL to accommodate the first case with a constexpr size_t kAnyBaseAlignment \u003d 1.",
+      "parentUuid": "d9e722e1_3c832ee3",
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98060e1b_bbdf28a7",
