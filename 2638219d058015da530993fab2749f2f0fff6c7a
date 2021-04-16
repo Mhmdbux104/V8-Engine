@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d17bd1_4b2a7e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-16T19:01:41Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nPlease take a look when you have a chance.\nNote that for Baseline functions i\u0027m returning `no_reg` as `UNREACHABLE()` will not compile\nsince the return type is a \"constexpr Register\".\n\nSame goes for \"Compare_Baseline\" functions, i\u0027m returning an empty register array `RegisterArray();`.\n",
+      "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
