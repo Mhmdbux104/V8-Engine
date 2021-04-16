@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d29554_97618630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-16T22:19:04Z",
+      "side": 1,
+      "message": "Hi Bill, as discussed, this is the revert, it looks good, with only a merge conflict I had to fix in PPC. I went ahead to try to cherry-pick it to 9.1 and it looks good too (https://crrev.com/c/2830148)",
+      "revId": "f16ec8661ba6233311b7c64d61c6fd46c30af152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
