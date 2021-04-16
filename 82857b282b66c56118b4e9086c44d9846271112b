@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2473a1_44236089",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d344f6_0bc2f0f5",
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b73df55_0aa2ea7f",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-04-16T10:59:19Z",
       "side": 1,
       "message": "Wdyt about using base::Optional instead? Then we wouldn\u0027t need to add ShrinkToFit and after every GC we could simply get rid of the GlobalHandleVector? In Heap::TearDown we could also DCHECK/CHECK that it isn\u0027t initialized instead of resetting?",
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949a045e_cb923f1f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "base::Optional won\u0027t work because we can\u0027t instantiate GlobalHandleVector in heap.h\n\nBut as we discussed offline: Allocating the GlobalHandleVector only on demand and resetting instead of ShrinkToFit makes sense.\nad CHECK in TearDown: I think it would makes sense to also provide ClusterFuzz access to %PretenureAllocationSite in the future. In this case there is no guarantee that a GC is triggered after calling it.",
+      "parentUuid": "7b73df55_0aa2ea7f",
       "revId": "82857b282b66c56118b4e9086c44d9846271112b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48bb79f_92a2d408",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. My plan was to assert it in the test (but I forgot).\nI like checking it in the test more than turning it into a CHECK in the runtime function. This gives us more flexibility for future tests (e.g. something like was_pretenured |\u003d %PretenureAlloctionSite(..); in a loop with a check that it was pretenured at least once after the loop).",
+      "parentUuid": "1285ef85_153da660",
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac82f91_b376ee99",
@@ -116,6 +170,30 @@
       "writtenOn": "2021-04-16T12:32:26Z",
       "side": 1,
       "message": "nit: Please add a comment how this value is calculated.",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450a8130_b605a5ee",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "Added a comment to the relevant test case, that it needs to be large enough, so that \"LoopExtraWide\" can be compiled.\nThe exact value is somewhat arbitrary. The \"useless bytecodes\" to force a JumpLoop.ExtraWide are 18 * 0xFFF bytes. That is larger than the default of 60KB.\nI just chose the next power of 2 (2^17) that worked and rounded it to a \"nice\" decimal.",
+      "parentUuid": "7ac82f91_b376ee99",
       "range": {
         "startLine": 7,
         "startChar": 40,
@@ -151,6 +229,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61e9c552_655810d2",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "I added it as an argument now to CheckOptimizationStatus and DeoptEntry.\nI don\u0027t like moving the Check out of DeoptEntry tbh. The way it is checked now (at the beginning of the function with CheckOptimizationStatus) guarantees that there was no other reason to deoptimize the function (that was the case in the cctest and therefore it was undetected that it didn\u0027t \"work\" anymore).",
+      "parentUuid": "b802e3d6_f195933e",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71952146_bbe5fa85",
         "filename": "test/mjsunit/compiler/deopt-pretenure.js",
         "patchSetId": 4
@@ -162,6 +264,30 @@
       "writtenOn": "2021-04-16T12:32:26Z",
       "side": 1,
       "message": "You could check that the function is deopted after the call, e.g.\n\n    assertUnoptimized(DeoptEntry)\n\nor\n\n    expectedOptimizationStatus \u003d V8OptimizationStatus.kTopmostFrameIsInterpreted\n                               | V8OptimizationStatus.kTopmostFrameIsBaseline",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7b12dc_6a242904",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T14:07:14Z",
+      "side": 1,
+      "message": "I guess similar to above. CheckOptimizationStatus in DeoptEntry already checks for the correct status, and moving the check out of the function is something I don\u0027t really like.",
+      "parentUuid": "71952146_bbe5fa85",
       "range": {
         "startLine": 35,
         "startChar": 0,
