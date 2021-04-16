@@ -39,6 +39,30 @@
       },
       "revId": "3e7dd6a5fc6fdf8b32ae5af473046b0c8c69fb56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621661dd_38fb11e2",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-16T10:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad6cf19_02f21582",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "3e7dd6a5fc6fdf8b32ae5af473046b0c8c69fb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
