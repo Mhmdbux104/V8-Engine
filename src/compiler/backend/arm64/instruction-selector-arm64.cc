@@ -3709,29 +3709,103 @@ void InstructionSelector::VisitI64x2Mul(Node* node) {
        arraysize(temps), temps);
 }
 
-#define VISIT_SIMD_ADD(Type)                                                   \
-  void InstructionSelector::Visit##Type##Add(Node* node) {                     \
-    Arm64OperandGenerator g(this);                                             \
-    Node* left = node->InputAt(0);                                             \
-    Node* right = node->InputAt(1);                                            \
-    /* Select Mla(z, x, y) for Add(Mul(x, y), z). */                           \
-    if (left->opcode() == IrOpcode::k##Type##Mul && CanCover(node, left)) {    \
-      Emit(kArm64##Type##Mla, g.DefineSameAsFirst(node), g.UseRegister(right), \
-           g.UseRegister(left->InputAt(0)), g.UseRegister(left->InputAt(1)));  \
-      return;                                                                  \
-    }                                                                          \
-    /* Select Mla(z, x, y) for Add(z, Mul(x, y)). */                           \
-    if (right->opcode() == IrOpcode::k##Type##Mul && CanCover(node, right)) {  \
-      Emit(kArm64##Type##Mla, g.DefineSameAsFirst(node), g.UseRegister(left),  \
-           g.UseRegister(right->InputAt(0)),                                   \
-           g.UseRegister(right->InputAt(1)));                                  \
-      return;                                                                  \
-    }                                                                          \
-    VisitRRR(this, kArm64##Type##Add, node);                                   \
+namespace {
+// Tries to match `expected` with left or right input, and emits `op` as a
+// replacement. `lane_size` is encoded in the InstructionCode. Returns true if
+// succesfuly matched and instruction selected. E.g. Select Mla(z, x, y) for
+// Add(Mul(x, y), z) and Add(z, Mul(x, y)).
+bool MatchCommutativeInstructionAndEmit(InstructionSelector* selector,
+                                        IrOpcode::Value expected, ArchOpcode op,
+                                        Node* node, int lane_size) {
+  Arm64OperandGenerator g(selector);
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+  InstructionCode code = op;
+  code |= LaneSizeField::encode(lane_size);
+
+  if (left->opcode() == expected && selector->CanCover(node, left)) {
+    selector->Emit(code, g.DefineSameAsFirst(node), g.UseRegister(right),
+                   g.UseRegister(left->InputAt(0)),
+                   g.UseRegister(left->InputAt(1)));
+    return true;
   }
 
-VISIT_SIMD_ADD(I32x4)
-VISIT_SIMD_ADD(I16x8)
+  if (right->opcode() == expected && selector->CanCover(node, right)) {
+    selector->Emit(code, g.DefineSameAsFirst(node), g.UseRegister(left),
+                   g.UseRegister(right->InputAt(0)),
+                   g.UseRegister(right->InputAt(1)));
+    return true;
+  }
+
+  return false;
+}
+
+struct AddMulReplacement {
+  IrOpcode::Value mul_op;  // Mul opcode to match.
+  ArchOpcode muladd_op;    // Replacement opcode.
+};
+
+// TODO(zhin): Extend this to match sub+mul too.
+template <int N>
+struct AddMulMatch {
+  static const int length = N;
+  // List of replacements, will try to match in sequence.
+  AddMulReplacement replacements[N];
+  // lane_size is encoded in InstructionCode for code-gen.
+  int lane_size;
+  // If none of the replacements match, fall back to a plain add.
+  ArchOpcode fallback_add_op;
+};
+
+static constexpr AddMulMatch<5> kI32x4AddMatch = {
+    {
+        {IrOpcode::kI32x4Mul, kArm64Mla},
+        {IrOpcode::kI32x4ExtMulLowI16x8S, kArm64Smlal},
+        {IrOpcode::kI32x4ExtMulHighI16x8S, kArm64Smlal2},
+        {IrOpcode::kI32x4ExtMulLowI16x8U, kArm64Umlal},
+        {IrOpcode::kI32x4ExtMulHighI16x8U, kArm64Umlal2},
+    },
+    32,
+    kArm64I32x4Add,
+};
+
+static constexpr AddMulMatch<5> kI16x8AddMatch = {
+    {
+        {IrOpcode::kI16x8Mul, kArm64Mla},
+        {IrOpcode::kI16x8ExtMulLowI8x16S, kArm64Smlal},
+        {IrOpcode::kI16x8ExtMulHighI8x16S, kArm64Smlal2},
+        {IrOpcode::kI16x8ExtMulLowI8x16U, kArm64Umlal},
+        {IrOpcode::kI16x8ExtMulHighI8x16U, kArm64Umlal2},
+    },
+    16,
+    kArm64I16x8Add,
+};
+
+template <int N>
+void VisitAddMatchMul(InstructionSelector* selector, Node* node,
+                      AddMulMatch<N> matches_to_try) {
+  for (int i = 0; i < N; i++) {
+    auto r = matches_to_try.replacements[i];
+    // Try the matches in sequence.
+    if (MatchCommutativeInstructionAndEmit(selector, r.mul_op, r.muladd_op,
+                                           node, matches_to_try.lane_size)) {
+      return;
+    }
+  }
+  // Nothing matched, emit an add.
+  VisitRRR(selector, matches_to_try.fallback_add_op, node);
+}
+
+}  // namespace
+
+#define VISIT_SIMD_ADD(Type, LaneSize)                     \
+  void InstructionSelector::Visit##Type##Add(Node* node) { \
+    VisitAddMatchMul(this, node, k##Type##AddMatch);       \
+  }
+
+// TODO(zhin): Include I64x2 and I8x16 here.
+VISIT_SIMD_ADD(I32x4, 32)
+VISIT_SIMD_ADD(I16x8, 16)
 #undef VISIT_SIMD_ADD
 
 #define VISIT_SIMD_SUB(Type)                                                  \

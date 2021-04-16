@@ -225,7 +225,11 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I32x4Add:
     case kArm64I32x4Sub:
     case kArm64I32x4Mul:
-    case kArm64I32x4Mla:
+    case kArm64Mla:
+    case kArm64Smlal:
+    case kArm64Smlal2:
+    case kArm64Umlal:
+    case kArm64Umlal2:
     case kArm64I32x4Mls:
     case kArm64I32x4MinS:
     case kArm64I32x4MaxS:
@@ -257,7 +261,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I16x8Sub:
     case kArm64I16x8SubSatS:
     case kArm64I16x8Mul:
-    case kArm64I16x8Mla:
     case kArm64I16x8Mls:
     case kArm64I16x8MinS:
     case kArm64I16x8MaxS:
@@ -289,7 +292,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I8x16AddSatS:
     case kArm64I8x16Sub:
     case kArm64I8x16SubSatS:
-    case kArm64I8x16Mla:
     case kArm64I8x16Mls:
     case kArm64I8x16MinS:
     case kArm64I8x16MaxS:
