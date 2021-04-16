@@ -16,6 +16,23 @@
       "message": "Trivial fix, so moving reviewers to TBR",
       "revId": "bb78ad8d17f850cc19d3551d6cb512072d98503e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ba6e4c_fbbf37b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-16T14:57:28Z",
+      "side": 1,
+      "message": "Added gcc bots to CQ, hopefully if they pass then this is fine.",
+      "revId": "bb78ad8d17f850cc19d3551d6cb512072d98503e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
