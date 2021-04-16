@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612f0f7f_3b3df302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "added comments.\nI think it\u0027s worth requiring and checking that the ReservationParams values are aligned to page_allocator-\u003eAllocatePageSize() value. This should simplify the logic and calculations a bit.",
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340ef974_141121e9",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "This could also be a hard CHECKed requirement.",
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98060e1b_bbdf28a7",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "I think this must be pa-\u003eAllocatePageSize()-aligned. Please consider adding a respective CHECK above.",
+      "range": {
+        "startLine": 325,
+        "startChar": 60,
+        "endLine": 325,
+        "endChar": 76
+      },
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9353672_c4294c4b",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "I think we need to RoundUp this to params.page_allocator-\u003eAllocatePageSize(), otherwise reservation attempt might not succeed.",
+      "range": {
+        "startLine": 349,
+        "startChar": 10,
+        "endLine": 349,
+        "endChar": 32
+      },
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5660fc81_bfd90ce4",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "Same here.\nBTW, it seems we are doing the same rounding computations in three places in this function. Maybe it\u0027s worth adding an inlinable helper function?",
+      "range": {
+        "startLine": 387,
+        "startChar": 26,
+        "endLine": 387,
+        "endChar": 47
+      },
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510e4333_89db1752",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-16T15:09:14Z",
+      "side": 1,
+      "message": "I guess, this distance is an actual bias size rounded up to an allocatable page size. If that\u0027s the case then please add a CHECK(IsAligned(base_bias_size, pa-\u003eAllocatablePageSize())) to InitReservation(). \n\nAlternatively, you could update the comment but I think it\u0027s fare and simpler to require such an alignment constraints from ReservationParams values.",
+      "range": {
+        "startLine": 282,
+        "startChar": 3,
+        "endLine": 282,
+        "endChar": 17
+      },
+      "revId": "ed0bc8c961c87871aff64ff91c26eabacd46098c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
