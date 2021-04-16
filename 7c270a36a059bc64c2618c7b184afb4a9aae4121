@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edca6bb1_f99e83a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T15:19:17Z",
+      "side": 1,
+      "message": "Yeah, I thought about this, but AFAIK this is not common V8 style. We have some DCHECKs that the allocation_mutex_ must be held, and since the methods call each other, chances are high that eventually one of them will be hit. I sprinkled a few more now. I think switching to a \"witness\" object just to prove that the lock is being held would be a separate change, and I am not sure if we really want to go that way. We would start relying on compiler optimizations to remove those unused parameters, or we would have to accept binary size increase and performance regressions just for those witnesses.",
+      "parentUuid": "906f0740_0c773bae",
+      "revId": "7c270a36a059bc64c2618c7b184afb4a9aae4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad801ef6_f533e2b7",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-16T14:18:46Z",
       "side": 1,
       "message": "nit: indentation (does clang-format get confused by having one macro right after another macro? Feel free to ignore for now if it\u0027s non-trivial to fix.)",
+      "range": {
+        "startLine": 982,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 6
+      },
+      "revId": "7c270a36a059bc64c2618c7b184afb4a9aae4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36796b5f_bbf8a6c5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T15:19:17Z",
+      "side": 1,
+      "message": "Good catch. Running clang-format on that line fixed it.",
+      "parentUuid": "ad801ef6_f533e2b7",
       "range": {
         "startLine": 982,
         "startChar": 4,
