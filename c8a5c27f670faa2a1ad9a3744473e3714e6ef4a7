@@ -16,6 +16,23 @@
       "message": "Hi Ulan, this is the CL to fix the binary size regression. Could you please take a look? Thanks!",
       "revId": "c8a5c27f670faa2a1ad9a3744473e3714e6ef4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00138920_50d0a24b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-16T12:25:51Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "c8a5c27f670faa2a1ad9a3744473e3714e6ef4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
