@@ -503,6 +503,9 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
   int32_t byte_length = static_cast<int32_t>(buffer->byte_length());
   ArrayBufferExtension* extension = buffer->extension();
 
+  // TODO(v8:11111): Support rab / gsab.
+  CHECK(!buffer->is_resizable());
+
   // The embedder-allocated backing store only exists for the off-heap case.
 #ifdef V8_HEAP_SANDBOX
   uint32_t external_pointer_entry =
