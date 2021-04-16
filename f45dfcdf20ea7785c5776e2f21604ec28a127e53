@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24822bb_82592f24",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-16T08:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "662d658e_a9ffd1cc",
+      "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5165580_671e846e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-14T15:48:40Z",
       "side": 1,
       "message": "Assigning to this global r seems unnecessary.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "f45dfcdf20ea7785c5776e2f21604ec28a127e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688a9288_792dbbbb",
+        "filename": "test/mjsunit/compiler/test-literal-map-migration.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-04-16T08:33:40Z",
+      "side": 1,
+      "message": "I\u0027ll localize the scope. This way I can cause deprecation.",
+      "parentUuid": "a5165580_671e846e",
       "range": {
         "startLine": 17,
         "startChar": 0,
