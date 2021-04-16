@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc52a6bf_abcea586",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-16T11:26:41Z",
+      "side": 0,
+      "message": "Please CC me on such changes, so I am up to date with the number of failing spec tests. Thanks!",
+      "revId": "e51051daf11407e416f8eac49f393c5be4b8569f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
