@@ -106,6 +106,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7044b66a_acf583a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-16T14:02:53Z",
+      "side": 1,
+      "message": "Finally got around to reviewing this, sorry for the delay. LGTM with minor comments.",
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c8397f1_6b56d438",
         "filename": "src/bigint/bigint-internal.cc",
         "patchSetId": 7
@@ -140,6 +157,30 @@
       "writtenOn": "2021-03-23T17:49:40Z",
       "side": 1,
       "message": "I don\u0027t like this name, but didn\u0027t have a better idea. It gets mentioned all over the place (see e.g. mul-schoolbook.cc), but we don\u0027t need to express any particular information in it -- it\u0027s just the class that contains the {platform_} pointer, and therefore hosts all functions that need access to the platform, either directly or through their transitive callees.\n\nI\u0027d prefer it to be shorter than \"BigIntProcessorImpl\". Maybe just \"BIP\"?\nConsidering that \"bigint::BigIntProcessor\" contains duplication, I could also rename that to \"bigint::Processor\", then \"ProcImpl\" would make a bit more sense?\n\nHappy to hear any suggestions here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067c7957_67282240",
+        "filename": "src/bigint/bigint-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-16T14:02:53Z",
+      "side": 1,
+      "message": "Is \"ProcessorImpl\" already too long in your opinion? The style guide recommends avoiding abbreviations, which I tend to agree with.\nBIP is definitely too short IMO but the rest sounds fine, so I leave it up to you. Another idea would be to keep a long name in the .h file and typedef it to a shorter name in the .cc files where it gets mentioned a lot.",
+      "parentUuid": "7fa0b81b_3b33d86a",
       "range": {
         "startLine": 13,
         "startChar": 6,
@@ -198,6 +239,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6ba45cb_423dc749",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-16T14:02:53Z",
+      "side": 1,
+      "message": "I think this is fine. Not such a bad hack, and it will make it easier to switch when the alignment issue is resolved.",
+      "parentUuid": "e39f8268_8a27159a",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a68f7f03_1d9efc5d",
         "filename": "src/bigint/digit-arithmetic.h",
         "patchSetId": 7
@@ -237,6 +302,29 @@
         "startChar": 19,
         "endLine": 14,
         "endChar": 47
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed55ef8e_ba9f8e01",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-04-16T14:02:53Z",
+      "side": 1,
+      "message": "Couldn\u0027t this just be two free functions returning an RWDigits? I think it would be more readable than introducing a separate class for this. Same for GetDigits.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 44
       },
       "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
