@@ -251,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3ecb41_b5381193",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T15:47:12Z",
+      "side": 1,
+      "message": "Okay, good point. Fine with me keeping the call inside DeoptEntry.",
+      "parentUuid": "61e9c552_655810d2",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71952146_bbe5fa85",
@@ -288,6 +312,30 @@
       "side": 1,
       "message": "I guess similar to above. CheckOptimizationStatus in DeoptEntry already checks for the correct status, and moving the check out of the function is something I don\u0027t really like.",
       "parentUuid": "71952146_bbe5fa85",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "82857b282b66c56118b4e9086c44d9846271112b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1310b9a_de7a3668",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-16T15:47:12Z",
+      "side": 1,
+      "message": "Ack, thanks for the motivation.",
+      "parentUuid": "fd7b12dc_6a242904",
       "range": {
         "startLine": 35,
         "startChar": 0,
