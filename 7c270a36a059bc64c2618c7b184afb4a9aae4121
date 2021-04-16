@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL. This will (hopefully) unblock Daniel\u0027s work.",
       "revId": "7c270a36a059bc64c2618c7b184afb4a9aae4121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906f0740_0c773bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-16T14:18:46Z",
+      "side": 1,
+      "message": "LGTM.\n\nDo you think it would make sense to DCHECK that the lock-requiring functions only get called with a lock being held? We could pass a `const MutexGuard\u0026 witness` (which is a pattern we have in a few other places, e.g. for `DisallowHeapAllocation`), but that would be somewhat verbose, and I\u0027m not sure that verbosity is worth it?",
+      "revId": "7c270a36a059bc64c2618c7b184afb4a9aae4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad801ef6_f533e2b7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-16T14:18:46Z",
+      "side": 1,
+      "message": "nit: indentation (does clang-format get confused by having one macro right after another macro? Feel free to ignore for now if it\u0027s non-trivial to fix.)",
+      "range": {
+        "startLine": 982,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 6
+      },
+      "revId": "7c270a36a059bc64c2618c7b184afb4a9aae4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
