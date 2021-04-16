@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236a5b22_07c688c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-16T22:22:18Z",
+      "side": 1,
+      "message": "Not yet, the benchmark that we usually test with haven\u0027t been updated to use the newer Wasm instructions. I think I will wait for them to land changes so that we can look at performance numbers. Thanks for the review!",
+      "parentUuid": "066c8e8c_05f8aa1d",
+      "revId": "8ba6d159b0d87cb8dd06587f5589c2fb3ee1cd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41c0784_cac887ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-16T10:24:24Z",
       "side": 1,
       "message": "Is this meant to just be VISIT_SIMD_ADD rather than VISIT_SIMD_ADD2?",
+      "revId": "8ba6d159b0d87cb8dd06587f5589c2fb3ee1cd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efcffe5_be7ef177",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-16T22:22:18Z",
+      "side": 1,
+      "message": "Oh good catch, leftover debugging artifact. Also removed an unused argument in the macro.",
+      "parentUuid": "d41c0784_cac887ee",
       "revId": "8ba6d159b0d87cb8dd06587f5589c2fb3ee1cd82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
