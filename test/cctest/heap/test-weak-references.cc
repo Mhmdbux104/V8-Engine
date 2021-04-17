@@ -313,6 +313,8 @@ TEST(WeakReferenceWriteBarrier) {
   Handle<LoadHandler> lh = CreateLoadHandlerForTest(factory);
   CHECK(InCorrectGeneration(*lh));
 
+  v8::Global<Value> global_fixed_array1(CcTest::isolate(), Utils::ToLocal(lh));
+
   {
     HandleScope inner_scope(isolate);
 
