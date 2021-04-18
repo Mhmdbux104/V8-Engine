@@ -1929,7 +1929,36 @@ class RepresentationSelector {
       return VisitUnused<T>(node);
     }
 
-    if (lower<T>()) InsertUnreachableIfNecessary<T>(node);
+    if (lower<T>()) {
+      // Kill non-effectful operations that have a None-type input and are thus
+      // dead code. Otherwise we might end up lowering the operation in a way,
+      // e.g. by replacing it with a constant, that cuts the dependency on a
+      // deopting operation (the producer of the None type), possibly resulting
+      // in a non-sense schedule.
+      if (node->op()->EffectOutputCount() == 0 &&
+          node->op()->ControlOutputCount() == 0 &&
+          node->opcode() != IrOpcode::kDeadValue &&
+          node->opcode() != IrOpcode::kStateValues &&
+          node->opcode() != IrOpcode::kFrameState &&
+          node->opcode() != IrOpcode::kPhi) {
+        for (int i = 0; i < node->op()->ValueInputCount(); i++) {
+          Node* input = node->InputAt(i);
+          // Ironically, we have to ingore kDead inputs. While having type None,
+          // these don't indicate that the operation is dead code, rather that
+          // the usual lowering of the operation is going to get rid of the
+          // input (see VisitUnused and uses of UseInfo::None()).
+          if (TypeOf(input).IsNone() && input->opcode() != IrOpcode::kDead) {
+            MachineRepresentation rep = GetInfo(node)->representation();
+            DeferReplacement(
+                node,
+                graph()->NewNode(jsgraph_->common()->DeadValue(rep), input));
+            return;
+          }
+        }
+      } else {
+        InsertUnreachableIfNecessary<T>(node);
+      }
+    }
 
     switch (node->opcode()) {
       //------------------------------------------------------------------
