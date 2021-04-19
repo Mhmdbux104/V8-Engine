@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e49d8f9_79777bc4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-19T08:32:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af174280_5e7be224",
+      "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70690282_292abe2f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-16T08:43:13Z",
       "side": 1,
       "message": "This should be a method on the decoder now.",
+      "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59305cd_5ccce74f",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-19T08:32:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70690282_292abe2f",
       "revId": "6b87ece13ff2c7a5c6b0daba106b693f83df26ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
