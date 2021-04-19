@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f00798_1ac1e390",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-19T10:59:26Z",
+      "side": 0,
+      "message": "Alternatively we could keep this call and remove the stack printing within it.\nBut that doesn\u0027t seem worthwhile for the flag that is rarely used.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 23,
+        "endLine": 1168,
+        "endChar": 31
+      },
+      "revId": "5afff2b9de15bfd183d30f9f53b97846d42ca954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
