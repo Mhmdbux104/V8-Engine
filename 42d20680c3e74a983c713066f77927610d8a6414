@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b7ec750_68a0d496",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T14:37:12Z",
+      "side": 1,
+      "message": "Why is checking serialized_prototype() not good enough? That would simplify things, esp. it would preserve the invariant that a kSerializedHeapObject\u0027s data is immutable after the serialization phase.",
+      "parentUuid": "88b8f87d_c1c6e618",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc458344_6c6b79e5",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 10
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "It changes changes behavior of this testcase; before, we\u0027d only realize the mismatch (after changing the prototype) at a very late stage. With concurrent GPAI, we realize immediately and thus emit generic code, which doesn\u0027t deopt. Same in the other tests.",
       "parentUuid": "c972db51_9dd99e48",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea13f65_33063688",
+        "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T14:37:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a13041b0_4cc8d755",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
