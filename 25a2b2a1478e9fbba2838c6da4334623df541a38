@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dee967_65dec6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:03:20Z",
+      "side": 1,
+      "message": "PTAL. This saves a few hundred kB of code space on large Wasm modules.",
+      "revId": "25a2b2a1478e9fbba2838c6da4334623df541a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
