@@ -16,6 +16,23 @@
       "message": "This patch LGTM.\nAfter this patch\u0027s merging, I would add a bit more code for constant pool in RISCV64.\n\n\n",
       "revId": "1f1a90de063f32364684f75726553e87a963b1cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00db28b1_7259476d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-19T13:04:02Z",
+      "side": 1,
+      "message": "LGTM. The failure will be fixed in https://chromium-review.googlesource.com/c/v8/v8/+/2834632",
+      "revId": "1f1a90de063f32364684f75726553e87a963b1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
