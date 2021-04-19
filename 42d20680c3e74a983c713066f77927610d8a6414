@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe09056_f1680d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "A few first comments.",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b55162d_14a6b2c4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Please move that into a separate CL.",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455669ac_38020489",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Hmm why don\u0027t you check serialized_prototype() here instead?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc458344_6c6b79e5",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Can this actually be nullptr here? If yes, then m.Ref(...) in PropertyAccessBuilder::TryFoldLoadConstantDataField can CHECK-fail:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/property-access-builder.cc;drc\u003d1aa1254f5b527b89b190837892d5928c8d0f7bfc;l\u003d206",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c972db51_9dd99e48",
+        "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429156d9_5b0e9c29",
+        "filename": "test/mjsunit/compiler/concurrent-proto-change.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00039b6a_1b24fb06",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d77d1b_d34bc3ed",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T13:35:12Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
