@@ -75,6 +75,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269e1901_65c2cb88",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-19T06:28:24Z",
+      "side": 1,
+      "message": "You could additionally match the operator against CreateClosure and CheckClosure, see how ReduceJSCall does it. You should also handle CreateBoundFunction.",
+      "parentUuid": "0cab4e63_b7155ae8",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
