@@ -176,6 +176,24 @@
       "parentUuid": "6120d25f_da470036",
       "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c3627b_02777aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-19T20:37:47Z",
+      "side": 1,
+      "message": "Thanks for looking into it and yes `d8` tests gracefully exit with an error message, it is only cctests that need a check added.",
+      "parentUuid": "e0a4264d_62d635a8",
+      "revId": "4454b8fe3322ccc9b9b7f4db280df41f0e504d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
