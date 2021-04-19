@@ -16,6 +16,23 @@
       "message": "Can you PTALA at this CL? I am now updating/deleting entries in the retainer maps. I also switched the retainers_ map to unordered_map.",
       "revId": "1c5450d37e4f7165bb61debb62a741003e432e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f18542c_b034be12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-04-19T15:33:48Z",
+      "side": 1,
+      "message": "Could you PTALA at this CL?\n\nI\u0027ve switched maps over to unordered_map and I am now updating/cleaning up heap objects after scavenges.",
+      "revId": "1c5450d37e4f7165bb61debb62a741003e432e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
