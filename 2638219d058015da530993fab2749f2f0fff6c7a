@@ -52,6 +52,24 @@
       "parentUuid": "60da6495_13aece31",
       "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf7d619_e0e9080c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-19T15:21:05Z",
+      "side": 1,
+      "message": "Ah yes, this check will still fire even if the functions are unused. Feel free to just put placeholder registers in that case (with appropriate TODOs), and on Compare/BinOp_Baseline, you could return e.g. DefaultRegisterArray() instead of the empty RegisterArray.",
+      "parentUuid": "0629ccbb_77aed38f",
+      "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
