@@ -103,11 +103,13 @@ void CodeStubAssembler::Check(const BranchGenerator& branch,
                               std::initializer_list<ExtraNode> extra_nodes) {
   Label ok(this);
   Label not_ok(this, Label::kDeferred);
+#ifdef V8_CODE_COMMENTS
   if (message != nullptr && FLAG_code_comments) {
     Comment("[ Assert: ", message);
   } else {
     Comment("[ Assert");
   }
+#endif  // V8_CODE_COMMENTS
   branch(&ok, &not_ok);
 
   BIND(&not_ok);
@@ -5317,6 +5319,10 @@ TNode<FixedArrayBase> CodeStubAssembler::GrowElementsCapacity(
   Comment("] GrowElementsCapacity");
   return new_elements;
 }
+
+template TNode<FixedArrayBase> CodeStubAssembler::GrowElementsCapacity<IntPtrT>(
+    TNode<HeapObject>, TNode<FixedArrayBase>, ElementsKind, ElementsKind,
+    TNode<IntPtrT>, TNode<IntPtrT>, compiler::CodeAssemblerLabel*);
 
 void CodeStubAssembler::InitializeAllocationMemento(
     TNode<HeapObject> base, TNode<IntPtrT> base_allocation_size,
