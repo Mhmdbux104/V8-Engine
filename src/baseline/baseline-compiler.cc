@@ -424,12 +424,14 @@ void BaselineCompiler::VisitSingleBytecode() {
   // and exception handling, when CFI is enabled.
   __ JumpTarget();
 
+#ifdef V8_CODE_COMMENTS
   if (FLAG_code_comments) {
     std::ostringstream str;
     str << "[ ";
     iterator().PrintTo(str);
     __ RecordComment(str.str().c_str());
   }
+#endif  // V8_CODE_COMMENTS
 
   VerifyFrame();
 

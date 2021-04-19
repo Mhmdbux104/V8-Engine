@@ -323,6 +323,7 @@ void CodeGenerator::AssembleCode() {
     // Bind a label for a block.
     current_block_ = block->rpo_number();
     unwinding_info_writer_.BeginInstructionBlock(tasm()->pc_offset(), block);
+#ifdef V8_CODE_COMMENTS
     if (FLAG_code_comments) {
       std::ostringstream buffer;
       buffer << "-- B" << block->rpo_number().ToInt() << " start";
@@ -340,6 +341,7 @@ void CodeGenerator::AssembleCode() {
       buffer << " --";
       tasm()->RecordComment(buffer.str().c_str());
     }
+#endif  // V8_CODE_COMMENTS
 
     frame_access_state()->MarkHasFrame(block->needs_frame());
 
@@ -911,6 +913,7 @@ void CodeGenerator::AssembleSourcePosition(SourcePosition source_position) {
   if (!source_position.IsKnown()) return;
   source_position_table_builder_.AddPosition(tasm()->pc_offset(),
                                              source_position, false);
+#ifdef V8_CODE_COMMENTS
   if (FLAG_code_comments) {
     OptimizedCompilationInfo* info = this->info();
     if (!info->IsOptimizing()) {
@@ -936,6 +939,7 @@ void CodeGenerator::AssembleSourcePosition(SourcePosition source_position) {
     buffer << " --";
     tasm()->RecordComment(buffer.str().c_str());
   }
+#endif  // V8_CODE_COMMENTS
 }
 
 bool CodeGenerator::GetSlotAboveSPBeforeTailCall(Instruction* instr,
