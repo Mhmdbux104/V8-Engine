@@ -230,6 +230,16 @@ void MoveArgumentsForBuiltin(BaselineAssembler* masm, Args... args) {
 
 }  // namespace detail
 
+namespace {
+const int kAverageInstructionsPerBytecode = 5;
+std::unique_ptr<AssemblerBuffer> AllocateBuffer(
+    Handle<BytecodeArray> bytecodes) {
+  return NewAssemblerBuffer(AssemblerBase::kDefaultBufferSize * 2 +
+                            bytecodes->length() *
+                                kAverageInstructionsPerBytecode);
+}
+}  // namespace
+
 BaselineCompiler::BaselineCompiler(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_function_info,
     Handle<BytecodeArray> bytecode)
@@ -237,7 +247,7 @@ BaselineCompiler::BaselineCompiler(
       stats_(isolate->counters()->runtime_call_stats()),
       shared_function_info_(shared_function_info),
       bytecode_(bytecode),
-      masm_(isolate, CodeObjectRequired::kNo),
+      masm_(isolate, CodeObjectRequired::kNo, AllocateBuffer(bytecode)),
       basm_(&masm_),
       iterator_(bytecode_),
       zone_(isolate->allocator(), ZONE_NAME),
