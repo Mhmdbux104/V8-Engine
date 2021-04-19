@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2634ef52_7055f847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T11:05:56Z",
+      "side": 1,
+      "message": "FYI This is a preparatory CL for the next one; also my first CL.\nPTAL",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
