@@ -34,6 +34,24 @@
       "parentUuid": "e5d17bd1_4b2a7e2a",
       "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0629ccbb_77aed38f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-19T15:16:06Z",
+      "side": 1,
+      "message": "It seems like using `no_reg` and using an empty `RegisterArray()` is causing this debug failure during mksnapshot on both ppc and s390:\n\n```\n#\n# Fatal error in ../../src/codegen/interface-descriptors.cc, line 61\n# Debug check failed: AllStackParametersAreTagged().\n#\n#\n#\n#FailureMessage Object: 0x7ffc89dd43b0\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    /home/bridge/v8/out/s390x.debug/libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x1e) [0x7f757d6175ae]\n    /home/bridge/v8/out/s390x.debug/libv8_libplatform.so(+0x568fd) [0x7f757d5948fd]\n    /home/bridge/v8/out/s390x.debug/libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0x16f) [0x7f757d5fbb6f]\n    /home/bridge/v8/out/s390x.debug/libv8_libbase.so(+0x425fc) [0x7f757d5fb5fc]\n    /home/bridge/v8/out/s390x.debug/libv8_libbase.so(V8_Dcheck(char const*, int, char const*)+0x27) [0x7f757d5fbc17]\n    ./mksnapshot(v8::internal::CallInterfaceDescriptorData::InitializeTypes(v8::internal::MachineType const*, int)+0x1e1) [0x556e61fb0771]\n...\n...\n```\nBuild works if we add the missing registers.\nNot sure if this is related to our platforms not having sparkplug implemented yet.\nDo we have to have the registers added now?",
+      "parentUuid": "60da6495_13aece31",
+      "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
