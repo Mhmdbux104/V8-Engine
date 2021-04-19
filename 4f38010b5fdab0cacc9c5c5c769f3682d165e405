@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb1c87b_158a95e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "typo (move \"is\").",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f2eae1_38e47cba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 30,
+        "startChar": 59,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2634ef52_7055f847",
@@ -14,6 +60,80 @@
       "writtenOn": "2021-04-19T11:05:56Z",
       "side": 1,
       "message": "FYI This is a preparatory CL for the next one; also my first CL.\nPTAL",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0418fac7_d31aac1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "Nice, thanks for adding the explanatory comments as well!\nLGTM with some minor comments.",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5801b911_e0e965eb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "nit: typo.\n\nAlso, as discussed, a better solution might be to DCHECK that a NativeModuleModificationScope is open while calling this method. Maybe generalize the TODO a bit to be open to any of those solutions.",
+      "range": {
+        "startLine": 1705,
+        "startChar": 65,
+        "endLine": 1705,
+        "endChar": 77
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19fe936_1d342e8d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "This confirms what I wrote before. If we CHECK anyway, we should just do it in the SetWritable method directly (as a follow-up, since it\u0027s independent of the changes in this CL).",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052cc19b_54dcedf0",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T12:26:09Z",
+      "side": 1,
+      "message": "As a follow-up cleanup, I think we don\u0027t want to return false on failure, but instead fail hard. I.e. return void here, and wrap the SetPermissions call in a CHECK macro. Should be a small independent cleanup in a separate CL.",
       "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
