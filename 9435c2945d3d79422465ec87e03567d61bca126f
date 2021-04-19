@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0626e9a7_64ee43e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-19T15:50:25Z",
+      "side": 1,
+      "message": "bbudge@ ptal src/compiler/* and src/wasm/*",
+      "revId": "9435c2945d3d79422465ec87e03567d61bca126f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
