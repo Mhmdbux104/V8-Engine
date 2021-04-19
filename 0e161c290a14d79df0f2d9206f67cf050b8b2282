@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81697fbc_e629a145",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-19T10:33:52Z",
+      "side": 1,
+      "message": "We have it already here. The idea would be to drop the condition. Please also keep the current hash.\n\nNot sure what\u0027s the implication for GN when dropping the condition as we\u0027d need to remove it from gclient gn variables. Could you check where that\u0027s used? I see WebRTC had some code in build_overrides.",
+      "range": {
+        "startLine": 202,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "0e161c290a14d79df0f2d9206f67cf050b8b2282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
