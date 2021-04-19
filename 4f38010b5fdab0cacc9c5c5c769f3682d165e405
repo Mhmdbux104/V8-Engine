@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "122de521_ecb07ca5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T14:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb1c87b_158a95e6",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f2eae1_38e47cba",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-19T12:26:09Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 30,
+        "startChar": 59,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab99b66_4b87c65a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T14:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f2eae1_38e47cba",
       "range": {
         "startLine": 30,
         "startChar": 59,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee86dc74_47e379e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T14:11:12Z",
+      "side": 1,
+      "message": "Thanks for the quick review!\nW.r.t. the comments: I wasn\u0027t sure how much documentation should go into longer comments in the code vs. design documents, happy to hear it was roughly the right amount 😊",
+      "parentUuid": "0418fac7_d31aac1d",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5801b911_e0e965eb",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-04-19T12:26:09Z",
       "side": 1,
       "message": "nit: typo.\n\nAlso, as discussed, a better solution might be to DCHECK that a NativeModuleModificationScope is open while calling this method. Maybe generalize the TODO a bit to be open to any of those solutions.",
+      "range": {
+        "startLine": 1705,
+        "startChar": 65,
+        "endLine": 1705,
+        "endChar": 77
+      },
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec56ee1_f9053052",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T14:11:12Z",
+      "side": 1,
+      "message": "Yes, good point. I extended the TODO and added the idea of DCHECK-ing that we are in a NativeModuleModificationScope.",
+      "parentUuid": "5801b911_e0e965eb",
       "range": {
         "startLine": 1705,
         "startChar": 65,
@@ -134,6 +224,24 @@
       "writtenOn": "2021-04-19T12:26:09Z",
       "side": 1,
       "message": "As a follow-up cleanup, I think we don\u0027t want to return false on failure, but instead fail hard. I.e. return void here, and wrap the SetPermissions call in a CHECK macro. Should be a small independent cleanup in a separate CL.",
+      "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784e23c9_1f5b03d0",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-19T14:11:12Z",
+      "side": 1,
+      "message": "Ah, good idea. I added a TODO(dlehmann) before SetWritable to change its signature and pull the CHECK from NativeModuleModificationScope inside. Long term, I think we should also make SetWritable private and only allow switching permissions via a NativeModuleModificationScope, such that one cannot forget to withdraw the permission again. (This should also be a separate CL, I guess?)",
+      "parentUuid": "052cc19b_54dcedf0",
       "revId": "4f38010b5fdab0cacc9c5c5c769f3682d165e405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
