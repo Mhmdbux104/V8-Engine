@@ -16,6 +16,148 @@
       "message": "This significantly improves performance of wasm-\u003ejs calls in the case of the callee being an api func backed by a c function. One thing I\u0027m not totally sure about is how to add tests for this. Locally I just wrote some wat files and tested with that and d8.",
       "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e22902_edc10c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "Adding Maya who implemented fast C calls. I don\u0027t know many of the details about how to call them. The additions in wasm compilation look reasonable.\n\nI left a few comments, and this CL definitely needs tests. Maya, can you also advise here, by pointing to existing similar tests (\"FastApiCalls\" in test-api.cc maybe)?",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e1b4fe_7717cd48",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "This include breaks layering; can we avoid it by pulling more stuff to the caller, and only passing low-level information to this file?",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1f9a80_be01d66b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7127,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "Not sure if an external reference is the right thing here. I would have expected an IntPtrConstant instead. Maya, can you help here?",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896a9c96_d1682019",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "Please pull this case out of the loop, and make the loop start at 1. Also, add a comment to say why the first argument is undefined.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be99f3c_a49268ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "This should be \"is_supported_sig\", no?\nAlso, please explicitly list the capture list. It seems like only expected_sig is needed.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096fae96_c141beca",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "For each case, please add a comment saying why this is not supported.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7007e70e_674b89e5",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "Please follow the style of surrounding comments.",
+      "range": {
+        "startLine": 68,
+        "startChar": 32,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9836a61f_dee1b066",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-19T08:33:24Z",
+      "side": 1,
+      "message": "Please add a short comment that says which kind of wrapper this creates. It might seem obvious to you, but further readers will appreciate some more information here.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
