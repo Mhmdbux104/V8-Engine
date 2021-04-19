@@ -51,6 +51,24 @@
       "parentUuid": "6f2edc22_8348158b",
       "revId": "ca4f2a2c5eba680b9899b6c121b970439698e65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81f2595_01b6013d",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-19T16:46:09Z",
+      "side": 1,
+      "message": "Thanks!\nI think in general even .cc-only functions are not guaranteed to be inlined if compiler decides to do so.\nGiven that the main purpose of this function is mainly readability/consistency of calculations, I think having an inline hint shouldn\u0027t hurt :)",
+      "parentUuid": "69b07017_40d94a6a",
+      "revId": "ca4f2a2c5eba680b9899b6c121b970439698e65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
