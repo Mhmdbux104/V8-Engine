@@ -33,6 +33,24 @@
       "message": "inline",
       "revId": "ca4f2a2c5eba680b9899b6c121b970439698e65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b07017_40d94a6a",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-19T16:39:42Z",
+      "side": 1,
+      "message": "Happy to add it, but does it actually do anything in an implementation file? I thought it\u0027s mainly to do with linkage, like you need to have an inline function in a header, so it can redefined in multiple translation units.",
+      "parentUuid": "6f2edc22_8348158b",
+      "revId": "ca4f2a2c5eba680b9899b6c121b970439698e65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
