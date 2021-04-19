@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88b8f87d_c1c6e618",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-19T13:42:07Z",
+      "side": 1,
+      "message": "That\u0027s different, see the impl of TrySerializePrototype: that also succeeds if we haven\u0027t serialized the prototype, but a Ref exists for the prototype object we\u0027ve discovered. It\u0027s \u0027Try\u0027, because we currently cannot create new Refs for previously unknown objects.",
+      "parentUuid": "455669ac_38020489",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc458344_6c6b79e5",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 10
@@ -82,6 +100,24 @@
       "writtenOn": "2021-04-19T13:35:12Z",
       "side": 1,
       "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13041b0_4cc8d755",
+        "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-19T13:42:07Z",
+      "side": 1,
+      "message": "It changes changes behavior of this testcase; before, we\u0027d only realize the mismatch (after changing the prototype) at a very late stage. With concurrent GPAI, we realize immediately and thus emit generic code, which doesn\u0027t deopt. Same in the other tests.",
+      "parentUuid": "c972db51_9dd99e48",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
