@@ -193,6 +193,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "18f289bd_15b6b5a8",
+        "filename": "src/bigint/bigint-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-19T14:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067c7957_67282240",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69a8b77c_4ea903de",
         "filename": "src/bigint/bigint-internal.h",
         "patchSetId": 7
@@ -320,6 +344,30 @@
       "writtenOn": "2021-04-16T14:02:53Z",
       "side": 1,
       "message": "Couldn\u0027t this just be two free functions returning an RWDigits? I think it would be more readable than introducing a separate class for this. Same for GetDigits.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 44
+      },
+      "revId": "afc6043e1c86c6b5f5f9beeabfedc274cbe4ef81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f447fa99_12ad18df",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-19T14:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed55ef8e_ba9f8e01",
       "range": {
         "startLine": 252,
         "startChar": 2,
