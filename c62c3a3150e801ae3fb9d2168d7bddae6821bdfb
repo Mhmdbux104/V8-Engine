@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f7ca43_6c720b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-19T15:39:08Z",
+      "side": 1,
+      "message": "Somehow I did not save milo.star\nPTAL\nThanks!",
+      "revId": "c62c3a3150e801ae3fb9d2168d7bddae6821bdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
