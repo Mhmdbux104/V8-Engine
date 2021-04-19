@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b5beeb_60e447c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-19T15:38:29Z",
+      "side": 1,
+      "message": "Dominik: as you mentioned offline, set_deopt_dependent_code unconditionally was a mistake and is fixed now.",
+      "revId": "df52b65dba782a6bbef0b64684795bcea3503607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63ce5ea_bf8ecdf4",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-19T14:25:30Z",
       "side": 1,
       "message": "Is this something we want to enable for fuzzing? By default it will be disabled.",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "df52b65dba782a6bbef0b64684795bcea3503607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32e5062_71b1f01b",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-19T15:38:29Z",
+      "side": 1,
+      "message": "Yes! I wanted to add it to the fuzzer in a follow-up, once we know that everything is stable on the bots.",
+      "parentUuid": "b63ce5ea_bf8ecdf4",
       "range": {
         "startLine": 31,
         "startChar": 12,
