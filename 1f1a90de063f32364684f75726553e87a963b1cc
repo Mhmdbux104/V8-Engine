@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a503f34_15ff9ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-19T12:49:25Z",
+      "side": 1,
+      "message": "This patch LGTM.\nAfter this patch\u0027s merging, I would add a bit more code for constant pool in RISCV64.\n\n\n",
+      "revId": "1f1a90de063f32364684f75726553e87a963b1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
