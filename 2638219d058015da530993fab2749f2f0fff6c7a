@@ -70,6 +70,24 @@
       "parentUuid": "0629ccbb_77aed38f",
       "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0982ea38_d47b9f8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-19T16:01:03Z",
+      "side": 1,
+      "message": "Thank you for your help, I\u0027ve created this CL to fix the issue: https://chromium-review.googlesource.com/c/v8/v8/+/2836705",
+      "parentUuid": "baf7d619_e0e9080c",
+      "revId": "2638219d058015da530993fab2749f2f0fff6c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
