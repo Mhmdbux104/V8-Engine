@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2af8f449_f74501aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T12:57:31Z",
+      "side": 1,
+      "message": "Noes I think this CL would be enough to unblock more work :)",
+      "parentUuid": "9f51aa93_19e052c7",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0638fc19_81ad4349",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -106,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3ffca0a_83f688bb",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T12:57:31Z",
+      "side": 1,
+      "message": "Ah good point it\u0027s no longer needed now that should_lock uses it. In a previous version, it was only used inside the DCHECK. I\u0027ll remove the USE.",
+      "parentUuid": "b9f7330f_bdf43d1e",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 9
+      },
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "277b8766_32a7f99b",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 2
@@ -129,6 +177,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a2f24e8_1e1eeb33",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T12:57:31Z",
+      "side": 1,
+      "message": "Yes it\u0027s because we also need single-writer-multiple-reader functionality (called kExclusive/kShared in base:: terms). I don\u0027t think there\u0027s a lock that\u0027s both SWMR and recursive.",
+      "parentUuid": "277b8766_32a7f99b",
+      "range": {
+        "startLine": 476,
+        "startChar": 5,
+        "endLine": 476,
+        "endChar": 30
+      },
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fcb6a2fc_17581c26",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 2
@@ -140,6 +212,30 @@
       "writtenOn": "2021-04-20T12:49:05Z",
       "side": 1,
       "message": "Nice change!",
+      "range": {
+        "startLine": 484,
+        "startChar": 2,
+        "endLine": 484,
+        "endChar": 67
+      },
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a218401f_417f0d44",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T12:57:31Z",
+      "side": 1,
+      "message": "Thx :) Comments-that-could-be-asserts are a pet peeve of mine.",
+      "parentUuid": "fcb6a2fc_17581c26",
       "range": {
         "startLine": 484,
         "startChar": 2,
