@@ -16,6 +16,205 @@
       "message": "PTAL.",
       "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aec220d_13b0f587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "Phew, tricky stuff. I like the refactoring, it seems to reduce quite some duplication. This stuff if pretty performance sensitive, let\u0027s see what the bots think about this refactoring. But I don\u0027t see an obvious reason why it would get slower.\n\nLeft a few comments, will take another look once they are addressed.",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8381fac3_cf51e760",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "The {current_code_reachable_and_ok_} field was introduced to avoid what this method does, since it\u0027s more expensive, and we did it a lot. Can we use that field instead of this new method, or are there call sites where you explicitly also want to execute code after an error was already detected?",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a81f1e_5b46f0cf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be needed, you can just always return 1.",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7f2163_2119290a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4736,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "Please use a signed type (int8_t), or let the compiler infer the type.",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e755f950_762435db",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4746,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "From the code it looks like this is only done for unreachable code. Please add this to the comment, if that\u0027s correct.",
+      "range": {
+        "startLine": 4743,
+        "startChar": 51,
+        "endLine": 4746,
+        "endChar": 63
+      },
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651825bd_067634f3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4753,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "Do you think having the target_pc helps significantly on errors? Otherwise I would recommend dropping it. That would speed up the common case (no error) at the cost of slightly less helpful errors.",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c478243_dc3f711c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4762,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "Can we pull the negation inside the conditions in the ternary? That should make it easier to read.",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca457b01_b993193c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4770,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "Hm, that\u0027s unfortunate. Can we just directly do {Value* stack_values \u003d stack_end_ - arity - drop_values} and void this \"fast path\"?",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a2bdb8_0515ba95",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4773,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "This should be just {arity}.",
+      "range": {
+        "startLine": 4773,
+        "startChar": 40,
+        "endLine": 4773,
+        "endChar": 53
+      },
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda9f1e3_9b80a0c1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4785,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "This else block checks unreachable code, right?\n\nCan we avoid the else after return (to also save the additional indentation) and add a comment saying that unreachable code validation starts here?",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3367d332_3b8f466b",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:41:42Z",
+      "side": 1,
+      "message": "That\u0027s a weird name, isn\u0027t it? I wonder where this comes from. Shouldn\u0027t this just be \"start_env\" or \"merge_env\"?",
+      "revId": "f36aa6065a07438a0298f284d45e36a4d4088e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
