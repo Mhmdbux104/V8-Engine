@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b47605b_0b173de4",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T08:10:06Z",
+      "side": 1,
+      "message": "I see, you mean the call to Map::FindFieldOwner at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d3276;drc\u003da536084f94f9d0d7190a9d467d7f5337942f2ccb.\n\nThe MapUpdater lock should protect against those kinds of changes within GPAI.\n\nIf crossing the GPAI boundary, the lock does not protect against these sufficiently, and we\u0027d indeed have to either cache the result on the Refs, or on use-sites like the deps.",
+      "parentUuid": "a76eca6f_a3c23c27",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "455669ac_38020489",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 10
