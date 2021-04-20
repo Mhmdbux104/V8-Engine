@@ -16,6 +16,24 @@
       "message": "Please move that into a separate CL.",
       "revId": "af8d67799f16e6398c9b41721c29660f9213d0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f172685_224f1916",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 0,
+      "message": "Rebasing artifact, done.",
+      "parentUuid": "ebdced34_9e3ab861",
+      "revId": "af8d67799f16e6398c9b41721c29660f9213d0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

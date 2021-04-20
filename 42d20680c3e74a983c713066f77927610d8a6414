@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7d2ccc_53e469f3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "Sorry this was a rebasing artifact, it landed at crrev.com/c/2833915/2/src/codegen/compiler.cc",
+      "parentUuid": "3b55162d_14a6b2c4",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84eefb54_bf1ca872",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "At least MapRef::FindFieldOwner is not cached. I haven\u0027t checked the others.",
       "parentUuid": "0a3d4145_19ee8369",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b503a3c0_65f0393e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d1470;drc\u003d2871e05cc323c5fcaa0bf5a817d9c39a53d40239. We store the PropertyDescriptor in contents_; after the first lookup, we always look at the cached value. Same for the other accessors on DescriptorArrayData. Am I missing something?",
+      "parentUuid": "6a8bfbc6_43e78465",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7c0db8a_530a4517",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "Note this same path is also called during serialization. There we actually want to serialize, not check serialized_prototype. That\u0027s why the TryX covers all our bases:\n\n- in the serialization phase, it does the serialization.\n- on the background thread, if already serialized it uses that info\n- on the BT, if not already serialized it tries to serialize (succeeds if it knows the ref) and fails otherwise",
+      "parentUuid": "520f1832_d3b11ce4",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc458344_6c6b79e5",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 10
@@ -264,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a186848_ca9d29be",
+        "filename": "test/mjsunit/compiler/concurrent-proto-change.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "Replied in other comment.",
+      "parentUuid": "429156d9_5b0e9c29",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00039b6a_1b24fb06",
@@ -281,6 +353,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cecca0c_6e5e6a96",
+        "filename": "test/mjsunit/const-dict-tracking.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "Replied in other comment.",
+      "parentUuid": "00039b6a_1b24fb06",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84d77d1b_d34bc3ed",
@@ -294,6 +384,24 @@
       "writtenOn": "2021-04-19T13:35:12Z",
       "side": 1,
       "message": "Why is this needed?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d5230d_6f81f61b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 10
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T07:38:57Z",
+      "side": 1,
+      "message": "Same as others, but I changed this to use the explicit flag as in other tests.",
+      "parentUuid": "84d77d1b_d34bc3ed",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
