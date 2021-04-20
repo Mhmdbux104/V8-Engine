@@ -18,6 +18,13 @@ assertThrows(shift_array);
 assertThrows(shift_array);
 %OptimizeFunctionOnNextCall(shift_array);
 assertThrows(shift_array);
+if (%IsTopTierTurboprop() || %IsMidTierTurboprop()) {
+  // Turboprop code will inline ArrayShift and then deopt, so optimize again
+  // now that speculation bit for this call of ArrayShift should be disabled.
+  %PrepareFunctionForOptimization(shift_array);
+  %OptimizeFunctionOnNextCall(shift_array);
+  assertThrows(shift_array);
+}
 assertOptimized(shift_array);
 
 
