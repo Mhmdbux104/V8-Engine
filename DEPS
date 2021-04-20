@@ -44,7 +44,7 @@ vars = {
   'download_jsfunfuzz': False,
   'check_v8_header_includes': False,
 
-  'checkout_google_benchmark' : False,
+  'checkout_google_benchmark' : True,
 
   # GN CIPD package version.
   'gn_version': 'git_revision:dba01723a441c358d843a575cb7720d54ddcdf92',
