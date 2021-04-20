@@ -16,6 +16,24 @@
       "message": "this should be removed again once Windows.h or the node build is fixed, right?",
       "revId": "682f127be86b7050399adb80daf1c7051ff537a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0949b8_cd8bb3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-20T20:39:45Z",
+      "side": 1,
+      "message": "Ideally, yes. But I\u0027m not sure what that fix would look like. The node build fails because it goes through win32-headers.h, which undefines VOID and causes #include \u003cTraceLogging.h\u003e to fail.\n\nWhat is the purpose of this file? Would it make sense to #include \u003cTraceLogging.h\u003e in this file, before #undef VOID?",
+      "parentUuid": "10b459ee_771d2e58",
+      "revId": "682f127be86b7050399adb80daf1c7051ff537a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
