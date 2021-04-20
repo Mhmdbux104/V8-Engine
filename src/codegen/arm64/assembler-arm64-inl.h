@@ -1072,7 +1072,7 @@ const Register& Assembler::AppropriateZeroRegFor(const CPURegister& reg) const {
 
 inline void Assembler::CheckBufferSpace() {
   DCHECK_LT(pc_, buffer_start_ + buffer_->size());
-  if (buffer_space() < kGap) {
+  if (V8_UNLIKELY(buffer_space() < kGap)) {
     GrowBuffer();
   }
 }
