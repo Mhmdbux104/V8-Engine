@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f0ed2b_ccdfacc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-20T15:13:38Z",
+      "side": 1,
+      "message": "Ross, WDYT about this? It\u0027s a peak memory regression, but OTOH allocator ops from just adding entries to the constant pool are ~0.9% of baseline compilation (measured with d8 compiling three.js + jquery on my pixel 4)",
+      "revId": "2a694668dd619fcbb12ef36cce12a35edfbfb1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
