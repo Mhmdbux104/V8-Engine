@@ -16,6 +16,24 @@
       "message": "What\u0027s the difference between ACCESSORS2 and ACCESSORS? Please don\u0027t say one is atomic, the other not 😊 (if so it should be in the macro name).",
       "revId": "b9325542aac137c26138a0cc6c5bebf253b3b558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f609a869_5652b9f0",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-20T13:25:16Z",
+      "side": 0,
+      "message": "BIT_FIELD_ACCESSORS uses the same accessor for set/get\nBIT_FIELD_ACCESSORS2 lets you use different accessors for get and set.\n\nThis is similar to WEAK_ACCESSORS_CHECKED and WEAK_ACCESSORS_CHECKED2 in which we have only one condition for set/get, or we allow different conditions for set or get.",
+      "parentUuid": "7d5f5d53_11491c27",
+      "revId": "b9325542aac137c26138a0cc6c5bebf253b3b558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
