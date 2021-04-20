@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a3d4145_19ee8369",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T06:19:11Z",
+      "side": 1,
+      "message": "Currently, yes, since the results of these lookups are cached (and will presumably remain so - I don\u0027t think we can reasonably deal with a changing answer here during compilation). I agree these are important points.. I\u0027ll add a big comment to FindFieldOwner/GetFieldType that we rely on caching.",
+      "parentUuid": "84eefb54_bf1ca872",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "455669ac_38020489",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 10
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Why is checking serialized_prototype() not good enough? That would simplify things, esp. it would preserve the invariant that a kSerializedHeapObject\u0027s data is immutable after the serialization phase.",
       "parentUuid": "88b8f87d_c1c6e618",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a081069_b4e1f88b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T06:19:11Z",
+      "side": 1,
+      "message": "Maps are \u0027possibly background serialized\u0027 so that invariant is weaker here anyways. The invariant \u0027immutable after serialization, whenever serialization happens\u0027 is preserved, we don\u0027t overwrite existing information.\n\n(Somewhat off-topic: I\u0027m not sure the distinction between never-serialized, possibly-background-serialized, background-serialized is permanent. It looks like we\u0027re converging on a world where the forms are mixed, sometimes in the same object. Ultimately, all we care about is whether an object needs MT-serialization or not.)\n\nOnce Maps are always background-serializable, the \u0027if (Try..)\u0027 will go away and this will again become unconditional.",
+      "parentUuid": "0b7ec750_68a0d496",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
