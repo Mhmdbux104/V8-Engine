@@ -224,7 +224,7 @@ in_category(
         dimensions = {"host_class": "multibot"},
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8.clusterfuzz"},
-        close_tree = False,
+        close_tree = True,
         notifies = ["memory sheriffs"],
     ),
     v8_builder(
@@ -233,7 +233,7 @@ in_category(
         dimensions = {"host_class": "multibot"},
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8.clusterfuzz"},
-        close_tree = False,
+        close_tree = True,
         notifies = ["memory sheriffs"],
     ),
     v8_builder(
@@ -242,7 +242,7 @@ in_category(
         dimensions = {"host_class": "multibot"},
         execution_timeout = 19800,
         properties = {"builder_group": "client.v8.clusterfuzz"},
-        close_tree = False,
+        close_tree = True,
         notifies = ["memory sheriffs"],
     ),
 )
