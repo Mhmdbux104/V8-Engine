@@ -63,6 +63,30 @@
       },
       "revId": "df52b65dba782a6bbef0b64684795bcea3503607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd7f05d_30d78010",
+        "filename": "test/mjsunit/compiler/deopt-pretenure.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-20T07:42:18Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/1200724 to track this.",
+      "parentUuid": "f32e5062_71b1f01b",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "df52b65dba782a6bbef0b64684795bcea3503607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
