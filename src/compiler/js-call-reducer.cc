@@ -45,6 +45,23 @@ namespace compiler {
 // Shorter lambda declarations with less visual clutter.
 #define _ [&]()  // NOLINT(whitespace/braces)
 
+namespace {
+
+void SetTypeIfTyped(Node* node, Type type) {
+  if (NodeProperties::IsTyped(node)) {
+    NodeProperties::SetType(node, type);
+  }
+}
+
+void GeneralizeTypeIfTyped(Node* node, Type type) {
+  if (NodeProperties::IsTyped(node)) {
+    CHECK(NodeProperties::GetType(node).Is(type));
+    NodeProperties::SetType(node, type);
+  }
+}
+
+}  // namespace
+
 class JSCallReducerAssembler : public JSGraphAssembler {
  protected:
   class CatchScope;
@@ -483,12 +500,18 @@ class JSCallReducerAssembler : public JSGraphAssembler {
         gasm_->Bind(loop_header);
         TNode<Number> i = loop_header->PhiAt<Number>(0);
 
+        // Generalize the loop induction variable phi to ensure it is correct
+        // across the loop body.
+        GeneralizeTypeIfTyped(i, Type::Number());
+
         gasm_->BranchWithHint(cond_(i), &loop_body, &loop_exit,
                               BranchHint::kTrue);
 
         gasm_->Bind(&loop_body);
         body(i);
-        gasm_->Goto(loop_header, step_(i));
+        i = step_(i);
+
+        gasm_->Goto(loop_header, i);
       }
 
       gasm_->Bind(&loop_exit);
@@ -523,12 +546,13 @@ class JSCallReducerAssembler : public JSGraphAssembler {
    public:
     ForBuilder1(JSGraphAssembler* gasm, TNode<Number> initial_value,
                 const ConditionFunction1& cond, const StepFunction1& step,
-                TNode<Object> initial_arg0)
+                TNode<Object> initial_arg0, Type arg0_loop_type)
         : gasm_(gasm),
           initial_value_(initial_value),
           cond_(cond),
           step_(step),
-          initial_arg0_(initial_arg0) {}
+          initial_arg0_(initial_arg0),
+          arg0_loop_type_(arg0_loop_type) {}
 
     V8_WARN_UNUSED_RESULT ForBuilder1& Do(const For1BodyFunction& body) {
       body_ = body;
@@ -537,6 +561,10 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
     V8_WARN_UNUSED_RESULT TNode<Object> Value() {
       DCHECK(body_);
+
+      // Make the initial_value type more general to ensure the loop header phi
+      // is correctly typed.
+      GeneralizeTypeIfTyped(initial_value_, Type::Number());
       TNode<Object> arg0 = initial_arg0_;
 
       auto loop_exit = gasm_->MakeDeferredLabel(kPhiRepresentation);
@@ -554,12 +582,20 @@ class JSCallReducerAssembler : public JSGraphAssembler {
         TNode<Number> i = loop_header->PhiAt<Number>(0);
         arg0 = loop_header->PhiAt<Object>(1);
 
+        // Generalize the loop induction variables phis to ensure they are
+        // correct across the loop body.
+        GeneralizeTypeIfTyped(i, Type::Number());
+        GeneralizeTypeIfTyped(arg0, arg0_loop_type_);
+
         gasm_->BranchWithHint(cond_(i), &loop_body, &loop_exit,
                               BranchHint::kTrue, arg0);
 
         gasm_->Bind(&loop_body);
         body_(i, &arg0);
-        gasm_->Goto(loop_header, step_(i), arg0);
+
+        i = step_(i);
+
+        gasm_->Goto(loop_header, i, arg0);
       }
 
       gasm_->Bind(&loop_exit);
@@ -578,21 +614,23 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     const StepFunction1 step_;
     For1BodyFunction body_;
     const TNode<Object> initial_arg0_;
+    Type arg0_loop_type_;
   };
 
   ForBuilder1 For1(TNode<Number> initial_value, const ConditionFunction1& cond,
-                   const StepFunction1& step, TNode<Object> initial_arg0) {
-    return {this, initial_value, cond, step, initial_arg0};
+                   const StepFunction1& step, TNode<Object> initial_arg0,
+                   Type arg0_loop_type) {
+    return {this, initial_value, cond, step, initial_arg0, arg0_loop_type};
   }
 
   ForBuilder1 For1ZeroUntil(TNode<Number> excluded_limit,
-                            TNode<Object> initial_arg0) {
+                            TNode<Object> initial_arg0, Type arg0_loop_type) {
     TNode<Number> initial_value = ZeroConstant();
     auto cond = [=](TNode<Number> i) {
       return NumberLessThan(i, excluded_limit);
     };
     auto step = [=](TNode<Number> i) { return NumberAdd(i, OneConstant()); };
-    return {this, initial_value, cond, step, initial_arg0};
+    return {this, initial_value, cond, step, initial_arg0, arg0_loop_type};
   }
 
   void ThrowIfNotCallable(TNode<Object> maybe_callable,
@@ -1396,7 +1434,6 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeReduce(
     step = [&](TNode<Number> i) { return NumberSubtract(i, one); };
     cond = [&](TNode<Number> i) { return NumberLessThanOrEqual(zero, i); };
   }
-
   ThrowIfNotCallable(
       fncallback, ReducePreLoopLazyFrameState(frame_state_params, receiver,
                                               fncallback, k, original_length));
@@ -1437,7 +1474,7 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeReduce(
   }
 
   TNode<Object> result =
-      For1(k, cond, step, accumulator)
+      For1(k, cond, step, accumulator, Type::NonInternal())
           .Do([&](TNode<Number> k, TNode<Object>* accumulator) {
             Checkpoint(ReduceLoopEagerFrameState(frame_state_params, receiver,
                                                  fncallback, k, original_length,
@@ -1692,7 +1729,7 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeFilter(
                                                           zero, zero, zero));
 
   TNode<Number> initial_a_length = zero;
-  For1ZeroUntil(original_length, initial_a_length)
+  For1ZeroUntil(original_length, initial_a_length, Type::Number())
       .Do([&](TNode<Number> k, TNode<Object>* a_length_object) {
         TNode<Number> a_length = TNode<Number>::UncheckedCast(*a_length_object);
         Checkpoint(FilterLoopEagerFrameState(frame_state_params, k, a_length));
@@ -2408,6 +2445,7 @@ Reduction JSCallReducer::ReduceArrayConstructor(Node* node) {
   NodeProperties::ReplaceValueInput(node, target, 1);
   NodeProperties::ChangeOp(
       node, javascript()->CreateArray(arity, MaybeHandle<AllocationSite>()));
+  SetTypeIfTyped(node, Type::Array());
   return Changed(node);
 }
 
@@ -2435,6 +2473,7 @@ Reduction JSCallReducer::ReduceObjectConstructor(Node* node) {
       // the {value} cannot be null or undefined.
       NodeProperties::ReplaceValueInputs(node, value);
       NodeProperties::ChangeOp(node, javascript()->ToObject());
+      SetTypeIfTyped(node, Type::Receiver());
       return Changed(node);
     }
   } else {
@@ -2784,6 +2823,7 @@ Reduction JSCallReducer::ReduceFunctionPrototypeHasInstance(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->OrdinaryHasInstance());
+  SetTypeIfTyped(node, Type::Boolean());
   return Changed(node);
 }
 
@@ -2952,6 +2992,7 @@ Reduction JSCallReducer::ReduceObjectPrototypeIsPrototypeOf(Node* node) {
     node->RemoveInput(2);
   }
   NodeProperties::ChangeOp(node, javascript()->HasInPrototypeChain());
+  SetTypeIfTyped(node, Type::Boolean());
   return Changed(node);
 }
 
@@ -3010,6 +3051,7 @@ Reduction JSCallReducer::ReduceReflectConstruct(Node* node) {
 
   NodeProperties::ChangeOp(
       node, javascript()->ConstructWithArrayLike(p.frequency(), p.feedback()));
+  SetTypeIfTyped(node, Type::Receiver());
   return Changed(node).FollowedBy(ReduceJSConstructWithArrayLike(node));
 }
 
@@ -3038,6 +3080,7 @@ Reduction JSCallReducer::ReduceObjectCreate(Node* node) {
   node->ReplaceInput(4, control);
   node->TrimInputCount(5);
   NodeProperties::ChangeOp(node, javascript()->CreateObject());
+  SetTypeIfTyped(node, Type::OtherObject());
   return Changed(node);
 }
 
@@ -3955,10 +3998,12 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
       static constexpr int kTargetAndReceiver = 2;
       op = javascript()->CallForwardVarargs(argc + kTargetAndReceiver,
                                             start_index);
+      SetTypeIfTyped(node, Type::NonInternal());
     } else {
       static constexpr int kTargetAndNewTarget = 2;
       op = javascript()->ConstructForwardVarargs(argc + kTargetAndNewTarget,
                                                  start_index);
+      SetTypeIfTyped(node, Type::Receiver());
     }
     node->RemoveInput(JSCallOrConstructNode::FeedbackVectorIndexForArgc(argc));
     NodeProperties::ChangeOp(node, op);
@@ -3993,6 +4038,7 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     NodeProperties::ChangeOp(
         node, javascript()->Construct(JSConstructNode::ArityForArgc(argc),
                                       frequency, feedback));
+    SetTypeIfTyped(node, Type::Receiver());
 
     JSConstructNode n(node);
     Node* new_target = n.new_target();
@@ -4710,6 +4756,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       NodeProperties::ChangeOp(
           node, javascript()->CreateArray(
                     arity, feedback_target->AsAllocationSite().object()));
+      SetTypeIfTyped(node, Type::Array());
       return Changed(node);
     } else if (feedback_target.has_value() &&
                !HeapObjectMatcher(new_target).HasResolvedValue() &&
@@ -4778,6 +4825,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           node->RemoveInput(n.FeedbackVectorIndex());
           NodeProperties::ChangeOp(
               node, javascript()->CreateArray(arity, Handle<AllocationSite>()));
+          SetTypeIfTyped(node, Type::Array());
           return Changed(node);
         }
         case Builtins::kObjectConstructor: {
@@ -4786,6 +4834,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           if (arity == 0) {
             node->RemoveInput(n.FeedbackVectorIndex());
             NodeProperties::ChangeOp(node, javascript()->Create());
+            SetTypeIfTyped(node, Type::Object());
             return Changed(node);
           }
 
@@ -4801,6 +4850,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
               node->RemoveInput(n.ArgumentIndex(i));
             }
             NodeProperties::ChangeOp(node, javascript()->Create());
+            SetTypeIfTyped(node, Type::Object());
             return Changed(node);
           }
           break;
@@ -4848,6 +4898,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       NodeProperties::ChangeOp(
           node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
                                         p.frequency(), FeedbackSource()));
+      SetTypeIfTyped(node, Type::Receiver());
 
       // Try to further reduce the JSConstruct {node}.
       return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -4887,6 +4938,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     NodeProperties::ChangeOp(
         node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
                                       p.frequency(), FeedbackSource()));
+    SetTypeIfTyped(node, Type::Receiver());
 
     // Try to further reduce the JSConstruct {node}.
     return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -4937,6 +4989,7 @@ Reduction JSCallReducer::ReduceStringPrototypeIndexOf(Node* node) {
     node->ReplaceInput(2, new_position);
     node->TrimInputCount(3);
     NodeProperties::ChangeOp(node, simplified()->StringIndexOf());
+    SetTypeIfTyped(node, Type::SignedSmall());
     return Changed(node);
   }
   return NoChange();
@@ -5777,6 +5830,7 @@ Reduction JSCallReducer::ReduceArrayIsArray(Node* node) {
   node->ReplaceInput(4, control);
   node->TrimInputCount(5);
   NodeProperties::ChangeOp(node, javascript()->ObjectIsArray());
+  SetTypeIfTyped(node, Type::Boolean());
   return Changed(node);
 }
 
@@ -5837,6 +5891,7 @@ Reduction JSCallReducer::ReduceArrayIterator(Node* node,
   node->TrimInputCount(4);
   NodeProperties::ChangeOp(node,
                            javascript()->CreateArrayIterator(iteration_kind));
+  SetTypeIfTyped(node, Type::OtherObject());
   return Changed(node);
 }
 
@@ -6261,7 +6316,7 @@ Reduction JSCallReducer::ReduceStringPrototypeToLowerCaseIntl(Node* node) {
   node->ReplaceInput(0, receiver);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->StringToLowerCaseIntl());
-  NodeProperties::SetType(node, Type::String());
+  SetTypeIfTyped(node, Type::String());
   return Changed(node);
 }
 
@@ -6282,7 +6337,7 @@ Reduction JSCallReducer::ReduceStringPrototypeToUpperCaseIntl(Node* node) {
   node->ReplaceInput(0, receiver);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->StringToUpperCaseIntl());
-  NodeProperties::SetType(node, Type::String());
+  SetTypeIfTyped(node, Type::String());
   return Changed(node);
 }
 
@@ -6764,6 +6819,7 @@ Reduction JSCallReducer::ReducePromiseResolveTrampoline(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->PromiseResolve());
+  SetTypeIfTyped(node, Type::Receiver());
   return Changed(node);
 }
 
@@ -7370,6 +7426,7 @@ Reduction JSCallReducer::ReduceArrayBufferIsView(Node* node) {
   node->ReplaceInput(0, value);
   node->TrimInputCount(1);
   NodeProperties::ChangeOp(node, simplified()->ObjectIsArrayBufferView());
+  SetTypeIfTyped(node, Type::Boolean());
   return Changed(node);
 }
 
@@ -7672,6 +7729,7 @@ Reduction JSCallReducer::ReduceNumberParseInt(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->ParseInt());
+  SetTypeIfTyped(node, Type::Number());
   return Changed(node);
 }
 
@@ -7779,6 +7837,7 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   node->ReplaceInput(5, control);
   node->TrimInputCount(6);
   NodeProperties::ChangeOp(node, javascript()->RegExpTest());
+  SetTypeIfTyped(node, Type::Boolean());
   return Changed(node);
 }
 
@@ -7805,6 +7864,7 @@ Reduction JSCallReducer::ReduceNumberConstructor(Node* node) {
   // Convert the {value} to a Number.
   NodeProperties::ReplaceValueInputs(node, value);
   NodeProperties::ChangeOp(node, javascript()->ToNumberConvertBigInt());
+  SetTypeIfTyped(node, Type::Number());
   NodeProperties::ReplaceFrameStateInput(node, continuation_frame_state);
   return Changed(node);
 }
