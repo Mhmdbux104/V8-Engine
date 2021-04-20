@@ -2957,8 +2957,9 @@ ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
 bool AllocationSiteRef::IsFastLiteral() const {
   if (data_->should_access_heap()) {
     CHECK_NE(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
-    return IsInlinableFastLiteral(
-        handle(object()->boilerplate(), broker()->isolate()));
+    return object()->PointsToLiteral() &&
+           IsInlinableFastLiteral(
+               handle(object()->boilerplate(), broker()->isolate()));
   }
   return data()->AsAllocationSite()->IsFastLiteral();
 }
