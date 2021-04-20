@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0638fc19_81ad4349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T11:24:04Z",
+      "side": 1,
+      "message": "Hi Santiago, here\u0027s what I was thinking, ptal.",
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
