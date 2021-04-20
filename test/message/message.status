@@ -79,4 +79,9 @@
   # Tests that require Simd enabled.
   'wasm-trace-memory': [SKIP],
 }],
+
+##############################################################################
+['no_simd_sse == True', {
+  'wasm-trace-memory': [SKIP],
+}],  # no_simd_sse == True
 ]
