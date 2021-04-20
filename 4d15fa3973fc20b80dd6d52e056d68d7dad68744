@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c31402_4be579ba",
+        "filename": "DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-20T11:41:41Z",
+      "side": 1,
+      "message": "Please remove the condition here and keep the condition in the gni file. That gn condition we can set to e.g. is_linux as a default.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "4d15fa3973fc20b80dd6d52e056d68d7dad68744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
