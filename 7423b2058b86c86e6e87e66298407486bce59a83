@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f17125c_dec69372",
+        "filename": "src/codegen/arm/assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-20T16:49:51Z",
+      "side": 0,
+      "message": "Would it be simpler to just reserve the size of the vector in the constructor? Talking of which, is there a general size this typically grows to. If it is smaller than kMaxNumPending32Constants in almost all situations then we could just reserve that size and avoid almost all resizes while not having such a high overhead.",
+      "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
